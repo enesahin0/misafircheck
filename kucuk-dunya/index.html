@@ -79,6 +79,7 @@ textarea{height:60px;resize:none}
 code{color:var(--cy2)}
 #hint{position:absolute;left:50%;top:calc(104px + var(--sat));transform:translateX(-50%);background:rgba(11,11,13,.85);border:2px solid #2a2838;color:var(--tx);
  font-size:11px;padding:5px 10px;pointer-events:none;transition:opacity 1s;white-space:nowrap}
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
 </style>
 </head>
 <body>
@@ -781,7 +782,16 @@ const SOLO=['Hmm…','Bir kahve iyi giderdi.','Bu hafta bitmez bu…','Neredeydi
 const LOGC=[],LOGE=[];
 function logChat(c,text){LOGC.unshift({t:gameDate(),c,text});if(LOGC.length>80)LOGC.pop();renderLogs()}
 function logEvt(c,text){LOGE.unshift({t:gameDate(),c,text});if(LOGE.length>80)LOGE.pop();renderLogs()}
-function say(c,text,dur=3){c.bubble={text,until:now()+dur};blip();logChat(c,text)}
+function say(c,text,dur=3){c.bubble={text,until:now()+dur,kind:'say'};blip();logChat(c,text)}
+function think(c,text,dur=3.6){c.bubble={text,until:now()+dur,kind:'think'};logChat(c,'💭 '+text)}
+const THINK_W=['Şu rapor ne zaman bitecek…','Acaba yeni fikrim tutar mı?','Öğlen ne yesek?','Hafta sonu nereye gitsek…','Bir mola iyi olurdu.','Şu mail’e ne yazsam…','Bugün güzel gidiyor.','Klavyem eskidi galiba.'];
+const THINK_N={coffee:['Bir kahve iyi olurdu…','Kahve… kahve…'],food:['Karnım zil çalıyor…','Atıştıracak bir şey var mıydı?'],energy:['Çok yorgunum…','Biraz dinlensem…']};
+function maybeThink(c,dt){
+  if(c.bubble||Math.random()>dt*.05)return;
+  const n=c.needs,low=Object.keys(n).filter(k=>n[k]<32);
+  if(low.length&&Math.random()<.7)think(c,pick(THINK_N[pick(low)]));
+  else think(c,pick(SOLO.concat(THINK_W)));
+}
 
 function goto(c,tile,act){
   if(c.sit)unsit(c);
@@ -826,6 +836,7 @@ function chooseAct(c){
 /* oyuncu komutu: "Ne yapsın?" */
 function forceAct(c,type){
   if(type==='talk'){say(c,pick(OPEN),3.2);return}
+  if(type==='think'){maybeThink.force=1;const n=c.needs,low=Object.keys(n).filter(k=>n[k]<45);think(c,low.length?pick(THINK_N[pick(low)]):pick(SOLO.concat(THINK_W)),4);return}
   if(c.talk){const o=c.talk.with;c.talk=null;if(o&&o.talk&&o.talk.with===c)o.talk=null;if(o&&o.preTalk){if(!o.sit)o.pose='stand';o.preTalk=null}}
   c.act=null;c.path=[];c.cool=0;
   if(startAct(c,type))logEvt(c,`<b style="color:${c.color}">${c.name}</b> ${c.act.label}.`);
@@ -889,7 +900,7 @@ function updateChar(c,dt){
   }
   c._said=false;
   if(!c.act){if(t>=c.cool)chooseAct(c);if(!c.act){if(c.sit&&c.pose==='sit')c.pose='sit';else if(!c.sit)c.pose='stand'}
-    if(!c.act&&Math.random()<dt*.04&&!c.sit)say(c,pick(SOLO),2.4);return}
+    if(!c.act&&!c.sit)maybeThink(c,dt);return}
   const a=c.act;
   if(a.phase==='go'){
     if(!c.path.length){arrived(c);return}
@@ -900,6 +911,7 @@ function updateChar(c,dt){
     c.pose='walk';
   }else{
     // işteyken ara sıra telefon / bardak
+    if(a.type==='work'||a.type==='rest')maybeThink(c,dt*.6);
     if(a.type==='work'){
       if(!c.sub||t>c.sub.until){const r=Math.random();
         c.sub={until:t+rnd(7,14),kind:r<.18?'phone':(r<.3?'idle':'type')};
@@ -984,18 +996,76 @@ function drawWorld(t){
   items.sort((a,b)=>a.z-b.z).forEach(i=>i.f());
   lighting(wg,tod,t);
 }
-function bubbleDraw(txt,x,y,s,alpha){
-  const fs=Math.round(11*dpr);vg.font=`700 ${fs}px ui-monospace,Menlo,Consolas,monospace`;
-  const maxW=170*dpr;let lines=[],cur='';
-  txt.split(' ').forEach(w=>{const tst=cur?cur+' '+w:w;if(vg.measureText(tst).width>maxW&&cur){lines.push(cur);cur=w}else cur=tst});lines.push(cur);
-  const w=Math.max(...lines.map(l=>vg.measureText(l).width))+14*dpr,h=lines.length*fs*1.25+10*dpr;
-  const bx=Math.round(x-w/2),by=Math.round(y-h-6*dpr);
-  vg.globalAlpha=alpha;
-  vg.fillStyle='#14121c';vg.fillRect(bx-2*dpr,by-2*dpr,w+4*dpr,h+4*dpr);
-  vg.fillStyle='#fff';vg.fillRect(bx,by,w,h);
-  vg.fillStyle='#14121c';vg.fillRect(Math.round(x)-3*dpr,by+h,6*dpr,5*dpr);vg.fillStyle='#fff';vg.fillRect(Math.round(x)-2*dpr,by+h-1*dpr,4*dpr,5*dpr);
-  vg.fillStyle='#14121c';vg.textBaseline='top';
-  lines.forEach((l,i)=>vg.fillText(l,bx+7*dpr,by+5*dpr+i*fs*1.25));
+const BQ=[];
+const BFONT='"Pixelify Sans","Press Start 2P",ui-monospace,Menlo,Consolas,monospace';
+function nb(x,y,w,h,n,c){vg.fillStyle=c;vg.fillRect(x+n,y,w-2*n,h);vg.fillRect(x,y+n,w,h-2*n)}
+function measureBubble(b){
+  const u=Math.max(1,Math.round(dpr)),fs=Math.round(10.5*dpr);
+  vg.font=`700 ${fs}px ${BFONT}`;
+  const maxW=150*dpr;let lines=[],cur='';
+  b.txt.split(' ').forEach(w=>{const t=cur?cur+' '+w:w;if(vg.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
+  b.u=u;b.fs=fs;b.lines=lines;b.lh=Math.round(fs*1.3);
+  b.w=Math.round(Math.max(...lines.map(l=>vg.measureText(l).width))+(b.kind==='think'?16:12)*dpr);
+  b.h=Math.round(lines.length*b.lh+(b.kind==='think'?12:9)*dpr);
+  b.tail=(b.kind==='think'?14:9)*u;
+}
+function layoutBubbles(){
+  const items=BQ.splice(0);if(!items.length)return;
+  items.forEach(measureBubble);
+  items.sort((a,b)=>a.ay-b.ay||a.id-b.id);
+  const placed=[],hit=(r,q)=>r.x<q.x+q.w+3*r.u&&r.x+r.w+3*r.u>q.x&&r.y<q.y+q.h+3*r.u&&r.y+r.h+3*r.u>q.y;
+  items.forEach(b=>{
+    const u=b.u,maxS=Math.max(0,b.w/2-9*u),cand=[];
+    for(let dy=0;dy<=5;dy++)for(let k=0;k<=4;k++)for(const sg of(k?[-1,1]:[0])){
+      const dx=sg*k*Math.max(8*u,maxS/4);if(Math.abs(dx)>maxS+1)continue;
+      cand.push({dx,dy,cost:Math.abs(dx)*.6+dy*(b.h+4*u)});
+    }
+    cand.sort((p,q)=>p.cost-q.cost);
+    let best=null;
+    for(const c of cand){
+      let x=Math.round(b.ax-b.w/2+c.dx);x=Math.max(4*u,Math.min(view.width-b.w-4*u,x));
+      const y=Math.round(b.ay-b.tail-b.h-c.dy*(b.h+4*u)),r={x,y,w:b.w,h:b.h,u};
+      if(!placed.some(q=>hit(r,q))){best=r;break}
+    }
+    if(!best){const c=cand[cand.length-1];best={x:Math.round(b.ax-b.w/2),y:Math.round(b.ay-b.tail-b.h-5*(b.h+4*u)),w:b.w,h:b.h,u}}
+    b.r=best;placed.push(best);
+  });
+  items.forEach(b=>{ // uzayan kuyruk gövdelerin arkasında kalsın
+    if(b.kind==='think')return;const {x,y,w,h}=b.r,u=b.u,bx=Math.max(x+7*u,Math.min(x+w-7*u,Math.round(b.ax))),ty=y+h,ex=Math.round(b.ay-ty-b.tail);
+    if(ex>0){vg.globalAlpha=b.a;vg.fillStyle='#2a2440';vg.fillRect(bx-2*u,ty,4*u,ex+2*u);vg.fillStyle='#fffaf0';vg.fillRect(bx-u,ty,2*u,ex+2*u);vg.globalAlpha=1}
+  });
+  items.forEach(drawBubble);
+}
+function drawBubble(b){
+  const {x,y,w,h}=b.r,u=b.u,th=b.kind==='think',ink='#2a2440',fill=th?'#f1f4ff':'#fffaf0',shade=th?'#d3d9f0':'#e8dcc6';
+  vg.globalAlpha=b.a;
+  const bx=Math.max(x+7*u,Math.min(x+w-7*u,Math.round(b.ax))),ty=y+h;
+  if(th){
+    // bulutsu gövde: köşeleri kırık dikdörtgen + kabarcık sırası
+    const bumps=[];for(let k=0;k*7*u+6*u<=w-4*u;k++){bumps.push(x+2*u+k*7*u)}
+    const body=[[x,y,w,h,3*u]];
+    bumps.forEach((bxk,i)=>{body.push([bxk,y-3*u,6*u,6*u,2*u]);body.push([bxk+(i%2?u:0),ty-3*u,6*u,6*u,2*u])});
+    // gölge
+    vg.globalAlpha=b.a*.3;body.forEach(([a,c,d,e,n])=>nb(a+2*u,c+2*u,d,e,n,'#140e28'));vg.globalAlpha=b.a;
+    body.forEach(([a,c,d,e,n])=>nb(a-2*u,c-2*u,d+4*u,e+4*u,n+u,ink));
+    body.forEach(([a,c,d,e,n])=>nb(a,c,d,e,n,fill));
+    nb(x+2*u,ty-3*u,w-4*u,3*u,u,shade);
+    // düşünce kabarcıkları (baloncuklu iz)
+    const dots=[[bx-3*u,ty+5*u,6*u],[bx+u,ty+11*u,4*u],[bx+3*u,ty+16*u,3*u]];
+    dots.forEach(([a,c,d])=>{nb(a-u*1.5,c-u*1.5,d+3*u,d+3*u,Math.ceil(d/3),ink);});
+    dots.forEach(([a,c,d])=>{nb(a,c,d,d,Math.ceil(d/3),fill);vg.fillStyle='#fff';vg.fillRect(a+u,c+u,u,u)});
+  }else{
+    vg.globalAlpha=b.a*.32;nb(x+2*u,y+2*u,w,h,2*u,'#140e28');vg.globalAlpha=b.a;
+    nb(x,y,w,h,2*u,ink);
+    nb(x+2*u,y+2*u,w-4*u,h-4*u,u,fill);
+    nb(x+2*u,y+h-4*u,w-4*u,2*u,0,shade);
+    vg.fillStyle='#fff';vg.fillRect(x+3*u,y+3*u,2*u,u);vg.fillRect(x+3*u,y+3*u,u,2*u);
+    const base=ty+Math.max(0,Math.round(b.ay-ty-b.tail));
+    for(let i=0;i<4;i++){const rw=(8-2*i)*u;vg.fillStyle=ink;vg.fillRect(Math.round(bx-rw/2),base+(i-1)*2*u,rw,2*u)}
+    for(let i=0;i<2;i++){const rw=(4-2*i)*u;vg.fillStyle=fill;vg.fillRect(Math.round(bx-rw/2),base+(i-1)*2*u,rw,2*u)}
+  }
+  vg.fillStyle=th?'#4a5078':'#2a2440';vg.textBaseline='top';vg.font=`700 ${b.fs}px ${BFONT}`;
+  b.lines.forEach((l,i)=>vg.fillText(l,x+(th?8:6)*dpr,y+(th?6:4.5)*dpr+i*b.lh));
   vg.globalAlpha=1;
 }
 function render(t){
@@ -1032,9 +1102,10 @@ function render(t){
     }
     if(c.bubble){
       const left=c.bubble.until-now();
-      if(left>0||SPEED===0){const a=Math.min(1,Math.max(.1,left)*3);bubbleDraw(c.bubble.text,sp.x,sp.y-off-(c.id===selId?14*dpr:0),s,a)}else c.bubble=null;
+      if(left>0||SPEED===0){const a=Math.min(1,Math.max(.1,left)*3);BQ.push({txt:c.bubble.text,kind:c.bubble.kind,ax:sp.x,ay:sp.y-off-(c.id===selId?14*dpr:0),a,id:c.id})}else c.bubble=null;
     }
   });
+  layoutBubbles();
 }
 let last=rt();
 function frame(){
@@ -1073,7 +1144,7 @@ function buildRoster(){
   el.innerHTML=chars.map(c=>`<button class="chip" data-id="${c.id}"><canvas width="26" height="24"></canvas><span style="color:${c.color}">${c.name}<small id="rs${c.id}">${statusOf(c)}</small></span></button>`).join('');
   el.querySelectorAll('.chip').forEach((b,i)=>{portrait(chars[i],b.querySelector('canvas'));b.onclick=()=>{const id=+b.dataset.id;if(cam.z<1.5)cam.z=Math.min(2.6,VW/(16*T));selectChar(id)}});
 }
-const ACTS=[['work','💻 Çalış'],['coffee','☕ Kahve'],['snack','🍪 Atıştır'],['rest','🛋 Dinlen'],['chat','💬 Sohbete git'],['talk','🗨 Konuşsun'],['meet','🏢 Toplantı'],['broadcast','🎙 Yayın'],['cafe','🍽 Mutfak'],['window','🪟 Cama bak'],['wander','🚶 Dolaş']];
+const ACTS=[['work','💻 Çalış'],['coffee','☕ Kahve'],['snack','🍪 Atıştır'],['rest','🛋 Dinlen'],['chat','💬 Sohbete git'],['talk','🗨 Konuşsun'],['think','💭 Düşünsün'],['meet','🏢 Toplantı'],['broadcast','🎙 Yayın'],['cafe','🍽 Mutfak'],['window','🪟 Cama bak'],['wander','🚶 Dolaş']];
 function renderCharCard(){
   const c=chars.find(c=>c.id===selId);if(!c){closeCard();return}
   const el=$('card');el.className='card';el.style.display='block';
