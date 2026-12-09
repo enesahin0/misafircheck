@@ -1042,13 +1042,23 @@ function drawChr(g,c){
   if(c.smoking)drawCig(g,c,x,y,sit);
   if(c.carryGlass&&c.dir!=='up'){const hx=c.dir==='left'?x-7:x+7,hy=y-13;R(g,hx-3,hy-1,7,2,'#e8e8f0');R(g,hx-2,hy-6,5,6,C.out);R(g,hx-1,hy-5,3,4,'#b8452e');R(g,hx-1,hy-5,1,3,'rgba(255,255,255,.5)');if(c.tray>1){R(g,hx-6,hy-1,3,1,'#e8e8f0');R(g,hx-5,hy-4,2,3,'rgba(220,230,245,.8)')}}
 }
-function mouthPos(c,x,y,sit){const dx=c.dir==='right'?4:c.dir==='left'?-4:0;return{x:x+dx,y:y-(sit?CIG_Y-8:CIG_Y)}}
+function mouthPos(c,x,y,sit){const dx=c.dir==='right'?4:c.dir==='left'?-4:0;return{x:x+dx,y:y-(sit?CIG_Y-8:CIG_Y)+3}}
 let CIG_Y=20;
+function smokePh(c){const p=((now()+(c.smokeEnd||0))%6);return p<2.2?0:p<3.2?1:p<3.9?2:p<5.4?3:0}
 function drawCig(g,c,x,y,sit){
   if(c.dir==='up')return;
-  const m=mouthPos(c,x,y,sit),d=c.dir==='right'?1:c.dir==='left'?-1:1;
-  if(c.dir==='down'){R(g,m.x+2,m.y,4,1,'#f4f1ec');R(g,m.x+6,m.y,1,1,`rgba(255,${110+Math.sin(SIM*7)*50|0},40,1)`)}
-  else{const x0=d>0?m.x+1:m.x-5;R(g,x0,m.y,5,1,'#f4f1ec');R(g,d>0?x0+5:x0-1,m.y,1,1,`rgba(255,${110+Math.sin(SIM*7)*50|0},40,1)`)}
+  const m=mouthPos(c,x,y,sit),d=c.dir==='left'?-1:1,ph=smokePh(c);
+  const glow=ph===1?`rgb(255,${200+Math.sin(SIM*20)*40|0},90)`:`rgb(${190+Math.sin(SIM*5)*30|0},60,30)`;
+  const ox=c.dir==='down'?m.x+3:m.x+d*1;
+  if(ph===0){ // elde, aşağıda
+    const hx=c.dir==='down'?m.x+6:m.x+d*6,hy=m.y+7;
+    R(g,hx,hy-4,1,4,'#f4f1ec');R(g,hx,hy-5,1,1,glow);R(g,hx,hy-1,1,1,'#d8a860');
+    R(g,hx-1,hy,3,2,c.skin);
+  }else{ // ağızda
+    if(c.dir==='down'){R(g,m.x-1,m.y-1,5,1,'#f4f1ec');R(g,m.x-1,m.y-1,1,1,'#d8a860');R(g,m.x+4,m.y-1,1,1,glow);if(ph===1)R(g,m.x+5,m.y-2,1,3,'rgba(255,170,60,.45)')}
+    else{const x0=d>0?m.x+1:m.x-6;R(g,x0,m.y,5,1,'#f4f1ec');R(g,d>0?x0:x0+4,m.y,1,1,'#d8a860');R(g,d>0?x0+5:x0-1,m.y,1,1,glow);if(ph===1)R(g,d>0?x0+6:x0-2,m.y-1,1,3,'rgba(255,170,60,.45)')}
+    if(c.dir!=='down')R(g,m.x+d*2,m.y+1,2,2,c.skin);
+  }
 }
 function drawCat(g,c){
   const x=Math.round(c.x),y=Math.round(c.y),sl=c.st==='sleep',t=SIM;
@@ -1924,7 +1934,9 @@ function run(dt){
   if(ALICAN.sweeping&&Math.random()<dt*9)addPart({k:'dust',sc:'shop',x:ALICAN.x+(Math.random()<.5?-1:1)*rnd(6,14),y:ALICAN.y-rnd(0,5),vx:rnd(-8,8),vy:rnd(-5,0),l:rnd(.6,1.2),t:0});
   if(STATE.stokeT&&now()-STATE.stokeT<2.5&&Math.random()<dt*20)addPart({k:'spark',sc:'shop',x:9*T+rnd(-5,5),y:9*T+6,vx:rnd(-12,12),vy:rnd(-24,-8),l:rnd(.4,.9),t:0});
   // sigara dumanı
-  CHARS.forEach(c=>{if(c.smoking&&c.here&&Math.random()<dt*3.2){const sit=c.pose==='sit'||c.pose==='sip'||c.pose==='phone',m=mouthPos(c,c.x,c.y,sit),d=c.dir==='right'?5:c.dir==='left'?-5:5;addPart({k:'smoke',sc:c.sc,x:m.x+d,y:m.y-1,vx:rnd(-2,2),vy:rnd(-10,-5),l:rnd(1.6,2.8),t:0})}});
+  CHARS.forEach(c=>{if(c.smoking&&c.here){const sit=c.pose==='sit'||c.pose==='sip'||c.pose==='phone',m=mouthPos(c,c.x,c.y,sit),dd=c.dir==='left'?-1:1,ph=smokePh(c);
+    if(ph===3){if(Math.random()<dt*14)addPart({k:'smoke',sc:c.sc,x:m.x+dd*3,y:m.y,vx:dd*rnd(6,14)+rnd(-2,2),vy:rnd(-7,-2),l:rnd(1.4,2.4),t:0})}
+    else if(ph===0){if(Math.random()<dt*1.6)addPart({k:'smoke',sc:c.sc,x:m.x+dd*6+(c.dir==='down'?3:0),y:m.y+2,vx:rnd(-1,1),vy:rnd(-8,-5),l:rnd(1.2,1.9),t:0})}}});
   STATE.ashGlow=!!(MUSTAFA.smoking||ALICAN.smoking);
   // arka plan efektleri
   if(Math.random()<dt*7)addPart({k:'steam',x:9*T+8+rnd(-3,3),y:9*T-18,vx:rnd(-3,3),vy:rnd(-14,-8),l:rnd(1.2,2.2),t:0});
@@ -2027,7 +2039,7 @@ function render(t){
       vg.fillStyle='#14121c';vg.fillRect(x-dpr,y-dpr,w+2*dpr,h+2*dpr);vg.fillStyle=c.id===selId?'#f5d44b':'#0b0b0d';vg.fillRect(x,y,w,h);vg.fillStyle=c.id===selId?'#222':c.color;vg.fillText(c.name,x+6*dpr,y+h/2+dpr*.5)}
     if(c.emote&&c.emote.until>now()){vg.font=`${Math.round(13*dpr)}px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif`;vg.textBaseline='middle';vg.fillText(c.emote.ico,sp.x+11*dpr,sp.y+10*dpr+Math.sin(t*6)*dpr)}
     if(c.id===selId){const bob=Math.round(Math.sin(t*5)*1.2*dpr);vg.fillStyle='#14121c';const a=sp.x,b=sp.y-12*dpr-off+bob,q=Math.round(4*dpr);vg.fillRect(a-q-dpr,b-dpr,2*q+2*dpr,q+dpr);vg.fillStyle='#f5d44b';vg.fillRect(a-q,b,2*q,q);vg.fillStyle='#14121c';vg.fillRect(a-q+dpr,b+q-dpr,2*q-2*dpr,q);vg.fillStyle='#f5d44b';vg.fillRect(a-q+dpr,b+q,2*q-2*dpr,q-dpr)}
-    if(c.bubble){const left=c.bubble.until-now(),m=12*dpr,vis=sp.x>-m&&sp.x<view.width+m&&sp.y>-m&&sp.y<view.height+m&&w2s(c.x,c.y).y>0;
+    if(c.bubble&&!(c.ped||(SC.id==='shop'&&c.y>=10.5*T))){const left=c.bubble.until-now(),m=12*dpr,vis=sp.x>-m&&sp.x<view.width+m&&sp.y>-m&&sp.y<view.height+m&&w2s(c.x,c.y).y>0;
       if(vis&&(left>0||SPEED===0)){const a=Math.min(1,Math.max(.1,left)*3);BQ.push({txt:c.bubble.text,kind:c.bubble.kind,ax:sp.x,ay:sp.y-off-(c.id===selId?14*dpr:0),a,id:c.id})}}
   });
   layoutBubbles();
