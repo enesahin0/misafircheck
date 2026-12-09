@@ -512,7 +512,7 @@ function bakeShop(S){
   for(let i=0;i<170;i++){const x=X0+hsh(i,1,41)*12*T,y=Y0+hsh(i,2,42)*7*T,near=(x<10*T&&y>6*T&&y<8*T)||(x>11*T&&y>7*T&&y<9*T);
     g.fillStyle=near&&i%2?'rgba(40,24,14,.28)':'rgba(40,24,14,.12)';g.fillRect(x,y,4+hsh(i,3,43)*10,2)}
   // kilim (çay masası altı)
-  {const rx=7*T+2,ry=5*T+10,rw=4*T+16,rh=3*T-4;
+  {const rx=7*T+14,ry=5*T+20,rw=3*T+26,rh=2*T+12;
     R(g,rx-1,ry-1,rw+2,rh+2,'#2a1a1a');R(g,rx,ry,rw,rh,'#8a3a32');R(g,rx+4,ry+4,rw-8,rh-8,'#2f3a5a');R(g,rx+6,ry+6,rw-12,rh-12,'#a85a3a');
     for(let i=0;i<rw/8-1;i++){g.fillStyle='#e8d4a0';g.fillRect(rx+8+i*8,ry+2,3,2);g.fillRect(rx+8+i*8,ry+rh-4,3,2)}
     for(let i=0;i<4;i++){const dx=rx+rw/2+(i-1.5)*14,dy=ry+rh/2;g.fillStyle='#2f3a5a';g.fillRect(dx-3,dy-1,7,3);g.fillRect(dx-1,dy-3,3,7);g.fillStyle='#e8c14e';g.fillRect(dx,dy,1,1)}
@@ -582,7 +582,6 @@ function buildFurShop(){
     R(g,x-2,y+12,10,h-12,C.out);R(g,x-1,y+13,8,h-14,'#6e3028');R(g,x-1,y+13,8,2,'#a45a48');
     R(g,x+w-8,y+12,10,h-12,C.out);R(g,x+w-7,y+13,8,h-14,'#6e3028');R(g,x+w-7,y+13,8,2,'#a45a48');
     for(let i=0;i<2;i++){const cw=(w-20)/2,cx=x+10+i*cw;R(g,cx,y+22,cw-1,h-24,C.out);R(g,cx+1,y+23,cw-3,h-26,i%2?'#8e4438':'#98483a');R(g,cx+1,y+23,cw-3,2,'#b86a58')}
-    R(g,x+w-30,y+8,12,10,'#c4a064');R(g,x+w-29,y+9,10,8,'#d8b878');R(g,x+w-27,y+11,6,1,'#a88048');R(g,x+w-27,y+14,6,1,'#a88048');
   });
   // sandalyeler (13,4) ve Doğu'nun sandalyesi (14,4)
   fur(5*T-10+(STATE.chairOff>3?6:0),(g)=>chairDraw(g,13*T+12,4*T+T-3+(STATE.chairOff||0),'down','#a07a4c'));
