@@ -92,6 +92,18 @@ code{color:var(--cy2)}
 .ln.st{color:#d6d6e0}
 .sl{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:12px}.sl input{width:100%}
 .tabs{flex-wrap:wrap}
+#locs{position:absolute;inset:0;background:rgba(6,6,10,.8);display:none;z-index:9;align-items:center;justify-content:center;touch-action:pan-y}
+#locs.open{display:flex}
+.lbox{width:min(94vw,440px);max-height:88vh;overflow:auto;background:#0b0b0d;border:3px solid var(--ye);box-shadow:0 0 0 3px #000;padding:12px 12px 10px;position:relative}
+.lbox .lh{font-size:12px;letter-spacing:2px;color:var(--ye);margin:0 0 10px;font-weight:700}
+#lx{position:absolute;right:10px;top:6px;font-size:24px;color:#8a8a98;cursor:pointer}
+.lc{border:2px solid #2a2838;background:#14141c;margin:0 0 10px;cursor:pointer}
+.lc.on{border-color:var(--ye)}
+.lc canvas{width:100%;height:auto;display:block;image-rendering:pixelated;background:#000}
+.lc .lt2{padding:8px 10px;color:var(--wh);font-size:14px}
+.lc .lt2 em{font-style:normal;float:right;font-size:11px;color:#222;background:var(--ye);padding:1px 7px}
+.lc .lt2 small{display:block;color:#8c8c9a;font-size:11px;font-weight:400;margin-top:3px;line-height:1.4}
+.lnote{font-size:10px;color:#6e6e7c;line-height:1.5}
 </style>
 </head>
 <body>
@@ -99,7 +111,7 @@ code{color:var(--cy2)}
 <div id="top">
  <div class="row">
   <div class="pill" id="live"><i></i>CANLI <span id="hDate"></span> <b id="clock">--:--</b></div>
-  <div class="seg"><button id="bFit" title="Tüm harita">🗺</button><button id="bSound" title="Ses">🔇</button><button id="bNames" title="İsimler">Aa</button><button id="bFs" title="Tam ekran">⛶</button><button id="bMenu" title="Menü">☰</button></div>
+  <div class="seg"><button id="bLoc" title="Mekânlar">📍</button><button id="bFit" title="Tüm harita">🗺</button><button id="bSound" title="Ses">🔇</button><button id="bNames" title="İsimler">Aa</button><button id="bFs" title="Tam ekran">⛶</button><button id="bMenu" title="Menü">☰</button></div>
  </div>
  <div class="row">
   <div class="seg" id="spd"><button data-sp="0">⏸</button><button data-sp="1" class="on">1×</button><button data-sp="2">2×</button><button data-sp="5">5×</button><button data-sp="15">15×</button></div>
@@ -109,6 +121,7 @@ code{color:var(--cy2)}
 <div id="hint">Karaktere dokun · sürükle · iki parmakla yakınlaştır</div>
 <div class="card" id="card"></div>
 <div id="roster"></div>
+<div id="locs"><div class="lbox"><div class="lh">MEKÂNLAR</div><div id="lx">×</div><div id="llist"></div><div class="lnote">Sivas Meydanı: harita verisi © OpenStreetMap katkıda bulunanları (ODbL). Google Haritalar’a buradan erişilemediği için güncel OSM verisi kullanıldı. Bina içleri yok.</div></div></div>
 
 <div id="drawer">
  <div class="tabs"><div class="tab on" data-p="chat">Sohbet</div><div class="tab" data-p="story">Hikâye</div><div class="tab" data-p="bond">Bağlar</div><div class="tab" data-p="evt">Günlük</div><div class="tab" data-p="mk">+ Karakter</div><div class="tab" data-p="info">Rehber</div></div>
@@ -130,7 +143,7 @@ code{color:var(--cy2)}
    2) buildWorld() → masalar, eşyalar, koltuklar
    3) CAST     → başlangıç karakterleri (ya da menüden "+ Karakter")
    ═══════════════════════════════════════════════════════════════ */
-const T=24, MW=36, MH=24, K=T/16; // karo 24px; nesneler 16'lık ızgarada tasarlanıp K ile ölçeklenir
+const T=24, K=T/16; let MW=36, MH=24; // karo 24px; nesneler 16'lık ızgarada tasarlanıp K ile ölçeklenir
 
 /* ── Renk paleti (referans videodan çıkarıldı) ── */
 const C={
@@ -1404,6 +1417,7 @@ function timeOfDay(){
   return{a,col,sky:day?'#8ecbff':(h>=18.5&&h<21.5?'#f09a6a':'#1a2048'),sky2:day?'#d8efff':(h>=18.5&&h<21.5?'#f8c890':'#3a4488')};
 }
 function drawWorld(t){
+  if(CITY){cityDraw(t);return}
   const tod=timeOfDay();
   wg.drawImage(bg,0,0);
   const items=[];
@@ -1537,14 +1551,16 @@ function render(t){
       if(!vis){}else if(left>0||SPEED===0){const a=Math.min(1,Math.max(.1,left)*3);BQ.push({txt:c.bubble.text,kind:c.bubble.kind,ax:sp.x,ay:sp.y-off-(c.id===selId?14*dpr:0),a,id:c.id})}else c.bubble=null;
     }
   });
+  if(CITY)cityLabels();
   layoutBubbles();
 }
 let last=rt();
 function frame(){
   const t=rt(),dt=Math.min(.1,t-last);last=t;BLINK_T=t;
   const sdt=dt*SPEED;
-  if(sdt>0){const n=Math.max(1,Math.ceil(sdt/.05)),h=sdt/n;for(let i=0;i<n;i++){SIM+=h;runWorld(h);chars.forEach(c=>updateChar(c,h))}}
-  if(followId){const c=chars.find(c=>c.id===followId);if(c){cam.x+=(c.x-cam.x)*Math.min(1,dt*5);cam.y+=(c.y-14-cam.y)*Math.min(1,dt*5)}}
+  if(sdt>0){const n=Math.max(1,Math.ceil(sdt/.05)),h=sdt/n;for(let i=0;i<n;i++){SIM+=h;if(CITY)cityRun(h);else{runWorld(h);chars.forEach(c=>updateChar(c,h))}}}
+  if(followId){const c=chars.find(c=>c.id===followId);if(c&&c.x>-1){cam.x+=(c.x-cam.x)*Math.min(1,dt*5);cam.y+=(c.y-14-cam.y)*Math.min(1,dt*5)}}
+  if(camTo){const k=Math.min(1,dt*4);cam.x+=(camTo.x-cam.x)*k;cam.y+=(camTo.y-cam.y)*k;cam.z+=(camTo.z-cam.z)*k;if(Math.hypot(camTo.x-cam.x,camTo.y-cam.y)<1&&Math.abs(cam.z-camTo.z)<.02)camTo=null}
   clampCam();
   drawWorld(t);render(t);
   updateHud(t);
@@ -1559,7 +1575,7 @@ function updateHud(t){
   const d=gameDate(),hh=d.getHours(),s=(hh>=19||hh<6?'☾ ':'☀ ')+String(hh).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   if(s!==lastClock){lastClock=s;$('clock').textContent=s;$('hDate').textContent=DAYS[d.getDay()]+' '+d.getDate()+' '+MONS[d.getMonth()];
     $('nowSeg').style.display=Math.abs(d-Date.now())>90000?'flex':'none'}
-  if(t-cardT>.25){cardT=t;if(selId)updateCharCard();else if(roomSel)renderRoomCard(true)}
+  if(t-cardT>.25){cardT=t;if(CITY){if(selId)cityCardUpdate()}else if(selId)updateCharCard();else if(roomSel)renderRoomCard(true)}
   if(t-rosterT>.5){rosterT=t;chars.forEach(c=>{const el=$('rs'+c.id);if(el)el.textContent=statusOf(c);const ch=el&&el.closest('.chip');if(ch)ch.classList.toggle('on',c.id===selId)})}
   if(roomSel&&roomSel.cv){
     const r=roomSel.r,cv=roomSel.cv,g=cv.getContext('2d');
@@ -1572,6 +1588,7 @@ const bar=(id,n,col)=>`<div class="bar"><span>${n}</span><div><i id="${id}" styl
 const statusOf=c=>c.talk?c.talk.enc.vb[c.talk.role](c.talk.with):c.act?c.act.label||'—':'duruyor';
 function portrait(L,cv){const g=cv.getContext('2d');g.clearRect(0,0,26,24);g.fillStyle='#a9a9ab';g.fillRect(0,0,26,24);drawChar(g,L,'down','stand',0,13,38)}
 function buildRoster(){
+  if(CITY){cityRoster();return}
   const el=$('roster');
   el.innerHTML=chars.map(c=>`<button class="chip" data-id="${c.id}"><canvas width="26" height="24"></canvas><span style="color:${c.color}">${c.name}<small id="rs${c.id}">${statusOf(c)}</small></span></button>`).join('');
   el.querySelectorAll('.chip').forEach((b,i)=>{portrait(chars[i],b.querySelector('canvas'));b.onclick=()=>{const id=+b.dataset.id;if(cam.z<1.5)cam.z=Math.min(2.6,VW/(16*T));selectChar(id)}});
@@ -1657,7 +1674,7 @@ function tab(p){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle(
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>tab(t.dataset.p));
 $('bMenu').onclick=()=>$('drawer').classList.contains('open')?closeDrawer():openDrawer();
 $('dx').onclick=closeDrawer;
-$('bFit').onclick=()=>fitAll();
+$('bFit').onclick=()=>{camTo=null;fitAll()};$('bLoc').onclick=openLocs;$('lx').onclick=closeLocs;$('locs').onclick=e=>{if(e.target===$('locs'))closeLocs()};
 function markSpeed(){document.querySelectorAll('#spd button').forEach(b=>b.classList.toggle('on',+b.dataset.sp===SPEED))}
 document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{SPEED=+b.dataset.sp;markSpeed()});
 $('bNow').onclick=()=>{T0=Date.now()-SIM*1000;SPEED=1;markSpeed();lastClock=''};
@@ -1726,7 +1743,7 @@ function buildInfo(){
 const ptrs=new Map();let tap=null,pinch0=null;
 view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===1)tap={x:e.clientX,y:e.clientY,t:performance.now(),moved:0};else{tap=null;const[a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a.x-b.x,a.y-b.y),z:cam.z}}
-  $('hint').style.opacity=0;});
+  camTo=null;$('hint').style.opacity=0;});
 view.addEventListener('pointermove',e=>{
   const p=ptrs.get(e.pointerId);if(!p)return;
   const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
@@ -1741,6 +1758,7 @@ function endPtr(e){
 view.addEventListener('pointerup',endPtr);view.addEventListener('pointercancel',endPtr);
 view.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*.0012);cam.z=Math.max(minZoom(),Math.min(8,cam.z*f))},{passive:false});
 function onTap(cx,cy){
+  if(CITY){cityTap(cx,cy);return}
   const w=s2w(cx,cy);let best=null,bd=1e9;
   chars.forEach(c=>{const d=Math.hypot(c.x-w.x,(c.y-14)-w.y);if(d<bd){bd=d;best=c}});
   if(best&&bd<16){selectChar(best.id);return}
@@ -1749,6 +1767,845 @@ function onTap(cx,cy){
   if(r)selectRoom(r);else closeCard();
 }
 addEventListener('resize',()=>{resize();clampCam()});
+
+/* ═══════════ ŞEHİR MOTORU — gerçek harita verisinden mekânlar ═══════════
+   Sivas Meydanı: OpenStreetMap verisinden (bina izleri, yollar, park, havuz, ağaçlar) karo haritasına çevrildi.
+   Binaların içi yok; sokaklarda yayalar, arabalar, simitçiler, nöbetçiler, güvercinler yaşar. */
+const SIVAS={"w":90,"h":64,"grid":["prrpppppppppprrrrrrrrggggpprrrrpbbbbrrrrrrrrppppppppppppppppprrbbbbbrrrpbbpbbbbbbrrpbbpbbf","prrpppppppppppppprrrrrrrrprrrrrppbbbrrrrrrrrrrrrrrrrrrrrrrrrrrrrrbbbrrrppbbbbbpbbrrbbbbbbf","prrpppppppppppppppppprrrrrrrpprrpbbrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrppppprrpbbbbbf","prrppppbbbbppppppppppppprrrrrrrrrprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrbbf","prrppppbbbbbbbppppppppppppprrrrrrrrrrpprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","brrppbbbbbbbbbppppppppppppppprrrrrrrrggprrrrrqqqqqqfqqqqqqqqqqpprrrrrrrrrrrrrrrrrrrrrrrrrr","prrppbbbbbbbbbppppppppppppppprrrrrrrrggrrrrrqqqqqfffqqqqqqqqqqpprrrbbbbbbbbbbbrrrrrrrrrrrr","brrppbbbbbbbbbppppppppppppprrrrrpprrrrrrrrrrqqqqfqfqffffffffqqfrrrbbbbbbbbbbbbbbbrrpbbbbrr","brrppbbbbbbbbppppppppppppprrrrrrrrrrrrrrrrrqqqqfffqfffffffqfffrrrrbbbbbbbbbbbbbbbrrpbbbbbb","prrppbbbbbbbbppppppppppprrrrrrrrrrrrrrrrrrqqffffffqfffqqrrfqqrrrbbrbbbbbbbbbbbbbbrrpbbbbbr","brrpppbbbbbbbppppppppprrrrrrrrrrrrrrrrrrrrffqqqqffffffrrrrrrfrrbbbbrbbbbbbbbbbbbbrrpbbbbbr","prrpppbbbbbbbpppppppprrrrrrrrrrrrrrrrrrrrrqqqqqqffffrrrqqqrrrrrbbbbrrbrrrrrrrrrrrrrpbbbbbr","prrpppbbbbbbbpppppprrrrrrrrrfppppprrrrrrrfqqqqqqqffrrrqfffbbfrrpbbbrrrrrrbbbbbbbbrffbbbbbr","brrpppbbbbbbbppppprrrrrrrrpgfpppppprrrrrrfqqqqqqfrrrqfqqqbbbprrpppppprkrrbbbbbbbbrffffbbbr","brrpppbbbppppppprrrrrrrrppggfppppppprrrrrrrrrrrrrrqqqffqbbbffbbrppppppkrrbbbbbbbbrbbbffbbr","brrppppppppppprrrrrrrrpfggggfppppppprrrrrrrggrrqfqqqqqfqbbfpbbbbrpppbbbppbbbbbbbrrbbbffppr","brrpppppppppprrrrrrrrppfggggfppppppprrrrrfffqgqfqqqqqqffbfpbbbbbrrpbbbbppbbbbbbbrrbbbffbrr","brrpppppppprrrrrrrrpgggfgggffpppppppbrrrrqbbbbffqqqqqqffffbbbbbbbrrpbbbpppbbbbbbrrbbbffbrr","brrpppppprrrrrrrrppggggfgggfpppppppbbrrrrqbbbbbbbfqqqfrrrkbbbbpbbbrrbbbbbbbbbbbrrpbbffbbrr","prrppppprrrrrrrppppggggfgggfpppppppbbrrrrrbbbbbbbbbffrrkrkbbbbppbbrrrpbbbbbbbbbrrpbbffbbrr","brrppprrrrrrrrppppppppffggpfpppppppbbrrrrbbbbbbbbbbbfrrkrkbbbpppbbpbrbbbbbbbbbbrrbbbffbbrr","brrprrrrrrrrppppppppppfppppfpppppppbbrrrrrbbbbbbbbbbkrkrrkbbbbbbbbbbbrbbbbbbbbbrrpbbffbbrr","brrrrrrrrrppppppppppppfppppfpppppppbbprrrrrfbbbbbbbbkrkrbbbbbbbbbbbbbrrbbbbbbbbrrbbbffbbrr","rrrrrrrrrppppbppppppppfppppfpppppppbbprrrrrppfbbbbbfrrrrbbbbbbkbbbpbbbrrbbbbbbbrrpppffbrrr","rrrrrrrpppppppppppppppfgggpfppbbbppbbprrrrrrrrrpfffkrrrrrrrbkkkbbbpbbbrrrbbbbbrrpbbbffbrrb","rrrrrrrrrrrrrrrrrpppppfgggffpbbbbbbbbprrrrrrrrrrpqffrrrrrrrrkkkbbbbbbbbrrbbbbbrrbbbpffbrrb","rrrrpprrrrrrrrrrrrrrrrrrrgfppppbbbbbbprrrrrrrrrrrpprrrrkkkkkbbbbbbbbpbbbrrbbbbrrbbbbfffrrb","rrrpppppppppprrrrrrrrrrrrrrrrrrrpppbbprrrrqqqqrrrrrrrrkbbppbbbbbbpbbbbbbrrrbbbrrbbbbfffrrf","brrpbbbbbppbbrrpppppppppprrrrrrrrppppprrrqqqwqqrrrrrrrrbbbbbbbbbppbbbbpbbrrrbbrrbbbbbbbrrf","brrpbbbbbbbbbrrppppppppppffpppprrrrrrrrrrqqwwwqqrrrrrrrrrrbbbbbbppbbbbbbbbrrbbrrbbbbbbbrrb","rrppbbbbbbpbrrppppppppppffppppppprrrrrrrrqwwwwqqrrrrrrrrrrrrrrrrrrrrrrrrrbprrrrpppbbbbbrrb","rrpbbbbpppbbrrpppppppppffppppppprrrppprrrqqwwwqrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrbbbbbbbrrbb","rrpbbbpppbbbrrppppppppffppppppprrrpppprrrqqqqqqrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrbbbbbrrbp","rppbbbppbbbrrppppppppffppppppprrrpppprrrrrrqqqrrrrrrrrppbbbbrrrrrrrrrrrrrrrrrrrrrrrrrbrrbb","rpbbbbpbbbbrrpppppppffppppppprrrppppprrrrrrrrrrrrpppfppbbbbbbbbbbbbbbbbbbbbrrrrrrrrrrrrrbb","ppbbbbpbbbrrrppppppffppppppprrrgggggprrrrrrrrrrrrrrfpppbbbbbbbbbbbbbbbbbbbbbffrrrrrrrrrrrr","ppbbbbpbbbrrppppppffpppppprrrgggggggrrrpprrrrrppprrrrppbbbbbbbbbbbbbbbbbbbbbffppprrrrrrrrr","pbbbbpbbbbrrpppppffpppppprrrggggggggrrrrrrrrpppppprrrrrbbbbbpppppppppbppbbbbfpppppbbbrrrrr","pbbbbpbbbrrpppppfppppppprrrggggggggrrrrrrrrpppfffffprrrrrbbbbbpppppppppppbbffpppppppbbbbrr","pbbbpbbbbrrppppfppppppprrrgggbggggrrrrrrrrffffpppfpfpprrrrrrbbbbbpppppppbbbffppppbbbbbbbbb","bbbbpbbbbrrpppfppppppprrrggggbggggrrrrrrrppppppgpfgfbbbpprrrbbbbpbbbbbbpbbbfffffpbbbbbbbbb","bbbbpbbbrrpppfppppppprrrpggggggggrrrrrrrfpggggggfggfbbbbwwprrbbbbbbbbbbbbbffbfffffbbbbbbbb","bbbpbbbbrrpffppppppprrrpbbggggggrrrrrrrpfggggggffggfbbbbppprrbbbbbbbbbbbbbfpbbbffffffbbbbb","bbbpbbbbrrffppppppprrrpbbbbgggggrrrrrrpgfggggffffffffbbbpprrrbbbbbbbbbbbbffpbbbbbbffffffbb","bbbppbbprrfppppppprrrpbbbbbbgggrrrrrrrgpfggffggfggpffbbbpprrbbbbbbbbbbbbbfffffbbbbbbbfffff","bbppbbbrrpppppppprrrpbbbbbbbbgrrrrrrrffffffgggfpgggpfbbbpprrbbbbbbbbbbbbffbfffffpbbbbbbfff","bbppbbbrrpppppprrrrpbbbbbbbbbbrrrrrrpggffgggggfggggpfppppprrbbbbbbbbbbbbffbbbffffffpbbbbbb","bbbpbbbrrppppprrrppbbbbbbbbbbbrrrrrrgggfpggggffggggpffppprrrrrbbbbbbbbbbffbbbbbbbbbffpbbbb","bbbpbbbrrpppprrrgggpbbbbbbbbbrrrrrrpgggfgggggfgggggpffprrrrrrrrrbbbbbbbfbbffpbbpbbbbbfffpb","bbbpbbbrrpprrrrgggggpbbbbbbbrrrrrrpggggfffffffggggffpppprrrbbrrrrrrbbbbfbbbbfffbbbbbbbbbff","bbbppbbrrprrrpgggpppgpbbbbprrrrrrrpggfffggggfffffffgppppfrrbbbbbrrrrrrbfbbbbbbbfbbbbbbbbbb","bbbbbbbrrrrrggggpppppppbbpprrrrrrpppffpfggggfggggggppppprrbbbbbbbbbrrrrrbbbbbbbbbfbbbbbbbb","bbbbbbbrrrppggggpppppppppprrrrrrfggffgffgggffgggggpppppfrrbbbbbbbbbbbrrrrrrbbbbbbbbbfbbbbb","bbbrrrrrrpppppppppppppppprrrrrrrpffppgffffffgggpppppffffrrbbbbbbbbbbbbbbrrrrrbbbbbbbbbbfbb","rrrrrrrrrrppppppppppppppprrrrrrpffggpffpppffpppffffffpprrrbbbbbbbbbbbbbbbbrrrrrrbbbbbbbbbf","rrrppbbbrrpppppppppppppprrrrrrffggggfppfppfpffffpbbbfpprrbbbbbbbbbbbbbbbbbbbbrrrrrrbbbbbbb","bbbbbbbbbrrppppppppppppprrrrrrffffgffppfppfffbbbbbbbfpprrbbbbbbbbbbbbbbbbbbbrrrbrrrrrbbbbb","pbbpppbpprrrpbppppppppprrrrrrfpfffffpfpppppfpbbbbbbbfpprrbbbbbbbbbbbbbbbbbbbrrbbbbrrrrrrbb","pppppppbbprrpppppppppprrrrrrrggpfppppppppppppbbbbbbbbprrbbbbbbbbbbbbbbbbbbbrrrbbbbbbbrrrrr","ppppbbbbrrrrrppppppppprrrrrrpggffbbbbppppppppbbbbbbbbfrrbbbbbbbbbbbbbbbbbbrrrbbbbbbbbbbrrr","pppbbbrrrrprrrppppppprrrrrrfggffpbbbbpppppppppbbbbbbbfrrbbbbbbbbbbbbbbbbrrrrbbbbbbbbbbbbrr","bbbbrrrrrbbbrrpppppprrrrrrrpggffpbbbpppbbbppppbbbbbpfrrrfffffffpbbbbbbbrrrrrbbbbbbbbbbbbrr","bbbrrrrrrbbbbrrppppprrrrrrfggfgpbbbbpfbbbbppffppfffffrrbbpbbppfpbbbbbrrrrbbrrbbbbbbbbbbrrr","brrrrbbrrbbbbrrrppprrrrrrfpgffgggpbbpfbbbbpppffffpfpgrrbppppppfpbbbbrrrbbbbrrrbbbbbbbbrrrp"],"bid":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,0,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,2,2,2,2,-1,-1,-1,-1,3,3,-1,4,4,4,5,5,5,-1,-1,-1,6,6,-1,7,7,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,2,2,2,-1,-1,-1,-1,-1,3,4,4,4,4,-1,8,8,-1,-1,9,9,9,9,9,9,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,9,9,9,9,9,-1],[-1,-1,-1,-1,-1,-1,-1,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,9,9,-1],[-1,-1,-1,-1,-1,-1,-1,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[11,-1,-1,-1,-1,10,10,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,10,10,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,12,12,12,12,12,13,13,14,14,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[15,-1,-1,-1,-1,10,10,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,12,12,12,12,12,12,13,13,14,14,14,14,14,14,-1,-1,-1,16,16,16,17,-1,-1],[15,-1,-1,-1,-1,10,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,12,12,12,12,12,12,13,13,14,14,14,14,14,14,-1,-1,-1,16,16,17,17,17,17],[-1,-1,-1,-1,-1,10,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,18,-1,12,12,12,12,13,13,13,14,14,14,14,14,14,14,-1,-1,-1,16,16,17,17,17,-1],[19,-1,-1,-1,-1,-1,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,18,18,18,-1,12,12,12,12,13,13,14,14,14,14,14,14,14,-1,-1,-1,20,16,17,17,17,-1],[-1,-1,-1,-1,-1,-1,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,18,18,18,18,-1,-1,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,20,20,20,20,-1],[-1,-1,-1,-1,-1,-1,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21,21,-1,-1,-1,-1,18,18,18,-1,-1,-1,-1,-1,-1,22,22,22,22,22,22,22,22,-1,-1,-1,20,20,20,20,20,-1],[23,-1,-1,-1,-1,-1,10,10,10,10,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21,21,21,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,22,22,22,22,22,22,22,22,-1,-1,-1,-1,-1,20,20,20,-1],[23,-1,-1,-1,-1,-1,10,10,10,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21,21,21,-1,-1,24,24,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,25,22,22,22,22,22,22,22,-1,26,26,26,-1,-1,20,20,-1],[23,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21,21,-1,-1,24,24,24,24,-1,-1,-1,-1,27,27,27,-1,-1,25,25,25,25,25,25,25,-1,-1,26,26,26,-1,-1,-1,-1,-1],[23,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,21,-1,-1,24,24,24,24,24,-1,-1,-1,27,27,27,27,-1,-1,25,25,25,25,25,25,25,-1,-1,28,26,26,-1,-1,29,-1,-1],[23,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,-1,-1,-1,-1,-1,31,31,31,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,24,24,24,24,24,24,-1,-1,-1,27,27,27,-1,-1,-1,25,25,25,25,25,25,-1,-1,28,28,28,-1,-1,32,-1,-1],[33,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,-1,31,31,31,31,31,31,31,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,24,24,24,-1,24,24,24,-1,-1,27,27,27,34,34,34,25,25,25,25,25,-1,-1,-1,35,35,-1,-1,32,32,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,-1,31,31,31,31,31,31,31,31,31,-1,-1,-1,-1,-1,-1,-1,24,24,24,24,-1,-1,24,24,-1,-1,-1,-1,34,34,34,34,25,25,25,25,25,-1,-1,-1,35,35,-1,-1,32,32,-1,-1],[36,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,31,31,31,31,31,31,31,31,31,31,31,-1,-1,-1,-1,-1,-1,24,24,24,-1,-1,-1,24,24,-1,37,-1,34,34,34,38,38,39,39,39,39,39,-1,-1,40,40,40,-1,-1,41,41,-1,-1],[36,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,-1,31,31,31,31,31,31,31,31,31,31,-1,-1,-1,-1,-1,-1,24,24,24,24,24,24,24,24,37,37,37,-1,34,38,38,38,38,39,39,39,39,-1,-1,-1,40,40,-1,-1,42,42,-1,-1],[36,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,-1,-1,-1,31,31,31,31,31,31,31,31,-1,-1,-1,-1,24,24,24,24,24,24,24,24,24,24,37,37,37,-1,-1,38,38,43,38,39,44,44,44,-1,-1,45,45,45,-1,-1,42,42,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,46,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,30,30,-1,-1,-1,-1,-1,-1,-1,-1,-1,31,31,31,31,31,-1,-1,-1,-1,-1,24,24,24,24,24,24,-1,24,24,24,-1,37,47,47,-1,-1,43,43,38,44,44,44,44,-1,-1,-1,-1,-1,-1,-1,42,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,48,48,48,-1,-1,49,49,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,-1,-1,-1,24,24,24,-1,47,47,47,-1,-1,-1,50,50,44,44,44,-1,-1,-1,51,51,51,-1,-1,42,-1,-1,52],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,48,48,48,48,49,49,49,49,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,24,24,47,47,47,53,53,-1,-1,44,44,44,44,44,-1,-1,54,54,54,-1,-1,-1,42,-1,-1,52],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,48,48,49,49,49,49,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,24,24,24,24,24,24,47,47,-1,53,53,53,-1,-1,44,44,44,44,-1,-1,54,54,54,54,-1,-1,-1,-1,-1,52],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,49,49,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,55,55,-1,-1,56,24,24,24,24,24,-1,53,53,53,53,53,53,-1,-1,-1,57,57,44,-1,-1,58,58,54,54,-1,-1,-1,-1,-1,-1],[59,-1,-1,-1,60,60,60,61,61,-1,-1,62,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,55,55,55,56,56,56,56,56,56,-1,-1,53,53,53,53,-1,53,53,-1,-1,-1,57,57,-1,-1,58,58,54,54,63,63,63,-1,-1,-1],[59,-1,-1,-1,60,60,60,61,61,64,62,62,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,56,56,56,56,56,56,-1,-1,53,53,53,53,53,53,53,53,-1,-1,57,57,-1,-1,58,58,65,65,66,66,66,-1,-1,67],[-1,-1,-1,-1,60,60,60,61,61,64,-1,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,53,-1,-1,-1,-1,-1,-1,-1,-1,65,65,66,66,66,-1,-1,67],[-1,-1,-1,60,60,60,60,-1,-1,-1,62,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,68,68,68,65,65,65,65,-1,-1,67,67],[-1,-1,-1,60,60,60,-1,-1,-1,69,62,62,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,65,65,65,65,65,-1,-1,70,-1],[-1,-1,-1,71,71,60,-1,-1,69,69,69,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,73,73,73,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,65,-1,-1,70,70],[-1,-1,71,71,71,71,-1,74,74,74,69,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,72,72,73,73,73,75,75,75,75,76,76,77,77,77,78,78,78,78,78,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,70,70],[-1,-1,71,71,71,71,-1,74,74,74,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,72,72,72,73,73,75,75,75,75,76,76,77,77,77,78,78,78,78,78,78,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,79,71,71,71,-1,80,74,74,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,72,72,72,72,73,75,75,75,75,76,76,77,77,77,78,78,78,78,78,78,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,79,79,79,79,-1,80,80,80,80,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,72,72,72,81,-1,-1,-1,-1,-1,-1,-1,-1,-1,77,-1,-1,78,78,78,78,-1,-1,-1,-1,-1,-1,82,82,83,-1,-1,-1,-1,-1],[-1,79,79,79,79,-1,84,80,80,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,72,72,81,81,85,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,86,78,-1,-1,-1,-1,-1,-1,-1,-1,-1,83,83,83,87,-1,-1],[-1,88,88,79,-1,84,84,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,89,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,81,85,85,85,85,-1,-1,-1,-1,-1,-1,-1,86,86,86,-1,-1,-1,-1,-1,-1,90,90,91,83,83,87,87,92,92],[88,88,88,88,-1,84,84,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,89,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,-1,-1,-1,-1,-1,85,85,85,85,-1,94,94,94,94,94,94,-1,86,86,86,-1,-1,-1,-1,-1,-1,90,90,91,95,95,87,87,92,92],[96,88,88,88,-1,84,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,93,-1,-1,-1,-1,-1,97,85,85,94,94,94,94,94,94,94,94,86,86,-1,-1,98,-1,-1,-1,-1,-1,91,91,95,95,95,99,99,99],[96,96,96,-1,84,84,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,93,-1,-1,-1,-1,-1,97,97,97,97,94,94,94,94,94,94,94,94,94,-1,-1,98,98,98,-1,-1,-1,-1,-1,-1,95,95,99,99,99],[96,96,96,-1,84,84,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,-1,-1,-1,-1,-1,97,97,97,97,97,97,94,94,94,94,94,94,-1,-1,-1,98,98,98,98,98,98,-1,-1,-1,-1,-1,-1,99,99],[96,96,96,-1,-1,84,84,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,-1,-1,-1,-1,101,101,97,97,97,97,97,102,102,102,94,94,94,-1,-1,-1,-1,-1,98,98,98,98,98,98,98,-1,-1,-1,-1,-1],[96,96,-1,-1,103,103,103,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,93,93,93,-1,-1,-1,-1,101,101,101,101,97,97,97,102,102,102,102,102,-1,-1,104,-1,-1,-1,-1,-1,-1,98,98,98,98,98,98,-1,-1,-1],[105,105,-1,-1,103,103,103,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,101,101,101,101,101,101,106,102,102,102,102,102,-1,-1,104,107,107,-1,-1,-1,-1,-1,-1,-1,98,98,98,98,98,98],[105,105,105,-1,103,108,108,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,101,101,101,101,106,106,106,106,102,102,-1,-1,104,107,107,109,109,109,110,110,110,-1,-1,-1,98,98,98,98],[105,105,105,-1,108,108,108,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,101,101,106,106,106,106,106,-1,111,111,-1,-1,-1,112,112,-1,110,110,110,110,110,-1,-1,-1,-1,98],[105,105,105,-1,108,108,108,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,-1,-1,-1,-1,-1,-1,106,106,106,106,-1,111,111,114,114,-1,-1,-1,110,110,110,110,110,110,110,110,110,-1,-1],[105,105,105,-1,-1,115,115,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,113,113,113,-1,-1,-1,-1,-1,-1,106,-1,111,111,114,116,116,117,118,-1,110,110,110,110,110,110,110,110,110,110],[119,119,119,115,115,115,115,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,100,100,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,-1,-1,-1,-1,-1,111,111,120,120,117,117,118,121,121,-1,110,110,110,110,110,110,110,110],[119,119,119,119,115,115,115,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,113,122,-1,-1,-1,-1,-1,-1,120,120,123,123,121,121,121,121,124,-1,110,110,110,110,110],[119,119,119,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,113,122,122,125,125,-1,-1,-1,-1,-1,123,123,123,126,126,124,124,127,127,128,-1,110,110],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,122,122,125,125,129,129,130,-1,-1,-1,-1,-1,-1,126,126,124,124,127,127,128,128,128,-1],[-1,-1,-1,-1,-1,131,131,131,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,113,122,122,125,125,129,129,130,130,133,133,-1,-1,-1,-1,-1,-1,127,127,134,134,128,128,128],[135,135,135,136,136,131,131,131,131,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,132,132,132,132,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,113,129,122,125,125,129,130,130,133,133,-1,-1,-1,137,-1,-1,-1,-1,-1,134,134,134,128,128],[-1,135,135,-1,-1,-1,131,-1,-1,-1,-1,-1,-1,138,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,132,132,132,132,-1,-1,-1,-1,-1,113,113,113,113,113,113,113,113,113,129,129,129,129,129,129,130,130,133,133,-1,-1,139,137,140,140,-1,-1,-1,-1,-1,-1,128,128],[-1,-1,-1,-1,-1,-1,-1,141,141,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,132,132,132,132,132,-1,-1,-1,142,142,142,143,143,143,113,113,113,113,129,129,129,129,129,129,129,130,144,-1,-1,-1,137,137,140,140,145,145,145,-1,-1,-1,-1,-1],[-1,-1,-1,-1,141,141,141,141,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,146,146,146,146,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,132,132,132,132,132,-1,-1,-1,142,142,142,143,143,143,143,143,143,143,143,129,129,129,129,129,129,129,-1,-1,-1,147,137,137,140,145,145,145,148,148,148,-1,-1,-1],[-1,-1,-1,149,141,141,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,146,146,146,146,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,132,132,132,132,132,132,-1,-1,-1,142,142,142,143,143,143,143,143,143,143,129,129,129,129,129,129,-1,-1,-1,-1,147,147,147,140,140,150,150,150,148,148,151,151,-1,-1],[149,149,149,149,-1,-1,-1,-1,-1,152,152,152,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,146,146,146,-1,-1,-1,153,153,153,-1,-1,-1,-1,132,132,132,132,132,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,143,154,154,154,129,129,129,-1,-1,-1,-1,-1,147,147,147,147,150,150,150,150,148,155,155,156,-1,-1],[157,149,149,-1,-1,-1,-1,-1,-1,152,152,152,152,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,146,146,146,146,-1,-1,153,153,153,153,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,158,158,-1,159,159,-1,-1,-1,-1,154,154,154,154,154,-1,-1,-1,-1,160,160,-1,-1,147,147,147,147,150,150,150,155,155,155,-1,-1,-1],[157,-1,-1,-1,-1,161,161,-1,-1,152,152,152,152,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,146,146,-1,-1,153,153,153,153,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,158,-1,-1,-1,-1,-1,-1,-1,-1,154,154,154,154,-1,-1,-1,162,162,160,160,-1,-1,-1,147,147,163,164,164,150,165,165,-1,-1,-1,-1]],"blds":[{"name":"","kind":"misc","sp":"","x0":32,"y0":0,"x1":34,"y1":2,"n":7},{"name":"","kind":"misc","sp":"","x0":35,"y0":0,"x1":35,"y1":1,"n":2},{"name":"","kind":"misc","sp":"","x0":63,"y0":0,"x1":67,"y1":1,"n":8},{"name":"","kind":"res","sp":"","x0":72,"y0":0,"x1":73,"y1":1,"n":3},{"name":"","kind":"res","sp":"","x0":74,"y0":0,"x1":77,"y1":1,"n":7},{"name":"","kind":"res","sp":"","x0":78,"y0":0,"x1":80,"y1":0,"n":3},{"name":"","kind":"res","sp":"","x0":84,"y0":0,"x1":85,"y1":0,"n":2},{"name":"","kind":"res","sp":"","x0":87,"y0":0,"x1":88,"y1":0,"n":2},{"name":"","kind":"res","sp":"","x0":79,"y0":1,"x1":80,"y1":1,"n":2},{"name":"","kind":"misc","sp":"","x0":83,"y0":1,"x1":88,"y1":3,"n":13},{"name":"Sivas Merkez Camii","kind":"mosque","sp":"","x0":5,"y0":3,"x1":13,"y1":14,"n":85},{"name":"","kind":"misc","sp":"","x0":0,"y0":5,"x1":0,"y1":5,"n":1},{"name":"Şenyurt İş Hanı","kind":"shop","sp":"","x0":66,"y0":6,"x1":72,"y1":11,"n":29},{"name":"Kınaş Apartmanı","kind":"shop","sp":"","x0":71,"y0":6,"x1":74,"y1":10,"n":11},{"name":"Gül Apartmanı","kind":"misc","sp":"","x0":74,"y0":6,"x1":80,"y1":10,"n":29},{"name":"","kind":"res","sp":"","x0":0,"y0":7,"x1":0,"y1":8,"n":2},{"name":"","kind":"misc","sp":"","x0":84,"y0":7,"x1":86,"y1":10,"n":8},{"name":"","kind":"misc","sp":"","x0":86,"y0":7,"x1":89,"y1":10,"n":11},{"name":"Türk Kızılayı","kind":"public","sp":"","x0":63,"y0":9,"x1":66,"y1":12,"n":13},{"name":"","kind":"res","sp":"","x0":0,"y0":10,"x1":0,"y1":10,"n":1},{"name":"","kind":"misc","sp":"","x0":84,"y0":10,"x1":88,"y1":14,"n":16},{"name":"Çarşı Yanı Dükkanlar","kind":"shop","sp":"","x0":56,"y0":12,"x1":59,"y1":16,"n":11},{"name":"Zabıta Müdürlüğü","kind":"public","sp":"","x0":73,"y0":12,"x1":80,"y1":14,"n":23},{"name":"","kind":"res","sp":"","x0":0,"y0":13,"x1":0,"y1":17,"n":5},{"name":"Sivas Belediyesi","kind":"public","sp":"belediye","x0":56,"y0":14,"x1":65,"y1":27,"n":81},{"name":"Özer Pansiyon","kind":"shop","sp":"","x0":73,"y0":14,"x1":79,"y1":19,"n":31},{"name":"Sultan Otel","kind":"misc","sp":"","x0":82,"y0":14,"x1":84,"y1":16,"n":8},{"name":"Ali Ağa Camii","kind":"mosque","sp":"","x0":67,"y0":15,"x1":70,"y1":18,"n":13},{"name":"","kind":"misc","sp":"","x0":82,"y0":16,"x1":84,"y1":17,"n":4},{"name":"","kind":"misc","sp":"","x0":87,"y0":16,"x1":87,"y1":16,"n":1},{"name":"","kind":"misc","sp":"","x0":35,"y0":17,"x1":36,"y1":23,"n":13},{"name":"Sivas Valiliği Ana Hizmet Binası","kind":"public","sp":"valilik","x0":41,"y0":17,"x1":51,"y1":23,"n":54},{"name":"","kind":"misc","sp":"","x0":86,"y0":17,"x1":87,"y1":19,"n":5},{"name":"","kind":"res","sp":"","x0":0,"y0":18,"x1":0,"y1":18,"n":1},{"name":"İş Hanı","kind":"shop","sp":"","x0":69,"y0":18,"x1":73,"y1":21,"n":11},{"name":"","kind":"misc","sp":"","x0":82,"y0":18,"x1":83,"y1":19,"n":4},{"name":"","kind":"misc","sp":"","x0":0,"y0":20,"x1":0,"y1":22,"n":3},{"name":"Sivas Belediyesi Destek Hizmet Müdürlüğü","kind":"public","sp":"","x0":66,"y0":20,"x1":68,"y1":23,"n":8},{"name":"Lezzetçi","kind":"shop","sp":"","x0":71,"y0":20,"x1":74,"y1":23,"n":10},{"name":"Selçuk Apartmanı","kind":"shop","sp":"","x0":74,"y0":20,"x1":78,"y1":22,"n":10},{"name":"","kind":"misc","sp":"","x0":81,"y0":20,"x1":83,"y1":21,"n":5},{"name":"","kind":"misc","sp":"","x0":86,"y0":20,"x1":87,"y1":20,"n":2},{"name":"","kind":"misc","sp":"","x0":86,"y0":21,"x1":87,"y1":25,"n":7},{"name":"Nimet Et Lokantası","kind":"shop","sp":"","x0":72,"y0":22,"x1":73,"y1":23,"n":3},{"name":"Selçuk İş Hanı","kind":"shop","sp":"","x0":73,"y0":22,"x1":78,"y1":27,"n":20},{"name":"","kind":"misc","sp":"","x0":81,"y0":22,"x1":83,"y1":22,"n":3},{"name":"","kind":"res","sp":"","x0":13,"y0":23,"x1":13,"y1":23,"n":1},{"name":"Sivas Belediyesi Ek Bina","kind":"public","sp":"","x0":66,"y0":23,"x1":69,"y1":26,"n":10},{"name":"","kind":"misc","sp":"","x0":29,"y0":24,"x1":32,"y1":26,"n":9},{"name":"Tarihi Jandarma Binası","kind":"hist","sp":"jandarma","x0":33,"y0":24,"x1":36,"y1":27,"n":12},{"name":"Akın Pide","kind":"shop","sp":"","x0":73,"y0":24,"x1":74,"y1":24,"n":2},{"name":"","kind":"misc","sp":"","x0":81,"y0":24,"x1":83,"y1":24,"n":3},{"name":"","kind":"misc","sp":"","x0":89,"y0":24,"x1":89,"y1":26,"n":3},{"name":"PTT","kind":"misc","sp":"","x0":66,"y0":25,"x1":73,"y1":30,"n":26},{"name":"","kind":"misc","sp":"","x0":80,"y0":25,"x1":83,"y1":28,"n":11},{"name":"Süleyman Çanka Çarşısı","kind":"misc","sp":"","x0":55,"y0":27,"x1":57,"y1":28,"n":5},{"name":"Belediye Gelir Müdürlüğü","kind":"public","sp":"","x0":58,"y0":27,"x1":63,"y1":29,"n":13},{"name":"İş Hanı","kind":"shop","sp":"","x0":75,"y0":27,"x1":77,"y1":29,"n":6},{"name":"Bilim ve Kültür Merkezi","kind":"misc","sp":"","x0":80,"y0":27,"x1":81,"y1":29,"n":6},{"name":"","kind":"misc","sp":"","x0":0,"y0":28,"x1":0,"y1":29,"n":2},{"name":"","kind":"misc","sp":"","x0":3,"y0":28,"x1":6,"y1":33,"n":17},{"name":"","kind":"misc","sp":"","x0":7,"y0":28,"x1":8,"y1":30,"n":6},{"name":"","kind":"misc","sp":"","x0":10,"y0":28,"x1":12,"y1":32,"n":10},{"name":"","kind":"misc","sp":"","x0":84,"y0":28,"x1":86,"y1":28,"n":3},{"name":"","kind":"misc","sp":"","x0":9,"y0":29,"x1":9,"y1":30,"n":2},{"name":"Köşk Otel","kind":"misc","sp":"","x0":81,"y0":29,"x1":85,"y1":33,"n":14},{"name":"","kind":"misc","sp":"","x0":84,"y0":29,"x1":86,"y1":30,"n":6},{"name":"","kind":"misc","sp":"","x0":88,"y0":29,"x1":89,"y1":31,"n":4},{"name":"","kind":"misc","sp":"","x0":79,"y0":31,"x1":81,"y1":31,"n":3},{"name":"","kind":"misc","sp":"","x0":8,"y0":32,"x1":10,"y1":34,"n":5},{"name":"","kind":"misc","sp":"","x0":88,"y0":32,"x1":89,"y1":34,"n":5},{"name":"","kind":"misc","sp":"","x0":2,"y0":33,"x1":5,"y1":36,"n":13},{"name":"Meydan İş Merkezi","kind":"shop","sp":"","x0":55,"y0":33,"x1":59,"y1":38,"n":19},{"name":"Aynalı Çarşı","kind":"shop","sp":"","x0":57,"y0":33,"x1":60,"y1":36,"n":9},{"name":"","kind":"misc","sp":"","x0":7,"y0":34,"x1":9,"y1":36,"n":8},{"name":"Millet İş Hanı","kind":"shop","sp":"","x0":61,"y0":34,"x1":64,"y1":36,"n":12},{"name":"","kind":"shop","sp":"","x0":65,"y0":34,"x1":66,"y1":36,"n":6},{"name":"Taç Sitesi","kind":"shop","sp":"","x0":67,"y0":34,"x1":69,"y1":37,"n":10},{"name":"Sivas Belediyesi Akıllı Şehir Müdürlüğü","kind":"public","sp":"","x0":70,"y0":34,"x1":75,"y1":38,"n":22},{"name":"","kind":"misc","sp":"","x0":1,"y0":36,"x1":4,"y1":39,"n":10},{"name":"","kind":"misc","sp":"","x0":6,"y0":36,"x1":9,"y1":38,"n":7},{"name":"FLO","kind":"shop","sp":"","x0":59,"y0":37,"x1":60,"y1":39,"n":4},{"name":"","kind":"misc","sp":"","x0":82,"y0":37,"x1":83,"y1":37,"n":2},{"name":"","kind":"misc","sp":"","x0":84,"y0":37,"x1":86,"y1":39,"n":6},{"name":"","kind":"misc","sp":"","x0":4,"y0":38,"x1":8,"y1":44,"n":22},{"name":"Taç Sitesi","kind":"shop","sp":"","x0":60,"y0":38,"x1":64,"y1":41,"n":11},{"name":"Türkiye İş Bankası","kind":"misc","sp":"","x0":72,"y0":38,"x1":74,"y1":41,"n":9},{"name":"","kind":"misc","sp":"","x0":86,"y0":38,"x1":87,"y1":40,"n":5},{"name":"","kind":"misc","sp":"","x0":0,"y0":39,"x1":3,"y1":41,"n":9},{"name":"","kind":"misc","sp":"","x0":29,"y0":39,"x1":29,"y1":40,"n":2},{"name":"","kind":"misc","sp":"","x0":81,"y0":39,"x1":82,"y1":40,"n":4},{"name":"","kind":"misc","sp":"","x0":82,"y0":39,"x1":83,"y1":41,"n":4},{"name":"","kind":"misc","sp":"","x0":88,"y0":39,"x1":89,"y1":40,"n":4},{"name":"Albatros Fırın ve Pasta","kind":"shop","sp":"albatros","x0":52,"y0":40,"x1":55,"y1":45,"n":20},{"name":"Ziraat Bankası","kind":"misc","sp":"","x0":64,"y0":40,"x1":73,"y1":44,"n":32},{"name":"","kind":"misc","sp":"","x0":84,"y0":40,"x1":86,"y1":42,"n":7},{"name":"","kind":"misc","sp":"","x0":0,"y0":41,"x1":2,"y1":45,"n":12},{"name":"Kavukçu İş Hanı","kind":"shop","sp":"","x0":61,"y0":41,"x1":66,"y1":45,"n":19},{"name":"","kind":"misc","sp":"","x0":76,"y0":41,"x1":89,"y1":48,"n":34},{"name":"","kind":"misc","sp":"","x0":87,"y0":41,"x1":89,"y1":43,"n":8},{"name":"Kongre Müzesi","kind":"hist","sp":"kongre","x0":19,"y0":42,"x1":29,"y1":51,"n":63},{"name":"Sağlık Sitesi","kind":"shop","sp":"","x0":60,"y0":44,"x1":65,"y1":48,"n":18},{"name":"Sefa İş Merkezi","kind":"shop","sp":"","x0":67,"y0":44,"x1":71,"y1":47,"n":15},{"name":"","kind":"misc","sp":"","x0":4,"y0":45,"x1":6,"y1":47,"n":7},{"name":"","kind":"misc","sp":"","x0":74,"y0":45,"x1":74,"y1":47,"n":3},{"name":"","kind":"misc","sp":"","x0":0,"y0":46,"x1":2,"y1":50,"n":14},{"name":"Yedi İklim KPSS Kursu","kind":"shop","sp":"","x0":66,"y0":46,"x1":70,"y1":50,"n":15},{"name":"","kind":"misc","sp":"","x0":75,"y0":46,"x1":76,"y1":47,"n":4},{"name":"","kind":"misc","sp":"","x0":4,"y0":47,"x1":6,"y1":49,"n":8},{"name":"","kind":"misc","sp":"","x0":77,"y0":47,"x1":79,"y1":47,"n":3},{"name":"Ethem Tarıkahya İş Merkezi","kind":"misc","sp":"","x0":79,"y0":47,"x1":89,"y1":53,"n":42},{"name":"Süleyman Deveci İş Merkezi","kind":"shop","sp":"","x0":72,"y0":48,"x1":73,"y1":51,"n":8},{"name":"","kind":"misc","sp":"","x0":77,"y0":48,"x1":78,"y1":48,"n":2},{"name":"Arı Sitesi","kind":"shop","sp":"","x0":57,"y0":49,"x1":67,"y1":58,"n":78},{"name":"Semih İş Merkezi","kind":"shop","sp":"","x0":74,"y0":49,"x1":75,"y1":50,"n":3},{"name":"","kind":"misc","sp":"","x0":3,"y0":50,"x1":6,"y1":52,"n":9},{"name":"Acaroğlu Çayır Apartmanı","kind":"shop","sp":"","x0":75,"y0":50,"x1":76,"y1":50,"n":2},{"name":"Hanımeli","kind":"shop","sp":"","x0":76,"y0":50,"x1":77,"y1":51,"n":3},{"name":"İş Merkezi","kind":"shop","sp":"","x0":78,"y0":50,"x1":78,"y1":51,"n":2},{"name":"","kind":"misc","sp":"","x0":0,"y0":51,"x1":3,"y1":53,"n":10},{"name":"Dumlupınar Apartmanı","kind":"shop","sp":"","x0":74,"y0":51,"x1":76,"y1":52,"n":4},{"name":"Garanti Bankası","kind":"shop","sp":"","x0":79,"y0":51,"x1":82,"y1":52,"n":6},{"name":"Zeki Kütük Tekstil","kind":"shop","sp":"","x0":67,"y0":52,"x1":69,"y1":56,"n":8},{"name":"Güvenal Apartmanı","kind":"shop","sp":"","x0":77,"y0":52,"x1":79,"y1":53,"n":5},{"name":"Dükkan","kind":"shop","sp":"","x0":82,"y0":52,"x1":83,"y1":54,"n":5},{"name":"Sümer AVM","kind":"shop","sp":"","x0":69,"y0":53,"x1":71,"y1":56,"n":8},{"name":"Ünal İş Merkezi","kind":"shop","sp":"","x0":80,"y0":53,"x1":81,"y1":54,"n":4},{"name":"Dükkan","kind":"shop","sp":"","x0":83,"y0":53,"x1":85,"y1":55,"n":6},{"name":"Uğur İş Merkezi","kind":"shop","sp":"","x0":86,"y0":53,"x1":89,"y1":57,"n":11},{"name":"Sirer Pasajı","kind":"shop","sp":"","x0":66,"y0":54,"x1":73,"y1":61,"n":35},{"name":"Eyyüp Kütükde İş Hanı","kind":"shop","sp":"","x0":72,"y0":54,"x1":74,"y1":58,"n":8},{"name":"","kind":"res","sp":"","x0":5,"y0":55,"x1":8,"y1":57,"n":8},{"name":"Buruciye Medresesi","kind":"hist","sp":"","x0":45,"y0":55,"x1":52,"y1":61,"n":45},{"name":"İş Merkezi","kind":"shop","sp":"","x0":74,"y0":55,"x1":76,"y1":57,"n":6},{"name":"My Mila Giyim","kind":"shop","sp":"","x0":85,"y0":55,"x1":87,"y1":56,"n":5},{"name":"","kind":"misc","sp":"","x0":0,"y0":56,"x1":2,"y1":57,"n":5},{"name":"","kind":"res","sp":"","x0":3,"y0":56,"x1":4,"y1":56,"n":2},{"name":"Tecer Apartmanı","kind":"res","sp":"","x0":78,"y0":56,"x1":79,"y1":59,"n":6},{"name":"","kind":"misc","sp":"","x0":13,"y0":57,"x1":13,"y1":57,"n":1},{"name":"Gülce Giyim","kind":"shop","sp":"","x0":78,"y0":57,"x1":78,"y1":57,"n":1},{"name":"Buyruk Apartmanı","kind":"res","sp":"","x0":79,"y0":57,"x1":81,"y1":60,"n":7},{"name":"","kind":"res","sp":"","x0":4,"y0":58,"x1":8,"y1":60,"n":8},{"name":"S. Hiçyılmaz Apartmanı","kind":"shop","sp":"","x0":56,"y0":58,"x1":58,"y1":60,"n":9},{"name":"Tarkunlar Apartmanı","kind":"res","sp":"","x0":59,"y0":58,"x1":66,"y1":61,"n":19},{"name":"Bizim Okey Salonu","kind":"shop","sp":"","x0":74,"y0":58,"x1":74,"y1":58,"n":1},{"name":"Yurt Apartmanı","kind":"shop","sp":"","x0":81,"y0":58,"x1":84,"y1":59,"n":6},{"name":"Tarihi Kale Cami","kind":"mosque","sp":"","x0":32,"y0":59,"x1":36,"y1":63,"n":17},{"name":"Kaya Apartmanı","kind":"res","sp":"","x0":76,"y0":59,"x1":80,"y1":63,"n":14},{"name":"Keçeci Apartmanı","kind":"shop","sp":"","x0":84,"y0":59,"x1":86,"y1":61,"n":6},{"name":"","kind":"res","sp":"","x0":0,"y0":60,"x1":3,"y1":62,"n":7},{"name":"Nokta AVM","kind":"shop","sp":"","x0":80,"y0":60,"x1":83,"y1":63,"n":11},{"name":"Dükkan","kind":"shop","sp":"","x0":86,"y0":60,"x1":87,"y1":60,"n":2},{"name":"","kind":"res","sp":"","x0":9,"y0":61,"x1":12,"y1":63,"n":11},{"name":"Tarihî Kale Hamamı","kind":"hist","sp":"","x0":38,"y0":61,"x1":41,"y1":63,"n":11},{"name":"İş Merkezi","kind":"shop","sp":"","x0":64,"y0":61,"x1":68,"y1":63,"n":12},{"name":"Tıpta Uzmanlık Sınavı Eğitim Merkezi","kind":"shop","sp":"","x0":84,"y0":61,"x1":86,"y1":62,"n":5},{"name":"Keşçi Apartmanı","kind":"shop","sp":"","x0":87,"y0":61,"x1":87,"y1":61,"n":1},{"name":"","kind":"res","sp":"","x0":0,"y0":62,"x1":0,"y1":63,"n":2},{"name":"","kind":"misc","sp":"","x0":55,"y0":62,"x1":56,"y1":63,"n":3},{"name":"","kind":"misc","sp":"","x0":58,"y0":62,"x1":59,"y1":62,"n":2},{"name":"","kind":"misc","sp":"","x0":73,"y0":62,"x1":74,"y1":63,"n":4},{"name":"","kind":"res","sp":"","x0":5,"y0":63,"x1":6,"y1":63,"n":2},{"name":"","kind":"misc","sp":"","x0":71,"y0":63,"x1":72,"y1":63,"n":2},{"name":"Küngüz Apartmanı","kind":"res","sp":"","x0":80,"y0":63,"x1":80,"y1":63,"n":1},{"name":"Can Apartmanı","kind":"shop","sp":"","x0":81,"y0":63,"x1":82,"y1":63,"n":2},{"name":"Apartman","kind":"res","sp":"","x0":84,"y0":63,"x1":85,"y1":63,"n":2}],"trees":[[47.11,38.5],[25.32,36.76],[33.49,40.11],[32.58,37.93],[34.25,36.38],[34.7,38.16],[32.27,35.95],[30.91,36.93],[29.27,38.62],[27.47,39.8],[26.51,41.36],[27.96,43.0],[30.16,44.94],[45.39,51.81],[30.74,62.89],[27.13,63.54],[28.94,60.52],[30.11,62.51],[30.05,62.88],[33.95,53.1],[34.25,54.81],[34.26,55.44],[45.29,42.45],[50.56,42.1],[41.82,44.76],[47.93,46.15],[46.18,49.76],[43.74,50.92],[36.87,49.5],[40.2,51.84],[41.35,51.75],[42.24,51.99],[68.1,23.6],[67.25,23.89],[65.64,24.87],[66.25,24.9],[65.93,26.94],[50.41,5.43],[48.7,5.41],[46.64,5.71],[45.0,6.68],[42.71,9.36],[45.53,16.45],[45.21,16.14],[43.23,15.47],[51.74,18.59],[49.69,16.58],[49.41,16.92],[50.14,17.11],[50.29,15.3],[50.56,14.54],[51.55,14.04],[51.61,15.21],[52.01,15.42],[51.63,16.06],[51.14,18.37],[52.38,17.8],[53.09,17.17],[53.2,17.7],[55.84,13.19],[56.74,14.02],[56.88,13.69],[52.64,6.56],[53.66,7.57],[54.08,7.61],[53.32,7.27],[52.95,6.82],[53.12,5.97],[53.42,5.78],[53.88,6.03],[54.25,5.81],[54.8,5.88],[55.26,6.03],[55.79,6.13],[56.55,6.36],[56.87,6.49],[58.68,6.38],[58.48,6.82],[59.26,6.35],[59.97,6.36],[60.56,6.74],[59.53,9.05],[59.92,7.26]],"stops":[[46.09,35.02,"Hükümet Meydanı"],[39.43,39.5,"Meydan"],[58.36,2.27,"Eski Adliye Arkası"],[37.67,25.99,"Jandarma Binası Önü "],[58.26,5.35,"Eski Adliye Arkası Dönüş"],[26.28,12.37,"Saraybosna Amirlik Önü Hareket"],[56.74,2.15,"Adliye Arkası"],[8.26,24.28,"Saraybosna Şehitler Parkı Dönüş"],[55.79,4.88,"Eski Adliye Arkası Gidiş"],[25.28,10.58,"Saraybosna"],[55.18,2.03,"Eski Adliye Arkası Son Durak"],[39.56,39.63,"Meydan"]],"cross":[[54.69,30.13],[54.76,31.7],[37.49,37.15],[40.23,38.8],[50.66,36.52]],"nodes":[{"n":"Sivas","x":36.06,"y":33.25,"k":""},{"n":"Albatros Fırın ve Pasta","x":54.34,"y":45.84,"k":"cafe"},{"n":"Tek Ağaç","x":47.11,"y":38.5,"k":""},{"n":"Türkiye Finans","x":76.64,"y":55.13,"k":"bank"},{"n":"Denizbank","x":13.12,"y":63.06,"k":"bank"},{"n":"Demirel","x":89.01,"y":4.03,"k":""},{"n":"Ikizler","x":87.93,"y":3.94,"k":"hairdresser"},{"n":"Papatya Kuruyemis","x":87.01,"y":3.86,"k":"yes"},{"n":"Kral Cig Köfte","x":86.13,"y":3.74,"k":"restaurant"},{"n":"Erarslanlar Hali","x":85.34,"y":3.65,"k":"carpet"},{"n":"Kuruyemisci Nusret","x":84.25,"y":3.4,"k":"convenience"},{"n":"Emine Baci Cafe","x":8.38,"y":40.98,"k":"cafe"},{"n":"Gulen pizza","x":1.97,"y":53.52,"k":"restaurant"},{"n":"Halkbank","x":87.6,"y":34.93,"k":"bank"},{"n":"Yildis Sahaf","x":70.05,"y":23.78,"k":"library"},{"n":"Edessa Lachmacum","x":81.8,"y":20.69,"k":"restaurant"},{"n":"Noterligig","x":82.46,"y":22.76,"k":"yes"},{"n":"Döner","x":80.8,"y":26.03,"k":"restaurant"},{"n":"türk telecom","x":80.86,"y":33.05,"k":""},{"n":"Mini Market","x":85.38,"y":7.56,"k":"convenience"},{"n":"Doğuş Gayrimenkul","x":80.8,"y":2.96,"k":""},{"n":"Altin Mokas","x":79.76,"y":2.96,"k":"hairdresser"},{"n":"Antepli Baklava","x":78.13,"y":2.58,"k":"bakery"},{"n":"Sönmez Emlak","x":77.34,"y":2.38,"k":""},{"n":"Odak Fotokopi and Kirtasiye","x":76.59,"y":2.58,"k":"yes"},{"n":"Cözüm Bilgisayar","x":75.67,"y":2.21,"k":"yes"},{"n":"Karaca","x":75.0,"y":2.0,"k":"yes"},{"n":"Özlem Spor","x":74.25,"y":2.08,"k":"yes"},{"n":"Özlem Kitap-Kirtasiye","x":73.58,"y":2.08,"k":"yes"},{"n":"Bulut Büfe","x":73.0,"y":1.92,"k":"yes"},{"n":"Hakan Color","x":72.21,"y":1.12,"k":"yes"},{"n":"Force rent a car","x":67.7,"y":1.46,"k":"car_rental"},{"n":"Uluslararsi","x":67.03,"y":1.71,"k":"florist"},{"n":"Star tur","x":66.19,"y":1.75,"k":"yes"},{"n":"Eylül Medikal","x":65.36,"y":1.75,"k":"medical_supply"},{"n":"Sivas Fotografcilik","x":64.52,"y":1.67,"k":""},{"n":"Papatya Cicikecilik","x":63.69,"y":1.54,"k":"florist"},{"n":"Turkcell","x":62.52,"y":1.25,"k":"mobile_phone"},{"n":"Eskikale","x":70.19,"y":60.51,"k":""},{"n":"Hükümet Meydanı","x":46.09,"y":35.02,"k":""},{"n":"Meydan","x":39.43,"y":39.5,"k":""},{"n":"Mor Cafe","x":59.24,"y":34.02,"k":"cafe"},{"n":"Bi' Cezve","x":87.49,"y":50.36,"k":"cafe"},{"n":"Güneş Sigorta","x":63.28,"y":17.0,"k":""},{"n":"Yıldız-Doğan İnşaat","x":88.71,"y":30.64,"k":""},{"n":"ETS Tur","x":57.76,"y":35.06,"k":"travel_agency"},{"n":"Sivas 2. Noterliği","x":62.27,"y":51.61,"k":""},{"n":"Kosk","x":79.97,"y":49.63,"k":"hotel"},{"n":"LG Brand Shop","x":76.58,"y":41.19,"k":"electronics"},{"n":"Durum sivas merkez","x":73.19,"y":28.25,"k":"bakery"},{"n":"Abdullah Behcet Töreyin Hayratı","x":35.37,"y":63.7,"k":"drinking_water"},{"n":"Ceren Eczanesi","x":79.46,"y":47.22,"k":"pharmacy"},{"n":"Lokman Eczanesi","x":70.87,"y":47.04,"k":"pharmacy"},{"n":"Sıhhat Eczanesi","x":0.65,"y":16.28,"k":"pharmacy"},{"n":"Tuğut Eczanesi","x":79.71,"y":42.07,"k":"pharmacy"},{"n":"Bulvar Eczanesi","x":59.35,"y":29.3,"k":"pharmacy"},{"n":"Şenyurt Eczanesi","x":66.8,"y":7.78,"k":"pharmacy"},{"n":"Güneş Eczanesi","x":34.03,"y":2.86,"k":"pharmacy"},{"n":"Eğitim Sen Sivas Şubesi","x":85.92,"y":30.13,"k":""},{"n":"Esra Eczanesi","x":89.04,"y":8.3,"k":"pharmacy"},{"n":"Eski Adliye Arkası","x":58.36,"y":2.27,"k":""},{"n":"Jandarma Binası Önü ","x":37.67,"y":25.99,"k":""},{"n":"Eski Adliye Arkası Dönüş","x":58.26,"y":5.35,"k":""},{"n":"Saraybosna Amirlik Önü Hareket","x":26.28,"y":12.37,"k":""},{"n":"Adliye Arkası","x":56.74,"y":2.15,"k":""},{"n":"Saraybosna Şehitler Parkı Dönüş","x":8.26,"y":24.28,"k":""},{"n":"Eski Adliye Arkası Gidiş","x":55.79,"y":4.88,"k":""},{"n":"Saraybosna","x":25.28,"y":10.58,"k":""},{"n":"Eski Adliye Arkası Son Durak","x":55.18,"y":2.03,"k":""},{"n":"Sivas Kongresi ve Atatürk Anıtı","x":28.76,"y":39.76,"k":"memorial"},{"n":"Sivas Belediyesi Kapalı Otoparkı","x":45.14,"y":14.83,"k":"parking"},{"n":"Sivasspor Otoparkı","x":55.68,"y":48.75,"k":"parking"},{"n":"Eray Kebap Salonu","x":80.16,"y":47.72,"k":"restaurant"},{"n":"Kentkart Ödeme Merkezi","x":48.66,"y":53.4,"k":"bank"},{"n":"Hanımeli Çarşısı","x":54.36,"y":52.62,"k":"craft"},{"n":"Bay/Bayan WC","x":50.62,"y":53.14,"k":"toilets"},{"n":"Passolig","x":51.36,"y":53.01,"k":"lottery"},{"n":"Ziraat Bankası ATM","x":55.84,"y":50.83,"k":"atm"},{"n":"Vakıfbank ATM","x":55.99,"y":51.47,"k":"atm"},{"n":"Mehmetpaşa Mahalle Muhtarlığı","x":4.15,"y":12.41,"k":""},{"n":"Gözde Optik","x":56.02,"y":37.57,"k":"optician"},{"n":"Foto Nuri","x":56.81,"y":38.41,"k":"photo"},{"n":"Çay Bahçesi","x":49.53,"y":58.45,"k":"cafe"},{"n":"Arı Sitesi","x":58.59,"y":48.97,"k":""},{"n":"Meydan","x":39.56,"y":39.63,"k":""},{"n":"Nehir Optik","x":68.27,"y":34.06,"k":"optician"},{"n":"Gratis","x":62.47,"y":33.7,"k":"cosmetics"},{"n":"Buğra Döviz","x":58.23,"y":33.63,"k":"bureau_de_change"},{"n":"Meydan Büfe","x":57.7,"y":38.89,"k":"convenience"},{"n":"Köşe Döner","x":75.36,"y":35.31,"k":"restaurant"},{"n":"Türk Telekom","x":74.59,"y":35.28,"k":"mobile_phone"},{"n":"Meşhur Sivas Köftecisi","x":68.72,"y":34.82,"k":"restaurant"},{"n":"Halktan","x":61.1,"y":43.44,"k":"wholesale"},{"n":"Havva Giyim","x":77.59,"y":58.37,"k":"clothes"},{"n":"Görgen Giyim","x":72.29,"y":50.94,"k":"clothes"}],"roads":[{"p":[[59.26,40.47],[59.59,41.28],[59.71,42.36],[59.59,43.26],[58.56,46.86],[58.24,47.9],[57.63,50.54],[57.6,50.66],[56.8,53.62],[54.51,61.34],[54.3,62.21],[53.27,66.5],[52.25,70.56],[51.58,73.14],[50.5,78.42],[49.81,81.32]],"t":"residential","n":"Osman Paşa Caddesi"},{"p":[[58.56,46.86],[58.63,47.08],[58.73,47.26],[58.98,47.48],[59.34,47.63],[70.83,52.05],[78.24,54.89],[90.19,59.48],[91.65,60.04],[93.17,60.63],[102.39,64.17],[105.25,65.27]],"t":"residential","n":"Sirer Caddesi"},{"p":[[39.56,32.26],[37.62,36.87],[37.49,37.15],[36.87,38.52],[29.41,49.86],[18.19,68.05],[16.47,70.9],[12.29,77.85],[0.28,97.77],[-0.4,98.87],[-6.44,109.69],[-15.33,125.16],[-15.79,125.93],[-20.64,133.9],[-23.84,139.15],[-28.71,147.05],[-41.54,168.19],[-49.75,181.28],[-53.6,187.15],[-59.62,197.17],[-68.11,211.38],[-72.64,218.84],[-74.41,220.74],[-75.17,221.46],[-75.97,222.51],[-76.61,223.2],[-77.38,223.93]],"t":"primary","n":"İnönü Bulvarı"},{"p":[[40.73,-41.8],[44.59,-34.33],[45.87,-29.74],[48.95,-17.64],[49.39,-15.96],[49.29,-6.18]],"t":"residential","n":"11-8. Sokak"},{"p":[[60.61,2.43],[62.36,-0.74],[63.85,-3.95],[65.06,-8.96],[64.29,-21.29]],"t":"residential","n":"Pekmez Sokak"},{"p":[[62.36,-0.74],[56.62,-1.94],[49.22,-2.98],[38.69,-4.88]],"t":"residential","n":"11-3. Sokak"},{"p":[[65.06,-8.96],[68.98,-8.75],[72.84,-6.61]],"t":"residential","n":"11-1. Sokak"},{"p":[[115.55,9.89],[116.3,11.85],[117.63,15.79],[117.72,18.0],[117.63,20.51],[116.82,23.69],[116.22,26.31],[113.71,34.56],[113.13,35.68],[110.01,42.97]],"t":"residential","n":"Nalbantlarbaşı Caddesi"},{"p":[[109.98,-2.93],[121.24,-10.71],[122.37,-27.78]],"t":"residential","n":"12-8. Sokak"},{"p":[[177.04,-35.89],[170.08,-34.96],[168.5,-33.67],[166.61,-31.7],[162.8,-27.01],[158.54,-20.73],[151.39,-15.69],[149.51,-14.25],[138.35,-6.27],[133.18,-4.22],[130.46,-2.12],[127.74,1.79]],"t":"residential","n":"Çarşıbaşı Caddesi"},{"p":[[77.94,33.11],[81.33,12.74],[81.5,11.83],[82.76,5.72]],"t":"residential","n":"Eski Belediye Sokak"},{"p":[[127.74,1.79],[118.89,0.92],[117.29,1.14],[112.91,3.08]],"t":"residential","n":"12-5. Sokak"},{"p":[[117.63,20.51],[107.84,19.1],[99.51,17.89],[89.5,16.45]],"t":"residential","n":"Ziyabey Sokak"},{"p":[[90.8,6.65],[89.5,16.45],[87.95,27.37],[86.98,35.71]],"t":"residential","n":"Afyon Sokak"},{"p":[[153.14,5.39],[149.27,6.25],[138.03,8.76],[131.46,11.31],[127.23,13.5],[125.49,15.04]],"t":"residential","n":"Vaiz Ahmet Efendi Sokak"},{"p":[[61.54,12.16],[61.93,13.31],[68.53,20.96],[69.25,21.9],[77.94,33.11]],"t":"residential","n":"Aliağa Camii Sokak"},{"p":[[99.51,6.71],[98.38,2.42],[95.39,-0.84],[90.9,-4.2],[89.13,-5.68]],"t":"residential","n":""},{"p":[[117.63,20.51],[123.95,22.46],[131.72,27.17],[133.37,28.16],[139.49,34.15],[141.37,32.77]],"t":"residential","n":"12-3. Sokak"},{"p":[[113.71,34.56],[115.98,30.62],[117.32,28.3],[119.17,25.09],[119.81,24.41],[120.35,24.21],[121.17,24.6],[130.06,30.52],[130.78,30.95],[132.97,33.0]],"t":"residential","n":"Garipler Sokak"},{"p":[[82.0,4.2],[82.21,-0.25],[89.13,-5.68],[101.95,-14.92]],"t":"residential","n":"İmam Hatip Sokak"},{"p":[[125.48,-27.62],[128.45,-20.18],[129.16,-16.53],[129.43,-12.73],[129.11,-7.35],[130.46,-2.12]],"t":"residential","n":"12-6. Sokak"},{"p":[[93.9,-23.26],[101.95,-14.92],[105.54,-10.75],[109.98,-2.93],[112.91,3.08]],"t":"residential","n":"Nalbantlarbaşı Caddesi"},{"p":[[119.95,51.24],[128.01,46.24],[130.85,44.45],[133.72,43.24],[144.56,38.65]],"t":"residential","n":"Şemsi Sivasi Caddesi"},{"p":[[111.52,73.37],[114.73,78.82],[117.36,81.98],[122.3,83.89],[138.32,89.58]],"t":"residential","n":"Tokmakkapı Sokak"},{"p":[[122.3,83.89],[121.74,89.52],[121.86,99.05],[122.21,102.67],[122.78,112.72]],"t":"residential","n":"28-5. Sokak"},{"p":[[113.25,68.27],[111.52,73.37],[109.29,79.25],[105.22,89.09]],"t":"residential","n":"28-1. Sokak"},{"p":[[109.7,46.37],[109.35,50.51],[108.66,54.54]],"t":"residential","n":"Mahkeme Çarşısı Caddesi"},{"p":[[55.74,70.6],[58.22,71.52],[60.39,74.09],[61.58,82.05],[64.01,83.82],[66.81,84.43],[70.3,83.93],[74.78,82.08],[82.93,78.71]],"t":"residential","n":"Sarayyolu Sokak"},{"p":[[60.12,69.18],[61.35,69.39],[62.69,69.94],[64.03,70.91],[65.38,72.54],[68.28,79.94],[70.3,83.93],[72.98,89.87]],"t":"residential","n":"Mehmet Akyol Sokak"},{"p":[[65.38,72.54],[70.2,70.87],[79.37,68.04],[86.24,64.87],[88.53,62.29],[90.19,59.48]],"t":"residential","n":"Hoca İmam Sokak"},{"p":[[78.24,54.89],[76.54,58.53],[74.4,60.38],[67.1,65.16],[63.27,67.06],[60.12,69.18]],"t":"residential","n":"13-7. Sokak"},{"p":[[79.37,68.04],[79.55,74.08],[80.37,75.02],[82.93,78.71]],"t":"residential","n":"13-10. Sokak"},{"p":[[80.37,75.02],[73.06,77.99],[68.28,79.94]],"t":"residential","n":"13-9. Sokak"},{"p":[[93.17,60.63],[93.48,63.09],[93.37,66.4],[92.63,69.11],[91.55,73.1],[90.87,75.7],[90.69,82.27],[90.79,84.55],[91.07,90.33],[90.96,95.92],[94.53,102.28]],"t":"residential","n":"Ulu Camii Sokak"},{"p":[[61.58,82.05],[59.59,83.48],[58.35,85.17],[58.02,87.92],[58.84,94.2],[59.29,97.86]],"t":"residential","n":"35-1. Sokak"},{"p":[[7.81,53.2],[7.89,48.42],[8.48,45.46],[9.2,41.79],[14.92,26.3]],"t":"residential","n":"İhramcızade Sokak"},{"p":[[7.81,53.2],[-1.15,55.62],[-11.44,59.84],[-23.42,67.84],[-27.35,65.17]],"t":"residential","n":"Kongre Caddesi"},{"p":[[-76.87,-10.24],[-73.53,-9.67],[-61.65,-7.64],[-55.98,-6.68],[-54.76,-6.24],[-50.31,-5.36],[-44.42,-4.21],[-32.58,-1.49],[-31.14,-2.5],[-24.11,-4.11],[-10.24,-5.62]],"t":"residential","n":"Karabağ Caddesi"},{"p":[[2.1,-3.09],[2.22,23.91]],"t":"residential","n":"Hersek Sokak"},{"p":[[-8.3,69.4],[-3.12,78.12]],"t":"residential","n":"36-2. Sokak"},{"p":[[-10.51,23.21],[-18.36,22.95],[-23.06,22.9],[-29.42,23.42],[-39.05,24.24],[-48.21,25.6],[-48.8,25.7],[-53.85,26.44],[-56.39,26.81],[-63.47,28.17],[-64.08,28.28],[-68.61,29.74],[-70.0,30.19],[-73.16,31.44],[-74.68,32.26],[-77.49,33.81],[-82.06,36.85],[-85.73,39.17],[-88.12,40.53],[-88.44,40.66],[-89.3,40.92],[-91.74,41.05],[-93.87,40.95],[-96.18,40.36],[-102.07,38.3]],"t":"residential","n":"Behram Caddesi"},{"p":[[-4.32,45.28],[3.26,25.22]],"t":"residential","n":"14-1. Sokak"},{"p":[[-13.95,41.19],[-4.32,45.28],[-1.15,55.62]],"t":"residential","n":"14-2. Sokak"},{"p":[[-10.51,23.21],[-10.32,11.95],[-10.24,-5.62]],"t":"residential","n":"İbni Sina Caddesi"},{"p":[[-20.46,75.18],[-8.3,69.4],[-0.96,65.59],[7.29,61.05],[11.22,58.9]],"t":"residential","n":"Hasanlı Sokak"},{"p":[[147.2,35.5],[145.67,34.41],[145.16,34.01],[144.6,33.48],[138.46,27.39],[137.27,26.2],[132.47,21.4],[129.59,18.68],[127.8,16.97],[126.62,15.9],[125.49,15.04],[124.86,14.42],[123.57,13.5],[122.54,12.82],[121.56,12.22],[120.23,11.56],[118.55,10.9],[116.71,10.27],[115.55,9.89],[114.21,9.48],[112.37,9.06],[109.5,8.45],[104.66,7.54],[103.73,7.36],[100.53,6.77],[99.51,6.71],[94.59,5.75],[91.49,5.25],[89.82,5.03],[87.84,4.77],[84.73,4.46],[82.0,4.2],[76.03,3.66],[67.89,2.93],[60.61,2.43],[58.36,2.27],[56.74,2.15],[55.18,2.03],[53.45,1.9],[45.33,1.87]],"t":"tertiary","n":"Hikmet Işık Caddesi"},{"p":[[105.25,65.27],[113.25,68.27],[115.02,68.87],[119.15,70.29],[126.85,74.11],[128.09,74.84],[129.41,75.61],[134.6,80.04],[140.98,85.49],[141.62,86.04],[145.31,89.19],[147.03,90.98],[150.81,94.57],[151.95,96.21]],"t":"residential","n":"Kerim Çavuş Caddesi"},{"p":[[128.09,74.84],[135.17,62.8]],"t":"residential","n":"Çarşı Sokak"},{"p":[[108.66,54.54],[108.33,55.44],[106.39,61.17],[105.25,65.27],[104.66,67.05],[103.9,70.69],[102.99,76.12],[101.03,84.25],[100.56,85.9],[99.29,90.54],[94.53,102.28]],"t":"residential","n":"Mahkeme Çarşısı Caddesi"},{"p":[[111.51,47.52],[111.84,47.41],[112.13,47.23],[112.38,46.98],[112.56,46.69],[112.67,46.36],[112.71,46.01],[112.67,45.67],[112.55,45.34],[112.35,45.05],[112.1,44.81],[111.78,44.63],[111.42,44.53],[111.07,44.49],[110.69,44.59],[110.36,44.75],[110.07,44.99],[109.85,45.29],[109.71,45.63]],"t":"primary","n":""},{"p":[[48.43,33.2],[51.5,32.43],[54.76,31.7]],"t":"primary","n":"Atatürk Caddesi"},{"p":[[6.58,-167.68],[6.72,-165.18],[7.04,-160.57],[8.1,-152.0],[8.61,-146.92],[8.91,-143.99],[9.02,-142.96],[9.61,-137.29],[10.1,-132.52],[10.49,-128.82],[10.72,-126.54],[12.54,-104.39],[13.38,-97.52],[14.35,-90.92],[16.23,-80.79],[18.56,-73.23],[23.8,-52.15],[24.92,-48.0],[27.49,-37.68],[29.19,-31.86],[29.91,-29.25],[34.77,-14.02],[36.2,-9.5],[37.02,-5.53],[37.4,-3.42],[37.43,-0.56],[37.53,2.53]],"t":"primary","n":"Mevlana Caddesi"},{"p":[[39.56,32.26],[39.93,33.01],[40.43,33.68],[41.04,34.27],[41.73,34.74],[42.49,35.09],[43.3,35.31],[44.14,35.39]],"t":"primary","n":""},{"p":[[-72.68,225.47],[-72.54,224.33],[-72.37,223.22],[-72.11,222.16],[-71.01,219.97],[-69.54,216.72],[-68.37,214.64],[-65.13,209.63],[-55.43,193.67],[-53.07,189.8],[-48.47,182.42],[-37.71,165.13],[-30.22,152.45],[-22.57,139.93],[-17.22,131.63],[-15.13,127.9],[-9.58,118.54],[-4.96,110.52],[-2.67,106.63],[2.09,98.36],[3.21,96.78],[15.42,76.57],[18.27,71.85],[19.37,70.03],[35.42,45.06],[37.47,41.72],[39.43,39.5],[40.23,38.8],[44.14,35.39]],"t":"primary","n":"İnönü Bulvarı"},{"p":[[36.72,8.34],[36.75,8.35],[37.01,8.47],[37.28,8.56],[37.36,8.58],[37.72,8.65],[37.84,8.66],[38.09,8.67],[38.41,8.66],[38.82,8.59],[38.97,8.56],[39.23,8.47],[39.49,8.36],[39.83,8.16],[39.97,8.06],[40.12,7.94],[40.39,7.69],[40.62,7.41],[40.82,7.1],[40.95,6.85],[40.98,6.77],[41.11,6.41],[41.18,6.06],[41.2,5.96],[41.21,5.83],[41.22,5.7],[41.22,5.51],[41.21,5.33],[41.18,5.05],[41.16,4.97],[41.08,4.64],[40.93,4.25],[40.76,3.95],[40.72,3.88],[40.55,3.65],[40.47,3.55],[40.31,3.37],[40.18,3.25],[40.03,3.13],[39.85,3.0],[39.73,2.92],[39.5,2.8],[39.49,2.79]],"t":"primary","n":""},{"p":[[41.21,5.83],[42.24,5.17],[42.94,4.78],[45.34,3.75],[45.72,3.58],[47.24,3.42],[48.92,3.37],[50.47,3.46],[51.75,3.53],[65.67,4.32],[67.67,4.48],[82.76,5.72],[87.08,6.14],[90.8,6.65],[102.22,8.57],[107.48,9.51],[111.44,10.38],[114.76,11.32],[116.3,11.85],[117.89,12.45],[119.11,12.94],[121.0,13.77],[122.09,14.34],[123.72,15.33],[125.04,16.29],[127.69,18.54],[138.59,29.41],[141.37,32.77],[141.99,33.48],[142.46,34.23],[142.83,34.97],[143.22,35.99],[143.75,37.62]],"t":"tertiary","n":"Hikmet Işık Caddesi"},{"p":[[111.07,44.49],[110.27,43.14],[110.01,42.97],[109.5,42.8],[100.96,40.1],[86.98,35.71],[80.35,33.79],[77.94,33.11],[74.52,32.24],[71.29,31.77],[65.21,31.13],[58.07,30.67],[54.69,30.13],[52.44,29.42],[51.48,29.12],[48.41,27.73]],"t":"primary","n":"Atatürk Caddesi"},{"p":[[111.51,47.52],[119.01,52.16],[123.72,55.34],[130.19,59.71],[135.17,62.8],[143.43,68.29],[148.12,71.16],[150.77,72.78],[153.02,74.15],[157.63,77.13],[158.98,78.08],[162.29,80.57],[164.7,82.36],[166.76,83.9],[169.64,86.8],[171.73,88.9],[173.58,90.65],[173.72,90.79],[175.58,92.78],[177.39,94.84],[178.83,96.67],[184.47,103.77],[194.72,115.64],[201.75,123.92],[212.17,136.62],[218.12,144.34],[223.29,151.05],[223.92,151.86]],"t":"primary","n":"Atatürk Caddesi"},{"p":[[-9.34,28.37],[-10.05,30.51],[-10.79,32.84],[-11.54,34.66],[-14.57,38.93],[-28.62,64.47],[-32.72,72.27],[-34.69,75.33],[-35.73,76.94],[-36.15,77.65]],"t":"tertiary","n":"Saraybosna Caddesi"},{"p":[[-9.34,28.37],[-9.3,28.48],[-9.15,28.82],[-9.01,29.07],[-8.96,29.14],[-8.74,29.42],[-8.51,29.66],[-8.19,29.91],[-7.88,30.1],[-7.54,30.25],[-7.16,30.36],[-6.82,30.42],[-6.4,30.43],[-6.09,30.4],[-5.73,30.33],[-5.64,30.31]],"t":"tertiary","n":""},{"p":[[3.26,25.22],[14.92,26.3],[21.91,27.15],[26.68,27.73],[31.25,28.28],[34.44,30.34],[36.97,30.27],[39.21,30.2]],"t":"residential","n":"Bekir Sami Kunduk Caddesi"},{"p":[[-33.45,79.34],[-33.24,78.0],[-32.76,76.37],[-32.61,75.63],[-30.86,71.99],[-27.35,65.17],[-19.29,50.7],[-13.95,41.19],[-12.13,38.19],[-10.97,36.37],[-9.93,35.15],[-8.65,33.59],[-7.54,32.33],[-5.64,30.31]],"t":"tertiary","n":"Saraybosna Caddesi"},{"p":[[14.63,63.8],[8.87,67.19],[-3.12,78.12],[-9.04,85.51]],"t":"residential","n":"Reşat Şemsettin Sirer Sokak"},{"p":[[36.72,8.34],[36.58,10.33],[37.28,13.98],[37.58,15.03],[38.32,17.62],[38.82,20.96],[39.72,28.18]],"t":"primary","n":"Mevlana Caddesi"},{"p":[[46.98,34.54],[50.66,36.52],[52.92,37.74],[59.26,40.47]],"t":"residential","n":"Osman Paşa Caddesi"},{"p":[[49.81,81.32],[49.34,82.83],[45.31,93.94]],"t":"residential","n":"Osman Paşa Caddesi"},{"p":[[49.39,-15.96],[56.88,-13.73],[58.22,-12.9],[58.55,-12.34],[58.42,-10.08],[56.62,-1.94]],"t":"residential","n":""},{"p":[[42.75,25.62],[40.32,21.18],[40.09,19.88],[39.95,18.72],[39.86,17.43],[39.74,16.15],[39.55,14.05],[39.45,12.13],[39.23,8.47]],"t":"primary","n":"Mevlana Caddesi"},{"p":[[-3.59,28.11],[-2.3,27.76],[0.64,26.43],[2.18,25.71],[3.26,25.22],[9.4,21.64],[23.79,13.33],[28.63,10.54],[30.5,9.46],[32.08,9.04],[36.58,8.26]],"t":"tertiary","n":"Saraybosna Caddesi"},{"p":[[35.21,4.51],[32.97,5.69],[30.25,7.13],[19.86,13.51],[5.32,22.24],[2.22,23.91],[0.29,24.78],[-2.73,25.18],[-4.56,25.17]],"t":"tertiary","n":"Saraybosna Caddesi"},{"p":[[-6.78,24.47],[-10.51,23.21]],"t":"residential","n":""},{"p":[[-10.51,23.21],[-9.25,26.27]],"t":"residential","n":""},{"p":[[59.17,11.0],[61.54,12.16]],"t":"service","n":""},{"p":[[25.65,2.82],[26.81,2.15],[27.61,1.54],[28.19,0.37],[28.52,-0.68]],"t":"residential","n":""},{"p":[[-74.79,-107.81],[-63.55,-90.11],[-62.64,-88.67],[-54.14,-75.14],[-39.53,-52.76],[-32.58,-41.59],[-30.34,-37.99],[-30.02,-37.46],[-22.5,-24.97],[-22.14,-24.39],[-19.25,-19.74],[-10.24,-5.62]],"t":"residential","n":"Hastane Caddesi"},{"p":[[39.55,14.05],[40.86,10.86],[41.72,8.21],[42.4,7.27],[45.34,3.75]],"t":"tertiary_link","n":""},{"p":[[45.33,1.87],[43.15,1.08],[40.61,-0.31],[39.18,-1.76]],"t":"tertiary_link","n":""},{"p":[[28.63,10.54],[30.92,10.62],[32.88,10.87],[33.93,11.11],[35.74,13.01],[37.58,15.03]],"t":"tertiary_link","n":""},{"p":[[39.2,2.66],[39.21,1.37],[39.18,-1.76],[39.09,-2.29],[38.69,-4.88],[36.15,-13.56],[32.14,-27.6],[30.35,-34.0],[28.05,-41.48],[23.31,-59.45],[19.86,-73.63],[16.43,-88.6],[15.71,-92.5],[15.05,-97.13],[14.12,-105.9],[13.0,-118.8],[11.87,-130.03],[10.99,-138.09],[10.42,-143.39],[9.53,-152.32],[8.53,-160.72],[8.92,-163.98],[9.13,-165.53],[9.43,-168.25]],"t":"primary","n":"Mevlana Caddesi"},{"p":[[49.81,81.32],[35.86,84.34],[30.46,85.19]],"t":"residential","n":"Şifaiye Sokak"},{"p":[[121.24,-10.71],[123.62,-6.08],[129.11,-7.35]],"t":"residential","n":"12-7. Sokak"},{"p":[[121.56,12.22],[127.74,1.79]],"t":"residential","n":"Çarşıbaşı Caddesi"},{"p":[[74.4,60.38],[79.37,68.04]],"t":"residential","n":"Elif Sokak"},{"p":[[101.03,84.25],[90.79,84.55]],"t":"residential","n":"Ulu Çarşı Sokak"},{"p":[[30.46,85.19],[20.24,71.22],[19.37,70.03]],"t":"residential","n":"Selçuk Sokak"},{"p":[[112.91,3.08],[115.55,9.89]],"t":"residential","n":"Nalbantlarbaşı Caddesi"},{"p":[[-10.24,-5.62],[2.1,-3.09],[12.59,-0.74],[25.65,2.82],[28.2,3.8],[29.35,4.51],[29.93,5.36],[30.25,7.13]],"t":"residential","n":"Hastane Caddesi"},{"p":[[81.5,11.83],[75.43,11.8],[74.35,11.83],[73.42,11.96],[71.72,12.27],[69.64,12.55],[68.85,12.48],[68.52,12.42],[68.19,12.25],[67.88,11.92],[67.08,11.01],[64.31,7.69]],"t":"residential","n":"Kızılay Sokak"},{"p":[[64.31,7.69],[67.67,4.48]],"t":"residential","n":"Aliağa Camii Sokak"},{"p":[[108.66,54.54],[111.51,47.52]],"t":"residential","n":"Mahkeme Çarşısı Caddesi"},{"p":[[114.55,47.07],[120.84,39.6]],"t":"residential","n":"12-1. Sokak"},{"p":[[120.84,39.6],[113.13,35.68]],"t":"residential","n":"12-2. Sokak"},{"p":[[89.84,-18.97],[74.91,-5.46],[67.89,2.93]],"t":"tertiary","n":""},{"p":[[73.06,77.99],[70.2,70.87]],"t":"residential","n":"13-8. Sokak"},{"p":[[82.93,78.71],[83.81,82.43],[90.69,82.27]],"t":"residential","n":"Hakkı Hafız Sokak"},{"p":[[83.81,82.43],[83.41,86.02],[83.21,90.13]],"t":"residential","n":"35-3. Sokak"},{"p":[[83.41,86.02],[77.66,85.91],[74.78,82.08]],"t":"residential","n":"35-4. Sokak"},{"p":[[-4.32,45.28],[-14.3,54.91]],"t":"residential","n":"14-3. Sokak"},{"p":[[-10.32,11.95],[-20.54,3.45],[-29.26,0.04],[-32.58,-1.49]],"t":"residential","n":""},{"p":[[60.12,69.18],[55.74,70.6]],"t":"residential","n":"13-7. Sokak"},{"p":[[55.74,70.6],[52.25,70.56]],"t":"residential","n":"Sarayyolu Sokak"},{"p":[[90.87,75.7],[86.34,77.08],[82.93,78.71]],"t":"residential","n":"Sarayyolu Sokak"},{"p":[[18.19,68.05],[14.63,63.8],[11.22,58.9],[7.81,53.2]],"t":"residential","n":"İhramcızade Sokak"},{"p":[[34.44,30.34],[29.58,35.01],[17.5,46.12],[7.81,53.2]],"t":"residential","n":"Kongre Caddesi"},{"p":[[7.29,61.05],[8.87,67.19]],"t":"residential","n":"36-1. Sokak"},{"p":[[32.97,5.69],[28.52,-0.68],[26.87,-3.7],[11.46,-33.14]],"t":"residential","n":"Rahmi Günay Caddesi"},{"p":[[123.95,22.46],[123.39,23.98],[123.47,24.25],[128.4,26.61],[130.5,27.96],[130.92,28.03],[131.72,27.17]],"t":"service","n":""},{"p":[[54.76,31.7],[68.41,32.47],[71.39,32.74],[74.45,33.15],[77.62,33.93],[80.19,34.56],[89.04,37.34],[98.51,40.32],[100.44,40.99],[100.8,41.12],[108.21,43.99],[108.74,44.33],[109.19,44.75],[109.71,45.63]],"t":"primary","n":"Atatürk Caddesi"},{"p":[[44.14,35.39],[45.13,35.3],[46.09,35.02],[46.98,34.54],[47.76,33.9],[48.43,33.2]],"t":"primary","n":""},{"p":[[39.49,2.79],[39.2,2.66]],"t":"primary","n":""},{"p":[[137.48,62.6],[136.39,61.96],[130.87,58.45],[126.31,55.63],[123.3,53.59],[119.95,51.24],[114.55,47.07],[112.67,45.67]],"t":"primary","n":"Atatürk Caddesi"},{"p":[[39.72,28.18],[39.36,29.16],[39.21,30.2],[39.27,31.25],[39.56,32.26]],"t":"primary","n":""},{"p":[[48.43,33.2],[48.77,32.39],[49.03,31.63],[49.17,30.83],[49.17,30.02],[49.04,29.22],[48.79,28.45],[48.41,27.73],[47.93,27.09],[47.34,26.52],[46.67,26.07],[45.94,25.72],[45.16,25.5],[44.36,25.41],[43.55,25.45],[42.75,25.62],[41.99,25.92],[41.29,26.34],[40.67,26.86],[40.14,27.48],[39.72,28.18]],"t":"primary","n":""},{"p":[[109.71,45.63],[109.66,46.0],[109.7,46.37],[109.81,46.69],[109.98,46.97],[110.22,47.21],[110.5,47.4],[110.82,47.51],[111.16,47.56],[111.51,47.52]],"t":"primary","n":""},{"p":[[-5.64,30.31],[-5.38,30.21],[-5.04,30.05],[-4.93,29.98],[-4.74,29.86],[-4.45,29.62],[-4.32,29.49],[-4.2,29.35],[-3.98,29.05],[-3.86,28.85],[-3.8,28.73],[-3.67,28.39],[-3.59,28.11]],"t":"tertiary","n":""},{"p":[[-9.25,26.27],[-9.39,26.67],[-9.45,26.96],[-9.46,27.03],[-9.49,27.4],[-9.48,27.67],[-9.47,27.77],[-9.41,28.13],[-9.34,28.37]],"t":"tertiary","n":""},{"p":[[-6.78,24.47],[-7.1,24.52],[-7.45,24.61],[-7.65,24.69],[-7.79,24.75],[-8.12,24.93],[-8.32,25.07],[-8.41,25.15],[-8.68,25.4],[-8.86,25.61],[-8.91,25.68],[-9.11,25.99],[-9.25,26.27]],"t":"tertiary","n":""},{"p":[[-4.56,25.17],[-4.67,25.09],[-4.97,24.88],[-5.27,24.72],[-5.64,24.58],[-6.07,24.49],[-6.36,24.46],[-6.78,24.47]],"t":"tertiary","n":""},{"p":[[-3.59,28.11],[-3.57,28.04],[-3.52,27.67],[-3.52,27.31],[-3.56,26.94],[-3.64,26.58],[-3.66,26.51],[-3.77,26.24],[-3.94,25.91],[-4.02,25.78],[-4.15,25.61],[-4.39,25.33],[-4.56,25.17]],"t":"tertiary","n":""},{"p":[[45.33,1.87],[39.49,2.79]],"t":"tertiary","n":"Hikmet Işık Caddesi"},{"p":[[37.53,2.53],[37.3,2.58],[36.91,2.72],[36.77,2.78],[36.58,2.88],[36.28,3.08],[35.99,3.32],[35.74,3.59],[35.67,3.67],[35.52,3.89],[35.41,4.07],[35.34,4.21],[35.21,4.51]],"t":"primary","n":""},{"p":[[35.21,4.51],[35.1,4.9],[35.08,4.97],[35.04,5.26],[35.02,5.45],[35.02,5.63],[35.04,5.93],[35.14,6.41],[35.24,6.71],[35.39,7.04],[35.58,7.35],[35.81,7.64],[36.07,7.9],[36.13,7.95],[36.27,8.06],[36.36,8.12],[36.58,8.26]],"t":"primary","n":""},{"p":[[36.58,8.26],[36.68,8.31],[36.72,8.34]],"t":"primary","n":""},{"p":[[39.2,2.66],[39.09,2.63],[38.69,2.52],[38.34,2.48],[38.27,2.48],[37.97,2.48],[37.61,2.51],[37.53,2.53]],"t":"primary","n":""},{"p":[[58.24,47.9],[57.75,48.14],[57.52,48.25],[57.17,48.35],[55.89,48.71]],"t":"service","n":""},{"p":[[55.89,48.71],[56.89,49.46],[57.28,49.77],[57.41,49.92],[57.51,50.06],[57.63,50.54]],"t":"service","n":""},{"p":[[71.72,12.27],[72.0,13.99]],"t":"service","n":""},{"p":[[64.31,7.69],[61.8,10.65],[61.59,11.31],[61.54,12.16]],"t":"residential","n":"Aliağa Camii Sokak"},{"p":[[65.67,4.32],[64.31,7.69]],"t":"residential","n":"Aliağa Camii Sokak"},{"p":[[55.92,18.32],[55.31,18.32],[54.87,18.49],[54.48,18.97],[54.16,19.59],[53.68,21.22],[52.29,26.39]],"t":"service","n":""},{"p":[[52.29,26.39],[52.12,26.96],[51.89,27.73],[51.48,29.12]],"t":"service","n":""},{"p":[[52.29,26.39],[53.63,25.32],[54.33,24.71],[54.96,24.02],[55.65,22.52],[56.73,19.51],[56.67,18.95],[56.42,18.59],[55.92,18.32]],"t":"service","n":""},{"p":[[39.74,16.15],[41.01,15.43],[41.18,15.34],[41.44,15.23],[42.22,14.89],[43.53,14.61],[44.11,14.57],[44.62,14.69]],"t":"service","n":""},{"p":[[52.44,29.42],[52.71,28.27],[52.86,27.88],[53.01,27.65],[54.78,26.0],[55.1,25.67],[55.41,25.42],[55.69,25.27],[56.02,25.18],[56.62,25.06],[57.18,24.96],[57.7,24.92],[58.36,24.94],[59.77,25.14]],"t":"service","n":""},{"p":[[44.62,14.69],[46.06,14.87],[47.51,14.7],[48.4,14.53],[49.28,14.2],[49.98,13.77],[50.69,13.42],[51.27,13.11],[51.85,12.87],[52.46,12.49],[53.01,12.03],[53.68,11.43],[54.36,10.72],[55.08,10.36],[55.84,10.2],[56.8,10.1],[57.32,10.18],[57.73,10.31],[59.17,11.0]],"t":"service","n":""}]};
+let LOC='ofis',CITY=null,OFFICE_CHARS=null,camTo=null;
+const CT={ready:false,npcs:[],cars:[],birds:[],carts:[],props:[],lamps:[],wins:[],benches:[],seats:[],doors:{},pois:[],nid:1000,lastBub:-99,nextSpawn:0,nextCar:0,tick:0};
+const CPAL={road:'#5b5969',road2:'#4f4d5c',curb:'#b6b1c2',plaza:'#e2d5b6',plazaD:'#cfc19e',foot:'#d9cfb6',plain:'#c4b9a0',park:'#bbb2a2',
+  grass:'#76a65e',grassD:'#5f8f4d',grassL:'#8fba6e',water:'#4e93d7',waterL:'#92cbf3',out:'#333346'};
+const POPK=['#f4f1f8','#e9c46a'];
+/* ── küçük yardımcılar ── */
+const hash2=(a,b,c)=>hsh(a,b,c||0);
+function px4(g,x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function pcircle(g,cx,cy,r,c){g.fillStyle=c;for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y+.25));g.fillRect(cx-w,cy+y,2*w,1)}}
+function ellip(g,cx,cy,rx,ry,c){g.fillStyle=c;for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(1-(y*y)/(ry*ry+.01)));g.fillRect(cx-w,cy+y,2*w,1)}}
+/* ── bina stilleri ── */
+const KINDPAL={
+ res:[['#b46a4e','#a25c42','#e2d2b0'],['#a8644a','#975640','#d9c4a2'],['#8c8898','#7c7888','#e0d6c0']],
+ shop:[['#8f8aa0','#807b92','#ddd0b4'],['#a98466','#977458','#e6d8b8'],['#7f8ca4','#707d96','#d6d2c0'],['#b0905e','#9e7f50','#e2d4b0']],
+ public:[['#9aa1b6','#8b92a8','#e0d8c4']],
+ mosque:[['#8196b0','#71869f','#e8e0cc']],
+ hist:[['#b78c68','#a47a58','#dcc49a']],
+ school:[['#a8a0a8','#98909a','#e4d8bc']],
+ misc:[['#9a90a2','#8b8194','#dcd0b6'],['#b07c62','#9d6d54','#e0d2b2']]
+};
+const SPECIAL_ST={
+ valilik:{roof:'#cfc8b2',roof2:'#bdb59d',wall:'#ecdfc2',trim:'#fff7df',win:'#6a84a8',acc:'#b8433a'},
+ belediye:{roof:'#8d97ac',roof2:'#7c869c',wall:'#a8c6e0',trim:'#e8f1fa',win:'#4b7bab',acc:'#2f6fb0'},
+ jandarma:{roof:'#b95b43',roof2:'#a34d38',wall:'#dfc48e',trim:'#f6e7bc',win:'#5b4a6a',acc:'#3a6a4a'},
+ kongre:{roof:'#b0513d',roof2:'#9b4533',wall:'#d6ba90',trim:'#f2e1ba',win:'#5a4a5a',acc:'#8a3a2c'},
+ albatros:{roof:'#cb695d',roof2:'#b7594e',wall:'#f2e6ce',trim:'#fff9ea',win:'#78a8c8',acc:'#d84a3a'}
+};
+function bstyle(i){
+  const b=SIVAS.blds[i];if(b._s)return b._s;
+  let s;
+  if(b.sp)s=SPECIAL_ST[b.sp];
+  else{const L=KINDPAL[b.kind]||KINDPAL.misc,p=L[Math.floor(hash2(i,3,9)*L.length)];s={roof:p[0],roof2:p[1],wall:p[2],trim:lit(p[2],.4),win:'#6f86a4',acc:p[0]}}
+  return b._s=s;
+}
+/* ═══════════ ZEMİN + BİNALAR PİŞİRME ═══════════ */
+function cityBake(){
+  const D=SIVAS,W=D.w,H=D.h;CT.W=W;CT.H=H;
+  const cv=document.createElement('canvas');cv.width=W*T;cv.height=H*T;const g=cv.getContext('2d');
+  const G=(x,y)=>x<0||y<0||x>=W||y>=H?'p':D.grid[y][x];
+  const BI=(x,y)=>x<0||y<0||x>=W||y>=H?-2:(D.grid[y][x]==='b'?D.bid[y][x]:-1);
+  const noise=(x,y,n,c1,c2,seed)=>{for(let i=0;i<n;i++){const sx=hash2(x,y,i+seed)*T|0,sy=hash2(x,y,i+60+seed)*T|0;g.fillStyle=i&1?c1:c2;g.fillRect(x*T+sx,y*T+sy,1+(i%5===0),1)}};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const ch=G(x,y),px=x*T,py=y*T;let base=CPAL.plain;
+    if(ch==='q')base=CPAL.plaza;else if(ch==='f')base=CPAL.foot;else if(ch==='g')base=CPAL.grass;else if(ch==='w')base=CPAL.water;
+    else if(ch==='r')base=CPAL.road;else if(ch==='k')base='#6a6877';else if(ch==='b')base=CPAL.plain;
+    R(g,px,py,T,T,base);
+    if(ch==='q'){ // taş kaplama (örgülü)
+      for(let j=0;j<2;j++){R(g,px,py+j*12,T,1,CPAL.plazaD);const off=j%2?6:0;for(let i=0;i<2;i++)R(g,px+off+i*12,py+j*12,1,12,CPAL.plazaD)}
+      noise(x,y,7,lit(CPAL.plaza,.3),dim(CPAL.plaza,.1),1);
+    }else if(ch==='f'){
+      for(let j=0;j<3;j++)R(g,px,py+j*8,T,1,mixc(CPAL.foot,CPAL.plazaD,.55));
+      for(let j=0;j<3;j++)for(let i=0;i<3;i++)if((i+j)%2===0)R(g,px+i*8+(j%2)*3,py+j*8,1,8,mixc(CPAL.foot,CPAL.plazaD,.45));
+      noise(x,y,6,lit(CPAL.foot,.35),dim(CPAL.foot,.1),2);
+    }else if(ch==='g'){
+      noise(x,y,18,CPAL.grassD,CPAL.grassL,3);
+      for(let i=0;i<3;i++){const sx=hash2(x,y,i+9)*20|0+1,sy=hash2(x,y,i+19)*20|0+2;R(g,px+sx,py+sy,1,2,CPAL.grassD);R(g,px+sx+1,py+sy-1,1,2,CPAL.grassL)}
+      if(hash2(x,y,77)<.07){const fx=px+4+(hash2(x,y,78)*14|0),fy=py+4+(hash2(x,y,79)*14|0);R(g,fx,fy,2,2,['#f4e86a','#f4f1f8','#f08ab0'][(hash2(x,y,80)*3)|0])}
+    }else if(ch==='w'){
+      noise(x,y,10,CPAL.waterL,mixc(CPAL.water,'#2a58a8',.4),4);R(g,px,py,T,1,mixc(CPAL.water,CPAL.waterL,.3));
+    }else if(ch==='r'){
+      noise(x,y,14,'#66647a','#4a4858',5);
+    }else if(ch==='k'){
+      noise(x,y,8,'#7a7888','#5e5c6c',6);R(g,px+T-1,py,1,T,'rgba(240,236,250,.32)');
+    }else noise(x,y,9,lit(CPAL.plain,.2),dim(CPAL.plain,.1),7);
+  }
+  // kaldırım kenarları
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(G(x,y)!=='r')continue;const px=x*T,py=y*T;
+    const nb=[[0,-1,0],[0,1,1],[-1,0,2],[1,0,3]];
+    nb.forEach(([dx,dy,k])=>{const n=G(x+dx,y+dy);if(n==='r'||n==='k'||n==='b'||x+dx<0||y+dy<0||x+dx>=W||y+dy>=H)return;
+      if(k===0){R(g,px,py,T,2,CPAL.curb);R(g,px,py+2,T,1,'rgba(30,24,50,.35)')}
+      if(k===1){R(g,px,py+T-2,T,2,CPAL.curb);R(g,px,py+T-3,T,1,'rgba(30,24,50,.3)')}
+      if(k===2){R(g,px,py,2,T,CPAL.curb);R(g,px+2,py,1,T,'rgba(30,24,50,.35)')}
+      if(k===3){R(g,px+T-2,py,2,T,CPAL.curb);R(g,px+T-3,py,1,T,'rgba(30,24,50,.3)')}});
+  }
+  // çimen kenarlığı
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(G(x,y)!=='g')continue;const px=x*T,py=y*T;
+    if(G(x,y-1)!=='g'&&G(x,y-1)!=='b')R(g,px,py,T,1,CPAL.grassD);
+    if(G(x,y+1)!=='g'&&G(x,y+1)!=='b'&&G(x,y+1)!=='r')R(g,px,py+T-1,T,1,CPAL.grassD);
+  }
+  // havuz kenar taşı
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(G(x,y)!=='w')continue;const px=x*T,py=y*T;
+    [[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy],k)=>{if(G(x+dx,y+dy)==='w')return;
+      if(k===0)R(g,px,py,T,3,'#efe6d0');if(k===1)R(g,px,py+T-3,T,3,'#d4c8aa');if(k===2)R(g,px,py,3,T,'#e4dac2');if(k===3)R(g,px+T-3,py,3,T,'#e4dac2')});
+  }
+  // yol çizgileri
+  {const tc=document.createElement('canvas');tc.width=cv.width;tc.height=cv.height;const tg=tc.getContext('2d');
+   tg.setLineDash([7,9]);tg.lineWidth=1.5;tg.strokeStyle='rgba(246,236,184,.62)';
+   D.roads.forEach(r=>{if(r.t!=='primary'&&r.t!=='tertiary')return;tg.beginPath();r.p.forEach((p,i)=>i?tg.lineTo(p[0]*T,p[1]*T):tg.moveTo(p[0]*T,p[1]*T));tg.stroke()});
+   tg.globalCompositeOperation='destination-in';tg.fillStyle='#fff';
+   // yalnızca yol karoları üzerinde (kenarlardan 3px içeride)
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(G(x,y)==='r'&&G(x-1,y)==='r'&&G(x+1,y)==='r'&&G(x,y-1)==='r'&&G(x,y+1)==='r')tg.fillRect(x*T,y*T,T,T);
+   g.drawImage(tc,0,0)}
+  // yaya geçitleri
+  D.cross.forEach(c=>{
+    let best=null,bd=1e9;
+    D.roads.forEach(r=>{for(let i=0;i<r.p.length-1;i++){const a=r.p[i],b=r.p[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,u=Math.max(0,Math.min(1,((c[0]-a[0])*dx+(c[1]-a[1])*dy)/L)),d=Math.hypot(c[0]-(a[0]+u*dx),c[1]-(a[1]+u*dy));if(d<bd){bd=d;best=Math.atan2(dy,dx)}}});
+    if(bd>3||best===null)return;
+    g.save();g.translate(c[0]*T,c[1]*T);g.rotate(best);g.fillStyle='rgba(244,240,250,.78)';
+    for(let i=-4;i<=4;i++)g.fillRect(-7,i*5-1.5,14,3);g.restore();
+  });
+  // ── binalar ──
+  CT.wins=[];CT.minarets=[];CT.domes=[];
+  const specials={};
+  D.blds.forEach((b,i)=>{if(b.sp)specials[b.sp]=i});
+  const bottomRows={};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const bi=BI(x,y);if(bi<0)continue;
+    const b=D.blds[bi],s=bstyle(bi),px=x*T,py=y*T;
+    const oN=BI(x,y-1)!==bi,oS=BI(x,y+1)!==bi,oW=BI(x-1,y)!==bi,oE=BI(x+1,y)!==bi;
+    const rh=oS?12:T;
+    R(g,px,py,T,rh,s.roof);
+    for(let j=2;j<rh;j+=4)R(g,px,py+j,T,1,s.roof2);
+    if(b.sp==='kongre'||b.sp==='albatros'||b.sp==='jandarma'||b.kind==='hist')for(let i=3;i<T;i+=6)R(g,px+i,py,1,rh,dim(s.roof,.16));
+    if(b.kind!=='mosque'&&hash2(x,y,31)<.16){const ax=px+4+(hash2(x,y,32)*10|0),ay=py+3+(hash2(x,y,33)*3|0);R(g,ax,ay,6,4,'#d8d6e2');R(g,ax,ay+4,6,1,'rgba(30,20,50,.3)');R(g,ax+1,ay+1,4,2,'#aeaabc')}
+    for(let i=0;i<5;i++){g.fillStyle=i&1?lit(s.roof,.12):dim(s.roof,.1);g.fillRect(px+(hash2(x,y,i+90)*T|0),py+(hash2(x,y,i+95)*rh|0),1+(i&1),1)}
+    if(oN){R(g,px,py,T,2,lit(s.roof,.35));R(g,px,py+2,T,1,dim(s.roof,.12))}
+    if(oW){R(g,px,py,2,rh,lit(s.roof,.22))}
+    if(oE){R(g,px+T-2,py,2,rh,dim(s.roof,.22))}
+    if(oN&&oW)R(g,px,py,2,2,lit(s.roof,.45));
+    if(oS){
+      R(g,px,py+12,T,T-12,s.wall);
+      R(g,px,py+12,T,2,s.trim);R(g,px,py+14,T,1,dim(s.wall,.22));
+      R(g,px,py+T-3,T,3,dim(s.wall,.16));
+      // pencereler
+      const wy=py+16;
+      if(b.sp==='belediye'){R(g,px,py+15,T,7,s.win);for(let i=0;i<4;i++)R(g,px+i*6,py+15,1,7,s.trim);R(g,px,py+15,T,1,lit(s.win,.4));CT.wins.push([px+1,py+16,T-2,5])}
+      else{
+        const k=b.sp==='albatros'?0:(b.sp?3:(hash2(x,y,41)<.35?2:3));
+        for(let i=0;i<k;i++){const wx=px+(k===3?2+i*7:5+i*10);R(g,wx-1,wy-1,6,7,dim(s.wall,.25));R(g,wx,wy,4,5,s.win);R(g,wx,wy,4,1,lit(s.win,.4));R(g,wx+2,wy,1,5,dim(s.win,.25));CT.wins.push([wx,wy,4,5])}
+      }
+      R(g,px,py+T-1,T,1,CPAL.out);
+      if(b.sp==='valilik'){for(let i=0;i<4;i++){R(g,px+2+i*6,py+14,2,T-16,s.trim);R(g,px+4+i*6,py+14,1,T-16,dim(s.wall,.25))}}
+      (bottomRows[bi]=bottomRows[bi]||[]).push([x,y]);
+    }
+    if(oW)R(g,px,py,1,T,CPAL.out);if(oE)R(g,px+T-1,py,1,T,CPAL.out);if(oN)R(g,px,py,T,1,CPAL.out);
+  }
+  // bina altı gölgeleri
+  g.fillStyle='rgba(28,20,52,.26)';
+  Object.values(bottomRows).forEach(a=>a.forEach(([x,y])=>{const n=G(x,y+1);if(n!=='b'&&y+1<H)g.fillRect(x*T,(y+1)*T,T,4)}));
+  // girişler
+  const walkOK=(x,y)=>{const c=G(x,y);return c==='f'||c==='q'||c==='p'||c==='g'||c==='k'};
+  Object.keys(specials).forEach(k=>{
+    const bi=specials[k],rows=bottomRows[bi]||[],b=D.blds[bi],cx=(b.x0+b.x1)/2;
+    let best=null,bs=1e9;
+    rows.forEach(([x,y])=>{if(!walkOK(x,y+1))return;const sc=Math.abs(x-cx)*1.2-y*.5;if(sc<bs){bs=sc;best=[x,y]}});
+    if(!best&&rows.length)best=rows[0];
+    if(!best)return;
+    const[dx,dy]=best,px=dx*T,py=dy*T,s=bstyle(bi);
+    // kapı
+    R(g,px+6,py+12,12,12,CPAL.out);R(g,px+7,py+13,10,11,k==='albatros'?'#a8d4e4':'#5a3a2a');R(g,px+11,py+13,1,11,CPAL.out);R(g,px+7,py+13,10,1,lit(s.trim,.2));
+    if(k==='albatros'){R(g,px+8,py+15,3,4,'#d8f0f8');R(g,px+13,py+15,3,4,'#d8f0f8')}
+    R(g,px+4,py+11,16,2,s.trim);
+    if(k==='valilik'||k==='kongre'){ // alınlık
+      for(let j=0;j<10;j++){const w=Math.round((j+1)*1.6);R(g,px+12-w,py+10-j,2*w,1,j===0?CPAL.out:s.trim);}
+      R(g,px+2,py+10,20,1,CPAL.out);
+    }
+    if(k==='albatros'){for(let i=0;i<6;i++){R(g,px-12+i*8,py+14,8,5,i%2?'#fff4e4':'#d84a3a')}R(g,px-12,py+19,48,1,'rgba(40,20,40,.35)')}
+    CT.doors[k]={tx:dx,ty:dy,x:px+T/2,y:py+T-2,ax:px+T/2,ay:(dy+1)*T+T-2,atx:dx,aty:dy+1,b};
+  });
+  // camiler: kubbe
+  D.blds.forEach((b,i)=>{
+    if(b.kind==='mosque'&&b.n>=9){
+      const cx=((b.x0+b.x1+1)/2)*T,cy=((b.y0+b.y1+1)/2)*T-4,r=Math.min(14,Math.max(7,Math.min(b.x1-b.x0+1,b.y1-b.y0+1)*T*.28));
+      ellip(g,cx,cy+r*.55,r+1,Math.ceil(r*.35),'rgba(28,20,52,.28)');
+      pcircle(g,cx,cy,r+1,CPAL.out);pcircle(g,cx,cy,r,'#9aaec6');pcircle(g,cx-1,cy-2,Math.round(r*.7),'#b4c6dc');pcircle(g,cx-2,cy-3,Math.round(r*.35),'#d8e6f2');
+      R(g,cx-1,cy-r-5,2,5,'#e8c14e');
+      CT.minarets.push({x:(b.x1+1)*T-4,y:(b.y0+1)*T+8,h:40});
+    }
+  });
+  CT.cbg=cv;
+}
+/* ═══════════ SAHNE NESNELERİ (ağaç, lamba, bank, işaret…) ═══════════ */
+function cityProps(){
+  const D=SIVAS,W=D.w,H=D.h,G=(x,y)=>x<0||y<0||x>=W||y>=H?'p':D.grid[y][x];
+  CT.props=[];CT.lamps=[];CT.benches=[];CT.seats=[];CT.tables=[];
+  // ağaçlar
+  const trees=D.trees.map(t=>[t[0]*T,t[1]*T]);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(G(x,y)==='g'&&hash2(x,y,501)<.11)trees.push([x*T+6+hash2(x,y,502)*12,y*T+10+hash2(x,y,503)*12]);
+  trees.forEach((t,i)=>{const sz=hash2(i,5,5),k=sz<.35?0:(sz<.8?1:2);CT.props.push({z:t[1],x:t[0],y:t[1],type:'tree',k,v:hash2(i,6,6)})});
+  // lambalar (yol kenarında)
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){
+    const c=G(x,y);if(c!=='f'&&c!=='q'&&c!=='p')continue;
+    const nearR=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G(x+dx,y+dy)==='r');
+    if(nearR&&hash2(x,y,601)<.2&&!CT.lamps.some(l=>Math.hypot(l.x-(x*T+12),l.y-(y*T+14))<T*5)){const l={x:x*T+12,y:y*T+14};CT.lamps.push(l);CT.props.push({z:l.y,x:l.x,y:l.y,type:'lamp'})}
+  }
+  // meydan lambaları
+  for(let y=1;y<H-1;y+=6)for(let x=1;x<W-1;x+=6){if(G(x,y)==='q'&&!CT.lamps.some(l=>Math.hypot(l.x-(x*T+12),l.y-(y*T+14))<T*4)){const l={x:x*T+12,y:y*T+14};CT.lamps.push(l);CT.props.push({z:l.y,x:l.x,y:l.y,type:'lamp'})}}
+  // bankalar (meydan ve yaya yollarında, ağaç yakınında)
+  let nb=0;
+  for(let y=2;y<H-2&&nb<26;y++)for(let x=2;x<W-2&&nb<26;x++){
+    if((G(x,y)==='q'||G(x,y)==='f')&&hash2(x,y,701)<.045&&!CT.benches.some(b=>Math.hypot(b.x-(x*T+12),b.y-(y*T+18))<T*3.5)&&G(x,y+1)!=='r'&&G(x,y-1)!=='r'){
+      const b={x:x*T+12,y:y*T+19,occ:null};CT.benches.push(b);CT.props.push({z:b.y,x:b.x,y:b.y,type:'bench'});nb++}
+  }
+  // park yolları üzerindeki banklar
+  // anıt (Sivas Kongresi ve Atatürk Anıtı)
+  const mon=D.nodes.find(n=>n.n.indexOf('Atatürk')>=0)||null;
+  const mt=mon?{x:mon.x*T,y:mon.y*T}:{x:28.7*T,y:39.8*T};
+  CT.monument=mt;CT.props.push({z:mt.y+6,x:mt.x,y:mt.y,type:'monument'});
+  // havuz fıskiyesi
+  let sx=0,sy=0,sn=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(G(x,y)==='w'){sx+=x;sy+=y;sn++}
+  CT.pool=sn?{x:(sx/sn+.5)*T,y:(sy/sn+.5)*T}:null;
+  if(CT.pool)CT.props.push({z:CT.pool.y,x:CT.pool.x,y:CT.pool.y,type:'fountain'});
+  // bayraklar
+  [['valilik',-6],['belediye',-4],['jandarma',0]].forEach(([k,off])=>{const d=CT.doors[k];if(!d)return;const b=d.b;CT.props.push({z:(b.y1+1)*T+8,x:((b.x0+b.x1+1)/2)*T+(k==='valilik'?-16:16),y:(b.y1+1)*T+6,type:'flag',h:k==='jandarma'?30:38})});
+  // otobüs durakları
+  D.stops.forEach(s=>{CT.props.push({z:s[1]*T+6,x:s[0]*T,y:s[1]*T,type:'stop'})});
+  // minareler
+  CT.minarets.forEach(m=>CT.props.push({z:m.y+2,x:m.x,y:m.y,type:'minaret',h:m.h}));
+  // Albatros masaları
+  const ad=CT.doors.albatros;
+  if(ad){
+    const cand=[[-3.2,2.2],[3.2,2.2],[-3.2,4.4],[3.2,4.4],[0,4.4]];let k=0;
+    cand.forEach(c=>{
+      const tx=Math.floor(ad.tx+c[0]),ty=Math.floor(ad.ty+c[1]);
+      if(!['f','p','q','g'].includes(G(tx,ty)))return;
+      const x=tx*T+12,y=ty*T+16,tb={x,y,id:k++};CT.tables.push(tb);
+      CT.props.push({z:y,x,y,type:'table',tb});
+      CT.seats.push({x:x-14,y:y+2,dir:'right',occ:null,tb},{x:x+14,y:y+2,dir:'left',occ:null,tb});
+      CT.props.push({z:y+3,x:x-14,y:y+2,type:'chairL'},{z:y+3,x:x+14,y:y+2,type:'chairR'});
+    });
+  }
+  // park arabaları
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(G(x,y)==='k'&&hash2(x,y,801)<.34&&G(x+1,y)==='k'){const c=hash2(x,y,802);CT.props.push({z:y*T+19,x:x*T+T,y:y*T+19,type:'pcar',col:CARC[(c*CARC.length)|0],hor:true})}
+  }
+}
+const CARC=['#d8d4de','#2f3a5a','#b8433a','#6a8aa8','#e8e8ee','#3a3a48','#c4a24a','#4a7a58','#8a8a98'];
+/* ═══════════ YÜRÜME IZGARASI & YOL BULMA ═══════════ */
+function cityNav(){
+  const D=SIVAS,W=D.w,H=D.h;const cost=new Float32Array(W*H);
+  const crossN=D.cross;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const c=D.grid[y][x];let v=Infinity;
+    if(c==='f')v=1;else if(c==='q')v=1;else if(c==='p')v=1.25;else if(c==='g')v=1.5;else if(c==='k')v=1.6;
+    else if(c==='r'){v=7;if(crossN.some(n=>Math.hypot(n[0]-x-.5,n[1]-y-.5)<2.4))v=1.4}
+    cost[y*W+x]=v;
+  }
+  CT.cost=cost;
+  CT.walk=[];CT.edge=[];CT.plaza=[];CT.poolEdge=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const c=D.grid[y][x];
+    if(c==='f'||c==='q'||c==='p'){CT.walk.push([x,y]);if(c==='q')CT.plaza.push([x,y]);
+      if(x<2||y<2||x>W-3||y>H-3)CT.edge.push([x,y]);
+      if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const a=D.grid[y+dy]&&D.grid[y+dy][x+dx];return a==='w'}))CT.poolEdge.push([x,y])}
+  }
+}
+function pathFind(sx,sy,tx,ty){ // karo koordinatları; ızgarada Dijkstra
+  const W=CT.W,H=CT.H,cost=CT.cost;
+  const fix=(x,y)=>{x=Math.max(0,Math.min(W-1,x));y=Math.max(0,Math.min(H-1,y));if(isFinite(cost[y*W+x]))return[x,y];
+    for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<W&&b<H&&isFinite(cost[b*W+a]))return[a,b]}return[x,y]};
+  [sx,sy]=fix(sx,sy);[tx,ty]=fix(tx,ty);
+  const N=W*H,dist=new Float32Array(N).fill(1e9),prev=new Int32Array(N).fill(-1),done=new Uint8Array(N);
+  const heap=[];const push=(d,i)=>{heap.push([d,i]);let k=heap.length-1;while(k>0){const p=(k-1)>>1;if(heap[p][0]<=heap[k][0])break;[heap[p],heap[k]]=[heap[k],heap[p]];k=p}};
+  const pop=()=>{const t=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let k=0;for(;;){let a=2*k+1,b=a+1,m=k;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===k)break;[heap[m],heap[k]]=[heap[k],heap[m]];k=m}}return t};
+  const s=sy*W+sx,e=ty*W+tx;dist[s]=0;push(0,s);
+  while(heap.length){
+    const[d,i]=pop();if(done[i])continue;done[i]=1;if(i===e)break;
+    const x=i%W,y=(i/W)|0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy)continue;const a=x+dx,b=y+dy;if(a<0||b<0||a>=W||b>=H)continue;
+      const c=cost[b*W+a];if(!isFinite(c))continue;
+      if(dx&&dy&&(!isFinite(cost[y*W+a])||!isFinite(cost[b*W+x])))continue;
+      const nd=d+c*(dx&&dy?1.41:1),j=b*W+a;if(nd<dist[j]){dist[j]=nd;prev[j]=i;push(nd,j)}
+    }
+  }
+  if(!done[e])return null;
+  const out=[];for(let i=e;i!==-1;i=prev[i])out.push([i%W,(i/W)|0]);out.reverse();
+  return out;
+}
+/* ═══════════ YAYALAR ═══════════ */
+const NAMES_F=['Ayşe','Fatma','Zeynep','Elif','Emine','Hatice','Merve','Selin','Büşra','Esra','Gül','Nur','Sema','Derya','Yasemin','Leyla'];
+const NAMES_M=['Mehmet','Ahmet','Mustafa','Ali','Hasan','Emre','Burak','Murat','Kemal','Yusuf','Cem','Okan','Hüseyin','İbrahim','Serkan','Tolga'];
+const NAMES_L=['Yılmaz','Kaya','Demir','Çelik','Şahin','Arslan','Aydın','Öztürk','Koç','Polat','Güneş','Korkmaz'];
+const ROLEINFO={vatandas:'Vatandaş',memur:'Kamu çalışanı',ogrenci:'Öğrenci',yasli:'Emekli',turist:'Gezgin',simitci:'Simitçi',nobetci:'Nöbetçi',garson:'Garson',cocuk:'Çocuk'};
+function lookFor(role,fem){
+  const L={skin:pick(SKINS),hair:pick(HAIRS.slice(0,6)),shirt:pick(SHIRTS),pants:pick(PANTS),style:fem?pick(['long','bob','bun','long']):pick(['short','short','cap','bald']),acc:'',cap:pick(['#d84a3a','#3a5a9a','#2f3a5a']),eye:pick(['#3a9a58','#5a3a2a','#3a5a9a'])};
+  if(role==='yasli'){L.hair='#c8c8d2';L.shirt=pick(['#8a6a5a','#5a6a7a','#7a7a5a','#6a5a6a']);L.pants='#3a3a48';if(!fem)L.style=pick(['short','bald'])}
+  if(role==='memur'){L.shirt=fem?pick(['#dcdce6','#a47ae8','#2f3a5a']):pick(['#dcdce6','#4a8ae0','#dcdce6']);L.pants=pick(['#2a2a38','#3a4262']);L.style=fem?pick(['bob','bun']):'short'}
+  if(role==='ogrenci'){L.shirt=pick(['#e86a8a','#f0a43a','#3ac48a','#5a7ae0','#e04a4a']);L.pants=pick(['#4a6a8a','#3a4262','#2a2a38']);if(!fem)L.style=pick(['short','cap'])}
+  if(role==='turist'){L.shirt=pick(['#f0a43a','#3ac48a','#e86a8a','#4a8ae0']);L.style=fem?pick(['long','bun']):'cap';L.cap=pick(['#e8d04a','#4ac8e0','#e86a8a'])}
+  return L;
+}
+function newNPC(role,x,y,o={}){
+  const fem=o.fem!==undefined?o.fem:Math.random()<.5;
+  const L=o.look||lookFor(role,fem);
+  const n={id:CT.nid++,role,fem,name:(fem?pick(NAMES_F):pick(NAMES_M))+' '+pick(NAMES_L).charAt(0)+'.',...L,color:pick(STATUS_DOT),
+    x,y,dir:'down',pose:'stand',fr:0,ft:0,path:[],st:'idle',until:now()+rnd(1,6),act:{label:'duruyor'},bubble:null,emote:null,spd:rnd(21,29),
+    visits:0,seed:Math.random(),cool:now()+rnd(3,9)};
+  if(role==='yasli')n.spd*=.72;if(role==='cocuk')n.spd*=1.15;
+  if(o.name)n.name=o.name;Object.assign(n,o);
+  CT.npcs.push(n);if(CITY)chars=CT.npcs;
+  return n;
+}
+function visibleAt(x,y,m=20){const p=w2s(x,y);return p.x>-m*dpr&&p.x<view.width+m*dpr&&p.y>-m*dpr&&p.y<view.height+m*dpr}
+function cSay(n,text,dur=3.2,kind='say',force){
+  if(!force&&now()-CT.lastBub<2.6)return false;
+  if(!visibleAt(n.x,n.y,0))return false;
+  n.bubble={text,until:now()+dur,kind};CT.lastBub=now();return true;
+}
+function cEmote(n,ico,dur=2.2){n.emote={ico,until:now()+dur}}
+function goPx(n,x,y,label,then){
+  const p=pathFind(Math.floor(n.x/T),Math.floor((n.y-2)/T),Math.floor(x/T),Math.floor((y-2)/T));
+  if(!p||p.length<1){n.st='idle';n.until=now()+rnd(2,5);n.act={label:'duruyor'};return false}
+  n.path=p.map((q,i)=>({x:q[0]*T+T/2+(i>0&&i<p.length-1?(hash2(q[0],q[1],n.id)-.5)*10:0),y:q[1]*T+T-2+(i>0&&i<p.length-1?(hash2(q[1],q[0],n.id)-.5)*6:0)}));
+  n.path.push({x,y});n.st='walk';n.then=then||null;n.act={label:label||'yürüyor'};n.pose='walk';return true;
+}
+function hideInside(n,secs,where){n.hx=n.x;n.hy=n.y;n.x=-9999;n.st='in';n.until=now()+secs;n.where=where;n.act={label:where+' içinde'}}
+function nearestOf(arr,x,y,fn){let b=null,bd=1e9;arr.forEach(a=>{if(fn&&!fn(a))return;const d=Math.hypot(a.x-x,a.y-y);if(d<bd){bd=d;b=a}});return b}
+function npcDecide(n){
+  const t=now(),h=hourNow(),r=n.role;
+  if(r==='simitci')return vendorDecide(n);
+  if(r==='nobetci')return guardDecide(n);
+  if(r==='garson')return waiterDecide(n);
+  const opts=[];const add=(k,w)=>{if(w>0)opts.push([k,w])};
+  const day=h>=7&&h<22.5,work=h>=8.4&&h<17;
+  add('stroll',3);
+  if(CT.benches.some(b=>!b.occ))add('bench',r==='yasli'?4.5:1.4);
+  if(day&&CT.seats.some(s=>!s.occ))add('cafe',(r==='memur'&&h>=12&&h<14.2?6:1.1)*(r==='yasli'?1.3:1));
+  if(day&&CT.carts.length)add('simit',1.3);
+  if(CT.stops&&CT.stops.length)add('stop',.5);
+  add('pool',r==='cocuk'?3:1.1);
+  add('monument',r==='turist'?5:.5);
+  if(r==='turist'){add('kongre',2.5);add('photo',3)}
+  if(work&&(r==='memur'||r==='vatandas')&&(CT.doors.valilik||CT.doors.belediye))add('office',r==='memur'?(n.visits<1?9:3.5):1.2);
+  if(r==='memur'&&h>=17.2)add('leave',12);
+  add('leave',.35+Math.max(0,n.visits-3)*.9+(h>=22?3:0));
+  let tot=0;opts.forEach(o=>tot+=o[1]);let q=Math.random()*tot,k='stroll';for(const o of opts){q-=o[1];if(q<=0){k=o[0];break}}
+  n.visits++;
+  const rt=(arr)=>arr[(Math.random()*arr.length)|0];
+  if(k==='stroll'){const q=rt(CT.walk);goPx(n,q[0]*T+12+rnd(-5,5),q[1]*T+T-2,'dolaşıyor',()=>{n.st='idle';n.until=t+rnd(2,7);n.act={label:'etrafa bakıyor'};if(Math.random()<.3)npcChatter(n)})}
+  else if(k==='bench'){const b=nearestOf(CT.benches,n.x,n.y,b=>!b.occ&&Math.hypot(b.x-n.x,b.y-n.y)<T*30)||rt(CT.benches.filter(b=>!b.occ));if(!b)return npcDecide(n);b.occ=n.id;
+    goPx(n,b.x+(Math.random()<.5?-4:4),b.y+3,'bank arıyor',()=>{n.st='sit';n.pose=Math.random()<.35?'phone':'sit';n.dir='down';n.bench=b;n.until=now()+rnd(18,60);n.act={label:'bankta oturuyor'};n.x=b.x+(n.x>b.x?4:-4);n.y=b.y+3;if(r==='yasli'&&Math.random()<.5)cSay(n,'Hava ne güzel bugün…',3.4,'think')})}
+  else if(k==='cafe'){const s=rt(CT.seats.filter(s=>!s.occ));if(!s)return npcDecide(n);s.occ=n.id;
+    goPx(n,s.x,s.y+4,'Albatros’a gidiyor',()=>{n.st='sit';n.pose='sip';n.dir=s.dir;n.seat=s;s.tb.cup=true;n.x=s.x;n.y=s.y+4;n.until=now()+rnd(25,70);n.act={label:'Albatros’ta çay/kahve içiyor'};
+      const w=CT.npcs.find(x=>x.role==='garson');if(w)w.orders.push(n);if(Math.random()<.5)cSay(n,rt(['Bir çay alayım.','Kahve lütfen.','Bir de poğaça.','Sıcak bir şey lütfen.']),2.8)})}
+  else if(k==='simit'){const c=rt(CT.carts);goPx(n,c.v.x-14,c.v.y,'simit almaya gidiyor',()=>{n.st='idle';n.until=now()+4.5;n.dir='right';n.act={label:'simit alıyor'};
+      cSay(n,rt(['Bir simit alayım.','İki simit lütfen.','Sıcak mı?']),2.6);c.v.dir='left';c.v.until=Math.max(c.v.until,now()+4.5);
+      setTimeout(()=>{},0);n.buyAt=now()+1.8;n.buy=c})}
+  else if(k==='stop'){const s=rt(CT.stopsPx);if(!s)return npcDecide(n);goPx(n,s.x+rnd(-12,12),s.y+rnd(10,16),'durakta otobüs bekliyor',()=>{n.st='wait';n.until=now()+rnd(25,70);n.pose='stand';n.act={label:'otobüs bekliyor'};n.waitStop=s;if(Math.random()<.35)cEmote(n,'⌚',2.5)})}
+  else if(k==='pool'){const q=rt(CT.poolEdge);if(!q)return npcDecide(n);goPx(n,q[0]*T+12,q[1]*T+T-2,'havuz başında',()=>{n.st='idle';n.until=now()+rnd(10,28);n.act={label:'havuza bakıyor'};n.dir='up';if(Math.random()<.4)cEmote(n,'💧',2.5)})}
+  else if(k==='monument'||k==='photo'){const m=CT.monument;goPx(n,m.x+rnd(-26,26),m.y+rnd(18,34),'anıta gidiyor',()=>{n.st='idle';n.until=now()+rnd(10,24);n.dir='up';n.act={label:r==='turist'?'fotoğraf çekiyor':'anıta bakıyor'};
+      if(r==='turist'){n.pose='phone';cEmote(n,'📸',2.6);if(Math.random()<.6)cSay(n,rt(['Çok güzel!','Burası tarihî bir yer…','Bir de buradan çekeyim.']),3)}else if(Math.random()<.4)cSay(n,'Kongre burada toplanmış…',3.6,'think')})}
+  else if(k==='kongre'){const d=CT.doors.kongre;if(!d)return npcDecide(n);goPx(n,d.ax+rnd(-18,18),d.ay+8,'Kongre binasına bakıyor',()=>{n.st='idle';n.until=now()+rnd(10,22);n.dir='up';n.pose='phone';cEmote(n,'📸',2.4);n.act={label:'Kongre binasını çekiyor'}})}
+  else if(k==='office'){const d=Math.random()<.55?(CT.doors.valilik||CT.doors.belediye):(CT.doors.belediye||CT.doors.valilik);
+    goPx(n,d.ax,d.ay,'işi için binaya gidiyor',()=>{n.dir='up';goPx(n,d.x,d.y-8,'giriyor',()=>{n.dir='up';hideInside(n,rnd(22,80),d===CT.doors.valilik?'Valilik':'Belediye')})})}
+  else if(k==='leave'){const q=rt(CT.edge);goPx(n,q[0]*T+12,q[1]*T+T-2,'ayrılıyor',()=>{n.dead=true})}
+}
+const CHAT=[['Dün akşam ne yaptın?','Hiiç, evde dinlendim.'],['Simit alalım mı?','Olur, ben ısmarlayayım.'],['Yarın sınavım var…','Kolay gelsin, çalıştın zaten.'],['Çarşıya inecek miyiz?','Biraz sonra, önce çay.'],['Hava nasıl olacakmış?','Akşama yağmur diyorlar.'],['Şu bina çok eski değil mi?','Tarihî, hem de çok.']];
+function npcChatter(n){
+  if(!n.buddy||n.buddy.dead||n.buddy.st==='in')return;const b=n.buddy;
+  if(Math.hypot(b.x-n.x,b.y-n.y)>46)return;
+  const c=CHAT[(Math.random()*CHAT.length)|0];
+  if(cSay(n,c[0],2.6)){b.reply={t:now()+2.7,text:c[1]};n.dir=b.x>n.x?'right':'left';b.dir=n.x>b.x?'right':'left'}
+}
+function vendorDecide(n){
+  const t=now(),h=hourNow();
+  if(!n.homeSpots){n.homeSpots=n.spots}
+  if(h<6.5||h>=22){n.st='idle';n.until=t+20;n.act={label:'tezgâhını topluyor'};return}
+  const sp=n.homeSpots[(Math.random()*n.homeSpots.length)|0];
+  if(Math.hypot(sp.x-n.x,sp.y-n.y)<20){n.st='idle';n.until=t+rnd(25,60);n.act={label:'simit satıyor'};n.dir='down';return}
+  goPx(n,sp.x,sp.y,'arabasını sürüyor',()=>{n.st='idle';n.until=now()+rnd(40,110);n.act={label:'simit satıyor'};n.dir='down';n.shout=now()+rnd(3,8)});
+}
+function guardDecide(n){
+  const t=now(),d=n.post;
+  if(!d)return;
+  const far=Math.hypot(n.x-n.home.x,n.y-n.home.y)>14;
+  if(far){goPx(n,n.home.x,n.home.y,'nöbet yerine dönüyor',()=>{n.st='idle';n.dir='down';n.until=now()+rnd(30,80);n.act={label:'nöbet tutuyor'}});return}
+  if(Math.random()<.4){const o=n.patrol[(Math.random()*n.patrol.length)|0];goPx(n,o.x,o.y,'devriye geziyor',()=>{n.st='idle';n.until=now()+rnd(5,10);n.act={label:'çevreyi kolluyor'};n.dir='left'})}
+  else{n.st='idle';n.until=t+rnd(25,70);n.act={label:'nöbet tutuyor'};n.dir='down'}
+}
+function waiterDecide(n){
+  const t=now(),d=CT.doors.albatros;
+  n.orders=n.orders.filter(o=>!o.dead&&o.st==='sit'&&o.seat);
+  if(n.orders.length&&!n.served){const o=n.orders.shift();n.served=o;
+    goPx(n,o.seat.x+(o.seat.dir==='right'?-1:1)*0,o.seat.y+16,'sipariş götürüyor',()=>{n.st='idle';n.until=now()+3;n.dir='up';n.act={label:'servis yapıyor'};cEmote(n,'☕',2.4);cSay(n,['Buyurun, afiyet olsun.','Çayınız geldi.','Sıcak sıcak, dikkat edin.','Poğaçanız da burada.','Başka bir arzunuz?'][(Math.random()*5)|0],2.6);if(n.served){cEmote(n.served,'😊',2);n.served=null}});return}
+  const hx=d?d.ax-18:n.x,hy=d?d.ay+4:n.y;
+  if(Math.hypot(n.x-hx,n.y-hy)>10){goPx(n,hx,hy,'tezgâha dönüyor',()=>{n.st='idle';n.until=now()+rnd(4,9);n.dir='down';n.act={label:'servise hazır'}});return}
+  n.st='idle';n.until=t+rnd(3,7);n.act={label:'servise hazır'};n.dir='down';
+}
+function npcStep(n,dt){
+  const t=now();
+  n.ft+=dt;if(n.ft>(n.pose==='walk'?.17:.4)){n.ft=0;n.fr++}
+  if(n.reply&&t>=n.reply.t){cSay(n,n.reply.text,2.6,'say',true);n.reply=null}
+  if(n.st==='walk'){
+    if(!n.path.length){n.st='idle';n.pose='stand';if(n.then){const f=n.then;n.then=null;f(n)}if(n.st==='idle'&&!n.until)n.until=t+3;return}
+    const p=n.path[0],dx=p.x-n.x,dy=p.y-n.y,d=Math.hypot(dx,dy);let sp=n.spd*dt;
+    // araba yolunda ise hızlan
+    if(Math.abs(dx)>Math.abs(dy))n.dir=dx>0?'right':'left';else if(Math.abs(dy)>.4)n.dir=dy>0?'down':'up';
+    if(d<=sp){n.x=p.x;n.y=p.y;n.path.shift()}else{n.x+=dx/d*sp;n.y+=dy/d*sp}
+    n.pose='walk';
+    if(n.carry)n.carry();
+    return;
+  }
+  if(n.st==='in'){if(t>=n.until){n.x=n.hx;n.y=n.hy;n.st='idle';n.until=t+1;n.act={label:'binadan çıktı'};n.pose='stand';n.dir='down';n.visits=Math.max(n.visits,1)}return}
+  if(n.st==='sit'||n.st==='wait'||n.st==='idle'){
+    if(n.st!=='sit'&&n.pose==='walk')n.pose='stand';
+    if(n.buy&&t>=n.buyAt){cEmote(n,'🥨',2.4);if(n.buy.v&&visibleAt(n.x,n.y,0)&&Math.random()<.7)cSay(n.buy.v,'Buyur, sıcak sıcak.',2.4,'say',true);n.buy=null}
+    if(t>=n.until){
+      if(n.st==='sit'){
+        if(n.bench){n.bench.occ=null;n.y+=0;n.bench=null}
+        if(n.seat){n.seat.occ=null;n.seat.tb.cup=CT.seats.some(s=>s.tb===n.seat.tb&&s.occ&&s!==n.seat);n.seat=null}
+        n.pose='stand'
+      }
+      n.pose='stand';n.waitStop=null;
+      if(n.follow&&!n.follow.dead){n.until=t+3}
+      else if(n.role==='simitci'||n.role==='nobetci'||n.role==='garson')npcDecide(n);
+      else if(!n.cool||t>=n.cool)npcDecide(n);else n.until=t+2;
+    }
+    // simitçi sesleniyor
+    if(n.role==='simitci'&&t>=(n.shout||0)){n.shout=t+rnd(14,34);if(hourNow()>=7&&hourNow()<21)cSay(n,['Sıcak simit!','Simit, taze simit!','Susamlı simit var!'][(Math.random()*3)|0],2.4)}
+  }
+}
+/* ═══════════ ARAÇLAR ═══════════ */
+function carGraph(){
+  const nodes=new Map(),key=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+  const node=p=>{const k=key(p);let n=nodes.get(k);if(!n){n={x:p[0],y:p[1],adj:[],k};nodes.set(k,n)}return n};
+  SIVAS.roads.forEach(r=>{
+    if(r.t==='service')return;
+    const w=r.t==='primary'?3:(r.t==='tertiary'||r.t==='tertiary_link'?2.4:1.4),wd=r.t==='primary'?.62:(r.t==='tertiary'?.5:.38);
+    for(let i=0;i<r.p.length-1;i++){const a=node(r.p[i]),b=node(r.p[i+1]);if(a===b)continue;a.adj.push({n:b,w,wd,t:r.t});b.adj.push({n:a,w,wd,t:r.t})}
+  });
+  CT.gnodes=[...nodes.values()];
+}
+const CARKINDS=[{k:'sedan',len:26,wid:13,w:6},{k:'taxi',len:26,wid:13,w:2},{k:'van',len:30,wid:14,w:1.5},{k:'bus',len:46,wid:15,w:1.3},{k:'jandarma',len:26,wid:13,w:.4}];
+function spawnCar(anywhere){
+  if(!CT.gnodes||!CT.gnodes.length)return;
+  for(let tries=0;tries<30;tries++){
+    const n=CT.gnodes[(Math.random()*CT.gnodes.length)|0];
+    if(n.x<-3||n.y<-3||n.x>CT.W+3||n.y>CT.H+3)continue;
+    if(!n.adj.length)continue;
+    if(!anywhere&&visibleAt(n.x*T,n.y*T,60))continue;
+    const e=n.adj[(Math.random()*n.adj.length)|0];
+    let tw=0;CARKINDS.forEach(c=>tw+=c.w);let q=Math.random()*tw,kind=CARKINDS[0];for(const c of CARKINDS){q-=c.w;if(q<=0){kind=c;break}}
+    if(CT.cars.some(c=>Math.hypot(c.x-n.x*T,c.y-n.y*T)<40))continue;
+    const col=kind.k==='taxi'?'#f2c230':kind.k==='bus'?'#f4f1f8':kind.k==='jandarma'?'#e8ecf4':kind.k==='van'?pick(['#e8e8ee','#6a8aa8','#c4a24a']):pick(CARC);
+    CT.cars.push({id:CT.nid++,kind:kind.k,len:kind.len,wid:kind.wid,col,from:n,to:e.n,edge:e,x:n.x*T,y:n.y*T,dx:1,dy:0,v:0,vmax:rnd(34,52)*(e.t==='primary'?1.15:(e.t==='residential'?.78:1)),wait:0,stopT:0,pass:0,prev:null});
+    return;
+  }
+}
+function carStep(c,dt){
+  const tx=c.to.x*T,ty=c.to.y*T,dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy)||1;
+  c.dx=dx/d;c.dy=dy/d;
+  const off=c.edge.wd*T*.55,ox=-c.dy*off,oy=c.dx*off; // sağ şerit
+  // fren: önündeki araç / yaya
+  let blocked=false;const look=c.len*.5+16+c.v*.28;
+  const aheadX=c.x+c.dx*look,aheadY=c.y+c.dy*look;
+  if(c.pass<=0){
+    for(const o of CT.cars){if(o===c)continue;const rx=o.x-c.x,ry=o.y-c.y,along=rx*c.dx+ry*c.dy,lat=Math.abs(-rx*c.dy+ry*c.dx);
+      if(along>0&&along<look+o.len*.4&&lat<c.wid*.9+3){if(o.dx*c.dx+o.dy*c.dy>-.5||along<c.len*.7){blocked=true;break}}}
+    if(!blocked)for(const n of CT.npcs){if(n.x<0||n.st!=='walk')continue;const rx=n.x-c.x,ry=n.y-c.y,along=rx*c.dx+ry*c.dy,lat=Math.abs(-rx*c.dy+ry*c.dx);
+      if(along>0&&along<look&&lat<c.wid*.9+2){const nt=Math.floor(n.x/T),nty=Math.floor((n.y-2)/T);if(SIVAS.grid[nty]&&SIVAS.grid[nty][nt]==='r'){blocked=true;break}}}
+  }else c.pass-=dt;
+  // otobüs durağı
+  let stopHere=false;
+  if(c.kind==='bus'&&CT.stopsPx){const s=CT.stopsPx.find(s=>Math.hypot(s.x-c.x,s.y-c.y)<24);
+    if(s&&!c.stopped&&c.lastStop!==s){c.stopped=true;c.lastStop=s;c.stopT=now()+rnd(5,8);c.stopSpot=s;busStopEvent(c,s)}
+    if(c.stopped){if(now()<c.stopT)stopHere=true;else c.stopped=false}
+    if(!s&&c.lastStop&&Math.hypot(c.lastStop.x-c.x,c.lastStop.y-c.y)>60)c.lastStop=null}
+  const target=(blocked||stopHere)?0:c.vmax;
+  c.v+=(target-c.v)*Math.min(1,dt*(target?1.4:4.2));
+  if(blocked&&c.v<2){c.wait+=dt;if(c.wait>4.5){c.pass=3;c.wait=0}}else if(!blocked)c.wait=0;
+  const sp=c.v*dt;
+  if(d<=sp+1){
+    // düğüme vardı: sonraki yolu seç
+    const n=c.to;c.x=n.x*T;c.y=n.y*T;
+    const opts=n.adj.filter(a=>a.n!==c.from);
+    let pick_=null;
+    if(opts.length){let tw=0;opts.forEach(a=>tw+=a.w);let q=Math.random()*tw;for(const a of opts){q-=a.w;if(q<=0){pick_=a;break}}pick_=pick_||opts[0]}
+    else pick_=n.adj[0];
+    if(!pick_){c.dead=true;return}
+    c.from=n;c.to=pick_.n;c.edge=pick_;
+  }else{c.x+=c.dx*sp;c.y+=c.dy*sp}
+  c.dispX=c.x+ox;c.dispY=c.y+oy;
+  if(c.x<-6*T||c.y<-6*T||c.x>(CT.W+6)*T||c.y>(CT.H+6)*T)c.dead=true;
+}
+function busStopEvent(c,s){
+  // bekleyenler biner, birkaç kişi iner
+  CT.npcs.forEach(n=>{if(n.st==='wait'&&n.waitStop===s&&Math.random()<.85){n.board=c;n.st='walk';n.path=[{x:c.x-c.dx*10,y:c.y-c.dy*10}];n.then=(m)=>{m.dead=true};n.act={label:'otobüse biniyor'}}});
+  const k=(Math.random()*3)|0;for(let i=0;i<k;i++){setTimeout(()=>{if(!CITY)return;const n=newNPC(Math.random()<.2?'turist':pick(['vatandas','vatandas','ogrenci','memur']),s.x+rnd(-8,8),s.y+rnd(8,14));n.until=now()+.5;n.cool=0},500+i*700)}
+}
+function drawCar(g,c,tod){
+  const x=Math.round(c.dispX!==undefined?c.dispX:c.x),y=Math.round(c.dispY!==undefined?c.dispY:c.y);
+  const hor=Math.abs(c.dx)>=Math.abs(c.dy),L=c.len,W=c.wid;
+  const ang=hor?(c.dx>=0?0:Math.PI):(c.dy>=0?Math.PI/2:-Math.PI/2);
+  g.fillStyle='rgba(24,14,50,.3)';
+  if(hor)g.fillRect(x-L/2+1,y-W/2+3,L,W);else g.fillRect(x-W/2+3,y-L/2+2,W,L);
+  g.save();g.translate(x,y);g.rotate(ang);
+  const col=c.col,out=CPAL.out;
+  // gövde
+  g.fillStyle=out;g.fillRect(-L/2-1,-W/2-1,L+2,W+2);
+  g.fillStyle=col;g.fillRect(-L/2,-W/2,L,W);
+  g.fillStyle=lit(col,.3);g.fillRect(-L/2+1,-W/2+1,L-2,2);
+  g.fillStyle=dim(col,.2);g.fillRect(-L/2+1,W/2-3,L-2,2);
+  // tekerlek çıkıntıları
+  g.fillStyle='#22202e';const wl=c.kind==='bus'?[-L/2+7,L/2-12]:[-L/2+4,L/2-8];
+  wl.forEach(wx=>{g.fillRect(wx,-W/2-1,5,2);g.fillRect(wx,W/2-1,5,2)});
+  if(c.kind==='bus'){
+    g.fillStyle='#2f6fb0';g.fillRect(-L/2+1,-1,L-2,3);
+    g.fillStyle='#7fb6e8';for(let i=0;i<6;i++)g.fillRect(-L/2+5+i*7,-W/2+2,5,3),g.fillRect(-L/2+5+i*7,W/2-5,5,3);
+    g.fillStyle='#3a5a8a';g.fillRect(L/2-4,-W/2+2,3,W-4);
+  }else if(c.kind==='van'){
+    g.fillStyle=lit(col,.18);g.fillRect(-L/2+3,-W/2+2,L-12,W-4);g.fillStyle='#3a4e78';g.fillRect(L/2-8,-W/2+2,5,W-4);
+  }else{
+    g.fillStyle=lit(col,.14);g.fillRect(-L/2+8,-W/2+2,L*.4,W-4);
+    g.fillStyle='#3a4e78';g.fillRect(-L/2+8+L*.4,-W/2+2,4,W-4);g.fillRect(-L/2+5,-W/2+2,3,W-4);
+    if(c.kind==='taxi'){g.fillStyle='#fff6c8';g.fillRect(-L/2+12,-2,6,4);g.fillStyle=out;g.fillRect(-L/2+12,-3,6,1)}
+    if(c.kind==='jandarma'){g.fillStyle='#2f4f9a';g.fillRect(-L/2+3,-W/2+5,L-6,3);g.fillStyle='#d84a3a';g.fillRect(-L/2+12,-1,3,2);g.fillStyle='#3a6ad8';g.fillRect(-L/2+15,-1,3,2)}
+  }
+  // farlar / stoplar
+  g.fillStyle='#fff2a8';g.fillRect(L/2-2,-W/2+1,2,3);g.fillRect(L/2-2,W/2-4,2,3);
+  g.fillStyle=c.v<3||c.stopped?'#ff4a3a':'#a8322a';g.fillRect(-L/2,-W/2+1,2,3);g.fillRect(-L/2,W/2-4,2,3);
+  g.restore();
+  if(tod.a>.14){g.save();g.globalCompositeOperation='lighter';
+    const fx=x+c.dx*(L/2+10),fy=y+c.dy*(L/2+10);glow(g,fx,fy,26,'255,236,150',Math.min(.35,tod.a*.7));g.restore()}
+}
+/* ═══════════ GÜVERCİNLER ═══════════ */
+function spawnBirds(){
+  CT.birds=[];if(!CT.plaza.length)return;
+  for(let i=0;i<14;i++){const q=CT.plaza[(Math.random()*CT.plaza.length)|0];CT.birds.push({x:q[0]*T+rnd(2,22),y:q[1]*T+rnd(8,22),fly:0,h:0,dir:1,t:rnd(0,3),tx:0,ty:0,col:pick(['#9a98a8','#8a889a','#b0aebe','#7a788a'])})}
+}
+function birdStep(b,dt){
+  b.t-=dt;
+  if(b.fly>0){b.fly-=dt;const p=1-b.fly/b.fl;b.x+=(b.tx-b.x)*Math.min(1,dt*2.2);b.y+=(b.ty-b.y)*Math.min(1,dt*2.2);b.h=Math.sin(p*Math.PI)*16;if(b.fly<=0)b.h=0;return}
+  // yaklaşan yayadan kaç
+  for(const n of CT.npcs){if(n.x<0||n.st!=='walk')continue;if(Math.hypot(n.x-b.x,n.y-b.y)<22){const q=CT.plaza[(Math.random()*CT.plaza.length)|0];b.tx=q[0]*T+rnd(4,20);b.ty=q[1]*T+rnd(8,20);b.fl=b.fly=rnd(.9,1.5);b.dir=b.tx>b.x?1:-1;return}}
+  if(b.t<=0){b.t=rnd(.5,2.4);if(Math.random()<.35){b.tx=b.x+rnd(-8,8);b.ty=b.y+rnd(-4,4);b.x+=(b.tx-b.x)*.6;b.y+=(b.ty-b.y)*.6;b.dir=b.tx>b.x?1:-1}b.peck=Math.random()<.6}
+}
+/* ═══════════ ÇİZİM ═══════════ */
+const NPC_SPR=new Map();
+function sprOf(n){
+  const k=n.id+'|'+n.dir+'|'+n.pose+'|'+(n.fr%2);let s=NPC_SPR.get(k);
+  if(s)return s;
+  const cv=document.createElement('canvas');cv.width=44;cv.height=48;const g=cv.getContext('2d');
+  drawChar(g,n,n.dir,n.pose,n.fr,22,40);
+  NPC_SPR.set(k,cv);if(NPC_SPR.size>900)NPC_SPR.clear();return cv;
+}
+const CS=.74; // yaya ölçeği
+function drawNPC(g,n){
+  if(n.x<-100)return;
+  const x=Math.round(n.x),y=Math.round(n.y),sit=n.pose==='sit'||n.pose==='sip'||n.pose==='phone'&&n.st==='sit';
+  ellip(g,x,y-1,7,2,'rgba(24,14,50,.3)');
+  const s=sprOf(n);g.drawImage(s,Math.round(x-22*CS),Math.round(y-40*CS),Math.round(44*CS),Math.round(48*CS));
+}
+function treeDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y),r=p.k===0?7:p.k===1?10:13,cy=y-r-8;
+  ellip(g,x+2,y,r,Math.round(r*.35),'rgba(24,14,50,.3)');
+  g.fillStyle='#5a3e2e';g.fillRect(x-1,y-9,3,9);g.fillStyle='#7a5a3e';g.fillRect(x-1,y-9,1,9);
+  const gc=p.v<.5?['#4f8a48','#6aa85a','#8fc472']:['#46804a','#5f9e58','#82bc6c'];
+  pcircle(g,x,cy,r+1,'#2f5a38');pcircle(g,x,cy,r,gc[0]);
+  pcircle(g,x-Math.round(r*.2),cy-Math.round(r*.25),Math.round(r*.75),gc[1]);
+  pcircle(g,x-Math.round(r*.35),cy-Math.round(r*.45),Math.round(r*.4),gc[2]);
+  g.fillStyle=gc[0];for(let i=0;i<5;i++)g.fillRect(x+Math.round((hash2(x,y,i)-.5)*r*1.4),cy+Math.round((hash2(x,y,i+9)-.2)*r*1.0),2,1);
+}
+function lampDraw(g,p,tod){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  ellip(g,x,y,4,1,'rgba(24,14,50,.3)');
+  g.fillStyle='#2a2838';g.fillRect(x-1,y-26,3,26);g.fillStyle='#4a4860';g.fillRect(x-1,y-26,1,26);
+  g.fillStyle='#2a2838';g.fillRect(x-4,y-30,9,4);g.fillStyle=tod.a>.1?'#ffe8a0':'#d8d4c8';g.fillRect(x-3,y-29,7,2);
+}
+function benchDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  g.fillStyle='rgba(24,14,50,.28)';g.fillRect(x-10,y-1,22,4);
+  g.fillStyle='#3a2e3a';g.fillRect(x-10,y-12,20,1);g.fillRect(x-10,y-4,2,5);g.fillRect(x+8,y-4,2,5);
+  g.fillStyle='#9a7a56';g.fillRect(x-10,y-11,20,3);g.fillStyle='#b8946a';g.fillRect(x-10,y-11,20,1);
+  g.fillStyle='#7c5e3e';g.fillRect(x-10,y-6,20,3);g.fillStyle='#a07c54';g.fillRect(x-10,y-6,20,1);
+}
+function tableDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  ellip(g,x+1,y+1,9,3,'rgba(24,14,50,.3)');
+  g.fillStyle='#3a2e3a';g.fillRect(x-1,y-6,3,8);
+  ellip(g,x,y-8,8,4,CPAL.out);ellip(g,x,y-8,7,3,'#f2ead8');ellip(g,x-1,y-9,5,1,'#fffaf0');
+  if(p.tb.cup){g.fillStyle='#e8e6f0';g.fillRect(x-4,y-11,3,3);g.fillStyle='#8a5a3a';g.fillRect(x-4,y-11,3,1);g.fillStyle='#d84a3a';g.fillRect(x+2,y-10,2,2)}
+  else{g.fillStyle='#e8c14e';g.fillRect(x,y-11,1,2);g.fillStyle='#f08ab0';g.fillRect(x-1,y-12,3,1)}
+}
+function chairDraw(g,p,right){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  g.fillStyle='#3a2e3a';g.fillRect(x-3,y-2,6,2);
+  g.fillStyle='#b4504a';g.fillRect(x-4,y-8,8,6);g.fillStyle='#d4706a';g.fillRect(x-4,y-8,8,1);
+  g.fillStyle='#8a3a36';g.fillRect(right?x-4:x+2,y-14,2,7);
+}
+function flagDraw(g,p,t){
+  const x=Math.round(p.x),y=Math.round(p.y),h=p.h;
+  g.fillStyle='#d8d4de';g.fillRect(x,y-h,2,h);g.fillStyle='#e8c14e';g.fillRect(x-1,y-h-2,4,2);
+  for(let i=0;i<16;i++){const wv=Math.round(Math.sin(t*3+i*.5)*1.6*(i/16));g.fillStyle=i%2?'#d8322a':'#e0382e';g.fillRect(x+2+i,y-h+1+wv,1,11)}
+  g.fillStyle='#f4f1f8';g.fillRect(x+6,y-h+4+Math.round(Math.sin(t*3+3)*.8),3,3);g.fillStyle='#d8322a';g.fillRect(x+7,y-h+5+Math.round(Math.sin(t*3+3)*.8),2,1);
+}
+function stopDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  g.fillStyle='rgba(24,14,50,.26)';g.fillRect(x-14,y+1,30,4);
+  g.fillStyle='#4a4860';g.fillRect(x-13,y-18,2,18);g.fillRect(x+12,y-18,2,18);
+  g.fillStyle='#2f6fb0';g.fillRect(x-15,y-22,32,5);g.fillStyle='#5a9ad8';g.fillRect(x-15,y-22,32,1);
+  g.fillStyle='rgba(140,200,240,.35)';g.fillRect(x-12,y-17,26,14);
+  g.fillStyle='#f4f1f8';g.fillRect(x-6,y-6,10,2);
+}
+function minaretDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y),h=p.h;
+  g.fillStyle='rgba(24,14,50,.3)';g.fillRect(x-4,y,16,4);
+  g.fillStyle=CPAL.out;g.fillRect(x-4,y-h,9,h);g.fillStyle='#e8e0cc';g.fillRect(x-3,y-h,7,h);g.fillStyle='#fff6e0';g.fillRect(x-3,y-h,2,h);g.fillStyle=dim('#e8e0cc',.18);g.fillRect(x+2,y-h,2,h);
+  g.fillStyle=CPAL.out;g.fillRect(x-6,y-h+10,13,3);g.fillStyle='#d8cfb8';g.fillRect(x-5,y-h+11,11,1);
+  g.fillStyle='#8196b0';g.fillRect(x-3,y-h-6,7,6);g.fillRect(x-1,y-h-11,3,5);g.fillStyle='#e8c14e';g.fillRect(x,y-h-14,1,3);
+}
+function monumentDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  g.fillStyle='rgba(24,14,50,.3)';g.fillRect(x-14,y+6,34,5);
+  g.fillStyle=CPAL.out;g.fillRect(x-14,y-1,28,9);g.fillStyle='#b4aeb8';g.fillRect(x-13,y,26,7);g.fillStyle='#cfc9d2';g.fillRect(x-13,y,26,2);
+  g.fillStyle=CPAL.out;g.fillRect(x-8,y-14,17,16);g.fillStyle='#a8a2b0';g.fillRect(x-7,y-13,15,14);g.fillStyle='#c4bec8';g.fillRect(x-7,y-13,4,14);
+  g.fillStyle='#d8322a';g.fillRect(x-3,y-8,7,4);g.fillStyle='#f4f1f8';g.fillRect(x,y-7,2,2);
+  g.fillStyle=CPAL.out;g.fillRect(x-4,y-34,9,22);g.fillStyle='#5a5668';g.fillRect(x-3,y-33,7,20);g.fillStyle='#7a768a';g.fillRect(x-3,y-33,2,20);
+  g.fillStyle='#e0b898';g.fillRect(x-2,y-38,5,5);g.fillStyle='#4a4660';g.fillRect(x-2,y-39,5,2);
+  [[-18,4],[17,4],[-16,9],[15,9]].forEach(([dx,dy],i)=>{g.fillStyle=['#d84a3a','#f4e86a','#e86aa0','#d84a3a'][i];g.fillRect(x+dx,y+dy,3,3);g.fillStyle='#4f8a48';g.fillRect(x+dx,y+dy+2,3,1)});
+}
+function fountainDraw(g,p,t){
+  const x=Math.round(p.x),y=Math.round(p.y);
+  g.fillStyle='#d8d0e0';g.fillRect(x-3,y-4,7,6);g.fillStyle='#b8b0c4';g.fillRect(x-3,y-4,2,6);
+  for(let i=0;i<7;i++){const a=t*4+i*.9,hh=Math.round(8+Math.sin(a)*3);g.fillStyle='rgba(220,240,255,.85)';g.fillRect(x-3+i,y-4-hh,1,hh);}
+  g.fillStyle='rgba(220,240,255,.8)';g.fillRect(x-5,y-8,11,1);
+}
+function cartDraw(g,c,t){
+  const v=c.v,x=Math.round(v.x+13),y=Math.round(v.y);
+  g.fillStyle='rgba(24,14,50,.3)';g.fillRect(x-10,y-1,22,4);
+  g.fillStyle='#22202e';g.fillRect(x-9,y-3,4,4);g.fillRect(x+6,y-3,4,4);
+  g.fillStyle=CPAL.out;g.fillRect(x-11,y-15,24,13);g.fillStyle='#c0402e';g.fillRect(x-10,y-14,22,11);g.fillStyle='#e0604a';g.fillRect(x-10,y-14,22,2);
+  g.fillStyle='#bfe0ee';g.fillRect(x-9,y-23,20,9);g.fillStyle=CPAL.out;g.fillRect(x-9,y-23,20,1);g.fillRect(x-9,y-23,1,9);g.fillRect(x+10,y-23,1,9);
+  g.fillStyle='rgba(255,255,255,.4)';g.fillRect(x-8,y-22,4,7);
+  for(let i=0;i<5;i++){g.fillStyle='#c98a3a';g.fillRect(x-7+i*4,y-19,3,3);g.fillStyle='#e8b45a';g.fillRect(x-7+i*4,y-19,3,1);g.fillStyle='#bfe0ee';g.fillRect(x-6+i*4,y-18,1,1)}
+  g.fillStyle='#e8c14e';g.fillRect(x-11,y-17,24,2);g.fillStyle='#d8322a';g.fillRect(x-1,y-17,4,2);
+}
+function birdDraw(g,b,t){
+  const x=Math.round(b.x),y=Math.round(b.y);
+  if(b.fly>0||b.h>0){ellip(g,x,y,3,1,'rgba(24,14,50,.25)');const yy=y-Math.round(b.h)-4,w=Math.sin(t*30+x)>0;
+    g.fillStyle=b.col;g.fillRect(x-2,yy,5,2);g.fillStyle='#dcdae8';g.fillRect(x-2,yy+(w?-2:2),2,1);g.fillRect(x+1,yy+(w?-2:2),2,1);g.fillStyle='#4a4860';g.fillRect(x+(b.dir>0?3:-3),yy-1,1,1);return}
+  ellip(g,x,y,3,1,'rgba(24,14,50,.25)');
+  g.fillStyle=b.col;g.fillRect(x-2,y-4,5,3);g.fillStyle='#dcdae8';g.fillRect(x-1,y-4,2,1);
+  const hx=b.dir>0?x+2:x-3,pk=b.peck&&Math.sin(t*9+x)>0?2:0;g.fillStyle='#4a4860';g.fillRect(hx,y-5+pk,2,2);g.fillStyle='#e8a43a';g.fillRect(b.dir>0?x+4:x-4,y-4+pk,1,1);
+  g.fillStyle='#d8788a';g.fillRect(x,y-1,1,1);g.fillRect(x+1,y-1,1,1);
+}
+function pcarDraw(g,p){
+  const x=Math.round(p.x),y=Math.round(p.y),L=26,W=13;
+  g.fillStyle='rgba(24,14,50,.3)';g.fillRect(x-L/2+1,y-W/2+3,L,W);
+  g.fillStyle=CPAL.out;g.fillRect(x-L/2-1,y-W/2-1,L+2,W+2);g.fillStyle=p.col;g.fillRect(x-L/2,y-W/2,L,W);g.fillStyle=lit(p.col,.28);g.fillRect(x-L/2+1,y-W/2+1,L-2,2);
+  g.fillStyle=lit(p.col,.14);g.fillRect(x-L/2+8,y-W/2+2,10,W-4);g.fillStyle='#3a4e78';g.fillRect(x-L/2+18,y-W/2+2,4,W-4);g.fillRect(x-L/2+5,y-W/2+2,3,W-4);
+}
+const PDRAW={tree:(g,p)=>treeDraw(g,p),lamp:lampDraw,bench:(g,p)=>benchDraw(g,p),table:(g,p)=>tableDraw(g,p),chairL:(g,p)=>chairDraw(g,p,false),chairR:(g,p)=>chairDraw(g,p,true),
+ flag:(g,p,t)=>flagDraw(g,p,t),stop:(g,p)=>stopDraw(g,p),minaret:(g,p)=>minaretDraw(g,p),monument:(g,p)=>monumentDraw(g,p),fountain:(g,p,t)=>fountainDraw(g,p,t),pcar:(g,p)=>pcarDraw(g,p)};
+function cityDraw(t){
+  const tod=timeOfDay(),g=wg;
+  g.globalCompositeOperation='source-over';
+  g.drawImage(CT.cbg,0,0);
+  // havuz parıltısı
+  if(CT.poolTiles)CT.poolTiles.forEach(([x,y])=>{for(let i=0;i<3;i++){const s=Math.sin(t*1.4+x*2+y*3+i*2.1);if(s>.55){g.fillStyle='rgba(220,240,255,.7)';g.fillRect(x*T+3+((i*7+x*3)%17),y*T+4+((i*5+y)%15),3,1)}}});
+  const items=[];
+  CT.props.forEach(p=>{const f=PDRAW[p.type];if(f)items.push({z:p.z,f:()=>f(g,p,t,tod)})});
+  CT.carts.forEach(c=>items.push({z:c.v.y+.5,f:()=>cartDraw(g,c,t)}));
+  CT.npcs.forEach(n=>{if(n.x>-100)items.push({z:n.st==='sit'?n.y+4:n.y,f:()=>drawNPC(g,n)})});
+  CT.cars.forEach(c=>items.push({z:(c.dispY||c.y)+(c.dispY?0:0)+2,f:()=>drawCar(g,c,tod)}));
+  CT.birds.forEach(b=>items.push({z:b.y+(b.h>0?30:0),f:()=>birdDraw(g,b,t)}));
+  items.sort((a,b)=>a.z-b.z).forEach(i=>i.f());
+  // akşam / gece
+  if(tod.a>.02){
+    const amb=Math.min(.6,tod.a*1.35);
+    g.fillStyle=`rgba(${tod.col},${amb})`;g.fillRect(0,0,world.width,world.height);
+    g.globalCompositeOperation='lighter';
+    const night=Math.min(1,tod.a/.42);
+    CT.lamps.forEach(l=>{glow(g,l.x,l.y-26,56,'255,196,110',.05+night*.32);glow(g,l.x,l.y-4,26,'255,214,150',.04+night*.12)});
+    if(night>.2){g.fillStyle=`rgba(255,214,130,${.5*night})`;CT.wins.forEach(w=>{g.fillRect(w[0],w[1],w[2],w[3])})}
+    g.globalCompositeOperation='source-over';
+  }
+  // yumuşak karartma kenar
+  g.drawImage(CT.vig,0,0);
+}
+/* ═══════════ SİMÜLASYON ═══════════ */
+function densAt(h){return h<5?.12:h<7?.12+(h-5)*.25:h<9?.62+(h-7)*.19:h<19?1:h<22?1-(h-19)*.22:.3}
+function cityRun(dt){
+  CT.tick+=dt;const t=now(),h=hourNow();
+  for(const n of CT.npcs)npcStep(n,dt);
+  for(const c of CT.cars)carStep(c,dt);
+  for(const b of CT.birds)birdStep(b,dt);
+  // arabaya bağlı simit arabası takip eder (carry yok; çizim satıcıya göre)
+  if(t>=CT.nextSpawn){
+    CT.nextSpawn=t+rnd(2.5,5);
+    const target=Math.round(densAt(h)*CT.target),cnt=CT.npcs.filter(n=>!['simitci','nobetci','garson'].includes(n.role)&&!n.dead).length;
+    if(cnt<target){
+      let q=null;for(let i=0;i<12;i++){const e=CT.edge[(Math.random()*CT.edge.length)|0];if(!visibleAt(e[0]*T,e[1]*T,40)||i>9){q=e;break}}
+      if(q){const roles=['vatandas','vatandas','vatandas','memur','ogrenci','ogrenci','yasli','turist'];
+        if(h>=8&&h<9.5)roles.push('memur','memur','memur');
+        const role=pick(roles);const n=newNPC(role,q[0]*T+12,q[1]*T+T-2);n.until=t+.2;n.cool=0;
+        if((role==='ogrenci'||role==='vatandas')&&Math.random()<.45){const m=newNPC(role,n.x+rnd(-10,10),n.y+rnd(-5,5));m.cool=0;m.until=t+.4;n.buddy=m;m.buddy=n;m.follow=n}
+        if(role==='yasli'&&Math.random()<.3){const k=newNPC('cocuk',n.x+10,n.y,{fem:Math.random()<.5});k.cool=0;k.until=t+.4;k.follow=n}
+      }
+    }else if(cnt>target+2){const v=CT.npcs.find(n=>!['simitci','nobetci','garson'].includes(n.role)&&n.st==='idle'&&!visibleAt(n.x,n.y,0));if(v)v.dead=true}
+  }
+  CT.npcs.forEach(n=>{ // arkadaş takibi: arkadaş liderin yanında kalır
+    if(n.follow&&!n.follow.dead&&n.st==='idle'&&n.follow.st==='walk'&&Math.hypot(n.x-n.follow.x,n.y-n.follow.y)>26&&n.follow.path.length){const p=n.follow.path[n.follow.path.length-1];goPx(n,p.x+rnd(-12,12),p.y+rnd(-4,8),'arkadaşının peşinde',()=>{n.st='idle';n.until=now()+rnd(3,8)})}
+    else if(n.follow&&n.follow.dead){n.follow=null}
+    if(n.follow&&n.follow.st==='in'&&n.st==='idle')n.cool=now()+8;
+  });
+  // ölenleri temizle
+  if(CT.npcs.some(n=>n.dead)){
+    CT.npcs=CT.npcs.filter(n=>{if(!n.dead)return true;if(n.bench)n.bench.occ=null;if(n.seat){n.seat.occ=null}if(selId===n.id){closeCard();followId=null}return false});
+    chars=CT.npcs;
+  }
+  if(CT.cars.some(c=>c.dead))CT.cars=CT.cars.filter(c=>!c.dead);
+  if(t>=CT.nextCar){CT.nextCar=t+rnd(1.2,3);const tc=Math.round(densAt(h)*CT.carTarget+2);if(CT.cars.length<tc)spawnCar(false)}
+}
+function citySetup(){
+  if(CT.ready)return;
+  const D=SIVAS;
+  cityBake();cityProps();cityNav();carGraph();
+  // vignette
+  const vg2=document.createElement('canvas');vg2.width=CT.W*T;vg2.height=CT.H*T;const vx=vg2.getContext('2d');
+  const gr=vx.createRadialGradient(vg2.width/2,vg2.height/2,Math.min(vg2.width,vg2.height)*.45,vg2.width/2,vg2.height/2,Math.max(vg2.width,vg2.height)*.72);
+  gr.addColorStop(0,'rgba(20,14,40,0)');gr.addColorStop(1,'rgba(20,14,40,.28)');vx.fillStyle=gr;vx.fillRect(0,0,vg2.width,vg2.height);CT.vig=vg2;
+  CT.poolTiles=[];for(let y=0;y<CT.H;y++)for(let x=0;x<CT.W;x++)if(D.grid[y][x]==='w')CT.poolTiles.push([x,y]);
+  CT.stopsPx=D.stops.map(s=>({x:s[0]*T,y:s[1]*T}));CT.stops=CT.stopsPx;
+  CT.target=34;CT.carTarget=12;
+  CT.npcs=[];CT.cars=[];CT.carts=[];
+  // simitçiler
+  const spots=[];const addSpot=(x,y)=>{if(x>0&&y>0)spots.push({x,y})};
+  const vd=CT.doors.valilik,bd=CT.doors.belediye;
+  const pl=CT.plaza;
+  const pick1=(f)=>pl.filter(f)[(Math.random()*pl.filter(f).length)|0];
+  if(vd)addSpot(vd.ax+34,vd.ay+6);if(bd)addSpot(bd.ax-30,bd.ay+6);if(CT.pool)addSpot(CT.pool.x+40,CT.pool.y+44);if(CT.monument)addSpot(CT.monument.x+30,CT.monument.y+34);
+  const sp2=spots.filter(s=>{const c=D.grid[Math.floor(s.y/T)]&&D.grid[Math.floor(s.y/T)][Math.floor(s.x/T)];return c&&c!=='b'&&c!=='w'&&c!=='r'});
+  const useSpots=sp2.length?sp2:[{x:CT.pool?CT.pool.x+30:600,y:CT.pool?CT.pool.y+40:700}];
+  for(let i=0;i<Math.min(3,useSpots.length);i++){
+    const s=useSpots[i],v=newNPC('simitci',s.x,s.y,{name:['Hasan Usta','Niyazi Abi','Recep'][i],fem:false,look:{skin:SKINS[1],hair:'#5a3a2a',shirt:'#f4f1f8',pants:'#3a3a48',style:'cap',cap:'#f4f1f8',acc:'',eye:'#3a5a9a'}});
+    v.spots=useSpots.filter((x,j)=>j===i||j===(i+1)%useSpots.length);v.until=now()+rnd(2,8);v.shout=now()+rnd(3,12);v.dir='down';
+    CT.carts.push({v});
+  }
+  // nöbetçiler
+  const guard=(k,col,pants,cap,names)=>{const d=CT.doors[k];if(!d)return;
+    names.forEach((nm,i)=>{const hx=d.ax+(i?20:-20),hy=d.ay+6;
+      const n=newNPC('nobetci',hx,hy,{name:nm,fem:false,look:{skin:pick(SKINS.slice(0,3)),hair:'#2a2030',shirt:col,pants,style:'cap',cap,acc:'',eye:'#3a5a9a'}});
+      n.post=d;n.home={x:hx,y:hy};n.patrol=[{x:d.ax+rnd(-50,50),y:d.ay+rnd(14,30)},{x:d.ax+rnd(-60,60),y:d.ay+rnd(10,36)}];n.until=now()+rnd(2,10);n.dir='down';n.act={label:'nöbet tutuyor'}})};
+  guard('valilik','#2b3f6b','#1f2a4a','#2b3f6b',['Polis Cem','Polis Aylin']);
+  guard('jandarma','#5e6a44','#4a5236','#5e6a44',['Jandarma Kaan','Jandarma Barış']);
+  guard('belediye','#2f6fb0','#2a2a38','#2f6fb0',['Güvenlik Selim']);
+  // Albatros garsonu
+  const ad=CT.doors.albatros;if(ad){const w=newNPC('garson',ad.ax-18,ad.ay+4,{name:'Garson Deniz',fem:false,look:{skin:SKINS[1],hair:'#2a2030',shirt:'#f4f1f8',pants:'#2a2a38',style:'short',acc:'',cap:'#d84a3a',eye:'#3a5a9a'}});w.orders=[];w.until=now()+rnd(2,6);w.dir='down'}
+  // başlangıç kalabalığı
+  const n0=Math.round(densAt(hourNow())*CT.target*.85);
+  for(let i=0;i<n0;i++){const q=CT.walk[(Math.random()*CT.walk.length)|0];const role=pick(['vatandas','vatandas','vatandas','memur','ogrenci','ogrenci','yasli','turist','cocuk']);
+    const n=newNPC(role,q[0]*T+12+rnd(-6,6),q[1]*T+T-2);n.until=now()+rnd(.2,12);n.cool=now()+rnd(0,6);
+    if(role==='cocuk'){n.follow=null}}
+  for(let i=0;i<9;i++)spawnCar(true);
+  spawnBirds();
+  CT.nextSpawn=now()+3;CT.nextCar=now()+2;
+  // POI listesi (hızlı atlama)
+  const P=(id,name,ico,x,y,z,txt)=>CT.pois.push({id,name,ico,x,y,z,txt});
+  const dd=k=>CT.doors[k];
+  if(dd('valilik'))P('valilik','Sivas Valiliği','🏛',dd('valilik').x,dd('valilik').y,2.2,'Valilik Ana Hizmet Binası. Kapıda nöbetçi polisler durur; gün boyu vatandaşlar ve memurlar girip çıkar.');
+  if(dd('kongre'))P('kongre','Kongre Binası','📜',dd('kongre').x,dd('kongre').y,2.2,'Sivas Kongresi’nin yapıldığı tarihî bina (OSM’de “Kongre Müzesi”). Gezginler fotoğraf çeker.');
+  if(dd('jandarma'))P('jandarma','Jandarma Binası','🛡',dd('jandarma').x,dd('jandarma').y,2.4,'Tarihî Jandarma Binası. Önünde jandarmalar nöbet tutar, ara sıra devriye gezer.');
+  if(dd('belediye'))P('belediye','Sivas Belediyesi','🏢',dd('belediye').x,dd('belediye').y,2.2,'Sivas Belediyesi ana binası. Önündeki otoparkta araçlar park eder.');
+  if(dd('albatros'))P('albatros','Albatros Kafe','☕',dd('albatros').x,dd('albatros').y+20,2.6,'Albatros Fırın ve Pasta (OSM’de bu adla kayıtlı). Önünde çay içenler ve garson Deniz.');
+  if(CT.monument)P('anit','Atatürk Anıtı','🗿',CT.monument.x,CT.monument.y,2.4,'Sivas Kongresi ve Atatürk Anıtı çevresi.');
+  if(CT.pool)P('havuz','Meydan Havuzu','⛲',CT.pool.x,CT.pool.y,2.2,'Hükümet Meydanı’ndaki havuz; güvercinler ve çocuklar burada.');
+  CT.ready=true;
+}
+/* ═══════════ MEKÂN GEÇİŞİ & MENÜ ═══════════ */
+const LOCS=[
+ {id:'ofis',name:'Haber Ofisi',sub:'Karakterlerin çalıştığı ofis · iç mekân',ico:'🏢'},
+ {id:'sivas',name:'Sivas Meydanı',sub:'Valilik · Kongre Binası · Jandarma · Belediye · Albatros Kafe · dış mekân',ico:'🏙'}
+];
+function enterLoc(id){
+  if(id===LOC){closeLocs();return}
+  closeCard();followId=null;selId=null;roomSel=null;camTo=null;BQ.length=0;
+  if(LOC==='ofis')OFFICE_CHARS=chars;
+  LOC=id;
+  if(id==='sivas'){
+    citySetup();CITY=CT;MW=CT.W;MH=CT.H;chars=CT.npcs;
+  }else{CITY=null;MW=36;MH=24;chars=OFFICE_CHARS}
+  world.width=MW*T;world.height=MH*T;soft.width=MW*T>>1;soft.height=MH*T>>1;
+  if(id==='sivas'){cam.z=Math.max(minZoom(),Math.min(2.2,VW/(26*T)));const d=CT.doors.valilik;cam.x=(d?d.x:MW*T/2)+40;cam.y=(d?d.y:MH*T/2)+30;clampCam();$('hint').textContent='Sivas Meydanı · OpenStreetMap verisi · alttan mekânlara atla';}
+  else{startView();$('hint').textContent='Karaktere dokun · sürükle · iki parmakla yakınlaştır'}
+  $('hint').style.opacity=1;setTimeout(()=>{$('hint').style.opacity=0},6000);
+  buildRoster();closeLocs();
+  try{localStorage.setItem('kd_loc',id)}catch(e){}
+}
+function flyTo(x,y,z){camTo={x,y,z:Math.max(minZoom(),Math.min(8,z))};followId=null}
+function cityRoster(){
+  const el=$('roster');el.innerHTML='';
+  CT.pois.forEach(p=>{const b=document.createElement('button');b.className='chip';b.innerHTML=`<span style="font-size:22px;padding:0 2px">${p.ico}</span><div>${p.name}<small>git</small></div>`;
+    b.onclick=()=>{flyTo(p.x,p.y-10,p.z);showPoi(p)};el.appendChild(b)});
+}
+function showPoi(p){
+  const el=$('card');el.className='card room';el.style.display='block';
+  el.innerHTML=`<div class="x" onclick="closeCard()">×</div><div class="tag">SİVAS MEYDANI · MEKÂN</div><h2>${p.ico} ${p.name}</h2><div class="role" style="margin-top:6px">${p.txt}</div><div class="dim" style="margin-top:8px">Bina içleri yok; dışarıdaki hayat canlı.</div>`;
+}
+function cityTap(cx,cy){
+  const w=s2w(cx,cy);let best=null,bd=1e9;
+  CT.npcs.forEach(n=>{if(n.x<0)return;const d=Math.hypot(n.x-w.x,(n.y-12)-w.y);if(d<bd){bd=d;best=n}});
+  if(best&&bd<18){selId=best.id;followId=best.id;cityCard(best);return}
+  const tx=Math.floor(w.x/T),ty=Math.floor(w.y/T);
+  const bi=SIVAS.grid[ty]&&SIVAS.grid[ty][tx]==='b'?SIVAS.bid[ty][tx]:-1;
+  if(bi>=0){const b=SIVAS.blds[bi];const p=b.sp&&CT.pois.find(p=>p.id===b.sp);
+    if(p){showPoi(p);return}
+    if(b.name){const el=$('card');el.className='card room';el.style.display='block';el.innerHTML=`<div class="x" onclick="closeCard()">×</div><div class="tag">BİNA · OSM</div><h2>${b.name}</h2><div class="dim">Harita verisinden alındı.</div>`;return}}
+  closeCard();
+}
+function cityCard(n){
+  const el=$('card');el.className='card';el.style.display='block';
+  el.innerHTML=`<div class="x" onclick="closeCard()">×</div><div class="tag">SİVAS MEYDANI · ${(ROLEINFO[n.role]||'').toUpperCase()}</div>
+   <div class="hd"><canvas id="cpt" width="26" height="24"></canvas><div><h2 style="color:${n.color}">${n.name}</h2><div class="role">${ROLEINFO[n.role]||''}</div></div></div>
+   <div class="mood" id="cityNow"></div><div class="story"><u>Şehir hayatı</u>Meydanda biri; kendi derdi, kendi yolu var. Takip et, nereye gittiğini gör.</div>`;
+  portrait(n,$('cpt'));cityCardUpdate();
+}
+function cityCardUpdate(){const n=chars.find(c=>c.id===selId),el=$('cityNow');if(!n||!el)return;el.innerHTML=`<b>Şu an:</b> ${n.act&&n.act.label||'duruyor'}${n.x<0?' (içeride)':''}`}
+function cityLabels(){
+  const labs=[['valilik','Sivas Valiliği','#e8c14e'],['belediye','Belediye','#7fc4f0'],['jandarma','Jandarma','#a8c46a'],['kongre','Kongre Binası','#e8a0d8'],['albatros','Albatros Kafe','#f09a8a']];
+  const s=scaleNow();if(s/dpr<.55)return;
+  vg.font=`700 ${Math.round(10*dpr)}px ui-monospace,Menlo,Consolas,monospace`;vg.textBaseline='middle';vg.textAlign='center';
+  labs.forEach(([k,txt,col])=>{const d=CT.doors[k];if(!d)return;const b=d.b,p=w2s(((b.x0+b.x1+1)/2)*T,b.y0*T-2);
+    if(p.x<-100||p.x>view.width+100||p.y<-20||p.y>view.height+40)return;
+    const w=Math.round(vg.measureText(txt).width+14*dpr),h=Math.round(15*dpr),x=Math.round(p.x-w/2),y=Math.round(p.y-h);
+    vg.fillStyle='#14121c';vg.fillRect(x-dpr,y-dpr,w+2*dpr,h+2*dpr);vg.fillStyle='rgba(11,11,13,.92)';vg.fillRect(x,y,w,h);vg.fillStyle=col;vg.fillRect(x,y,3*dpr,h);vg.fillStyle='#f4f1f8';vg.fillText(txt,p.x+dpr*1.5,y+h/2+dpr*.5)});
+  vg.textAlign='left';
+}
+function openLocs(){
+  const el=$('llist');el.innerHTML='';
+  LOCS.forEach(l=>{
+    const d=document.createElement('div');d.className='lc'+(l.id===LOC?' on':'');
+    d.innerHTML=`<canvas width="400" height="150"></canvas><div class="lt2"><b>${l.ico} ${l.name}</b>${l.id===LOC?'<em>buradasın</em>':''}<small>${l.sub}</small></div>`;
+    const cv=d.querySelector('canvas'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+    let src=null;if(l.id==='ofis')src=bg;else{if(!CT.ready){citySetup();}src=CT.cbg}
+    if(src){const sc=Math.max(400/src.width,150/src.height),sw=400/sc,sh=150/sc,sx=l.id==='sivas'?src.width*.42-sw/2:(src.width-sw)/2,sy=l.id==='sivas'?src.height*.42-sh/2:(src.height-sh)/2;g.drawImage(src,Math.max(0,sx),Math.max(0,sy),sw,sh,0,0,400,150)}
+    d.onclick=()=>enterLoc(l.id);el.appendChild(d);
+  });
+  $('locs').classList.add('open');
+}
+function closeLocs(){$('locs').classList.remove('open')}
 
 /* ═══════════ BAŞLAT ═══════════ */
 buildWorld();bakeBG();buildLights();resize();startView();
@@ -1759,6 +2616,7 @@ applySeeds();runSchedule(true);
 chars.slice(2,5).forEach((c,i)=>{if(c.act)c.act.until=now()+1+i*3});
 buildRoster();buildCreator();buildInfo();renderLogs();
 setTimeout(()=>{$('hint').style.opacity=0},7000);
+try{if(localStorage.getItem('kd_loc')==='sivas')enterLoc('sivas')}catch(e){}
 requestAnimationFrame(frame);
 </script>
 </body>
