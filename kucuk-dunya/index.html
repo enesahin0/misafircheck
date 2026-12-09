@@ -1102,7 +1102,8 @@ function render(t){
     }
     if(c.bubble){
       const left=c.bubble.until-now();
-      if(left>0||SPEED===0){const a=Math.min(1,Math.max(.1,left)*3);BQ.push({txt:c.bubble.text,kind:c.bubble.kind,ax:sp.x,ay:sp.y-off-(c.id===selId?14*dpr:0),a,id:c.id})}else c.bubble=null;
+      const m=12*dpr,vis=c.x>=0&&sp.x>-m&&sp.x<view.width+m&&sp.y>-m&&sp.y<view.height+m&&w2s(c.x,c.y).y>0;
+      if(!vis){}else if(left>0||SPEED===0){const a=Math.min(1,Math.max(.1,left)*3);BQ.push({txt:c.bubble.text,kind:c.bubble.kind,ax:sp.x,ay:sp.y-off-(c.id===selId?14*dpr:0),a,id:c.id})}else c.bubble=null;
     }
   });
   layoutBubbles();
