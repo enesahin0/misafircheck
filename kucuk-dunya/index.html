@@ -80,6 +80,18 @@ code{color:var(--cy2)}
 #hint{position:absolute;left:50%;top:calc(104px + var(--sat));transform:translateX(-50%);background:rgba(11,11,13,.85);border:2px solid #2a2838;color:var(--tx);
  font-size:11px;padding:5px 10px;pointer-events:none;transition:opacity 1s;white-space:nowrap}
 @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap");
+.why{color:#c9a0a0;font-size:12px;margin-top:-2px}
+.trs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.trs i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:10px;background:#2a2644;color:#cfc8ee}
+.mind{color:#9fe6de;font-size:12px;margin:4px 0}
+.rrow{display:grid;grid-template-columns:54px 92px 1fr;gap:8px;align-items:center;margin:4px 0;font-size:12px}.rrow span{color:var(--tx)}
+.rrow i{height:6px;background:#2a2644;border-radius:3px;position:relative;overflow:hidden}.rrow u{position:absolute;left:0;top:0;bottom:0}
+.mm{font-size:12px;color:#aeaac4;margin:2px 0}.mm span{color:#6e6a8a;margin-right:5px}.dim{color:#6e6a8a;font-size:12px}
+.pair{margin:0 0 10px;padding:8px 10px;background:#1b1830;border-radius:10px}.ph{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.ph span{color:#6e6a8a}
+.tier{font-style:normal;font-size:11px;padding:1px 8px;border-radius:9px;background:#2a2644}.t1{background:#27403a}.t-1{background:#4a2a30}
+.ps{font-size:11px;color:#8c88a8;margin-top:3px}
+.ln.st{color:#d6d6e0}
+.sl{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;font-size:12px}.sl input{width:100%}
+.tabs{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -99,9 +111,11 @@ code{color:var(--cy2)}
 <div id="roster"></div>
 
 <div id="drawer">
- <div class="tabs"><div class="tab on" data-p="chat">Sohbet</div><div class="tab" data-p="evt">Günlük</div><div class="tab" data-p="mk">+ Karakter</div><div class="tab" data-p="info">Rehber</div></div>
+ <div class="tabs"><div class="tab on" data-p="chat">Sohbet</div><div class="tab" data-p="story">Hikâye</div><div class="tab" data-p="bond">Bağlar</div><div class="tab" data-p="evt">Günlük</div><div class="tab" data-p="mk">+ Karakter</div><div class="tab" data-p="info">Rehber</div></div>
  <div id="dx">×</div>
  <div class="pane on" id="p-chat"><h3>SOHBET</h3><div id="chatLog"></div></div>
+ <div class="pane" id="p-story"><h3>HİKÂYE</h3><div id="storyLog"></div></div>
+ <div class="pane" id="p-bond"><h3>BAĞLAR</h3><div id="bondLog"></div></div>
  <div class="pane" id="p-evt"><h3>GÜNLÜK</h3><div id="evtLog"></div></div>
  <div class="pane" id="p-mk"></div>
  <div class="pane" id="p-info"></div>
@@ -717,31 +731,41 @@ function freeTileIn(room){
 
 /* ═══════════ KARAKTERLER ═══════════ */
 const CAST=[
- {name:'Defne',role:'Editör',verb:'haber yazıyor',skin:SKINS[0],hair:HAIRS[1],style:'long',shirt:SHIRTS[0],pants:PANTS[0],acc:'',
-  story:'Her sabah ilk gelen. Kahvesini şekersiz içer, yazıları kırmızı kalemle okur.'},
+ {name:'Defne',role:'Editör',verb:'haber yazıyor',skin:SKINS[0],hair:HAIRS[1],style:'long',shirt:SHIRTS[0],pants:PANTS[0],acc:'',rev:true,
+  tr:{soc:.5,warm:.5,temp:.5,pride:.8,sens:.4,dil:.92},
+  story:'Her sabah ilk gelen. Kahvesini şekersiz içer, yazıları kırmızı kalemle okur. Bülten kalitesinden asla taviz vermez; sert görünür ama emek verene kapısı açıktır.'},
  {name:'Baran',role:'Muhabir',verb:'haber yazıyor',skin:SKINS[1],hair:HAIRS[0],style:'short',shirt:SHIRTS[1],pants:PANTS[1],acc:'glasses',
-  story:'Sürekli bir şeylerin peşinde. Defterini kaybedip bulmayı hayatının sporu yaptı.'},
+  tr:{soc:.72,warm:.62,temp:.55,pride:.6,sens:.72,dil:.5},
+  story:'Sürekli bir şeylerin peşinde. Defterini kaybedip bulmayı hayatının sporu yaptı. Eleştiriye açık görünür ama içine atar.'},
  {name:'Selin',role:'Grafiker',verb:'eskiz çiziyor',skin:SKINS[0],hair:HAIRS[6],style:'bob',shirt:SHIRTS[4],pants:PANTS[0],acc:'headphones',
-  story:'Kulaklığı hiç çıkmaz. Pembe saçlı, renk paletlerine takıntılı.'},
+  tr:{soc:.35,warm:.72,temp:.25,pride:.4,sens:.85,dil:.6},
+  story:'Kulaklığı hiç çıkmaz. Pembe saçlı, renk paletlerine takıntılı. Kırıcı bir söz duyunca günlerce unutamaz.'},
  {name:'Tuna',role:'Video editörü',verb:'kurgu yapıyor',skin:SKINS[2],hair:HAIRS[0],style:'cap',shirt:SHIRTS[5],pants:PANTS[3],acc:'beard',cap:'#d84a3a',host:true,
-  story:'Kırmızı şapkası ve sakalıyla tanınır. Stüdyo ışığında en rahat o.'},
+  tr:{soc:.75,warm:.55,temp:.62,pride:.75,sens:.5,dil:.55},
+  story:'Kırmızı şapkası ve sakalıyla tanınır. Stüdyo ışığında en rahat o. Emeğinin sahiplenilmesinden nefret eder.'},
  {name:'Mira',role:'Stajyer',verb:'not alıyor',skin:SKINS[3],hair:HAIRS[0],style:'bun',shirt:SHIRTS[2],pants:PANTS[2],acc:'',
-  story:'Yeni katıldı, her şeyi öğrenmek istiyor. Herkes ona kahve ısmarlıyor.'},
- {name:'Ozan',role:'Yapımcı',verb:'telefonda konuşuyor',skin:SKINS[1],hair:HAIRS[3],style:'short',shirt:SHIRTS[3],pants:PANTS[1],acc:'',host:true,
-  story:'Toplantıların kralı. Her işin "ufak bir detayı" vardır.'},
- {name:'Pelin',role:'Yazı işleri',verb:'metin düzeltiyor',skin:SKINS[4],hair:HAIRS[2],style:'long',shirt:SHIRTS[6],pants:PANTS[0],acc:'glasses',
-  story:'Noktalama işaretlerinin bekçisi. Hata bulduğunda kendini tutamaz.'},
+  tr:{soc:.62,warm:.82,temp:.2,pride:.35,sens:.8,dil:.8},
+  story:'Yeni katıldı, her şeyi öğrenmek istiyor. Herkes ona kahve ısmarlıyor ama o hâlâ hata yapmaktan korkuyor.'},
+ {name:'Ozan',role:'Yapımcı',verb:'telefonda konuşuyor',skin:SKINS[1],hair:HAIRS[3],style:'short',shirt:SHIRTS[3],pants:PANTS[1],acc:'',host:true,rev:true,
+  tr:{soc:.86,warm:.34,temp:.5,pride:.92,sens:.3,dil:.5},
+  story:'Toplantıların kralı. Her işin "ufak bir detayı" vardır. Başarıyı sahiplenmekte hızlı, hatayı kabullenmekte yavaştır.'},
+ {name:'Pelin',role:'Yazı işleri',verb:'metin düzeltiyor',skin:SKINS[4],hair:HAIRS[2],style:'long',shirt:SHIRTS[6],pants:PANTS[0],acc:'glasses',rev:true,
+  tr:{soc:.3,warm:.5,temp:.45,pride:.7,sens:.6,dil:.96},
+  story:'Noktalama işaretlerinin bekçisi. Hata bulduğunda kendini tutamaz. Kalabalıkta suskun, Can’ın yanında nedense konuşkan.'},
  {name:'Can',role:'Teknik destek',verb:'bir şeyleri tamir ediyor',skin:SKINS[0],hair:HAIRS[5],style:'short',shirt:SHIRTS[7],pants:PANTS[2],acc:'beard',
-  story:'Her şeyi kapatıp açar. Çoğu zaman da işe yarar.'}
+  tr:{soc:.38,warm:.78,temp:.2,pride:.3,sens:.5,dil:.6},
+  story:'Her şeyi kapatıp açar. Çoğu zaman da işe yarar. Herkesin derdini dinler, kendi derdini kimseye söylemez.'}
 ];
 
 let chars=[];
 const STATUS_DOT=['#2fcf8a','#f06aa6','#f59a3a','#e8e8ee','#f2d04a','#b9a6f0','#5ec8f0','#f07a5a'];
 let nextId=1;
 function makeChar(d,deskSeat){
-  const c={id:nextId++,...d,color:STATUS_DOT[(nextId-2)%STATUS_DOT.length],
-    needs:{coffee:50+Math.random()*45,food:55+Math.random()*40,energy:60+Math.random()*35},
-    stats:{coffee:0,chat:0,steps:0},rel:{},act:null,path:[],sit:null,pose:'stand',dir:'down',fr:0,ft:0,talk:null,bubble:null,cool:0,x:0,y:0};
+  const c={id:nextId++,...d,tr:d.tr||genTraits(),color:STATUS_DOT[(nextId-2)%STATUS_DOT.length],
+    needs:{coffee:50+Math.random()*45,food:55+Math.random()*40,energy:60+Math.random()*35,social:50+Math.random()*45},
+    stats:{coffee:0,chat:0,steps:0},rel:{},mem:[],todo:[],guilt:{},grudge:null,fl:{},prog:0,emote:null,why:null,
+    thinkCool:now()+rnd(40,140),socCool:now()+rnd(60,240),act:null,path:[],sit:null,pose:'stand',dir:'down',fr:0,ft:0,talk:null,bubble:null,cool:0,x:0,y:0};
+  c.base=baseMood(c);c.mood={...c.base};
   if(deskSeat){c.desk=deskSeat;deskSeat.owner=c.id}
   return c;
 }
@@ -766,6 +790,7 @@ function allocDeskSeat(){
 function spawn(d){
   const s=allocDeskSeat();const c=makeChar(d,s);
   if(s){sitAt(c,s);c.act={type:'work',phase:'do',until:now()+rnd(8,25),label:c.verb}}
+  const w=curWin();c.prog=w?w.frac*100*rnd(.55,1):0;
   chars.push(c);return c;
 }
 let SIM=0,SPEED=1,T0=Date.now(),BLINK_T=0;
@@ -773,25 +798,433 @@ const now=()=>SIM,rt=()=>performance.now()/1000,gameDate=()=>new Date(T0+SIM*100
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-/* ═══════════ SOHBET METİNLERİ ═══════════ */
-const OPEN=['Bugün çok yoğun!','Kahve içtin mi?','Şu rapor hâlâ bitmedi.','Hava ne güzel olmuş.','Dünkü maçı izledin mi?','Yeni bir fikrim var!','Öğlen ne yesek?','Toplantıya geç kalmayalım.','Hafta sonu planın var mı?','Şu yeni diziyi izledin mi?','Klavyem bozuldu galiba.','Bir mola hak ettik.','Bu pencereden manzara bambaşka.','Çay mı kahve mi?'];
-const REPLY=['Aynen!','Haklısın.','Ha ha, doğru.','Bence de.','Bir bakayım.','Hadi kolay gelsin.','Yok artık!','Anlat anlat.','Bunu yazmak lazım!','Tam zamanıydı.'];
-const SOLO=['Hmm…','Bir kahve iyi giderdi.','Bu hafta bitmez bu…','Neredeydi o dosya?','Tamam, tamam.','Biraz esneyeyim.','Not almalıyım.','Of, mail kutusu!','Yeni fikir geliyor…'];
+/* ═══════════ SOSYAL MOTOR: kişilik · ruh hâli · ilişkiler · olaylar ═══════════
+   Karakterler rastgele dolaşmaz; bir NEDENLE hareket eder:
+   ihtiyaç (kahve/yemek/enerji/yalnızlık), iş baskısı (teslim saatleri), ruh hâli,
+   ilişkiler (arkadaşlık, gerginlik, kırgınlık, özür, teselli, dedikodu, aşk kıvılcımı).
+   İlişkiler tek yönlüdür: A'nın B'ye bakışı ile B'nin A'ya bakışı farklı olabilir. */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const hourNow=()=>{const d=gameDate();return d.getHours()+d.getMinutes()/60};
+const nm=c=>`<b style="color:${c.color}">${c.name}</b>`;
+/* Türkçe ek uyumu: Ozan'a, Pelin'i, Defne'yi, Can'dan, Mira'yla … */
+function ek(n,k){
+  const V='aeıioöuü',low=n.toLocaleLowerCase('tr');let lv='';
+  for(let i=low.length-1;i>=0;i--)if(V.includes(low[i])){lv=low[i];break}
+  const back='aıou'.includes(lv),round='ouöü'.includes(lv),ev=V.includes(low[low.length-1]);
+  const two=back?'a':'e',four=back?(round?'u':'ı'):(round?'ü':'i'),hard='fstkçşhp'.includes(low[low.length-1]),b=n+"'";
+  return k==='i'?b+(ev?'y':'')+four:k==='e'?b+(ev?'y':'')+two:k==='den'?b+(hard?'t':'d')+two+'n':k==='in'?b+(ev?'n':'')+four+'n':k==='le'?b+(ev?'y':'')+(two==='a'?'la':'le'):n;
+}
 
-/* ═══════════ DAVRANIŞ MOTORU ═══════════ */
-const LOGC=[],LOGE=[];
+/* ── kişilik ── */
+function genTraits(){const r=()=>Math.round((.15+Math.random()*.75)*100)/100;return{soc:r(),warm:r(),temp:r(),pride:r(),sens:r(),dil:r()}}
+function traitWords(c){const t=c.tr,w=[];
+  if(t.soc>.65)w.push('dışa dönük');else if(t.soc<.38)w.push('içine kapanık');
+  if(t.warm>.65)w.push('sıcakkanlı');else if(t.warm<.38)w.push('mesafeli');
+  if(t.temp>.62)w.push('çabuk sinirlenir');else if(t.temp<.3)w.push('sakin');
+  if(t.pride>.7)w.push('hırslı');
+  if(t.sens>.68)w.push('alıngan');
+  if(t.dil>.78)w.push('titiz');else if(t.dil<.35)w.push('rahat');
+  return w.slice(0,4)}
+const chem=(a,b)=>clamp(.5+.22*(a.tr.warm+b.tr.warm-1)+.14*(a.tr.soc+b.tr.soc-1)-.28*a.tr.temp*b.tr.temp,0,1);
+
+/* ── ruh hâli ── */
+const baseMood=c=>({joy:(c.tr.warm-.5)*24,stress:16+c.tr.temp*12,anger:0});
+function moodOf(c){const m=c.mood,n=c.needs;
+  if(m.anger>45)return['öfkeli','😠'];if(m.stress>68)return['gergin','😖'];if(m.joy<-32)return['üzgün','😢'];
+  if(n.energy<20)return['bitkin','😫'];if(m.joy>42)return['neşeli','😄'];if(m.joy>16)return['keyifli','🙂'];
+  if(m.stress>45)return['diken üstünde','😬'];return['sakin','😐']}
+function feel(c,dj,ds,da,why){const m=c.mood;
+  m.joy=clamp(m.joy+dj*(dj<0?.7+c.tr.sens*.6:1),-100,100);m.stress=clamp(m.stress+ds,0,100);m.anger=clamp(m.anger+da*(.7+c.tr.temp*.6),0,100);
+  if(why&&Math.abs(dj)+Math.abs(ds)+Math.abs(da)>=8)c.why={text:why,t:now()}}
+function remember(c,text){c.mem.unshift({t:gameDate(),text});if(c.mem.length>10)c.mem.pop()}
+function emote(c,ico,dur=2.4){c.emote={ico,until:now()+dur}}
+
+/* ── ilişkiler (yönlü) ── */
+function R_(a,b){return a.rel[b.id]||(a.rel[b.id]={aff:8,trust:30,ten:0,n:0,last:-1e9,spark:0,seed:0})}
+function tierOf(r){
+  if(r.aff<=-55||(r.ten>=70&&r.aff<=-20))return'düşman gibi';
+  if(r.aff<=-25||r.ten>=55)return'arası bozuk';
+  if(r.ten>=35)return'gergin';
+  if(r.aff>=68&&r.trust>=58)return r.spark>=45?'gönül bağı':'yakın dost';
+  if(r.aff>=38)return'arkadaş';
+  if(r.aff>=16||r.n>=3)return'tanıdık';
+  return'yabancı'}
+const TIERRANK={'düşman gibi':-3,'arası bozuk':-2,'gergin':-1,'yabancı':0,'tanıdık':1,'arkadaş':2,'yakın dost':3,'gönül bağı':3};
+function bump(a,b,aff,trust,ten){const r=R_(a,b),s=.75+a.tr.sens*.5;
+  r.aff=clamp(r.aff+(aff<0?aff*s:aff*(.85+a.tr.warm*.3)*(1-Math.max(0,r.aff)/125)),-100,100);
+  r.trust=clamp(r.trust+(trust<0?trust*s:trust),0,100);r.ten=clamp(r.ten+ten,0,100);r.last=now()}
+const PAIRSIG={};
+function pairR(a,b){const x=R_(a,b),y=R_(b,a);return{aff:(x.aff+y.aff)/2,trust:(x.trust+y.trust)/2,ten:Math.max(x.ten,y.ten),n:Math.max(x.n,y.n),spark:Math.max(x.spark,y.spark)}}
+function checkPair(a,b){
+  const k=Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id),lab=tierOf(pairR(a,b)),old=PAIRSIG[k];PAIRSIG[k]=lab;
+  if(old===undefined||old===lab)return;
+  const up=TIERRANK[lab]>TIERRANK[old];
+  if(lab==='gönül bağı')story(`💗 ${a.name} ile ${b.name} arasında özel bir bağ var artık.`,'💗');
+  else if(lab==='yakın dost')story(`🤝 ${a.name} ve ${b.name} yakın dost oldu.`,'🤝');
+  else if(lab==='arkadaş'&&up)story(`🙂 ${a.name} ve ${b.name} arkadaş oldu.`,'🙂');
+  else if(lab==='gergin'&&!up)story(`😬 ${a.name} ile ${b.name} arasında gerginlik var.`,'😬');
+  else if(lab==='arası bozuk')story(`💔 ${a.name} ile ${ek(b.name,'in')} arası bozuldu.`,'💔');
+  else if(lab==='düşman gibi')story(`⚔️ ${a.name} ile ${b.name} birbirine düşman kesildi.`,'⚔️');
+  else if(up&&TIERRANK[old]<0)story(`🕊 ${a.name} ve ${b.name} arasındaki buzlar eridi.`,'🕊');
+}
+
+/* ── iş ritmi: teslim saatleri ── */
+const WINS=[{s:8.5,e:12.5,name:'Öğle bülteni'},{s:12.5,e:17.5,name:'Akşam bülteni'}];
+const DAY={load:1.05};
+function curWin(){const h=hourNow();for(const w of WINS)if(h>=w.s&&h<w.e)return{...w,len:(w.e-w.s)*3600,frac:(h-w.s)/(w.e-w.s)};return null}
+const workHours=()=>{const h=hourNow();return h>=8.5&&h<19};
+function pressureOf(c){const w=curWin();if(!w||!c.desk)return 0;return clamp((w.frac-c.prog/100+.12)*1.5*DAY.load,0,1)}
+
+/* ── düşünceler: yalnızca bir nedenle, seyrek ── */
+let lastThinkAny=-1e9;
+const THOUGHTS={
+  argueA:['Fazla ileri gittim galiba…','Neden bu kadar sinirlendim ki…','Böyle olsun istemezdim.'],
+  argueV:['Bunu hak etmedim.','Bir süre konuşmasam iyi olur.','Hâlâ kulaklarım çınlıyor…'],
+  critAccept:['Haklıydı aslında, toparlamalıyım.','Daha dikkatli olmalıyım.'],
+  praised:['Emeğimin farkına varıldı, güzel.','Bugün iyi bir gün.'],
+  refused:['Bu işte yalnızım galiba…','Yardım istemek zor, bir de reddedilince…'],
+  helped:['İyi ki yardım etti, çok rahatladım.'],
+  forgiven:['İçim rahatladı.','Bazen bir özür her şeye yeter.'],
+  unforgiven:['Belki zamana ihtiyacı vardır…'],
+  credit:['O fikir benimdi… hâlâ inanamıyorum.','Emeğim başkasının adına yazıldı.'],
+  witness:['Ortam gerildi, huzursuz oldum.','Keşke araya girebilseydim.'],
+  lonely:['Bugün kimseyle doğru düzgün konuşmadım.','Biraz sohbet iyi gelirdi.'],
+  deadline:['Yetişemezsem bu iş biter…','Saat işliyor, yetiştirmeliyim.'],
+  missed:['Yetiştiremedim… beni nasıl görecekler?','Bu hafta hiç iyi gitmedi.'],
+  success:['Başardım! Tam zamanında.','Yorulduğuma değdi.'],
+  spark:['Neden onu görünce böyle oluyorum ki…','Gülümsemesi aklımdan çıkmıyor.'],
+  friend:['İyi ki varsın, dostum.','Böyle biriyle çalışmak güzel.'],
+  comforted:['Biri fark etti… iyi geldi.'],
+  coffee:['Bir kahve iyi olurdu…'],food:['Karnım zil çalıyor…'],energy:['Gözlerim kapanıyor…'],
+  angry:['Sakin ol, sakin ol…','Bu öfke geçecek.'],sad:['Moralim bozuk, geçer mi acaba?'],calm:['Her şey yolunda gibi.','Şimdilik sakin.']
+};
+function reflect(c,key,force){
+  const t=now(),m=c.mood,inten=clamp((Math.abs(m.joy)+m.stress+m.anger)/150,0,1);
+  if(!force&&(t<c.thinkCool||t-lastThinkAny<12||c.bubble))return;
+  const b=THOUGHTS[key];if(!b)return;
+  think(c,pick(b),4);c.thinkCool=t+lerp(260,90,inten);lastThinkAny=t}
+
+/* ── diyalog metinleri ── */
+const TALK_BANK=[
+ ['Bugün ortalık sakin, fark ettin mi?','Evet, nadir bir gün. Tadını çıkaralım.','Ha ha, bir çay molası hak ettik o zaman.'],
+ ['Dün akşam şu diziyi bitirdim, inanılmazdı!','Yok artık, sakın spoiler verme!','Söz, tek kelime etmem.'],
+ ['Öğlen ne yesek sence?','Aklımda lahmacun var.','Tamam, oyum sende.'],
+ ['Şu yeni kahve makinesini denedin mi?','Denedim, eskisinden çok iyi.','Bence de, artık sıraya girmiyorum.'],
+ ['Hafta sonu bir planın var mı?','Sahilde yürümek istiyorum, sen?','Ben evde film maratonu yapacağım.'],
+ ['Pencereden bakınca çalışmak içimden gelmiyor.','Aynen! Dışarısı çok güzel.','Bitince bir tur atalım.'],
+ ['Bu klimayla başım dertte, hep üşüyorum.','Ben de, ceket getirmiştim.','Haftaya battaniye getireceğim.'],
+ ['Bu bülten temposu hiç bitmiyor ya…','Her gün aynı koşturma.','Ama bir şekilde yetişiyoruz.']
+];
+const TALK_CLOSE=[
+ ['Son zamanlarda nasılsın, gerçekten?','İdare ediyorum, yoğunluk var.','Bir şey olursa bana söyle, olur mu?'],
+ ['Seninle konuşunca hep rahatlıyorum.','Ben de. İyi ki buradasın.','O zaman çıkışta bir çay?'],
+ ['Sana bir şey söyleyeyim mi? Bu işte tek eğlendiğim an bu.','Ha ha, aynı fikirdeyim.','Dedikodu saati açık sayılır o zaman.']
+];
+const TALK_STRESS=['Bugün kafam çok dolu, bir nefes alayım dedim.','Anlıyorum, bir mola bile iyidir.','Haklısın… iyi ki konuştuk.'];
+const TALK_NEW=['Merhaba! Seninle pek konuşamadık, nasıl gidiyor?','İyi, koşuşturma işte. Sen alışabildin mi?','Yavaş yavaş… ama bu sohbet iyi geldi.'];
+const TALK_SPARK=[
+ ['Şey… aklıma geldi, o kitaptan bahsetmiştin.','Hatırlaman çok hoş, getirdim sana.','Teşekkür ederim… hep bu kadar düşünceli misin?'],
+ ['Bilgisayarım yine tuhaf davranıyor.','Yine mi? Bahane arıyorsun galiba.','Belki… ama gelirsen çay benden.']
+];
+const CURT=['Şimdi hiç sırası değil…','Hı hı, biraz işim var.','Sonra konuşalım, olur mu?'];
+const CURT_A=['Tamam, rahatsız etmeyeyim.','Peki… kolay gelsin.'];
+
+/* ── karşılaşma planları ── */
+const VB={
+  talk:[(o)=>`${ek(o.name,'le')} sohbet ediyor`,(o)=>`${ek(o.name,'le')} sohbet ediyor`],
+  help:[(o)=>`${ek(o.name,'den')} yardım istiyor`,(o)=>`${ek(o.name,'i')} dinliyor`],
+  praise:[(o)=>`${ek(o.name,'i')} tebrik ediyor`,(o)=>`${ek(o.name,'den')} övgü alıyor`],
+  critique:[(o)=>`${ek(o.name,'e')} geri bildirim veriyor`,(o)=>`${ek(o.name,'den')} eleştiri alıyor`],
+  argue:[(o)=>`${ek(o.name,'le')} tartışıyor`,(o)=>`${ek(o.name,'le')} tartışıyor`],
+  apology:[(o)=>`${ek(o.name,'den')} özür diliyor`,(o)=>`${ek(o.name,'in')} özrünü dinliyor`],
+  comfort:[(o)=>`${ek(o.name,'i')} teselli ediyor`,(o)=>`${ek(o.name,'le')} dertleşiyor`],
+  vent:[(o)=>`${ek(o.name,'e')} dert yanıyor`,(o)=>`${ek(o.name,'i')} dinliyor`],
+  congrats:[(o)=>`${ek(o.name,'i')} kutluyor`,(o)=>`${ek(o.name,'den')} tebrik alıyor`]
+};
+const GOVB={
+  talk:o=>`${ek(o.name,'le')} konuşmaya gidiyor`,help:o=>`${ek(o.name,'den')} yardım istemeye gidiyor`,
+  praise:o=>`${ek(o.name,'i')} tebrik etmeye gidiyor`,critique:o=>`${ek(o.name,'le')} yazısını konuşmaya gidiyor`,
+  argue:o=>`${ek(o.name,'le')} hesaplaşmaya gidiyor`,apology:o=>`${ek(o.name,'den')} özür dilemeye gidiyor`,
+  comfort:o=>`${ek(o.name,'in')} yanına gidiyor`,vent:o=>`${ek(o.name,'e')} dertleşmeye gidiyor`,congrats:o=>`${ek(o.name,'i')} kutlamaya gidiyor`
+};
+VB.credit=VB.argue;GOVB.credit=GOVB.argue;
+let LASTCONF=-1e9;
+function conflictFx(x,y,mag,why){
+  LASTCONF=now();x.confCool=y.confCool=now()+2400;
+  feel(x,-8,+10,+mag*.8,why);feel(y,-12,+12,+mag,why);
+  bump(x,y,-mag*.35,-mag*.3,+mag*.9);bump(y,x,-mag*.5,-mag*.4,+mag*.9);
+  x.grudge={who:y,why,t:now(),done:1};y.grudge={who:x,why,t:now(),done:1};
+  [x,y].forEach(p=>{const o=p===x?y:x;if(Math.random()<.22+p.tr.warm*.4-p.tr.pride*.3)p.guilt[o.id]={at:now()+rnd(500,2400)}});
+  emote(x,'💢',3);emote(y,'💢',3);
+  setTimeout(()=>{reflect(x,'argueA');reflect(y,'argueV')},2500);
+  witness(x,y);
+  story(`💥 ${x.name} ile ${y.name} tartıştı: ${why}.`,'💥');
+  remember(x,`${y.name} ile tartıştı (${why}).`);remember(y,`${x.name} ile tartıştı (${why}).`);
+}
+function witness(a,b){
+  chars.forEach(w=>{if(w===a||w===b||w.talk||!sameRoom(w,a))return;
+    feel(w,-3,+6,0,`${a.name} ile ${ek(b.name,'in')} tartışmasına şahit oldu`);
+    const ra=R_(w,a).aff,rb=R_(w,b).aff;
+    if(ra>rb+14){bump(w,b,-2.5,-2,+3)}else if(rb>ra+14){bump(w,a,-2.5,-2,+3)}
+    remember(w,`${a.name} ile ${ek(b.name,'in')} tartışmasına şahit oldu.`);
+    if(Math.random()<.5)reflect(w,'witness')});
+}
+function planEnc(kind,a,b,ctx){
+  const A=(t,e)=>['a',t,e],B=(t,e)=>['b',t,e],rab=R_(a,b),rba=R_(b,a);
+  let lines=[],fx=()=>{};
+  if(kind==='talk'){
+    const p=.5+(chem(a,b)-.5)*.9+rba.aff/220-rba.ten/200-(b.mood.anger>38?.3:0)-(b.mood.stress>72?.15:0)+(b.needs.social<40?.12:0)+(ctx.forced?.2:0);
+    const ok=Math.random()<clamp(p,.1,.95),spark=Math.max(rab.spark,rba.spark)>=25&&rab.aff>25;
+    const snap=!ok&&b.tr.temp>.5&&(b.mood.stress>55||b.mood.anger>18||rba.ten>22)&&Math.random()<.3&&now()-LASTCONF>720;
+    if(snap)lines=[A(pick(TALK_BANK)[0]),B('Şimdi hiç sırası değil dedim, bırak da çalışayım!','💢'),A('Ne bu tavır, ben sadece…','😠'),B('Yeter!','💢')];
+    else if(!ok)lines=[A(pick(TALK_BANK)[0]),B(pick(CURT),'😒'),A(pick(CURT_A))];
+    else{
+      let tr;
+      if(spark&&Math.random()<.7)tr=pick(TALK_SPARK);
+      else if(a.mood.stress>60&&rab.aff>20)tr=TALK_STRESS;
+      else if(rab.n<2&&rba.n<2&&Math.random()<.6)tr=TALK_NEW;
+      else if(rba.aff>40&&Math.random()<.6)tr=pick(TALK_CLOSE);
+      else tr=pick(TALK_BANK);
+      lines=[A(tr[0]),B(tr[1]),A(tr[2])];
+    }
+    fx=()=>{
+      if(snap){conflictFx(a,b,24,'ters bir anda söylenen sözler yüzünden');return}
+      if(ok){
+        const g=clamp((chem(a,b)-.38)*6+.6,-.6,4.5);
+        bump(a,b,g,1.6,-1.5);bump(b,a,g,1.6,-1.5);a.needs.social=Math.min(100,a.needs.social+45);b.needs.social=Math.min(100,b.needs.social+45);
+        feel(a,+7,-4,0);feel(b,+7,-4,0);emote(a,'🙂',1.8);emote(b,'🙂',1.8);
+        if(spark){R_(a,b).spark+=4;R_(b,a).spark+=4;emote(a,'💗',2.4);setTimeout(()=>reflect(Math.random()<.5?a:b,'spark'),2200)}
+        else if(rba.aff>50&&Math.random()<.4)setTimeout(()=>reflect(b,'friend'),2200);
+      }else{bump(a,b,-1,-.5,+2);bump(b,a,-.5,0,+1);a.needs.social=Math.min(100,a.needs.social+26);a.socCool+=900;feel(a,-4,+2,0,`${b.name} sohbete yanaşmadı`)}
+    };
+  }
+  else if(kind==='help'){
+    const p=.42+b.tr.warm*.4+rba.aff/180+rba.trust/260-(b.mood.stress>65?.25:0)-(pressureOf(b)>.6?.2:0);
+    const ok=Math.random()<clamp(p,.1,.95);
+    lines=ok?[A(`${b.name}, şu işte takıldım, bir bakabilir misin?`),B('Tabii, göster bakalım.'),A('Çok sağ ol, hayat kurtardın!','😅')]
+            :[A(`${b.name}, şu işte takıldım, bir bakabilir misin?`),B('Şu an ben de yetişmeye çalışıyorum, kusura bakma.','😓'),A('Tamam, anlıyorum…','😔')];
+    fx=()=>{
+      if(ok){a.prog=Math.min(100,a.prog+9);b.prog=Math.max(0,b.prog-4);bump(a,b,+4.5,+5,-2);bump(b,a,+2.5,+2,-1);
+        feel(a,+8,-16,0,`${b.name} yardım etti`);feel(b,+5,+2,0);a.needs.social=Math.min(100,a.needs.social+20);
+        emote(a,'✨',2.2);setTimeout(()=>reflect(a,'helped'),2200);
+        if(Math.random()<.12)story(`🛟 ${b.name}, işi yetişmeyen ${ek(a.name,'e')} el uzattı.`,'🛟');remember(a,`${b.name} bana yardım etti.`);remember(b,`${ek(a.name,'e')} yardım ettim.`)}
+      else{bump(a,b,-2.5,-3,+3);bump(b,a,-.5,0,+1);feel(a,-6,+4,+2,`${b.name} yardım edemedi`);a.helpCool=now()+600;
+        setTimeout(()=>reflect(a,'refused'),2200);remember(a,`${ek(b.name,'den')} yardım isteyip geri çevrildim.`)}
+    };
+  }
+  else if(kind==='praise'){
+    lines=[A(`${b.name}, son yazın çok iyiydi, eline sağlık.`),B('Gerçekten mi? Çok teşekkürler!','✨'),A('Böyle devam.')];
+    fx=()=>{bump(b,a,+6,+5,-2);bump(a,b,+2,+2,0);feel(b,+18,-10,0,`${a.name} övdü`);feel(a,+3,0,0);emote(b,'✨',2.6);
+      setTimeout(()=>reflect(b,'praised'),2400);remember(b,`${a.name} yazımı övdü.`);
+      chars.forEach(f=>{if(f!==a&&f!==b&&R_(f,b).aff>40&&Math.random()<.6)f.todo.push({kind:'congrats',who:b,at:now()+rnd(25,90),until:now()+400})})};
+  }
+  else if(kind==='congrats'){
+    lines=[A(`Duydum, tebrikler ${b.name}!`),B('Sağ ol, desteğin çok değerli.','😊'),A('Hak ettin.')];
+    fx=()=>{bump(a,b,+3,+2,-1);bump(b,a,+3.5,+3,-1);feel(b,+8,-3,0);feel(a,+4,0,0);emote(b,'😊',2)};
+  }
+  else if(kind==='critique'){
+    const defend=Math.random()<clamp(.25+b.tr.temp*.5+b.tr.pride*.3-rba.trust/260+b.mood.stress/300-(rba.aff>40?.15:0),.1,.9);
+    lines=defend?[A(`${b.name}, bu haliyle yayına gidemez, ciddi eksikler var.`),B('Her şeye karışıyorsun, elimden geleni yaptım!','💢'),A('Standart bu, tartışmayız.'),B('Bu çok haksızlık!','💢')]
+                :[A(`${b.name}, bu metin yetişmemiş, baştan bakalım.`),B('Haklısın, düzeltirim.','😓'),A('Tamam, yardım lazımsa söyle.')];
+    fx=()=>{
+      if(defend){b.prog=Math.max(0,b.prog-10);conflictFx(a,b,34+b.tr.temp*14,'yazı eleştirisi yüzünden');}
+      else{feel(b,-6,+8,0,`${a.name} eleştirdi`);bump(b,a,-1.5,+1.5,+3);bump(a,b,0,+1,0);setTimeout(()=>reflect(b,'critAccept'),2400);remember(b,`${a.name} yazımı eleştirdi, haklıydı.`)}
+    };
+  }
+  else if(kind==='argue'){
+    const why=ctx.why||'aralarındaki gerginlik';
+    lines=[A(`${b.name}, seninle konuşmamız lazım. ${ctx.line||'Bu böyle devam edemez.'}`,'😠'),B('Yine mi suçlu benim?','💢'),A('Hep aynı şeyi yapıyorsun!','💢'),B('Yeter, bu kadar!','💢')];
+    fx=()=>conflictFx(a,b,ctx.mag||38,why);
+  }
+  else if(kind==='credit'){
+    lines=[A(`${b.name}, o fikir benimdi. Sunumda sen anlattın.`,'😠'),B('Ekip işi, bu kadar abartma.','🙄'),A('Bir teşekkür etmek bu kadar zor muydu?','💢'),B('Tartışmak istemiyorum.')];
+    fx=()=>conflictFx(a,b,46,'fikir sahiplenme meselesi yüzünden');
+  }
+  else if(kind==='apology'){
+    const ok=Math.random()<clamp(.32+b.tr.warm*.4+rba.trust/220-b.tr.pride*.15-rba.ten/260,.1,.92);
+    lines=ok?[A(`${b.name}, az önce fazla sert davrandım, özür dilerim.`,'😔'),B('Ben de abarttım, geçti gitti.','😊'),A('İyi ki konuştuk.')]
+            :[A(`${b.name}, az önce fazla sert davrandım, özür dilerim.`,'😔'),B('Hmm… bakarız.','😒'),A('Anlıyorum. Zamana ihtiyacın var.')];
+    fx=()=>{
+      if(ok){bump(a,b,+7,+6,-40);bump(b,a,+6,+5,-45);feel(a,+10,-10,-30,'barıştı');feel(b,+8,-8,-35,'barıştı');a.grudge=null;b.grudge=null;delete a.guilt[b.id];
+        emote(a,'🕊',2.5);emote(b,'😊',2.2);setTimeout(()=>{reflect(a,'forgiven');},2400);
+        story(`🕊 ${a.name}, ${ek(b.name,'den')} özür diledi; barıştılar.`,'🕊');remember(a,`${ek(b.name,'den')} özür diledim, barıştık.`);remember(b,`${a.name} özür diledi, barıştık.`)}
+      else{bump(a,b,+1,0,-8);bump(b,a,+1,0,-10);feel(a,-6,+4,0,`${b.name} özrünü kabul etmedi`);b.grudge=b.grudge||{who:a,why:'özrü yetersiz bulması',t:now(),done:1};setTimeout(()=>reflect(a,'unforgiven'),2400);remember(a,`${ek(b.name,'den')} özür diledim ama soğuk karşıladı.`)}
+    };
+  }
+  else if(kind==='comfort'){
+    const open=Math.random()<clamp(.3+rba.trust/120+b.tr.sens*.2,.2,.95),cof=rab.aff>45&&Math.random()<.6;
+    lines=open?[A(`İyi misin ${b.name}? Biraz dalgın görünüyorsun.`),B(b.why?`${b.why.text}… biraz bunaldım.`:'Biraz bunaldım, o kadar.','😔'),A(cof?'Gel, bir kahve ısmarlıyorum; yürüyünce geçer.':'Bir şey lazımsa buradayım, tamam mı?')]
+              :[A(`İyi misin ${b.name}? Biraz dalgın görünüyorsun.`),B('İyiyim, sadece yoğunluk.'),A('Tamam… ihtiyacın olursa buradayım.')];
+    fx=()=>{
+      if(open){bump(b,a,+5,+7,-3);bump(a,b,+4,+3,0);feel(b,+14,-16,-10,`${a.name} teselli etti`);feel(a,+3,0,0);b.needs.social=Math.min(100,b.needs.social+30);
+        if(cof)b.needs.coffee=Math.min(100,b.needs.coffee+30);emote(b,'💗',2.4);setTimeout(()=>reflect(b,'comforted'),2300);
+        story(`🫂 ${a.name}, üzgün ${ek(b.name,'i')} teselli etti.`,'🫂');remember(b,`${a.name} beni teselli etti.`)}
+      else{bump(a,b,+1,+1,0);bump(b,a,+1,+1,0)}
+      a.comfCool=a.comfCool||{};a.comfCool[b.id]=now()+9000;
+    };
+  }
+  else if(kind==='vent'){
+    const t=ctx.about,defend=t&&R_(b,t).aff>58&&Math.random()<.7;
+    lines=defend?[A(`${b.name}, ${t.name} yüzünden hâlâ içim içimi yiyor.`,'😠'),B(`${t.name} öyle biri değil bence, bir yanlış anlaşılma olabilir.`),A('Sen de mi onu tutuyorsun?','😒')]
+                :[A(`${b.name}, ${t.name} yüzünden hâlâ içim içimi yiyor.`,'😠'),B('Anlat bakalım, dinliyorum.'),A('Bana öyle haksızlık etti ki…'),B('Haklısın, bence de fazla kaçmış.')];
+    fx=()=>{
+      if(defend){bump(a,b,-3,-3,+3);feel(a,-3,+2,+4)}
+      else{bump(a,b,+4,+5,-1);bump(b,a,+3,+4,0);feel(a,+4,-6,-16,`${b.name} dertlerini dinledi`);b.needs.social=Math.min(100,b.needs.social+15);
+        const infl=R_(b,a).trust/100*(.5+b.tr.warm*.5);bump(b,t,-3*infl,-2*infl,+3*infl);
+        story(`🗨 ${a.name}, ${t.name} hakkında ${ek(b.name,'e')} dert yandı; ikisi birbirine yakınlaştı.`,'🗨');remember(b,`${a.name} ${t.name} hakkında bana dert yandı.`)}
+      a.vented=now();
+    };
+  }
+  return{lines,fx,vb:[VB[kind==='talk'?'talk':kind][0],VB[kind==='talk'?'talk':kind][1]]};
+}
+
+/* ── karşılaşma yürütücüsü ── */
+const ENCS=[];let LASTTALK=-1e9;
+function beginEnc(a,b,enc){
+  const plan=planEnc(enc.kind,a,b,enc.ctx||{});
+  const e={a,b,kind:enc.kind,lines:plan.lines,i:0,next:now()+.4,fx:plan.fx,vb:plan.vb,fin:0};
+  a.talk={enc:e,with:b,role:0};b.talk={enc:e,with:a,role:1};
+  b.preTalk={pose:b.pose,dir:b.dir};if(!b.sit)b.pose='stand';
+  const dx=b.x-a.x,dy=b.y-a.y;
+  a.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');if(!b.sit)b.dir=oppo(a.dir);
+  a.act.label=plan.vb[0](b);a.act.until=now()+999;
+  const t=now();
+  a.socCool=t+rnd(500,1100)/(.5+a.tr.soc);b.socCool=Math.max(b.socCool,t+420);
+  if(enc.kind==='talk')LASTTALK=t;a.stats.chat++;b.stats.chat++;R_(a,b).n++;R_(b,a).n++;
+  ENCS.push(e);
+}
+function endEnc(e,silent){
+  const i=ENCS.indexOf(e);if(i>=0)ENCS.splice(i,1);
+  [e.a,e.b].forEach(c=>{if(c.talk&&c.talk.enc===e)c.talk=null});
+  const b=e.b;if(b.preTalk){if(!b.sit)b.pose='stand';b.preTalk=null}
+  if(e.a.act&&e.a.act.type==='enc')finish(e.a);
+  if(!silent){
+    checkPair(e.a,e.b);
+    if(e.kind==='talk'||e.kind==='congrats'||e.kind==='vent'){
+      chars.forEach(w=>{if(w===e.a||w===e.b||w.talk||w.pose!=='type'||w.tr.soc>=.45||!sameRoom(w,e.a))return;
+        feel(w,-1,+5,+2,'çevredeki sohbet gürültüsü');bump(w,e.a,-.4,0,+4);w.noise=(w.noise||0)+1;
+        if(w.noise>=5&&w.tr.temp>.5&&w.mood.stress>45&&now()>(w.noiseCool||0)){w.noiseCool=now()+3600;w.noise=0;w.todo.push({kind:'argue',who:e.a,at:now()+rnd(20,60),until:now()+500,ctx:{why:'ofisteki gürültü yüzünden',mag:28,line:'Çalışmaya çalışıyorum, biraz sessiz olur musun?'}})}});
+    }
+  }
+}
+function runEncs(){
+  const t=now();
+  for(let k=ENCS.length-1;k>=0;k--){const e=ENCS[k];if(t<e.next)continue;
+    if(e.i<e.lines.length){const[w,text,emo]=e.lines[e.i++],s=w==='a'?e.a:e.b;say(s,text,3.1);if(emo)emote(s,emo,2.2);e.next=t+3+text.length*.028}
+    else if(!e.fin){e.fin=1;try{e.fx()}catch(err){console.error(err)}e.next=t+1.4}
+    else endEnc(e)}
+}
+function abortEnc(c){if(c.talk)endEnc(c.talk.enc,true)}
+const reachable=o=>!o.talk&&o.pose!=='walk'&&o.pose!=='sleep'&&!(o.act&&(o.act.type==='enc'||o.act.type==='meet'||o.act.type==='broadcast'));
+const ROOM_AT=c=>{const t=tileOf(c);return ROOMS.find(r=>t.x>=r.x&&t.x<r.x+r.w&&t.y>=r.y&&t.y<r.y+r.h)};
+const sameRoom=(a,b)=>{const r=ROOM_AT(a);return !!r&&r===ROOM_AT(b)};
+
+/* ── niyetler: neden birine gideyim? ── */
+function socialIntent(c){
+  const t=now(),others=chars.filter(o=>o!==c&&reachable(o)),m=c.mood;
+  // 1) planlanmış (teslim sonrası değerlendirme, tebrik …)
+  for(let i=0;i<c.todo.length;i++){const q=c.todo[i];if(t>q.until){c.todo.splice(i--,1);continue}
+    if(q.kind==='argue'&&(t-LASTCONF<720||t<(c.confCool||0))){q.at=Math.max(q.at,t+240);continue}
+    if(t>=q.at&&others.includes(q.who)){c.todo.splice(i,1);return{kind:q.kind,o:q.who,ctx:q.ctx}}}
+  if(t<c.socCool||hourNow()<8.3||hourNow()>=21)return null;
+  // 2) özür: suçluluk
+  for(const id in c.guilt){const g=c.guilt[id],o=others.find(x=>x.id==id);if(t>=g.at&&o&&m.anger<30){delete c.guilt[id];return{kind:'apology',o}}}
+  // 3) hesaplaşma: öfke + huy
+  if(c.grudge&&!c.grudge.done&&m.anger>38&&c.tr.temp>.45&&t-LASTCONF>720){const o=others.find(x=>x===c.grudge.who);if(o){c.grudge.done=1;return{kind:'argue',o,ctx:{why:c.grudge.why,mag:40}}}}
+  // 3b) eski gerginlik: aynı odada, stresli ve huysuz
+  if(c.tr.temp>.45&&m.stress>42&&t-LASTCONF>720&&t>(c.confCool||0)){const o=others.find(x=>R_(c,x).ten>=38&&sameRoom(c,x));if(o&&Math.random()<.3)return{kind:'argue',o,ctx:{why:'eski bir gerginlik yüzünden',mag:30,line:'Bu iş böyle devam edemez.'}}}
+  // 4) teselli: üzgün/bunalmış yakın biri
+  if(c.tr.warm>.42){
+    const cand=others.filter(o=>(o.mood.joy<-24||o.mood.stress>66)&&R_(c,o).aff>30&&R_(c,o).ten<35&&sameRoom(c,o)&&!((c.comfCool||{})[o.id]>t)&&!(o.grudge&&o.grudge.who===c));
+    if(cand.length)return{kind:'comfort',o:cand.sort((x,y)=>R_(c,y).aff-R_(c,x).aff)[0]};
+  }
+  // 5) yardım: baskı altında, güvendiği biri
+  if(pressureOf(c)>.55&&t>(c.helpCool||0)){
+    const cand=others.filter(o=>R_(c,o).aff>22&&R_(c,o).trust>35&&o.mood.stress<62&&R_(c,o).ten<30);
+    if(cand.length){c.helpCool=t+3600;return{kind:'help',o:cand.sort((x,y)=>R_(c,y).trust-R_(c,x).trust)[0]}}
+  }
+  // 6) dert yanma: öfkeli + güvenilir dost
+  if(c.grudge&&m.anger>22&&t-(c.vented||0)>500){
+    const cand=others.filter(o=>o!==c.grudge.who&&R_(c,o).aff>42&&R_(c,o).trust>45);
+    if(cand.length)return{kind:'vent',o:cand.sort((x,y)=>R_(c,y).trust-R_(c,x).trust)[0],ctx:{about:c.grudge.who}}}
+  // 7) yalnızlık → sohbet
+  if(c.needs.social<48&&m.anger<35&&t-LASTTALK>240){
+    const wts=others.filter(o=>!(c.grudge&&c.grudge.who===o&&m.anger>12)&&R_(o,c).ten<45&&o.mood.anger<45).map(o=>{const r=R_(c,o);
+      const near=Math.hypot(o.x-c.x,o.y-c.y)<T*9?1.6:1;return{o,w:Math.max(.15,(r.aff+30)/45+chem(c,o)*.8)*near*(r.n===0?.8:1)}});
+    if(wts.length){let s=wts.reduce((a,b)=>a+b.w,0),r=Math.random()*s;for(const x of wts){if((r-=x.w)<=0)return{kind:'talk',o:x.o}}return{kind:'talk',o:wts[0].o}}
+  }
+  return null;
+}
+
+/* ── günlük program ve olaylar ── */
+const SCHEDULE=[
+  {h:9.5,key:'standup',fn:()=>{
+    DAY.load=Math.round(rnd(.85,1.3)*100)/100;
+    const free=chars.filter(c=>!c.talk&&c.pose!=='sleep');let ok=0;
+    free.forEach(c=>{if(startAct(c,'meet'))ok++;c.mood.stress=clamp(c.mood.stress+(DAY.load-1)*18,0,100)});
+    const prod=chars.find(c=>c.rev&&c.host)||chars[0];
+    if(ok>1)story(DAY.load>1.12?`🗓 ${prod.name} sabah toplantısında bugünün yoğun geçeceğini söyledi; teslimler sıkışık.`:`🗓 Sabah toplantısı yapıldı; gün sakin görünüyor.`,'🗓');}},
+  {h:12.5,key:'dl1',fn:()=>runDeadline(WINS[0].name)},
+  {h:13,key:'bc1',fn:()=>chars.filter(c=>c.host).forEach(c=>{if(!c.talk)forceAct(c,'broadcast',1)})},
+  {h:17.5,key:'dl2',fn:()=>runDeadline(WINS[1].name)},
+  {h:18,key:'bc2',fn:()=>chars.filter(c=>c.host).forEach(c=>{if(!c.talk)forceAct(c,'broadcast',1)})}
+];
+const FIRED={};
+function runSchedule(first){
+  const d=gameDate(),dk=d.toDateString(),h=hourNow();
+  SCHEDULE.forEach(s=>{const k=dk+s.key;if(FIRED[k])return;if(h>=s.h){FIRED[k]=1;if(!first)s.fn()}});
+}
+function runDeadline(label){
+  const staff=chars.filter(c=>c.desk);if(!staff.length)return;
+  const res=staff.map(c=>({c,q:clamp(c.prog+rnd(-9,9)-Math.max(0,c.mood.stress-60)*.3+c.tr.dil*8,0,120)}));
+  let ok=0,late=0;
+  res.forEach(({c,q})=>{
+    if(q>=85){ok++;feel(c,+16,-16,0,'bülteni zamanında bitirdi');setTimeout(()=>reflect(c,'success'),1500)}
+    else if(q<55){late++;feel(c,-24,+20,0,'teslimi yetiştiremedi');setTimeout(()=>reflect(c,'missed'),1500)}
+    else feel(c,+2,-8,0);
+    c.fl.q=q;c.prog=0});
+  story(`📰 ${label} teslim saati: ${ok} kişi zamanında bitirdi${late?`, ${late} kişi geç kaldı`:''}.`,'📰');
+  const revs=chars.filter(c=>c.rev),t=now();
+  const best=res.filter(r=>r.q>=85).sort((a,b)=>b.q-a.q)[0],lows=res.filter(r=>r.q<74).sort((a,b)=>a.q-b.q).slice(0,2);
+  if(best){const rv=pick(revs.filter(x=>x!==best.c));if(rv)rv.todo.push({kind:'praise',who:best.c,at:t+rnd(20,60),until:t+500})}
+  lows.forEach((w,i)=>{const rv=pick(revs.filter(x=>x!==w.c));if(rv)rv.todo.push({kind:'critique',who:w.c,at:t+rnd(20,70)+i*50,until:t+700})});
+  // hırslı yapımcı fikri sahiplenir
+  const thief=revs.filter(r=>r.tr.pride>.8&&r.mood.stress>38).sort(()=>Math.random()-.5)[0];
+  if(thief&&best&&best.c!==thief&&Math.random()<.55){
+    const v=best.c;feel(v,-16,+6,+24,`${thief.name} fikrini sahiplendi`);bump(v,thief,-10,-14,+22);
+    v.grudge={who:thief,why:'fikrin sahiplenilmesi',t,done:0};remember(v,`${thief.name} fikrimi kendi adına sundu.`);
+    story(`🎭 ${thief.name}, ${ek(v.name,'in')} fikrini sunumda kendi adına anlattı.`,'🎭');
+    setTimeout(()=>reflect(v,'credit'),2600);
+    if(v.tr.temp>.45)v.todo.push({kind:'credit',who:thief,at:t+rnd(60,140),until:t+900});
+  }
+}
+function applySeeds(){
+  const by=n=>chars.find(c=>c.name===n);
+  SEEDS.forEach(([x,y,a,t,sp,_u,why])=>{const p=by(x),q=by(y);if(!p||!q)return;
+    const r=R_(p,q);r.aff=a[0];r.trust=a[1];r.ten=a[2];r.spark=sp[0];r.n=3;r.seed=1;r.last=now();
+    const r2=R_(q,p);r2.aff=t[0];r2.trust=t[1];r2.ten=t[2];r2.spark=sp[1];r2.n=3;r2.seed=1;r2.last=now();
+    if(why){remember(p,why);remember(q,why)}});
+  const seen={};chars.forEach(a=>chars.forEach(b=>{if(a!==b){const k=Math.min(a.id,b.id)+'-'+Math.max(a.id,b.id);if(!seen[k]){seen[k]=1;PAIRSIG[k]=tierOf(pairR(a,b))}}}));
+}
+/* başlangıç ilişkileri: [A, B, A→B (sevgi,güven,gerilim), B→A, kıvılcım A, B, geçmiş] */
+const SEEDS=[
+ ['Defne','Baran',[22,42,18],[34,56,6],[0,0],0,'Defne geçen hafta Baran’ın haberini baştan yazdırmıştı.'],
+ ['Selin','Mira',[56,58,0],[68,64,0],[0,0],0,'Selin, Mira’nın ilk haftasında ona renk paletlerini öğretti.'],
+ ['Tuna','Ozan',[-22,14,46],[-4,30,20],[0,0],0,'Ozan geçen ay Tuna’nın montajını kendi adına sunmuştu.'],
+ ['Pelin','Can',[38,52,0],[52,66,0],[32,40],0,'Can her sabah Pelin’in bilgisayarına “bakım” bahanesiyle uğruyor.'],
+ ['Baran','Tuna',[50,60,0],[52,62,0],[0,0],0,'Baran ve Tuna aynı sahada çalışıp eski dost oldular.'],
+ ['Selin','Pelin',[4,30,14],[8,34,12],[0,0],0,'Pelin, Selin’in afişlerindeki yazım hatalarını yakalar.'],
+ ['Mira','Ozan',[20,34,0],[18,30,0],[0,0],0,''],
+ ['Can','Defne',[30,50,0],[26,48,0],[0,0],0,'']
+];
+
+/* ═══════════ GÜNLÜKLER · DAVRANIŞ MOTORU ═══════════ */
+const LOGC=[],LOGE=[],STORY=[];
 function logChat(c,text){LOGC.unshift({t:gameDate(),c,text});if(LOGC.length>80)LOGC.pop();renderLogs()}
 function logEvt(c,text){LOGE.unshift({t:gameDate(),c,text});if(LOGE.length>80)LOGE.pop();renderLogs()}
+function story(text,ico){STORY.unshift({t:gameDate(),text,ico:ico||'•'});if(STORY.length>150)STORY.pop();renderLogs()}
 function say(c,text,dur=3){c.bubble={text,until:now()+dur,kind:'say'};blip();logChat(c,text)}
 function think(c,text,dur=3.6){c.bubble={text,until:now()+dur,kind:'think'};logChat(c,'💭 '+text)}
-const THINK_W=['Şu rapor ne zaman bitecek…','Acaba yeni fikrim tutar mı?','Öğlen ne yesek?','Hafta sonu nereye gitsek…','Bir mola iyi olurdu.','Şu mail’e ne yazsam…','Bugün güzel gidiyor.','Klavyem eskidi galiba.'];
-const THINK_N={coffee:['Bir kahve iyi olurdu…','Kahve… kahve…'],food:['Karnım zil çalıyor…','Atıştıracak bir şey var mıydı?'],energy:['Çok yorgunum…','Biraz dinlensem…']};
-function maybeThink(c,dt){
-  if(c.bubble||Math.random()>dt*.05)return;
-  const n=c.needs,low=Object.keys(n).filter(k=>n[k]<32);
-  if(low.length&&Math.random()<.7)think(c,pick(THINK_N[pick(low)]));
-  else think(c,pick(SOLO.concat(THINK_W)));
-}
 
 function goto(c,tile,act){
   if(c.sit)unsit(c);
@@ -800,50 +1233,69 @@ function goto(c,tile,act){
   c.path=p;c.act={phase:'go',...act};c.pose='walk';return true;
 }
 const needTile=k=>{const s=SPOTS[k];return s&&{x:s.x,y:s.y}};
+const oppo=d=>({up:'down',down:'up',left:'right',right:'left'}[d]);
+function goEnc(c,o,enc,tries){
+  const ot=tileOf(o);
+  const adj=[[0,1],[1,0],[-1,0],[0,-1]].map(([dx,dy])=>({x:ot.x+dx,y:ot.y+dy})).filter(t=>t.x>0&&t.y>0&&t.x<MW&&t.y<MH&&!BLOCK[t.y][t.x]&&!SEATS.some(s=>s.x===t.x&&s.y===t.y));
+  if(!adj.length)return false;
+  adj.sort((p,q)=>Math.hypot(p.x*T-c.x,p.y*T-c.y)-Math.hypot(q.x*T-c.x,q.y*T-c.y));
+  return goto(c,adj[0],{type:'enc',with:o,enc,tries:tries||0,label:(GOVB[enc.kind]||GOVB.talk)(o),dur:()=>1});
+}
+const dm=()=>workHours()?1:2.4;
 function startAct(c,type){
   const D=(t,o)=>t?goto(c,t,o):false;
-  if(type==='work')return c.desk?D({x:c.desk.x,y:c.desk.y},{type:'work',seat:c.desk,label:'masasına gidiyor',dur:()=>rnd(24,55)}):false;
+  if(type==='work'){
+    if(!c.desk)return false;
+    if(c.sit===c.desk){c.act={phase:'do',type:'work',until:now()+rnd(24,55),label:c.verb};c.pose='type';return true}
+    return D({x:c.desk.x,y:c.desk.y},{type:'work',seat:c.desk,label:'masasına dönüyor',dur:()=>rnd(24,55)});
+  }
   if(type==='coffee')return D(needTile('coffee'),{type:'coffee',label:'kahve almaya gidiyor',dur:()=>3.5});
   if(type==='snack')return D(needTile(Math.random()<.5?'vending':'fridge'),{type:'snack',label:'atıştırmaya gidiyor',dur:()=>3.5});
   const seatGo=(kind,t,label,dur)=>{const s=SEATS.find(x=>x.kind===kind&&!x.occ&&!chars.some(o=>o.act&&o.act.seat===x));return !!s&&D({x:s.x,y:s.y},{type:t,seat:s,label,dur})};
-  if(type==='rest')return seatGo('lounge','rest','dinlenmeye gidiyor',()=>rnd(14,24));
-  if(type==='meet')return seatGo('meet','meet','toplantıya gidiyor',()=>rnd(14,26));
-  if(type==='broadcast')return seatGo('host','broadcast','yayına gidiyor',()=>rnd(16,28));
-  if(type==='cafe')return seatGo('cafe','cafe','mutfağa gidiyor',()=>rnd(10,18));
-  if(type==='chat'){
-    const o=pick(chars.filter(o=>o!==c&&!o.talk&&(o.pose==='type'||o.pose==='stand'||o.pose==='phone'||o.pose==='sit')));
-    if(!o)return false;const ot=tileOf(o);
-    const adj=[[0,1],[1,0],[-1,0],[0,-1]].map(([dx,dy])=>({x:ot.x+dx,y:ot.y+dy})).filter(t=>t.x>0&&t.y>0&&t.x<MW&&t.y<MH&&!BLOCK[t.y][t.x]&&!SEATS.some(s=>s.x===t.x&&s.y===t.y));
-    return adj.length>0&&goto(c,pick(adj),{type:'chat',with:o,label:o.name+' ile konuşmaya gidiyor',dur:()=>1});
-  }
-  if(type==='window'){const t={x:Math.floor(rnd(3,13)),y:2};return !BLOCK[t.y][t.x]&&goto(c,t,{type:'window',label:'camdan bakmaya gidiyor',dur:()=>rnd(4,7)})}
-  const room=pick(ROOMS),tile=freeTileIn(room);
-  return !!tile&&goto(c,tile,{type:'wander',label:room.name+' tarafına gidiyor',dur:()=>rnd(2,5)});
+  if(type==='rest')return seatGo('lounge','rest','dinlenmeye gidiyor',()=>rnd(20,36)*dm());
+  if(type==='meet')return seatGo('meet','meet','toplantıya gidiyor',()=>rnd(22,34));
+  if(type==='broadcast')return seatGo('host','broadcast','yayına gidiyor',()=>rnd(24,38));
+  if(type==='cafe')return seatGo('cafe','cafe','mutfağa gidiyor',()=>rnd(14,24)*dm());
+  if(type==='window'){const t={x:Math.floor(rnd(3,13)),y:2};return !BLOCK[t.y][t.x]&&goto(c,t,{type:'window',label:'camdan bakmaya gidiyor',dur:()=>rnd(14,26)})}
+  return false;
 }
 function chooseAct(c){
-  const n=c.needs,t=now();
+  const n=c.needs,t=now(),m=c.mood;
   if(c.cool>t)return;
   if(n.energy<22&&startAct(c,'rest'))return;
-  if(n.coffee<30&&startAct(c,'coffee'))return;
-  if(n.food<28&&startAct(c,'snack'))return;
-  const w=[['work',c.desk?42:0],['chat',22],['wander',12],['meet',c.host?0:5],['broadcast',c.host?14:0],['cafe',8],['window',5]];
-  let sum=w.reduce((a,b)=>a+b[1],0),r=Math.random()*sum,type='work';
-  for(const[k,v]of w){if((r-=v)<=0){type=k;break}}
-  if(startAct(c,type))return;
-  if(startAct(c,'wander'))return;
-  c.cool=t+2;
+  if(n.coffee<28&&startAct(c,'coffee'))return;
+  if(n.food<26&&startAct(c,'snack'))return;
+  const si=socialIntent(c);
+  if(si&&goEnc(c,si.o,{kind:si.kind,ctx:si.ctx||{}}))return;
+  // öfke / hüzün / bunalma: yalnız kalıp sakinleşir
+  if((m.anger>42||m.joy<-34||m.stress>80)&&t>(c.retCool||0)){c.retCool=t+220;if(startAct(c,m.anger>42?'window':'rest'))return}
+  const h=hourNow();
+  if(h>=19&&h<22&&Math.random()<.3){const r=Math.random();if(r<.4&&startAct(c,'rest'))return;if(r<.7&&startAct(c,'cafe'))return;if(startAct(c,'window'))return}
+  if(c.desk&&(workHours()||c.sit!==c.desk)){if(startAct(c,'work'))return}
+  c.cool=t+(workHours()?rnd(8,20):rnd(60,180));
 }
 /* oyuncu komutu: "Ne yapsın?" */
-function forceAct(c,type){
-  if(type==='talk'){say(c,pick(OPEN),3.2);return}
-  if(type==='think'){maybeThink.force=1;const n=c.needs,low=Object.keys(n).filter(k=>n[k]<45);think(c,low.length?pick(THINK_N[pick(low)]):pick(SOLO.concat(THINK_W)),4);return}
-  if(c.talk){const o=c.talk.with;c.talk=null;if(o&&o.talk&&o.talk.with===c)o.talk=null;if(o&&o.preTalk){if(!o.sit)o.pose='stand';o.preTalk=null}}
-  c.act=null;c.path=[];c.cool=0;
-  if(startAct(c,type))logEvt(c,`<b style="color:${c.color}">${c.name}</b> ${c.act.label}.`);
-  else say(c,'Şu an olmaz…',2.2);
+function forceAct(c,type,quiet){
+  const m=c.mood;
+  if(type==='talk'){say(c,m.anger>40?'Of, çok sinirliyim şu an.':m.joy<-30?'Moralim bozuk…':m.stress>65?'Çok yoğunum, yetiştirmem lazım.':pick(['Bugün hava ne güzel.','Kahve içtin mi?','Bu hafta yoğun geçiyor.']),3.2);return}
+  if(type==='think'){reflect(c,m.anger>40?'angry':m.joy<-30?'sad':pressureOf(c)>.5?'deadline':c.needs.social<30?'lonely':'calm',true);return}
+  abortEnc(c);c.act=null;c.path=[];c.cool=0;
+  let ok=false;
+  if(type==='chat'){
+    const cand=chars.filter(o=>o!==c&&reachable(o)).sort((a,b)=>R_(c,b).aff-R_(c,a).aff);
+    ok=cand.length>0&&goEnc(c,cand[0],{kind:'talk',ctx:{forced:1}});
+  }else ok=startAct(c,type);
+  if(ok){if(!quiet)logEvt(c,`${nm(c)} ${c.act.label}.`)}else say(c,'Şu an olmaz…',2.2);
 }
 function arrived(c){
-  const a=c.act,t=now();a.phase='do';a.until=t+a.dur();c.pose='stand';
+  const a=c.act,t=now();c.pose='stand';
+  if(a.type==='enc'){
+    const o=a.with,far=Math.hypot(o.x-c.x,o.y-c.y)>T*2.6;
+    if(o.talk||o.pose==='sleep'||(o.act&&(o.act.type==='meet'||o.act.type==='broadcast'))){c.act=null;c.cool=t+8;return}
+    if(far||o.pose==='walk'){if(a.tries<3&&goEnc(c,o,a.enc,a.tries+1))return;c.act=null;c.cool=t+5;return}
+    beginEnc(c,o,a.enc);return;
+  }
+  a.phase='do';a.until=t+a.dur();
   if(a.seat){sitAt(c,a.seat);
     c.pose=a.type==='work'?'type':'sit';
     if(a.type==='work'){a.label=c.verb}else if(a.type==='rest'){a.label='dinleniyor'}else if(a.type==='meet'){a.label='toplantıda'}else if(a.type==='cafe'){a.label='mola veriyor'}else if(a.type==='broadcast'){a.label='yayında'}
@@ -851,56 +1303,47 @@ function arrived(c){
   else if(a.type==='coffee'){a.label='kahve alıyor';c.dir='up';c.pose='sip'}
   else if(a.type==='snack'){a.label='atıştırıyor';c.dir='up';c.pose='sip'}
   else if(a.type==='window'){a.label='camdan bakıyor';c.dir='up'}
-  else if(a.type==='chat'){
-    const o=a.with;
-    if(o.talk||!o.act||Math.hypot(o.x-c.x,o.y-c.y)>T*2.6){c.act=null;c.cool=t+1;return}
-    a.label=o.name+' ile sohbet ediyor';
-    const dur=rnd(8,12);
-    c.talk={until:t+dur,with:o,turn:0,next:t+.4};
-    o.talk={until:t+dur,with:c,turn:1,next:t+0};
-    o.preTalk={pose:o.pose,dir:o.dir};
-    o.pose=o.sit?o.pose:'stand';
-    c.dir=Math.abs(o.x-c.x)>Math.abs(o.y-c.y)?(o.x>c.x?'right':'left'):(o.y>c.y?'down':'up');
-    if(!o.sit)o.dir=oppo(c.dir);
-    a.until=t+dur;
-    c.stats.chat++;o.stats.chat++;c.rel[o.id]=(c.rel[o.id]||0)+1;o.rel[c.id]=(o.rel[c.id]||0)+1;
-    logEvt(c,`<b style="color:${c.color}">${c.name}</b> ve <b style="color:${o.color}">${o.name}</b> sohbet ediyor.`);
-  }
 }
-const oppo=d=>({up:'down',down:'up',left:'right',right:'left'}[d]);
 function finish(c){
   const a=c.act;
-  if(a.type==='coffee'){c.needs.coffee=Math.min(100,c.needs.coffee+60);c.stats.coffee++;logEvt(c,`<b style="color:${c.color}">${c.name}</b> kahve aldı.`);if(Math.random()<.6)say(c,pick(['Ahh, tam ihtiyacım olan.','Kahve şart.','Günaydın dünya!']))}
-  if(a.type==='snack'){c.needs.food=Math.min(100,c.needs.food+55);logEvt(c,`<b style="color:${c.color}">${c.name}</b> bir şeyler atıştırdı.`)}
-  if(a.type==='rest'){c.needs.energy=Math.min(100,c.needs.energy+45)}
-  if(a.type==='cafe'){c.needs.food=Math.min(100,c.needs.food+20)}
-  if(a.type==='meet'&&Math.random()<.5)logEvt(c,`<b style="color:${c.color}">${c.name}</b> toplantıdan çıktı.`);
-  if(a.type==='broadcast')logEvt(c,`<b style="color:${c.color}">${c.name}</b> yayını bitirdi.`);
-  c.act=null;c.cool=now()+rnd(.4,1.6);
+  if(a.type==='coffee'){c.needs.coffee=Math.min(100,c.needs.coffee+60);c.stats.coffee++;feel(c,+2,-3,0)}
+  if(a.type==='snack'){c.needs.food=Math.min(100,c.needs.food+55)}
+  if(a.type==='rest'){c.needs.energy=Math.min(100,c.needs.energy+45);feel(c,+3,-6,0)}
+  if(a.type==='cafe'){c.needs.food=Math.min(100,c.needs.food+20);feel(c,+2,-4,0)}
+  if(a.type==='window'){feel(c,+3,-5,-4)}
+  if(a.type==='broadcast')logEvt(c,`${nm(c)} yayını bitirdi.`);
+  c.act=null;c.cool=now()+rnd(.6,2);
   if(c.sit)unsit(c);c.pose='stand';
+}
+function tickInner(c,dt){
+  const m=c.mood,n=c.needs,a=c.act,calm=!!a&&a.phase==='do'&&['window','rest','cafe'].includes(a.type);
+  n.social=Math.max(0,n.social-dt*.016*(.5+c.tr.soc));
+  m.joy+=(c.base.joy-m.joy)*dt*.004;
+  m.anger=Math.max(0,m.anger-dt*(calm?.4:.16));
+  const pr=pressureOf(c);
+  const st=c.base.stress+pr*62+(n.coffee<18?5:0)+(n.energy<20?6:0)-(calm?6:0);
+  m.stress+=(st-m.stress)*dt*(calm?.02:.008);
+  if(n.social<20)m.joy-=dt*.01;
+  if(c.pose==='type'&&a&&a.type==='work'){const w=curWin();if(w)c.prog=Math.min(100,c.prog+dt*100/(w.len*1.14)*(.65+.7*c.tr.dil)/DAY.load*(m.stress>78?.6:1)*(m.joy<-32?.7:1))}
+  const f=c.fl;
+  if(m.stress>76&&!f.s){f.s=1;if(pr>.4)reflect(c,'deadline')}else if(m.stress<60)f.s=0;
+  if(n.social<18&&!f.l){f.l=1;reflect(c,'lonely')}else if(n.social>45)f.l=0;
+  if(n.coffee<16&&!f.c){f.c=1;reflect(c,'coffee')}else if(n.coffee>45)f.c=0;
+  if(n.food<14&&!f.f){f.f=1;reflect(c,'food')}else if(n.food>45)f.f=0;
+  if(n.energy<14&&!f.e){f.e=1;reflect(c,'energy')}else if(n.energy>45)f.e=0;
+  for(const id in c.rel){const r=c.rel[id];if(r.ten>0)r.ten=Math.max(0,r.ten-dt*.006*(1-c.tr.pride*.5));if(r.aff>70&&now()-r.last>14400)r.aff-=dt*.002}
+  if(c.grudge&&now()-c.grudge.t>900&&m.anger<10){const r=c.rel[c.grudge.who.id];if(!r||r.ten<30)c.grudge=null}
 }
 function updateChar(c,dt){
   const t=now(),n=c.needs,working=c.pose==='type';
-  n.coffee=Math.max(0,n.coffee-dt*(working?.42:.3));
-  n.food=Math.max(0,n.food-dt*.22);
-  n.energy=Math.max(0,n.energy-dt*(c.act&&(c.act.type==='rest')?-.9:(working?.2:.12)));
+  n.coffee=Math.max(0,n.coffee-dt*(working?.02:.014)*(c.mood.stress>65?1.3:1));
+  n.food=Math.max(0,n.food-dt*.009);
+  n.energy=Math.max(0,n.energy-dt*(c.act&&(c.act.type==='rest')?-.9:(working?.009:.006)));
   if(n.energy>100)n.energy=100;
   c.ft+=dt;if(c.ft>(c.pose==='walk'?.16:.35)){c.ft=0;c.fr++}
-  // sohbet
-  if(c.talk){
-    if(t>c.talk.until){const o=c.talk.with;c.talk=null;if(o&&o.talk&&o.talk.with===c)o.talk=null;
-      if(o&&o.preTalk){if(!o.sit)o.pose='stand';o.preTalk=null}
-      if(c.act&&c.act.type==='chat')finish(c);return}
-    if(t>c.talk.next){
-      c.talk.next=t+rnd(2.4,3.2);
-      const first=c.talk.turn===0&&!c._said;
-      say(c,first?pick(OPEN):pick(REPLY));c._said=true;c.talk.turn=1;
-    }
-    return;
-  }
-  c._said=false;
-  if(!c.act){if(t>=c.cool)chooseAct(c);if(!c.act){if(c.sit&&c.pose==='sit')c.pose='sit';else if(!c.sit)c.pose='stand'}
-    if(!c.act&&!c.sit)maybeThink(c,dt);return}
+  tickInner(c,dt);
+  if(c.talk)return;
+  if(!c.act){if(t>=c.cool)chooseAct(c);if(!c.act){if(c.sit&&c.pose==='sit')c.pose='sit';else if(!c.sit)c.pose='stand'}return}
   const a=c.act;
   if(a.phase==='go'){
     if(!c.path.length){arrived(c);return}
@@ -910,11 +1353,9 @@ function updateChar(c,dt){
     else{c.x+=dx/d*sp;c.y+=dy/d*sp}
     c.pose='walk';
   }else{
-    // işteyken ara sıra telefon / bardak
-    if(a.type==='work'||a.type==='rest')maybeThink(c,dt*.6);
     if(a.type==='work'){
       if(!c.sub||t>c.sub.until){const r=Math.random();
-        c.sub={until:t+rnd(7,14),kind:r<.18?'phone':(r<.3?'idle':'type')};
+        c.sub={until:t+rnd(7,14),kind:r<.14?'phone':(r<.26?'idle':'type')};
         a.label=c.sub.kind==='phone'?'telefonuna bakıyor':(c.sub.kind==='idle'?'masasında':c.verb);
         c.pose=c.sub.kind==='phone'?'phone':(c.sub.kind==='idle'?'sit':'type')}
     }
@@ -922,21 +1363,10 @@ function updateChar(c,dt){
     if(t>=a.until){finish(c)}
   }
 }
-
-/* meeting & ortam olayları */
 const env={onAir:false};
-let nextMeet=now()+rnd(50,90);
 function runWorld(dt){
   env.onAir=chars.some(c=>c.act&&c.act.type==='broadcast'&&c.act.phase==='do');
-  if(now()>nextMeet){
-    nextMeet=now()+rnd(90,150);
-    const free=chars.filter(c=>!c.talk&&(!c.act||['work','wander','cafe'].includes(c.act.type)));
-    const group=free.sort(()=>Math.random()-.5).slice(0,Math.min(5,Math.max(3,free.length)));
-    let ok=0;
-    group.forEach(c=>{const s=SEATS.find(x=>x.kind==='meet'&&!x.occ&&!chars.some(o=>o.act&&o.act.seat===x));
-      if(s&&goto(c,{x:s.x,y:s.y},{type:'meet',seat:s,label:'toplantıya gidiyor',dur:()=>rnd(22,34)}))ok++});
-    if(ok>1)logEvt(group[0],'Toplantı çağrısı: <b>'+ok+' kişi</b> toplantı odasına gidiyor.');
-  }
+  runSchedule();runEncs();
 }
 
 /* ═══════════ GÖRÜNÜM ═══════════ */
@@ -1093,6 +1523,7 @@ function render(t){
       vg.fillStyle=c.id===selId?'#f5d44b':'#0b0b0d';vg.fillRect(x,y,w,h);
       vg.fillStyle=c.id===selId?'#222':c.color;vg.fillText(c.name,x+6*dpr,y+h/2+dpr*.5);
     }
+    if(c.emote&&c.emote.until>now()){vg.font=`${Math.round(13*dpr)}px system-ui,"Apple Color Emoji","Segoe UI Emoji",sans-serif`;vg.textBaseline='middle';vg.fillText(c.emote.ico,sp.x+11*dpr,sp.y+10*dpr+Math.sin(t*6)*dpr)}
     if(c.id===selId){
       const bob=Math.round(Math.sin(t*5)*1.2*dpr);
       vg.fillStyle='#14121c';
@@ -1136,16 +1567,16 @@ function updateHud(t){
     g.drawImage(world,r.x*T,r.y*T,r.w*T,r.h*T,0,0,cv.width,cv.height);
   }
 }
-const mood=c=>{const m=(c.needs.coffee+c.needs.food+c.needs.energy)/3;return m>62?['😊','keyifli']:m>38?['😐','idare eder']:['😫','bitkin']}
+const mood=c=>{const[l,e]=moodOf(c);return[e,l]};
 const bar=(id,n,col)=>`<div class="bar"><span>${n}</span><div><i id="${id}" style="width:0;background:${col}"></i></div><em id="${id}v">0</em></div>`;
-const statusOf=c=>c.talk?(c.talk.with.name+' ile sohbet ediyor'):c.act?c.act.label||'—':'duruyor';
+const statusOf=c=>c.talk?c.talk.enc.vb[c.talk.role](c.talk.with):c.act?c.act.label||'—':'duruyor';
 function portrait(L,cv){const g=cv.getContext('2d');g.clearRect(0,0,26,24);g.fillStyle='#a9a9ab';g.fillRect(0,0,26,24);drawChar(g,L,'down','stand',0,13,38)}
 function buildRoster(){
   const el=$('roster');
   el.innerHTML=chars.map(c=>`<button class="chip" data-id="${c.id}"><canvas width="26" height="24"></canvas><span style="color:${c.color}">${c.name}<small id="rs${c.id}">${statusOf(c)}</small></span></button>`).join('');
   el.querySelectorAll('.chip').forEach((b,i)=>{portrait(chars[i],b.querySelector('canvas'));b.onclick=()=>{const id=+b.dataset.id;if(cam.z<1.5)cam.z=Math.min(2.6,VW/(16*T));selectChar(id)}});
 }
-const ACTS=[['work','💻 Çalış'],['coffee','☕ Kahve'],['snack','🍪 Atıştır'],['rest','🛋 Dinlen'],['chat','💬 Sohbete git'],['talk','🗨 Konuşsun'],['think','💭 Düşünsün'],['meet','🏢 Toplantı'],['broadcast','🎙 Yayın'],['cafe','🍽 Mutfak'],['window','🪟 Cama bak'],['wander','🚶 Dolaş']];
+const ACTS=[['work','💻 Çalış'],['coffee','☕ Kahve'],['snack','🍪 Atıştır'],['rest','🛋 Dinlen'],['chat','💬 Sohbete git'],['talk','🗨 Konuşsun'],['think','💭 Düşünsün'],['meet','🏢 Toplantı'],['broadcast','🎙 Yayın'],['cafe','🍽 Mutfak'],['window','🪟 Cama bak']];
 function renderCharCard(){
   const c=chars.find(c=>c.id===selId);if(!c){closeCard();return}
   const el=$('card');el.className='card';el.style.display='block';
@@ -1153,9 +1584,9 @@ function renderCharCard(){
   el.innerHTML=`<div class="x" onclick="closeCard()">×</div>
    <div class="tag">KÜÇÜK DÜNYA · PERSONEL</div>
    <div class="hd"><canvas id="cpt" width="26" height="24"></canvas><div><h2 style="color:${c.color}">${c.name}</h2><div class="role">${c.role}</div></div></div>
-   <div class="mood"><span id="cmo"></span> <b id="cmt"></b> · <span id="cst"></span></div>
-   <div class="story"><u>📖 Hikâyesi ve ilişkileri</u>${c.story||'—'}<span id="crl" style="color:#5ec8f0"></span></div>
-   ${bar('b1','Kahve','#e0883a')}${bar('b2','Tokluk','#4cc46a')}${bar('b3','Enerji','#4c7de0')}
+   <div class="mood"><span id="cmo"></span> <b id="cmt"></b> · <span id="cst"></span></div><div class="why" id="cwhy"></div><div class="trs">${traitWords(c).map(w=>`<i>${w}</i>`).join('')}</div><div class="mind" id="cmind"></div>
+   <div class="story"><u>📖 Hikâyesi</u>${c.story||'—'}</div><div class="story"><u>🤝 İlişkileri</u><div id="crl"></div></div><div class="story"><u>🧠 Hatıraları</u><div id="cmem"></div></div>
+   ${bar('b1','Kahve','#e0883a')}${bar('b2','Tokluk','#4cc46a')}${bar('b3','Enerji','#4c7de0')}${bar('b4','Sosyal','#c97ae8')}${bar('b5','Bülten','#e8c14e')}
    <div class="stats"><span id="cs1"></span><span id="cs2"></span><span id="cs3"></span></div>
    <div class="story"><u>🎯 Ne yapsın?</u></div><div class="acts" id="cacts">${acts}</div>
    ${c.custom?`<span class="sm" onclick="removeChar(${c.id})">Karakteri kaldır</span>`:''}`;
@@ -1163,13 +1594,28 @@ function renderCharCard(){
   $('cacts').querySelectorAll('button').forEach(b=>b.onclick=()=>forceAct(c,b.dataset.a));
   updateCharCard();
 }
+function mindOf(c){
+  const t=now(),g=Object.keys(c.guilt)[0];
+  if(g){const o=chars.find(x=>x.id==g);if(o)return`${ek(o.name,'den')} özür dilemeyi düşünüyor`}
+  if(c.grudge)return c.mood.anger>20?`${ek(c.grudge.who.name,'e')} kırgın (${c.grudge.why})`:`${ek(c.grudge.who.name,'le')} arası hâlâ soğuk`;
+  const sp=chars.find(o=>o!==c&&R_(c,o).spark>=30&&R_(c,o).aff>=30);if(sp)return`${ek(sp.name,'i')} düşününce içi kıpır kıpır 💗`;
+  if(pressureOf(c)>.6)return'Bülteni yetiştirebilecek mi diye endişeli';
+  if(c.needs.social<30)return'Biriyle sohbet etmek istiyor';
+  const q=c.todo.find(q=>t>=q.at-30);if(q)return`${ek(q.who.name,'le')} konuşmayı planlıyor`;
+  return''}
+function relRows(c){
+  return chars.filter(o=>o!==c).map(o=>({o,r:R_(c,o)})).filter(({r})=>r.n>0||Math.abs(r.aff)>12||r.ten>10)
+   .sort((x,y)=>Math.abs(y.r.aff)+y.r.ten*.6-Math.abs(x.r.aff)-x.r.ten*.6).slice(0,5)
+   .map(({o,r})=>`<div class="rrow"><b style="color:${o.color}">${o.name}</b><span>${tierOf(r)}</span><i><u style="width:${Math.min(100,Math.abs(r.aff))}%;background:${r.aff>=0?'#4cc46a':'#e0584c'}"></u></i></div>`).join('')||'<span class="dim">Henüz kimseyle bağ kurmadı.</span>'}
 function updateCharCard(){
   const c=chars.find(c=>c.id===selId);if(!c)return;
   const [em,mt]=mood(c);
-  const rels=Object.entries(c.rel).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([id,v])=>{const o=chars.find(x=>x.id==id);return o?`${o.name} (${v>=4?'yakın':'tanıdık'}, +${v})`:''}).filter(Boolean).join(' · ');
-  const set=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t};
-  set('cmo',em);set('cmt',mt);set('cst',statusOf(c));set('crl',rels?'  ♥ '+rels:'');
-  [['b1',c.needs.coffee],['b2',c.needs.food],['b3',c.needs.energy]].forEach(([id,v])=>{const e=$(id);if(e)e.style.width=Math.round(v)+'%';set(id+'v',String(Math.round(v)))});
+  const set=(id,t)=>{const e=$(id);if(e&&e.textContent!==t)e.textContent=t},html=(id,h)=>{const e=$(id);if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}};
+  set('cmo',em);set('cmt',mt);set('cst',statusOf(c));
+  set('cwhy',c.why&&now()-c.why.t<1800?'— '+c.why.text:'');
+  const mi=mindOf(c);set('cmind',mi?'💭 '+mi:'');
+  html('crl',relRows(c));html('cmem',c.mem.slice(0,3).map(m=>`<div class="mm"><span>${fmt(m.t)}</span> ${m.text}</div>`).join('')||'<span class="dim">Henüz önemli bir şey yaşanmadı.</span>');
+  [['b1',c.needs.coffee],['b2',c.needs.food],['b3',c.needs.energy],['b4',c.needs.social],['b5',c.prog]].forEach(([id,v])=>{const e=$(id);if(e)e.style.width=Math.round(v)+'%';set(id+'v',String(Math.round(v)))});
   set('cs1','☕ '+c.stats.coffee);set('cs2','💬 '+c.stats.chat);set('cs3','👣 '+c.stats.steps);
 }
 function renderRoomCard(soft){
@@ -1192,9 +1638,16 @@ function removeChar(id){const c=chars.find(c=>c.id===id);if(!c)return;if(c.sit)u
 /* — günlükler — */
 const fmt=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 let dirty=true;
+function bondsHTML(){
+  const rows=[];
+  for(let i=0;i<chars.length;i++)for(let j=i+1;j<chars.length;j++){const a=chars[i],b=chars[j],x=R_(a,b),y=R_(b,a),sc=Math.max(Math.abs(x.aff),Math.abs(y.aff))+Math.max(x.ten,y.ten)*.6;if(!(x.n||y.n)&&sc<14)continue;rows.push({a,b,x,y,sc})}
+  rows.sort((p,q)=>q.sc-p.sc);
+  return rows.slice(0,18).map(({a,b,x,y})=>{const lab=tierOf(pairR(a,b)),tn=Math.max(x.ten,y.ten);return`<div class="pair"><div class="ph">${nm(a)} <span>↔</span> ${nm(b)} <em class="tier t${Math.sign(TIERRANK[lab])}">${lab}</em></div><div class="ps">${a.name}→${b.name}: ${tierOf(x)} (${Math.round(x.aff)}) · ${b.name}→${a.name}: ${tierOf(y)} (${Math.round(y.aff)})${tn>=35?' · gerginlik '+Math.round(tn):''}${Math.max(x.spark,y.spark)>=30?' · 💗':''}</div></div>`}).join('')||'<div class="ln">Henüz belirgin bir ilişki yok…</div>'}
 function renderLogs(){dirty=true;if(!renderLogs.t)renderLogs.t=setTimeout(()=>{renderLogs.t=0;if(!$('drawer').classList.contains('open'))return;
   $('chatLog').innerHTML=LOGC.map(l=>`<div class="ln say"><span class="t">${fmt(l.t)}</span><b style="color:${l.c.color}">${l.c.name}:</b> ${l.text}</div>`).join('')||'<div class="ln">Henüz kimse konuşmadı…</div>';
   $('evtLog').innerHTML=LOGE.map(l=>`<div class="ln"><span class="t">${fmt(l.t)}</span>${l.text}</div>`).join('')||'<div class="ln">Henüz bir şey olmadı…</div>';
+  $('storyLog').innerHTML=STORY.map(l=>`<div class="ln st"><span class="t">${fmt(l.t)}</span>${l.text}</div>`).join('')||'<div class="ln">Henüz anlatılacak bir hikâye yok. Biraz bekle, ya da hızı artır…</div>';
+  $('bondLog').innerHTML=bondsHTML();
 },200)}
 
 /* — çekmece — */
@@ -1218,7 +1671,7 @@ $('bSound').onclick=()=>{sound=!sound;$('bSound').textContent=sound?'🔊':'🔇
 function blip(){if(!sound||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=260+Math.random()*320;g.gain.value=.025;g.gain.exponentialRampToValueAtTime(.0005,AC.currentTime+.07);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.08)}catch(e){}}
 
 /* ═══════════ KARAKTER YARATICI ═══════════ */
-const MK={name:'',role:'',verb:'çalışıyor',skin:SKINS[1],hair:HAIRS[1],style:'short',shirt:SHIRTS[1],pants:PANTS[0],acc:'',cap:'#d84a3a',story:'',host:false};
+const MK={name:'',role:'',verb:'çalışıyor',skin:SKINS[1],hair:HAIRS[1],style:'short',shirt:SHIRTS[1],pants:PANTS[0],acc:'',cap:'#d84a3a',story:'',host:false,tr:{soc:.5,warm:.6,temp:.35,pride:.5,sens:.5,dil:.6}};
 function swatches(id,arr,key){return `<div class="sw" id="${id}">`+arr.map(c=>`<i data-k="${key}" data-c="${c}" style="background:${c}" class="${MK[key]===c?'on':''}"></i>`).join('')+'</div>'}
 function buildCreator(){
   $('p-mk').innerHTML=`<h3>YENİ KARAKTER</h3><canvas id="prev" width="44" height="46"></canvas>
@@ -1231,26 +1684,28 @@ function buildCreator(){
   <label>TİŞÖRT</label>${swatches('sh',SHIRTS,'shirt')}
   <label>PANTOLON</label>${swatches('pt',PANTS,'pants')}
   <label>AKSESUAR</label><select id="mkAcc"><option value="">Yok</option><option value="glasses">Gözlük</option><option value="beard">Sakal</option><option value="headphones">Kulaklık</option></select>
+  <label>KİŞİLİK</label>${[['soc','Sosyallik'],['warm','Sıcaklık'],['temp','Sinirlilik'],['pride','Hırs'],['sens','Alıngan'],['dil','Titizlik']].map(([k,n])=>`<div class="sl"><span>${n}</span><input type="range" min="0" max="100" value="${Math.round(MK.tr[k]*100)}" data-t="${k}"></div>`).join('')}
   <label>HİKÂYESİ</label><textarea id="mkStory" placeholder="Bu karakter kim? Neyi sever?"></textarea>
   <button class="go" id="mkAdd">DÜNYAYA EKLE</button>
   <button class="go alt" id="mkRand">🎲 RASTGELE</button>`;
   $('p-mk').querySelectorAll('.sw i').forEach(i=>i.onclick=()=>{MK[i.dataset.k]=i.dataset.c;i.parentNode.querySelectorAll('i').forEach(x=>x.classList.toggle('on',x===i));drawPrev()});
+  $('p-mk').querySelectorAll('input[type=range]').forEach(r=>r.oninput=()=>{MK.tr[r.dataset.t]=r.value/100});
   $('mkName').oninput=e=>MK.name=e.target.value;$('mkRole').oninput=e=>MK.role=e.target.value;
   $('mkVerb').onchange=e=>MK.verb=e.target.value;$('mkStyle').onchange=e=>{MK.style=e.target.value;drawPrev()};
   $('mkAcc').onchange=e=>{MK.acc=e.target.value;drawPrev()};$('mkStory').oninput=e=>MK.story=e.target.value;
   $('mkAdd').onclick=()=>{
     if(!MK.name.trim()){$('mkName').focus();return}
-    const c=spawn({...MK,name:MK.name.trim(),role:MK.role.trim()||'Çalışan',story:MK.story.trim()||'Aramıza yeni katıldı.',custom:true});
+    const c=spawn({...MK,name:MK.name.trim(),role:MK.role.trim()||'Çalışan',story:MK.story.trim()||'Aramıza yeni katıldı.',custom:true,tr:{...MK.tr}});
     saveCustom();logEvt(c,`<b style="color:${c.color}">${c.name}</b> aramıza katıldı! 🎉`);
     buildRoster();closeDrawer();selectChar(c.id);MK.name='';MK.role='';MK.story='';buildCreator();
   };
-  $('mkRand').onclick=()=>{Object.assign(MK,{skin:pick(SKINS),hair:pick(HAIRS),shirt:pick(SHIRTS),pants:pick(PANTS),style:pick(['short','long','bob','bun','cap','bald']),acc:pick(['','','glasses','beard','headphones'])});buildCreator();$('mkName').value=MK.name;$('mkStyle').value=MK.style;$('mkAcc').value=MK.acc;drawPrev()};
+  $('mkRand').onclick=()=>{Object.assign(MK,{tr:genTraits(),skin:pick(SKINS),hair:pick(HAIRS),shirt:pick(SHIRTS),pants:pick(PANTS),style:pick(['short','long','bob','bun','cap','bald']),acc:pick(['','','glasses','beard','headphones'])});buildCreator();$('mkName').value=MK.name;$('mkStyle').value=MK.style;$('mkAcc').value=MK.acc;drawPrev()};
 }
 function drawPrev(){
   const cv=$('prev');if(!cv)return;const g=cv.getContext('2d');g.clearRect(0,0,44,46);g.fillStyle='#a9a9ab';g.fillRect(0,0,44,46);
   drawChar(g,MK,'down','stand',0,22,42);
 }
-function saveCustom(){try{localStorage.setItem('kd_custom',JSON.stringify(chars.filter(c=>c.custom).map(c=>({name:c.name,role:c.role,verb:c.verb,skin:c.skin,hair:c.hair,style:c.style,shirt:c.shirt,pants:c.pants,acc:c.acc,cap:c.cap,story:c.story,custom:true}))))}catch(e){}}
+function saveCustom(){try{localStorage.setItem('kd_custom',JSON.stringify(chars.filter(c=>c.custom).map(c=>({name:c.name,role:c.role,verb:c.verb,skin:c.skin,hair:c.hair,style:c.style,shirt:c.shirt,pants:c.pants,acc:c.acc,cap:c.cap,story:c.story,tr:c.tr,custom:true}))))}catch(e){}}
 function loadCustom(){try{return JSON.parse(localStorage.getItem('kd_custom')||'[]')}catch(e){return[]}}
 
 function buildInfo(){
@@ -1258,7 +1713,10 @@ function buildInfo(){
   <div class="ln">• Bir <b style="color:#f5d44b">karaktere</b> dokun: ihtiyaçlarını (kahve, tokluk, enerji), ruh hâlini ve hikâyesini gör. Kamera onu takip eder.</div>
   <div class="ln">• Bir <b style="color:#5ec8f0">odaya</b> (boş zemine) dokun: içeridekileri ve ne yaptıklarını canlı gör.</div>
   <div class="ln">• Sürükle: kaydır · İki parmak / tekerlek: yakınlaştır · ⛶ tümünü göster · 🔊 konuşma sesleri.</div>
-  <div class="ln">• Karakterler kendi kararlarını verir: ihtiyaçları azalınca kahve/atıştırmalığa gider, canı isterse sohbet eder, toplantı çağrısı olunca odaya yürür. Gerçek saate göre ışık değişir (gece loş).</div>
+  <div class="ln">• Karakterlerin <b>kişiliği</b> (sosyallik, sıcaklık, sinirlilik, hırs, alınganlık, titizlik), <b>ruh hâli</b> ve <b>ilişkileri</b> var. Ne yaptıklarının bir nedeni olur: yalnızlık, iş baskısı, bir kırgınlık, bir özür, bir dostluk.</div>
+  <div class="ln">• Günde iki <b>teslim saati</b> (12:30 ve 17:30) var. Yetişemeyen bunalır, yetiştiren övülür; editörler eleştirir; bazen biri bir başkasının fikrini sahiplenir.</div>
+  <div class="ln">• Tartışmalar kırgınlık bırakır, birileri özür diler, yakın biri üzgün olanı teselli eder, öfkeli olan güvendiği birine dert yanar. Hepsi <b>Hikâye</b> ve <b>Bağlar</b> sekmelerinde.</div>
+  <div class="ln">• İlişkiler tek yönlüdür: A’nın B’ye bakışı ile B’nin A’ya bakışı farklı olabilir. Hızı artırırsan (5×, 15×) günler çabuk geçer.</div>
   <h3 style="margin-top:18px">KENDİ DÜNYAN</h3>
   <div class="ln"><b>+ Karakter</b> sekmesinden karakter yarat; tarayıcında saklanır.</div>
   <div class="ln">Mekânı değiştirmek için dosyanın başındaki <code>MAP</code> (ASCII harita), <code>buildWorld()</code> (masa, bitki, koltuk) ve <code>CAST</code> (karakterler) bölümlerini düzenle. Yeni nesne türü için <code>DRAW</code> içine bir çizim fonksiyonu eklemen yeterli.</div>`;
@@ -1296,6 +1754,7 @@ addEventListener('resize',()=>{resize();clampCam()});
 buildWorld();bakeBG();buildLights();resize();startView();
 CAST.forEach(d=>spawn(d));
 loadCustom().forEach(d=>spawn(d));
+applySeeds();runSchedule(true);
 // herkes aynı anda masada başlamasın: birkaçı hemen dolaşsın
 chars.slice(2,5).forEach((c,i)=>{if(c.act)c.act.until=now()+1+i*3});
 buildRoster();buildCreator();buildInfo();renderLogs();
