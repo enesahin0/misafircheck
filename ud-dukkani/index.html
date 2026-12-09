@@ -391,13 +391,13 @@ SHOP.GR=mkGrid(41,18,'k');
 })();
 SHOP.BLOCK=SHOP.GR.map(r=>r.map(c=>c==='#'||c==='b'||c==='s'));
 [[7,3,11,4],[13,4,14,4],[15,3,17,4],[18,3,18,3],[8,6,10,6],[7,6,7,6],[8,8,9,9],[7,9,7,9],[10,8,10,9],[11,8,18,9],
- [21,3,25,3],[20,3,20,4],[20,9,20,9],[25,4,25,4],[25,8,25,8],[23,8,23,8],[21,5,22,5],[24,5,25,5],[21,7,22,7],[24,7,25,7],[21,9,25,9],[10,11,11,11],[18,11,19,11],[13,11,14,11],[21,11,22,11],[4,13,4,13],[14,13,14,13],[20,13,20,13],[27,13,27,13],[36,13,36,13],[24,13,25,13]].forEach(r=>blockRect(SHOP,...r));
+ [21,3,25,3],[20,3,20,4],[20,9,20,9],[25,4,25,4],[25,8,25,8],[23,8,23,8],[21,5,22,5],[24,5,25,5],[21,7,22,7],[24,7,25,7],[21,9,25,9],[10,11,11,11],[18,11,19,11],[13,11,14,11],[21,11,22,11],[4,13,4,13],[8,13,8,13],[16,13,16,13],[28,13,28,13],[36,13,36,13],[24,13,25,13]].forEach(r=>blockRect(SHOP,...r));
 const IN=(x,y)=>x>=7&&x<=25&&y>=3&&y<=9;
 const SHOPS=[{k:'bakkal',n:'BAKKAL',x0:28,x1:31,col:'#8a5a3a',roof:'#a87a5a',awn:['#d8423a','#f4efe4'],keeper:'Bakkal Cemal'},
              {k:'manav',n:'MANAV',x0:32,x1:35,col:'#5a7a4a',roof:'#6a8a58',awn:['#3a9a4a','#f4efe4'],keeper:'Manav Rıza'},
              {k:'komur',n:'KÖMÜRCÜ',x0:36,x1:40,col:'#4a4a58',roof:'#5e5e6c',awn:['#e8903a','#3a3a46'],keeper:'Kömürcü Ramazan'}];
 const SEATS={
-  usta:{x:8,y:4,dir:'down',st:{x:8,y:5},gl:{x:8*24+12+14,y:6*24+10}},dogu:{x:14,y:4,dir:'right',st:{x:14,y:5}},
+  usta:{x:8,y:4,dir:'down',st:{x:8,y:5},gl:{x:8*24+12+14,y:6*24+10}},dogu:{x:14,y:4,dir:'down',st:{x:14,y:5}},
   v:[{x:7,y:6,dir:'right',st:{x:7,y:7},gl:{x:8*24+12+6,y:6*24+10}},{x:10,y:4,dir:'down',st:{x:10,y:5},gl:{x:8*24+12+22,y:6*24+10}},{x:13,y:4,dir:'down',st:{x:13,y:5},gl:{x:8*24+12+44,y:6*24+10}}]
 };
 SEATS.v.forEach(s=>s.occ=null);
@@ -580,7 +580,7 @@ function buildFurShop(){
   });
   // sandalyeler (13,4) ve Doğu'nun sandalyesi (14,4)
   fur(5*T-10+(STATE.chairOff>3?6:0),(g)=>chairDraw(g,13*T+12,4*T+T-3+(STATE.chairOff||0),'down','#a07a4c'));
-  fur(5*T-10,(g)=>chairDraw(g,14*T+12,4*T+T-3,'right','#6a8a58','#8a6a44'));
+  fur(5*T-10,(g)=>chairDraw(g,14*T+12,4*T+T-3,'down','#6a8a58','#8a6a44'));
   // üstteki G.T. (15..17,3..4)
   fur(5*T-6,(g)=>{const x=15*T,y=3*T,w=3*T;
     ellip(g,x+w/2,y+2*T-2,w/2+3,4,'rgba(20,10,30,.28)');
@@ -645,7 +645,7 @@ function buildFurShop(){
     R(g,x+10,y+2,4,10,C.out);R(g,x+11,y+3,2,9,'#b8b8c6');R(g,x+11,y+1,8,4,C.out);R(g,x+12,y+2,6,2,'#b8b8c6');R(g,x+17,y+4,2,3,'#b8b8c6');
     R(g,x+7,y+4,3,3,'#c04a3a');R(g,x+14,y+4,3,3,'#3a6ac0');});
   // Datlı'nın mama kabı (7,9)
-  fur(8*T+22,(g)=>{const x=7*T+12,y=8*T+20;ellip(g,x,y+1,7,3,'rgba(20,10,30,.28)');ellip(g,x,y,6,3,C.out);ellip(g,x,y-1,5,2,'#6a8ac0');if((STATE.bowl||0)>0){R(g,x-3,y-3,5,1,'#e8a89a');R(g,x-1,y-4,4,1,'#d8d8c8');R(g,x+2,y-3,2,1,'#e8a89a')}else ellip(g,x,y-1,3,1,'#4a6a9a')});
+  fur(4*T+24,(g)=>{const x=12*T+12,y=4*T+20;ellip(g,x,y+1,7,3,'rgba(20,10,30,.28)');ellip(g,x,y,6,3,C.out);ellip(g,x,y-1,5,2,'#6a8ac0');if((STATE.bowl||0)>0){R(g,x-3,y-3,5,1,'#e8a89a');R(g,x-1,y-4,4,1,'#d8d8c8');R(g,x+2,y-3,2,1,'#e8a89a')}else ellip(g,x,y-1,3,1,'#4a6a9a')});
   // uzun çalışma tezgâhı (11..18,9..10) — arka duvara yapışık
   fur(10*T,(g)=>{
     const x=11*T,y=8*T,w=8*T;
@@ -668,8 +668,8 @@ function buildFurShop(){
       for(let i=0;i<5;i++)R(g,ox+14+i*3,oy-2,1,3,'#d8c8a0')}
     R(g,x+w-48,y+7,12,4,C.out);R(g,x+w-47,y+8,10,2,'#9a9aa8');R(g,x+w-62,y+9,10,3,C.out);R(g,x+w-61,y+9,8,2,'#7a5a3a');
     // eski tüplü minik TV (ekran sola bakıyor)
-    {const tx0=x+w-26,ty0=y+3;
-      ellip(g,tx0+12,ty0+16,15,3,'rgba(20,10,30,.3)');
+    {const tx0=x+w-26,ty0=y+11;
+      ellip(g,tx0+13,ty0+6,15,3,'rgba(20,10,30,.3)');
       R(g,tx0,ty0-13,26,18,C.out);R(g,tx0+1,ty0-12,24,16,'#6a4a30');R(g,tx0+1,ty0-12,24,2,'#8a6444');
       R(g,tx0+15,ty0-10,10,12,'#3a281a');R(g,tx0+17,ty0-7,2,2,'#c8a060');R(g,tx0+17,ty0-3,2,2,'#c8a060');
       R(g,tx0+1,ty0-11,13,13,C.out);
@@ -1213,7 +1213,7 @@ function ustaTick(c){
   // nasihat: dinleyen biri varsa
   if((c.st==='sit'||c.carving)&&t>(c.speakAt||0)){
     const aud=ALL().filter(o=>o!==c&&!o.cat&&o.here&&atShop(o)&&Math.hypot(o.x-c.x,o.y-c.y)<T*11);
-    c.speakAt=t+rnd(26,52);
+    c.speakAt=t+rnd(45,110);
     if(aud.length&&Math.random()<.9){
       const who=pick(aud);
       const lines=Math.random()<.45?[[c,pick(ESKI)],[c,pick(NASIHAT)]]:[[c,pick(NASIHAT)]];
@@ -1300,7 +1300,7 @@ function alicanTick(c){
   // 4) Datlı'ya mama
   if((STATE.bowl||0)<=0&&(DATLI.hunger>40||t>(STATE.nextFeed||0))){
     STATE.nextFeed=t+rnd(110,200);
-    walkTo(c,{x:7,y:7},'Datlı’ya mama veriyor',()=>{c.dir='down';c.until=now()+1.8;c.act='mama kabını dolduruyor';
+    walkTo(c,{x:12,y:5},'Datlı’ya mama veriyor',()=>{c.dir='up';c.until=now()+1.8;c.act='mama kabını dolduruyor';
       c.next=()=>{STATE.bowl=1;say(c,pick(['Gel Datlı, mama geldi.','Al bakalım şişman, bak sana ne var.','Kısss kısss, gel bakalım.']),3.2);c.st='idle';c.until=now()+1.5}});return}
   if(STATE.butts>4){walkTo(c,{x:9,y:7},'kül tablasını boşaltıyor',()=>{c.dir='up';c.act='kül tablasını boşaltıyor';c.until=now()+2;c.next=()=>{STATE.butts=0;say(c,pick(['Usta, kül tablası taşmış ula!','Bu ne bu, tablayı doldurmuşsun.']),3);c.st='idle';c.until=now()+1.5}});return}
   // 5) yarı yarıya: oturup sohbet-sigara / ayakta sigara / temizlik / iş
@@ -1311,7 +1311,7 @@ function alicanTick(c){
   if(r<.48){
     walkTo(c,{x:12,y:7},'sigara içmeye gidiyor',()=>{c.dir='down';c.pose='stand';c.smoking=true;c.smokeEnd=now()+rnd(8,13);c.until=c.smokeEnd;c.act='sigara içiyor';if(Math.random()<.5)say(c,pick(['Bi dumanlanak da öyle.','Ciğer hep kömür, ne olacak.']),3)});return}
   if(r<.62&&!STATE.visitors.length){ // sandalyeyi çekip altını süpür
-    walkTo(c,{x:12,y:4},'sandalyenin altını süpürmeye gidiyor',()=>{c.dir='right';c.pose='stand';c.broom=true;c.act='sandalyeyi çekiyor';STATE.chairT=13;c.until=now()+1.4;
+    walkTo(c,{x:12,y:5},'sandalyenin altını süpürmeye gidiyor',()=>{c.dir='right';c.pose='stand';c.broom=true;c.act='sandalyeyi çekiyor';STATE.chairT=13;c.until=now()+1.4;
       c.next=()=>{c.sweeping=true;c.act='sandalyenin altını süpürüyor';c.until=now()+4.5;
         c.next=()=>{c.sweeping=false;STATE.chairT=0;c.act='sandalyeyi yerine koyuyor';c.until=now()+1.6;
           c.next=()=>{c.broom=false;say(c,pick(['Altı toz içindeymiş ula.','Şunun altını hiç süpürmemişiz.','Hele bi bakam, toz toprak.']),3);c.st='idle';c.until=now()+1.2}}}});return}
@@ -1341,7 +1341,7 @@ function catTick(c,dt){
     return}
   if(t<c.until)return;
   // mama
-  if(c.hunger>45&&(STATE.bowl||0)>0){c.spot='bowl';walkTo(c,{x:7,y:8},'mama kabına gidiyor',()=>{c.dir='left';c.act='mama yiyor';STATE.bowl=0;c.hunger=4;c.until=now()+8;c.st='idle'});return}
+  if(c.hunger>45&&(STATE.bowl||0)>0){c.spot='bowl';walkTo(c,{x:12,y:4},'mama kabına gidiyor',()=>{c.dir='left';c.act='mama yiyor';STATE.bowl=0;c.hunger=4;c.until=now()+8;c.st='idle'});return}
   if(c.hunger>72&&(STATE.bowl||0)<=0&&t>(c.meowAt||0)){c.meowAt=t+rnd(25,45);STATE.nextFeed=0;c.act='aç, miyavlıyor';say(c,pick(['Miyav!','Mııyav!']),2.4);c.until=t+rnd(6,10);return}
   if(c.st==='sleep'){
     if(Math.random()<.10){c.st='idle';c.spot='floor';c.x=FLOOR.x;c.y=FLOOR.y;c.act='geriniyor';c.until=t+rnd(4,8)}else c.until=t+rnd(15,30);return}
@@ -1374,7 +1374,7 @@ function director(dt){
   directorChat(t);
   // ziyaretçi
   if(STATE.open&&t>=STATE.nextVisit&&!STATE.visitors.length&&MUSTAFA.here&&MUSTAFA.st!=='walk'&&!(STATE.errand&&STATE.errand.on)&&h<18){
-    STATE.nextVisit=t+rnd(60,110);startVisit()}
+    STATE.nextVisit=t+rnd(55,150);startVisit()}
   // sipariş
   if(STATE.open&&!(STATE.errand&&STATE.errand.on)&&!STATE.visitors.length&&t-STATE.lastErrand>110&&DOGU.here&&ALICAN.here&&!DOGU.busy&&!ALICAN.busy&&DOGU.sit&&ALICAN.st!=='walk')maybeErrand();
 }
@@ -1540,13 +1540,28 @@ function visitTick(){
     }
   }
 }
+function chatPick(){
+  const r=Math.random();
+  const want=r<.28?['dogu','mustafa']:r<.56?['alican','mustafa']:r<.80?['alican','dogu']:null;
+  const ok=k=>{const c=KK(k);return c&&c.here&&c.st!=='walk'};
+  const spk=sc=>[...new Set(sc.map(l=>l[0]))];
+  let cand=CHATS.filter(sc=>spk(sc).every(ok));
+  if(want)cand=cand.filter(sc=>spk(sc).every(k=>want.includes(k))&&spk(sc).length===2);
+  else cand=cand.filter(sc=>spk(sc).length===3);
+  STATE.recentChats=STATE.recentChats||[];
+  const fresh=cand.filter(sc=>!STATE.recentChats.includes(sc));
+  const use=fresh.length?fresh:cand;
+  if(!use.length)return null;
+  const sc=pick(use);STATE.recentChats.push(sc);if(STATE.recentChats.length>14)STATE.recentChats.shift();return sc;
+}
 function directorChat(t){
   if(!STATE.open||STATE.visitors.length||(STATE.errand&&STATE.errand.on)||SCRIPTS.length||t<(STATE.nextChat||0))return;
-  STATE.nextChat=t+rnd(22,46);
-  const ok=k=>{const c=KK(k);return c&&c.here&&c.st!=='walk'};
-  const cand=CHATS.filter(sc=>sc.every(([k])=>ok(k)));
-  if(!cand.length)return;
-  runScript(pick(cand).map(([k,tx])=>[KK(k),tx,'say']),{who:[],delay:.6});
+  // sohbet yoğunluğu dalgalanır: bazen cıvıl cıvıl, bazen sessiz
+  if(t>(STATE.moodT||0)){STATE.mood=pick(['lively','normal','normal','quiet','quiet']);STATE.moodT=t+rnd(80,190)}
+  const gap={lively:[16,32],normal:[38,75],quiet:[85,165]}[STATE.mood||'normal'];
+  STATE.nextChat=t+rnd(gap[0],gap[1]);
+  const sc=chatPick();if(!sc)return;
+  runScript(sc.map(([k,tx])=>[KK(k),tx,'say']),{who:[],delay:.6});
 }
 
 /* ═══ genişletilmiş dükkân sohbetleri: Sivas, Sivasspor, halk müziği, saz/ud ustaları ═══ */
@@ -1602,7 +1617,7 @@ const EXTRA_TALK={
 Object.keys(EXTRA_TALK).forEach(k=>{const old=VIS[k].talk;VIS[k].talk=()=>Math.random()<.55?pick(EXTRA_TALK[k]):old()});
 
 /* ═══════ SOKAK: kaldırım, yol, ağaç, bank, çiçek, çöp konteyneri, çöp kamyonu, araba, yaya, güvercin ═══════ */
-const TREES=[{x:4,k:0},{x:14,k:1},{x:20,k:0},{x:27,k:3},{x:36,k:2}];
+const TREES=[{x:4,k:0},{x:8,k:1},{x:16,k:0},{x:28,k:3},{x:36,k:2}];
 const BENCHX=[10,18],PLANTX=[13,21];
 const BINP={x:24,y:13};
 const BSEATS=[];BENCHX.forEach(bx=>[0,1].forEach(i=>BSEATS.push({x:bx+i,y:11,dir:'down',st:{x:bx+i,y:12},occ:null})));
@@ -1645,16 +1660,35 @@ function bakeStreetDecor(g){
 }
 /* ── sabit sokak mobilyaları ── */
 function drawTree(g,cx,by,k){
-  ellip(g,cx+3,by+1,17,4,'rgba(20,10,30,.3)');
-  R(g,cx-3,by-18,6,18,C.out);R(g,cx-2,by-18,4,18,'#5a3e28');R(g,cx-2,by-18,1,18,'#7a5a3c');R(g,cx-6,by-18,4,2,'#5a3e28');R(g,cx+3,by-22,5,2,'#5a3e28');
-  const pal=[['#2d5a38','#3f7a46','#5fa05a','#8ac472'],['#c4607f','#e08aa6','#f2b0c4','#fde0e8'],['#2a5a40','#3a7a50','#58a070','#86c490'],['#b4601e','#d8883a','#eaa84a','#f4cc6a']][k];
-  const blob=(x,y,r,c)=>{pcircle(g,x,y,r+1,C.out);pcircle(g,x,y,r,c)};
-  if(k===2){ // kavak (uzun)
-    blob(cx,by-44,8,pal[0]);blob(cx-1,by-34,10,pal[0]);blob(cx+1,by-26,10,pal[1]);blob(cx,by-52,5,pal[1]);
-    for(let i=0;i<14;i++)R(g,cx-8+Math.floor(hsh(i,cx,5)*16),by-56+Math.floor(hsh(i,by,6)*32),2,1,pal[3]);return}
-  blob(cx-9,by-26,10,pal[0]);blob(cx+9,by-26,10,pal[0]);blob(cx,by-33,13,pal[1]);blob(cx-6,by-39,9,pal[2]);blob(cx+7,by-37,8,pal[2]);
-  for(let i=0;i<22;i++){const a=hsh(i,cx,7)*6.28,r=hsh(i,cx,8)*13;R(g,Math.round(cx+Math.cos(a)*r)-1,Math.round(by-34+Math.sin(a)*r*.8),2,1,pal[3])}
-  if(k===1)for(let i=0;i<10;i++)R(g,cx-12+Math.floor(hsh(i,cx,9)*24),by-44+Math.floor(hsh(i,cx,10)*20),1,1,'#fff');
+  const PAL=[['#1f4a2c','#2f6a3a','#468a48','#6aaa58','#9ad072'],['#a04868','#c8688a','#e48aa8','#f4b4c8','#fff0f4'],['#1f4a38','#2e6a4c','#48906a','#6ab488','#9ad4a8'],['#8a4a18','#b8681e','#d88a30','#eeb048','#fad878']][k];
+  const poplar=k===2;
+  ellip(g,cx+5,by+2,poplar?18:26,5,'rgba(20,10,30,.3)');
+  // gövde: kalın, kök açıklı, kabuk dokulu
+  const th=poplar?44:34;
+  R(g,cx-8,by-3,16,4,C.out);R(g,cx-7,by-3,14,3,'#4a3424');
+  R(g,cx-5,by-th,10,th-2,C.out);R(g,cx-4,by-th,8,th-2,'#5a3e28');R(g,cx-4,by-th,3,th-2,'#7a5a3c');R(g,cx+2,by-th,2,th-2,'#3e2a1a');
+  for(let i=0;i<9;i++)R(g,cx-3+Math.floor(hsh(i,cx,21)*6),by-th+3+i*3,1,2,'#3e2a1a');
+  // dallar
+  const br=(sx,len,ang)=>{for(let i=0;i<len;i++){const x=Math.round(cx+sx*(1+i*.9)),y=Math.round(by-th+4-i*ang);R(g,x-1,y-1,3,3,C.out);R(g,x,y,2,2,'#5a3e28');if(i<2)R(g,x,y,1,1,'#7a5a3c')}};
+  if(!poplar){br(-1,14,.8);br(1,15,.9);br(-1,8,1.5);br(1,8,1.5);br(-.4,10,1.9);br(.4,9,1.9)}
+  const cy=by-th-(poplar?18:14);
+  const blob=(x,y,r,c)=>{pcircle(g,Math.round(x),Math.round(y),r,c)};
+  const cl=[];
+  if(poplar){for(let i=0;i<9;i++){const a=i/8;cl.push([cx+(hsh(i,cx,3)-.5)*8,cy+22-a*46,10-Math.abs(a-.35)*8])}}
+  else{for(let i=0;i<12;i++){const a=i/12*6.283+.3;cl.push([cx+Math.cos(a)*21,cy+Math.sin(a)*13,10+hsh(i,cx,4)*3])}for(let i=0;i<6;i++){const a=i/6*6.283;cl.push([cx+Math.cos(a)*10,cy+Math.sin(a)*7-2,11])}cl.push([cx,cy-3,14])}
+  cl.forEach(([x,y,r])=>blob(x,y,r+1,C.out));
+  cl.forEach(([x,y,r])=>blob(x,y,r,PAL[0]));
+  cl.forEach(([x,y,r])=>blob(x-1.5,y-2.5,r-2.5,PAL[1]));
+  cl.forEach(([x,y,r])=>{if(y<cy+4)blob(x-3,y-5,r-5,PAL[2])});
+  cl.forEach(([x,y,r],i)=>{if(y<cy)blob(x-4,y-7,Math.max(2,r-8),PAL[3])});
+  // tek tek yapraklar
+  const n=poplar?150:230;
+  for(let i=0;i<n;i++){const a=hsh(i,cx,5)*6.283,rr=Math.sqrt(hsh(i,cx,6));
+    const lx=Math.round(cx+Math.cos(a)*rr*(poplar?9:27)),ly=Math.round(cy+Math.sin(a)*rr*(poplar?30:17)+(poplar?2:0));
+    const lit=(ly<cy-4?2:0)+(lx<cx?1:0)+(hsh(i,cx,7)>.6?1:0);const col=PAL[Math.min(4,1+lit)];
+    R(g,lx,ly,3,2,col);R(g,lx+1,ly+1,2,1,PAL[0]);if(hsh(i,cx,8)>.9)R(g,lx,ly-1,1,1,PAL[4])}
+  if(k===1)for(let i=0;i<30;i++)R(g,cx-24+Math.floor(hsh(i,cx,9)*48),cy-14+Math.floor(hsh(i,cx,10)*28),2,2,PAL[4]);
+  if(k===3){for(let i=0;i<8;i++)R(g,cx-22+Math.floor(hsh(i,cx,11)*44),by+2+Math.floor(hsh(i,cx,12)*4),3,2,PAL[2])}
 }
 function drawBench(g,bx){
   const x=bx*T,y=11*T;
@@ -1828,6 +1862,37 @@ function streetTick(dt){
 }
 
 for(let i=0;i<5;i++)BIRDS.push({x:rnd(5,38)*T,y:(12+Math.random()*1.2)*T,st:'peck',t:rnd(1,4),dir:Math.random()<.5?1:-1,fly:0});
+
+/* ═══ ikili sohbetler: usta–Doğu, Alican–usta, Alican–Doğu ═══ */
+CHATS.push(
+ // usta – Doğu
+ [['mustafa','Doğu, dün gece rüyamda Zaralı Halil’i gördüm, elinde bi ud, “Mustafa bunun sesi kısık” diyo.'],['dogu','Ustam rüyada bile ud derdi mi?'],['mustafa','Ula ud benim dinime imanıma karıştı, rüyam bile ud.'],['dogu','Sesi kısıksa kasası kalın kalmış olabilir ustam.'],['mustafa','Doğru söyledin ağam, sabah bi bakalım.']],
+ [['dogu','Ustam hicaz taksimde ikinci perdeyi hep aşağı çalıyom, kulağım mı bozuk?'],['mustafa','Kulak bozuk değil, parmak tembel. Hicazın o perdesi yarım koma yukarıdır.'],['dogu','Ben bi çeyrek düşük basıyom herhalde.'],['mustafa','Düşük bas, ama gönül düşük olmasın. Hele bi daha çal.']],
+ [['mustafa','Doğu, Sivas’ın türküsünü bilir misin: “Sivas elleri”?'],['dogu','Bilirim ustam, “Sivas Elleri Dağlar Gibi Kaynıyo” diye başlıyo ya.'],['mustafa','Hah o! Çal bakayım şunu udla, bağlama gibi değil, uzun uzun.'],['dogu','Uzun havası bi başka güzel oluyo ustam, içi yanıyo.'],['mustafa','Yansın ula, yanmayan türkü türkü değildir.']],
+ [['dogu','Ustam bi tane Neşet Ertaş kasetim var, ilk baskı. Satsam kaç eder?'],['mustafa','Satma ula! Para gelir geçer, o kaset ruhtur. Bi tek ona bak, gönlün açılır.'],['dogu','Haklısınız ustam, ama kira da kira...'],['mustafa','Bu memlekette kira da kıyamet de aynı gün geliyo, bilirim.']],
+ [['mustafa','Doğu, şu pencereye bak, bu havada yağmur yağar, ud kasaları nem çeker.'],['dogu','Ustam akort tutmaz o zaman, teller gevşer.'],['mustafa','Gevşer ulan, Sivas’ın havası bile bi ustalık ister.'],['dogu','Bi kömür daha koyayım sobaya da nem çeksin.']],
+ [['dogu','Ustam sizce ud mu daha eski yoksa bağlama mı?'],['mustafa','Ud daha eski ağam, Bağdat’tan Anadolu’ya kadar yürümüş. Ama bağlama bu toprağın.'],['dogu','İkisi de bu topraktan geçmiş zaten.'],['mustafa','Doğru dedin, toprak ikisini de büyütmüş.']],
+ [['mustafa','Doğu, çıraklığa başlayana ilk ne öğretilir biliyon mu?'],['dogu','Sabır ustam.'],['mustafa','Yok ula, çay demlemek. Çayı demleyemeyen ud yapamaz.'],['dogu','Alican’ı bu yüzden mi çay başına dikiyosunuz?'],['mustafa','Ulan sen çok akıllandın, çal bakayım.']],
+ [['dogu','Ustam şu duvardaki ud kimin? Hiç satmadınız.'],['mustafa','O Halil’in son udu. Ben ona bi tel taktım, o da bana hayat bıraktı.'],['dogu','Çok güzel bi söz ustam.'],['mustafa','Söz değil ağam, bu memleketin hali. Ölenler ud bırakır, biz çalarız.']],
+ // Alican – usta
+ [['alican','Usta, bugün kaç kasa zımparalayacam?'],['mustafa','Hepsini zımparala gızım, ağaç seni öğretir.'],['alican','Ağbi ağaç bana bi şey öğretmiyo, sadece kolum ağrıyo.'],['mustafa','Ağrı da öğretir, hiç yoktan iyidir.']],
+ [['alican','Ağbi, maaş ne zaman? Ay sonu geldi, cüzdan kuru.'],['mustafa','Ula Alican, ay sonu bu ayın sonu mu, gelecek ayın mı?'],['alican','Benim cebimde her ay sonu.'],['mustafa','Bana bak, yarın maaşı alırsın, ama sigara paran da azalır.'],['alican','Ağbi sigara bana bi yoldaş, onu bi şey sanma.']],
+ [['mustafa','Alican, dün Meydan’da seni gördüm, kimle konuşuyodun öyle?'],['alican','Ağbi bi arkadaş, hiç.'],['mustafa','Arkadaş mı? Hiçbi yerde “hiç” diye arkadaş yoh gızım.'],['alican','Ağbi yeter, kızıyom şindi.'],['mustafa','Kızma ula, ben şakadan.']],
+ [['alican','Usta, şu eski kasaları ne yapalım? Odun mu yapak?'],['mustafa','Odun mu? Ula her tahta bi gün ses verir. Duvara as, hatıra kalsın.'],['alican','Ağbi dükkân duvar bile kalmadı, ud dolu.'],['mustafa','Bu dükkân ud dükkanı, duvar ud olur.']],
+ [['mustafa','Alican, bi çay doldur, şu gençlere de götür.'],['alican','Tamam ağbi. Şeker kaç tane?'],['mustafa','İki. Ama bi tane hesaba yazma, benden olsun.'],['alican','Ağbi sen bi şey ısmarlayınca dünya yıkılıyo.']],
+ [['alican','Usta, bu dükkânı bana bırakırsan ne yaparım biliyo musun? Yarısına kafe, yarısına ud.'],['mustafa','Ulan kafe de ne? Sivas’ta çay soba başında içilir!'],['alican','Ağbi bak, gençler kafe gezmeyi seviyo, bir de sosyal medya var.'],['mustafa','Sosyal medya? Ula ben sosyal ortamı soba başında yaşarım.']],
+ [['alican','Ağbi şu yeni gelen kasa ne ağacı?'],['mustafa','Ceviz ulan, Sivas cevizi, kırk yıllık ağaçtır. Boşa bakma.'],['alican','Bi koku var, güzel kokuyo.'],['mustafa','Ağacın ruhu o. Koklayabiliyosan ustalığa başlamışsın demektir.']],
+ [['mustafa','Alican, bu sigarayı azalt dedim sana.'],['alican','Ağbi sen de içiyon.'],['mustafa','Ben kırk yıllık adamım, yağlı ciğerim. Sen gençsin ula, ciğerin taze.'],['alican','Taze ciğer de kömür olunca eskiyo ağbi.'],['mustafa','Bu cümle bi atasözü olur, yaz bi yere.']],
+ // Alican – Doğu
+ [['alican','Doğu abi, şu akort bi tuhaf, kediler bile kaçıyo.'],['dogu','Alican, kedi müzikten anlamaz, kuyruğu kısık diye kaçıyo.'],['alican','Datlı oturduğu yerde uyuyor, işte anlıyo musun?'],['dogu','Uyuyor çünkü sıkılmış, ben de sıkılırım böyle çalsam.']],
+ [['alican','Doğu abi, bu hafta Sivasspor maçı var, gidecek misin?'],['dogu','Giderim de bilet bi cüzdan. Bu kadar para verip kaybetmeyi göze almak zor.'],['alican','Ben televizyondan izliyom, kaybedince kanal değiştiriyom.'],['dogu','Sen kaybedince kanal değiştir, ben hakemi ağlatıyom.']],
+ [['dogu','Alican, çayı koy da bi şey soracağım.'],['alican','Buyur ağbi, çay hazır.'],['dogu','Bu işte kalfa mı olunur, yoksa hayat boyu çırak mı kalınır?'],['alican','Ağbi usta öyle diyo, “çırak ölünce usta olur” diyo.'],['dogu','Bu usta söylüyo, ama haklı bi tarafı var.']],
+ [['alican','Doğu abi, nişanlın var mı senin? Hiç anlatmıyon.'],['dogu','Alican, ud benim nişanlım.'],['alican','Ağbi ud seni yemek yapmaz, evde kimse yok mu?'],['dogu','Yok be, yemeği dükkândan yiyorum, çayı Alican yapıyo, hayat güzel.'],['alican','Güzel de sen yalnızsın ağbi.']],
+ [['alican','Ağbi, bu sene kış sert geçecekmiş, radyo söylüyo.'],['dogu','Sivas’ta kış her sene sert, haber değil bu.'],['alican','Bu sefer ekmek bile zamlı gelecek, soba da.'],['dogu','Biz de zamlanalım o zaman, çay üç liradan beş liraya.'],['alican','Müşteri kaçar ağbi.']],
+ [['dogu','Alican, sen Âşık Veysel’in şiirlerini bilir misin?'],['alican','Bi tane bilirim ağbi: “Benim sadık yârim kara topraktır.”'],['dogu','Bak sen! O şiirin içi bi başka, kara toprak insanı ne kadar sever.'],['alican','Ağbi okulda ezberletmişlerdi, şimdi anlıyom ne dediğini.']],
+ [['alican','Doğu abi, şu çaldığın şarkıyı bana öğret, çalamam ama dinlerim.'],['dogu','Dinlemek de ustalıktır Alican, her dinleyen biraz çalıyodur içinden.'],['alican','İçimden bi ses geliyo ağbi, ama dışarı çıkmıyo.'],['dogu','Çıkar bi gün, bazen yıllar ister.']],
+ [['dogu','Alican, bu sabah bi simit aldım, yarısını sana getirdim.'],['alican','Doğu abi, sağ ol, aç karnına çok iyi geldi. Susamlı değil mi?'],['dogu','Susamlı, taze.'],['alican','Ulan bu simit bizim Sivas’ta yok, senin gibi eli açık adam yok.']]
+);
 
 /* ═══════ ANA DÖNGÜ ═══════ */
 function moveChar(c,dt){
