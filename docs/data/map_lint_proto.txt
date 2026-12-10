@@ -1,0 +1,16 @@
+M4 kullanım: referanslı dosyalar = ['map_anatolia_overworld_a3.png', 'map_region_akdeniz_a3.png', 'map_region_ege_a3.png', 'map_region_ic_anadolu_a3.png', 'map_region_karadeniz_a3.png', 'map_region_marmara_a3.png', 'map_region_sivas_a3.png']
+   map_* toplam 7.05 MB; referanssız 1.23 MB (18 %)
+
+[map_region_marmara_a3.png] 445×693 su payı %21.5; koyu kenar bandı (px) {'üst': 0, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(44417, 'kenara değiyor'), (10206, 'KAPALI'), (9320, 'kenara değiyor'), (1563, 'KAPALI'), (502, 'kenara değiyor')]
+   node_istanbul              (169,297) su payı 0.22 kısmen su
+
+[map_region_karadeniz_a3.png] 447×690 su payı %30.7; koyu kenar bandı (px) {'üst': 0, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(89061, 'kenara değiyor'), (2975, 'kenara değiyor'), (2409, 'KAPALI')]
+
+[map_region_ege_a3.png] 446×690 su payı %20.0; koyu kenar bandı (px) {'üst': 0, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(61278, 'kenara değiyor')]
+
+[map_region_akdeniz_a3.png] 445×679 su payı %31.9; koyu kenar bandı (px) {'üst': 0, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(96318, 'kenara değiyor')]
+
+[map_region_ic_anadolu_a3.png] 448×690 su payı %0.7; koyu kenar bandı (px) {'üst': 2, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(1410, 'KAPALI')]
+
+[map_region_sivas_a3.png] 446×697 su payı %8.4; koyu kenar bandı (px) {'üst': 0, 'alt': 0, 'sol': 0, 'sağ': 0}; büyük su bileşenleri (≥400 px) = [(12727, 'kenara değiyor'), (4751, 'KAPALI'), (4042, 'kenara değiyor'), (3367, 'KAPALI')]
+   node_sivas                 (240,320) su payı 0.75 SU ÜSTÜNDE

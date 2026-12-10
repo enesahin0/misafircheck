@@ -1,0 +1,38 @@
+{
+  "name": "ANATOLIA-SUN-64",
+  "version": 1,
+  "outline": "#2E160B",
+  "outline_deep": "#1A120E",
+  "ramps": {
+    "NOTR": ["#1A120E", "#171D2E"],
+    "AHSAP": ["#2E160B", "#5E3219", "#8B5228", "#B87032", "#D99245"],
+    "AHSAP_SONUK": ["#5C3B28", "#8C5E3C"],
+    "KIZIL_TOPRAK": ["#6E3224", "#A64B32", "#CE7556"],
+    "SAFRAN": ["#9E6B18", "#A86414", "#E59B24", "#F2C94C", "#FFCC29"],
+    "PARSOMEN": ["#C2A878", "#E3CEA0", "#F9EED2", "#FFF9EB"],
+    "ZEYTIN": ["#2D4722", "#4F772D", "#84A94B", "#B4C86F"],
+    "ZUMRUT": ["#137A3B", "#22B85B", "#47B342"],
+    "NAR": ["#6B191C", "#A82B2B", "#D95B52", "#EB4E4E"],
+    "ATES": ["#E5692E"],
+    "TURKUAZ": ["#124559", "#1F6E8C", "#197A8C", "#4EA8B8", "#2DB6C9", "#A4E9F5"],
+    "KOBALT": ["#0E3584", "#2572D1", "#75B7F0"],
+    "MOR": ["#3E2347", "#5D2A73", "#734280", "#9C52B8", "#A975B8"],
+    "CELIK": ["#3F4852", "#7D8B99", "#A8B5C2"],
+    "CILT_ACIK": ["#C09284", "#E2BBA4", "#F7DCC3"],
+    "CILT_BUGDAY": ["#A67556", "#D4A37E", "#ECC6A6"],
+    "CILT_BAL_KAHVE": ["#72412E", "#9E6444", "#C68D62"],
+    "CILT_KOYU": ["#45231C", "#6A3C2C", "#925D42"]
+  },
+  "reserved_slots": 2,
+  "region_ext": {
+    "akdeniz": ["#F78CA7"],
+    "dlc_karadeniz": ["#A2BEBD", "#6A8E8E", "#1B5A3E", "#043127", "#4A585E"],
+    "dlc_sahmaran": ["#179765", "#074631", "#87E3C4", "#A2CE72", "#3B2A1C"],
+    "dlc_istanbul": ["#02353A", "#798898", "#3B5876", "#3C434D"],
+    "dlc_krater": ["#2B2E36", "#595D69", "#1AD1D1", "#C3F3EF", "#903129", "#41305E"]
+  },
+  "rules": {
+    "max_region_ext": 8,
+    "max_colors_per_scene": 40
+  }
+}
