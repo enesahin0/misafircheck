@@ -74,7 +74,7 @@ PERDES_2 = [
    "Mektup sahte; Matteo’nun gerçek günahı rota haritası satmak.", "Eleni: ‘Fenerin lensini sana vereceğim. Önce Efes’e uğra; sonra konuşuruz.’",
    sets=["flag_matteo_itiraf"], clues=["clue_f1_filigran", "clue_kerem_kagit_b"], payoffs=["fs_f1_kagit", "fs_kerem_kagit"], plants=["fs_matteo_itiraf"],
    side=["q_gonul_matteo", "q_gonul_eleni"], unlock=dict(nodes=["node_izmir", "node_tire_hani", "node_odemis", "node_nazilli"]),
-   words=900, legacy="st_12_ege_eleni", reward=dict(akce=240), tone=["merhamet", "hikmet", "yigitlik"]),
+   words=900, legacy="st_12_ege_eleni", reward=dict(akce=240), tone=["merhamet", "hikmet", "yigitlik", "kurnazlik"]),
 
  P(30, "donanma_tedariki", "Donanma Tedariki", "ege", "node_kusadasi",
    ["npc_eleni", "npc_yorgo"], "sahne", "İlişki / aksiyon hazırlığı",
@@ -91,7 +91,7 @@ PERDES_2 = [
    ["Ayşe’nin sofrası: incir, öfke, ‘hasta’ kocası Hasan", "Defne’nin tonik sandıkları: ‘ilaç’ ama kimin için, söylemez", "Seçim: sandığı izle (kefil olmadan) / güven (bekle) — hikâyeyi etkiler"],
    "Defne bir şey saklıyor; tonik sandıkları Efes’e gidiyor.", "Sandıklardan birinde Murad’ın kekik mührü var.",
    sets=["flag_defne_takip", "flag_defne_guven"], clues=["clue_tonik_kekik_muhur", "clue_hasan_uyku"], payoffs=["fs_defne_tonik", "fs_defne_sir"], plants=["fs_hasan_uyku"],
-   side=["q_uyku_aydin", "q_gonul_defne", "q_incir_yarisi"], words=850, reward=dict(akce=50), tone=["merhamet", "hikmet", "kurnazlik"]),
+   side=["q_uyku_aydin", "q_gonul_defne", "q_incir_yarisi"], words=850, reward=dict(akce=50), tone=["merhamet", "hikmet", "kurnazlik", "yigitlik"]),
 
  P(32, "buyuk_kogus", "Büyük Koğuş", "ege", "node_efes",
    ["npc_nusret", "npc_eleni", "npc_defne", "npc_ege_zeytin"], "kirilma", "ORTA NOKTA: hakikat",
@@ -100,7 +100,7 @@ PERDES_2 = [
    "Uyku hastalığı yok; kefiller uyuyor; Konsey’in düzeni uyuyanların bedeline dayalı.", "Eleni: ‘Bir kefili uyandırırsak kimin ahdi yanar?’",
    sets=["flag_kogus_goruldu"], clues=["clue_buyuk_kogus", "clue_ak_damga_hepsi", "clue_nusret_ziyaret"], payoffs=["fs_ak_damga", "fs_selma_baba", "fs_hasan_uyku", "fs_kostas", "fs_yatak_bedeli", "fs_defne_tonik"],
    plants=["fs_nusret_vicdan", "fs_uyanis_riski"], side=["q_uyku_aydin", "q_uyku_samsun", "q_uyku_sivas"], words=1000, reward=dict(akce=60),
-   tone=["merhamet", "hikmet", "yigitlik"]),
+   reads=["flag_defne_takip", "flag_defne_guven"], tone=["merhamet", "hikmet", "yigitlik", "kurnazlik"]),
 
  P(33, "kiyi_feneri_lensi", "Kıyı Feneri Lensi", "ege", "node_soke_hani",
    ["npc_eleni", "npc_nusret"], "zanaat", "Yetenek sınavı (Kapı V)",
@@ -109,7 +109,7 @@ PERDES_2 = [
    "Vakit parçası: süre belli olmayan ahit yoktur. Fener yandı.", "Eleni: ‘Uyuyanları uyandırmak için Bedesten’e gitmeliyiz.’",
    needs=[skill("alchemy", 28), item("item_pot_hiz", 1, True), item("item_pot_sifa", 2, True)], sets=["flag_kefalet_aydin"],
    clues=["clue_vakit_halka"], plants=["fs_vakit"], side=["q_kefalet_aydin", "q_ustalik_cam"], words=850, reward=dict(akce=140),
-   tone=["hikmet", "merhamet"], give=[item("item_parca_vakit", 1)]),
+   tone=["hikmet", "merhamet", "yigitlik", "kurnazlik"], give=[item("item_parca_vakit", 1)]),
 
  P(34, "ocak_geceleri", "Ocak Geceleri: Yedi Uyurlar", "ege", "node_efes",
    ["npc_nusret", "npc_eleni", "npc_kerem", "trv_yesil_dervis"], "festival", "Nefes alma / kültürel yalan",
@@ -126,7 +126,7 @@ PERDES_2 = [
    "Marmara kapısı açık; D09 kalıcı bonus; Murad mektup #6.", "Mektup #6: ‘Bedesten’de Emine var. Kimseye güvenme; ama Emine’nin tezgâhında bekle.’",
    decision="act2_galata_loncasi", sets=["flag_galata_ahi_denizci", "flag_galata_venedik", "flag_galata_baris"],
    plants=["fs_galata_karar"], payoffs=["fs_yorgo_golge_liman"], side=["q_yanki_galata_ahi", "q_yanki_galata_venedik", "q_yanki_galata_baris"], unlock=dict(region="marmara", nodes=["node_istanbul", "node_iznik", "node_gebze_hani", "node_bursa"]),
-   words=950, legacy="st_14_ege_ittifak", letter="L6", reward=dict(akce=300), tone=["merhamet", "kurnazlik", "hikmet"]),
+   words=950, legacy="st_14_ege_ittifak", letter="L6", reward=dict(akce=300), tone=["merhamet", "kurnazlik", "hikmet", "yigitlik"]),
 
  # ================================================================= KISIM 6 — KAPALIÇARŞI (İSTANBUL)
  P(36, "galataya_inis", "Galata’ya İniş", "marmara", "node_istanbul",

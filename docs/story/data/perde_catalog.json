@@ -1924,13 +1924,19 @@
       "afterSimHours": 3.5,
       "cumSimHours": 115.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_defne_takip",
+        "flag_defne_guven"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_kogus_goruldu"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_defne_takip",
+      "flag_defne_guven"
+    ],
     "clues": [
       "clue_buyuk_kogus",
       "clue_ak_damga_hepsi",
