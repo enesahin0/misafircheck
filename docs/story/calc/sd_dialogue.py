@@ -7,8 +7,9 @@ Kurallar: her satır <= 140 karakter; konuşmacı 'narrator' ya da npc kimliği;
 D = {}
 
 
-def new(did, short, npc, perde, title, node, start, note=""):
-    D[did] = dict(id=did, short=short, npcId=npc, perde=perde, title=title, nodeId=node, start=start, note=note, nodes={}, order=[])
+def new(did, short, npc, perde, title, node, start, note="", grp="vs", quest=None, mode=None):
+    """grp: 'vs' = dikey dilim, 'ana' = ana hikâye diyalogları (sd_dlg_k*.py); quest: yan görev kimliği; mode: tanik|topluluk|…"""
+    D[did] = dict(id=did, short=short, npcId=npc, perde=perde, title=title, nodeId=node, start=start, note=note, nodes={}, order=[], grp=grp, quest=quest, mode=mode)
     return D[did]
 
 
@@ -45,6 +46,13 @@ def c_item(i, n=1): return {"hasItem": {"itemId": i, "qty": n}}
 def c_flag(f): return {"worldFlag": f}
 def c_noflag(f): return {"notWorldFlag": f}
 def c_gold(n): return {"minGold": n}
+def c_clue(c): return {"hasClue": c}                                                              # [Ö] ipucu koşulu
+def c_skill(s, n): return {"minSkill": {s: n}}                                                     # [P] VERI-SEMALARI §7 biçimi
+def c_trait(t, n): return {"minTrait": {t: n}}                                                     # [Ö]
+def c_rel(npc, n): return {"minRelationship": {npc: n}}                                            # [Ö] S14 §14.2.4 biçimi
+
+
+def bekle(): return {"type": "cue", "id": "perde_bekliyor"}                                       # [Ö] kapı koşulu eksik: diyalog Perde’yi bitirmeden kapanır
 
 
 # =====================================================================================================

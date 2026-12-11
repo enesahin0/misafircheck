@@ -1,8 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Dikey dilim (P1–P3 + q_uyku_sivas) doğrulayıcı ve dışa aktarıcı.
-Kullanım:  python3 -I build_dialogue.py <canon_dir> <out_dir>      (önce build_story.py çalışmış olmalı)
-Üretir:   <out>/data/dialogues_vs.json, dialogues_vs_compat.json, tr_dialogue_vs.json, quests_vs.json
-          <out>/gen/dilim.md, dilim_ozet.md, dilim_dogrulama.md ; <out>/dilim_report.json
+"""Diyalog doğrulayıcı ve dışa aktarıcı (iki küme).
+Kullanım:  python3 -I build_dialogue.py <canon_dir> <out_dir> [vs|ana]      (önce build_story.py çalışmış olmalı)
+
+  vs  (varsayılan)  Dikey dilim: P1–P3 + q_uyku_sivas (sd_dialogue.py) — D01–D13
+      Üretir: <out>/data/dialogues_vs.json, dialogues_vs_compat.json, tr_dialogue_vs.json, quests_vs.json
+              <out>/gen/dilim.md, dilim_ozet.md, dilim_dogrulama.md ; <out>/dilim_report.json
+  ana               Ana hikâye diyalogları P04–P63 (sd_dlg_k*.py) — D01–D10, D12 + kapsama/ses denetimleri D14–D25
+      Üretir: <out>/data/dialogues_ana.json, dialogues_ana_compat.json, tr_dialogue_ana.json
+              <out>/gen/ana_ozet.md, ana_dogrulama.md ; <out>/ana_report.json ; <out>/diyaloglar/K*.md (okunur senaryo)
 Çıkış kodu 1 = en az bir denetim başarısız."""
 import sys, os, json, re, collections
 
@@ -12,6 +17,15 @@ import sd_dialogue as G  # noqa: E402
 import sd_cast as C  # noqa: E402
 
 canon, out = sys.argv[1], sys.argv[2]
+GRP = sys.argv[3] if len(sys.argv) > 3 else "vs"
+assert GRP in ("vs", "ana"), "üçüncü bağımsız değişken vs ya da ana olmalı"
+if GRP == "ana":
+    import glob as _glob
+    import importlib
+    for _f in sorted(_glob.glob(os.path.join(HERE, "sd_dlg_k*.py"))):
+        importlib.import_module(os.path.basename(_f)[:-3])
+DS = {k: v for k, v in G.D.items() if v.get("grp", "vs") == GRP}
+SUF = "vs" if GRP == "vs" else "ana"
 
 
 def jl(p):
@@ -41,7 +55,7 @@ DEC = {o["flag"]: (d["no"], o["id"]) for d in __import__("sd_misc").DECISIONS fo
 
 EFFECT_TYPES = {"add_relationship", "set_world_flag", "add_clue", "advance_quest", "add_trait", "give_item", "take_item", "add_gold", "unlock_node",
                 "start_quest", "pend_quest", "cue", "complete_perde", "toast"}
-COND_KEYS = {"origin", "hasItem", "worldFlag", "notWorldFlag", "minGold", "minSkill", "minTrait", "minRelationship"}
+COND_KEYS = {"origin", "hasItem", "hasClue", "worldFlag", "notWorldFlag", "minGold", "minSkill", "minTrait", "minRelationship"}
 TRAITS = {"yigitlik", "hikmet", "merhamet", "kurnazlik"}
 TONES = TRAITS | {None}
 BANNED = ["seçilmiş kişi", "kehanet", "karanlık güçler", "ezelî", "ebedî düşman", "kutsal görev", "büyük kötülük", "Konsey"]
@@ -74,7 +88,7 @@ errs = collections.defaultdict(list)
 tr = {"common.continue": "Devam"}
 export, compat = [], []
 stats = []
-for did, d in G.D.items():
+for did, d in DS.items():
     N = d["nodes"]
     short = d["short"]
     # ---- yapı denetimleri
@@ -126,6 +140,8 @@ for did, d in G.D.items():
             if len(c["text"]) > 90:
                 errs["D04"].append((did, nid, "choice", len(c["text"])))
         for b in BANNED:
+            if b == "Konsey" and PERDES.get(d["perde"], {}).get("no", 0) >= 24:
+                continue
             if b.lower() in n["text"].lower() or any(b.lower() in c["text"].lower() for c in n["ch"]):
                 errs["D12"].append((did, nid, b))
         effs = list(n["eff"]) + [e for c in n["ch"] for e in c["eff"]]
@@ -158,10 +174,12 @@ for did, d in G.D.items():
                     errs["D07"].append((did, nid, v))
                 if k == "hasItem" and v["itemId"] not in ITEMS:
                     errs["D07"].append((did, nid, v["itemId"]))
+                if k == "hasClue" and v not in CLUES:
+                    errs["D07"].append((did, nid, v))
     # karar bayrakları ve Perde ‘sets’ uyumu
     pid = d["perde"]
     psets = set(PERDES[pid]["setsFlags"]) if pid in PERDES else set()
-    side_flags = {f for q in __import__("sd_side").SIDE if q["id"] == "q_uyku_sivas" for f in q["sets"]}
+    side_flags = {f for q in __import__("sd_side").SIDE if q["id"] == (d.get("quest") or "q_uyku_sivas") for f in q["sets"]}
     for nid, n in N.items():
         for e in list(n["eff"]) + [e for c in n["ch"] for e in c["eff"]]:
             if e["type"] == "set_world_flag":
@@ -222,59 +240,230 @@ for did, d in G.D.items():
     stats.append(dict(id=did, perde=d["perde"], nodes=len(N), choices=sum(len(n["ch"]) for n in N.values()), words=words,
                       readMin=round(words / 145.0, 1), budget=PERDES.get(d["perde"], {}).get("wordsBudget")))
 
-for code, title in [("D01", "Her ‘next’ hedefi var"), ("D02", "Her düğüm başlangıçtan erişilebilir"), ("D03", "Her düğümden bir çıkışa yol var (sonsuz döngü yok)"),
+# ---------------------------------------------------------------------------------------------- ana: kapsama ve ses denetimleri
+warns = []
+ANA_LIST = []
+if GRP == "ana":
+    import sd_misc as _M
+    KKJ = jl(os.path.join(out, "data", "karakter_kitabi.json"))
+    PNO = {pid_: p_["no"] for pid_, p_ in PERDES.items()}
+    DEC_OF = collections.defaultdict(list)
+    for dd_ in _M.DECISIONS:
+        DEC_OF[dd_["perde"]].append(dd_)
+    byp = collections.defaultdict(list)
+    for did_, d_ in DS.items():
+        if not d_.get("quest"):
+            byp[d_["perde"]].append(d_)
+
+    def units(d_):
+        """(düğüm, etki listesi) birimleri: düğüm etkileri ve her seçeneğin etkileri ayrı birimdir."""
+        for nid_, n_ in d_["nodes"].items():
+            yield nid_, n_["eff"]
+            for c_ in n_["ch"]:
+                yield nid_, c_["eff"]
+
+    def all_effs(ds_):
+        return [e_ for d_ in ds_ for _, es_ in units(d_) for e_ in es_]
+
+    def all_conds(ds_):
+        out_ = []
+        for d_ in ds_:
+            for n_ in d_["nodes"].values():
+                out_ += [c_["cond"] for c_ in n_["ch"] if c_["cond"]]
+                out_ += [r_["cond"] for r_ in (n_["route"] or []) if r_["cond"]]
+        return out_
+
+    MURAD_FIRST = set(KKJ["karakterler"]["npc_murad"]["sahne_perdeleri"][:2])
+    # (desen, ilk Perde, son Perde, atlanacak Perde’ler, açıklama) — kartlardaki sözcük yasakları
+    VT = {"npc_hanci_hagop": [(r"yolcu", 0, 99, set(), "‘yolcu’ Mahmut’un sözcüğüdür")],
+          "npc_karadeniz_zeynep": [(r"\bbilmem\b", 0, 99, set(), "bilen biri ‘bilmem’ demez")],
+          "npc_kerem": [(r"Hümeyra", 0, 40, set(), "P41’den önce kız kardeşinin adını söylemez")],
+          "npc_karakas": [(r"özür", 0, 99, {59}, "P59 dışında özür dilemez")],
+          "npc_zumrut": [(r"^Ben\b", 0, 99, {61}, "‘ben’ ile başlayan itiraf yalnız P61’de")],
+          "npc_murad": [(r"\bkarım\b", 0, 99, set(), "ilk iki sahnede Zehra’dan ‘karım’ diye söz etmez")]}
+    for pid, ds_ in sorted(byp.items(), key=lambda kv: PNO.get(kv[0], 0)):
+        if pid not in PERDES:
+            errs["D14"].append((pid, "katalogda yok"))
+            continue
+        p_ = PERDES[pid]
+        effs = all_effs(ds_)
+        # D14 bayrak kapsamı · D15 ipucu kapsamı · D16 eşya/ödül kapsamı
+        setf = {e_["flag"] for e_ in effs if e_["type"] == "set_world_flag"}
+        miss = [f_ for f_ in p_["setsFlags"] if f_ not in setf]
+        if miss:
+            errs["D14"].append((pid, miss))
+        setc = {e_["clueId"] for e_ in effs if e_["type"] == "add_clue"}
+        miss = [c_ for c_ in p_["clues"] if c_ not in setc]
+        if miss:
+            errs["D15"].append((pid, miss))
+        gv = {e_["itemId"] for e_ in effs if e_["type"] == "give_item"}
+        miss = [g_["id"] for g_ in p_["giveItems"] if g_["id"] not in gv]
+        rw = p_["reward"] or {}
+        if rw.get("item") and rw["item"] not in gv:
+            miss.append(rw["item"])
+        if rw.get("akce") and not any(e_["type"] == "add_gold" and e_["value"] == rw["akce"] for e_ in effs):
+            miss.append("akce=%s" % rw["akce"])
+        if miss:
+            errs["D16"].append((pid, miss))
+        # D17 Perde’nin açtığı düğümler diyalogda unlock_node ile açılır
+        unl_ = set((p_["unlocks"] or {}).get("nodes", []))
+        got_u = {e_["nodeId"] for e_ in effs if e_["type"] == "unlock_node"}
+        if unl_ - got_u:
+            errs["D17"].append((pid, sorted(unl_ - got_u)))
+        # D21 her uç düğüm Perde’yi bitirir ve yalnız kendi Perde’sini
+        for d_ in ds_:
+            for nid_, n_ in d_["nodes"].items():
+                term = (not n_["then"] and not n_["ch"] and not n_["route"]) or any(c_["next"] is None for c_ in n_["ch"])
+                dn = [e_ for e_ in n_["eff"] if e_["type"] == "complete_perde"] + [e_ for c_ in n_["ch"] for e_ in c_["eff"] if e_["type"] == "complete_perde"]
+                wt = [e_ for e_ in n_["eff"] if e_["type"] == "cue" and e_["id"] == "perde_bekliyor"] + [e_ for c_ in n_["ch"] for e_ in c_["eff"] if e_["type"] == "cue" and e_["id"] == "perde_bekliyor"]
+                if wt and not ((p_["gate"] or {}).get("needs") or (p_["gate"] or {}).get("reads")):
+                    errs["D30"].append((d_["id"], nid_, "bekleme çıkışı yalnız kapılı (gate) Perde’de olur"))
+                if term and not dn and not wt:
+                    errs["D21"].append((d_["id"], nid_, "uç düğüm Perde’yi bitirmiyor"))
+                if any(e_["perdeId"] != pid for e_ in dn):
+                    errs["D21"].append((d_["id"], nid_, "başka Perde’yi bitiriyor"))
+        # D22 köken varyantı
+        if p_["originVariants"]:
+            got_o = {v_ for c_ in all_conds(ds_) for k_, v_ in c_.items() if k_ == "origin"}
+            if got_o != {"blacksmithApprentice", "youngCaravaneer", "travelingHerbalist"}:
+                errs["D22"].append((pid, sorted(got_o)))
+        # D23 mektup
+        if p_["letter"] and not any(n_["style"] == "letter" for d_ in ds_ for n_ in d_["nodes"].values()):
+            errs["D23"].append((pid, p_["letter"]))
+        # D24 karar kapsamı ve etki tutarlılığı
+        for dd_ in DEC_OF.get(p_["no"], []):
+            optf = {o_["flag"]: o_ for o_ in dd_["opts"]}
+            seen_f = set()
+            for d_ in ds_:
+                for nid_, es_ in units(d_):
+                    for e_ in es_:
+                        if e_["type"] == "set_world_flag" and e_["flag"] in optf:
+                            o_ = optf[e_["flag"]]
+                            seen_f.add(e_["flag"])
+                            tr_ = [x_ for x_ in es_ if x_["type"] == "add_trait"]
+                            if not any(x_["trait"] == o_["trait"] and x_["value"] == o_["gain"] for x_ in tr_):
+                                errs["D24"].append((d_["id"], nid_, e_["flag"], "özellik %s +%s bekleniyordu" % (o_["trait"], o_["gain"])))
+            for f_ in optf:
+                if f_ not in seen_f:
+                    errs["D24"].append((pid, f_, "karar seçeneği diyalogda yok"))
+        # D26 bütçe
+        words = sum(s_["words"] for s_ in stats if s_["perde"] == pid and not DS[s_["id"]].get("quest"))
+        if p_["wordsBudget"] and words < 0.5 * p_["wordsBudget"]:
+            errs["D26"].append((pid, words, p_["wordsBudget"]))
+        # D29 konuşmacılar Perde kadrosunda
+        allowed = set(p_["npcs"]) | {"narrator"}
+        for d_ in ds_:
+            for nid_, n_ in d_["nodes"].items():
+                if n_["speaker"] not in allowed and not (n_["style"] == "letter"):
+                    errs["D29"].append((d_["id"], nid_, n_["speaker"]))
+        spoken = {n_["speaker"] for d_ in ds_ for n_ in d_["nodes"].values()}
+        silent = [x_ for x_ in p_["npcs"] if x_ not in spoken]
+        if silent:
+            warns.append(("D29", pid, "sessiz kadro: %s" % silent))
+        # D27 (uyarı) okur bayraklar koşulda geçiyor mu
+        condflags = {v_ for c_ in all_conds(ds_) for k_, v_ in c_.items() if k_ in ("worldFlag", "notWorldFlag")}
+        unread = [f_ for f_ in p_["readsFlags"] if f_ not in condflags]
+        if unread:
+            warns.append(("D27", pid, "koşulda kullanılmayan okur bayrak: %s" % unread))
+        # D18 ses: yasaklı sözcükler + imza
+        for d_ in ds_:
+            by_spk = collections.defaultdict(list)
+            for nid_, n_ in d_["nodes"].items():
+                by_spk[n_["speaker"]].append((nid_, n_["text"]))
+            for spk_, lines_ in by_spk.items():
+                for pat_, lo_, hi_, skip_, why_ in VT.get(spk_, []):
+                    if spk_ == "npc_murad":
+                        act_ = p_["no"] in MURAD_FIRST
+                    else:
+                        act_ = lo_ <= p_["no"] <= hi_ and p_["no"] not in skip_
+                    if act_:
+                        for nid_, t_ in lines_:
+                            if re.search(pat_, t_, re.I if spk_ != "npc_zumrut" else 0):
+                                errs["D18"].append((d_["id"], nid_, spk_, why_))
+                card_ = KKJ["karakterler"].get(spk_)
+                if card_ and card_.get("sig") and len(lines_) >= 6:
+                    blob_ = " ".join(t_ for _, t_ in lines_).lower()
+                    if not any(s_.lower() in blob_ for s_ in card_["sig"]):
+                        errs["D18"].append((d_["id"], spk_, "imza sözcüğü yok: %s" % card_["sig"]))
+    # D19 ton dengesi · D20 kapsam (yalnız tam yapılışta)
+    tones = collections.Counter(c_["tone"] for d_ in DS.values() for n_ in d_["nodes"].values() for c_ in n_["ch"] if c_["tone"])
+    tot_t = sum(tones.values()) or 1
+    TONE_SHARE = {k_: round(100.0 * v_ / tot_t, 1) for k_, v_ in tones.items()}
+    partial = os.environ.get("ANA_PARTIAL") == "1"
+    if not partial:
+        for t_ in TRAITS:
+            if not (0.15 <= tones.get(t_, 0) / float(tot_t) <= 0.40):
+                errs["D19"].append((t_, TONE_SHARE.get(t_)))
+        want_p = set(range(4, 64))
+        have_p = {PNO[x_] for x_ in byp if x_ in PNO}
+        if want_p - have_p:
+            errs["D20"].append(("eksik Perde", sorted(want_p - have_p)))
+    ANA_LIST = [("D14", "Perde ‘sets’ bayraklarının hepsi diyalogda set edilir"), ("D15", "Perde ipuçlarının hepsi diyalogda eklenir (add_clue)"),
+                ("D16", "Perde ödülü ve verilen eşyalar diyalogda verilir (add_gold / give_item)"), ("D17", "Perde’nin açtığı düğümler diyalogta unlock_node ile açılır"), ("D18", "Ses: kartlardaki sözcük yasakları ve ses imzası (≥ 6 satırlık konuşanda)"),
+                ("D19", "Ton dengesi: dört ton da seçeneklerin %15–40’ı arasında (tam yapılışta)"), ("D20", "P04–P63’ün hepsinin ana diyaloğu var (tam yapılışta)"),
+                ("D21", "Her uç düğüm yalnız kendi Perde’sini bitirir (complete_perde)"), ("D22", "Köken varyantlı Perde’lerde üç köken de yönlendirilir"),
+                ("D23", "Mektup taşıyan Perde’de mektup düğümü (style=letter) var"), ("D24", "Karar seçenekleri diyalogda var; bayrak + özellik kazanımı karar tablosuyla aynı"),
+                ("D26", "Her ana Perde diyaloğu (tüm dallar dahil) Perde sözcük bütçesinin ≥ %50’si"), ("D29", "Konuşanlar Perde kadrosundadır (mektup yazarı hariç)"),
+                ("D30", "Bekleme çıkışı (perde_bekliyor) yalnız kapılı Perde’de; kapısız Perde’nin her uç düğümü Perde’yi bitirir")]
+
+CHK_LIST = [("D01", "Her ‘next’ hedefi var"), ("D02", "Her düğüm başlangıçtan erişilebilir"), ("D03", "Her düğümden bir çıkışa yol var (sonsuz döngü yok)"),
                     ("D04", "Düğüm metni ≤140, seçenek ≤90 karakter ve boş değil"), ("D05", "Konuşmacılar ‘narrator’ ya da bilinen NPC"),
                     ("D06", "Etkiler tanımlı tür ve bilinen kimliklere işaret eder (bayrak, ipucu, eşya, düğüm, görev, NPC, Perde)"),
                     ("D07", "Koşullar kapalı sözlükte ve bilinen kimlikleri kullanır"), ("D08", "Her ‘route’ koşulsuz bir varsayılanla biter ve seçenekle karışmaz"),
                     ("D09", "Düğüm başına ≤5 seçenek; ton etiketleri geçerli"), ("D10", "Kalıcı karar ve Perde bayrakları ilgili Perde’nin ‘sets’ alanında (ya da yan görev)"),
-                    ("D12", "Yasaklı klişe/erken ‘Konsey’ adı yok (P24’e dek)")]:
+                    ("D12", "Yasaklı klişe/erken ‘Konsey’ adı yok (P24’e dek)")]
+for code, title in CHK_LIST + ANA_LIST:
     chk(code, title, not errs[code], str(errs[code][:6]))
 
-# karar D02 üç seçeneği bayrak ve özellik kazanımı kanonla uyumlu mu
-dm = {d_["no"]: d_ for d_ in __import__("sd_misc").DECISIONS}
-d02 = {o["flag"]: o for o in dm["D02"]["opts"]}
-d02_ok = True
-for e_ in G.D["dlg_sp02_muhurlu_zarf"]["nodes"].values():
-    for ef in e_["eff"]:
-        if ef["type"] == "add_trait":
-            pass
-want = {"flag_ruhsat_ode": ("kurnazlik", 8), "flag_ruhsat_hagop_kefil": ("merhamet", 8), "flag_ruhsat_direnis": ("yigitlik", 8)}
-got = {}
-nodes2 = G.D["dlg_sp02_muhurlu_zarf"]["nodes"]
-for nid in ("n15a2", "n15b3", "n15c2"):
-    fl = [e["flag"] for e in nodes2[nid]["eff"] if e["type"] == "set_world_flag"][0]
-    tg = [(e["trait"], e["value"]) for e in nodes2[nid]["eff"] if e["type"] == "add_trait"][0]
-    got[fl] = tg
-for f_, (t_, v_) in want.items():
-    o = d02[f_]
-    if got.get(f_) != (t_, v_) or o["trait"] != t_ or o["gain"] != v_:
-        d02_ok = False
-chk("D11", "D02 seçenek bayrakları, özellik ve kazanım değerleri karar tablosuyla aynı", d02_ok, str(got))
-# toplam diyalog
-tot_words = sum(s["words"] for s in stats)
-ratio = {s_["perde"]: round(s_["words"] / float(s_["budget"]), 2) for s_ in stats[:3]}
-chk("D13", "Üç ana Perde diyaloğu (tüm dallar dahil) Perde sözcük bütçesinin ≥ %50’si", all(v >= 0.5 for v in ratio.values()), "toplam=%d; oran=%s" % (tot_words, ratio))
+tot_words = sum(s_["words"] for s_ in stats)
+if GRP == "vs":
+    # karar D02 üç seçeneği bayrak ve özellik kazanımı kanonla uyumlu mu
+    dm = {d_["no"]: d_ for d_ in __import__("sd_misc").DECISIONS}
+    d02 = {o["flag"]: o for o in dm["D02"]["opts"]}
+    d02_ok = True
+    for e_ in G.D["dlg_sp02_muhurlu_zarf"]["nodes"].values():
+        for ef in e_["eff"]:
+            if ef["type"] == "add_trait":
+                pass
+    want = {"flag_ruhsat_ode": ("kurnazlik", 8), "flag_ruhsat_hagop_kefil": ("merhamet", 8), "flag_ruhsat_direnis": ("yigitlik", 8)}
+    got = {}
+    nodes2 = G.D["dlg_sp02_muhurlu_zarf"]["nodes"]
+    for nid in ("n15a2", "n15b3", "n15c2"):
+        fl = [e["flag"] for e in nodes2[nid]["eff"] if e["type"] == "set_world_flag"][0]
+        tg = [(e["trait"], e["value"]) for e in nodes2[nid]["eff"] if e["type"] == "add_trait"][0]
+        got[fl] = tg
+    for f_, (t_, v_) in want.items():
+        o = d02[f_]
+        if got.get(f_) != (t_, v_) or o["trait"] != t_ or o["gain"] != v_:
+            d02_ok = False
+    chk("D11", "D02 seçenek bayrakları, özellik ve kazanım değerleri karar tablosuyla aynı", d02_ok, str(got))
+    # toplam diyalog
+    tot_words = sum(s["words"] for s in stats)
+    ratio = {s_["perde"]: round(s_["words"] / float(s_["budget"]), 2) for s_ in stats[:3]}
+    chk("D13", "Üç ana Perde diyaloğu (tüm dallar dahil) Perde sözcük bütçesinin ≥ %50’si", all(v >= 0.5 for v in ratio.values()), "toplam=%d; oran=%s" % (tot_words, ratio))
 
 fail = [c for c in checks if not c[2]]
 rows = ["| Kod | Denetim | Durum | Ayrıntı |", "|---|---|---|---|"] + ["| %s | %s | %s | %s |" % (c[0], c[1], "OK" if c[2] else "HATA", c[3].replace("|", "/")) for c in sorted(checks)]
-gen("dilim_dogrulama.md", "\n".join(rows) + "\n")
+gen("dilim_dogrulama.md" if GRP == "vs" else "ana_dogrulama.md", "\n".join(rows) + "\n")
 
-# ---- kest: yan görev q_uyku_sivas (VERI-SEMALARI §7 biçiminde; ‘npc_offered’ türü [Ö])
-quest = dict(id="q_uyku_sivas", titleKey="quest.uyku_sivas.title", type="npc_offered",
-             prerequisites=dict(storyPerde="sp_06_kapi_tasi", visitedNodes=["node_sivas"]),
-             stages=[dict(stageId="st_1_defne", objectiveKey="quest.uyku_sivas.st1", requirement=dict(type="talk_npc", npcId="npc_defne", dialogueId="dlg_q_uyku_sivas_defne")),
-                     dict(stageId="st_2_hatice", objectiveKey="quest.uyku_sivas.st2", completionMode="any_of",
-                          branches=[dict(branchId="hatice_tanik", pathLabel="peaceful_craft",
-                                         requirement=dict(type="all_of", items=[dict(itemId="item_pot_sifa", qty=2)], talk=dict(npcId="npc_hatice", dialogueId="dlg_q_uyku_sivas_hatice")),
-                                         setWorldFlags=["flag_tanik_sedef"],
-                                         rewards=dict(reputation={"npc_hatice": 20}, alignment=dict(mercy=0, wisdom=0)))])])
-tr.update({"quest.uyku_sivas.title": "Sedef’in Annesi", "quest.uyku_sivas.st1": "Şifaiye bahçesinde Defne ile konuş.",
-           "quest.uyku_sivas.st2": "Hatice’ye 2 şifa iksiri götür; bedelini açıkça söyle ve hikâyesini dinle."})
-quest["stages"][1]["branches"][0]["rewards"]["alignment"] = dict(mercy=0, wisdom=8)
-jd("dialogues_vs.json", export)
-jd("dialogues_vs_compat.json", compat)
-jd("tr_dialogue_vs.json", tr)
-jd("quests_vs.json", [quest])
+if GRP == "vs":
+    # ---- kest: yan görev q_uyku_sivas (VERI-SEMALARI §7 biçiminde; ‘npc_offered’ türü [Ö])
+    quest = dict(id="q_uyku_sivas", titleKey="quest.uyku_sivas.title", type="npc_offered",
+                 prerequisites=dict(storyPerde="sp_06_kapi_tasi", visitedNodes=["node_sivas"]),
+                 stages=[dict(stageId="st_1_defne", objectiveKey="quest.uyku_sivas.st1", requirement=dict(type="talk_npc", npcId="npc_defne", dialogueId="dlg_q_uyku_sivas_defne")),
+                         dict(stageId="st_2_hatice", objectiveKey="quest.uyku_sivas.st2", completionMode="any_of",
+                              branches=[dict(branchId="hatice_tanik", pathLabel="peaceful_craft",
+                                             requirement=dict(type="all_of", items=[dict(itemId="item_pot_sifa", qty=2)], talk=dict(npcId="npc_hatice", dialogueId="dlg_q_uyku_sivas_hatice")),
+                                             setWorldFlags=["flag_tanik_sedef"],
+                                             rewards=dict(reputation={"npc_hatice": 20}, alignment=dict(mercy=0, wisdom=0)))])])
+    tr.update({"quest.uyku_sivas.title": "Sedef’in Annesi", "quest.uyku_sivas.st1": "Şifaiye bahçesinde Defne ile konuş.",
+               "quest.uyku_sivas.st2": "Hatice’ye 2 şifa iksiri götür; bedelini açıkça söyle ve hikâyesini dinle."})
+    quest["stages"][1]["branches"][0]["rewards"]["alignment"] = dict(mercy=0, wisdom=8)
+jd("dialogues_%s.json" % SUF, export)
+jd("dialogues_%s_compat.json" % SUF, compat)
+jd("tr_dialogue_%s.json" % SUF, tr)
+if GRP == "vs":
+    jd("quests_vs.json", [quest])
 
 
 # ---- Markdown: senaryo görünümü
@@ -328,7 +517,9 @@ def cx(cnd):
 
 
 md = []
-for did, d in G.D.items():
+md_by = collections.defaultdict(list)
+for did, d in DS.items():
+    md = md_by["vs" if GRP == "vs" else PERDES[d["perde"]]["kisim"]]
     N = d["nodes"]
     st = [s for s in stats if s["id"] == did][0]
     md.append("#### `%s` — %s" % (did, d["title"]))
@@ -359,14 +550,32 @@ for did, d in G.D.items():
             once = " *(bir kez)*" if c["once"] else ""
             md.append("  - ▸ %s“%s”%s%s → %s%s" % (tag, c["text"], cond, once, ("`%s`" % c["next"]) if c["next"] else "**çıkış**", ef))
     md.append("")
-gen("dilim.md", "\n".join(md) + "\n")
+if GRP == "vs":
+    gen("dilim.md", "\n".join(md) + "\n")
+else:
+    os.makedirs(os.path.join(out, "diyaloglar"), exist_ok=True)
+    KIS = {k_["id"]: k_ for k_ in jl(os.path.join(out, "data", "kisim_catalog.json"))}
+    for kid_, lines_ in sorted(md_by.items()):
+        k_ = KIS.get(kid_, {})
+        no_ = int(kid_.split("_")[1])
+        ds_k = [d_ for d_ in DS.values() if PERDES[d_["perde"]]["kisim"] == kid_]
+        st_k = [x_ for x_ in stats if PERDES[x_["perde"]]["kisim"] == kid_]
+        head_ = ["# Kısım %d — %s · ana diyaloglar" % (no_, k_.get("name") or kid_), "",
+                 "> **Bu dosya üretilmiştir** (`calc/sd_dlg_k%d.py` → `build_dialogue.py ana`); düzenlemek için kaynak betiği düzenleyin. Taslak metindir **[Ö]**: oyun içinde oynanmadı, okuma testi yapılmadı." % no_,
+                 "> Düğüm kimlikleri (`n12`), seçenek etiketleri (**[Ton]**), koşullar ve etkiler (bayrak, ipucu, eşya, ilişki, özellik) veri paketindeki `dialogues_ana.json` ile birebirdir.",
+                 "> Anlatıcı satırları *italik*, konuşmalar “tırnak içinde”, mektup ✉ ile gösterilir. %d diyalog · %d düğüm · %d sözcük (tüm dallar dahil)." % (len(st_k), sum(x_["nodes"] for x_ in st_k), sum(x_["words"] for x_ in st_k)), ""]
+        fn_ = "K%d_%s.md" % (no_, re.sub(r"[^a-z0-9]+", "_", kid_.split("_", 2)[2]))
+        with open(os.path.join(out, "diyaloglar", fn_), "w", encoding="utf-8") as fh_:
+            fh_.write("\n".join(head_ + lines_) + "\n")
 srows = ["| Diyalog | Perde | Düğüm | Seçenek | Sözcük | Okuma (dk) | Perde bütçesi (sözcük) |", "|---|---|---:|---:|---:|---:|---:|"]
 for s in stats:
     srows.append("| `%s` | `%s` | %d | %d | %d | %.1f | %s |" % (s["id"], s["perde"], s["nodes"], s["choices"], s["words"], s["readMin"], s["budget"] if s["budget"] else "—"))
 srows.append("| **Toplam** | | %d | %d | %d | %.1f | |" % (sum(s["nodes"] for s in stats), sum(s["choices"] for s in stats), tot_words, tot_words / 145.0))
-gen("dilim_ozet.md", "\n".join(srows) + "\n")
-json.dump(dict(checks=[dict(code=c[0], title=c[1], ok=c[2], detail=c[3]) for c in sorted(checks)], stats=stats, textKeys=len(tr)), open(os.path.join(out, "dilim_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("Dilim denetimi: %d, hata: %d" % (len(checks), len(fail)))
+gen("dilim_ozet.md" if GRP == "vs" else "ana_ozet.md", "\n".join(srows) + "\n")
+json.dump(dict(group=GRP, checks=[dict(code=c[0], title=c[1], ok=c[2], detail=c[3]) for c in sorted(checks)], warnings=[list(w_) for w_ in warns], toneShare=(TONE_SHARE if GRP == "ana" else None), stats=stats, textKeys=len(tr)), open(os.path.join(out, "dilim_report.json" if GRP == "vs" else "ana_report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("Diyalog denetimi (%s): %d, hata: %d, uyarı: %d" % (GRP, len(checks), len(fail), len(warns)))
+for w_ in warns:
+    print("UYARI", *w_)
 for c in sorted(checks):
     print(c[0], "OK" if c[2] else "HATA", "-", c[1], "|", c[3])
 for s in stats:
