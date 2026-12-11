@@ -362,7 +362,7 @@ if GRP == "ana":
                 if n_["speaker"] not in allowed and not (n_["style"] == "letter"):
                     errs["D29"].append((d_["id"], nid_, n_["speaker"]))
         spoken = {n_["speaker"] for d_ in ds_ for n_ in d_["nodes"].values()}
-        silent = [x_ for x_ in p_["npcs"] if x_ not in spoken]
+        silent = [x_ for x_ in p_["npcs"] if x_ not in spoken and x_ != "trv_yesil_dervis"]  # Hızır konuşmaz (kanon)
         if silent:
             warns.append(("D29", pid, "sessiz kadro: %s" % silent))
         # D27 (uyarı) okur bayraklar koşulda geçiyor mu

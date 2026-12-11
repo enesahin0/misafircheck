@@ -147,7 +147,7 @@ PERDES_1 = [
    "Hayalet Kadırga var; limanın gerçek patronu borç.", "Temel: ‘Gecenin fenerini söndürürsen kadırga seni bulur, uşağum.’",
    clues=["clue_murad_arma"], plants=["fs_kadirga_arma", "fs_bekir_borc"], side=["sq_ilan_demir"],
    unlock=dict(nodes=["node_amasya", "node_kavak", "node_ladik", "node_kastamonu_hani"]), words=750,
-   legacy="st_8_samsun_temel", reward=dict(akce=150), tone=["yigitlik", "hikmet", "merhamet"]),
+   legacy="st_8_samsun_temel", reward=dict(akce=150), tone=["yigitlik", "hikmet", "merhamet", "kurnazlik"]),
 
  P(16, "yayla_sifasi", "Yayla Şifacısı", "karadeniz", "node_samsun",
    ["npc_karadeniz_zeynep", "npc_karadeniz_temel"], "sahne", "Dost kazanma",
@@ -155,15 +155,15 @@ PERDES_1 = [
    ["Sis humması çadırı; kekik ve yayla otları", "Kemençe: ‘peçeli ulak’ sorusu ve kaçamak", "İlan tahtası: kefilsiz ilanlarını değiştirme işi"],
    "Zeynep bir şey saklıyor; mektubun kâğıdı onu tanıyor.", "Zeynep: ‘Kâğıdı nerede buldun? — Yok, söyleme.’",
    clues=["clue_kemence_mum"], plants=["fs_zeynep_mum"], side=["sq_ilan_demir", "q_gonul_zeynep"],
-   words=700, reward=dict(akce=80), tone=["merhamet", "hikmet", "kurnazlik"]),
+   words=700, reward=dict(akce=80), tone=["merhamet", "hikmet", "kurnazlik", "yigitlik"]),
 
  P(17, "yayla_gocu", "Yayla Göçü ve Er Meydanı", "karadeniz", "node_samsun",
    ["npc_karadeniz_temel", "npc_karadeniz_zeynep", "npc_kerem", "trv_yesil_dervis"], "festival", "Nefes alma / ikincil tema",
    "Yayla göçü şenliğinde Temel yağlı güreş turnuvasını yönetir; savaşsız yoldan ‘şenlik sofrası’nı organize edebilirsin. Kerem Samsun’a senden önce gelmiştir. Ateş başında sıraya girmeyen yeşil hırkalı yolcu börek bekler.",
    ["Yayla alayı ve Er Meydanı: güreş / sofra / hakemlik seçimi", "Kerem’in ‘tesadüfen’ önde olması (fark edersen not düşer)", "Gece ateşi: yeşil hırkalı yolcu (Hızır izi 2)"],
    "Kerem hep bir adım önde; yayla göçü bir kefalet töreni gibi işler.", "Kerem: ‘Yol bana kısa gelir, bilirsin.’",
-   sets=["flag_hizir_2"], clues=["clue_kerem_hep_once"], plants=["fs_kerem_hep_once", "fs_hizir_yayla"],
-   hizir=True, words=800, reward=dict(akce=80), tone=["yigitlik", "merhamet", "kurnazlik"]),
+   reads=["flag_kerem_yoldas"], sets=["flag_hizir_2"], clues=["clue_kerem_hep_once"], plants=["fs_kerem_hep_once", "fs_hizir_yayla"],
+   hizir=True, words=800, reward=dict(akce=80), tone=["yigitlik", "merhamet", "kurnazlik", "hikmet"]),
 
  P(18, "borc_kayiklari", "Borç Kayıkları", "karadeniz", "node_samsun",
    ["npc_karadeniz_temel", "npc_hacibekir", "npc_karadeniz_zeynep"], "arastirma", "Araştırma / düşmanın yüzü",
@@ -171,7 +171,7 @@ PERDES_1 = [
    ["İsmail’in kulübesi: Cemil’in feneri, uyuyan baba, ak damga", "Bekir’in sözleşmesi: yatak bedeli maddesi", "Defteri alma planı (üç yöntem; D06 hazırlığı)"],
    "Uykular bir borç türü; Bekir’in sözleşmesi tehlikeli.", "Cemil: ‘Babam uyandığında feneri yanık görsün.’",
    clues=["clue_yatak_bedeli_ismail", "clue_bekir_panik"], payoffs=["fs_yatak_bedeli"], side=["q_uyku_samsun", "q_kefalet_samsun"],
-   words=800, reward=dict(akce=100), tone=["merhamet", "kurnazlik", "hikmet"]),
+   words=800, reward=dict(akce=100), tone=["merhamet", "kurnazlik", "hikmet", "yigitlik"]),
 
  P(19, "hayalet_kadirga", "Sisteki Hayalet Kadırga", "karadeniz", "node_samsun",
    ["npc_ferhat", "npc_karadeniz_temel", "npc_karadeniz_zeynep"], "macera", "Sınav (savaş / barış)",
@@ -179,16 +179,17 @@ PERDES_1 = [
    ["Sis, fenersiz gölge, kürek sesi", "Fener kodu: köken varyantı (demirci / kervancı / şifacı)", "Mürettebat: eski kervancılar ve kefilsizler"],
    "Kadırga düşman değil; Murad’ın taşıma ağı var.", "Ferhat: ‘Seyir defterini ancak sana veririm; Temel’in kulağı duymasın.’",
    enemy="enemy_hayalet_korsan", sets=["flag_kadirga_baris", "flag_kadirga_dovus"], payoffs=["fs_kadirga_arma"],
-   origin=True, words=800, legacy="st_9_samsun_defter", reward=dict(akce=95), tone=["yigitlik", "hikmet", "merhamet"]),
+   origin=True, words=800, legacy="st_9_samsun_defter", reward=dict(akce=95), tone=["yigitlik", "hikmet", "merhamet", "kurnazlik"]),
 
  P(20, "seyir_defteri", "Kadırganın Seyir Defteri", "karadeniz", "node_samsun",
    ["npc_ferhat", "npc_karadeniz_zeynep", "npc_karadeniz_temel"], "arastirma", "Gerçek ortaya çıkar",
    "Ferhat Reis seyir defterini verir: sandıklar Heyet’in gerçek kefalet defterleridir ve Toroslar’da Gülek Hanı mahzenine taşınmıştır. Zeynep peçeli ulak olduğunu itiraf eder: ‘Murad bana yüz açma dedi.’ Göreme’ye uğramanı da önerir.",
    ["Defter okuma: sandık nakilleri ve tarihler", "Zeynep’in itirafı: ‘ben getirdim’ ve ‘Göreme’ye uğra, Defne bilir’", "Akdeniz yolu: Gülek’e doğru"],
    "Ulak Zeynep; sandıklar Heyet’in defterleri; Defne’nin Göreme bağı.", "Zeynep: ‘Göreme’ye uğra. Defne sana her şeyi söylemeyecek — suçlama onu.’",
+   reads=["flag_kadirga_baris", "flag_kadirga_dovus"],
    sets=["flag_defter_sandik_yolu"], clues=["clue_seyir_defteri", "clue_zeynep_goreme"], payoffs=["fs_zeynep_mum", "fs_defne_tonik"],
    plants=["fs_defter_sandiklari"], words=850, legacy="st_9_samsun_defter", reward=dict(akce=185, item="item_deniz_pusulasi"),
-   tone=["hikmet", "merhamet"]),
+   tone=["hikmet", "merhamet", "kurnazlik", "yigitlik"]),
 
  P(21, "pruva_kutusu", "Pruva Kutusu", "karadeniz", "node_bafra_hani",
    ["npc_karadeniz_temel", "npc_ferhat", "npc_hacibekir"], "zanaat", "Yetenek sınavı (Kapı III) + karar",
@@ -197,5 +198,5 @@ PERDES_1 = [
    "Rıza = zorlamasız ‘evet’; borç-sözleşmeler bunu bozar.", "Mektup #4: ‘Güneye. Baharatın şifresi yolu açar.’",
    needs=[skill("forestry", 20)], decision="d_bekir_defteri", sets=["flag_bekir_defter_yak", "flag_bekir_defter_sat", "flag_bekir_defter_ahi", "flag_kefalet_samsun"],
    plants=["fs_bekir_defteri"], side=["q_yanki_bekir_defter", "q_ustalik_ahsap"], unlock=dict(region="akdeniz", nodes=["node_mersin", "node_tarsus", "node_liman_hani", "node_camliyayla"]),
-   words=900, letter="L4", reward=dict(akce=200), tone=["merhamet", "kurnazlik", "hikmet"], give=[item("item_parca_riza", 1)]),
+   words=900, letter="L4", reward=dict(akce=200), tone=["merhamet", "kurnazlik", "hikmet", "yigitlik"], give=[item("item_parca_riza", 1)]),
 ]

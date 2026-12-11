@@ -219,17 +219,17 @@
 
 `n13` *Kapı çalınır. Tokmakla değil, avuç içiyle: bir el, kapının tahtasına çekinerek vuruyor.*  → `n14`
 `n14` *Eşikte yüzü yol tozu ve kar suyuyla karışmış bir kadın: kucağında bir bebek, eteğinde on yaşlarında bir oğlan.*  → `n15`
-`n15` *‘Bir gece,’ der kadın. ‘Yalnız bir gece, ocağın yanında. Adım Hanife; bu Cemil, bu da Nur.’ Soyadı yok; kefili de yok.*  → `n16`
+`n15` *‘Bir gece,’ der kadın. ‘Yalnız bir gece, ocağın yanında. Adım Hanife; bu Yakup, bu da Nur.’ Soyadı yok; kefili de yok.*  → `n16`
 `n16` **Muhtesib Rıfat Bey:** “Dokuzuncu madde: kefilsizi barındıran, kefilsizin borcunu üstlenir. Onuncu madde: bildirmeyen, ortak sayılır.”  → `n17`
-`n17` *Kadın bu cümleleri ilk kez duymuyor; başını eğiyor. Cemil annesinin eteğini bırakmıyor. Odada tokmak sesi bile susmuş.*  → `n18`
+`n17` *Kadın bu cümleleri ilk kez duymuyor; başını eğiyor. Yakup annesinin eteğini bırakmıyor. Odada tokmak sesi bile susmuş.*  → `n18`
 `n18` **Ahi Baba Süleyman:** “Kural taştır, usta. Eşikten kimse çevrilmez derler; kapıyı da kapatırlar. Çevrilenin adı külde kalır.”  → `n19`
 `n19` **Ahi Baba Süleyman:** “Yük ya loncanın olur ya senin. Kararı sen ver; ben kefeye bakarım.”  → `n20`
-`n20` *Süleyman sana bakmıyor; terazinin kefesine bakıyor. Eli sakalında değil, külün kenarında duruyor. Cemil ağlamaya hazırlanıyor, vazgeçiyor.*
+`n20` *Süleyman sana bakmıyor; terazinin kefesine bakıyor. Eli sakalında değil, külün kenarında duruyor. Yakup ağlamaya hazırlanıyor, vazgeçiyor.*
   - ▸ **[Merhamet]** “Sığınsınlar. (Bedel: lonca baskı altında kalır.)” → `n21a`  *etki:* bayrak `flag_kefilsiz_siginak`; Merhamet +8; ilişki Ahi Baba Süleyman +5
   - ▸ **[Hikmet]** “Kefil olurum. (Bedel: avucumda ak damga; yük görünür.)” → `n21b`  *etki:* bayrak `flag_kefilsiz_kefil`; Hikmet +8
   - ▸ **[Kurnazlık]** “Kapıda kefilsiz bir aile var; bildiriyorum. (Bedel: Süleyman’ın güveni.)” → `n21c`  *etki:* bayrak `flag_kefilsiz_ihbar`; Kurnazlık +8
-`n21a` *Kadın eşikten içeri girer; sessizce, ses çıkarmak da bir borçmuş gibi. Cemil ayakkabılarıyla ocağın taşına oturur.*  → `n21a2`
-`n21a2` *Süleyman kendi çorbasını Cemil’in eline verir. Külün kenarındaki elini çeker; bu gece o külde yeni bir ad yok.*  → `n21a2b`
+`n21a` *Kadın eşikten içeri girer; sessizce, ses çıkarmak da bir borçmuş gibi. Yakup ayakkabılarıyla ocağın taşına oturur.*  → `n21a2`
+`n21a2` *Süleyman kendi çorbasını Yakup’un eline verir. Külün kenarındaki elini çeker; bu gece o külde yeni bir ad yok.*  → `n21a2b`
 `n21a2b` *Hanife adını sorar; söylersin. Kadın bir kez tekrar eder, unutmamak ister gibi. Bebek ocağın sıcağında ilk kez uyur.*  → `n21a3`
 `n21a3` **Muhtesib Rıfat Bey:** “Not alındı: lonca barınak olmuştur. On birinci madde: barınak denetlenir. Madde madde hesap sorulacak.”  → `n22`
 `n21b` *Hagop’un sözünü hatırlarsın; aynı sırayla söylersin: rızan var, bedelini biliyorsun, ahit bozulursa ödeyecek olan sensin.*  → `n21b2`
@@ -238,10 +238,10 @@
 `n21b3` **Ahi Baba Süleyman:** “Duydum. Yük görünürse yük olur, usta; saklasan da ağırlığı azalmaz. Eline sahip ol.”  → `n21b4`
 `n21b4` **Kerem:** “Yazdım. Şahidim.”  → `n21b5`
 `n21b5` **Muhtesib Rıfat Bey:** “Kefalet yazıldı. On ikinci madde: kefilin borcu, kefilindir. Ailenin adı kayıtlı değildir; kefilin adı kayıtlıdır.”  → `n21b6`
-`n21b6` *Hanife ‘Neden?’ diye sorar; ağlamıyor, yalnız soruyor. Verdiğin cevabı yalnız sen ve o bilirsiniz. Cemil annesinin eteğini bırakır.*  → `n22`
+`n21b6` *Hanife ‘Neden?’ diye sorar; ağlamıyor, yalnız soruyor. Verdiğin cevabı yalnız sen ve o bilirsiniz. Yakup annesinin eteğini bırakır.*  → `n22`
 `n21c` **Muhtesib Rıfat Bey:** “Aferin. Bildiren korunur. On üçüncü madde: kayıtlı kefilsiz, kayıtsız kefilsizden iyidir. Kızıl Ölçü’nün yurdunda üç yatak var.”  → `n21c2`
 `n21c2` *Hanife başını kaldırmaz. Süleyman yüzünü ocağa çevirir; külün kenarındaki eli bir şey yazıyor gibi kımıldar.*  → `n21c3`
-`n21c3` *Cemil gözünü senden ayırmıyor. Ağlamıyor; ağlamayı öğrenmiş çocukların bakışı bu. O bakışı bir süre taşıyacaksın.*  → `n21c4`
+`n21c3` *Yakup gözünü senden ayırmıyor. Ağlamıyor; ağlamayı öğrenmiş çocukların bakışı bu. O bakışı bir süre taşıyacaksın.*  → `n21c4`
 `n21c4` *Kapıdan çıkarlarken Hanife durur, sana bakmadan bir şey söyler: ‘Bildirdiğin kişiyi unutma; o seni unutmayacak.’*  → `n22`
 
 **Sahne 3 — Kerem’in defteri**

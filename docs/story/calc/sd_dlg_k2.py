@@ -217,20 +217,20 @@ N(d, "n11", RIF, "Yedinci madde: itiraz yazılıdır; yazı Başkâtiplik’e gi
 N(d, "n12", SUL, "Eline, beline, diline sahip olan, kâğıda da sahip olur. Kâğıt ona sahip olmaz.", then="n13")
 N(d, "n13", NAR, "Kapı çalınır. Tokmakla değil, avuç içiyle: bir el, kapının tahtasına çekinerek vuruyor.", then="n14", scene=("2", "Sığınma talebi"))
 N(d, "n14", NAR, "Eşikte yüzü yol tozu ve kar suyuyla karışmış bir kadın: kucağında bir bebek, eteğinde on yaşlarında bir oğlan.", then="n15")
-N(d, "n15", NAR, "‘Bir gece,’ der kadın. ‘Yalnız bir gece, ocağın yanında. Adım Hanife; bu Cemil, bu da Nur.’ Soyadı yok; kefili de yok.", then="n16")
+N(d, "n15", NAR, "‘Bir gece,’ der kadın. ‘Yalnız bir gece, ocağın yanında. Adım Hanife; bu Yakup, bu da Nur.’ Soyadı yok; kefili de yok.", then="n16")
 N(d, "n16", RIF, "Dokuzuncu madde: kefilsizi barındıran, kefilsizin borcunu üstlenir. Onuncu madde: bildirmeyen, ortak sayılır.", then="n17")
-N(d, "n17", NAR, "Kadın bu cümleleri ilk kez duymuyor; başını eğiyor. Cemil annesinin eteğini bırakmıyor. Odada tokmak sesi bile susmuş.", then="n18")
+N(d, "n17", NAR, "Kadın bu cümleleri ilk kez duymuyor; başını eğiyor. Yakup annesinin eteğini bırakmıyor. Odada tokmak sesi bile susmuş.", then="n18")
 N(d, "n18", SUL, "Kural taştır, usta. Eşikten kimse çevrilmez derler; kapıyı da kapatırlar. Çevrilenin adı külde kalır.", then="n19")
 N(d, "n19", SUL, "Yük ya loncanın olur ya senin. Kararı sen ver; ben kefeye bakarım.", then="n20")
-N(d, "n20", NAR, "Süleyman sana bakmıyor; terazinin kefesine bakıyor. Eli sakalında değil, külün kenarında duruyor. Cemil ağlamaya hazırlanıyor, vazgeçiyor.",
+N(d, "n20", NAR, "Süleyman sana bakmıyor; terazinin kefesine bakıyor. Eli sakalında değil, külün kenarında duruyor. Yakup ağlamaya hazırlanıyor, vazgeçiyor.",
   ch=[C("Sığınsınlar. (Bedel: lonca baskı altında kalır.)", "n21a", tone="merhamet",
         eff=[flag("flag_kefilsiz_siginak"), trait("merhamet", 8), rel(SUL, 5)]),
       C("Kefil olurum. (Bedel: avucumda ak damga; yük görünür.)", "n21b", tone="hikmet",
         eff=[flag("flag_kefilsiz_kefil"), trait("hikmet", 8)]),
       C("Kapıda kefilsiz bir aile var; bildiriyorum. (Bedel: Süleyman’ın güveni.)", "n21c", tone="kurnazlik",
         eff=[flag("flag_kefilsiz_ihbar"), trait("kurnazlik", 8)])])
-N(d, "n21a", NAR, "Kadın eşikten içeri girer; sessizce, ses çıkarmak da bir borçmuş gibi. Cemil ayakkabılarıyla ocağın taşına oturur.", then="n21a2")
-N(d, "n21a2", NAR, "Süleyman kendi çorbasını Cemil’in eline verir. Külün kenarındaki elini çeker; bu gece o külde yeni bir ad yok.", then="n21a2b")
+N(d, "n21a", NAR, "Kadın eşikten içeri girer; sessizce, ses çıkarmak da bir borçmuş gibi. Yakup ayakkabılarıyla ocağın taşına oturur.", then="n21a2")
+N(d, "n21a2", NAR, "Süleyman kendi çorbasını Yakup’un eline verir. Külün kenarındaki elini çeker; bu gece o külde yeni bir ad yok.", then="n21a2b")
 N(d, "n21a2b", NAR, "Hanife adını sorar; söylersin. Kadın bir kez tekrar eder, unutmamak ister gibi. Bebek ocağın sıcağında ilk kez uyur.", then="n21a3")
 N(d, "n21a3", RIF, "Not alındı: lonca barınak olmuştur. On birinci madde: barınak denetlenir. Madde madde hesap sorulacak.", then="n22")
 N(d, "n21b", NAR, "Hagop’un sözünü hatırlarsın; aynı sırayla söylersin: rızan var, bedelini biliyorsun, ahit bozulursa ödeyecek olan sensin.", then="n21b2")
@@ -239,12 +239,12 @@ N(d, "n21b2", NAR, "Avucunun ortasında, yaşam çizgisinin üstünde süt rengi
 N(d, "n21b3", SUL, "Duydum. Yük görünürse yük olur, usta; saklasan da ağırlığı azalmaz. Eline sahip ol.", then="n21b4")
 N(d, "n21b4", KER, "Yazdım. Şahidim.", then="n21b5")
 N(d, "n21b5", RIF, "Kefalet yazıldı. On ikinci madde: kefilin borcu, kefilindir. Ailenin adı kayıtlı değildir; kefilin adı kayıtlıdır.", then="n21b6")
-N(d, "n21b6", NAR, "Hanife ‘Neden?’ diye sorar; ağlamıyor, yalnız soruyor. Verdiğin cevabı yalnız sen ve o bilirsiniz. Cemil annesinin eteğini bırakır.",
+N(d, "n21b6", NAR, "Hanife ‘Neden?’ diye sorar; ağlamıyor, yalnız soruyor. Verdiğin cevabı yalnız sen ve o bilirsiniz. Yakup annesinin eteğini bırakır.",
   then="n22")
 N(d, "n21c", RIF, "Aferin. Bildiren korunur. On üçüncü madde: kayıtlı kefilsiz, kayıtsız kefilsizden iyidir. Kızıl Ölçü’nün yurdunda üç yatak var.",
   then="n21c2")
 N(d, "n21c2", NAR, "Hanife başını kaldırmaz. Süleyman yüzünü ocağa çevirir; külün kenarındaki eli bir şey yazıyor gibi kımıldar.", then="n21c3")
-N(d, "n21c3", NAR, "Cemil gözünü senden ayırmıyor. Ağlamıyor; ağlamayı öğrenmiş çocukların bakışı bu. O bakışı bir süre taşıyacaksın.", then="n21c4")
+N(d, "n21c3", NAR, "Yakup gözünü senden ayırmıyor. Ağlamıyor; ağlamayı öğrenmiş çocukların bakışı bu. O bakışı bir süre taşıyacaksın.", then="n21c4")
 N(d, "n21c4", NAR, "Kapıdan çıkarlarken Hanife durur, sana bakmadan bir şey söyler: ‘Bildirdiğin kişiyi unutma; o seni unutmayacak.’", then="n22")
 N(d, "n22", NAR, "Oda dağılırken Kerem defterini pencerenin ışığına çevirir. Işık sayfadan geçince kâğıdın içinde soluk bir iz belirir: iç içe üç hilal.",
   eff=[clue("clue_kerem_kagit")], then="n23", scene=("3", "Kerem’in defteri"))

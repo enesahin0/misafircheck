@@ -1014,13 +1014,17 @@
       "afterSimHours": 4.0,
       "cumSimHours": 56.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_kerem_yoldas"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_hizir_2"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_kerem_yoldas"
+    ],
     "clues": [
       "clue_kerem_hep_once"
     ],
@@ -1163,13 +1167,19 @@
       "afterSimHours": 4.0,
       "cumSimHours": 67.5,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_kadirga_baris",
+        "flag_kadirga_dovus"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_defter_sandik_yolu"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_kadirga_baris",
+      "flag_kadirga_dovus"
+    ],
     "clues": [
       "clue_seyir_defteri",
       "clue_zeynep_goreme"

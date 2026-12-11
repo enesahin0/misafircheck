@@ -45,7 +45,7 @@
       "yigitlik": 10,
       "hikmet": 58,
       "merhamet": 10,
-      "kurnazlik": 163
+      "kurnazlik": 166
     },
     "ends": {
       "A": "Kırılgan",
@@ -69,7 +69,7 @@
     "W": 3,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 150,
+      "yigitlik": 154,
       "hikmet": 42,
       "merhamet": 16,
       "kurnazlik": 18
@@ -100,7 +100,7 @@
     "tier": "Konsey ilkeden mahkûm",
     "traits": {
       "yigitlik": 35,
-      "hikmet": 161,
+      "hikmet": 162,
       "merhamet": 63,
       "kurnazlik": 10
     },
@@ -154,7 +154,7 @@
     "W": 0,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 109,
+      "yigitlik": 113,
       "hikmet": 22,
       "merhamet": 16,
       "kurnazlik": 69
@@ -178,7 +178,7 @@
     "W": 0,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 108,
+      "yigitlik": 112,
       "hikmet": 30,
       "merhamet": 10,
       "kurnazlik": 75
