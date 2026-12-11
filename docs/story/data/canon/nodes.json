@@ -1,0 +1,686 @@
+[
+  {
+    "id": "node_istanbul",
+    "regionId": "marmara",
+    "nameKey": "İstanbul Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_iznik",
+    "regionId": "marmara",
+    "nameKey": "İznik",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_bursa",
+    "regionId": "marmara",
+    "nameKey": "Bursa",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_gebze_hani",
+    "regionId": "marmara",
+    "nameKey": "Gebze Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_izmit_hani",
+    "regionId": "marmara",
+    "nameKey": "İzmit Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_bilecik_hani",
+    "regionId": "marmara",
+    "nameKey": "Bilecik Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_yalova",
+    "regionId": "marmara",
+    "nameKey": "Yalova",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_mudanya",
+    "regionId": "marmara",
+    "nameKey": "Mudanya",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_sapanca",
+    "regionId": "marmara",
+    "nameKey": "Sapanca",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.55,
+      "bar": 1.45,
+      "gem": 1.35,
+      "herb": 1.15
+    }
+  },
+  {
+    "id": "node_samsun",
+    "regionId": "karadeniz",
+    "nameKey": "Samsun Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_sinop",
+    "regionId": "karadeniz",
+    "nameKey": "Sinop",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_amasya",
+    "regionId": "karadeniz",
+    "nameKey": "Amasya",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_bafra_hani",
+    "regionId": "karadeniz",
+    "nameKey": "Bafra Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_kastamonu_hani",
+    "regionId": "karadeniz",
+    "nameKey": "Kastamonu Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_alacam",
+    "regionId": "karadeniz",
+    "nameKey": "Alaçam",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_kavak",
+    "regionId": "karadeniz",
+    "nameKey": "Kavak",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_ladik",
+    "regionId": "karadeniz",
+    "nameKey": "Ladik",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "wood": 1.4,
+      "ore": 1.25,
+      "herb": 1.3,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_aydin",
+    "regionId": "ege",
+    "nameKey": "Aydın Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_izmir",
+    "regionId": "ege",
+    "nameKey": "İzmir",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_kusadasi",
+    "regionId": "ege",
+    "nameKey": "Kuşadası",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_efes",
+    "regionId": "ege",
+    "nameKey": "Efes",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_tire_hani",
+    "regionId": "ege",
+    "nameKey": "Tire Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_soke_hani",
+    "regionId": "ege",
+    "nameKey": "Söke Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_mugla_hani",
+    "regionId": "ege",
+    "nameKey": "Muğla Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_odemis",
+    "regionId": "ege",
+    "nameKey": "Ödemiş",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_nazilli",
+    "regionId": "ege",
+    "nameKey": "Nazilli",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_didim",
+    "regionId": "ege",
+    "nameKey": "Didim",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_sultanhisar",
+    "regionId": "ege",
+    "nameKey": "Sultanhisar",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_bozdogan",
+    "regionId": "ege",
+    "nameKey": "Bozdoğan",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.45,
+      "gem": 1.3,
+      "cloth": 1.35,
+      "food": 1.25
+    }
+  },
+  {
+    "id": "node_mersin",
+    "regionId": "akdeniz",
+    "nameKey": "Mersin Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_tarsus",
+    "regionId": "akdeniz",
+    "nameKey": "Tarsus",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_alanya",
+    "regionId": "akdeniz",
+    "nameKey": "Alanya",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_liman_hani",
+    "regionId": "akdeniz",
+    "nameKey": "Liman Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_gulek_hani",
+    "regionId": "akdeniz",
+    "nameKey": "Gülek Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_camliyayla",
+    "regionId": "akdeniz",
+    "nameKey": "Çamlıyayla",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_silifke",
+    "regionId": "akdeniz",
+    "nameKey": "Silifke",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_mut",
+    "regionId": "akdeniz",
+    "nameKey": "Mut",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "herb": 1.5,
+      "gem": 1.4,
+      "bar": 1.25,
+      "food": 1.2
+    }
+  },
+  {
+    "id": "node_ankara",
+    "regionId": "ic_anadolu",
+    "nameKey": "Ankara Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_beypazari",
+    "regionId": "ic_anadolu",
+    "nameKey": "Beypazarı",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_konya",
+    "regionId": "ic_anadolu",
+    "nameKey": "Konya",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_kizilcahamam_hani",
+    "regionId": "ic_anadolu",
+    "nameKey": "Kızılcahamam Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_aksaray_kervansaray",
+    "regionId": "ic_anadolu",
+    "nameKey": "Aksaray Kervansarayı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_polatli",
+    "regionId": "ic_anadolu",
+    "nameKey": "Polatlı",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_goreme",
+    "regionId": "ic_anadolu",
+    "nameKey": "Göreme",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_haymana",
+    "regionId": "ic_anadolu",
+    "nameKey": "Haymana",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_urgup",
+    "regionId": "ic_anadolu",
+    "nameKey": "Ürgüp",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_nigde",
+    "regionId": "ic_anadolu",
+    "nameKey": "Niğde",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_karapinar",
+    "regionId": "ic_anadolu",
+    "nameKey": "Karapınar",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.35,
+      "bar": 1.4,
+      "wood": 1.2,
+      "cloth": 1.25
+    }
+  },
+  {
+    "id": "node_sivas",
+    "regionId": "sivas",
+    "nameKey": "Sivas Kalesi",
+    "type": "castle",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_yildizeli",
+    "regionId": "sivas",
+    "nameKey": "Yıldızeli",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_sarkisla",
+    "regionId": "sivas",
+    "nameKey": "Şarkışla",
+    "type": "town",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_sultan_hani",
+    "regionId": "sivas",
+    "nameKey": "Sultan Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_kangal_hani",
+    "regionId": "sivas",
+    "nameKey": "Kangal Hanı",
+    "type": "inn",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_gokcepinar",
+    "regionId": "sivas",
+    "nameKey": "Gökçepınar",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_camlibel",
+    "regionId": "sivas",
+    "nameKey": "Çamlıbel",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_hafik",
+    "regionId": "sivas",
+    "nameKey": "Hafik",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  },
+  {
+    "id": "node_divrigi",
+    "regionId": "sivas",
+    "nameKey": "Divriği",
+    "type": "village",
+    "marketCategoryMultipliers": {
+      "ore": 1.45,
+      "bar": 1.5,
+      "gem": 1.3,
+      "wood": 1.15
+    }
+  }
+]

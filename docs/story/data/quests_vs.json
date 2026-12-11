@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q_uyku_sivas",
+  "titleKey": "quest.uyku_sivas.title",
+  "type": "npc_offered",
+  "prerequisites": {
+   "storyPerde": "sp_06_kapi_tasi",
+   "visitedNodes": [
+    "node_sivas"
+   ]
+  },
+  "stages": [
+   {
+    "stageId": "st_1_defne",
+    "objectiveKey": "quest.uyku_sivas.st1",
+    "requirement": {
+     "type": "talk_npc",
+     "npcId": "npc_defne",
+     "dialogueId": "dlg_q_uyku_sivas_defne"
+    }
+   },
+   {
+    "stageId": "st_2_hatice",
+    "objectiveKey": "quest.uyku_sivas.st2",
+    "completionMode": "any_of",
+    "branches": [
+     {
+      "branchId": "hatice_tanik",
+      "pathLabel": "peaceful_craft",
+      "requirement": {
+       "type": "all_of",
+       "items": [
+        {
+         "itemId": "item_pot_sifa",
+         "qty": 2
+        }
+       ],
+       "talk": {
+        "npcId": "npc_hatice",
+        "dialogueId": "dlg_q_uyku_sivas_hatice"
+       }
+      },
+      "setWorldFlags": [
+       "flag_tanik_sedef"
+      ],
+      "rewards": {
+       "reputation": {
+        "npc_hatice": 20
+       },
+       "alignment": {
+        "mercy": 0,
+        "wisdom": 8
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,743 @@
+[
+  {
+    "no": "D01",
+    "key": "act1_bozkir_gecidi",
+    "perde": 14,
+    "canon": true,
+    "perm": true,
+    "title": "Bozkır Geçidi",
+    "q": "Kefilsizlerin tuttuğu geçit kapalı. Köprüyü mü onaracaksın, Boz Ömer’le anlaşacak mısın, yoksa geçidi mi zorlayacaksın?",
+    "opts": [
+      {
+        "id": "kopru",
+        "label": "Köylülerle köprüyü onar",
+        "trait": "merhamet",
+        "gain": 15,
+        "flag": "flag_gecit_kopru",
+        "cost": "—",
+        "effect": "Zanaat hızı +%8 [P kanon]",
+        "echo": "q_yanki_kopru",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act1_bridge",
+          "akce": 180,
+          "stars": 0,
+          "item": null,
+          "combat": 0,
+          "craftPct": 8.0,
+          "marketPct": 0.0
+        }
+      },
+      {
+        "id": "anlasma",
+        "label": "Boz Ömer’le gizli geçit anlaşması",
+        "trait": "kurnazlik",
+        "gain": 15,
+        "flag": "flag_gecit_anlasma",
+        "cost": "—",
+        "effect": "Pazar kârı +%8 [P kanon]",
+        "echo": "q_yanki_anlasma",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act1_bandit_deal",
+          "akce": 320,
+          "stars": 0,
+          "item": null,
+          "combat": 0,
+          "craftPct": 0.0,
+          "marketPct": 8.0
+        }
+      },
+      {
+        "id": "kilic",
+        "label": "Geçidi kılıçla aç",
+        "trait": "yigitlik",
+        "gain": 15,
+        "flag": "flag_gecit_kilic",
+        "cost": "—",
+        "effect": "Savaş +4 [P kanon]",
+        "echo": "q_yanki_kilic",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act1_sword",
+          "akce": 200,
+          "stars": 0,
+          "item": "item_wpn_celik_kilic",
+          "combat": 4,
+          "craftPct": 0.0,
+          "marketPct": 0.0
+        }
+      }
+    ]
+  },
+  {
+    "no": "D02",
+    "key": "d_han_ruhsati",
+    "perde": 2,
+    "canon": false,
+    "perm": false,
+    "title": "Han ruhsatı",
+    "q": "Mahmut Efendi Sultan Hanı’nın ruhsat sayımında seni ‘kefilsiz’ ilan etmekle tehdit ediyor.",
+    "opts": [
+      {
+        "id": "ode",
+        "label": "Harcı öde",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_ruhsat_ode",
+        "cost": "60 akçe",
+        "effect": "Konsey dikkati artmaz; Hagop’a borç yok",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "hagop_kefil",
+        "label": "Hagop’un kefaletini kabul et",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_ruhsat_hagop_kefil",
+        "cost": "Hagop’un bedeli (görünür)",
+        "effect": "Hagop ilişkisi +10; Hagop’un avucunda ak damga",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "direnis",
+        "label": "Ruhsatı reddet",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_ruhsat_direnis",
+        "cost": "—",
+        "effect": "Konsey dikkati +1 (P24, P36 izleri); Mahmut rapor tutar",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D03",
+    "key": "d_kurt",
+    "perde": 5,
+    "canon": false,
+    "perm": false,
+    "title": "Bozkır kurdu",
+    "q": "Demir Sandık’ın başında bekleyen kurt kapağın kekik kokusunu tanıyor.",
+    "opts": [
+      {
+        "id": "borek",
+        "label": "1 sıcak börek ver (barışçıl) [P enemies.json]",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_kurt_borek",
+        "cost": "item_sivas_boregi×1",
+        "effect": "Kurt yatışır; Boz Ömer bunu duyar (P14)",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "dovus",
+        "label": "Dövüş",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_kurt_dovus",
+        "cost": "—",
+        "effect": "Kurt ölür; Boz Ömer’in ilk tepkisi sertleşir (P14)",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "koku",
+        "label": "Kapağı göster (kekik kokusu)",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_kurt_koku",
+        "cost": "—",
+        "effect": "Kurt geri çekilir; ‘kekik’ ipucu pekişir",
+        "echo": null,
+        "requires": "clue_kekik_murekkep"
+      }
+    ]
+  },
+  {
+    "no": "D04",
+    "key": "d_kefilsiz_aile",
+    "perde": 10,
+    "canon": false,
+    "perm": false,
+    "title": "Kefilsiz aile",
+    "q": "Rıfat Bey’in Kızıl Ölçü tebliği günü, kefilsiz bir anne ve iki çocuk Ahi loncasına sığınıyor.",
+    "opts": [
+      {
+        "id": "siginak",
+        "label": "Sığındır",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_kefilsiz_siginak",
+        "cost": "—",
+        "effect": "Lonca baskı altında; Süleyman ilişkisi +",
+        "echo": "q_yanki_kefilsiz_aile",
+        "requires": null
+      },
+      {
+        "id": "kefil",
+        "label": "Kefil ol",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_kefilsiz_kefil",
+        "cost": "Kefil yükü (görünür)",
+        "effect": "İlk ak damganı taşırsın (portre işareti)",
+        "echo": "q_yanki_kefilsiz_aile",
+        "requires": null
+      },
+      {
+        "id": "ihbar",
+        "label": "Rıfat’a bildir",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_kefilsiz_ihbar",
+        "cost": "—",
+        "effect": "Rıfat güveni kazanılır; Muhakeme’de aile karşı tanık",
+        "echo": "q_yanki_kefilsiz_aile",
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D05",
+    "key": "d_kerem_yoldas",
+    "perde": 9,
+    "canon": false,
+    "perm": false,
+    "title": "Kerem yoldaş olsun mu?",
+    "q": "Gezgin kâtip Kerem ‘aynı yöne gidiyoruz’ diyerek yoldaşlık teklif ediyor.",
+    "opts": [
+      {
+        "id": "yoldas",
+        "label": "Yoldaş al",
+        "trait": "merhamet",
+        "gain": 6,
+        "flag": "flag_kerem_yoldas",
+        "cost": "—",
+        "effect": "Kerem yoldaşın olur; P41 yüzleşmesi ağırlaşır",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "reddet",
+        "label": "Reddet",
+        "trait": "hikmet",
+        "gain": 6,
+        "flag": "flag_kerem_reddedildi",
+        "cost": "—",
+        "effect": "Kerem yine seni izler; P41 farklı sahne (uzaktan izlendin)",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D06",
+    "key": "d_bekir_defteri",
+    "perde": 21,
+    "canon": false,
+    "perm": false,
+    "title": "Hacı Bekir’in defteri",
+    "q": "Borç kayıklarının defteri elinde: yak, sat ya da Ahi mahkemesine ver?",
+    "opts": [
+      {
+        "id": "yak",
+        "label": "Yak",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_bekir_defter_yak",
+        "cost": "—",
+        "effect": "Borçlular nefes alır; delil kalmaz",
+        "echo": "q_yanki_bekir_defter",
+        "requires": null
+      },
+      {
+        "id": "sat",
+        "label": "Rüstem’e sat",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_bekir_defter_sat",
+        "cost": "güven kaybı",
+        "effect": "+400 akçe; Rüstem koz kazanır (Muhakeme’de karşı delil)",
+        "echo": "q_yanki_bekir_defter",
+        "requires": null
+      },
+      {
+        "id": "ahi",
+        "label": "Ahi mahkemesine ver",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_bekir_defter_ahi",
+        "cost": "—",
+        "effect": "Muhakeme’de delil (+2 ağırlık)",
+        "echo": "q_yanki_bekir_defter",
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D07",
+    "key": "d_sahmaran_muhafizi",
+    "perde": 25,
+    "canon": false,
+    "perm": false,
+    "title": "Şahmaran Muhafızı",
+    "q": "Belkıs’ın mağarasının bekçisi seni durduruyor.",
+    "opts": [
+      {
+        "id": "oldur",
+        "label": "Kılıçla geç",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_sahmaran_oldur",
+        "cost": "—",
+        "effect": "Belkıs ilişkisi −; ‘oy’ için ekstra görev gerekir",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "panzehir",
+        "label": "1 şifa iksiri sun (barışçıl) [P enemies.json]",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_sahmaran_panzehir",
+        "cost": "item_pot_sifa×1",
+        "effect": "Belkıs ilişkisi +; Şahmaran Pulu Tılsımı",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "soz",
+        "label": "Sır sözü ver",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_sahmaran_soz",
+        "cost": "Muhakeme’de Belkıs tanığını ancak kendi rızasıyla çağırırsın",
+        "effect": "Mağaranın yerini asla ifşa etmeyeceksin; Belkıs ilişkisi +",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D08",
+    "key": "d_matteo_kefil",
+    "perde": 37,
+    "canon": false,
+    "perm": false,
+    "title": "Matteo’nun kefili",
+    "q": "Matteo Bedesten’e girmek için yerel kefil istiyor.",
+    "opts": [
+      {
+        "id": "kefil_ol",
+        "label": "Kefil ol",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_matteo_kefil_evet",
+        "cost": "≈200 akçe + görünür bedel",
+        "effect": "Avucunda ak damga; P42 ateşkes seçeneği açılır",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "emine",
+        "label": "Emine’ye yönlendir",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_matteo_kefil_emine",
+        "cost": "200 akçe",
+        "effect": "Emine kefil olur; senden 200 akçe karşılık ister",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "hayir",
+        "label": "Reddet",
+        "trait": "hikmet",
+        "gain": 6,
+        "flag": "flag_matteo_kefil_hayir",
+        "cost": "—",
+        "effect": "Matteo tek başına girer; P42 ateşkes seçeneği kapanır",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D09",
+    "key": "act2_galata_loncasi",
+    "perde": 35,
+    "canon": true,
+    "perm": true,
+    "title": "Galata Loncası",
+    "q": "İstanbul’a hangi ittifakla gideceksin?",
+    "opts": [
+      {
+        "id": "ahi_denizci",
+        "label": "Ahi–denizci birliği",
+        "trait": "merhamet",
+        "gain": 18,
+        "flag": "flag_galata_ahi_denizci",
+        "cost": "—",
+        "effect": "Zanaat hızı +%12 [P kanon]",
+        "echo": "q_yanki_galata_ahi",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act2_ahi",
+          "akce": 280,
+          "stars": 0,
+          "item": null,
+          "combat": 0,
+          "craftPct": 12.0,
+          "marketPct": 0.0
+        }
+      },
+      {
+        "id": "venedik",
+        "label": "Venedik gölge limanları",
+        "trait": "kurnazlik",
+        "gain": 18,
+        "flag": "flag_galata_venedik",
+        "cost": "—",
+        "effect": "Pazar kârı +%12 [P kanon]",
+        "echo": "q_yanki_galata_venedik",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act2_venice",
+          "akce": 520,
+          "stars": 0,
+          "item": null,
+          "combat": 0,
+          "craftPct": 0.0,
+          "marketPct": 12.0
+        }
+      },
+      {
+        "id": "baris",
+        "label": "Barış haritası",
+        "trait": "hikmet",
+        "gain": 20,
+        "flag": "flag_galata_baris",
+        "cost": "—",
+        "effect": "Zanaat +%6 ve pazar +%6 [P kanon]",
+        "echo": "q_yanki_galata_baris",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act2_scholar",
+          "akce": 360,
+          "stars": 0,
+          "item": "item_talisman_nazar",
+          "combat": 0,
+          "craftPct": 6.0,
+          "marketPct": 6.0
+        }
+      }
+    ]
+  },
+  {
+    "no": "D10",
+    "key": "d_zumrut_teklifi",
+    "perde": 39,
+    "canon": false,
+    "perm": false,
+    "title": "Zümrüt’ün teklifi",
+    "q": "Başkâtip Zümrüt ortaklık öneriyor.",
+    "opts": [
+      {
+        "id": "red",
+        "label": "Reddet",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_zumrut_red",
+        "cost": "—",
+        "effect": "Zümrüt saygı duyar; Karakaş dikkati artar",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "oyala",
+        "label": "Oyala (gizli bilgi topla)",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_zumrut_oyala",
+        "cost": "—",
+        "effect": "Konsey arşivinden bir ipucu; P42’de sahte parça daha kolay",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "ortak",
+        "label": "Geçici ortaklık",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_zumrut_ortak",
+        "cost": "güven",
+        "effect": "Konsey arşivi açılır; Defne ve Hagop güveni sarsılır (−10)",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D11",
+    "key": "d_rehine_takasi",
+    "perde": 42,
+    "canon": false,
+    "perm": false,
+    "title": "Rehine takası",
+    "q": "Dostun Konsey’in elinde; Zümrüt altı parçayı istiyor.",
+    "opts": [
+      {
+        "id": "tam",
+        "label": "Tam teslim",
+        "trait": "merhamet",
+        "gain": 6,
+        "flag": "flag_rehine_tam",
+        "cost": "—",
+        "effect": "Rehine hemen serbest; Konsey Mühür’ü zorlu rızayla elde tutar; P48 baskın sertleşir",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "sahte",
+        "label": "Sahte parça",
+        "trait": "kurnazlik",
+        "gain": 8,
+        "flag": "flag_rehine_sahte",
+        "cost": "—",
+        "effect": "Rehine serbest; sahte parça birkaç gün tutar; P48 baskın",
+        "echo": null,
+        "requires": "flag_sahte_parca_hazir"
+      },
+      {
+        "id": "ateskes",
+        "label": "Matteo’nun kefaletiyle ateşkes",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_rehine_ateskes",
+        "cost": "—",
+        "effect": "Karşılıklı ahit: rehine serbest, Muhakeme garanti; Karakaş’ın kefaleti",
+        "echo": null,
+        "requires": "flag_matteo_kefil_evet"
+      }
+    ]
+  },
+  {
+    "no": "D12",
+    "key": "d_murad_affi",
+    "perde": 44,
+    "canon": false,
+    "perm": false,
+    "title": "Murad’ın affı",
+    "q": "Murad üç yıl önce ölüp ortadan kayboldu; neden?",
+    "opts": [
+      {
+        "id": "affet",
+        "label": "Affet",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_murad_affet",
+        "cost": "—",
+        "effect": "Muhakeme’de Murad’ın tanıklığı tam (+3 ağırlık); C2 alt sonu açılır",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "ceza",
+        "label": "Yüzleş / cezalandır",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_murad_ceza",
+        "cost": "—",
+        "effect": "Murad suçunu kabul eder; tanıklık sınırlı (+1)",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "sart",
+        "label": "Şart koş (Muhakeme’de tanıklık)",
+        "trait": "hikmet",
+        "gain": 10,
+        "flag": "flag_murad_sart",
+        "cost": "—",
+        "effect": "Murad Muhakeme’ye çıkmayı kabul eder (+2); aff yarım",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D13",
+    "key": "d_karakas",
+    "perde": 59,
+    "canon": false,
+    "perm": false,
+    "title": "Karakaş",
+    "q": "Karakaş yarın hangi tarafta duracağını bilmiyor.",
+    "opts": [
+      {
+        "id": "kazan",
+        "label": "Yanına çek (Kara Kış’ı birlikte an)",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_karakas_kazanildi",
+        "cost": "—",
+        "effect": "Muhakeme’de Karakaş tanığı (+2); D sonu şartı",
+        "echo": null,
+        "requires": "Boz Ömer: köprü ya da anlaşma yolu ya da ateşkes"
+      },
+      {
+        "id": "tarafsiz",
+        "label": "Tarafsız bırak",
+        "trait": "hikmet",
+        "gain": 8,
+        "flag": "flag_karakas_tarafsiz",
+        "cost": "—",
+        "effect": "Karakaş salonu terk eder (+1)",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "dusman",
+        "label": "Düşman kal",
+        "trait": "yigitlik",
+        "gain": 6,
+        "flag": "flag_karakas_dusman",
+        "cost": "—",
+        "effect": "Karakaş savunma tarafında; Muhakeme zorlaşır (−1)",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  },
+  {
+    "no": "D14",
+    "key": "act3_kadim_muhur",
+    "perde": 62,
+    "canon": true,
+    "perm": true,
+    "title": "Kadim Mühür",
+    "q": "Altı parça ve kapak tek Mühür’de birleşti. Kim taşıyacak, hangi bedelle?",
+    "opts": [
+      {
+        "id": "a",
+        "label": "Altı Ahit — Özgür Loncalar",
+        "trait": "merhamet",
+        "gain": 25,
+        "flag": "flag_son_a",
+        "cost": "—",
+        "effect": "Zanaat hızı +%15 [P kanon]; ★ konusu açık karar",
+        "echo": "Güçlü: ≥4 oy + Ahi icazeti",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act3_seal",
+          "akce": 700,
+          "stars": 10,
+          "item": "item_pot_ebedi",
+          "combat": 0,
+          "craftPct": 15.0,
+          "marketPct": 0.0
+        }
+      },
+      {
+        "id": "b",
+        "label": "Altın Kervan İmparatorluğu",
+        "trait": "kurnazlik",
+        "gain": 25,
+        "flag": "flag_son_b",
+        "cost": "—",
+        "effect": "Pazar kârı +%15 [P kanon]",
+        "echo": "Güçlü: Kurnazlık ≥60 ve (Zümrüt ortaklığı ya da ≤3 oy)",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act3_empire",
+          "akce": 1000,
+          "stars": 10,
+          "item": "item_armor_kaftan",
+          "combat": 0,
+          "craftPct": 0.0,
+          "marketPct": 15.0
+        }
+      },
+      {
+        "id": "c",
+        "label": "Kadim Muhafız — Uyuyan Bekçi",
+        "trait": "yigitlik",
+        "gain": 25,
+        "flag": "flag_son_c",
+        "cost": "—",
+        "effect": "Savaş +10 ve Horasan Karaçelik Miğferi [P kanon]",
+        "echo": "C2: Murad affedildiyse bedeli Murad paylaşır (flag_son_c2)",
+        "requires": null,
+        "canon": {
+          "opt": "opt_act3_awaken",
+          "akce": 700,
+          "stars": 10,
+          "item": "item_helm_karacelik",
+          "combat": 10,
+          "craftPct": 0.0,
+          "marketPct": 0.0
+        }
+      },
+      {
+        "id": "d",
+        "label": "Üç Gün Kanunu (gizli)",
+        "trait": "hikmet",
+        "gain": 25,
+        "flag": "flag_son_d",
+        "cost": "—",
+        "effect": "Hızır’ın Kıymığı Tılsımı; han konukseverliği (öneri: +%5 zanaat +%5 pazar) [Ö]",
+        "echo": null,
+        "requires": "6 oy + Hızır izi ≥3 + Kerem affı + Murad affı + Karakaş kazanıldı"
+      }
+    ]
+  },
+  {
+    "no": "D15",
+    "key": "d_kerem_hukmu",
+    "perde": 41,
+    "canon": false,
+    "perm": false,
+    "title": "Kerem’in hükmü",
+    "q": "Gölge’nin ardında Kerem var; kız kardeşi Hümeyra Efes’te uyuyor.",
+    "opts": [
+      {
+        "id": "af",
+        "label": "Affet",
+        "trait": "merhamet",
+        "gain": 8,
+        "flag": "flag_kerem_af",
+        "cost": "—",
+        "effect": "Muhakeme’de Kerem’in itirafı (+2); D sonu şartı",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "ceza",
+        "label": "Cezalandır",
+        "trait": "yigitlik",
+        "gain": 8,
+        "flag": "flag_kerem_ceza",
+        "cost": "—",
+        "effect": "Kerem Konsey’e döner; Hümeyra’nın yatak bedeli artar",
+        "echo": null,
+        "requires": null
+      },
+      {
+        "id": "cift_ajan",
+        "label": "Çift ajan yap",
+        "trait": "kurnazlik",
+        "gain": 10,
+        "flag": "flag_kerem_cift_ajan",
+        "cost": "—",
+        "effect": "Kerem sahte rapor yazar; Muhakeme’de itirafı (+2)",
+        "echo": null,
+        "requires": null
+      }
+    ]
+  }
+]

@@ -2,6 +2,8 @@
 
 **Ana belge:** [`IDLE_ANATOLIA_ARASTIRMA_RAPORU.md`](IDLE_ANATOLIA_ARASTIRMA_RAPORU.md) — Türkçe, 15 bölüm, 58 iş paketi (T01–T58). Projeyi hiç bilmeyen bir geliştiricinin birkaç günde işe başlayabilmesi için yazıldı.
 
+**Hikâye tarafı (ayrı paket):** [`story/`](story/README.md) — *Kervanın Gölgesi: Altı Şehir, Bir Mühür* hikâye kitabı ([`story/IDLE_ANATOLIA_HIKAYE_KITABI.md`](story/IDLE_ANATOLIA_HIKAYE_KITABI.md)), JSON veri paketi (`story/data/`) ve üretim/denetim betikleri (`story/calc/`). Aşağıdaki tablo ve klasörler yalnız bu **araştırma raporu** içindir.
+
 ## Nereden başlamalı?
 
 | Rolün | Önce şunlar |

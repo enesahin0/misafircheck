@@ -1,0 +1,4290 @@
+{
+  "surum": "1.0",
+  "etiket": "[Ö] tasarım önerisi — oyun kodunda karşılığı yoktur; yalnız hikâye kitabı ve içerik üretim hattı içindir",
+  "kurallar": {
+    "varlik_bosluk_perde": {
+      "A-çekirdek": 8,
+      "A-kefil": 14,
+      "B": 20
+    },
+    "ilk_gorunus_cekirdek": 10,
+    "yeni_isim_perde_en_cok": 4,
+    "yeni_isim_kisim_en_cok": 6
+  },
+  "kipler": [
+    {
+      "id": "ikili",
+      "ad": "İkili (Gezgin ↔ NPC)",
+      "ne": "Bir NPC ile birebir; varsayılan kip.",
+      "kural": "Her sahnenin tek amacı + tek engeli olur; seçenekler ton etiketli; sahne sonunda bir değer döner.",
+      "json": "Ardışık düğümler; `speaker` = npcId | `narrator`; seçenekte `tone`.",
+      "pay": "tüm sahnelerin ≈ %55–60’ı"
+    },
+    {
+      "id": "tanık",
+      "ad": "Tanıklı ikili (NPC ↔ NPC, Gezgin tanık)",
+      "ne": "İki NPC birbirine konuşur; oyuncu dinler, en çok bir müdahale seçeneği vardır.",
+      "kural": "İki ucun *farklı ve çatışan* amacı olur (düet kartı); müdahale sahneyi durdurmaz, yalnız sonu değiştirir.",
+      "json": "Dialog düzeyinde `mode:\"tanik\"`; düğümde `listener` (karşı NPC); müdahale = tek `choices` düğümü.",
+      "pay": "≈ %12–15"
+    },
+    {
+      "id": "topluluk",
+      "ad": "Topluluk (≥ 3 konuşan)",
+      "ne": "Üç ya da daha çok kişinin konuştuğu masa/meclis sahnesi.",
+      "kural": "Ekranda en çok 3 portre; her konuşanın bir amacı; ≥ 7 NPC’li sahnede *koro kuralı*: herkese en çok 1 satır.",
+      "json": "`mode:\"topluluk\"`; düğümde `speaker` + isteğe bağlı `with:[npcId]` (ekranda kalanlar).",
+      "pay": "≈ %10–12"
+    },
+    {
+      "id": "solo_ic",
+      "ad": "Solo — iç ses (Gezgin)",
+      "ne": "Karar öncesi nefes: Gezgin kendi kendine konuşur.",
+      "kural": "2. tekil şimdiki zaman; en çok 6 düğüm; seçenekler dört tonun iç seslerini taşır.",
+      "json": "`speaker:\"narrator\"`; seçenek `tone` + `voice:\"merhamet|kurnazlik|yigitlik|hikmet\"`.",
+      "pay": "≈ %6–8"
+    },
+    {
+      "id": "solo_belge",
+      "ad": "Solo — mektup/belge",
+      "ne": "Yazarın sesi (Murad, Zümrüt tebliği, defter sayfası).",
+      "kural": "Başlık-tarih-imza biçimi; ≤ 120 sözcük; yazarın sesi (zanaat benzetmesi / resmî dil); metin ekranda görünür.",
+      "json": "`speaker:\"doc:<yazarNpcId>\"`; efekt `show_document` (mektup defterine düşer).",
+      "pay": "≈ %4–5"
+    },
+    {
+      "id": "solo_mono",
+      "ad": "Solo — monolog",
+      "ne": "Bir NPC konuşur; oyuncu dinler (itiraf, savunma, masal).",
+      "kural": "≤ 150 sözcük; seçenek yok ya da yalnız ‘Devam’; ortasında *oyuncunun bakışını* anlatan bir narrator satırı.",
+      "json": "Ardışık düğümlerde aynı `speaker`; `mode:\"solo\"`.",
+      "pay": "≈ %2–4"
+    },
+    {
+      "id": "koro",
+      "ad": "Koro / kalabalık",
+      "ne": "Festival, pazar, meclis arkası; anonim satırlar.",
+      "kural": "Kişi başı en çok 1 satır, ≤ 60 krk; adı olmayan konuşan ‘bir kervancı’ gibi etiketlenir.",
+      "json": "`speaker:\"crowd\"` + `tag` (örn. ‘Bir çocuk’).",
+      "pay": "≈ %3"
+    }
+  ],
+  "karakterler": {
+    "player": {
+      "ad": "Gezgin (oyuncu)",
+      "tier": "A-çekirdek",
+      "fn": "Başrol (Protagonist)",
+      "ans": "Bedel",
+      "ans_txt": "Güven garanti edilemez; bedeli görünür kılınıp paylaşılırsa verilebilir.",
+      "blind": "Bedeli paylaşmak, her yükü herkesle bölmek demek değildir; kimin neyi taşıyacağı da seçimdir.",
+      "want": "Murad’ı bul; pusulanın ve mektubun ardındaki gerçeği öğren.",
+      "need": "Kefil olmayı öğren: bedelini bilerek güvenmek.",
+      "lie": "Kimseye güvenmeyen zarar görmez.",
+      "ghost": "Murad’ın ‘ölümü’: usta seni bıraktı; sen bırakılmaktan korkarak kimseye bağlanmadın (köken varyantıyla somutlaşır, §6.1).",
+      "flaw": "Kontrolü bırakamamak; yardımı borç, borcu zincir saymak.",
+      "secret": null,
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          1,
+          "sahne",
+          "Yalan görünür: pusulayı kimseye göstermek istemezsin"
+        ],
+        [
+          7,
+          "sahne",
+          "İlk kefalet: avucunu bilerek basarsın; yalan ilk kez çatlar"
+        ],
+        [
+          14,
+          "sahne",
+          "Bozkır Geçidi (1. kırılma): yalnız geçmek yerine birlikte geçmeyi seçersin"
+        ],
+        [
+          32,
+          "sahne",
+          "Büyük Koğuş (orta nokta): uyuyanlar kefildir; ‘güvenmemek de bir bedeldir’ sezgisi"
+        ],
+        [
+          42,
+          "sahne",
+          "Rehine (en dip): yalan geri döner — ‘yalnız yürürüm’"
+        ],
+        [
+          46,
+          "sahne",
+          "Kapak okunur: yalanın ilk yarısı düzeltilir (‘…bedelini bilmeden’)"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: bedeli ortak sofraya koyarsın"
+        ],
+        [
+          62,
+          "sahne",
+          "Kadim Mühür: hakikati eyleme çevirirsin (son seçim)"
+        ]
+      ],
+      "tactics": [
+        "Dört ton — Merhamet · Kurnazlık · Yiğitlik · Hikmet — oyuncunun ‘taktik’ yelpazesidir (§17.2)"
+      ],
+      "tells": [
+        "Oyuncu adı/cinsiyeti metne gömülmez; başkalarının hitabı (evlat, yolcu, usta) kim olduğunu söyler"
+      ],
+      "sig": [],
+      "taboo": [
+        "Gezgin’e ad ve cinsiyet atfeden satır"
+      ],
+      "sample": [],
+      "ilk_sahne": null,
+      "sahne_perdeleri": [],
+      "varlik_perdeleri": []
+    },
+    "npc_hanci_hagop": {
+      "ad": "Hancı Hagop",
+      "tier": "A-çekirdek",
+      "fn": "Rehber (Guardian) · Kefil I",
+      "ans": "Söz",
+      "ans_txt": "Söz tutulur; ama bedeli açıkça söylenir.",
+      "blind": "Sözü tutmak için gerçeği saklamak da bir bedeldir; başkasının payına düşer.",
+      "want": "Hanı açık tutmak; Murad’a verdiği sözü bozmadan seni korumak.",
+      "need": "Sırrı kefaletten ayırmak: söz tutmak, gerçeği saklamak demek değildir.",
+      "lie": "Sözü tutmak için gerçeği saklamak doğrudur.",
+      "ghost": "−24’te Murad ayrılırken ‘sözümü sakla’ dedi; Hagop kaldı. Hanı da sözü de tek başına taşımak onu kuru bir esprinin ardına sakladı.",
+      "flaw": "Yarım gerçekle idare etmek; soruyu soruyla geçiştirmek.",
+      "secret": "Kapı Taşı’nı ve Parça I’i üç yıl sessizce bekledi; Murad’a ‘pusula dönmeden söyleme’ sözü verdi.",
+      "arc": "Düz yay → küçük olumlu değişim",
+      "beats": [
+        [
+          1,
+          "sahne",
+          "Yarım gerçekle karşılar: çayı doldurur, pusulaya ‘bazen döner’ der"
+        ],
+        [
+          6,
+          "sahne",
+          "Kapı Taşı: ‘kapı’ sözcüğünü ilk kez açıkça söyler; yılların sırrı çatlar"
+        ],
+        [
+          7,
+          "sahne",
+          "İlk Söz: kefalet törenini yönetir; bedeli açıkça söyler — yalanın ilk kırığı"
+        ],
+        [
+          28,
+          "kanal",
+          "Han Köşesi 3: han defterinden bir satır gösterir (kuyruksuz ‘ğ’ — F2 için adil ipucu)"
+        ],
+        [
+          50,
+          "sahne",
+          "Han Kanunu: kendi kefilliğini sana bedelini sayarak sunar (sır ≠ kefalet)"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: ocağı ortak sofraya açar — ‘sakladığım bir şey kalmadı’"
+        ],
+        [
+          63,
+          "sahne",
+          "Han Üç Gün Kanunu’na döner: ilk misafire bedelsiz çorba"
+        ]
+      ],
+      "tactics": [
+        "Soruyu soruyla yanıtlar; şakayla yumuşatır, sonra bedeli tek cümlede açıkça söyler",
+        "Yemek ikramıyla konuyu değiştirir"
+      ],
+      "tells": [
+        "Çay bardağını çevirir; cevabı geciktirir (yalan söylemez, geciktirir)"
+      ],
+      "sig": [
+        "evlat",
+        "çay"
+      ],
+      "taboo": [
+        "‘yolcu’ (Mahmut’un sözcüğü)"
+      ],
+      "sample": [
+        "Çay soğuyor, evlat. Soruyu bırak, soğuyan çayın bedelini öde.",
+        "Bedelini söyleyeyim: iki gün, bir söz, bir de kapının açık kalması. Fazlası yok."
+      ],
+      "ilk_sahne": 1,
+      "sahne_perdeleri": [
+        1,
+        2,
+        6,
+        7,
+        50,
+        56,
+        62,
+        63
+      ],
+      "varlik_perdeleri": [
+        1,
+        2,
+        6,
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        49,
+        50,
+        56,
+        62,
+        63
+      ]
+    },
+    "npc_defne": {
+      "ad": "Şifacı Defne",
+      "tier": "A-çekirdek",
+      "fn": "Yoldaş (Sidekick) · Şifacı",
+      "ans": "Koruma",
+      "ans_txt": "Sır korur — ta ki paylaşılıp yük hafifleyene dek.",
+      "blind": "Koruduğunu sandığı kişiyi (Murad, Zehra) karar hakkından yoksun bırakır.",
+      "want": "Murad’ı ve uyuyan teyzesi Zehra’yı korumak; sırrı saklı tutmak.",
+      "need": "Sırrı paylaşmak: yükü bölmek, yardım istemek.",
+      "lie": "Sır saklamak korur.",
+      "ghost": "Zehra uyuduğunda küçüktü; yetişkinlerin ‘sus, korur’ dediği bir odada büyüdü.",
+      "flaw": "Yarım yanıt verir; kızınca sessizleşir ve kapanır.",
+      "secret": "Murad Göreme’de yaşıyor; tonik ağı onun işi; Zehra uyuyor.",
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          3,
+          "sahne",
+          "Kaçamak: ‘Sedef’e bakmam lazım’ — gözlerini kaçırır"
+        ],
+        [
+          9,
+          "sahne",
+          "Tonik: Selma’nın babasına giden şişenin kokusu kapaktaki kekikle aynıdır (ipucu)"
+        ],
+        [
+          12,
+          "sahne",
+          "Kekik Kokusu (kalp 30): ilk yakınlık"
+        ],
+        [
+          18,
+          "kanal",
+          "Tonik şişesinin mantarına sarılı kekik notu: yokluğu bir ipucudur"
+        ],
+        [
+          31,
+          "sahne",
+          "Yarım sır: tonik sandıkları Efes’e; kimin için olduğunu söylemez"
+        ],
+        [
+          45,
+          "sahne",
+          "Defne’nin Sırrı (kalp 60): ‘Zehra’ya bakıyorum’ itirafı"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: yükü ilk kez paylaşır"
+        ],
+        [
+          63,
+          "sahne",
+          "Epilog: sırsız bir sofra"
+        ]
+      ],
+      "tactics": [
+        "Kısa cümle; susarak soru sorar",
+        "Bitki ve koku benzetmesiyle konuyu yönlendirir"
+      ],
+      "tells": [
+        "Kızınca sessizleşir",
+        "Elleri hep bir şey ayıklar (kekik, yaprak)"
+      ],
+      "sig": [
+        "kekik"
+      ],
+      "taboo": [
+        "Bağırmaz"
+      ],
+      "sample": [
+        "Kekik sıkılmaz, hafifçe ezilir; kokusu kendiliğinden gelir. İnsan da öyle.",
+        "Bunu şimdi sormanı istemiyorum. Sonra soracaksın, biliyorum."
+      ],
+      "ilk_sahne": 3,
+      "sahne_perdeleri": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        12,
+        31,
+        32,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        56,
+        62,
+        63
+      ],
+      "varlik_perdeleri": [
+        3,
+        5,
+        6,
+        7,
+        9,
+        12,
+        18,
+        25,
+        31,
+        32,
+        37,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        56,
+        62,
+        63
+      ]
+    },
+    "npc_kerem": {
+      "ad": "Kerem (Gezgin Kâtip)",
+      "tier": "A-çekirdek",
+      "fn": "Yoldaş-kışkırtıcı (Contagonist) · ‘Gölge’",
+      "ans": "Küçük ihanet",
+      "ans_txt": "Küçük bir ihanet, büyük bir bedelden ucuzdur.",
+      "blind": "Ucuz sandığı ihanet, ödemek istediği bedeli çoğaltır; kefilsiz kalır.",
+      "want": "Kız kardeşi Hümeyra’nın yatak bedelini ödemek; onu uyandırmak.",
+      "need": "Bedeli paylaşmak: yardım istemek.",
+      "lie": "Küçük ihanetler büyük bedelden ucuzdur.",
+      "ghost": "Hümeyra’nın Efes Koğuşu’na yazıldığı gün; ‘geçici’ denilen yatak.",
+      "flaw": "Yalan söylerken ayrıntıyı çoğaltır (kendini ele verir); güler yüzle yönlendirir.",
+      "secret": "Konsey’e yazan ‘Gölge’ odur; F1 ve F2’nin kâğıt/mürekkep izi onunla bağlı.",
+      "arc": "Olumsuz yay → af ya da kopuş (D15)",
+      "beats": [
+        [
+          8,
+          "sahne",
+          "Gezgin kâtip: yol notları, güler yüz — dost"
+        ],
+        [
+          9,
+          "sahne",
+          "Bozkırın Borç Defteri: ‘birlikte yürüyelim’ der; sana bir yol notu uzatır"
+        ],
+        [
+          12,
+          "sahne",
+          "Yol Notları (kalp 30): ayrıntıyı çoğaltarak anlatır (tell)"
+        ],
+        [
+          17,
+          "sahne",
+          "Er Meydanı: ‘kız kardeşim hasta’ — yalanın ilk çatlağı"
+        ],
+        [
+          23,
+          "kanal",
+          "Gülek yolundaki han duvarında fazla ayrıntılı bir yol notu"
+        ],
+        [
+          29,
+          "sahne",
+          "Aydın: Eleni ve Matteo ile karşılaşırken kimseye bakmaz"
+        ],
+        [
+          36,
+          "sahne",
+          "Galata: Nuri’yle yan yana — şüphe"
+        ],
+        [
+          41,
+          "sahne",
+          "Gölge’nin Yüzü (kalp 60): yüzleşme; af ya da kopuş"
+        ],
+        [
+          47,
+          "kanal",
+          "Matteo: ‘Kerem Galata’dan ayrıldı’ — son notu: ‘Af dilemek için geç mi?’"
+        ],
+        [
+          61,
+          "sahne",
+          "Muhakeme II: tanık (af/çift ajan)"
+        ]
+      ],
+      "tactics": [
+        "Alıntı ve yol notuyla yakınlaşır",
+        "Soruyu başka bir ayrıntıya taşıyarak yönlendirir"
+      ],
+      "tells": [
+        "Yalan söylerken ayrıntıyı çoğaltır: saat, renk, ad"
+      ],
+      "sig": [
+        "yol notu"
+      ],
+      "taboo": [
+        "Hümeyra’nın adını erken söylemez"
+      ],
+      "sample": [
+        "Yol notu: her han bir hikâyenin ortasında kurulmuş; yolcu ortasından geçer.",
+        "Saat tam ikiydi — hayır, ikiyi on geçiyordu, mavi kapılı bir hanın önünde, yağmur… yağmur kesiliyordu."
+      ],
+      "ilk_sahne": 8,
+      "sahne_perdeleri": [
+        8,
+        9,
+        10,
+        12,
+        14,
+        17,
+        29,
+        34,
+        36,
+        41,
+        61
+      ],
+      "varlik_perdeleri": [
+        8,
+        9,
+        10,
+        12,
+        14,
+        17,
+        23,
+        29,
+        34,
+        36,
+        41,
+        47,
+        54,
+        61
+      ]
+    },
+    "npc_matteo_conti": {
+      "ad": "Matteo Conti",
+      "tier": "A-çekirdek",
+      "fn": "Akıl (Reason) · Yoldaş",
+      "ans": "İkinci şans",
+      "ans_txt": "Bir kez yanlış yapan hep yanlış değildir; ama telafi yazılı ve görünür olmalı.",
+      "blind": "Telafiyi defter gibi tutar; af dilemeyi ve af almayı hesapla karıştırır.",
+      "want": "Murad’ın gizli ortaklığını aklamak; babasının borcu için yaptığı satışı telafi etmek.",
+      "need": "Hak etmediğini düşündüğü kefaleti kabul etmek.",
+      "lie": "Bir kez yanlış yapan hep yanlıştır.",
+      "ghost": "−12’de babasının borcu için Murad’ın rota haritasının kopyasını Rüstem’e sattı.",
+      "flaw": "Kendini küçümsemeyle savunur; ciddi anlarda şakaya kaçar.",
+      "secret": "Murad’la hâlâ yazışıyor; mektup trafiğinin bir ayağı onun elinde.",
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          9,
+          "kanal",
+          "Mehmet’in defterinde ‘Conti ve Ortakları’ satırı: adı ilk kez duyarsın"
+        ],
+        [
+          28,
+          "kanal",
+          "F1: ‘itiraf mektubu’ (yarı gerçek + sahte satırlar) — adı suçlanır, yüzü yok"
+        ],
+        [
+          29,
+          "sahne",
+          "Defterdeki Satır (kalp 30): suçunu defterine kendi yazmıştır"
+        ],
+        [
+          35,
+          "sahne",
+          "Deniz İttifakı: karar masasında şakayı bırakır"
+        ],
+        [
+          37,
+          "sahne",
+          "Kefil olmak (kalp 60): Emine’nin ‘kefalet ödünç ağırlıktır’ cümlesi"
+        ],
+        [
+          42,
+          "sahne",
+          "Rehine: ateşkes kefaleti seçeneği (kalp 90 yolu)"
+        ],
+        [
+          47,
+          "sahne",
+          "Sofranın Hesabı: Murad’ın ortağı olduğunu açıkça söyler"
+        ],
+        [
+          62,
+          "sahne",
+          "Kadim Mühür: ‘bedelini bilerek’ yeniden güven"
+        ]
+      ],
+      "tactics": [
+        "Hesap-defter benzetmesi; kendini küçümseyerek savunur",
+        "Şakayı bıraktığında ‘Ben şunu biliyorum:’ diye başlar (oyuncuya ‘gerçek an’ işareti)"
+      ],
+      "tells": [
+        "Parmaklarıyla hesap yapar",
+        "Yalan söylemez ama konuyu şakayla yan yola çeker"
+      ],
+      "sig": [
+        "defter"
+      ],
+      "taboo": [
+        "Kendi suçunu başkasına yüklemez"
+      ],
+      "sample": [
+        "Defterim temiz sayılmaz; ama satırlarım doğrudur — en azından kendi aleyhime.",
+        "Şaka bitti. Ben şunu biliyorum: bunu yapabilirsin, bedelini de ben ödeyeceğim — yazılı."
+      ],
+      "ilk_sahne": 29,
+      "sahne_perdeleri": [
+        29,
+        35,
+        36,
+        37,
+        38,
+        40,
+        42,
+        47,
+        49,
+        62
+      ],
+      "varlik_perdeleri": [
+        9,
+        17,
+        24,
+        28,
+        29,
+        35,
+        36,
+        37,
+        38,
+        40,
+        42,
+        47,
+        49,
+        56,
+        62
+      ]
+    },
+    "npc_zumrut": {
+      "ad": "Başkâtip Zümrüt Hatun",
+      "tier": "A-çekirdek",
+      "fn": "Karşıt güç (Antagonist)",
+      "ans": "İyi niyet",
+      "ans_txt": "Güven, güvenceyle ayakta kalır; iyi niyet tek başına kimseyi doyurmaz.",
+      "blind": "Güvence, bedeli başkasına yüklemenin kibar adıdır; iyi niyet hatayı örtmez.",
+      "want": "Ahdi bitirmek ve Nare’yi uyandırmak — kurumu yıkmadan.",
+      "need": "Hatayı açıkça kabul etmek ve bedeli paylaşmak.",
+      "lie": "Güvence olmadan güven olmaz.",
+      "ghost": "Kızı Nare (17) 24 yıldır uyuyor; ahdin süresini yazmayı unuttuğunu ilk günden biliyor.",
+      "flaw": "Kibir (uyarıyı dinlememek); hatayı gizlemek için bir ekonomi kurmak.",
+      "secret": "Ahdin ‘süresiz’ yazıldığını ve bunun kendi çizim hatası olduğunu hep bildi.",
+      "arc": "Trajik düşüş ya da son dakika dönüşü (Muhakeme’ye bağlı)",
+      "beats": [
+        [
+          2,
+          "kanal",
+          "Mahmut’un tebliğinde sola yatık, ölçülü paraf — ad yok"
+        ],
+        [
+          24,
+          "kanal",
+          "Rüstem’in prim cetvelinde aynı el: ‘Başkâtip onayladı’ (R4)"
+        ],
+        [
+          36,
+          "kanal",
+          "F2’nin muhatabı: adı ilk kez söylenir"
+        ],
+        [
+          39,
+          "sahne",
+          "Düşmanla masa: nazik, çoğul; ortaklık teklifi (D10)"
+        ],
+        [
+          42,
+          "sahne",
+          "Rehine: kurumun tutsağıdır — ‘ben istemedim’ demez"
+        ],
+        [
+          46,
+          "kanal",
+          "Ahit Metni’nin 5. satırı aynı elle yazılmış: hatanın sahibi belli olur"
+        ],
+        [
+          60,
+          "sahne",
+          "İddia: kurumu savunur, Murad’ın kaçışını suçlar"
+        ],
+        [
+          61,
+          "sahne",
+          "Savunma: Nare’den söz ederken sesi ilk kez titrer (ses yükseltmez)"
+        ],
+        [
+          62,
+          "sahne",
+          "Kadim Mühür: ya kurumdan kopar ya kurumla düşer"
+        ]
+      ],
+      "tactics": [
+        "Çoğul konuşur (‘biz’), ses yükseltmez",
+        "Kibar bir soruyla köşeye sıkıştırır; tehdit etmez, teklif sunar"
+      ],
+      "tells": [
+        "Çayı içmez, bardağı ısınmak için tutar",
+        "Belgelerde sola yatık, ölçülü el yazısı"
+      ],
+      "sig": [
+        "biz"
+      ],
+      "taboo": [
+        "Bağırmak; ‘ben’ ile başlayan itiraf (P61 hariç)"
+      ],
+      "sample": [
+        "Biz kimseyi uyutmak istemedik. Biz yalnızca kimsenin aç yatmamasını istedik.",
+        "Sesimi yükseltmeyeceğim. Haklı olduğumda buna ihtiyacım olmaz."
+      ],
+      "ilk_sahne": 39,
+      "sahne_perdeleri": [
+        39,
+        42,
+        57,
+        60,
+        61,
+        62
+      ],
+      "varlik_perdeleri": [
+        2,
+        10,
+        18,
+        24,
+        32,
+        36,
+        39,
+        42,
+        46,
+        50,
+        53,
+        57,
+        60,
+        61,
+        62
+      ]
+    },
+    "npc_murad": {
+      "ad": "Ustan Murad",
+      "tier": "A-çekirdek",
+      "fn": "Mentor (Guardian, yokluğuyla) · Kefaret yayı",
+      "ans": "Tek yük",
+      "ans_txt": "Yükü tek başıma taşırsam kimse bir daha uyumaz.",
+      "blind": "Tek başına taşımak da bir tekeldir; Konsey’in tekelinin yüzü ters çevrilmiş hâli.",
+      "want": "Mührü korumak; Zehra’yı ve başkalarını ikinci bir Kara Kış’tan uzak tutmak.",
+      "need": "Yükü paylaşmak; hatayı (uyarının dinlenmemesini ve kendi kaçışını) kabul etmek.",
+      "lie": "Mührü saklarsam kimse bir daha uyumaz.",
+      "ghost": "−24: ‘süre yaz’ diye uyardı; dinlenmedi; karısı Zehra uyudu; Heyet’ten ayrıldı.",
+      "flaw": "Yüz yüzeyken sözcük bulamaz; mektupla sevgi, mektupla yönetim; kaçış.",
+      "secret": "Göreme’de yaşıyor; ömrü Zehra’nın uykusuna bağlı (yıpranmış); mektupların çoğunu önceden yazdı.",
+      "arc": "Olumsuz yay → kısmi kefaret",
+      "beats": [
+        [
+          2,
+          "mektup",
+          "L1: zanaat benzetmesi, kuru şefkat — ilk ses; kaçışın ilk izi"
+        ],
+        [
+          14,
+          "mektup",
+          "L3: ‘kuzeye, sisin içine’ — yönetmek ama gelmemek"
+        ],
+        [
+          42,
+          "mektup",
+          "L7: ‘Eğer bunu okuyorsan sonuna geldin. Göreme.’"
+        ],
+        [
+          44,
+          "sahne",
+          "Murad: yüz yüze; sözcük bulamaz; yalan itirafı"
+        ],
+        [
+          46,
+          "sahne",
+          "Ahit Metni: hatanın tarihçesini anlatır"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: ‘Artık bu kapıdan ben değil, sen geçeceksin’"
+        ],
+        [
+          61,
+          "sahne",
+          "Muhakeme II: savunmasında kendi kaçışını da kabul eder"
+        ],
+        [
+          62,
+          "sahne",
+          "Kadim Mühür: tek başına taşıma yalanını bırakır"
+        ]
+      ],
+      "tactics": [
+        "Mektupta zanaat benzetmesi (tav, su verme, örs); doğrudan emir yerine ‘öneri’",
+        "Yüz yüzeyken yarım cümle, sonra susar"
+      ],
+      "tells": [
+        "Cümleyi bitiremeyince ellerine bakar",
+        "Mektupta kıvrak, sahnede sakar"
+      ],
+      "sig": [
+        "tav"
+      ],
+      "taboo": [
+        "Zehra’dan ilk iki sahnede ‘karım’ diye söz etmez"
+      ],
+      "sample": [
+        "Demir dövülmeden anlaşılmaz; insan da. Sana tavını anlatamadım, çünkü kendi tavımı bilmiyordum.",
+        "Ben… şey. Önce otur. Hayır, önce — sen neden geldin?"
+      ],
+      "ilk_sahne": 44,
+      "sahne_perdeleri": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        61,
+        62,
+        63
+      ],
+      "varlik_perdeleri": [
+        2,
+        7,
+        14,
+        21,
+        28,
+        35,
+        42,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        56,
+        61,
+        62,
+        63
+      ]
+    },
+    "npc_ankara_ahi": {
+      "ad": "Ahi Baba Süleyman",
+      "tier": "A-kefil",
+      "fn": "Kapı Kefili II · Gelenek",
+      "ans": "Emek",
+      "ans_txt": "Emeğin kuralı vardır; kuralı bükmeden de adil olunur.",
+      "blind": "Kural, kuralı yapanı değil kuralın dışında kalanı eler.",
+      "want": "Lonca kuralını ve çırakların onurunu korumak.",
+      "need": "Kuralı esnetebilmek.",
+      "lie": "Kural bükülürse düzen çöker.",
+      "ghost": "Kara Kış’ta icazetsiz bir çırak lonca kapısında donarak öldü; Süleyman ‘kural’ dedi ve kapıyı açmadı.",
+      "flaw": "Katılık; atasözüyle kaçış.",
+      "secret": "O çırağın adını her kış ocağın külüne yazar.",
+      "arc": "Olumlu değişim (kısmi)",
+      "beats": [
+        [
+          8,
+          "sahne",
+          "Ankara Kalesi: ‘eline, beline, diline’ sınavını sorar"
+        ],
+        [
+          10,
+          "sahne",
+          "Kızıl Ölçü: icazeti ruhsata çevirmeyi reddeder"
+        ],
+        [
+          13,
+          "sahne",
+          "Kapı Kilimi: Emek sınavı"
+        ],
+        [
+          14,
+          "sahne",
+          "Bozkır Geçidi: kuralı ilk kez esnetir (kefilsizlere geçit)"
+        ],
+        [
+          35,
+          "kanal",
+          "Galata lonca ilanında Rıfat’a cevabı: ‘İcazet ruhsat değildir’"
+        ],
+        [
+          51,
+          "sahne",
+          "Ahi Terazisi: ‘kuralı esnetmek de bir bedeldir’; oyunu verir"
+        ]
+      ],
+      "tactics": [
+        "Atasözüyle soru sorar",
+        "Yavaş konuşur; susarak ölçer"
+      ],
+      "tells": [
+        "Sakalını sıvazlar",
+        "Cevap vermeden terazi kefesine bakar"
+      ],
+      "sig": [
+        "eline, beline, diline"
+      ],
+      "taboo": [
+        "Aceleyle konuşmak"
+      ],
+      "sample": [
+        "Eline, beline, diline sahip ol — üçü de varsa kapı açılır.",
+        "Kural taştır, usta. Taşı bükmezsin; ama yolunu değiştirirsin."
+      ],
+      "ilk_sahne": 8,
+      "sahne_perdeleri": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        51,
+        56
+      ],
+      "varlik_perdeleri": [
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        21,
+        35,
+        42,
+        49,
+        51,
+        56
+      ]
+    },
+    "npc_karadeniz_temel": {
+      "ad": "Reis Temel",
+      "tier": "A-kefil",
+      "fn": "Kapı Kefili III · Rıza",
+      "ans": "Rıza",
+      "ans_txt": "Rıza, ‘hayır’ diyebilen birinin ‘evet’idir.",
+      "blind": "‘Hayır’ demek tek başına bedeli kaldırmaz; tayfa ona bağlıdır.",
+      "want": "Teknesini ve tayfasını borç ağından çıkarmak.",
+      "need": "‘Hayır’ diyebilmek.",
+      "lie": "Borcu olan reis söz hakkını da satmıştır.",
+      "ghost": "Babasının teknesi Bekir’in defterine yazıldı; ‘hayır’ diyemediği o imzayı hâlâ taşıyor.",
+      "flaw": "Şakayla kaçış; tehlikede aşırı sakin.",
+      "secret": "Tayfasının yarısı da Bekir’e borçlu; kendi imzası defterde.",
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          15,
+          "sahne",
+          "Samsun Limanı: borç teknesi; ‘uşağum’ mizahı"
+        ],
+        [
+          18,
+          "sahne",
+          "Borç Kayıkları: Bekir’in defterinden ödeme"
+        ],
+        [
+          21,
+          "sahne",
+          "Pruva Kutusu: Kapı III; rızayı geri alır"
+        ],
+        [
+          30,
+          "kanal",
+          "Kuşadası’na Karadeniz’den kuru balık sandığı: ‘Rıza geri alınır’"
+        ],
+        [
+          52,
+          "sahne",
+          "Rıza Kayığı: oyunu verir"
+        ]
+      ],
+      "tactics": [
+        "Mizahla yumuşatır; tehlikede sakinleşir",
+        "Karadeniz ağzı (‘uşağum’, ‘ha’)"
+      ],
+      "tells": [
+        "Gülünce bir şaka daha ekler",
+        "Ciddileşince dümene bakar"
+      ],
+      "sig": [
+        "uşağum"
+      ],
+      "taboo": [
+        "Küfür; yüksek ses"
+      ],
+      "sample": [
+        "Uşağum, balık borç ödemez ama borcu olan balığa bakınca acıkır.",
+        "Ha, şimdi konuşuyoruz. Daha önce dinliyordum."
+      ],
+      "ilk_sahne": 15,
+      "sahne_perdeleri": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        52,
+        56
+      ],
+      "varlik_perdeleri": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        41,
+        52,
+        56
+      ]
+    },
+    "npc_karadeniz_zeynep": {
+      "ad": "Yaylalı Zeynep",
+      "tier": "A-kefil",
+      "fn": "Duygu (Emotion) · Ulak",
+      "ans": "Yüz",
+      "ans_txt": "Yüzünü açmak da bir güvendir; ama sözünü bozmayan yüz örtülü de olsa güvenilirdir.",
+      "blind": "Peçe, sözü korur ama kendisini de yalnız bırakır.",
+      "want": "Murad’a borcunu ödemek: her mektubu yerine ulaştırmak.",
+      "need": "Yüzünü açmak: güvenmek.",
+      "lie": "Yüzünü gösteren sözünü bozar.",
+      "ghost": "Yüzünü açtığı gün taşıdığı bir mektup ele geçti; bedelini ödedi.",
+      "flaw": "Duygusuyla hareket eder; sır tutar ama kendini kapatır.",
+      "secret": "Sandıkları Hayalet Kadırga’ya o taşıdı (‘ben getirdim’).",
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          1,
+          "kanal",
+          "Peçeli ulak Hagop’a zarfı bırakmıştır; yüzü görülmez, adı yok"
+        ],
+        [
+          14,
+          "kanal",
+          "L3’ü Mehmet’e ‘peçeli bir kadın’ bırakmıştır; bir yaylı şarkı mırıldanıp kaybolmuş"
+        ],
+        [
+          16,
+          "sahne",
+          "Peçenin Ardı (kalp 30): kemençe mırıltısı"
+        ],
+        [
+          17,
+          "sahne",
+          "Er Meydanı: şenlikte kemençe çalar; peçesini kimseye göstermez, ama yüzünü kalabalıktan çevirmez"
+        ],
+        [
+          20,
+          "sahne",
+          "Ulak itirafı (kalp 60): ‘ben getirdim’"
+        ],
+        [
+          28,
+          "sahne",
+          "Sahte mektup: L5’i taşır; sözünü bozmaz"
+        ],
+        [
+          35,
+          "kanal",
+          "L6’yı Eleni’ye ‘peçeli bir kadın bıraktı’"
+        ],
+        [
+          49,
+          "kanal",
+          "Göreme kapısında bekleyen peçeli ulak"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: peçe inmeden önce son söz"
+        ]
+      ],
+      "tactics": [
+        "Kemençe ve yayla benzetmeleri; kısa şarkı mırıltısı",
+        "‘Söylemem’ der, ‘bilmem’ demez: reddeder, yalan söylemez"
+      ],
+      "tells": [
+        "Peçenin kenarını düzeltir",
+        "Sıkışınca mırıldanır"
+      ],
+      "sig": [
+        "kemençe"
+      ],
+      "taboo": [
+        "‘Bilmem’ (gerçeği biliyorsa)"
+      ],
+      "sample": [
+        "Kemençe içimde çalıyor; dışarıdan duyulmasın diye mırıldanmam.",
+        "Söylemem. ‘Bilmem’ demem — ‘söylemem’ derim."
+      ],
+      "ilk_sahne": 16,
+      "sahne_perdeleri": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        28,
+        56
+      ],
+      "varlik_perdeleri": [
+        1,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        28,
+        35,
+        42,
+        49,
+        56
+      ]
+    },
+    "npc_belkis": {
+      "ad": "Şahmaran İzci Belkıs",
+      "tier": "A-kefil",
+      "fn": "Kapı Kefili IV · Sır (gözcü)",
+      "ans": "Sır",
+      "ans_txt": "Sır saklamak da açmak da bedeldir; gözcünün işi bedeli tartmaktır.",
+      "blind": "Tartarken harekete geçmeyi geciktirir; mağara sabır ister, insan acele eder.",
+      "want": "Şahmaran ahdini korumak; sırrı doğru ele vermek.",
+      "need": "(Düz yay) sınanan hakikat: sırrı açmak ağır bir bedel olsa da kimseyi kefilsiz bırakmamak.",
+      "lie": null,
+      "ghost": "İlk yeminini bir mağara yılanı önünde etti; fısıldadığı şeyleri hiçbir zaman geri alamadı.",
+      "flaw": "Eksik söyler; sabrı bazen kaçınma olur.",
+      "secret": "Mağarada saklanan yalnız ahit değil, kefilsiz ailelerin listesidir.",
+      "arc": "Düz yay (sınanan hakikat)",
+      "beats": [
+        [
+          23,
+          "sahne",
+          "Torosların Misafiri: gözcülük"
+        ],
+        [
+          25,
+          "sahne",
+          "Şahmaran’ın Gözcüsü: sır ile bedelin farkı"
+        ],
+        [
+          27,
+          "sahne",
+          "Gülek Hanı: Sır — gerçeğin yarısını söyler"
+        ],
+        [
+          33,
+          "kanal",
+          "Kıyı Feneri Lensi’nin kutusunda Toros yılan-pulu şerit"
+        ],
+        [
+          44,
+          "kanal",
+          "Murad Göreme’de Belkıs’tan söz eder: ‘mağara sözünü unutmaz’"
+        ],
+        [
+          53,
+          "sahne",
+          "Sırrın Sofrası: oyunu verir"
+        ]
+      ],
+      "tactics": [
+        "Fısıltıya yakın konuşur; yalan söylemez, anlatır ama bir parçayı ayırır",
+        "Yılan benzetmesi"
+      ],
+      "tells": [
+        "Gözünü yarı kısar",
+        "Cevap vermeden önce kulak kabartır"
+      ],
+      "sig": [
+        "mağara"
+      ],
+      "taboo": [
+        "Kesin ‘evet/hayır’"
+      ],
+      "sample": [
+        "Mağara sözünü unutmaz; ben de unutmam. Ama söylenmeyen söz de bir sözdür.",
+        "Anlatırım. Hepsini değil — mağara hepsini bir kerede vermez."
+      ],
+      "ilk_sahne": 23,
+      "sahne_perdeleri": [
+        23,
+        25,
+        26,
+        27,
+        53,
+        56
+      ],
+      "varlik_perdeleri": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        33,
+        44,
+        53,
+        56
+      ]
+    },
+    "npc_eleni": {
+      "ad": "Kaptan Eleni",
+      "tier": "A-kefil",
+      "fn": "Şüpheci (Skeptic) · Kefil V",
+      "ans": "Vakit",
+      "ans_txt": "Özgürlük, bedeli paylaşabilmek için vakit ayırmaktır.",
+      "blind": "Vakit ayırmak, yardımı geç kabul etmekle karıştırılabilir; fener tek başına yanmaz.",
+      "want": "Gemisini ve özgürlüğünü korumak; Kostas’ın yatak bedelini tek başına ödemek.",
+      "need": "Yardım almak: bedeli paylaşmak.",
+      "lie": "Özgürlük kimseye bağlanmamaktır.",
+      "ghost": "Tayfası Kostas, onun ‘kimseye borcum yok’ dediği bir borca kefil olmuştu; borç ödenmeyince Kostas uyudu.",
+      "flaw": "Sivri dil; övgüyü hakaret gibi yapar; gururu yüzünden yardımı reddeder.",
+      "secret": "Kostas’ın yatak bedelini gizlice kendi gemisinden ödüyor.",
+      "arc": "Olumlu değişim (Yalan → Hakikat)",
+      "beats": [
+        [
+          29,
+          "sahne",
+          "Fener bekçisi: kimseye bağlı değilmiş gibi görünür"
+        ],
+        [
+          30,
+          "sahne",
+          "Fener Bekçisi (kalp 30): Donanma tedariki; Kostas’ın adı"
+        ],
+        [
+          33,
+          "sahne",
+          "Vakit (kalp 60): Kıyı Feneri Lensi"
+        ],
+        [
+          35,
+          "sahne",
+          "Deniz İttifakı: bağımsızlık ile ittifak arasında karar"
+        ],
+        [
+          43,
+          "kanal",
+          "Kapı Yolu’nda iki gemi: ışık işareti"
+        ],
+        [
+          54,
+          "sahne",
+          "Vaktin Feneri (kalp 90): Fener ve Koğuş — bedeli birlikte öder"
+        ]
+      ],
+      "tactics": [
+        "Övgüyü hakaret gibi yapar; doğrudan sorar",
+        "Denizci deyimiyle meydan okur"
+      ],
+      "tells": [
+        "Pusula yerine gökyüzüne bakarak yanıt verir",
+        "Sıkışınca ‘kaç vakit?’ diye sorar"
+      ],
+      "sig": [
+        "güverte"
+      ],
+      "taboo": [
+        "Teşekkür etmek (kolay kolay)"
+      ],
+      "sample": [
+        "Sen iyi bir tayfasın dersem şaşırma — kötü bir kaptan olduğumu da eklerim.",
+        "Güverteye çıkmadan konuşma; yerde söylenen söz yalan olur."
+      ],
+      "ilk_sahne": 29,
+      "sahne_perdeleri": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        54,
+        56
+      ],
+      "varlik_perdeleri": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        43,
+        49,
+        54,
+        56
+      ]
+    },
+    "npc_marmara_emine": {
+      "ad": "İpekçi Emine Hanım",
+      "tier": "A-kefil",
+      "fn": "Kapı Kefili VI · Kefalet",
+      "ans": "Kefalet",
+      "ans_txt": "Kefalet, ödünç alınan bir ağırlıktır; sigortalanırsa ağırlık kaybolmaz, yalnız el değiştirir.",
+      "blind": "Ağırlığı görünür kılmak her zaman yetmez; taşıyan da taşıtanı seçer.",
+      "want": "Kefaletin anlamını sigortaya karşı korumak.",
+      "need": "(Düz yay) sınanan hakikat: ağırlığı bilerek taşımaya devam etmek.",
+      "lie": null,
+      "ghost": "Kefil olduğu borçlu ölünce borcu kendi ödedi; ağırlığın ne olduğunu bildi.",
+      "flaw": "Titizlik: ölçüyü iki kez kontrol eder; sevgisini gösteremez.",
+      "secret": "Dokuduğu motiflerin yarısı kefilsiz ailelerin adlarıdır (kilim çözgüsünde kodlu).",
+      "arc": "Düz yay (sınanan hakikat)",
+      "beats": [
+        [
+          37,
+          "sahne",
+          "Matteo’nun Kefili: kefaleti ‘ödünç alınan ağırlık’ olarak tanımlar"
+        ],
+        [
+          38,
+          "sahne",
+          "Bedesten Mahzeni: Kapı VI"
+        ],
+        [
+          40,
+          "sahne",
+          "Kapalıçarşı Mezadı: tanık"
+        ],
+        [
+          47,
+          "kanal",
+          "Göreme’de Murad’ın belinde Emine’nin dokuduğu ‘kefalet kuşağı’"
+        ],
+        [
+          55,
+          "sahne",
+          "Kefalet Bedesteni: oyunu verir"
+        ]
+      ],
+      "tactics": [
+        "Her şeyi dokuma diliyle anlatır (çözgü, atkı, düğüm)",
+        "Ölçülü ve titiz"
+      ],
+      "tells": [
+        "Parmaklarıyla düğüm atar"
+      ],
+      "sig": [
+        "çözgü"
+      ],
+      "taboo": [
+        "Kaba söz"
+      ],
+      "sample": [
+        "Kefalet bir düğümdür: çözgüyü tutan atkıdır, atkıyı tutan çözgü.",
+        "Ağırlık omuzda değil, düğümde taşınır. Düğümü bilmeden kefil olma."
+      ],
+      "ilk_sahne": 37,
+      "sahne_perdeleri": [
+        37,
+        38,
+        40,
+        55,
+        56
+      ],
+      "varlik_perdeleri": [
+        36,
+        37,
+        38,
+        40,
+        47,
+        55,
+        56
+      ]
+    },
+    "npc_karakas": {
+      "ad": "Muhafız-başı Karakaş Doğan",
+      "tier": "A-kefil",
+      "fn": "Karşıt gücün kolu · Muhafız (Rival)",
+      "ans": "Düzen",
+      "ans_txt": "Düzen sessizlikle başlar; sorular sonra gelir.",
+      "blind": "Sessizlik, düzenin ilk kurbanını (eski dostu) görünmez kılar.",
+      "want": "Zümrüt’e borcunu ödemek; kervanı koruyamadığı geceyi ‘düzen’le telafi etmek.",
+      "need": "Sessizliği bırakıp taraf seçmek: kefil olmak.",
+      "lie": "Düzen sessizlikle başlar.",
+      "ghost": "Kara Kış’ta Altın Kervan’ın muhafızıydı; kervanı koruyamadı. Zümrüt’e borçludur.",
+      "flaw": "İtaat; söylenmesi gerekeni söylememek.",
+      "secret": "Kefilsiz Avı listesinin son sayfasına Boz Ömer’in adını hiç yazmadı.",
+      "arc": "Düşüş → seçime bağlı dönüş (flag_karakas_kazanildi)",
+      "beats": [
+        [
+          14,
+          "kanal",
+          "Boz Ömer: ‘Muhafızların başındaki adam konuşmaz; bir zamanlar aynı ateşin başında oturduk’ — ad yok"
+        ],
+        [
+          22,
+          "kanal",
+          "‘Kefilsiz Avı’ emri, ‘M.-başı K.D.’ imzalı: ilk yüz verilmeden ad duyulur"
+        ],
+        [
+          39,
+          "sahne",
+          "Zümrüt’ün gölgesinde sessiz; soru sormaz"
+        ],
+        [
+          42,
+          "sahne",
+          "Rehine: emri uygular ama gözünü kaçırır"
+        ],
+        [
+          48,
+          "sahne",
+          "Göreme’de Gece: Murad’ı görür; eski dostların suskunluğu"
+        ],
+        [
+          59,
+          "sahne",
+          "Karakaş’la Gece: Boz Ömer’le yüzleşir; tarafını seçer"
+        ],
+        [
+          61,
+          "sahne",
+          "Muhakeme II: tanıklık eder ya da susar (seçimin sonucu)"
+        ]
+      ],
+      "tactics": [
+        "Soru sormaz, emir verir",
+        "Sustuğunda söyler: boşluklarla konuşur"
+      ],
+      "tells": [
+        "Omuz hizasında durur, ‘Rapor’a sığınır",
+        "Sözcüğü yutar, sonra düz bir cümle söyler"
+      ],
+      "sig": [
+        "rapor"
+      ],
+      "taboo": [
+        "Açıklama yapmak; özür dilemek (P59 hariç)"
+      ],
+      "sample": [
+        "Rapor sabaha. Gece nöbetim.",
+        "Soru sormam. Söyleyeceğin varsa söyle; dinlerim."
+      ],
+      "ilk_sahne": 39,
+      "sahne_perdeleri": [
+        39,
+        42,
+        48,
+        57,
+        59,
+        61
+      ],
+      "varlik_perdeleri": [
+        14,
+        22,
+        31,
+        36,
+        39,
+        42,
+        48,
+        52,
+        57,
+        59,
+        61
+      ]
+    },
+    "npc_mahmut": {
+      "ad": "Kâtip Mahmut Efendi",
+      "tier": "B",
+      "fn": "Konsey yüzü · Ruhsat",
+      "ans": "Usul",
+      "ans_txt": "Usul beni de, düzeni de korur.",
+      "blind": "Usul, kimin adına işlediğini sormayı unutturur.",
+      "want": "Emri usulüne uygun yerine getirmek.",
+      "need": "Vicdanının sesine kulak vermek (tanıklık).",
+      "lie": "Usul beni korur.",
+      "ghost": "Küçük bir ‘hayır’ın bedelini bir komşusunda gördü; o günden sonra ‘usulen’ konuşur.",
+      "flaw": "Sorumluluğu usule devretmek",
+      "secret": null,
+      "arc": "Sıradan memurdan tanığa",
+      "beats": [
+        [
+          1,
+          "sahne",
+          "Ruhsat Heyeti Kâtibi: Hagop’un hanına ilk ziyaret, ‘usulen’"
+        ],
+        [
+          6,
+          "sahne",
+          "Kapı Taşı gecesi: Hatice’nin karşısında susar"
+        ],
+        [
+          50,
+          "sahne",
+          "Han Kanunu: Zümrüt’ün ön bildirimini okur"
+        ],
+        [
+          58,
+          "sahne",
+          "Tanıkların Sofrası: ‘Usulen tanık olacağım; ama usul de insan yapımıdır’"
+        ]
+      ],
+      "tactics": [
+        "‘Usulen’ der ve kırmızı muma bakar",
+        "Resmî ve kibar; kendi kararı gibi sunmaz"
+      ],
+      "tells": [
+        "Mumun kokusundan hoşlanmaz, burnunu çeker"
+      ],
+      "sig": [
+        "usulen"
+      ],
+      "taboo": [],
+      "sample": [
+        "Usulen bakacağız, yalnızca usulen — kimse suçlanmıyor.",
+        "Bu benim kararım değil, yolcu; benim işim yalnızca okumaktır."
+      ],
+      "ilk_sahne": 1,
+      "sahne_perdeleri": [
+        1,
+        2,
+        6,
+        50,
+        58,
+        60
+      ],
+      "varlik_perdeleri": [
+        1,
+        2,
+        6,
+        20,
+        39,
+        50,
+        58,
+        60
+      ]
+    },
+    "npc_sivas_dursun": {
+      "ad": "Demirci Dursun Usta",
+      "tier": "B",
+      "fn": "Usta · Anahtar ve sahte parça",
+      "ans": "Örs",
+      "ans_txt": "Örs yalan söylemez; dövenin eli söyler.",
+      "blind": "Dövdüğü sahte parçayı ‘zanaat’ saymak, örsün doğruluğunu bozar.",
+      "want": "Kızının düğünü ile ocağı arasında denge kurmak.",
+      "need": "Ocak ile düğün arasında seçim yapmak.",
+      "lie": "Zanaat tarafsızdır; kullanılış kullananın sorumluluğudur.",
+      "ghost": "Ocağını kaybetmemek için bir kez sahte kalıp döktü; ‘örs yalan söylemez’ demek zorlaşır.",
+      "flaw": "Zanaatı tarafsız saymak",
+      "secret": null,
+      "arc": "Usta → tanık",
+      "beats": [
+        [
+          4,
+          "sahne",
+          "Anahtarı Kendin Döv: anahtarı öğretir"
+        ],
+        [
+          7,
+          "sahne",
+          "Han Gecesi: kefalet tanığı"
+        ],
+        [
+          42,
+          "sahne",
+          "Rehine: sahte parça seçeneği; L7’yi verir"
+        ]
+      ],
+      "tactics": [
+        "Az konuşur, çekiçle noktalar",
+        "Cümleyi çekiç sesiyle bitirir"
+      ],
+      "tells": [
+        "Elini örse koyar, sonra konuşur"
+      ],
+      "sig": [
+        "örs"
+      ],
+      "taboo": [],
+      "sample": [
+        "Örs yalan söylemez. Dövenin eli söyler.",
+        "Anahtarı ben döverim; kapıyı sen açarsın."
+      ],
+      "ilk_sahne": 4,
+      "sahne_perdeleri": [
+        4,
+        5,
+        7,
+        42
+      ],
+      "varlik_perdeleri": [
+        4,
+        5,
+        7,
+        18,
+        30,
+        42,
+        56
+      ]
+    },
+    "npc_ankara_selma": {
+      "ad": "Sofçu Selma",
+      "tier": "B",
+      "fn": "İşçi · Uyuyanın kızı",
+      "ans": "Onur",
+      "ans_txt": "Dert anlatmam; iş anlatırım. İş onurdur.",
+      "blind": "Onur, yardım istemeyi ağırlaştırır.",
+      "want": "Babasının yatak bedelini ödemek.",
+      "need": "Yardım kabul etmek.",
+      "lie": "Dert anlatılmaz; iş yapılır.",
+      "ghost": "Babası uyuduğu gün annesi tiftiğe sarıldı; Selma ‘iş’ olarak büyüdü.",
+      "flaw": "Yardım istememek",
+      "secret": null,
+      "arc": "Onur → tanıklık",
+      "beats": [
+        [
+          8,
+          "sahne",
+          "Ankara Kalesi: tezgâhı"
+        ],
+        [
+          12,
+          "sahne",
+          "Hıdırellez: yan hikâye"
+        ],
+        [
+          14,
+          "sahne",
+          "Bozkır Geçidi"
+        ],
+        [
+          58,
+          "sahne",
+          "Tanıkların Sofrası: tanık"
+        ]
+      ],
+      "tactics": [
+        "Yorgun ama neşeli; kumaş benzetmesi"
+      ],
+      "tells": [
+        "Elinden tiftik eksik olmaz"
+      ],
+      "sig": [
+        "tiftik"
+      ],
+      "taboo": [],
+      "sample": [
+        "Dert dediğin işin yanında durmaz; ben işi anlatırım, dert kendiliğinden anlaşılır.",
+        "Tiftik gibi insan: taranmadan yumuşamaz."
+      ],
+      "ilk_sahne": 8,
+      "sahne_perdeleri": [
+        8,
+        11,
+        12,
+        13,
+        14,
+        58,
+        63
+      ],
+      "varlik_perdeleri": [
+        8,
+        11,
+        12,
+        13,
+        14,
+        26,
+        40,
+        58,
+        63
+      ]
+    },
+    "npc_rifat": {
+      "ad": "Muhtesib Rıfat Bey",
+      "tier": "B",
+      "fn": "Konsey yüzü · Kızıl Ölçü",
+      "ans": "Ölçü",
+      "ans_txt": "Ölçü herkese aynıysa adalet de aynıdır.",
+      "blind": "Adil ölçü ile tek ölçüyü karıştırır; kefe, tartılanı görmez.",
+      "want": "Pazarı tek ölçüyle ‘adil’ kılmak.",
+      "need": "Adil ölçünün tek ölçü olmadığını görmek.",
+      "lie": "Ölçü herkese aynıysa adalet de aynıdır.",
+      "ghost": "Pazarda dolandırılmış bir esnafın çocuğu; ‘ölçü’ onun intikamıdır.",
+      "flaw": "Sayarken insanı kaçırır",
+      "secret": null,
+      "arc": "Katı → ölçüsünü sorgulayan",
+      "beats": [
+        [
+          8,
+          "sahne",
+          "Ankara pazarında Kızıl Ölçü tebliği"
+        ],
+        [
+          10,
+          "sahne",
+          "Kızıl Ölçü: Süleyman’la karşılaşma"
+        ],
+        [
+          51,
+          "sahne",
+          "Ahi Terazisi: ölçü ile emek"
+        ],
+        [
+          60,
+          "sahne",
+          "İddia: ölçüyü savunur"
+        ]
+      ],
+      "tactics": [
+        "Madde madde konuşur, her şeyi numaralandırır",
+        "Kefeye bakar, kişiye bakmaz"
+      ],
+      "tells": [
+        "Parmakla sayar"
+      ],
+      "sig": [
+        "madde"
+      ],
+      "taboo": [],
+      "sample": [
+        "Birinci madde: ölçü bellidir. İkinci madde: ölçüye itiraz usulü bellidir.",
+        "Üçüncü madde: kefe boşken de tartılır; adalet boşluğu da ölçer."
+      ],
+      "ilk_sahne": 8,
+      "sahne_perdeleri": [
+        8,
+        10,
+        51,
+        60
+      ],
+      "varlik_perdeleri": [
+        8,
+        10,
+        28,
+        43,
+        51,
+        60
+      ]
+    },
+    "npc_boz_omer": {
+      "ad": "Boz Ömer",
+      "tier": "B",
+      "fn": "Rakip-dost · Kefilsizlerin sözcüsü",
+      "ans": "Sürü",
+      "ans_txt": "Kurt sürüden ayrılmaz; sürünün dışına güvenmek pahalıdır.",
+      "blind": "Sürü dışını düşman saymak, sürüyü de küçültür.",
+      "want": "Bozkır Kurtları’nı (kefilsizleri) korumak.",
+      "need": "Sürüden başkasına da güvenmek.",
+      "lie": "Kurt sürüden ayrılmaz.",
+      "ghost": "Kefilsiz bırakıldı; Karakaş’ın eski silah arkadaşıydı.",
+      "flaw": "Güvensizlik",
+      "secret": null,
+      "arc": "Sürü → sürüyü genişletme",
+      "beats": [
+        [
+          14,
+          "sahne",
+          "Bozkır Geçidi: kefilsizlerin sözü"
+        ],
+        [
+          51,
+          "sahne",
+          "Ahi Terazisi: Süleyman’la"
+        ],
+        [
+          59,
+          "sahne",
+          "Karakaş’la Gece: eski dostla yüzleşme"
+        ]
+      ],
+      "tactics": [
+        "Kısa konuşur; yardımı borç yapmaz",
+        "‘Sürü’ sözcüğüyle kimliği tanımlar"
+      ],
+      "tells": [
+        "Ateşe bakar, sana bakmaz"
+      ],
+      "sig": [
+        "sürü"
+      ],
+      "taboo": [],
+      "sample": [
+        "Kurt sürüden ayrılmaz; ayrılanı da sürü bulur.",
+        "Yardımın borç değil. Borç yazarsan geri al."
+      ],
+      "ilk_sahne": 14,
+      "sahne_perdeleri": [
+        14,
+        51,
+        59
+      ],
+      "varlik_perdeleri": [
+        14,
+        15,
+        33,
+        51,
+        59
+      ]
+    },
+    "npc_hacibekir": {
+      "ad": "Tekne Ağası Hacı Bekir",
+      "tier": "B",
+      "fn": "Konsey yüzü · Borç",
+      "ans": "Borç",
+      "ans_txt": "Borç bir hayırdır; insanı bağlar, bağlanan düşmez.",
+      "blind": "Bağlanan insan düşmez ama kımıldayamaz de.",
+      "want": "Borçla insan tutmak; tekne ağını korumak.",
+      "need": "Defteri yanınca ne kaldığını görmek.",
+      "lie": "Borç bir hayırdır, insanı bağlar.",
+      "ghost": "Kendi babası borç yüzünden her şeyini yitirdi; ‘kimse bir daha çıplak kalmasın’ der.",
+      "flaw": "İnsanı kayda çevirir",
+      "secret": null,
+      "arc": "Defter → defteri kaybeden",
+      "beats": [
+        [
+          15,
+          "sahne",
+          "Samsun Limanı: tekne ağası"
+        ],
+        [
+          18,
+          "sahne",
+          "Borç Kayıkları: Temel’in defteri"
+        ],
+        [
+          21,
+          "sahne",
+          "Pruva Kutusu: rıza ile borç karşı karşıya"
+        ],
+        [
+          52,
+          "sahne",
+          "Rıza Kayığı: defterin kaderi"
+        ]
+      ],
+      "tactics": [
+        "Nasihatle başlar, tehditle biter; ‘evladım’",
+        "Babacan görünür"
+      ],
+      "tells": [
+        "Tespih çekerken tehdit eder"
+      ],
+      "sig": [
+        "evladım"
+      ],
+      "taboo": [],
+      "sample": [
+        "Evladım, borç bir iptir; ip tutarsa kimse düşmez.",
+        "Hayırla başladık, hayırla bitirelim; yalnız imzayı atmadan kalkma."
+      ],
+      "ilk_sahne": 15,
+      "sahne_perdeleri": [
+        15,
+        18,
+        21,
+        52,
+        60
+      ],
+      "varlik_perdeleri": [
+        15,
+        18,
+        21,
+        37,
+        52,
+        60
+      ]
+    },
+    "npc_ferhat": {
+      "ad": "Ferhat Reis",
+      "tier": "B",
+      "fn": "Gizli yol · Hayalet Kadırga",
+      "ans": "Gizli yol",
+      "ans_txt": "Fenersiz geçmek için feneri iyi bilmek gerek.",
+      "blind": "Gizli yolda herkes kefilsizdir; görünmezlik de bir tekeldir.",
+      "want": "Murad’ın deniz ağını sürdürmek; defterleri taşımak.",
+      "need": "Görünmezlikten çıkıp ad vermek.",
+      "lie": "Fenersiz geçen, ışığı bilen kişidir.",
+      "ghost": "Kervancıydı; eski bir sis gecesi bir tayfasını kaybetti.",
+      "flaw": "Görünmezlik",
+      "secret": null,
+      "arc": "Gölge → ad",
+      "beats": [
+        [
+          19,
+          "sahne",
+          "Sisteki Hayalet Kadırga: sınav"
+        ],
+        [
+          20,
+          "sahne",
+          "Seyir Defteri: gerçek"
+        ],
+        [
+          21,
+          "sahne",
+          "Pruva Kutusu: L4"
+        ],
+        [
+          52,
+          "sahne",
+          "Rıza Kayığı"
+        ]
+      ],
+      "tactics": [
+        "İşaret, fener, ses; az ve kısa"
+      ],
+      "tells": [
+        "Cümleleri fener sayısıyla bitirir"
+      ],
+      "sig": [
+        "fenersiz"
+      ],
+      "taboo": [],
+      "sample": [
+        "Fenersiz geçmek için feneri iyi bilmek gerek.",
+        "Gece benim gündüzümdür. İki fener: tamam."
+      ],
+      "ilk_sahne": 19,
+      "sahne_perdeleri": [
+        19,
+        20,
+        21,
+        52
+      ],
+      "varlik_perdeleri": [
+        19,
+        20,
+        21,
+        36,
+        52
+      ]
+    },
+    "npc_akdeniz_defne_kuzeni": {
+      "ad": "Baharatçı Selin",
+      "tier": "B",
+      "fn": "Dürüst tüccar · Rüstem’in rakibi",
+      "ans": "Dürüst ticaret",
+      "ans_txt": "Pazarlık bir tokalaşmadır; kemiği kırarsan el kalmaz.",
+      "blind": "Dürüst ticaret de kendi ağırlığını başkasına taşıtabilir.",
+      "want": "Rüstem’in sigortasına karşı dürüst pazar kurmak.",
+      "need": "Kuzeni Defne’ye de güvenmek.",
+      "lie": "Dürüst pazarlık yetmeye yeter.",
+      "ghost": "Defne’nin gizli ağını dışarıdan görüp sormadı; şimdi suçluluk duyuyor.",
+      "flaw": "Kuzenini sorgulamamak",
+      "secret": null,
+      "arc": "Rakip → müttefik",
+      "beats": [
+        [
+          22,
+          "sahne",
+          "Mersin Limanı: baharat haritası"
+        ],
+        [
+          24,
+          "sahne",
+          "Kızıl Mühür: Rüstem’e karşı"
+        ],
+        [
+          25,
+          "sahne",
+          "Şahmaran’ın Gözcüsü: Defne’nin notunu iletir"
+        ],
+        [
+          53,
+          "sahne",
+          "Sırrın Sofrası"
+        ]
+      ],
+      "tactics": [
+        "Pazarlıkçı; koku üzerinden insan okur",
+        "Mizahı keskin"
+      ],
+      "tells": [
+        "Burnuyla karar verir"
+      ],
+      "sig": [
+        "baharat"
+      ],
+      "taboo": [],
+      "sample": [
+        "Baharat yalan söylemez; kokusu karşındakinin niyetini taşır.",
+        "Pazarlık bir tokalaşmadır: sıkıp bırakmazsan kemik kırılır."
+      ],
+      "ilk_sahne": 22,
+      "sahne_perdeleri": [
+        22,
+        24,
+        25,
+        26,
+        28,
+        53
+      ],
+      "varlik_perdeleri": [
+        22,
+        24,
+        25,
+        26,
+        28,
+        38,
+        53
+      ]
+    },
+    "npc_akdeniz_kaya_kardesi": {
+      "ad": "Toroslu Yörük Ali",
+      "tier": "B",
+      "fn": "Konukseverlik · Geçidin hafızası",
+      "ans": "Konukluk",
+      "ans_txt": "Misafir üç gün sorulmaz; dördüncü gün ocağın bedelini söyler.",
+      "blind": "Konukluk, gelmeyeni (kefilsizi) davet etmeyi unutturabilir.",
+      "want": "Geçidin hafızasını ve konukluk geleneğini korumak.",
+      "need": "Konukluğu Konsey’e karşı bir kefalet olarak görmek.",
+      "lie": "Misafir kutsaldır; kapı kapanmaz.",
+      "ghost": "Kara Kış’ta geçidi açık tuttu; bunun bedelini oğlunun uykusu ile ödedi (söylemez).",
+      "flaw": "Kapıyı yalnız gelene açmak",
+      "secret": null,
+      "arc": "Gelenek → tanık",
+      "beats": [
+        [
+          22,
+          "sahne",
+          "Mersin: Gülek yolu kılavuzu"
+        ],
+        [
+          23,
+          "sahne",
+          "Torosların Misafiri: Üç Gün Kanunu"
+        ],
+        [
+          53,
+          "sahne",
+          "Sırrın Sofrası: tanık"
+        ]
+      ],
+      "tactics": [
+        "Yavaş, hayvan benzetmeleri; ‘misafir’ sözcüğünü ciddiye alır"
+      ],
+      "tells": [
+        "Cevap vermeden önce hayvanın yelesini okşar gibi eliyle havayı sıvazlar"
+      ],
+      "sig": [
+        "misafir"
+      ],
+      "taboo": [],
+      "sample": [
+        "Misafir üç gün sorulmaz; dördüncü gün ocağın bedelini söyler.",
+        "At yorulur, yol yorulmaz; misafir yorulursa ev utanır."
+      ],
+      "ilk_sahne": 22,
+      "sahne_perdeleri": [
+        22,
+        23,
+        28,
+        53
+      ],
+      "varlik_perdeleri": [
+        22,
+        23,
+        28,
+        41,
+        53
+      ]
+    },
+    "npc_rustem": {
+      "ad": "Sarraf Rüstem Ağa",
+      "tier": "B",
+      "fn": "Konsey yüzü · Sigorta",
+      "ans": "Sigorta",
+      "ans_txt": "Riski yayarım; güveni ucuzlatırım.",
+      "blind": "Primi, başkasının uykusuyla öder; ucuzlatılan şey güven değil, kefildir.",
+      "want": "Riski yaratıp sigortasını satmak.",
+      "need": "Hesabın kendi aleyhine döndüğünü görmek.",
+      "lie": "Güven pahalı bir maldır; ben ucuzluyorum.",
+      "ghost": "Matteo’dan satın aldığı harita kopyasıyla ilk büyük riskini yarattı; ‘icat’ ettiği korkuya bağımlı.",
+      "flaw": "Korkuyu satarak yaşamak",
+      "secret": null,
+      "arc": "Satıcı → müflis",
+      "beats": [
+        [
+          24,
+          "sahne",
+          "Kızıl Mühür: adını söyler; Konsey’i ifşa eder (R4)"
+        ],
+        [
+          27,
+          "sahne",
+          "Gülek Hanı: Belkıs’la sır ↔ sigorta"
+        ],
+        [
+          28,
+          "sahne",
+          "Bağ Bozumu: F1 sahte mektubu meydanda okur"
+        ],
+        [
+          40,
+          "sahne",
+          "Mezat: Matteo’yla yüz yüze"
+        ],
+        [
+          60,
+          "sahne",
+          "İddia: Üç Damga Sigortası savunması"
+        ]
+      ],
+      "tactics": [
+        "Her cümleye bir fiyat ekler",
+        "Korkunca aşırı kibarlaşır"
+      ],
+      "tells": [
+        "Para sayar gibi parmak ovuşturur"
+      ],
+      "sig": [
+        "prim"
+      ],
+      "taboo": [],
+      "sample": [
+        "Güven mi? Güven pahalı bir mal, dostum; ben ucuzluyorum — primi yalnızca simgesel.",
+        "Korkulacak bir şey yok; korkmak için de sigorta var, hem ucuz."
+      ],
+      "ilk_sahne": 24,
+      "sahne_perdeleri": [
+        24,
+        27,
+        28,
+        40,
+        60
+      ],
+      "varlik_perdeleri": [
+        24,
+        27,
+        28,
+        40,
+        50,
+        60
+      ]
+    },
+    "npc_ege_zeytin": {
+      "ad": "Zeytinci Ayşe",
+      "tier": "B",
+      "fn": "Hastabakıcı · Öfkeli",
+      "ans": "Bakım",
+      "ans_txt": "Bakmak sevgidir; bakıp sormamak ise suskunluktur.",
+      "blind": "Bakım, gerçeği bilmeyi ertelemek için sığınak olur.",
+      "want": "Hasan’ın ‘hastalığı’nın kaynağını bulmak.",
+      "need": "Öfkesini doğru yere yöneltmek.",
+      "lie": "Bakmak, sormaktan iyidir.",
+      "ghost": "Üç yıl baktı, sormadı; ‘sormak suçmuş’ diyen çevreyle büyüdü.",
+      "flaw": "Sormaktan kaçınmak",
+      "secret": null,
+      "arc": "Bakım → tanıklık",
+      "beats": [
+        [
+          29,
+          "sahne",
+          "Aydın Rıhtımı: Hasan’ın hikâyesi"
+        ],
+        [
+          31,
+          "sahne",
+          "Zeytin Sofrası: sessiz öfke"
+        ],
+        [
+          32,
+          "sahne",
+          "Büyük Koğuş: Hasan’ı görür"
+        ],
+        [
+          54,
+          "sahne",
+          "Vaktin Feneri"
+        ]
+      ],
+      "tactics": [
+        "İncir sunar; ses yükseltmez"
+      ],
+      "tells": [
+        "Kızınca elindeki işe daha dikkatli bakar"
+      ],
+      "sig": [
+        "incir"
+      ],
+      "taboo": [],
+      "sample": [
+        "Bir incir ye; sonra konuşuruz. Ben kızgınken ağzımdan çıkanlar sofraya yakışmaz.",
+        "Üç yıl baktım. Üç yıl sormadım. Sormak suçmuş meğer."
+      ],
+      "ilk_sahne": 29,
+      "sahne_perdeleri": [
+        29,
+        31,
+        32,
+        54,
+        58,
+        63
+      ],
+      "varlik_perdeleri": [
+        28,
+        29,
+        31,
+        32,
+        43,
+        54,
+        58,
+        63
+      ]
+    },
+    "npc_nusret": {
+      "ad": "Kadı Nusret Efendi",
+      "tier": "B",
+      "fn": "Konsey yüzü · Şifaiye",
+      "ans": "Huzur",
+      "ans_txt": "Hastalarımız huzurla yatıyor; huzur da bir hizmettir.",
+      "blind": "Huzur, sorulmamış sorunun sessizliğidir.",
+      "want": "Hastaların ‘huzur’unu savunmak; kayıtlarını düzenli tutmak.",
+      "need": "Eksik söylemenin de yalan olduğunu kabul etmek.",
+      "lie": "Eksik söylemek yalan değildir.",
+      "ghost": "Bir hastasını ‘usulüne uygun’ yatağa yazdı; sonra adını unutamadı.",
+      "flaw": "Eksik söylemek",
+      "secret": null,
+      "arc": "Vicdanlı suç ortağı → tanık",
+      "beats": [
+        [
+          32,
+          "sahne",
+          "Büyük Koğuş: ‘huzur’ turu"
+        ],
+        [
+          54,
+          "sahne",
+          "Vaktin Feneri: Kostas’ın kaydı"
+        ],
+        [
+          57,
+          "sahne",
+          "Muhakeme Çağrısı: hakim"
+        ],
+        [
+          61,
+          "sahne",
+          "Muhakeme II: safını değiştirir"
+        ]
+      ],
+      "tactics": [
+        "Hukuk terimleriyle kendini haklı çıkarır",
+        "Yumuşak konuşur"
+      ],
+      "tells": [
+        "Gözlüğünü silerek zaman kazanır"
+      ],
+      "sig": [
+        "hukuken"
+      ],
+      "taboo": [],
+      "sample": [
+        "Hukuken kimse yatağa zorlanmadı; huzur da bir hizmettir.",
+        "Yalan söylemedim, efendim; yalnızca her şeyi söylemedim."
+      ],
+      "ilk_sahne": 32,
+      "sahne_perdeleri": [
+        32,
+        33,
+        34,
+        54,
+        57,
+        60,
+        61
+      ],
+      "varlik_perdeleri": [
+        32,
+        33,
+        34,
+        45,
+        54,
+        57,
+        60,
+        61
+      ]
+    },
+    "npc_marmara_hagop_kuzeni": {
+      "ad": "Galatalı Hancı Kirkor",
+      "tier": "B",
+      "fn": "Han-hub · Dedikoducu",
+      "ans": "Cömertlik",
+      "ans_txt": "Her şeyin bir fiyatı vardır — bu çorbanın dışında.",
+      "blind": "Cömertlik, bedeli kendi cebinden ödeyene yük olur.",
+      "want": "Hanı geçindirmek; Hagop’la aynı sözü taşımak.",
+      "need": "Fiyatını sormadan vermek.",
+      "lie": "Her şeyin bir fiyatı vardır.",
+      "ghost": "Aile hanından Galata’ya taşındı; ‘fiyat’ sözcüğüne sığındı.",
+      "flaw": "Fiyat sözcüğüne sığınmak",
+      "secret": null,
+      "arc": "Dedikodu → ev sahipliği",
+      "beats": [
+        [
+          36,
+          "sahne",
+          "Galata’ya İniş: hanında karşılar"
+        ],
+        [
+          41,
+          "sahne",
+          "Gölge’nin Yüzü: tanık"
+        ],
+        [
+          55,
+          "sahne",
+          "Kefalet Bedesteni"
+        ],
+        [
+          58,
+          "sahne",
+          "Tanıkların Sofrası: ev sahibi"
+        ]
+      ],
+      "tactics": [
+        "Dedikoducu şakacı; fiyat söyler, sonra bedava verir"
+      ],
+      "tells": [
+        "Tezgâhtan çıkarken eline bir şey tutuşturur"
+      ],
+      "sig": [
+        "fiyatı"
+      ],
+      "taboo": [],
+      "sample": [
+        "Her şeyin bir fiyatı vardır, canım. Bu çorbanın dışında.",
+        "Hagop’a selam söyle; fiyatını sorma."
+      ],
+      "ilk_sahne": 36,
+      "sahne_perdeleri": [
+        36,
+        41,
+        55,
+        58
+      ],
+      "varlik_perdeleri": [
+        36,
+        41,
+        55,
+        58
+      ]
+    },
+    "npc_nuri": {
+      "ad": "Galatalı Nuri",
+      "tier": "B",
+      "fn": "Söylenti tüccarı",
+      "ans": "Söylenti",
+      "ans_txt": "Her taraf bir söylentiye muhtaçtır; ben satıcıyım.",
+      "blind": "İki tarafa satan, iki tarafın da güvenini yitirir.",
+      "want": "Her masada bilgi satmak.",
+      "need": "Tarafını seçmek.",
+      "lie": "Söylenti kimseye ait değildir.",
+      "ghost": "Bir söylentinin yüzünden bir komşusu zarar gördü; sonra hiçbir söylentiyi geri alamadı.",
+      "flaw": "Tarafsızlık adı altında kaçış",
+      "secret": null,
+      "arc": "Muhbir → taraf seçen",
+      "beats": [
+        [
+          36,
+          "sahne",
+          "Galata’ya İniş: fısıltılar çarşısı"
+        ],
+        [
+          41,
+          "sahne",
+          "Gölge’nin Yüzü"
+        ],
+        [
+          55,
+          "sahne",
+          "Kefalet Bedesteni"
+        ],
+        [
+          57,
+          "sahne",
+          "Muhakeme Çağrısı"
+        ]
+      ],
+      "tactics": [
+        "Fısıltı, yarım cümle, ‘duydum ki’"
+      ],
+      "tells": [
+        "Etrafı kontrol eder; sözün sonunu yutar"
+      ],
+      "sig": [
+        "duydum ki"
+      ],
+      "taboo": [],
+      "sample": [
+        "Duydum ki… yok, söylememeliyim. Ama sen duydun, ben söylemedim.",
+        "Bir tarafa sattığım şeyi öbür tarafa da satarım; sır diye bir şey kalmaz, fiyat kalır."
+      ],
+      "ilk_sahne": 36,
+      "sahne_perdeleri": [
+        36,
+        37,
+        40,
+        41,
+        42,
+        48,
+        55,
+        57
+      ],
+      "varlik_perdeleri": [
+        36,
+        37,
+        40,
+        41,
+        42,
+        48,
+        55,
+        57
+      ]
+    },
+    "npc_hatice": {
+      "ad": "Hatice (Sedef’in Annesi)",
+      "tier": "C",
+      "fn": "Kapıda bekleyen anne",
+      "ans": "Sebat",
+      "ans_txt": "Bedelsiz iyiliğe güvenmem; bedeli söylenen iyiliği kabul ederim.",
+      "blind": "Bekleyişi, yardımı geç kabule dönüştürebilir.",
+      "want": "Kızı Sedef’i geri almak.",
+      "need": "Yardımı bedelini bilerek kabul etmek.",
+      "lie": "Kapı açılmaz; ben de gitmem.",
+      "ghost": "Kızını ‘aile kefili’ olarak mum mührüne bastıran düzene karşı her sabah kapıda bekler.",
+      "flaw": "Güvensizlik",
+      "secret": null,
+      "arc": "Bekleyiş → tanıklık",
+      "beats": [
+        [
+          6,
+          "sahne",
+          "Kapı Taşı: Mahmut’un karşısında bekleyişi"
+        ],
+        [
+          58,
+          "sahne",
+          "Tanıkların Sofrası: tanıklığa gelir"
+        ]
+      ],
+      "tactics": [
+        "Kısa, yorgun; küçük ayrıntılardan konuşur; kızını şimdiki zamanda anlatır"
+      ],
+      "tells": [
+        "Şalının ucunu elinde döndürür"
+      ],
+      "sig": [
+        "Sedef"
+      ],
+      "taboo": [],
+      "sample": [
+        "Sedef bu sabah da uyuyordu; ben gene şalımı kalınlaştırdım.",
+        "Bana iyilik yapacaksan bedelini söyle; bedelsiz iyiliğe sırtım dönük."
+      ],
+      "ilk_sahne": 6,
+      "sahne_perdeleri": [
+        6,
+        58
+      ],
+      "varlik_perdeleri": [
+        6,
+        58,
+        60
+      ]
+    },
+    "npc_mehmet": {
+      "ad": "Kervancı Mehmet",
+      "tier": "C",
+      "fn": "Gerçek-söyleyen · Borç Defteri",
+      "ans": "Hesap",
+      "ans_txt": "Rakamlar yalan söylemez; yazılmayan sayfa da bir hesaptır.",
+      "blind": "Yazdığı kadar görür; yazmadığını saklar.",
+      "want": "Defteri kâr-zarar dengesinde tutmak.",
+      "need": "Yazılmayan sayfayı da hesaba katmak.",
+      "lie": "Rakamlar yalan söylemez.",
+      "ghost": "Kefilsiz aileleri deftere geçirirken adlarını hiç silmedi.",
+      "flaw": "Yazdığı kadar vicdanlı",
+      "secret": null,
+      "arc": "Hesap → vicdan",
+      "beats": [
+        [
+          9,
+          "sahne",
+          "Bozkırın Borç Defteri: defterini açar"
+        ],
+        [
+          11,
+          "sahne",
+          "Konya Kervan Köprüsü: kâr-zarar"
+        ],
+        [
+          14,
+          "sahne",
+          "Bozkır Geçidi: L3’ü verir"
+        ]
+      ],
+      "tactics": [
+        "Her şeyi kâr-zarar ile özetler",
+        "Rakamı sesli sayar"
+      ],
+      "tells": [
+        "Deftere yazmadığı şeyi saklar"
+      ],
+      "sig": [
+        "kâr"
+      ],
+      "taboo": [],
+      "sample": [
+        "Kâr-zarar basit: ödemediğim borç, yazmadığım şeydir.",
+        "Altı ay önce Tuz Gölü’nde elli altı dirhem pamuk, bir adam, bir kayıp — hepsini saydım."
+      ],
+      "ilk_sahne": 9,
+      "sahne_perdeleri": [
+        9,
+        11,
+        14
+      ],
+      "varlik_perdeleri": [
+        9,
+        11,
+        14,
+        58
+      ]
+    },
+    "npc_yorgo": {
+      "ad": "Korsan Eskisi Yorgo",
+      "tier": "C",
+      "fn": "Gölge liman tüccarı",
+      "ans": "Gölge liman",
+      "ans_txt": "Kimsenin olmayan liman, herkesin yarısıdır.",
+      "blind": "Gölge liman, bedeli görünmez kılar.",
+      "want": "Gölge liman ağını sürdürmek.",
+      "need": "Hikâyesinin gerçeğini söylemek.",
+      "lie": "Korsanlık bitti; bitirdiğimi bilen yok.",
+      "ghost": "Eski bir korsan: adını silmek istedi; hikâyeler adının yerine geçti.",
+      "flaw": "Gerçeği hikâyeye boğmak",
+      "secret": null,
+      "arc": "Korsan → tüccar",
+      "beats": [
+        [
+          30,
+          "sahne",
+          "Donanma Tedariki"
+        ],
+        [
+          35,
+          "sahne",
+          "Deniz İttifakı: Kurnazlık kapısı"
+        ]
+      ],
+      "tactics": [
+        "Şakacı, bol hikâye, abartılı; ciddileşince ad verir"
+      ],
+      "tells": [
+        "Hikâyesini her anlatışında bir gemi daha batırır"
+      ],
+      "sig": [
+        "bir keresinde"
+      ],
+      "taboo": [],
+      "sample": [
+        "Bir keresinde bir donanmayı tek bir fenerle yönlendirdim; donanma benden haber alamadı, ben de ondan.",
+        "Korsanlığı bıraktım; bıraktığımı herkes bilmiyor — bu da ayrı bir iş."
+      ],
+      "ilk_sahne": 30,
+      "sahne_perdeleri": [
+        30,
+        35
+      ],
+      "varlik_perdeleri": [
+        30,
+        35,
+        36
+      ]
+    },
+    "trv_yesil_dervis": {
+      "ad": "Yeşil Hırkalı Yolcu (Hızır)",
+      "tier": "H",
+      "fn": "Tanık (sessiz) · Hızır izi",
+      "ans": "Tanıklık",
+      "ans_txt": "(Konuşmaz.) Tanıklık eder; bedeli göstermeye yardım eder, yerine ödemez.",
+      "blind": "—",
+      "want": "—",
+      "need": "—",
+      "lie": null,
+      "ghost": "—",
+      "flaw": "—",
+      "secret": null,
+      "arc": "Düz (dört iz: P1, P17, P34, P56)",
+      "beats": [
+        [
+          1,
+          "sahne",
+          "Yeşil Derviş han kapısında; ocağın yanında bir bardak çay bırakır"
+        ],
+        [
+          17,
+          "sahne",
+          "Er Meydanı: kalabalıkta bir an gözüne çarpar"
+        ],
+        [
+          34,
+          "sahne",
+          "Yedi Uyurlar masalı: kıssanın bir sözcüğünü tamamlar"
+        ],
+        [
+          56,
+          "sahne",
+          "Kefil Sofrası: sofrada boş bir yer bırakır"
+        ]
+      ],
+      "tactics": [
+        "Konuşmaz; yalnız iz bırakır (çay, ayak izi, eksik bir yer)"
+      ],
+      "tells": [
+        "Hiçbir sahnede ikinci kez aynı yerde görünmez"
+      ],
+      "sig": [],
+      "taboo": [
+        "Konuşmak; açıklanmak"
+      ],
+      "sample": [],
+      "ilk_sahne": 1,
+      "sahne_perdeleri": [
+        1,
+        17,
+        34,
+        56
+      ],
+      "varlik_perdeleri": [
+        1,
+        17,
+        34,
+        56
+      ]
+    }
+  },
+  "cevap_anahtarlari": {
+    "player": "Bedel",
+    "npc_hanci_hagop": "Söz",
+    "npc_defne": "Koruma",
+    "npc_kerem": "Küçük ihanet",
+    "npc_matteo_conti": "İkinci şans",
+    "npc_zumrut": "İyi niyet",
+    "npc_murad": "Tek yük",
+    "npc_ankara_ahi": "Emek",
+    "npc_karadeniz_temel": "Rıza",
+    "npc_karadeniz_zeynep": "Yüz",
+    "npc_belkis": "Sır",
+    "npc_eleni": "Vakit",
+    "npc_marmara_emine": "Kefalet",
+    "npc_karakas": "Düzen",
+    "npc_mahmut": "Usul",
+    "npc_sivas_dursun": "Örs",
+    "npc_ankara_selma": "Onur",
+    "npc_rifat": "Ölçü",
+    "npc_boz_omer": "Sürü",
+    "npc_hacibekir": "Borç",
+    "npc_ferhat": "Gizli yol",
+    "npc_akdeniz_defne_kuzeni": "Dürüst ticaret",
+    "npc_akdeniz_kaya_kardesi": "Konukluk",
+    "npc_rustem": "Sigorta",
+    "npc_ege_zeytin": "Bakım",
+    "npc_nusret": "Huzur",
+    "npc_marmara_hagop_kuzeni": "Cömertlik",
+    "npc_nuri": "Söylenti",
+    "npc_hatice": "Sebat",
+    "npc_mehmet": "Hesap",
+    "npc_yorgo": "Gölge liman",
+    "trv_yesil_dervis": "Tanıklık"
+  },
+  "cifter": [
+    {
+      "id": "d_hagop_mahmut",
+      "a": "npc_hanci_hagop",
+      "b": "npc_mahmut",
+      "clash": "Söz ↔ Usul",
+      "a_obj": "Mahmut’u eşikte tutup Kapı Taşı’ndan söz etmemek",
+      "b_obj": "Hanı ‘usulen’ aramak ve kayıt almak",
+      "tone": "kuru komedi",
+      "scenes": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": "d_hatice_mahmut",
+      "a": "npc_hatice",
+      "b": "npc_mahmut",
+      "clash": "Bekleyiş ↔ Usul",
+      "a_obj": "Kızını görmek; Mahmut’tan söz koparmak",
+      "b_obj": "Hatice’yi usulen geri çevirmek",
+      "tone": "sessiz suçluluk",
+      "scenes": [
+        6
+      ]
+    },
+    {
+      "id": "d_hagop_murad",
+      "a": "npc_hanci_hagop",
+      "b": "npc_murad",
+      "clash": "Kalan ↔ Giden",
+      "a_obj": "‘Neden gittin?’ yanıtını almak",
+      "b_obj": "Affı istemeden sözü hatırlatmak",
+      "tone": "eski dostların yarım cümlesi",
+      "scenes": [
+        56,
+        62,
+        63
+      ]
+    },
+    {
+      "id": "d_murad_zumrut",
+      "a": "npc_murad",
+      "b": "npc_zumrut",
+      "clash": "Tek yük ↔ Güvence",
+      "a_obj": "Hatanın sahibinin kim olduğunu söylemek",
+      "b_obj": "Hatayı kurumdan ayırmak",
+      "tone": "iki ağır sessizlik",
+      "scenes": [
+        61,
+        62
+      ]
+    },
+    {
+      "id": "d_zumrut_karakas",
+      "a": "npc_zumrut",
+      "b": "npc_karakas",
+      "clash": "İyi niyet ↔ Düzen",
+      "a_obj": "Karakaş’ın sadakatini sınırsız tutmak",
+      "b_obj": "Borcunu ödemek ama soru sormamak",
+      "tone": "emir ve boşluk",
+      "scenes": [
+        39,
+        42,
+        57,
+        61
+      ]
+    },
+    {
+      "id": "d_karakas_omer",
+      "a": "npc_karakas",
+      "b": "npc_boz_omer",
+      "clash": "Düzen ↔ Sürü",
+      "a_obj": "Ömer’i geri döndürmek, davayı kapatmak",
+      "b_obj": "Eski dosta ‘nöbeti bırak’ dedirtmek",
+      "tone": "eski silah arkadaşlarının suskunluğu",
+      "scenes": [
+        59
+      ]
+    },
+    {
+      "id": "d_karakas_murad",
+      "a": "npc_karakas",
+      "b": "npc_murad",
+      "clash": "Muhafız ↔ Mühürdar",
+      "a_obj": "Murad’ı teslim etmek zorunda olduğunu söylemek",
+      "b_obj": "Karakaş’ın sessizliğini bozmak",
+      "tone": "gece, eski kervan",
+      "scenes": [
+        48,
+        61
+      ]
+    },
+    {
+      "id": "d_matteo_kerem",
+      "a": "npc_matteo_conti",
+      "b": "npc_kerem",
+      "clash": "İkinci şans ↔ Küçük ihanet",
+      "a_obj": "Kerem’in yalanını görüp kapıyı kapatmamak",
+      "b_obj": "Matteo’dan bilgi alıp kendini ele vermemek",
+      "tone": "iki şakacının gerilimi",
+      "scenes": [
+        29,
+        36
+      ]
+    },
+    {
+      "id": "d_matteo_rustem",
+      "a": "npc_matteo_conti",
+      "b": "npc_rustem",
+      "clash": "Telafi ↔ Sigorta",
+      "a_obj": "Haritanın bedelini ödeyip borcunu kapatmak",
+      "b_obj": "Matteo’yu sigortalı ortağa çevirmek",
+      "tone": "cömert görünen tehdit",
+      "scenes": [
+        40
+      ]
+    },
+    {
+      "id": "d_matteo_emine",
+      "a": "npc_matteo_conti",
+      "b": "npc_marmara_emine",
+      "clash": "Borçlu ↔ Kefil",
+      "a_obj": "‘Hak ediyor muyum?’ sorusuna yanıt almak",
+      "b_obj": "Kefaletin ağırlığını göstermek",
+      "tone": "titiz, ölçülü",
+      "scenes": [
+        37,
+        38,
+        40
+      ]
+    },
+    {
+      "id": "d_eleni_matteo",
+      "a": "npc_eleni",
+      "b": "npc_matteo_conti",
+      "clash": "Özgürlük ↔ Defter",
+      "a_obj": "Kimseye bağlanmamak",
+      "b_obj": "İttifak kurup bağlayıcı bir kayıt yazmak",
+      "tone": "iki sivri dil",
+      "scenes": [
+        29,
+        35
+      ]
+    },
+    {
+      "id": "d_eleni_nusret",
+      "a": "npc_eleni",
+      "b": "npc_nusret",
+      "clash": "Gemi ↔ Koğuş",
+      "a_obj": "Kostas’ı koğuştan çıkarmak",
+      "b_obj": "‘Huzur’ savunmasını sürdürmek",
+      "tone": "sıkıştırma ve kibar kaçış",
+      "scenes": [
+        32,
+        33,
+        34,
+        54
+      ]
+    },
+    {
+      "id": "d_suleyman_rifat",
+      "a": "npc_ankara_ahi",
+      "b": "npc_rifat",
+      "clash": "Emek ↔ Ölçü",
+      "a_obj": "İcazeti ruhsattan ayırmak",
+      "b_obj": "Tek ölçüyü pazarda yürütmek",
+      "tone": "yavaş atasözü ↔ madde madde",
+      "scenes": [
+        8,
+        10,
+        51
+      ]
+    },
+    {
+      "id": "d_temel_bekir",
+      "a": "npc_karadeniz_temel",
+      "b": "npc_hacibekir",
+      "clash": "Rıza ↔ Borç",
+      "a_obj": "Tekneyi defterden çıkarmak",
+      "b_obj": "Temel’i nasihatle bağlı tutmak",
+      "tone": "babacan tehdit ↔ mizah",
+      "scenes": [
+        15,
+        18,
+        21,
+        52
+      ]
+    },
+    {
+      "id": "d_belkis_rustem",
+      "a": "npc_belkis",
+      "b": "npc_rustem",
+      "clash": "Sır ↔ Sigorta",
+      "a_obj": "Şahmaran sırrını vermemek",
+      "b_obj": "Sırrı sigortalanabilir mal yapmak",
+      "tone": "fısıltı ↔ pazarlık",
+      "scenes": [
+        27
+      ]
+    },
+    {
+      "id": "d_selin_rustem",
+      "a": "npc_akdeniz_defne_kuzeni",
+      "b": "npc_rustem",
+      "clash": "Dürüst ticaret ↔ Sigorta",
+      "a_obj": "Rüstem’in primini pazar önünde çürütmek",
+      "b_obj": "Selin’i ucuzluğuyla susturmak",
+      "tone": "pazar meydanı",
+      "scenes": [
+        24,
+        28
+      ]
+    },
+    {
+      "id": "d_ayse_defne",
+      "a": "npc_ege_zeytin",
+      "b": "npc_defne",
+      "clash": "Öfke ↔ Yarım yanıt",
+      "a_obj": "Hasan hakkında gerçeği almak",
+      "b_obj": "Sırrı korumak ama Ayşe’yi yaralamamak",
+      "tone": "sessiz öfke ↔ sessiz kaçınma",
+      "scenes": [
+        31,
+        32
+      ]
+    },
+    {
+      "id": "d_kerem_nuri",
+      "a": "npc_kerem",
+      "b": "npc_nuri",
+      "clash": "Yazan ↔ Söyleyen",
+      "a_obj": "Nuri’nin bilgisini kendi lehine kullanmak",
+      "b_obj": "Kerem’i iki yönlü satmak",
+      "tone": "iki yarım doğru",
+      "scenes": [
+        36,
+        41
+      ]
+    },
+    {
+      "id": "d_kirkor_nuri",
+      "a": "npc_marmara_hagop_kuzeni",
+      "b": "npc_nuri",
+      "clash": "Cömert ↔ Satıcı",
+      "a_obj": "Fısıltıları han masasında yumuşatmak",
+      "b_obj": "Kirkor’dan bilgi koparmak",
+      "tone": "dedikodunun iki yüzü",
+      "scenes": [
+        36,
+        41,
+        55
+      ]
+    },
+    {
+      "id": "d_defne_murad",
+      "a": "npc_defne",
+      "b": "npc_murad",
+      "clash": "Bakıcı ↔ Hasta",
+      "a_obj": "Murad’ı gelmeyecek kadar korumak",
+      "b_obj": "Defne’yi yükten kurtarmak",
+      "tone": "şefkat ve inat",
+      "scenes": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "d_suleyman_omer",
+      "a": "npc_ankara_ahi",
+      "b": "npc_boz_omer",
+      "clash": "Kural ↔ Kefilsiz",
+      "a_obj": "Lonca kuralını korumak",
+      "b_obj": "Kefilsizlere geçit/ocak açtırmak",
+      "tone": "iki sert yüz",
+      "scenes": [
+        14,
+        51
+      ]
+    }
+  ],
+  "kanallar": [
+    {
+      "p": 14,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 1: Ankara dönüşünü sorar; Kısım 2 kararlarına tek cümleyle karşılık verir; özet."
+    },
+    {
+      "p": 21,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 2: Karadeniz’den gelen kuru balık; ‘bedeli söyle’ öğüdü."
+    },
+    {
+      "p": 28,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 3: sahte mektup söylentisi han masasında; han defterinden bir satır gösterir (kuyruksuz ‘ğ’ — F2 için adil ipucu)."
+    },
+    {
+      "p": 35,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 4: Koğuş’u duyunca sessiz kalır, çaydanlığı unutur (sessizlik = tepki)."
+    },
+    {
+      "p": 42,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 5: Rehine sonrası ‘kapı açık kalır’ der; hata payı bırakmaz."
+    },
+    {
+      "p": 49,
+      "who": "npc_hanci_hagop",
+      "form": "damla",
+      "via": null,
+      "gist": "Han Köşesi 6: Göreme dönüşü; Murad’ın adını ilk kez yüksek sesle söyler (sır/kefalet farkı)."
+    },
+    {
+      "p": 18,
+      "who": "npc_defne",
+      "form": "not",
+      "via": "npc_karadeniz_zeynep",
+      "gist": "Tonik şişesinin mantarına sarılı kekik notu: ‘Sedef iyi. Sen? — D.’ Yokluğu bir ipucudur."
+    },
+    {
+      "p": 25,
+      "who": "npc_defne",
+      "form": "haber",
+      "via": "npc_akdeniz_defne_kuzeni",
+      "gist": "Selin, kuzeni Defne’nin gönderdiği baharat poşetini uzatır: ‘Karnını doyur, ahit sonra.’"
+    },
+    {
+      "p": 37,
+      "who": "npc_defne",
+      "form": "not",
+      "via": "npc_matteo_conti",
+      "gist": "Matteo, Defne’nin notunu getirir: ‘Konuşmadığım şeyler için özür. Bir gün hepsini anlatırım.’"
+    },
+    {
+      "p": 9,
+      "who": "npc_matteo_conti",
+      "form": "nesne",
+      "via": "npc_mehmet",
+      "gist": "Mehmet’in defterinde ‘Conti ve Ortakları’ satırları: Venedik kâğıdı, Murad’ın rotaları — adı ilk kez."
+    },
+    {
+      "p": 17,
+      "who": "npc_matteo_conti",
+      "form": "söylenti",
+      "via": "npc_kerem",
+      "gist": "Er Meydanı’nda Kerem’in aktardığı söylenti: ‘Venedikli haritacı hâlâ borcunu ödüyor.’"
+    },
+    {
+      "p": 24,
+      "who": "npc_matteo_conti",
+      "form": "nesne",
+      "via": "npc_rustem",
+      "gist": "Rüstem’in odasında Murad’ın rota haritasının kopyası; kenarında Conti işareti."
+    },
+    {
+      "p": 28,
+      "who": "npc_matteo_conti",
+      "form": "belge",
+      "via": "npc_rustem",
+      "gist": "F1: ‘Matteo’nun itiraf mektubu’ — gerçek günaha sahte satırlar eklenmiş; adı suçlanır, yüzü yok."
+    },
+    {
+      "p": 56,
+      "who": "npc_matteo_conti",
+      "form": "haber",
+      "via": "npc_hanci_hagop",
+      "gist": "Kefil Sofrası’nın erzağı: Matteo’nun kervanları ‘borç yazılmadan’ gelmiş."
+    },
+    {
+      "p": 2,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_mahmut",
+      "gist": "Mahmut’un tebliğinin altında sola yatık, ölçülü bir paraf; kırmızı mumun altında; ad yok."
+    },
+    {
+      "p": 10,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_rifat",
+      "gist": "Kızıl Ölçü tebliğinde aynı el; Rıfat ‘Başkâtiplik’ten söz eder, ad yok."
+    },
+    {
+      "p": 18,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_hacibekir",
+      "gist": "Bekir’in sözleşmesinin son sayfasında aynı paraf; ‘onay’ satırı."
+    },
+    {
+      "p": 24,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_rustem",
+      "gist": "Rüstem’in prim cetvelinde aynı el: ‘Başkâtip onayladı’ (R4: Konsey adı açılır)."
+    },
+    {
+      "p": 32,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_nusret",
+      "gist": "Şifaiye kayıt defterinin kapağında aynı paraf; Nusret ‘Başkâtip’ten söz eder."
+    },
+    {
+      "p": 36,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_nuri",
+      "gist": "F2’nin muhatabı: mektup ‘Zümrüt Hatun’a’ yazılmıştır; ad ilk kez söylenir."
+    },
+    {
+      "p": 46,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_murad",
+      "gist": "Ahit Metni’nin 5. satırı (‘bütün aç doyana dek’) aynı elle yazılmış: hatanın sahibi belli olur."
+    },
+    {
+      "p": 50,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_mahmut",
+      "gist": "Han’a gelen ‘Büyük Muhakeme’ ön bildirimi; aynı el; Mahmut okur."
+    },
+    {
+      "p": 53,
+      "who": "npc_zumrut",
+      "form": "belge",
+      "via": "npc_belkis",
+      "gist": "Sırrın Sofrası’na gelen ikinci tebliğ: Belkıs’a ‘ahitten çekilme’ teklifi; aynı el."
+    },
+    {
+      "p": 22,
+      "who": "npc_karakas",
+      "form": "belge",
+      "via": "npc_akdeniz_defne_kuzeni",
+      "gist": "Mersin’de ‘Kefilsiz Avı’ emri, ‘M.-başı K.D.’ imzalı; Selin duvardan söker."
+    },
+    {
+      "p": 31,
+      "who": "npc_karakas",
+      "form": "belge",
+      "via": "npc_ege_zeytin",
+      "gist": "Efes’e giden muhafız raporu: ‘tonik sandıkları izlensin’; imza K.D."
+    },
+    {
+      "p": 36,
+      "who": "npc_karakas",
+      "form": "söylenti",
+      "via": "npc_nuri",
+      "gist": "Nuri: ‘Muhafız-başı İstanbul’da; kimseyle konuşmuyor’ — ilk kez bir yüz verilir."
+    },
+    {
+      "p": 52,
+      "who": "npc_karakas",
+      "form": "belge",
+      "via": "npc_hacibekir",
+      "gist": "Bekir’in kapısındaki muhafız nöbet cetveli: ‘K.D. denetledi’."
+    },
+    {
+      "p": 23,
+      "who": "npc_kerem",
+      "form": "not",
+      "via": "npc_akdeniz_kaya_kardesi",
+      "gist": "Gülek yolundaki han duvarında Kerem’in fazla ayrıntılı yol notu; Ali gösterir."
+    },
+    {
+      "p": 47,
+      "who": "npc_kerem",
+      "form": "haber",
+      "via": "npc_matteo_conti",
+      "gist": "Matteo: ‘Kerem Galata’dan ayrıldı’ — son notu: ‘Af dilemek için geç mi?’"
+    },
+    {
+      "p": 54,
+      "who": "npc_kerem",
+      "form": "belge",
+      "via": "npc_nusret",
+      "gist": "Şifaiye makbuzu: Hümeyra’nın yatak bedeli hâlâ ödeniyor; ödeyen ‘Gölge’."
+    },
+    {
+      "p": 43,
+      "who": "npc_eleni",
+      "form": "haber",
+      "via": "npc_defne",
+      "gist": "Kapı Yolu’nda ışık işareti: Eleni’nin iki gemisi Ege kıyısında fener yakar."
+    },
+    {
+      "p": 49,
+      "who": "npc_eleni",
+      "form": "nesne",
+      "via": "npc_murad",
+      "gist": "Pusula çarkı için Eleni’nin gelgit çizelgesi; Murad ‘Vakit’ dişlisini ona göre ayarlar."
+    },
+    {
+      "p": 1,
+      "who": "npc_karadeniz_zeynep",
+      "form": "haber",
+      "via": "npc_hanci_hagop",
+      "gist": "Peçeli ulak Hagop’a zarfı bırakmıştır; yüzü görülmez, adı yok."
+    },
+    {
+      "p": 35,
+      "who": "npc_karadeniz_zeynep",
+      "form": "haber",
+      "via": "npc_eleni",
+      "gist": "L6 Eleni’nin elindedir: ‘peçeli bir kadın bıraktı, adını vermedi’."
+    },
+    {
+      "p": 42,
+      "who": "npc_karadeniz_zeynep",
+      "form": "haber",
+      "via": "npc_sivas_dursun",
+      "gist": "L7 Dursun’un elindedir: ‘peçeli ulak bıraktı; bir şarkı mırıldanıyordu’."
+    },
+    {
+      "p": 49,
+      "who": "npc_karadeniz_zeynep",
+      "form": "haber",
+      "via": "npc_defne",
+      "gist": "Göreme kapısında bekleyen peçeli ulak; yüzü hâlâ örtülü."
+    },
+    {
+      "p": 14,
+      "who": "npc_karakas",
+      "form": "söylenti",
+      "via": "npc_boz_omer",
+      "gist": "Boz Ömer: ‘Muhafızların başındaki adam konuşmaz; emir verir. Bir zamanlar aynı ateşin başında oturduk.’ Ad yok."
+    },
+    {
+      "p": 14,
+      "who": "npc_karadeniz_zeynep",
+      "form": "haber",
+      "via": "npc_mehmet",
+      "gist": "L3’ü Mehmet’e ‘peçeli bir kadın’ bırakmıştır; bir yaylı şarkıyı mırıldanıp kaybolmuş."
+    },
+    {
+      "p": 21,
+      "who": "npc_ankara_ahi",
+      "form": "nesne",
+      "via": "npc_ferhat",
+      "gist": "Pruva Kutusu’nun kilidi Ankara usulü ‘ahi düğümü’yle bağlı; Ferhat: ‘Ankaralı usta yollamıştı’."
+    },
+    {
+      "p": 35,
+      "who": "npc_ankara_ahi",
+      "form": "belge",
+      "via": "npc_matteo_conti",
+      "gist": "Galata lonca ilanında Ahi Baba’nın Rıfat’a cevabı: ‘İcazet ruhsat değildir.’"
+    },
+    {
+      "p": 42,
+      "who": "npc_ankara_ahi",
+      "form": "nesne",
+      "via": "npc_sivas_dursun",
+      "gist": "Dursun’un çekicinin sapında Ankara Ahi damgası: çıraklığını Süleyman’ın yanında görmüş."
+    },
+    {
+      "p": 49,
+      "who": "npc_ankara_ahi",
+      "form": "nesne",
+      "via": "npc_murad",
+      "gist": "Murad pusulanın ‘Emek’ dişlisini Süleyman’ın kefe terazisiyle denkleştirir."
+    },
+    {
+      "p": 30,
+      "who": "npc_karadeniz_temel",
+      "form": "haber",
+      "via": "npc_eleni",
+      "gist": "Kuşadası’na Karadeniz’den kuru balık sandığı: ‘Rıza geri alınır, uşağum. — T.’"
+    },
+    {
+      "p": 41,
+      "who": "npc_karadeniz_temel",
+      "form": "haber",
+      "via": "npc_nuri",
+      "gist": "Boğaz’da fenersiz geçen kadırga: Temel’in tayfası eşlik ediyor (Nuri anlatır)."
+    },
+    {
+      "p": 33,
+      "who": "npc_belkis",
+      "form": "nesne",
+      "via": "npc_eleni",
+      "gist": "Kıyı Feneri Lensi’nin kutusunda Toros yılan-pulu şerit: ‘Kapıların ahdi tek ahittir.’"
+    },
+    {
+      "p": 44,
+      "who": "npc_belkis",
+      "form": "haber",
+      "via": "npc_murad",
+      "gist": "Murad Belkıs’tan söz eder: ‘Mağara sözünü unutmaz; bir söz de ona.’"
+    },
+    {
+      "p": 47,
+      "who": "npc_marmara_emine",
+      "form": "nesne",
+      "via": "npc_murad",
+      "gist": "Murad’ın belinde Emine’nin dokuduğu ‘kefalet kuşağı’; çözgüsü Kapalıçarşı usulü."
+    },
+    {
+      "p": 20,
+      "who": "npc_mahmut",
+      "form": "belge",
+      "via": "npc_ferhat",
+      "gist": "Hayalet Kadırga seyir defterinin son sayfasında Ruhsat Heyeti onay mührü: Mahmut’un adıyla."
+    },
+    {
+      "p": 39,
+      "who": "npc_mahmut",
+      "form": "belge",
+      "via": "npc_zumrut",
+      "gist": "Zümrüt’ün masasındaki dosya: Sivas kâtibi Mahmut’un ‘Kapı Taşı’ raporu."
+    },
+    {
+      "p": 50,
+      "who": "npc_rustem",
+      "form": "söylenti",
+      "via": "npc_hanci_hagop",
+      "gist": "Hagop: ‘Prim toplayıcı Rüstem’in adamları han’a uğradı; kapıya bir ‘güvence’ levhası asmak istediler.’"
+    },
+    {
+      "p": 45,
+      "who": "npc_nusret",
+      "form": "belge",
+      "via": "npc_defne",
+      "gist": "Defne’nin elindeki ‘evde bakım’ kâğıdı: Zehra Şifaiye defterinde ‘huzurlu’ yazılı ama adres hanesi bilerek boş bırakılmış; imza Nusret’in — Murad’ın yerini yazmamış (vicdanlı suç ortağının ilk izi)."
+    },
+    {
+      "p": 56,
+      "who": "npc_sivas_dursun",
+      "form": "nesne",
+      "via": "npc_hanci_hagop",
+      "gist": "Sofra için Dursun’un dövdüğü demir kepçe; sapında ‘Örs yalan söylemez’ kazısı."
+    },
+    {
+      "p": 28,
+      "who": "npc_rifat",
+      "form": "belge",
+      "via": "npc_rustem",
+      "gist": "Tarsus pazarı tebliği: ‘Kızıl Ölçü’ yeni madde; Rüstem sevinir."
+    },
+    {
+      "p": 43,
+      "who": "npc_rifat",
+      "form": "belge",
+      "via": "npc_defne",
+      "gist": "Aksaray tüneli ağzında Kızıl Ölçü memurları: ‘ölçü dışı yük’ bahanesiyle yol kesmeye çalışırlar."
+    },
+    {
+      "p": 37,
+      "who": "npc_hacibekir",
+      "form": "belge",
+      "via": "npc_nuri",
+      "gist": "İstanbul şubesinin borç defteri: Bekir’in imzası Galata’da da geçiyor."
+    },
+    {
+      "p": 33,
+      "who": "npc_boz_omer",
+      "form": "haber",
+      "via": "npc_eleni",
+      "gist": "Bozkır’dan ateş haberi: kurtlar geçidi açık tutuyor; Eleni bir sinyal alır."
+    },
+    {
+      "p": 18,
+      "who": "npc_sivas_dursun",
+      "form": "haber",
+      "via": "npc_karadeniz_zeynep",
+      "gist": "Dursun’un kızının düğün davetiyesi ocağın külüyle gelir: ‘düğünü ocak yüzünden erteledim’."
+    },
+    {
+      "p": 30,
+      "who": "npc_sivas_dursun",
+      "form": "nesne",
+      "via": "npc_eleni",
+      "gist": "Dursun’dan Eleni’ye küçük bir çekiç: ‘anahtar usulü’ — kalıp hâlâ sahibinin."
+    },
+    {
+      "p": 38,
+      "who": "npc_akdeniz_defne_kuzeni",
+      "form": "söylenti",
+      "via": "npc_marmara_emine",
+      "gist": "Galata’da bir baharatçı: ‘Mersinli kadının şifresi İstanbul’a ulaştı’."
+    },
+    {
+      "p": 41,
+      "who": "npc_akdeniz_kaya_kardesi",
+      "form": "haber",
+      "via": "npc_nuri",
+      "gist": "Yörük göçerleri ‘misafir’ dedikleri kervanı Boğaz’a dek uğurlamış."
+    },
+    {
+      "p": 43,
+      "who": "npc_ege_zeytin",
+      "form": "haber",
+      "via": "npc_defne",
+      "gist": "Ayşe’nin incir sandığı Göreme’ye gelir: ‘Hasan için tonik değil, soru gönderiyorum.’"
+    },
+    {
+      "p": 26,
+      "who": "npc_ankara_selma",
+      "form": "haber",
+      "via": "npc_akdeniz_defne_kuzeni",
+      "gist": "Tiftik bohçası Gülek yolunda: babasının yatak bedeli son taksiti; Selin getirmiş."
+    },
+    {
+      "p": 40,
+      "who": "npc_ankara_selma",
+      "form": "not",
+      "via": "npc_nuri",
+      "gist": "Kapalıçarşı mezadında tiftik şalı satışa çıkar: ‘babam için’ etiketi."
+    },
+    {
+      "p": 36,
+      "who": "npc_ferhat",
+      "form": "haber",
+      "via": "npc_matteo_conti",
+      "gist": "Boğaz’da fenersiz kadırga haberi; Galata’da Matteo ve Nuri konuşur."
+    },
+    {
+      "p": 60,
+      "who": "npc_hatice",
+      "form": "tanık",
+      "via": "npc_nusret",
+      "gist": "İddia salonunda Hatice’nin tanıklığı: mum mührüne basılan çocuk elinin tarifi."
+    },
+    {
+      "p": 58,
+      "who": "npc_mehmet",
+      "form": "belge",
+      "via": "npc_ankara_selma",
+      "gist": "Tanıkların Sofrası’nda Mehmet’in defterinden ‘kefilsiz aileler’ listesi okunur."
+    }
+  ],
+  "sahne_kartlari": [
+    {
+      "p": 1,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "inkâr → merak",
+      "role": "iç ses; köken varyantı; pusulaya dokunma/dokunmama",
+      "dyad": null,
+      "obj": {},
+      "note": "Pusula ‘kimseye göstermem’ yalanını ilk kez sınar."
+    },
+    {
+      "p": 2,
+      "mod": "tanık",
+      "cast": [
+        "npc_hanci_hagop",
+        "npc_mahmut"
+      ],
+      "shift": "güven → tedirginlik",
+      "role": "tanık + 1 müdahale (Kurnazlık/Merhamet)",
+      "dyad": "d_hagop_mahmut",
+      "obj": {},
+      "note": "İkisi de asıl konuyu (Kapı Taşı) söylemez; Hagop bardağı doldurur."
+    },
+    {
+      "p": 6,
+      "mod": "tanık",
+      "cast": [
+        "npc_hatice",
+        "npc_mahmut"
+      ],
+      "shift": "usul → vicdan",
+      "role": "tanık; Hatice’ye söz/eşya verme seçeneği",
+      "dyad": "d_hatice_mahmut",
+      "obj": {},
+      "note": "Mahmut’un suskunluğu usulden vicdana ilk kayma."
+    },
+    {
+      "p": 7,
+      "mod": "topluluk",
+      "cast": [
+        "npc_hanci_hagop",
+        "npc_defne",
+        "npc_sivas_dursun"
+      ],
+      "shift": "yalnızlık → ortaklık",
+      "role": "katılır: avucunu basarsın",
+      "dyad": null,
+      "obj": {
+        "npc_hanci_hagop": "törene bedeli açıkça söyleterek yön vermek",
+        "npc_defne": "gerginliği sakin tutmak",
+        "npc_sivas_dursun": "anahtarı doğrulayıp az konuşmak"
+      },
+      "note": "Her konuşan ‘rıza’ formülünün bir parçasını söyler."
+    },
+    {
+      "p": 3,
+      "mod": "ikili",
+      "cast": [
+        "npc_defne"
+      ],
+      "shift": "yabancı → yarı güven",
+      "role": "kaçamak yanıtları ayıklarsın; ‘Sedef’e bakmam lazım’",
+      "dyad": null,
+      "obj": {},
+      "note": "Defne’nin ilk tell’i: kızınca sessizleşir; kekikle ellerini meşgul eder."
+    },
+    {
+      "p": 4,
+      "mod": "ikili",
+      "cast": [
+        "npc_sivas_dursun"
+      ],
+      "shift": "usta → öğrenci",
+      "role": "göster-yapma sınavı; Dursun yardım etmez, gösterir",
+      "dyad": null,
+      "obj": {},
+      "note": "Zanaat dili: örs/çekiç; az konuşur."
+    },
+    {
+      "p": 8,
+      "mod": "tanık",
+      "cast": [
+        "npc_ankara_ahi",
+        "npc_rifat"
+      ],
+      "shift": "gelenek → baskı",
+      "role": "tanık; Selma ve Kerem arka planda",
+      "dyad": "d_suleyman_rifat",
+      "obj": {},
+      "note": "Atasözü ↔ madde madde."
+    },
+    {
+      "p": 9,
+      "mod": "solo_belge",
+      "cast": [
+        "npc_mehmet"
+      ],
+      "shift": "merak → ağırlık",
+      "role": "dinler: Borç Defteri sayfaları",
+      "dyad": null,
+      "obj": {},
+      "note": "Rakamlar konuşur; yazılmayan sayfa sezdirilir."
+    },
+    {
+      "p": 10,
+      "mod": "topluluk",
+      "cast": [
+        "npc_rifat",
+        "npc_ankara_ahi",
+        "npc_kerem"
+      ],
+      "shift": "tartışma → seçim",
+      "role": "katılır: Kızıl Ölçü kararı",
+      "dyad": null,
+      "obj": {
+        "npc_rifat": "tebliği madde madde kabul ettirmek",
+        "npc_ankara_ahi": "icazeti ruhsata çevirmemek",
+        "npc_kerem": "kimseyi kızdırmadan bilgi toplamak"
+      },
+      "note": ""
+    },
+    {
+      "p": 12,
+      "mod": "ikili",
+      "cast": [
+        "npc_defne"
+      ],
+      "shift": "mesafe → yakınlık",
+      "role": "kalp 30: Kekik Kokusu",
+      "dyad": null,
+      "obj": {},
+      "note": "Şenlik Perde’si: çatışmasız (kishōtenketsu)."
+    },
+    {
+      "p": 12,
+      "mod": "ikili",
+      "cast": [
+        "npc_kerem"
+      ],
+      "shift": "tanıdık → dost",
+      "role": "kalp 30: Yol Notları",
+      "dyad": null,
+      "obj": {},
+      "note": "Kerem’in ‘ayrıntı çoğaltma’ tell’i ilk kez burada duyulur."
+    },
+    {
+      "p": 14,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "yalnız → birlikte",
+      "role": "1. kırılma öncesi iç ses (dört ton)",
+      "dyad": null,
+      "obj": {},
+      "note": "Yalan: ‘tek geçerim’; alternatif: ‘birlikte geçerim’."
+    },
+    {
+      "p": 14,
+      "mod": "topluluk",
+      "cast": [
+        "npc_boz_omer",
+        "npc_ankara_ahi",
+        "npc_ankara_selma",
+        "npc_kerem",
+        "npc_mehmet"
+      ],
+      "shift": "ayrılık → geçit",
+      "role": "katılır: geçit kararı",
+      "dyad": "d_suleyman_omer",
+      "obj": {
+        "npc_ankara_selma": "kurtlardan birine tiftik şal vermek (küçük cömertlik)",
+        "npc_kerem": "konuşmayı not almak",
+        "npc_mehmet": "kefilsiz sayısını hatırlatmak"
+      },
+      "note": ""
+    },
+    {
+      "p": 16,
+      "mod": "ikili",
+      "cast": [
+        "npc_karadeniz_zeynep"
+      ],
+      "shift": "peçe → yarım yüz",
+      "role": "kalp 30: Peçenin Ardı",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 18,
+      "mod": "tanık",
+      "cast": [
+        "npc_karadeniz_temel",
+        "npc_hacibekir"
+      ],
+      "shift": "mizah → borç baskısı",
+      "role": "tanık; defterden ödeme seçeneği",
+      "dyad": "d_temel_bekir",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 20,
+      "mod": "solo_belge",
+      "cast": [
+        "npc_ferhat"
+      ],
+      "shift": "şüphe → gerçek",
+      "role": "dinler: Kadırganın Seyir Defteri",
+      "dyad": null,
+      "obj": {},
+      "note": "Ferhat’ın kısa, fener-sayılı cümleleri."
+    },
+    {
+      "p": 20,
+      "mod": "ikili",
+      "cast": [
+        "npc_karadeniz_zeynep"
+      ],
+      "shift": "sır → itiraf",
+      "role": "kalp 60: ‘ben getirdim’",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 21,
+      "mod": "topluluk",
+      "cast": [
+        "npc_karadeniz_temel",
+        "npc_ferhat",
+        "npc_hacibekir"
+      ],
+      "shift": "borç → rıza",
+      "role": "katılır: Pruva Kutusu kararı",
+      "dyad": null,
+      "obj": {
+        "npc_karadeniz_temel": "rızayı geri almak",
+        "npc_ferhat": "Pruva Kutusu’nu gizlilik içinde teslim etmek",
+        "npc_hacibekir": "Temel’i nasihatle bağlamak"
+      },
+      "note": ""
+    },
+    {
+      "p": 23,
+      "mod": "ikili",
+      "cast": [
+        "npc_akdeniz_kaya_kardesi"
+      ],
+      "shift": "yabancı → misafir",
+      "role": "Üç Gün Kanunu’nu ilk kez yaşar",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 24,
+      "mod": "tanık",
+      "cast": [
+        "npc_akdeniz_defne_kuzeni",
+        "npc_rustem"
+      ],
+      "shift": "pazarlık → ifşa",
+      "role": "tanık; Rüstem ‘Konsey’ der (R4)",
+      "dyad": "d_selin_rustem",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 24,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "inanç → kuşku",
+      "role": "Konsey adı açıldı: iç ses; ‘Murad bunu biliyor muydu?’",
+      "dyad": null,
+      "obj": {},
+      "note": "R4 sonrası nefes; dört ton aynı cümleyi farklı yorumlar."
+    },
+    {
+      "p": 25,
+      "mod": "ikili",
+      "cast": [
+        "npc_belkis"
+      ],
+      "shift": "gözcü → paylaşım",
+      "role": "Şahmaran’ın Gözcüsü: sır ve bedel",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 27,
+      "mod": "tanık",
+      "cast": [
+        "npc_belkis",
+        "npc_rustem"
+      ],
+      "shift": "sır → yarım gerçek",
+      "role": "tanık + 1 müdahale",
+      "dyad": "d_belkis_rustem",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 28,
+      "mod": "solo_belge",
+      "cast": [
+        "npc_rustem"
+      ],
+      "shift": "güven → kuşku",
+      "role": "dinler/okur: F1 sahte mektup",
+      "dyad": null,
+      "obj": {},
+      "note": "Rüstem eliyle okunur; metin ekranda."
+    },
+    {
+      "p": 28,
+      "mod": "topluluk",
+      "cast": [
+        "npc_akdeniz_defne_kuzeni",
+        "npc_rustem",
+        "npc_akdeniz_kaya_kardesi",
+        "npc_karadeniz_zeynep"
+      ],
+      "shift": "şenlik → şüphe",
+      "role": "katılır: sahte mektup meydanda",
+      "dyad": null,
+      "obj": {
+        "npc_akdeniz_defne_kuzeni": "mektubu doğrulatmak",
+        "npc_rustem": "mektubu meydanda okutmak",
+        "npc_akdeniz_kaya_kardesi": "misafirliğe dokunulmamasını sağlamak",
+        "npc_karadeniz_zeynep": "L5’i sözsüz teslim etmek"
+      },
+      "note": ""
+    },
+    {
+      "p": 29,
+      "mod": "tanık",
+      "cast": [
+        "npc_eleni",
+        "npc_matteo_conti"
+      ],
+      "shift": "yabancı → ittifak adayı",
+      "role": "tanık; Kerem ve Ayşe arka planda",
+      "dyad": "d_eleni_matteo",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 31,
+      "mod": "topluluk",
+      "cast": [
+        "npc_ege_zeytin",
+        "npc_defne",
+        "npc_eleni"
+      ],
+      "shift": "öfke → yarım itiraf",
+      "role": "katılır",
+      "dyad": "d_ayse_defne",
+      "obj": {
+        "npc_eleni": "araya girmeden Ayşe’yi tartmak"
+      },
+      "note": ""
+    },
+    {
+      "p": 32,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "temiz → dehşet → karar",
+      "role": "Büyük Koğuş: uyuyanlar kefil; ‘güvenmemek de bir bedel mi?’",
+      "dyad": null,
+      "obj": {},
+      "note": "Orta nokta; yalan ilk kez tersinden okunur."
+    },
+    {
+      "p": 32,
+      "mod": "solo_mono",
+      "cast": [
+        "npc_nusret"
+      ],
+      "shift": "temiz → dehşet",
+      "role": "dinler: ‘huzur’ turu",
+      "dyad": null,
+      "obj": {},
+      "note": "Her yatak numarası bir isimdir; Nusret rakam okur."
+    },
+    {
+      "p": 34,
+      "mod": "solo_mono",
+      "cast": [
+        "npc_kerem"
+      ],
+      "shift": "masal → hakikatin yarısı",
+      "role": "dinler: Yedi Uyurlar masalı (meddah)",
+      "dyad": null,
+      "obj": {},
+      "note": "Hızır sessiz; Kerem’in ayrıntıları çoğalır."
+    },
+    {
+      "p": 30,
+      "mod": "ikili",
+      "cast": [
+        "npc_eleni"
+      ],
+      "shift": "meydan okuma → ilk güven",
+      "role": "kalp 30: Fener Bekçisi; Kostas’ın adı ilk kez",
+      "dyad": null,
+      "obj": {},
+      "note": "Eleni’nin sivri dili; doğrudan sorar."
+    },
+    {
+      "p": 33,
+      "mod": "ikili",
+      "cast": [
+        "npc_eleni"
+      ],
+      "shift": "gurur → vakit",
+      "role": "kalp 60: Vakit; lensi ısıtırken konuşursunuz",
+      "dyad": null,
+      "obj": {},
+      "note": "Eleni teşekkür etmez; ‘kaç vakit?’ diye sorar."
+    },
+    {
+      "p": 35,
+      "mod": "topluluk",
+      "cast": [
+        "npc_eleni",
+        "npc_yorgo",
+        "npc_matteo_conti"
+      ],
+      "shift": "yalnızlık → ittifak",
+      "role": "katılır: Deniz İttifakı kararı",
+      "dyad": null,
+      "obj": {
+        "npc_eleni": "şartları kendi lehine bükmek",
+        "npc_yorgo": "gölge limanı pazarlık nesnesi yapmak",
+        "npc_matteo_conti": "kefaletini pazarlıkta ortaya koymak"
+      },
+      "note": ""
+    },
+    {
+      "p": 36,
+      "mod": "tanık",
+      "cast": [
+        "npc_matteo_conti",
+        "npc_kerem"
+      ],
+      "shift": "tanıdık → gerilim",
+      "role": "tanık; Gezgin ikisinin arasında yürür",
+      "dyad": "d_matteo_kerem",
+      "obj": {},
+      "note": "Matteo ‘şaka’ yapar, Kerem ayrıntıyı çoğaltır."
+    },
+    {
+      "p": 37,
+      "mod": "tanık",
+      "cast": [
+        "npc_matteo_conti",
+        "npc_marmara_emine"
+      ],
+      "shift": "borçlu → kefil adayı",
+      "role": "tanık → karar D08",
+      "dyad": "d_matteo_emine",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 40,
+      "mod": "tanık",
+      "cast": [
+        "npc_matteo_conti",
+        "npc_rustem"
+      ],
+      "shift": "teklif → ret",
+      "role": "tanık; mezatta Rüstem Matteo’ya ‘sigortalı ortaklık’ sunar",
+      "dyad": "d_matteo_rustem",
+      "obj": {},
+      "note": "Cömert görünen tehdit; Matteo defterini kapatır."
+    },
+    {
+      "p": 39,
+      "mod": "ikili",
+      "cast": [
+        "npc_zumrut"
+      ],
+      "shift": "düşman → ortaklık teklifi",
+      "role": "düşmanla masa; Karakaş sessiz üçüncü; karar D10",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 41,
+      "mod": "ikili",
+      "cast": [
+        "npc_kerem"
+      ],
+      "shift": "dost → yüzleşme",
+      "role": "Gölge’nin yüzü; Nuri ve Kirkor arkada; karar D15",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 41,
+      "mod": "tanık",
+      "cast": [
+        "npc_kerem",
+        "npc_nuri"
+      ],
+      "shift": "ima → yüzleşme",
+      "role": "tanık; Nuri’nin bilgisi Kerem’in sırrına dokunur",
+      "dyad": "d_kerem_nuri",
+      "obj": {},
+      "note": "İki yarım doğru; Gezgin müdahale ederse sahne kısalır."
+    },
+    {
+      "p": 42,
+      "mod": "topluluk",
+      "cast": [
+        "npc_zumrut",
+        "npc_karakas",
+        "npc_nuri",
+        "npc_sivas_dursun",
+        "npc_matteo_conti"
+      ],
+      "shift": "ümit → en dip",
+      "role": "katılır: karar D11",
+      "dyad": "d_zumrut_karakas",
+      "obj": {
+        "npc_nuri": "iki yana satmak",
+        "npc_sivas_dursun": "sahte parçayı vermeden önce vicdanla yüzleşmek",
+        "npc_matteo_conti": "kefaletini önermek"
+      },
+      "note": ""
+    },
+    {
+      "p": 42,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "yalan geri döner",
+      "role": "Rehine sonrası: ‘yalnız yürürüm’ cümlesi; dört ton ona yanıt verir",
+      "dyad": null,
+      "obj": {},
+      "note": "En dip; yalan oyuncunun kendi sözcükleriyle tekrar edilir."
+    },
+    {
+      "p": 42,
+      "mod": "solo_belge",
+      "cast": [
+        "npc_murad"
+      ],
+      "shift": "kayıp → kapı",
+      "role": "okur: L7 ‘Eğer bunu okuyorsan sonuna geldin. Göreme.’",
+      "dyad": null,
+      "obj": {},
+      "note": "Dursun taşır; peçeli ulak bırakmıştır."
+    },
+    {
+      "p": 43,
+      "mod": "ikili",
+      "cast": [
+        "npc_defne"
+      ],
+      "shift": "güven → kırgınlık",
+      "role": "‘Gelmeni istedim ama inmeni istemedim’",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 44,
+      "mod": "ikili",
+      "cast": [
+        "npc_murad"
+      ],
+      "shift": "kayıp → yüzleşme",
+      "role": "anahtar sahne",
+      "dyad": null,
+      "obj": {},
+      "note": "Alt metin: söyleyemediği cümleler; sözcük bulamama."
+    },
+    {
+      "p": 45,
+      "mod": "ikili",
+      "cast": [
+        "npc_defne"
+      ],
+      "shift": "sır → ortak yük",
+      "role": "kalp 60: Defne’nin Sırrı",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 45,
+      "mod": "tanık",
+      "cast": [
+        "npc_defne",
+        "npc_murad"
+      ],
+      "shift": "koruma → açılma",
+      "role": "tanık: Zehra konuşulur",
+      "dyad": "d_defne_murad",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 46,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "yalan → hakikat",
+      "role": "kapak okunur: iç ses; Murad ve Defne tanık",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 46,
+      "mod": "solo_belge",
+      "cast": [
+        "npc_murad"
+      ],
+      "shift": "hata → belge",
+      "role": "okur: Ahit Metni 5. satır",
+      "dyad": null,
+      "obj": {},
+      "note": "Sola yatık el (Zümrüt)."
+    },
+    {
+      "p": 47,
+      "mod": "topluluk",
+      "cast": [
+        "npc_murad",
+        "npc_matteo_conti",
+        "npc_defne"
+      ],
+      "shift": "plan → çıkar çatışması",
+      "role": "katılır: Sofranın Hesabı",
+      "dyad": null,
+      "obj": {
+        "npc_murad": "planı az sözle kurmak",
+        "npc_matteo_conti": "sofranın hesabını yapmak",
+        "npc_defne": "Murad’ın gücünü korumak"
+      },
+      "note": ""
+    },
+    {
+      "p": 48,
+      "mod": "tanık",
+      "cast": [
+        "npc_karakas",
+        "npc_murad"
+      ],
+      "shift": "eski dostluk → yarım çatışma",
+      "role": "tanık; Nuri’nin gözü",
+      "dyad": "d_karakas_murad",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 50,
+      "mod": "ikili",
+      "cast": [
+        "npc_hanci_hagop"
+      ],
+      "shift": "sır → kefalet",
+      "role": "Han Kanunu; Mahmut tanık",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 51,
+      "mod": "tanık",
+      "cast": [
+        "npc_ankara_ahi",
+        "npc_boz_omer"
+      ],
+      "shift": "kural → esneme",
+      "role": "tanık; Rıfat teraziyi tutar",
+      "dyad": "d_suleyman_omer",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 53,
+      "mod": "topluluk",
+      "cast": [
+        "npc_belkis",
+        "npc_akdeniz_defne_kuzeni",
+        "npc_akdeniz_kaya_kardesi"
+      ],
+      "shift": "sır → sofra",
+      "role": "katılır: Sırrın Sofrası",
+      "dyad": null,
+      "obj": {
+        "npc_belkis": "sırrın açılma bedelini tartmak",
+        "npc_akdeniz_defne_kuzeni": "dürüst pazar için ağını sunmak",
+        "npc_akdeniz_kaya_kardesi": "misafiri korumak"
+      },
+      "note": ""
+    },
+    {
+      "p": 54,
+      "mod": "tanık",
+      "cast": [
+        "npc_eleni",
+        "npc_nusret"
+      ],
+      "shift": "savunma → itiraf",
+      "role": "tanık: Kostas’ın yatak kaydı; Gezgin tek söz söyleyebilir",
+      "dyad": "d_eleni_nusret",
+      "obj": {},
+      "note": "Kalp 90 sahnesi: Eleni ödemeyi birlikte yapmayı kabul eder."
+    },
+    {
+      "p": 55,
+      "mod": "tanık",
+      "cast": [
+        "npc_marmara_hagop_kuzeni",
+        "npc_nuri"
+      ],
+      "shift": "tarafsızlık → taraf",
+      "role": "tanık: Kirkor Nuri’nin bilgisini yumuşatır; Nuri tarafını seçer",
+      "dyad": "d_kirkor_nuri",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 56,
+      "mod": "topluluk",
+      "cast": [
+        "npc_hanci_hagop",
+        "npc_murad",
+        "npc_defne",
+        "npc_ankara_ahi",
+        "npc_karadeniz_temel",
+        "npc_belkis",
+        "npc_eleni",
+        "npc_marmara_emine",
+        "npc_karadeniz_zeynep"
+      ],
+      "shift": "yalnızlık → altı kefil",
+      "role": "katılır: koro kuralı (her Kefil 1 satır)",
+      "dyad": null,
+      "obj": {
+        "npc_hanci_hagop": "ocağı açmak",
+        "npc_murad": "çorbayı dağıtmak",
+        "npc_defne": "uyuyanların nabzını izlemek",
+        "npc_ankara_ahi": "emeğin sofrasını getirmek",
+        "npc_karadeniz_temel": "rızayı kayıkla taşımak",
+        "npc_belkis": "sırrın bir kısmını açmak",
+        "npc_eleni": "feneri yakmak",
+        "npc_marmara_emine": "kefalet kuşağını düğümlemek",
+        "npc_karadeniz_zeynep": "peçesini indirmeden önce tek cümle söylemek"
+      },
+      "note": ""
+    },
+    {
+      "p": 56,
+      "mod": "solo_mono",
+      "cast": [
+        "npc_murad"
+      ],
+      "shift": "kaçış → devir",
+      "role": "dinler: L9 ‘Artık bu kapıdan ben değil, sen geçeceksin.’ (canlı)",
+      "dyad": null,
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 57,
+      "mod": "tanık",
+      "cast": [
+        "npc_zumrut",
+        "npc_karakas"
+      ],
+      "shift": "kabul → hazırlık",
+      "role": "tanık: Muhakeme çağrısı",
+      "dyad": "d_zumrut_karakas",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 58,
+      "mod": "ikili",
+      "cast": [
+        "npc_hatice"
+      ],
+      "shift": "bekleyiş → kabul",
+      "role": "Sedef’in annesi: yardımı bedelini bilerek kabul eder; tanıklığı P60’ta",
+      "dyad": null,
+      "obj": {},
+      "note": "Hatice’nin ‘bedelini söyle’ cümlesinin karşılığı; Gezgin bedeli açıkça söyler."
+    },
+    {
+      "p": 59,
+      "mod": "tanık",
+      "cast": [
+        "npc_karakas",
+        "npc_boz_omer"
+      ],
+      "shift": "düzen → seçim",
+      "role": "arabulucu ya da tanık; flag_karakas_kazanildi",
+      "dyad": "d_karakas_omer",
+      "obj": {},
+      "note": ""
+    },
+    {
+      "p": 60,
+      "mod": "topluluk",
+      "cast": [
+        "npc_zumrut",
+        "npc_nusret",
+        "npc_rustem",
+        "npc_hacibekir",
+        "npc_rifat",
+        "npc_mahmut"
+      ],
+      "shift": "iddia → baskı",
+      "role": "katılır: itirazlar; her konuşan bir ‘cevap’",
+      "dyad": null,
+      "obj": {
+        "npc_zumrut": "kurumu savunmak",
+        "npc_nusret": "huzuru savunmak",
+        "npc_rustem": "sigortayı savunmak",
+        "npc_hacibekir": "borcu savunmak",
+        "npc_rifat": "ölçüyü savunmak",
+        "npc_mahmut": "usulü okumak"
+      },
+      "note": ""
+    },
+    {
+      "p": 61,
+      "mod": "solo_mono",
+      "cast": [
+        "npc_zumrut"
+      ],
+      "shift": "savunma → çatlak",
+      "role": "dinler: karşı monolog 1",
+      "dyad": null,
+      "obj": {},
+      "note": "Nare’den söz ederken ses yükselmez, ritim bozulur."
+    },
+    {
+      "p": 61,
+      "mod": "solo_mono",
+      "cast": [
+        "npc_murad"
+      ],
+      "shift": "kaçış → sorumluluk",
+      "role": "dinler: karşı monolog 2",
+      "dyad": null,
+      "obj": {},
+      "note": "Zümrüt’ün monoloğuna yanıt değil, aynı olayın öteki yüzü."
+    },
+    {
+      "p": 62,
+      "mod": "topluluk",
+      "cast": [
+        "npc_zumrut",
+        "npc_murad",
+        "npc_defne",
+        "npc_hanci_hagop",
+        "npc_matteo_conti"
+      ],
+      "shift": "seçim → bedel",
+      "role": "katılır: Kadim Mühür kararı",
+      "dyad": "d_murad_zumrut",
+      "obj": {
+        "npc_defne": "Zehra’nın uyanışını gözetmek",
+        "npc_hanci_hagop": "hanı Üç Gün Kanunu’na açık tutmak",
+        "npc_matteo_conti": "kefaletini sunmak"
+      },
+      "note": ""
+    },
+    {
+      "p": 62,
+      "mod": "solo_ic",
+      "cast": [
+        "player"
+      ],
+      "shift": "bilgi → eylem",
+      "role": "Kadim Mühür öncesi son nefes; dört ton aynı bedeli dört biçimde söyler",
+      "dyad": null,
+      "obj": {},
+      "note": "Seçim sonraki düğümde; iç ses seçimi yorumlamaz, hazırlar."
+    },
+    {
+      "p": 63,
+      "mod": "koro",
+      "cast": [
+        "npc_hanci_hagop",
+        "npc_defne",
+        "npc_murad",
+        "npc_ankara_selma",
+        "npc_ege_zeytin"
+      ],
+      "shift": "son → yeni denge",
+      "role": "epilog; koro: anonim kalabalık satırları",
+      "dyad": "d_hagop_murad",
+      "obj": {},
+      "note": "Hagop–Murad: ‘Çay soğudu’ geri çağrısı; Murad bu kez cümleyi bitirir."
+    }
+  ]
+}

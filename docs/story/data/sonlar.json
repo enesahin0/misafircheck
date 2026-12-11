@@ -1,0 +1,57 @@
+[
+  {
+    "id": "A",
+    "name": "Altı Ahit — Özgür Loncalar",
+    "trait": "merhamet",
+    "canon": "Merhamet +%15 zanaat hızı, +10★ (kanon [P])",
+    "idea": "Yetki altı Kefil’e dağılır; her bölge kendi sınırlı süreli ahidini kurar; süresiz ahit yasaklanır; Konsey bir danışma kurulu olur.",
+    "strong": "≥4 oy bayrağı + Ahi icazeti",
+    "weak": "Reformlar bir on yılda aşınır; Rüstem’in sigortası kara borsada sürer.",
+    "sleepers": "Bir mevsimde kademeli uyanış",
+    "cost": "Altı bölge her yıl bir Kefil Sofrası düzenler (ritüel yük)"
+  },
+  {
+    "id": "B",
+    "name": "Altın Kervan İmparatorluğu",
+    "trait": "kurnazlik",
+    "canon": "Kurnazlık +%15 pazar kârı, +10★ (kanon [P])",
+    "idea": "Konsey makinesini devralırsın; gönüllü ve ücretli kefil rotasyonu kurulur; refah ve düzen gelir, örtük bedel sürer.",
+    "strong": "Kurnazlık ≥60 ve (Zümrüt ortaklığı ya da ≤3 oy)",
+    "weak": "Makine seni yutar: Rüstem’in sigortası senin adına satılır.",
+    "sleepers": "Ahit sahipleri uyanır; Zehra yönetilen uykuda kalır",
+    "cost": "Her mevsim bir kefil rotasyonu seçersin"
+  },
+  {
+    "id": "C",
+    "name": "Kadim Muhafız — Uyuyan Bekçi",
+    "trait": "yigitlik",
+    "canon": "Yiğitlik/Hikmet: Savaş +10, Horasan Karaçelik Miğferi, +10★ (kanon [P])",
+    "idea": "Bütün bedeli sen alırsın: ahdin kefili olursun ve her Zemheri’de uyursun; diğerleri hemen uyanır.",
+    "strong": "Yiğitlik ya da Hikmet ≥60 (her zaman seçilebilir); C2 için Murad affı",
+    "weak": "Tek kişilik bedel: kış uykusu mekaniği (öneri)",
+    "sleepers": "Hepsi hemen uyanır",
+    "cost": "Her kış 7 simüle gün uyku (yalnız hafif mekanik: öneri)"
+  },
+  {
+    "id": "C2",
+    "name": "Murad’ın Fedası (C alt sonu)",
+    "trait": "merhamet",
+    "canon": "C ile aynı kanon bonusu",
+    "idea": "Murad affedildiyse bedelin yarısını o üstlenir; yıllık uyku nöbeti ikiye bölünür.",
+    "strong": "flag_murad_affet",
+    "weak": "—",
+    "sleepers": "Hepsi hemen uyanır",
+    "cost": "Kış uykusu yarıya iner"
+  },
+  {
+    "id": "D",
+    "name": "Üç Gün Kanunu — Açık Yol (gizli)",
+    "trait": "hikmet",
+    "canon": "Kanonda yok [Ö]: Hızır’ın Kıymığı Tılsımı + han bonusu",
+    "idea": "Mühür kırılmaz ve tutulmaz: han misafirperverliğine dağılır; garanti biter, güven yeniden risk olur.",
+    "strong": "6 oy + Hızır izi ≥3 + Kerem affı + Murad affı + Karakaş kazanıldı",
+    "weak": "—",
+    "sleepers": "Bir yılda yavaş uyanış; kimse zorlanmaz",
+    "cost": "Bedel tek kişide değil, tüm yolcularda: ‘herkes biraz’"
+  }
+]

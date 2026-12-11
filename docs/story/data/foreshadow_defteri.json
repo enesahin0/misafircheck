@@ -1,0 +1,583 @@
+[
+  {
+    "id": "fs_hizir_han",
+    "plantedAt": 1,
+    "payoffAt": [
+      56,
+      62,
+      63
+    ],
+    "meaning": "Yeşil hırkalı yolcuya börek → Hızır izi 1 → D sonu"
+  },
+  {
+    "id": "fs_kapak_cizik",
+    "plantedAt": 1,
+    "payoffAt": [
+      40,
+      46
+    ],
+    "meaning": "Kapak çiziği → P46’da kekik buharıyla okunan yazı"
+  },
+  {
+    "id": "fs_kimseye_guvenme",
+    "plantedAt": 1,
+    "payoffAt": [
+      46,
+      62
+    ],
+    "meaning": "‘Kimseye güvenme’ notunun ilk yarısı → P46’da ‘bedelini bilmeden’"
+  },
+  {
+    "id": "fs_pusula_doner",
+    "plantedAt": 1,
+    "payoffAt": [
+      40
+    ],
+    "meaning": "Pusula iğnesi dönüyor → P40’ta gövde ve Kapı Yolu"
+  },
+  {
+    "id": "fs_ruhsat_mumu",
+    "plantedAt": 1,
+    "payoffAt": [
+      24
+    ],
+    "meaning": "Kırmızı balmumu → Kızıl Mühür Konseyi"
+  },
+  {
+    "id": "fs_hagop_ak_damga",
+    "plantedAt": 2,
+    "payoffAt": [
+      36
+    ],
+    "meaning": "Hagop’un avucundaki izler → P36 F2 sahtecilik sınavı"
+  },
+  {
+    "id": "fs_ruhsat_damgasi",
+    "plantedAt": 2,
+    "payoffAt": [
+      7
+    ],
+    "meaning": "Ruhsat damgası = ilk ak damga"
+  },
+  {
+    "id": "fs_defne_sir",
+    "plantedAt": 3,
+    "payoffAt": [
+      31,
+      45
+    ],
+    "meaning": "Defne’nin kaçamak bakışı → P45 itirafı"
+  },
+  {
+    "id": "fs_sifaiye_murekkebi",
+    "plantedAt": 3,
+    "payoffAt": [
+      45
+    ],
+    "meaning": "Şifaiye mürekkebi → Murad’ın mektupları"
+  },
+  {
+    "id": "fs_dursun_taklit",
+    "plantedAt": 4,
+    "payoffAt": [
+      42
+    ],
+    "meaning": "Dursun’un taklit dersi → P42 sahte parça"
+  },
+  {
+    "id": "fs_kurt_koku",
+    "plantedAt": 5,
+    "payoffAt": [
+      14
+    ],
+    "meaning": "Kurtlar kekik kokusunu tanır → Murad ağı"
+  },
+  {
+    "id": "fs_pence_izi",
+    "plantedAt": 5,
+    "payoffAt": [
+      14,
+      51
+    ],
+    "meaning": "Ağaç gövdesinde pençe izi → Kurtların işareti (P14)"
+  },
+  {
+    "id": "fs_ak_damga",
+    "plantedAt": 6,
+    "payoffAt": [
+      32
+    ],
+    "meaning": "Soluk beyaz avuç izi → P32 Büyük Koğuş"
+  },
+  {
+    "id": "fs_altin_kervan_adi",
+    "plantedAt": 6,
+    "payoffAt": [
+      44
+    ],
+    "meaning": "‘Altın Kervan’ adı → P44 Murad’ın geçmişi"
+  },
+  {
+    "id": "fs_kapi_tasi",
+    "plantedAt": 6,
+    "payoffAt": [
+      50
+    ],
+    "meaning": "Sultan Hanı Kapı Taşı → P50 Han Kanunu"
+  },
+  {
+    "id": "fs_hagop_el",
+    "plantedAt": 7,
+    "payoffAt": [
+      36
+    ],
+    "meaning": "Hagop’un han defterindeki kuyruksuz ‘ğ’ → P36 F2’nin sahteliği"
+  },
+  {
+    "id": "fs_ilk_soz",
+    "plantedAt": 7,
+    "payoffAt": [
+      50,
+      56,
+      63
+    ],
+    "meaning": "M1 İlk Söz → P50, P63 M3"
+  },
+  {
+    "id": "fs_kefilsiz_ilan",
+    "plantedAt": 8,
+    "payoffAt": [
+      14,
+      51
+    ],
+    "meaning": "Kefilsiz ilanları → P14 R2"
+  },
+  {
+    "id": "fs_kerem_not",
+    "plantedAt": 8,
+    "payoffAt": [
+      41
+    ],
+    "meaning": "Kerem’in yol notları → P41 Gölge’nin kanıtı"
+  },
+  {
+    "id": "fs_defne_tonik",
+    "plantedAt": 9,
+    "payoffAt": [
+      20,
+      31,
+      32,
+      45
+    ],
+    "meaning": "Tonik sandıkları → P32 Murad’ın ağı"
+  },
+  {
+    "id": "fs_kerem_kagit",
+    "plantedAt": 10,
+    "payoffAt": [
+      28,
+      29,
+      41
+    ],
+    "meaning": "Üç hilal filigranı → P29, P41"
+  },
+  {
+    "id": "fs_selma_baba",
+    "plantedAt": 11,
+    "payoffAt": [
+      32,
+      63
+    ],
+    "meaning": "Selma’nın babası uyuyor → P32 R6, P63 uyanış"
+  },
+  {
+    "id": "fs_yatak_bedeli",
+    "plantedAt": 11,
+    "payoffAt": [
+      18,
+      32
+    ],
+    "meaning": "Yatak bedeli makbuzu → P32 uyku ekonomisi"
+  },
+  {
+    "id": "fs_dilek",
+    "plantedAt": 12,
+    "payoffAt": [
+      63
+    ],
+    "meaning": "Hıdırellez dilek bezi → P63"
+  },
+  {
+    "id": "fs_aksaray_tunel",
+    "plantedAt": 13,
+    "payoffAt": [
+      43
+    ],
+    "meaning": "Aksaray tüneli → P43 Göreme’ye giriş"
+  },
+  {
+    "id": "fs_ahi_kefalet",
+    "plantedAt": 14,
+    "payoffAt": [
+      51
+    ],
+    "meaning": "Süleyman’ın kefalet töreni → P51 Ahi Terazisi"
+  },
+  {
+    "id": "fs_bekir_borc",
+    "plantedAt": 15,
+    "payoffAt": [
+      52
+    ],
+    "meaning": "Bekir’in borç sözleşmesi → P21 defter"
+  },
+  {
+    "id": "fs_kadirga_arma",
+    "plantedAt": 15,
+    "payoffAt": [
+      19
+    ],
+    "meaning": "Kadırga arması → P19 Murad’ın ağı"
+  },
+  {
+    "id": "fs_zeynep_mum",
+    "plantedAt": 16,
+    "payoffAt": [
+      20
+    ],
+    "meaning": "Mektubun mum kokusu → P20 Zeynep"
+  },
+  {
+    "id": "fs_hizir_yayla",
+    "plantedAt": 17,
+    "payoffAt": [
+      56
+    ],
+    "meaning": "Hızır izi 2 → D sonu"
+  },
+  {
+    "id": "fs_kerem_hep_once",
+    "plantedAt": 17,
+    "payoffAt": [
+      41
+    ],
+    "meaning": "Kerem hep önce varır → P41"
+  },
+  {
+    "id": "fs_defter_sandiklari",
+    "plantedAt": 20,
+    "payoffAt": [
+      27
+    ],
+    "meaning": "Sandıklar Gülek’e taşındı → P27"
+  },
+  {
+    "id": "fs_bekir_defteri",
+    "plantedAt": 21,
+    "payoffAt": [
+      52,
+      60
+    ],
+    "meaning": "Defter → P52, P60"
+  },
+  {
+    "id": "fs_baharat_kodu",
+    "plantedAt": 22,
+    "payoffAt": [
+      47
+    ],
+    "meaning": "Baharat işaret dili → P47, P56"
+  },
+  {
+    "id": "fs_ucdamga_afis",
+    "plantedAt": 22,
+    "payoffAt": [
+      24
+    ],
+    "meaning": "Sigorta afişleri → P24 Kızıl Mühür"
+  },
+  {
+    "id": "fs_ali_misafir",
+    "plantedAt": 23,
+    "payoffAt": [
+      53
+    ],
+    "meaning": "Ali’nin misafirliği → P53"
+  },
+  {
+    "id": "fs_sahmaran_izi",
+    "plantedAt": 23,
+    "payoffAt": [
+      25
+    ],
+    "meaning": "Kayada Şahmaran izi → P25 Belkıs"
+  },
+  {
+    "id": "fs_uc_gun",
+    "plantedAt": 23,
+    "payoffAt": [
+      48,
+      50,
+      63
+    ],
+    "meaning": "Üç gün kanunu → P50, P63 M3"
+  },
+  {
+    "id": "fs_gulek_mahzen",
+    "plantedAt": 24,
+    "payoffAt": [
+      27
+    ],
+    "meaning": "Gülek mahzeni → P27 defterler"
+  },
+  {
+    "id": "fs_rustem_sigorta",
+    "plantedAt": 24,
+    "payoffAt": [
+      53,
+      60
+    ],
+    "meaning": "Üç Damga Sigortası → P60 iddia"
+  },
+  {
+    "id": "fs_belkis_sir",
+    "plantedAt": 25,
+    "payoffAt": [
+      53
+    ],
+    "meaning": "Belkıs’ın sır tarifi → P53"
+  },
+  {
+    "id": "fs_murad_corba",
+    "plantedAt": 26,
+    "payoffAt": [
+      47,
+      56
+    ],
+    "meaning": "Murad’ın çorbası → P26, P56"
+  },
+  {
+    "id": "fs_defter_kopya",
+    "plantedAt": 27,
+    "payoffAt": [
+      60
+    ],
+    "meaning": "Defter kopyası → P60 delil"
+  },
+  {
+    "id": "fs_f1_kagit",
+    "plantedAt": 28,
+    "payoffAt": [
+      29
+    ],
+    "meaning": "F1’in kâğıdı → P29"
+  },
+  {
+    "id": "fs_matteo_itiraf",
+    "plantedAt": 29,
+    "payoffAt": [
+      37
+    ],
+    "meaning": "Matteo’nun itirafı → P37 kefil"
+  },
+  {
+    "id": "fs_kostas",
+    "plantedAt": 30,
+    "payoffAt": [
+      32,
+      54,
+      63
+    ],
+    "meaning": "Kostas Efes’te uyuyor → P32, P63"
+  },
+  {
+    "id": "fs_yorgo_golge_liman",
+    "plantedAt": 30,
+    "payoffAt": [
+      35
+    ],
+    "meaning": "Yorgo’nun gölge limanları → P35 D09"
+  },
+  {
+    "id": "fs_hasan_uyku",
+    "plantedAt": 31,
+    "payoffAt": [
+      32,
+      54,
+      63
+    ],
+    "meaning": "Hasan’ın uykusu → P32, P63"
+  },
+  {
+    "id": "fs_nusret_vicdan",
+    "plantedAt": 32,
+    "payoffAt": [
+      54,
+      61
+    ],
+    "meaning": "Nusret’in vicdanı → P54, P61"
+  },
+  {
+    "id": "fs_uyanis_riski",
+    "plantedAt": 32,
+    "payoffAt": [
+      54,
+      56,
+      61
+    ],
+    "meaning": "Uyandırma riski → P56, P62"
+  },
+  {
+    "id": "fs_vakit",
+    "plantedAt": 33,
+    "payoffAt": [
+      54
+    ],
+    "meaning": "Vakit parçası → P54"
+  },
+  {
+    "id": "fs_hizir_efes",
+    "plantedAt": 34,
+    "payoffAt": [
+      56
+    ],
+    "meaning": "Hızır izi 3"
+  },
+  {
+    "id": "fs_m2_orte",
+    "plantedAt": 34,
+    "payoffAt": [
+      61
+    ],
+    "meaning": "M2 örtü hikâyesi → P61 çürütülür"
+  },
+  {
+    "id": "fs_galata_karar",
+    "plantedAt": 35,
+    "payoffAt": [
+      60
+    ],
+    "meaning": "D09 → P60 echo"
+  },
+  {
+    "id": "fs_makbuz",
+    "plantedAt": 36,
+    "payoffAt": [
+      41
+    ],
+    "meaning": "Yatak makbuzu → P41"
+  },
+  {
+    "id": "fs_nuri_iki_yuz",
+    "plantedAt": 36,
+    "payoffAt": [
+      55,
+      59,
+      61
+    ],
+    "meaning": "Nuri’nin iki yüzü → P55, P59, P61"
+  },
+  {
+    "id": "fs_matteo_kefil_ak_damga",
+    "plantedAt": 37,
+    "payoffAt": [
+      55,
+      57
+    ],
+    "meaning": "Matteo kefili ak damga → P42 ateşkes"
+  },
+  {
+    "id": "fs_alkarisi_isim",
+    "plantedAt": 38,
+    "payoffAt": [
+      55,
+      61
+    ],
+    "meaning": "Alkarısı’nın adı → P55, P61"
+  },
+  {
+    "id": "fs_taze_murekkep",
+    "plantedAt": 38,
+    "payoffAt": [
+      41
+    ],
+    "meaning": "Taze mürekkep → P41"
+  },
+  {
+    "id": "fs_nare",
+    "plantedAt": 39,
+    "payoffAt": [
+      46,
+      61
+    ],
+    "meaning": "Nare’nin adı → P46, P61, P63"
+  },
+  {
+    "id": "fs_zumrut_cay",
+    "plantedAt": 39,
+    "payoffAt": [
+      46,
+      61
+    ],
+    "meaning": "Zümrüt’ün çayı → P46, P61"
+  },
+  {
+    "id": "fs_kapi_yolu",
+    "plantedAt": 40,
+    "payoffAt": [
+      43
+    ],
+    "meaning": "Kapı Yolu → P43"
+  },
+  {
+    "id": "fs_mezat_alarm",
+    "plantedAt": 40,
+    "payoffAt": [
+      42
+    ],
+    "meaning": "Mezat alarmı → P42"
+  },
+  {
+    "id": "fs_ateskes_kefil",
+    "plantedAt": 42,
+    "payoffAt": [
+      48,
+      57,
+      59
+    ],
+    "meaning": "Ateşkes kefaleti → P48, P57, P59"
+  },
+  {
+    "id": "fs_tas_bekci",
+    "plantedAt": 43,
+    "payoffAt": [
+      56
+    ],
+    "meaning": "Taş Bekçi → Murad’ın son kilidi"
+  },
+  {
+    "id": "fs_ucu_acik",
+    "plantedAt": 46,
+    "payoffAt": [
+      49,
+      62
+    ],
+    "meaning": "‘Ucu açık’ → P49, P62"
+  },
+  {
+    "id": "fs_sofra_butcesi",
+    "plantedAt": 47,
+    "payoffAt": [
+      56
+    ],
+    "meaning": "Sofra bütçesi → P56"
+  },
+  {
+    "id": "fs_karakas_bakis",
+    "plantedAt": 48,
+    "payoffAt": [
+      59
+    ],
+    "meaning": "Karakaş’ın bakışı → P59"
+  }
+]

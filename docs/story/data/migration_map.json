@@ -1,0 +1,66 @@
+[
+  {
+    "oldStepId": "st_1_hagop_zarf",
+    "newPerdeId": "sp_02_muhurlu_zarf"
+  },
+  {
+    "oldStepId": "st_2_gokcepinar_iz",
+    "newPerdeId": "sp_03_kekik_murekkep"
+  },
+  {
+    "oldStepId": "st_3_bozkir_pusu",
+    "newPerdeId": "sp_05_demir_sandik"
+  },
+  {
+    "oldStepId": "st_4_divrigi_ferman",
+    "newPerdeId": "sp_07_ilk_soz"
+  },
+  {
+    "oldStepId": "st_5_ankara_mehmet",
+    "newPerdeId": "sp_09_borc_defteri"
+  },
+  {
+    "oldStepId": "st_6_bozkir_erzak",
+    "newPerdeId": "sp_11_kopru_kerestesi"
+  },
+  {
+    "oldStepId": "st_7_bozkir_karar",
+    "newPerdeId": "sp_14_bozkir_gecidi"
+  },
+  {
+    "oldStepId": "st_8_samsun_temel",
+    "newPerdeId": "sp_15_samsun_sis"
+  },
+  {
+    "oldStepId": "st_9_samsun_defter",
+    "newPerdeId": "sp_20_seyir_defteri"
+  },
+  {
+    "oldStepId": "st_10_mersin_selin",
+    "newPerdeId": "sp_22_kokunun_haritasi"
+  },
+  {
+    "oldStepId": "st_11_mersin_ihanet",
+    "newPerdeId": "sp_25_sahmaranin_gozcusu"
+  },
+  {
+    "oldStepId": "st_12_ege_eleni",
+    "newPerdeId": "sp_29_kiyi_fenerinin_sirri"
+  },
+  {
+    "oldStepId": "st_13_ege_liman",
+    "newPerdeId": "sp_30_donanma_tedariki"
+  },
+  {
+    "oldStepId": "st_14_ege_ittifak",
+    "newPerdeId": "sp_35_deniz_ittifaki"
+  },
+  {
+    "oldStepId": "st_15_istanbul_galata",
+    "newPerdeId": "sp_38_bedesten_mahzeni"
+  },
+  {
+    "oldStepId": "st_16_istanbul_final",
+    "newPerdeId": "sp_62_kadim_muhur"
+  }
+]

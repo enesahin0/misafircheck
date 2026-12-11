@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rec_kapi_anahtari_demir",
+    "nameKey": "rec.kapi_anahtari_demir.name",
+    "skill": "smithing",
+    "requiredLevel": 8,
+    "baseDurationSec": 6.0,
+    "xpReward": 60,
+    "inputs": [
+      {
+        "itemId": "item_demir_kulce",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_kapi_anahtari_demir",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_kapi_kilimi",
+    "nameKey": "rec.kapi_kilimi.name",
+    "skill": "tailoring",
+    "requiredLevel": 15,
+    "baseDurationSec": 9.0,
+    "xpReward": 120,
+    "inputs": [
+      {
+        "itemId": "item_buyuk_heybe",
+        "qty": 1
+      },
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 4
+      },
+      {
+        "itemId": "item_ay_cicegi",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_kapi_kilimi",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_tunc_kulce",
+    "nameKey": "rec.tunc_kulce.name",
+    "skill": "smithing",
+    "requiredLevel": 10,
+    "baseDurationSec": 5.0,
+    "xpReward": 40,
+    "inputs": [
+      {
+        "itemId": "item_tunc_cevheri",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_tunc_kulce",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_sahte_parca",
+    "nameKey": "rec.sahte_parca.name",
+    "skill": "smithing",
+    "requiredLevel": 18,
+    "baseDurationSec": 7.5,
+    "xpReward": 110,
+    "inputs": [
+      {
+        "itemId": "item_demir_kulce",
+        "qty": 2
+      },
+      {
+        "itemId": "item_oltu_tasi",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_sahte_parca",
+    "outputQty": 1
+  }
+]

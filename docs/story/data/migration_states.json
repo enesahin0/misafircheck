@@ -1,0 +1,1084 @@
+[
+  {
+    "canonIndex": 0,
+    "lastDoneCanonStep": null,
+    "completedThroughNo": 0,
+    "completedCount": 0,
+    "activePerdeId": "sp_01_pusula_dondu",
+    "activePerdeNo": 1,
+    "autoSetFlags": [],
+    "autoHizirFlags": [],
+    "grantItems": [],
+    "autoClueCount": 0,
+    "autoClues": [],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 1,
+    "lastDoneCanonStep": "st_1_hagop_zarf",
+    "completedThroughNo": 2,
+    "completedCount": 2,
+    "activePerdeId": "sp_03_kekik_murekkep",
+    "activePerdeNo": 3,
+    "autoSetFlags": [],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi"
+    ],
+    "autoClueCount": 5,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 2,
+    "lastDoneCanonStep": "st_2_gokcepinar_iz",
+    "completedThroughNo": 3,
+    "completedCount": 3,
+    "activePerdeId": "sp_04_anahtari_kendin_dov",
+    "activePerdeNo": 4,
+    "autoSetFlags": [],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi"
+    ],
+    "autoClueCount": 7,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 3,
+    "lastDoneCanonStep": "st_3_bozkir_pusu",
+    "completedThroughNo": 5,
+    "completedCount": 5,
+    "activePerdeId": "sp_06_kapi_tasi",
+    "activePerdeNo": 6,
+    "autoSetFlags": [],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz"
+    ],
+    "autoClueCount": 8,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 4,
+    "lastDoneCanonStep": "st_4_divrigi_ferman",
+    "completedThroughNo": 7,
+    "completedCount": 7,
+    "activePerdeId": "sp_08_ankara_kalesi",
+    "activePerdeNo": 8,
+    "autoSetFlags": [
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz"
+    ],
+    "autoClueCount": 11,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 5,
+    "lastDoneCanonStep": "st_5_ankara_mehmet",
+    "completedThroughNo": 9,
+    "completedCount": 9,
+    "activePerdeId": "sp_10_kizil_olcu",
+    "activePerdeNo": 10,
+    "autoSetFlags": [
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz"
+    ],
+    "autoClueCount": 14,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 6,
+    "lastDoneCanonStep": "st_6_bozkir_erzak",
+    "completedThroughNo": 11,
+    "completedCount": 11,
+    "activePerdeId": "sp_12_hidirellez",
+    "activePerdeNo": 12,
+    "autoSetFlags": [
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz"
+    ],
+    "autoClueCount": 17,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba"
+    ],
+    "canonDecisionsDone": []
+  },
+  {
+    "canonIndex": 7,
+    "lastDoneCanonStep": "st_7_bozkir_karar",
+    "completedThroughNo": 14,
+    "completedCount": 14,
+    "activePerdeId": "sp_15_samsun_sis",
+    "activePerdeNo": 15,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek"
+    ],
+    "autoClueCount": 20,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 8,
+    "lastDoneCanonStep": "st_8_samsun_temel",
+    "completedThroughNo": 15,
+    "completedCount": 15,
+    "activePerdeId": "sp_16_yayla_sifasi",
+    "activePerdeNo": 16,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek"
+    ],
+    "autoClueCount": 21,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 9,
+    "lastDoneCanonStep": "st_9_samsun_defter",
+    "completedThroughNo": 20,
+    "completedCount": 20,
+    "activePerdeId": "sp_21_pruva_kutusu",
+    "activePerdeNo": 21,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek"
+    ],
+    "autoClueCount": 27,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 10,
+    "lastDoneCanonStep": "st_10_mersin_selin",
+    "completedThroughNo": 22,
+    "completedCount": 22,
+    "activePerdeId": "sp_23_toroslarda_uc_gun",
+    "activePerdeNo": 23,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_samsun",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza"
+    ],
+    "autoClueCount": 28,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 11,
+    "lastDoneCanonStep": "st_11_mersin_ihanet",
+    "completedThroughNo": 25,
+    "completedCount": 25,
+    "activePerdeId": "sp_26_baharat_sifresi",
+    "activePerdeNo": 26,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_samsun",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza"
+    ],
+    "autoClueCount": 31,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 12,
+    "lastDoneCanonStep": "st_12_ege_eleni",
+    "completedThroughNo": 29,
+    "completedCount": 29,
+    "activePerdeId": "sp_30_donanma_tedariki",
+    "activePerdeNo": 30,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_mersin",
+      "flag_kefalet_samsun",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza",
+      "item_parca_sir"
+    ],
+    "autoClueCount": 37,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta",
+      "clue_murad_corba",
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri",
+      "clue_f1_mektup",
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 13,
+    "lastDoneCanonStep": "st_13_ege_liman",
+    "completedThroughNo": 30,
+    "completedCount": 30,
+    "activePerdeId": "sp_31_zeytin_sofrasi",
+    "activePerdeNo": 31,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_mersin",
+      "flag_kefalet_samsun",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza",
+      "item_parca_sir"
+    ],
+    "autoClueCount": 38,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta",
+      "clue_murad_corba",
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri",
+      "clue_f1_mektup",
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b",
+      "clue_kostas_uyku"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 14,
+    "lastDoneCanonStep": "st_14_ege_ittifak",
+    "completedThroughNo": 35,
+    "completedCount": 35,
+    "activePerdeId": "sp_36_galataya_inis",
+    "activePerdeNo": 36,
+    "autoSetFlags": [
+      "flag_kefalet_ankara",
+      "flag_kefalet_aydin",
+      "flag_kefalet_mersin",
+      "flag_kefalet_samsun",
+      "flag_kefalet_sivas"
+    ],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza",
+      "item_parca_sir",
+      "item_parca_vakit"
+    ],
+    "autoClueCount": 45,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta",
+      "clue_murad_corba",
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri",
+      "clue_f1_mektup",
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b",
+      "clue_kostas_uyku",
+      "clue_tonik_kekik_muhur",
+      "clue_hasan_uyku",
+      "clue_buyuk_kogus",
+      "clue_ak_damga_hepsi",
+      "clue_nusret_ziyaret",
+      "clue_vakit_halka",
+      "clue_m2_orte"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      },
+      {
+        "decision": "act2_galata_loncasi",
+        "options": [
+          {
+            "canonOpt": "opt_act2_ahi",
+            "flag": "flag_galata_ahi_denizci"
+          },
+          {
+            "canonOpt": "opt_act2_venice",
+            "flag": "flag_galata_venedik"
+          },
+          {
+            "canonOpt": "opt_act2_scholar",
+            "flag": "flag_galata_baris"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 15,
+    "lastDoneCanonStep": "st_15_istanbul_galata",
+    "completedThroughNo": 38,
+    "completedCount": 38,
+    "activePerdeId": "sp_39_zumrutun_cayi",
+    "activePerdeNo": 39,
+    "autoSetFlags": [],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza",
+      "item_parca_sir",
+      "item_parca_vakit",
+      "item_parca_kefalet",
+      "item_bedesten_anahtari"
+    ],
+    "autoClueCount": 50,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta",
+      "clue_murad_corba",
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri",
+      "clue_f1_mektup",
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b",
+      "clue_kostas_uyku",
+      "clue_tonik_kekik_muhur",
+      "clue_hasan_uyku",
+      "clue_buyuk_kogus",
+      "clue_ak_damga_hepsi",
+      "clue_nusret_ziyaret",
+      "clue_vakit_halka",
+      "clue_m2_orte",
+      "clue_f2_kuyruksuz_g",
+      "clue_yatak_makbuzu",
+      "clue_zumrut_alt_kat",
+      "clue_zorlu_riza_ruhu",
+      "clue_taze_murekkep"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      },
+      {
+        "decision": "act2_galata_loncasi",
+        "options": [
+          {
+            "canonOpt": "opt_act2_ahi",
+            "flag": "flag_galata_ahi_denizci"
+          },
+          {
+            "canonOpt": "opt_act2_venice",
+            "flag": "flag_galata_venedik"
+          },
+          {
+            "canonOpt": "opt_act2_scholar",
+            "flag": "flag_galata_baris"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "canonIndex": 16,
+    "lastDoneCanonStep": "st_16_istanbul_final",
+    "completedThroughNo": 62,
+    "completedCount": 62,
+    "activePerdeId": "sp_63_uc_gun_epilog",
+    "activePerdeNo": 63,
+    "autoSetFlags": [],
+    "autoHizirFlags": [
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3",
+      "flag_hizir_4"
+    ],
+    "grantItems": [
+      "item_pusula_kapagi",
+      "item_parca_soz",
+      "item_parca_emek",
+      "item_parca_riza",
+      "item_parca_sir",
+      "item_parca_vakit",
+      "item_parca_kefalet",
+      "item_bedesten_anahtari",
+      "item_pusula_govdesi",
+      "item_kefil_pusulasi"
+    ],
+    "autoClueCount": 61,
+    "autoClues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik",
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak",
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a",
+      "clue_kurt_koku",
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu",
+      "clue_kapak_halka",
+      "clue_kefilsiz_ilan",
+      "clue_borc_defteri",
+      "clue_defne_tonik",
+      "clue_kizil_olcu",
+      "clue_kerem_kagit",
+      "clue_selma_baba",
+      "clue_kurt_izi",
+      "clue_aksaray_tunel",
+      "clue_kurt_izi",
+      "clue_murad_arma",
+      "clue_kemence_mum",
+      "clue_kerem_hep_once",
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik",
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme",
+      "clue_baharat_isaretleri",
+      "clue_kara_kis_ali",
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta",
+      "clue_murad_corba",
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri",
+      "clue_f1_mektup",
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b",
+      "clue_kostas_uyku",
+      "clue_tonik_kekik_muhur",
+      "clue_hasan_uyku",
+      "clue_buyuk_kogus",
+      "clue_ak_damga_hepsi",
+      "clue_nusret_ziyaret",
+      "clue_vakit_halka",
+      "clue_m2_orte",
+      "clue_f2_kuyruksuz_g",
+      "clue_yatak_makbuzu",
+      "clue_zumrut_alt_kat",
+      "clue_zorlu_riza_ruhu",
+      "clue_taze_murekkep",
+      "clue_nare_adi",
+      "clue_golge_birlesik",
+      "clue_murad_hayatta",
+      "clue_murad_zehra",
+      "clue_murad_alarm",
+      "clue_defne_itiraf",
+      "clue_ahit_metni",
+      "clue_ucu_acik",
+      "clue_nare_zumrut",
+      "clue_sofra_sarti",
+      "clue_kefil_pusulasi"
+    ],
+    "canonDecisionsDone": [
+      {
+        "decision": "act1_bozkir_gecidi",
+        "options": [
+          {
+            "canonOpt": "opt_act1_bridge",
+            "flag": "flag_gecit_kopru"
+          },
+          {
+            "canonOpt": "opt_act1_bandit_deal",
+            "flag": "flag_gecit_anlasma"
+          },
+          {
+            "canonOpt": "opt_act1_sword",
+            "flag": "flag_gecit_kilic"
+          }
+        ]
+      },
+      {
+        "decision": "act2_galata_loncasi",
+        "options": [
+          {
+            "canonOpt": "opt_act2_ahi",
+            "flag": "flag_galata_ahi_denizci"
+          },
+          {
+            "canonOpt": "opt_act2_venice",
+            "flag": "flag_galata_venedik"
+          },
+          {
+            "canonOpt": "opt_act2_scholar",
+            "flag": "flag_galata_baris"
+          }
+        ]
+      },
+      {
+        "decision": "act3_kadim_muhur",
+        "options": [
+          {
+            "canonOpt": "opt_act3_seal",
+            "flag": "flag_son_a"
+          },
+          {
+            "canonOpt": "opt_act3_empire",
+            "flag": "flag_son_b"
+          },
+          {
+            "canonOpt": "opt_act3_awaken",
+            "flag": "flag_son_c"
+          }
+        ]
+      }
+    ]
+  }
+]

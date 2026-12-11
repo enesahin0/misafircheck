@@ -1,0 +1,854 @@
+[
+  {
+    "id": "sq_oltu_muhur",
+    "tip": "K",
+    "title": "Çatlak Oltu Taşındaki Yazıt",
+    "giver": "npc_defne",
+    "region": "sivas",
+    "avail": 3,
+    "main": [
+      3,
+      6
+    ],
+    "sum": "1 Oltu Taşı → Defne yazıtı buharla çözer: tek kelime ‘RIZA’ (Mühür Kanunu 1’in ilk ipucu). Kod: 240 akçe, ahilik 70 XP, Hikmet+10, item_talisman_nazar.",
+    "req": "item_oltu_tasi×1",
+    "reward": "240 akçe · Nazar Tılsımı · +10 Hikmet",
+    "sets": [],
+    "reads": [],
+    "legacy": true,
+    "note": "[P] kodda 240 akçe + item_talisman_nazar; hikâye bağı [Ö]: yazıt Kapı III’ün kilidini önceden haber verir."
+  },
+  {
+    "id": "sq_kervan_tekeri",
+    "tip": "K",
+    "title": "Kırık Kervan Tekerleği",
+    "giver": "npc_hanci_hagop",
+    "region": "sivas",
+    "avail": 2,
+    "main": [
+      2,
+      6
+    ],
+    "sum": "3 çam odunu → genç tüccarın tekerleği onarılır; tüccar Matteo’nun adamı çıkar ve Hagop’u Matteo’yla ilk kez ‘aynı kâğıt’ üstünde anar.",
+    "req": "item_cam_odunu×3",
+    "reward": "190 akçe · Hızlı İksir · +10 Merhamet",
+    "sets": [],
+    "reads": [],
+    "legacy": true,
+    "note": "[P] 190 akçe + item_pot_hiz; ‘genç tüccar’ bağı [Ö]."
+  },
+  {
+    "id": "sq_gece_sifasi",
+    "tip": "K",
+    "title": "Bozkır Şifa Kürü",
+    "giver": "npc_ankara_selma",
+    "region": "ic_anadolu",
+    "avail": 8,
+    "main": [
+      11,
+      32,
+      58
+    ],
+    "sum": "3 dağ kekiği → Selma’nın kürü; babası uykuda olduğu gerçeği Perde 11’de açılır, kür onu uyandırmaz ama bedeni korur. Muhakeme tanığı.",
+    "req": "item_dag_kekigi×3",
+    "reward": "210 akçe · Şifa İksiri · +8 Hikmet",
+    "sets": [
+      "flag_selma_tanik"
+    ],
+    "reads": [],
+    "legacy": true,
+    "note": "[P] 210 akçe + item_pot_sifa; uyku bağı [Ö]."
+  },
+  {
+    "id": "sq_ilan_demir",
+    "tip": "K",
+    "title": "Karadeniz Tersane Çivisi",
+    "giver": "npc_karadeniz_zeynep",
+    "region": "karadeniz",
+    "avail": 15,
+    "main": [
+      16,
+      18
+    ],
+    "sum": "5 demir cevheri → tersane çivisi; ilan tahtasındaki kefilsiz ilanlarının yerine ‘tersane işçi alımı’ ilanı asılır; Zeynep’in veda notu.",
+    "req": "item_demir_cevheri×5",
+    "reward": "280 akçe · Tunç Zırh · +8 Kurnazlık",
+    "sets": [],
+    "reads": [],
+    "legacy": true,
+    "note": "[P] 280 akçe + item_armor_tunc."
+  },
+  {
+    "id": "sq_dugun_hazirligi",
+    "tip": "K",
+    "title": "Anadolu Düğün Şenliği Çeyizi",
+    "giver": "npc_sivas_dursun",
+    "region": "sivas",
+    "avail": 4,
+    "main": [
+      4,
+      58,
+      63
+    ],
+    "sum": "2 sıcak Sivas böreği → Dursun’un kızının düğünü; düğün konukları Muhakeme salonunda bir ‘iyilik tanığı’ listesi olarak geri döner.",
+    "req": "item_sivas_boregi×2",
+    "reward": "300 akçe · tüm ilişkiler +15 · +12 Merhamet",
+    "sets": [
+      "flag_dugun_yapildi"
+    ],
+    "reads": [],
+    "legacy": true,
+    "note": "[P] düğün görevi; Muhakeme bağlantısı [Ö]."
+  },
+  {
+    "id": "q_kefalet_sivas",
+    "tip": "A",
+    "title": "Hagop’un Eski Borcu",
+    "giver": "npc_hanci_hagop",
+    "region": "sivas",
+    "avail": 7,
+    "main": [
+      7,
+      50
+    ],
+    "sum": "Hagop Kara Kış’ta hanı açık tutmak için Konsey’den borç aldı; faizi ‘kefalet’tir. Borcu kapatırsan oy kesinleşir.",
+    "req": "Kefil ilişki ≥45 · 300 akçe ya da 60 Sivas böreği",
+    "reward": "Hagop oyu güvencesi · +ak damga yükü yok",
+    "sets": [
+      "flag_qk_sivas"
+    ],
+    "reads": [
+      "flag_ruhsat_hagop_kefil"
+    ]
+  },
+  {
+    "id": "q_kefalet_ankara",
+    "tip": "A",
+    "title": "Üç Soru, Üç Düğüm",
+    "giver": "npc_ankara_ahi",
+    "region": "ic_anadolu",
+    "avail": 8,
+    "main": [
+      8,
+      51
+    ],
+    "sum": "Ahi Baba’nın sınavı: elin (zanaat), belin (rüşvet reddi), dilin (dürüst yanıt). Geçersen Ahi icazeti yolu açılır.",
+    "req": "Ankara kefili ilişki ≥45 · ahilik ≥15",
+    "reward": "Ahi sınavı bayrağı",
+    "sets": [
+      "flag_qk_ankara",
+      "flag_ahi_sinav_gecti"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_kefalet_samsun",
+    "tip": "A",
+    "title": "Fenersiz Gece",
+    "giver": "npc_karadeniz_temel",
+    "region": "karadeniz",
+    "avail": 15,
+    "main": [
+      18,
+      52
+    ],
+    "sum": "Temel borç kayığına bağlı teknesini kurtarmak ister; hamsi ticaretiyle borcu erit ya da Ahi mahkemesine başvur.",
+    "req": "Temel ilişki ≥45",
+    "reward": "Temel oyu güvencesi",
+    "sets": [
+      "flag_qk_samsun"
+    ],
+    "reads": [
+      "flag_bekir_defter_ahi"
+    ]
+  },
+  {
+    "id": "q_kefalet_mersin",
+    "tip": "A",
+    "title": "Yılanın Sözü",
+    "giver": "npc_belkis",
+    "region": "akdeniz",
+    "avail": 24,
+    "main": [
+      24,
+      27,
+      53
+    ],
+    "sum": "Belkıs’ın sınavı: Rüstem’in casusu mağarayı sorduğunda ‘bilmiyorum’ (yalan) yerine ‘söyleyemem’ (sır) de.",
+    "req": "Belkıs ilişki ≥45",
+    "reward": "Belkıs oyu güvencesi",
+    "sets": [
+      "flag_qk_mersin"
+    ],
+    "reads": [
+      "flag_sahmaran_soz"
+    ]
+  },
+  {
+    "id": "q_kefalet_aydin",
+    "tip": "A",
+    "title": "Fener Yağı",
+    "giver": "npc_eleni",
+    "region": "ege",
+    "avail": 29,
+    "main": [
+      33,
+      54
+    ],
+    "sum": "Kıyı Feneri’ni 3 simüle gün boyunca yanık tut (yağ, fitil, nöbet): vakit vermek böyle başlar.",
+    "req": "Eleni ilişki ≥45 · alchemy ≥20",
+    "reward": "Eleni oyu güvencesi",
+    "sets": [
+      "flag_qk_aydin"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_kefalet_istanbul",
+    "tip": "A",
+    "title": "Çözgü ve Atkı",
+    "giver": "npc_marmara_emine",
+    "region": "marmara",
+    "avail": 36,
+    "main": [
+      38,
+      55
+    ],
+    "sum": "Emine’nin çıraklık sınavı: kendi hikâyeni anlatan bir motif dokumak (tailoring ≥20).",
+    "req": "Emine ilişki ≥45 · tailoring ≥20",
+    "reward": "Emine oyu güvencesi · motif",
+    "sets": [
+      "flag_qk_istanbul"
+    ],
+    "reads": [
+      "flag_matteo_kefil_evet"
+    ]
+  },
+  {
+    "id": "q_uyku_sivas",
+    "tip": "B",
+    "title": "Sedef’in Annesi",
+    "giver": "npc_defne",
+    "region": "sivas",
+    "avail": 6,
+    "main": [
+      6,
+      32,
+      58
+    ],
+    "sum": "Sivas Şifaiyesi’nde Sedef uyuyor; annesi her gün kapının önünde bekler. Mektup oku, şerbet taşı; avucundaki ak damgayı Defne açıklar.",
+    "req": "item_pot_sifa×2",
+    "reward": "Muhakeme tanığı: Sedef’in annesi",
+    "sets": [
+      "flag_tanik_sedef"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_uyku_samsun",
+    "tip": "B",
+    "title": "Cemil’in Feneri",
+    "giver": "npc_karadeniz_temel",
+    "region": "karadeniz",
+    "avail": 18,
+    "main": [
+      18,
+      32,
+      58
+    ],
+    "sum": "Balıkçı İsmail uyuyor; oğlu Cemil babasının fenerini yakmaya devam ediyor. Yağ ve fitil götür; Bekir sözleşmesini oku.",
+    "req": "item_cam_odunu×5 (fener yağı)",
+    "reward": "Muhakeme tanığı: Cemil",
+    "sets": [
+      "flag_tanik_cemil"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_uyku_mersin",
+    "tip": "B",
+    "title": "Kaya Kardeşin Yaylası",
+    "giver": "npc_akdeniz_kaya_kardesi",
+    "region": "akdeniz",
+    "avail": 23,
+    "main": [
+      23,
+      53,
+      58
+    ],
+    "sum": "Ali’nin kardeşi Kaya yaylada uyuyor; çadırı hâlâ kurulu. Üç gün kanunuyla ağırlanır, sonra Kaya’nın ‘kefili olduğu’ ahdi öğrenirsin.",
+    "req": "üç gün misafirlik (3 simüle gün)",
+    "reward": "Muhakeme tanığı: Ali",
+    "sets": [
+      "flag_tanik_ali"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_uyku_aydin",
+    "tip": "B",
+    "title": "Hasan’ın Yatağı",
+    "giver": "npc_ege_zeytin",
+    "region": "ege",
+    "avail": 31,
+    "main": [
+      31,
+      32,
+      54,
+      63
+    ],
+    "sum": "Ayşe kocası Hasan’ın başucunda incir reçeli bırakır; ‘hastalık’ sözü yıkılınca öfkesini sana mı Nusret’e mi yönelteceğini seçersin.",
+    "req": "item_sivas_boregi×1",
+    "reward": "Muhakeme tanığı: Ayşe",
+    "sets": [
+      "flag_tanik_ayse"
+    ],
+    "reads": [
+      "flag_kogus_goruldu"
+    ]
+  },
+  {
+    "id": "q_uyku_istanbul",
+    "tip": "B",
+    "title": "Nare’nin Odası",
+    "giver": "npc_zumrut",
+    "region": "marmara",
+    "avail": 39,
+    "main": [
+      39,
+      46,
+      61
+    ],
+    "sum": "Zümrüt seni Mühürhane’nin alt katındaki Nare’nin odasına götürür; ya da gizlice girersin. Nare’nin avucundaki ak damga hiç sönmemiştir.",
+    "req": "Zümrüt ilişkisi ya da gizli giriş (kurnazlık)",
+    "reward": "Nare’nin eli (P61 sahnesi güçlenir)",
+    "sets": [
+      "flag_nare_gordu"
+    ],
+    "reads": [
+      "flag_zumrut_ortak",
+      "flag_zumrut_red",
+      "flag_zumrut_oyala"
+    ]
+  },
+  {
+    "id": "q_yanki_kopru",
+    "tip": "C",
+    "title": "Köprünün Çocukları",
+    "giver": "npc_boz_omer",
+    "region": "ic_anadolu",
+    "avail": 15,
+    "main": [
+      14,
+      51,
+      59
+    ],
+    "sum": "D01 köprü yolu: köylüler köprüyü her bahar yeniler; Boz Ömer’in adamlarından biri köprü bekçisi olur.",
+    "req": "flag_gecit_kopru",
+    "reward": "Ahi ilişkisi · Merhamet",
+    "sets": [
+      "flag_yanki_kopru"
+    ],
+    "reads": [
+      "flag_gecit_kopru"
+    ]
+  },
+  {
+    "id": "q_yanki_anlasma",
+    "tip": "C",
+    "title": "Bozkırın Gümrüğü",
+    "giver": "npc_boz_omer",
+    "region": "ic_anadolu",
+    "avail": 15,
+    "main": [
+      14,
+      51,
+      59
+    ],
+    "sum": "D01 anlaşma yolu: Kurtlar geçitte ‘kefilsiz gümrüğü’ alır; ilk ay parlak kâr, ikinci ay Rüstem’in dikkati.",
+    "req": "flag_gecit_anlasma",
+    "reward": "Pazar +bonus uzatma · Kurnazlık",
+    "sets": [
+      "flag_yanki_anlasma"
+    ],
+    "reads": [
+      "flag_gecit_anlasma"
+    ]
+  },
+  {
+    "id": "q_yanki_kilic",
+    "tip": "C",
+    "title": "Kurtların Öfkesi",
+    "giver": "npc_boz_omer",
+    "region": "ic_anadolu",
+    "avail": 15,
+    "main": [
+      14,
+      51,
+      59
+    ],
+    "sum": "D01 kılıç yolu: Kurtlar geri çekilir ama intikam planı yapar; Karakaş’ın avı sertleşir.",
+    "req": "flag_gecit_kilic",
+    "reward": "Savaş bonusu uzatma · Yiğitlik",
+    "sets": [
+      "flag_yanki_kilic"
+    ],
+    "reads": [
+      "flag_gecit_kilic"
+    ]
+  },
+  {
+    "id": "q_yanki_galata_ahi",
+    "tip": "C",
+    "title": "Ahi Denizciler",
+    "giver": "npc_eleni",
+    "region": "ege",
+    "avail": 36,
+    "main": [
+      35,
+      60
+    ],
+    "sum": "D09 Ahi–denizci: ilk ortak sefer; Eleni’nin tayfaları Ahi icazetini taşır.",
+    "req": "flag_galata_ahi_denizci",
+    "reward": "Zanaat bonusu hatırası",
+    "sets": [
+      "flag_yanki_galata_ahi"
+    ],
+    "reads": [
+      "flag_galata_ahi_denizci"
+    ]
+  },
+  {
+    "id": "q_yanki_galata_venedik",
+    "tip": "C",
+    "title": "Gölge Limanlar",
+    "giver": "npc_yorgo",
+    "region": "ege",
+    "avail": 36,
+    "main": [
+      35,
+      60
+    ],
+    "sum": "D09 Venedik: gölge limanların vergi dışı kârı; Rüstem’in yeni poliçeleri.",
+    "req": "flag_galata_venedik",
+    "reward": "Pazar bonusu hatırası",
+    "sets": [
+      "flag_yanki_galata_venedik"
+    ],
+    "reads": [
+      "flag_galata_venedik"
+    ]
+  },
+  {
+    "id": "q_yanki_galata_baris",
+    "tip": "C",
+    "title": "Barış Haritası",
+    "giver": "npc_matteo_conti",
+    "region": "marmara",
+    "avail": 36,
+    "main": [
+      35,
+      60
+    ],
+    "sum": "D09 barış-harita: Matteo haritayı herkese açar; iki taraf da biraz kaybeder, biraz kazanır.",
+    "req": "flag_galata_baris",
+    "reward": "Dengeli bonus hatırası",
+    "sets": [
+      "flag_yanki_galata_baris"
+    ],
+    "reads": [
+      "flag_galata_baris"
+    ]
+  },
+  {
+    "id": "q_yanki_kefilsiz_aile",
+    "tip": "C",
+    "title": "Sığınan Aile",
+    "giver": "npc_ankara_ahi",
+    "region": "ic_anadolu",
+    "avail": 11,
+    "main": [
+      10,
+      51,
+      58
+    ],
+    "sum": "D04 sonucu: sığındırdığın ailenin çocuğu Ahi çırağı olur (ya da ihbar edilen aile Muhakeme’de tanık gelir).",
+    "req": "flag_kefilsiz_siginak / ihbar / isci",
+    "reward": "Muhakeme tanığı ya da çırak",
+    "sets": [
+      "flag_tanik_kefilsiz"
+    ],
+    "reads": [
+      "flag_kefilsiz_siginak",
+      "flag_kefilsiz_ihbar",
+      "flag_kefilsiz_kefil"
+    ]
+  },
+  {
+    "id": "q_yanki_bekir_defter",
+    "tip": "C",
+    "title": "Defterin Külü",
+    "giver": "npc_karadeniz_temel",
+    "region": "karadeniz",
+    "avail": 22,
+    "main": [
+      21,
+      52,
+      60
+    ],
+    "sum": "D06 sonucu: defter yakıldıysa borçlular nefes alır ama kanıt kalmaz; satıldıysa Rüstem’e geçer; Ahi’ye verildiyse Muhakeme delili.",
+    "req": "D06 bayrakları",
+    "reward": "Delil ya da özgürlük",
+    "sets": [
+      "flag_delil_bekir"
+    ],
+    "reads": [
+      "flag_bekir_defter_yak",
+      "flag_bekir_defter_sat",
+      "flag_bekir_defter_ahi"
+    ]
+  },
+  {
+    "id": "q_ustalik_demir",
+    "tip": "D",
+    "title": "Dursun’un Son Sorusu",
+    "giver": "npc_sivas_dursun",
+    "region": "sivas",
+    "avail": 4,
+    "main": [
+      4,
+      30
+    ],
+    "sum": "Üç çekiç zinciri (anahtar → sandık menteşesi → Erciyes Körük Közü Rünü). Erciyes ateş ruhu yatıştırılırsa Gölge Mühür Tılsımı düşer.",
+    "req": "smithing ≥8/≥18/≥30",
+    "reward": "Körük Közü Rünü · Gölge Mühür Tılsımı (barışçıl)",
+    "sets": [
+      "flag_ustalik_demir"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_ustalik_dokuma",
+    "tip": "D",
+    "title": "Üç Düğüm Deseni",
+    "giver": "npc_ankara_selma",
+    "region": "ic_anadolu",
+    "avail": 11,
+    "main": [
+      11,
+      13
+    ],
+    "sum": "Selma’nın tiftik desenleri: ‘Ahi düğümü’, ‘han kapısı’, ‘çözgü ve atkı’; Kapı Kilimi’nin motif sırrı.",
+    "req": "tailoring ≥10/≥15/≥25",
+    "reward": "Kilim motifi · +Tailoring XP",
+    "sets": [
+      "flag_ustalik_dokuma"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_ustalik_ahsap",
+    "tip": "D",
+    "title": "Geçme Usulü",
+    "giver": "npc_karadeniz_temel",
+    "region": "karadeniz",
+    "avail": 19,
+    "main": [
+      21
+    ],
+    "sum": "Çivisiz kayık geçmesi: üç ağaç, üç eklem; pruva kutusunun mantığı.",
+    "req": "forestry ≥15/≥20/≥28",
+    "reward": "Geçme motifi · kayık planı",
+    "sets": [
+      "flag_ustalik_ahsap"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_ustalik_baharat",
+    "tip": "D",
+    "title": "Dördüncü Tat",
+    "giver": "npc_akdeniz_defne_kuzeni",
+    "region": "akdeniz",
+    "avail": 22,
+    "main": [
+      22,
+      26,
+      47
+    ],
+    "sum": "Selin’in kokusal bilmecesi: tatlı, tuzlu, acı, ve ‘kendi tadın’. Murad’ın çorbasının tarifi sonda açılır.",
+    "req": "cooking ≥15/≥22/≥30",
+    "reward": "Murad’ın çorbası tarifi (kapıdaki sofra yemeği)",
+    "sets": [
+      "flag_ustalik_baharat"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_ustalik_cam",
+    "tip": "D",
+    "title": "Fener Camının Sırrı",
+    "giver": "npc_eleni",
+    "region": "ege",
+    "avail": 29,
+    "main": [
+      33
+    ],
+    "sum": "Kum, kül, ısı: lens döküm ustalığı. ‘Cam, vakti tutar’ ilkesi.",
+    "req": "alchemy ≥22/≥28/≥35",
+    "reward": "Fener lens motifi",
+    "sets": [
+      "flag_ustalik_cam"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_ustalik_motif",
+    "tip": "D",
+    "title": "Altı Motif",
+    "giver": "npc_marmara_emine",
+    "region": "marmara",
+    "avail": 36,
+    "main": [
+      38,
+      55
+    ],
+    "sum": "Emine altı motifi ezberletir: Söz, Emek, Rıza, Sır, Vakit, Kefalet; Altı Ahit Kilimi’nin ön çalışması.",
+    "req": "tailoring ≥25 · ahilik ≥25",
+    "reward": "Altı motif seti",
+    "sets": [
+      "flag_ustalik_motif"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_gonul_defne",
+    "tip": "E",
+    "title": "Kekik Kokusu",
+    "giver": "npc_defne",
+    "region": "sivas",
+    "avail": 12,
+    "main": [
+      12,
+      31,
+      45
+    ],
+    "sum": "Defne’yle ortak şifa seferleri; sır ve güven eşiği (P45’te çözülür).",
+    "req": "Defne ilişki ≥30",
+    "reward": "Evlilik adaylığı yolu",
+    "sets": [
+      "flag_gonul_defne"
+    ],
+    "reads": [
+      "flag_defne_barisma"
+    ]
+  },
+  {
+    "id": "q_gonul_matteo",
+    "tip": "E",
+    "title": "Defterdeki Satır",
+    "giver": "npc_matteo_conti",
+    "region": "ege",
+    "avail": 29,
+    "main": [
+      29,
+      37
+    ],
+    "sum": "Matteo’nun borç defteri: kendi günahını kendin yazdır; itiraf bayrağına göre ton değişir.",
+    "req": "Matteo ilişki ≥30",
+    "reward": "Evlilik adaylığı yolu",
+    "sets": [
+      "flag_gonul_matteo"
+    ],
+    "reads": [
+      "flag_matteo_itiraf",
+      "flag_matteo_kefil_evet"
+    ]
+  },
+  {
+    "id": "q_gonul_eleni",
+    "tip": "E",
+    "title": "Fener Bekçisi",
+    "giver": "npc_eleni",
+    "region": "ege",
+    "avail": 29,
+    "main": [
+      29,
+      30,
+      54
+    ],
+    "sum": "Eleni’nin özgürlük–koruma ikilemi: kendi kefalet yükünü paylaşmak.",
+    "req": "Eleni ilişki ≥30",
+    "reward": "Evlilik adaylığı yolu",
+    "sets": [
+      "flag_gonul_eleni"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_gonul_zeynep",
+    "tip": "E",
+    "title": "Peçenin Ardı",
+    "giver": "npc_karadeniz_zeynep",
+    "region": "karadeniz",
+    "avail": 16,
+    "main": [
+      16,
+      20,
+      56
+    ],
+    "sum": "Zeynep neden yüzünü açmaz: Ahit’in dördüncü satırı; peçe ancak Kefil Sofrası’ndan sonra inebilir.",
+    "req": "Zeynep ilişki ≥30",
+    "reward": "Evlilik adaylığı yolu",
+    "sets": [
+      "flag_gonul_zeynep"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_gonul_kerem",
+    "tip": "E",
+    "title": "Yol Notları",
+    "giver": "npc_kerem",
+    "region": "ic_anadolu",
+    "avail": 12,
+    "main": [
+      12,
+      34,
+      41
+    ],
+    "sum": "Kerem’in yol notları: kız kardeşi Hümeyra’yı anlatır; sır tutmak onun yükü.",
+    "req": "Kerem ilişki ≥30 (yoldaş ise)",
+    "reward": "Evlilik adaylığı yolu",
+    "sets": [
+      "flag_gonul_kerem"
+    ],
+    "reads": [
+      "flag_kerem_yoldas",
+      "flag_kerem_af"
+    ]
+  },
+  {
+    "id": "q_gonul_mehmet",
+    "tip": "E",
+    "title": "Rakam ve Sır",
+    "giver": "npc_mehmet",
+    "region": "ic_anadolu",
+    "avail": 9,
+    "main": [
+      9,
+      12
+    ],
+    "sum": "Mehmet’in defterinin yazılmayan sayfası: kefilsiz çocukların listesi.",
+    "req": "Mehmet ilişki ≥30",
+    "reward": "Dostluk · Borç Defteri özeti",
+    "sets": [
+      "flag_gonul_mehmet"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_side_sahte_parca",
+    "tip": "F",
+    "title": "Dursun’un Taklidi",
+    "giver": "npc_sivas_dursun",
+    "region": "sivas",
+    "avail": 4,
+    "main": [
+      4,
+      42
+    ],
+    "sum": "Dursun ‘taklit dersi’ verir: Parça I’in birebir kalıbını çıkarır. Bu kopya P42’de ‘sahte parça’ seçeneğini açar.",
+    "req": "smithing ≥18 · item_demir_kulce×2 + item_oltu_tasi×1",
+    "reward": "item_sahte_parca (altı adet için ayrı döküm)",
+    "sets": [
+      "flag_sahte_parca_hazir"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_side_catlak_muhur",
+    "tip": "F",
+    "title": "Çatlak Mühür Yüzüğü",
+    "giver": "npc_defne",
+    "region": "sivas",
+    "avail": 6,
+    "main": [
+      6,
+      8
+    ],
+    "sum": "Çatlak Mühür Yüzüğü bulunduğunda tetiklenir (VERI-SEMALARI örneği): Ankara’da yüzüğün eski sahibinin kızına teslim; Kızıl mum tarihçesi.",
+    "req": "item_catlak_muhur_yuzugu (eşya tetikli)",
+    "reward": "Kızıl mumun tarihçesi · ahilik XP",
+    "sets": [
+      "flag_yuzuk_teslim"
+    ],
+    "reads": []
+  },
+  {
+    "id": "q_koy_kayip_keci",
+    "tip": "G",
+    "title": "Kayıp Keçi",
+    "giver": "npc_akdeniz_kaya_kardesi",
+    "region": "akdeniz",
+    "avail": 23,
+    "main": [
+      23
+    ],
+    "sum": "Yörük çocuğunun kayıp keçisi: üç gün kuralı gereği kimseye soru sorulmadan bulunur.",
+    "req": "—",
+    "reward": "Süt/peynir",
+    "sets": [],
+    "reads": []
+  },
+  {
+    "id": "q_incir_yarisi",
+    "tip": "G",
+    "title": "Aydın İncir Yarışı",
+    "giver": "npc_ege_zeytin",
+    "region": "ege",
+    "avail": 28,
+    "main": [
+      28,
+      31
+    ],
+    "sum": "Ayşe’nin incir yarışması: kocası yokken ilk kez gülümser.",
+    "req": "item_sivas_boregi×1",
+    "reward": "İncir reçeli",
+    "sets": [],
+    "reads": []
+  },
+  {
+    "id": "q_ipek_boyasi",
+    "tip": "G",
+    "title": "İpek Boyası",
+    "giver": "npc_marmara_emine",
+    "region": "marmara",
+    "avail": 36,
+    "main": [
+      36
+    ],
+    "sum": "Emine’nin kök boya denemesi: kekik, ay çiçeği, kök rengi; Kapalıçarşı’da ‘bu renge isim koy’ yarışması.",
+    "req": "item_ay_cicegi×2",
+    "reward": "Boya motifi",
+    "sets": [],
+    "reads": []
+  },
+  {
+    "id": "q_hamsi_gunu",
+    "tip": "G",
+    "title": "Hamsi Günü",
+    "giver": "npc_karadeniz_temel",
+    "region": "karadeniz",
+    "avail": 15,
+    "main": [
+      15,
+      17
+    ],
+    "sum": "Temel’in hamsi şenliği: sofra kurma ve ‘uşağum’ ağzıyla yemek hikâyesi.",
+    "req": "item_sivas_boregi×2",
+    "reward": "Hamsi tarifi",
+    "sets": [],
+    "reads": []
+  }
+]

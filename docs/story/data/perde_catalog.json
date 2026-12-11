@@ -1,0 +1,4077 @@
+[
+  {
+    "id": "sp_01_pusula_dondu",
+    "no": 1,
+    "kisim": "sk_1_zemheri",
+    "title": "Pusulanın Döndüğü Gece",
+    "titleKey": "story.sp_01_pusula_dondu.title",
+    "summaryKey": "story.sp_01_pusula_dondu.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_mahmut",
+      "trv_yesil_dervis"
+    ],
+    "kind": "sahne",
+    "beat": "Çağrı (kışkırtıcı olay)",
+    "gate": {
+      "afterSimHours": 0,
+      "cumSimHours": 0.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_hizir_1"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_pusula_isinir",
+      "clue_kapak_cizik"
+    ],
+    "plants": [
+      "fs_pusula_doner",
+      "fs_kapak_cizik",
+      "fs_hizir_han",
+      "fs_ruhsat_mumu",
+      "fs_kimseye_guvenme"
+    ],
+    "payoffs": [],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": true,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 30
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_pusula_kapagi",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_02_muhurlu_zarf",
+    "no": 2,
+    "kisim": "sk_1_zemheri",
+    "title": "Mühürlü Zarf",
+    "titleKey": "story.sp_02_muhurlu_zarf.title",
+    "summaryKey": "story.sp_02_muhurlu_zarf.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_mahmut"
+    ],
+    "kind": "karar",
+    "beat": "Dünya kuralları ortaya çıkar",
+    "gate": {
+      "afterSimHours": 1.5,
+      "cumSimHours": 1.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_han_ruhsati",
+    "setsFlags": [
+      "flag_ruhsat_ode",
+      "flag_ruhsat_hagop_kefil",
+      "flag_ruhsat_direnis",
+      "flag_konsey_dikkat_1"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_el_yazisi",
+      "clue_ruhsat_damgasi",
+      "clue_pecel_ulak"
+    ],
+    "plants": [
+      "fs_ruhsat_damgasi",
+      "fs_hagop_ak_damga"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_kervan_tekeri"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": "L1",
+    "legacyStepId": "st_1_hagop_zarf",
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 750,
+    "readMinutes": 5.2
+  },
+  {
+    "id": "sp_03_kekik_murekkep",
+    "no": 3,
+    "kisim": "sk_1_zemheri",
+    "title": "Gökçepınar’ın Şifalı Mürekkebi",
+    "titleKey": "story.sp_03_kekik_murekkep.title",
+    "summaryKey": "story.sp_03_kekik_murekkep.sum",
+    "regionId": "sivas",
+    "nodeId": "node_gokcepinar",
+    "npcs": [
+      "npc_defne"
+    ],
+    "kind": "bulmaca",
+    "beat": "Rehber ile eşik",
+    "gate": {
+      "afterSimHours": 2.5,
+      "cumSimHours": 4.0,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_dag_kekigi",
+          "qty": 4,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_kekik_murekkep",
+      "clue_defne_kacamak_a"
+    ],
+    "plants": [
+      "fs_defne_sir",
+      "fs_sifaiye_murekkebi"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_oltu_muhur",
+      "q_uyku_sivas"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_camlibel",
+        "node_hafik",
+        "node_sarkisla"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_2_gokcepinar_iz",
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 700,
+    "readMinutes": 4.8
+  },
+  {
+    "id": "sp_04_anahtari_kendin_dov",
+    "no": 4,
+    "kisim": "sk_1_zemheri",
+    "title": "Anahtarı Kendin Döv",
+    "titleKey": "story.sp_04_anahtari_kendin_dov.title",
+    "summaryKey": "story.sp_04_anahtari_kendin_dov.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sivas",
+    "npcs": [
+      "npc_sivas_dursun"
+    ],
+    "kind": "zanaat",
+    "beat": "Hazırlık / yetenek sınavı",
+    "gate": {
+      "afterSimHours": 3.0,
+      "cumSimHours": 7.0,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "smithing",
+          "lv": 8
+        },
+        {
+          "t": "item",
+          "id": "item_demir_kulce",
+          "qty": 2,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_anahtar_hazir"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [
+      "fs_dursun_taklit"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_dugun_hazirligi",
+      "q_ustalik_demir",
+      "q_side_sahte_parca"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 70
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_kapi_anahtari_demir",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 650,
+    "readMinutes": 4.5
+  },
+  {
+    "id": "sp_05_demir_sandik",
+    "no": 5,
+    "kisim": "sk_1_zemheri",
+    "title": "Bozkır Kurdu ve Demir Sandık",
+    "titleKey": "story.sp_05_demir_sandik.title",
+    "summaryKey": "story.sp_05_demir_sandik.sum",
+    "regionId": "sivas",
+    "nodeId": "node_gokcepinar",
+    "npcs": [
+      "npc_sivas_dursun",
+      "npc_defne"
+    ],
+    "kind": "karar",
+    "beat": "Sınav / ilk eşik",
+    "gate": {
+      "afterSimHours": 3.0,
+      "cumSimHours": 10.0,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_demir_cevheri",
+          "qty": 6,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_kapi_anahtari_demir",
+          "qty": 1,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_anahtar_hazir"
+      ]
+    },
+    "decisionId": "d_kurt",
+    "setsFlags": [
+      "flag_kurt_borek",
+      "flag_kurt_dovus",
+      "flag_kurt_koku"
+    ],
+    "readsFlags": [
+      "flag_anahtar_hazir"
+    ],
+    "clues": [
+      "clue_kurt_koku"
+    ],
+    "plants": [
+      "fs_pence_izi",
+      "fs_kurt_koku"
+    ],
+    "payoffs": [],
+    "sideQuests": [],
+    "unlocks": {
+      "nodes": [
+        "node_divrigi",
+        "node_kangal_hani"
+      ]
+    },
+    "enemyId": "enemy_bozkir_kurdu",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_3_bozkir_pusu",
+    "reward": {
+      "akce": 165,
+      "item": "item_demir_kilic"
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_soz",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_06_kapi_tasi",
+    "no": 6,
+    "kisim": "sk_1_zemheri",
+    "title": "Kapı Taşı",
+    "titleKey": "story.sp_06_kapi_tasi.title",
+    "summaryKey": "story.sp_06_kapi_tasi.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_mahmut",
+      "npc_defne",
+      "npc_hatice"
+    ],
+    "kind": "kesif",
+    "beat": "Dünya genişler",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 13.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_ak_damga_sedef",
+      "clue_alti_kapi_sozu"
+    ],
+    "plants": [
+      "fs_kapi_tasi",
+      "fs_ak_damga",
+      "fs_altin_kervan_adi"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_side_catlak_muhur",
+      "q_uyku_sivas",
+      "sq_kervan_tekeri"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 70
+    },
+    "giveItems": [],
+    "wordsBudget": 750,
+    "readMinutes": 5.2
+  },
+  {
+    "id": "sp_07_ilk_soz",
+    "no": 7,
+    "kisim": "sk_1_zemheri",
+    "title": "Han Gecesi: İlk Söz",
+    "titleKey": "story.sp_07_ilk_soz.title",
+    "summaryKey": "story.sp_07_ilk_soz.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_defne",
+      "npc_sivas_dursun"
+    ],
+    "kind": "festival",
+    "beat": "Eşik / Kısım sonu",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 17.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kefalet_sivas",
+      "flag_m1_dinledi"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kapak_halka"
+    ],
+    "plants": [
+      "fs_ilk_soz",
+      "fs_hagop_el"
+    ],
+    "payoffs": [
+      "fs_ruhsat_damgasi"
+    ],
+    "sideQuests": [],
+    "unlocks": {
+      "region": "ic_anadolu",
+      "nodes": [
+        "node_ankara",
+        "node_kizilcahamam_hani",
+        "node_polatli",
+        "node_beypazari"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L2",
+    "legacyStepId": "st_4_divrigi_ferman",
+    "reward": {
+      "akce": 210
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_08_ankara_kalesi",
+    "no": 8,
+    "kisim": "sk_2_hidirellez",
+    "title": "Ankara Kalesi’ne Varış",
+    "titleKey": "story.sp_08_ankara_kalesi.title",
+    "summaryKey": "story.sp_08_ankara_kalesi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_ankara_ahi",
+      "npc_ankara_selma",
+      "npc_rifat",
+      "npc_kerem"
+    ],
+    "kind": "sahne",
+    "beat": "Yeni dünya",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 21.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_kefilsiz_ilan"
+    ],
+    "plants": [
+      "fs_kefilsiz_ilan",
+      "fs_kerem_not"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_gece_sifasi",
+      "q_kefalet_ankara"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 750,
+    "readMinutes": 5.2
+  },
+  {
+    "id": "sp_09_borc_defteri",
+    "no": 9,
+    "kisim": "sk_2_hidirellez",
+    "title": "Bozkırın Borç Defteri",
+    "titleKey": "story.sp_09_borc_defteri.title",
+    "summaryKey": "story.sp_09_borc_defteri.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_mehmet",
+      "npc_kerem",
+      "npc_defne"
+    ],
+    "kind": "arastirma",
+    "beat": "Araştırma",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 25.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_kerem_yoldas",
+    "setsFlags": [
+      "flag_kerem_yoldas",
+      "flag_kerem_reddedildi"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_borc_defteri",
+      "clue_defne_tonik"
+    ],
+    "plants": [
+      "fs_defne_tonik"
+    ],
+    "payoffs": [],
+    "sideQuests": [],
+    "unlocks": {
+      "nodes": [
+        "node_haymana",
+        "node_goreme",
+        "node_urgup",
+        "node_aksaray_kervansaray"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_5_ankara_mehmet",
+    "reward": {
+      "akce": 180
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_10_kizil_olcu",
+    "no": 10,
+    "kisim": "sk_2_hidirellez",
+    "title": "Kızıl Ölçü",
+    "titleKey": "story.sp_10_kizil_olcu.title",
+    "summaryKey": "story.sp_10_kizil_olcu.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_rifat",
+      "npc_ankara_ahi",
+      "npc_kerem"
+    ],
+    "kind": "karar",
+    "beat": "İlk ahlâki ikilem",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 29.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_kefilsiz_aile",
+    "setsFlags": [
+      "flag_kefilsiz_siginak",
+      "flag_kefilsiz_kefil",
+      "flag_kefilsiz_ihbar"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kizil_olcu",
+      "clue_kerem_kagit"
+    ],
+    "plants": [
+      "fs_kerem_kagit"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_yanki_kefilsiz_aile"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 90
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_11_kopru_kerestesi",
+    "no": 11,
+    "kisim": "sk_2_hidirellez",
+    "title": "Konya Kervan Köprüsü Kerestesi",
+    "titleKey": "story.sp_11_kopru_kerestesi.title",
+    "summaryKey": "story.sp_11_kopru_kerestesi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_ankara_selma",
+      "npc_ankara_ahi",
+      "npc_mehmet"
+    ],
+    "kind": "sahne",
+    "beat": "Yan hikâye ana hikâyeye bağlanır",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 32.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_cam_odunu",
+          "qty": 5,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_selma_baba"
+    ],
+    "plants": [
+      "fs_selma_baba",
+      "fs_yatak_bedeli"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_gece_sifasi",
+      "q_ustalik_dokuma"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_konya",
+        "node_nigde",
+        "node_karapinar"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_6_bozkir_erzak",
+    "reward": {
+      "akce": 210
+    },
+    "giveItems": [],
+    "wordsBudget": 700,
+    "readMinutes": 4.8
+  },
+  {
+    "id": "sp_12_hidirellez",
+    "no": 12,
+    "kisim": "sk_2_hidirellez",
+    "title": "Hıdırellez",
+    "titleKey": "story.sp_12_hidirellez.title",
+    "summaryKey": "story.sp_12_hidirellez.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_ankara_ahi",
+      "npc_ankara_selma",
+      "npc_kerem",
+      "npc_defne"
+    ],
+    "kind": "festival",
+    "beat": "Nefes alma / ilişki kapısı",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 36.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_dilek_yigitlik",
+      "flag_dilek_hikmet",
+      "flag_dilek_merhamet",
+      "flag_dilek_kurnazlik"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kurt_izi"
+    ],
+    "plants": [
+      "fs_dilek"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_gonul_defne",
+      "q_gonul_kerem",
+      "q_gonul_mehmet"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 80
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_13_kapi_kilimi",
+    "no": 13,
+    "kisim": "sk_2_hidirellez",
+    "title": "Kapı Kilimi",
+    "titleKey": "story.sp_13_kapi_kilimi.title",
+    "summaryKey": "story.sp_13_kapi_kilimi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_aksaray_kervansaray",
+    "npcs": [
+      "npc_ankara_ahi",
+      "npc_ankara_selma"
+    ],
+    "kind": "zanaat",
+    "beat": "Yetenek sınavı (Kapı II)",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 40.0,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "tailoring",
+          "lv": 15
+        },
+        {
+          "t": "item",
+          "id": "item_kapi_kilimi",
+          "qty": 1,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_aksaray_tunel"
+    ],
+    "plants": [
+      "fs_aksaray_tunel"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_ustalik_dokuma"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 120
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_emek",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_14_bozkir_gecidi",
+    "no": 14,
+    "kisim": "sk_2_hidirellez",
+    "title": "Bozkır Geçidi",
+    "titleKey": "story.sp_14_bozkir_gecidi.title",
+    "summaryKey": "story.sp_14_bozkir_gecidi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_haymana",
+    "npcs": [
+      "npc_boz_omer",
+      "npc_ankara_ahi",
+      "npc_ankara_selma",
+      "npc_kerem",
+      "npc_mehmet"
+    ],
+    "kind": "karar",
+    "beat": "Perde sonu / 1. Kırılma",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 44.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "act1_bozkir_gecidi",
+    "setsFlags": [
+      "flag_gecit_kopru",
+      "flag_gecit_anlasma",
+      "flag_gecit_kilic",
+      "flag_kefalet_ankara"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kurt_izi"
+    ],
+    "plants": [
+      "fs_ahi_kefalet"
+    ],
+    "payoffs": [
+      "fs_pence_izi",
+      "fs_kefilsiz_ilan",
+      "fs_kurt_koku"
+    ],
+    "sideQuests": [
+      "q_yanki_kopru",
+      "q_yanki_anlasma",
+      "q_yanki_kilic"
+    ],
+    "unlocks": {
+      "region": "karadeniz",
+      "nodes": [
+        "node_samsun",
+        "node_sinop",
+        "node_bafra_hani",
+        "node_alacam"
+      ]
+    },
+    "enemyId": "enemy_yol_eskiyasi",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L3",
+    "legacyStepId": "st_7_bozkir_karar",
+    "reward": {
+      "akce": 220
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_15_samsun_sis",
+    "no": 15,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Samsun Limanı: Sis ve Söylenti",
+    "titleKey": "story.sp_15_samsun_sis.title",
+    "summaryKey": "story.sp_15_samsun_sis.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_karadeniz_temel",
+      "npc_hacibekir"
+    ],
+    "kind": "sahne",
+    "beat": "Yeni dünya",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 48.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_arma"
+    ],
+    "plants": [
+      "fs_kadirga_arma",
+      "fs_bekir_borc"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_ilan_demir"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_amasya",
+        "node_kavak",
+        "node_ladik",
+        "node_kastamonu_hani"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_8_samsun_temel",
+    "reward": {
+      "akce": 150
+    },
+    "giveItems": [],
+    "wordsBudget": 750,
+    "readMinutes": 5.2
+  },
+  {
+    "id": "sp_16_yayla_sifasi",
+    "no": 16,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Yayla Şifacısı",
+    "titleKey": "story.sp_16_yayla_sifasi.title",
+    "summaryKey": "story.sp_16_yayla_sifasi.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_karadeniz_zeynep",
+      "npc_karadeniz_temel"
+    ],
+    "kind": "sahne",
+    "beat": "Dost kazanma",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 52.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_kemence_mum"
+    ],
+    "plants": [
+      "fs_zeynep_mum"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "sq_ilan_demir",
+      "q_gonul_zeynep"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 80
+    },
+    "giveItems": [],
+    "wordsBudget": 700,
+    "readMinutes": 4.8
+  },
+  {
+    "id": "sp_17_yayla_gocu",
+    "no": 17,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Yayla Göçü ve Er Meydanı",
+    "titleKey": "story.sp_17_yayla_gocu.title",
+    "summaryKey": "story.sp_17_yayla_gocu.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_karadeniz_temel",
+      "npc_karadeniz_zeynep",
+      "npc_kerem",
+      "trv_yesil_dervis"
+    ],
+    "kind": "festival",
+    "beat": "Nefes alma / ikincil tema",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 56.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_hizir_2"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kerem_hep_once"
+    ],
+    "plants": [
+      "fs_kerem_hep_once",
+      "fs_hizir_yayla"
+    ],
+    "payoffs": [],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": true,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 80
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_18_borc_kayiklari",
+    "no": 18,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Borç Kayıkları",
+    "titleKey": "story.sp_18_borc_kayiklari.title",
+    "summaryKey": "story.sp_18_borc_kayiklari.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_karadeniz_temel",
+      "npc_hacibekir",
+      "npc_karadeniz_zeynep"
+    ],
+    "kind": "arastirma",
+    "beat": "Araştırma / düşmanın yüzü",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 59.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_yatak_bedeli_ismail",
+      "clue_bekir_panik"
+    ],
+    "plants": [],
+    "payoffs": [
+      "fs_yatak_bedeli"
+    ],
+    "sideQuests": [
+      "q_uyku_samsun",
+      "q_kefalet_samsun"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 100
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_19_hayalet_kadirga",
+    "no": 19,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Sisteki Hayalet Kadırga",
+    "titleKey": "story.sp_19_hayalet_kadirga.title",
+    "summaryKey": "story.sp_19_hayalet_kadirga.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_ferhat",
+      "npc_karadeniz_temel",
+      "npc_karadeniz_zeynep"
+    ],
+    "kind": "macera",
+    "beat": "Sınav (savaş / barış)",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 63.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kadirga_baris",
+      "flag_kadirga_dovus"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_kadirga_arma"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": "enemy_hayalet_korsan",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": "st_9_samsun_defter",
+    "reward": {
+      "akce": 95
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_20_seyir_defteri",
+    "no": 20,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Kadırganın Seyir Defteri",
+    "titleKey": "story.sp_20_seyir_defteri.title",
+    "summaryKey": "story.sp_20_seyir_defteri.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_ferhat",
+      "npc_karadeniz_zeynep",
+      "npc_karadeniz_temel"
+    ],
+    "kind": "arastirma",
+    "beat": "Gerçek ortaya çıkar",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 67.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_defter_sandik_yolu"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_seyir_defteri",
+      "clue_zeynep_goreme"
+    ],
+    "plants": [
+      "fs_defter_sandiklari"
+    ],
+    "payoffs": [
+      "fs_zeynep_mum",
+      "fs_defne_tonik"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_9_samsun_defter",
+    "reward": {
+      "akce": 185,
+      "item": "item_deniz_pusulasi"
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_21_pruva_kutusu",
+    "no": 21,
+    "kisim": "sk_3_yayla_gocu",
+    "title": "Pruva Kutusu",
+    "titleKey": "story.sp_21_pruva_kutusu.title",
+    "summaryKey": "story.sp_21_pruva_kutusu.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_bafra_hani",
+    "npcs": [
+      "npc_karadeniz_temel",
+      "npc_ferhat",
+      "npc_hacibekir"
+    ],
+    "kind": "zanaat",
+    "beat": "Yetenek sınavı (Kapı III) + karar",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 71.0,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "forestry",
+          "lv": 20
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": "d_bekir_defteri",
+    "setsFlags": [
+      "flag_bekir_defter_yak",
+      "flag_bekir_defter_sat",
+      "flag_bekir_defter_ahi",
+      "flag_kefalet_samsun"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [
+      "fs_bekir_defteri"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_yanki_bekir_defter",
+      "q_ustalik_ahsap"
+    ],
+    "unlocks": {
+      "region": "akdeniz",
+      "nodes": [
+        "node_mersin",
+        "node_tarsus",
+        "node_liman_hani",
+        "node_camliyayla"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L4",
+    "legacyStepId": null,
+    "reward": {
+      "akce": 200
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_riza",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_22_kokunun_haritasi",
+    "no": 22,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Mersin Limanı: Kokunun Haritası",
+    "titleKey": "story.sp_22_kokunun_haritasi.title",
+    "summaryKey": "story.sp_22_kokunun_haritasi.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_mersin",
+    "npcs": [
+      "npc_akdeniz_defne_kuzeni",
+      "npc_akdeniz_kaya_kardesi"
+    ],
+    "kind": "sahne",
+    "beat": "Yeni dünya",
+    "gate": {
+      "afterSimHours": 5.0,
+      "cumSimHours": 76.0,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_bakir_cevheri",
+          "qty": 4,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_baharat_isaretleri"
+    ],
+    "plants": [
+      "fs_baharat_kodu",
+      "fs_ucdamga_afis"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_ustalik_baharat",
+      "q_kefalet_mersin"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_gulek_hani",
+        "node_silifke",
+        "node_alanya",
+        "node_mut"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_10_mersin_selin",
+    "reward": {
+      "akce": 240
+    },
+    "giveItems": [],
+    "wordsBudget": 750,
+    "readMinutes": 5.2
+  },
+  {
+    "id": "sp_23_toroslarda_uc_gun",
+    "no": 23,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Torosların Misafiri",
+    "titleKey": "story.sp_23_toroslarda_uc_gun.title",
+    "summaryKey": "story.sp_23_toroslarda_uc_gun.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_camliyayla",
+    "npcs": [
+      "npc_akdeniz_kaya_kardesi",
+      "npc_belkis"
+    ],
+    "kind": "yolculuk",
+    "beat": "Eşik / kültürel kural",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 80.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_kara_kis_ali"
+    ],
+    "plants": [
+      "fs_uc_gun",
+      "fs_sahmaran_izi",
+      "fs_ali_misafir"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_hamsi_gunu"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_24_kizil_muhur",
+    "no": 24,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Kızıl Mühür",
+    "titleKey": "story.sp_24_kizil_muhur.title",
+    "summaryKey": "story.sp_24_kizil_muhur.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_gulek_hani",
+    "npcs": [
+      "npc_rustem",
+      "npc_akdeniz_defne_kuzeni"
+    ],
+    "kind": "kirilma",
+    "beat": "Düşman yüzünü gösterir",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 84.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_konsey_bilinen"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kizil_mum_konsey",
+      "clue_ucdamga_sigorta"
+    ],
+    "plants": [
+      "fs_rustem_sigorta",
+      "fs_gulek_mahzen"
+    ],
+    "payoffs": [
+      "fs_ruhsat_mumu",
+      "fs_ucdamga_afis"
+    ],
+    "sideQuests": [
+      "q_kefalet_mersin",
+      "q_ustalik_baharat"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 40
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_25_sahmaranin_gozcusu",
+    "no": 25,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Şahmaran’ın Gözcüsü",
+    "titleKey": "story.sp_25_sahmaranin_gozcusu.title",
+    "summaryKey": "story.sp_25_sahmaranin_gozcusu.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_gulek_hani",
+    "npcs": [
+      "npc_belkis",
+      "npc_akdeniz_defne_kuzeni"
+    ],
+    "kind": "karar",
+    "beat": "Sınav / değer seçimi",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 87.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_sahmaran_muhafizi",
+    "setsFlags": [
+      "flag_sahmaran_oldur",
+      "flag_sahmaran_panzehir",
+      "flag_sahmaran_soz"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [
+      "fs_belkis_sir"
+    ],
+    "payoffs": [
+      "fs_sahmaran_izi"
+    ],
+    "sideQuests": [],
+    "unlocks": {
+      "region": "ege",
+      "nodes": [
+        "node_aydin",
+        "node_kusadasi",
+        "node_soke_hani",
+        "node_efes"
+      ]
+    },
+    "enemyId": "enemy_sahmaran_muhafiz",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_11_mersin_ihanet",
+    "reward": {
+      "akce": 360,
+      "item": "item_pot_panzehir"
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_26_baharat_sifresi",
+    "no": 26,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Baharat Şifresi",
+    "titleKey": "story.sp_26_baharat_sifresi.title",
+    "summaryKey": "story.sp_26_baharat_sifresi.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_gulek_hani",
+    "npcs": [
+      "npc_belkis",
+      "npc_akdeniz_defne_kuzeni"
+    ],
+    "kind": "zanaat",
+    "beat": "Yetenek sınavı (Kapı IV)",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 91.5,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "cooking",
+          "lv": 22
+        },
+        {
+          "t": "item",
+          "id": "item_ay_serbeti",
+          "qty": 1,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_sivas_boregi",
+          "qty": 1,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_dag_kekigi",
+          "qty": 3,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_corba"
+    ],
+    "plants": [
+      "fs_murad_corba"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_ustalik_baharat"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 120
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_27_gulek_sir",
+    "no": 27,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Gülek Hanı: Sır",
+    "titleKey": "story.sp_27_gulek_sir.title",
+    "summaryKey": "story.sp_27_gulek_sir.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_gulek_hani",
+    "npcs": [
+      "npc_belkis",
+      "npc_rustem"
+    ],
+    "kind": "yuzlesme",
+    "beat": "Gerçeğin yarısı",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 95.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kefalet_mersin",
+      "flag_defter_kopya"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_muhurdar",
+      "clue_gulek_defterleri"
+    ],
+    "plants": [
+      "fs_defter_kopya"
+    ],
+    "payoffs": [
+      "fs_defter_sandiklari",
+      "fs_gulek_mahzen"
+    ],
+    "sideQuests": [
+      "q_kefalet_mersin"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 130
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_sir",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_28_bag_bozumu",
+    "no": 28,
+    "kisim": "sk_4_bag_bozumu",
+    "title": "Bağ Bozumu ve Sahte Mektup",
+    "titleKey": "story.sp_28_bag_bozumu.title",
+    "summaryKey": "story.sp_28_bag_bozumu.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_tarsus",
+    "npcs": [
+      "npc_akdeniz_defne_kuzeni",
+      "npc_rustem",
+      "npc_akdeniz_kaya_kardesi",
+      "npc_karadeniz_zeynep"
+    ],
+    "kind": "festival",
+    "beat": "Nefes alma / kasıtlı yanlış iz",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 99.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_f1_okundu"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_f1_mektup"
+    ],
+    "plants": [
+      "fs_f1_kagit"
+    ],
+    "payoffs": [
+      "fs_kerem_kagit"
+    ],
+    "sideQuests": [
+      "q_incir_yarisi",
+      "q_gonul_matteo"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L5",
+    "legacyStepId": null,
+    "reward": {
+      "akce": 70
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_29_kiyi_fenerinin_sirri",
+    "no": 29,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Aydın Rıhtımı: Kıyı Fenerinin Sırrı",
+    "titleKey": "story.sp_29_kiyi_fenerinin_sirri.title",
+    "summaryKey": "story.sp_29_kiyi_fenerinin_sirri.sum",
+    "regionId": "ege",
+    "nodeId": "node_aydin",
+    "npcs": [
+      "npc_eleni",
+      "npc_matteo_conti",
+      "npc_ege_zeytin",
+      "npc_kerem"
+    ],
+    "kind": "yuzlesme",
+    "beat": "Güven sınavı",
+    "gate": {
+      "afterSimHours": 4.5,
+      "cumSimHours": 103.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_matteo_itiraf"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_f1_filigran",
+      "clue_kerem_kagit_b"
+    ],
+    "plants": [
+      "fs_matteo_itiraf"
+    ],
+    "payoffs": [
+      "fs_f1_kagit",
+      "fs_kerem_kagit"
+    ],
+    "sideQuests": [
+      "q_gonul_matteo",
+      "q_gonul_eleni"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_izmir",
+        "node_tire_hani",
+        "node_odemis",
+        "node_nazilli"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_12_ege_eleni",
+    "reward": {
+      "akce": 240
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_30_donanma_tedariki",
+    "no": 30,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Donanma Tedariki",
+    "titleKey": "story.sp_30_donanma_tedariki.title",
+    "summaryKey": "story.sp_30_donanma_tedariki.sum",
+    "regionId": "ege",
+    "nodeId": "node_kusadasi",
+    "npcs": [
+      "npc_eleni",
+      "npc_yorgo"
+    ],
+    "kind": "sahne",
+    "beat": "İlişki / aksiyon hazırlığı",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 107.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_tunc_kulce",
+          "qty": 3,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [],
+    "clues": [
+      "clue_kostas_uyku"
+    ],
+    "plants": [
+      "fs_kostas",
+      "fs_yorgo_golge_liman"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_gonul_eleni",
+      "q_ustalik_demir"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_didim",
+        "node_sultanhisar",
+        "node_bozdogan",
+        "node_mugla_hani"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_13_ege_liman",
+    "reward": {
+      "akce": 290
+    },
+    "giveItems": [],
+    "wordsBudget": 800,
+    "readMinutes": 5.5
+  },
+  {
+    "id": "sp_31_zeytin_sofrasi",
+    "no": 31,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Zeytin Sofrası ve Yarım Sır",
+    "titleKey": "story.sp_31_zeytin_sofrasi.title",
+    "summaryKey": "story.sp_31_zeytin_sofrasi.sum",
+    "regionId": "ege",
+    "nodeId": "node_aydin",
+    "npcs": [
+      "npc_ege_zeytin",
+      "npc_defne",
+      "npc_eleni"
+    ],
+    "kind": "iliski",
+    "beat": "Güven / yarım itiraf",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 111.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_defne_takip",
+      "flag_defne_guven"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_tonik_kekik_muhur",
+      "clue_hasan_uyku"
+    ],
+    "plants": [
+      "fs_hasan_uyku"
+    ],
+    "payoffs": [
+      "fs_defne_tonik",
+      "fs_defne_sir"
+    ],
+    "sideQuests": [
+      "q_uyku_aydin",
+      "q_gonul_defne",
+      "q_incir_yarisi"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 50
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_32_buyuk_kogus",
+    "no": 32,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Büyük Koğuş",
+    "titleKey": "story.sp_32_buyuk_kogus.title",
+    "summaryKey": "story.sp_32_buyuk_kogus.sum",
+    "regionId": "ege",
+    "nodeId": "node_efes",
+    "npcs": [
+      "npc_nusret",
+      "npc_eleni",
+      "npc_defne",
+      "npc_ege_zeytin"
+    ],
+    "kind": "kirilma",
+    "beat": "ORTA NOKTA: hakikat",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 115.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kogus_goruldu"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_buyuk_kogus",
+      "clue_ak_damga_hepsi",
+      "clue_nusret_ziyaret"
+    ],
+    "plants": [
+      "fs_nusret_vicdan",
+      "fs_uyanis_riski"
+    ],
+    "payoffs": [
+      "fs_ak_damga",
+      "fs_selma_baba",
+      "fs_hasan_uyku",
+      "fs_kostas",
+      "fs_yatak_bedeli",
+      "fs_defne_tonik"
+    ],
+    "sideQuests": [
+      "q_uyku_aydin",
+      "q_uyku_samsun",
+      "q_uyku_sivas"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_33_kiyi_feneri_lensi",
+    "no": 33,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Kıyı Feneri Lensi",
+    "titleKey": "story.sp_33_kiyi_feneri_lensi.title",
+    "summaryKey": "story.sp_33_kiyi_feneri_lensi.sum",
+    "regionId": "ege",
+    "nodeId": "node_soke_hani",
+    "npcs": [
+      "npc_eleni",
+      "npc_nusret"
+    ],
+    "kind": "zanaat",
+    "beat": "Yetenek sınavı (Kapı V)",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 119.0,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "alchemy",
+          "lv": 28
+        },
+        {
+          "t": "item",
+          "id": "item_pot_hiz",
+          "qty": 1,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_pot_sifa",
+          "qty": 2,
+          "consume": true
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kefalet_aydin"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_vakit_halka"
+    ],
+    "plants": [
+      "fs_vakit"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_kefalet_aydin",
+      "q_ustalik_cam"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 140
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_vakit",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_34_ocak_geceleri",
+    "no": 34,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Ocak Geceleri: Yedi Uyurlar",
+    "titleKey": "story.sp_34_ocak_geceleri.title",
+    "summaryKey": "story.sp_34_ocak_geceleri.sum",
+    "regionId": "ege",
+    "nodeId": "node_efes",
+    "npcs": [
+      "npc_nusret",
+      "npc_eleni",
+      "npc_kerem",
+      "trv_yesil_dervis"
+    ],
+    "kind": "festival",
+    "beat": "Nefes alma / kültürel yalan",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 123.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_hizir_3",
+      "flag_m2_dinledi",
+      "flag_yedi_uyur_cevap"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_m2_orte"
+    ],
+    "plants": [
+      "fs_hizir_efes",
+      "fs_m2_orte"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_uyku_aydin",
+      "q_gonul_kerem"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": true,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 80
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_35_deniz_ittifaki",
+    "no": 35,
+    "kisim": "sk_5_ocak_geceleri",
+    "title": "Deniz İttifakı: Galata Loncası",
+    "titleKey": "story.sp_35_deniz_ittifaki.title",
+    "summaryKey": "story.sp_35_deniz_ittifaki.sum",
+    "regionId": "ege",
+    "nodeId": "node_kusadasi",
+    "npcs": [
+      "npc_eleni",
+      "npc_yorgo",
+      "npc_matteo_conti"
+    ],
+    "kind": "karar",
+    "beat": "Kalıcı karar (1/3 kanon)",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 126.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "act2_galata_loncasi",
+    "setsFlags": [
+      "flag_galata_ahi_denizci",
+      "flag_galata_venedik",
+      "flag_galata_baris"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [
+      "fs_galata_karar"
+    ],
+    "payoffs": [
+      "fs_yorgo_golge_liman"
+    ],
+    "sideQuests": [
+      "q_yanki_galata_ahi",
+      "q_yanki_galata_venedik",
+      "q_yanki_galata_baris"
+    ],
+    "unlocks": {
+      "region": "marmara",
+      "nodes": [
+        "node_istanbul",
+        "node_iznik",
+        "node_gebze_hani",
+        "node_bursa"
+      ]
+    },
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L6",
+    "legacyStepId": "st_14_ege_ittifak",
+    "reward": {
+      "akce": 300
+    },
+    "giveItems": [],
+    "wordsBudget": 950,
+    "readMinutes": 6.6
+  },
+  {
+    "id": "sp_36_galataya_inis",
+    "no": 36,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Galata’ya İniş",
+    "titleKey": "story.sp_36_galataya_inis.title",
+    "summaryKey": "story.sp_36_galataya_inis.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_marmara_hagop_kuzeni",
+      "npc_nuri",
+      "npc_matteo_conti",
+      "npc_kerem"
+    ],
+    "kind": "sahne",
+    "beat": "Yeni dünya",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 130.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_f2_sahte_anladi"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_f2_kuyruksuz_g",
+      "clue_yatak_makbuzu",
+      "clue_zumrut_alt_kat"
+    ],
+    "plants": [
+      "fs_nuri_iki_yuz",
+      "fs_makbuz"
+    ],
+    "payoffs": [
+      "fs_hagop_ak_damga",
+      "fs_hagop_el"
+    ],
+    "sideQuests": [
+      "q_gonul_matteo",
+      "q_uyku_istanbul"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_37_matteonun_kefili",
+    "no": 37,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Matteo’nun Kefili",
+    "titleKey": "story.sp_37_matteonun_kefili.title",
+    "summaryKey": "story.sp_37_matteonun_kefili.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_matteo_conti",
+      "npc_marmara_emine",
+      "npc_nuri"
+    ],
+    "kind": "karar",
+    "beat": "Güven bedeli",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 134.5,
+      "needs": [],
+      "reads": [
+        "flag_matteo_itiraf"
+      ]
+    },
+    "decisionId": "d_matteo_kefil",
+    "setsFlags": [
+      "flag_matteo_kefil_evet",
+      "flag_matteo_kefil_emine",
+      "flag_matteo_kefil_hayir"
+    ],
+    "readsFlags": [
+      "flag_matteo_itiraf"
+    ],
+    "clues": [],
+    "plants": [
+      "fs_matteo_kefil_ak_damga"
+    ],
+    "payoffs": [
+      "fs_matteo_itiraf"
+    ],
+    "sideQuests": [
+      "q_gonul_matteo",
+      "q_kefalet_istanbul"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_38_bedesten_mahzeni",
+    "no": 38,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Bedesten Mahzeninin Gölgesi",
+    "titleKey": "story.sp_38_bedesten_mahzeni.title",
+    "summaryKey": "story.sp_38_bedesten_mahzeni.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_marmara_emine",
+      "npc_matteo_conti"
+    ],
+    "kind": "zanaat",
+    "beat": "Yetenek sınavı (Kapı VI)",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 138.5,
+      "needs": [
+        {
+          "t": "skill",
+          "id": "ahilik",
+          "lv": 25
+        },
+        {
+          "t": "flag",
+          "id": "flag_kefalet_sivas"
+        },
+        {
+          "t": "flag",
+          "id": "flag_kefalet_ankara"
+        },
+        {
+          "t": "flag",
+          "id": "flag_kefalet_samsun"
+        },
+        {
+          "t": "flag",
+          "id": "flag_kefalet_mersin"
+        },
+        {
+          "t": "flag",
+          "id": "flag_kefalet_aydin"
+        }
+      ],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kefalet_istanbul",
+      "flag_alkarisi_muhurlendi",
+      "flag_alkarisi_dovus"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_zorlu_riza_ruhu",
+      "clue_taze_murekkep"
+    ],
+    "plants": [
+      "fs_alkarisi_isim",
+      "fs_taze_murekkep"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_kefalet_istanbul",
+      "q_ustalik_motif"
+    ],
+    "unlocks": {
+      "nodes": [
+        "node_izmit_hani",
+        "node_bilecik_hani",
+        "node_yalova",
+        "node_mudanya",
+        "node_sapanca"
+      ]
+    },
+    "enemyId": "enemy_gece_alkarisi",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_15_istanbul_galata",
+    "reward": {
+      "akce": 420
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_parca_kefalet",
+        "qty": 1,
+        "consume": false
+      },
+      {
+        "t": "item",
+        "id": "item_bedesten_anahtari",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 950,
+    "readMinutes": 6.6
+  },
+  {
+    "id": "sp_39_zumrutun_cayi",
+    "no": 39,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Zümrüt Hatun’un Çayı",
+    "titleKey": "story.sp_39_zumrutun_cayi.title",
+    "summaryKey": "story.sp_39_zumrutun_cayi.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_karakas"
+    ],
+    "kind": "karar",
+    "beat": "Düşmanla masa",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 142.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_zumrut_teklifi",
+    "setsFlags": [
+      "flag_zumrut_red",
+      "flag_zumrut_oyala",
+      "flag_zumrut_ortak"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_nare_adi"
+    ],
+    "plants": [
+      "fs_nare",
+      "fs_zumrut_cay"
+    ],
+    "payoffs": [],
+    "sideQuests": [
+      "q_gonul_matteo"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 950,
+    "readMinutes": 6.6
+  },
+  {
+    "id": "sp_40_kapalicarsi_mezadi",
+    "no": 40,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Kapalıçarşı Mezadı",
+    "titleKey": "story.sp_40_kapalicarsi_mezadi.title",
+    "summaryKey": "story.sp_40_kapalicarsi_mezadi.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_nuri",
+      "npc_matteo_conti",
+      "npc_rustem",
+      "npc_marmara_emine"
+    ],
+    "kind": "macera",
+    "beat": "Kapılar birleşir",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 146.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_kapi_yolu",
+      "flag_mezat_altin",
+      "flag_mezat_harita",
+      "flag_mezat_nuri"
+    ],
+    "readsFlags": [],
+    "clues": [],
+    "plants": [
+      "fs_kapi_yolu",
+      "fs_mezat_alarm"
+    ],
+    "payoffs": [
+      "fs_pusula_doner",
+      "fs_kapak_cizik"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_pusula_govdesi",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_41_golgenin_yuzu",
+    "no": 41,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Gölge’nin Yüzü",
+    "titleKey": "story.sp_41_golgenin_yuzu.title",
+    "summaryKey": "story.sp_41_golgenin_yuzu.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_kerem",
+      "npc_nuri",
+      "npc_marmara_hagop_kuzeni"
+    ],
+    "kind": "yuzlesme",
+    "beat": "Gölge ortaya çıkar",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 150.0,
+      "needs": [],
+      "reads": [
+        "flag_kerem_yoldas",
+        "flag_kerem_reddedildi"
+      ]
+    },
+    "decisionId": "d_kerem_hukmu",
+    "setsFlags": [
+      "flag_kerem_af",
+      "flag_kerem_ceza",
+      "flag_kerem_cift_ajan"
+    ],
+    "readsFlags": [
+      "flag_kerem_yoldas",
+      "flag_kerem_reddedildi"
+    ],
+    "clues": [
+      "clue_golge_birlesik"
+    ],
+    "plants": [],
+    "payoffs": [
+      "fs_kerem_not",
+      "fs_kerem_kagit",
+      "fs_kerem_hep_once",
+      "fs_makbuz",
+      "fs_taze_murekkep"
+    ],
+    "sideQuests": [
+      "q_gonul_kerem"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_42_rehine",
+    "no": 42,
+    "kisim": "sk_6_kapalicarsi",
+    "title": "Rehine",
+    "titleKey": "story.sp_42_rehine.title",
+    "summaryKey": "story.sp_42_rehine.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_karakas",
+      "npc_nuri",
+      "npc_sivas_dursun",
+      "npc_matteo_conti"
+    ],
+    "kind": "kirilma",
+    "beat": "HER ŞEY KAYBEDİLDİ",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 153.5,
+      "needs": [],
+      "reads": [
+        "flag_matteo_kefil_evet",
+        "flag_matteo_kefil_hayir",
+        "flag_zumrut_ortak",
+        "flag_zumrut_red",
+        "flag_zumrut_oyala"
+      ]
+    },
+    "decisionId": "d_rehine_takasi",
+    "setsFlags": [
+      "flag_rehine_tam",
+      "flag_rehine_sahte",
+      "flag_rehine_ateskes",
+      "flag_rehine_kisi_defne",
+      "flag_rehine_kisi_hagop",
+      "flag_rehine_kisi_eleni",
+      "flag_rehine_kisi_zeynep",
+      "flag_rehine_kisi_matteo"
+    ],
+    "readsFlags": [
+      "flag_matteo_kefil_evet",
+      "flag_matteo_kefil_hayir",
+      "flag_zumrut_ortak",
+      "flag_zumrut_red",
+      "flag_zumrut_oyala"
+    ],
+    "clues": [],
+    "plants": [
+      "fs_ateskes_kefil"
+    ],
+    "payoffs": [
+      "fs_dursun_taklit",
+      "fs_mezat_alarm"
+    ],
+    "sideQuests": [
+      "q_side_sahte_parca"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": true,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L7",
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_43_kapi_yolu_goreme",
+    "no": 43,
+    "kisim": "sk_7_donus",
+    "title": "Kapı Yolu: Göreme’nin Altı",
+    "titleKey": "story.sp_43_kapi_yolu_goreme.title",
+    "summaryKey": "story.sp_43_kapi_yolu_goreme.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_defne"
+    ],
+    "kind": "yolculuk",
+    "beat": "Dönüş eşiği",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 157.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_tas_bekci_onar",
+      "flag_tas_bekci_dovus"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_hayatta"
+    ],
+    "plants": [
+      "fs_tas_bekci"
+    ],
+    "payoffs": [
+      "fs_aksaray_tunel",
+      "fs_kapi_yolu"
+    ],
+    "sideQuests": [
+      "q_gonul_defne"
+    ],
+    "unlocks": null,
+    "enemyId": "enemy_kadim_tas_bekci",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 140
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_44_murad",
+    "no": 44,
+    "kisim": "sk_7_donus",
+    "title": "Murad",
+    "titleKey": "story.sp_44_murad.title",
+    "summaryKey": "story.sp_44_murad.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_murad",
+      "npc_defne"
+    ],
+    "kind": "karar",
+    "beat": "Büyük yüzleşme",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 161.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": "d_murad_affi",
+    "setsFlags": [
+      "flag_murad_affet",
+      "flag_murad_ceza",
+      "flag_murad_sart"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_murad_zehra",
+      "clue_murad_alarm"
+    ],
+    "plants": [],
+    "payoffs": [
+      "fs_altin_kervan_adi"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_45_defnenin_sirri",
+    "no": 45,
+    "kisim": "sk_7_donus",
+    "title": "Defne’nin Sırrı",
+    "titleKey": "story.sp_45_defnenin_sirri.title",
+    "summaryKey": "story.sp_45_defnenin_sirri.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_defne",
+      "npc_murad"
+    ],
+    "kind": "iliski",
+    "beat": "Rehberin itirafı",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 165.5,
+      "needs": [],
+      "reads": [
+        "flag_defne_takip",
+        "flag_defne_guven"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_defne_barisma"
+    ],
+    "readsFlags": [
+      "flag_defne_takip",
+      "flag_defne_guven"
+    ],
+    "clues": [
+      "clue_defne_itiraf"
+    ],
+    "plants": [],
+    "payoffs": [
+      "fs_defne_sir",
+      "fs_defne_tonik",
+      "fs_sifaiye_murekkebi"
+    ],
+    "sideQuests": [
+      "q_gonul_defne"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_46_ahit_metni",
+    "no": 46,
+    "kisim": "sk_7_donus",
+    "title": "Ahit Metni",
+    "titleKey": "story.sp_46_ahit_metni.title",
+    "summaryKey": "story.sp_46_ahit_metni.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_murad",
+      "npc_defne"
+    ],
+    "kind": "bulmaca",
+    "beat": "İkinci açıklama",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 169.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_ahit_metni_okundu"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_ahit_metni",
+      "clue_ucu_acik",
+      "clue_nare_zumrut"
+    ],
+    "plants": [
+      "fs_ucu_acik"
+    ],
+    "payoffs": [
+      "fs_kapak_cizik",
+      "fs_kimseye_guvenme",
+      "fs_nare",
+      "fs_zumrut_cay"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_47_sofranin_hesabi",
+    "no": 47,
+    "kisim": "sk_7_donus",
+    "title": "Sofranın Hesabı",
+    "titleKey": "story.sp_47_sofranin_hesabi.title",
+    "summaryKey": "story.sp_47_sofranin_hesabi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_murad",
+      "npc_matteo_conti",
+      "npc_defne"
+    ],
+    "kind": "sahne",
+    "beat": "Plan kurma",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 173.0,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_sofra_plani"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_sofra_sarti"
+    ],
+    "plants": [
+      "fs_sofra_butcesi"
+    ],
+    "payoffs": [
+      "fs_baharat_kodu",
+      "fs_murad_corba"
+    ],
+    "sideQuests": [
+      "q_gonul_matteo",
+      "q_ustalik_baharat"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_48_goremede_gece",
+    "no": 48,
+    "kisim": "sk_7_donus",
+    "title": "Göreme’de Gece",
+    "titleKey": "story.sp_48_goremede_gece.title",
+    "summaryKey": "story.sp_48_goremede_gece.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_urgup",
+    "npcs": [
+      "npc_karakas",
+      "npc_murad",
+      "npc_defne",
+      "npc_nuri"
+    ],
+    "kind": "macera",
+    "beat": "Konsey’in yanıtı",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 177.0,
+      "needs": [],
+      "reads": [
+        "flag_rehine_tam",
+        "flag_rehine_sahte",
+        "flag_rehine_ateskes"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_goreme_koylu_saklar",
+      "flag_goreme_tunel_kacis"
+    ],
+    "readsFlags": [
+      "flag_rehine_tam",
+      "flag_rehine_sahte",
+      "flag_rehine_ateskes"
+    ],
+    "clues": [],
+    "plants": [
+      "fs_karakas_bakis"
+    ],
+    "payoffs": [
+      "fs_ateskes_kefil",
+      "fs_uc_gun"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": "enemy_yol_eskiyasi",
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 60
+    },
+    "giveItems": [],
+    "wordsBudget": 950,
+    "readMinutes": 6.6
+  },
+  {
+    "id": "sp_49_pusula_onarimi",
+    "no": 49,
+    "kisim": "sk_7_donus",
+    "title": "Pusula Onarımı",
+    "titleKey": "story.sp_49_pusula_onarimi.title",
+    "summaryKey": "story.sp_49_pusula_onarimi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_goreme",
+    "npcs": [
+      "npc_murad",
+      "npc_defne",
+      "npc_matteo_conti"
+    ],
+    "kind": "zanaat",
+    "beat": "Dönüşün tamamı",
+    "gate": {
+      "afterSimHours": 3.5,
+      "cumSimHours": 180.5,
+      "needs": [],
+      "reads": []
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_pusula_onarildi"
+    ],
+    "readsFlags": [],
+    "clues": [
+      "clue_kefil_pusulasi"
+    ],
+    "plants": [],
+    "payoffs": [
+      "fs_ucu_acik"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": "L8",
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [
+      {
+        "t": "item",
+        "id": "item_kefil_pusulasi",
+        "qty": 1,
+        "consume": false
+      }
+    ],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_50_han_kanunu",
+    "no": 50,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Han Kanunu",
+    "titleKey": "story.sp_50_han_kanunu.title",
+    "summaryKey": "story.sp_50_han_kanunu.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_mahmut",
+      "npc_defne"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil I: Söz",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 184.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_sivas_boregi",
+          "qty": 20,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_sivas",
+        "flag_ruhsat_hagop_kefil",
+        "flag_ruhsat_ode",
+        "flag_ruhsat_direnis"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_sivas"
+    ],
+    "readsFlags": [
+      "flag_kefalet_sivas",
+      "flag_ruhsat_hagop_kefil",
+      "flag_ruhsat_ode",
+      "flag_ruhsat_direnis"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_kapi_tasi",
+      "fs_ilk_soz",
+      "fs_uc_gun"
+    ],
+    "sideQuests": [
+      "q_kefalet_sivas",
+      "sq_kervan_tekeri"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 100
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_51_ahi_terazisi",
+    "no": 51,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Ahi Terazisi",
+    "titleKey": "story.sp_51_ahi_terazisi.title",
+    "summaryKey": "story.sp_51_ahi_terazisi.sum",
+    "regionId": "ic_anadolu",
+    "nodeId": "node_ankara",
+    "npcs": [
+      "npc_ankara_ahi",
+      "npc_rifat",
+      "npc_boz_omer"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil II: Emek",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 188.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_demir_kulce",
+          "qty": 6,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_ankara",
+        "flag_gecit_kopru",
+        "flag_gecit_anlasma",
+        "flag_gecit_kilic",
+        "flag_kefilsiz_siginak",
+        "flag_kefilsiz_kefil",
+        "flag_kefilsiz_ihbar"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_ankara",
+      "flag_ahi_icazeti"
+    ],
+    "readsFlags": [
+      "flag_kefalet_ankara",
+      "flag_gecit_kopru",
+      "flag_gecit_anlasma",
+      "flag_gecit_kilic",
+      "flag_kefilsiz_siginak",
+      "flag_kefilsiz_kefil",
+      "flag_kefilsiz_ihbar"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_ahi_kefalet",
+      "fs_kefilsiz_ilan",
+      "fs_pence_izi"
+    ],
+    "sideQuests": [
+      "q_kefalet_ankara",
+      "q_yanki_kopru",
+      "q_yanki_anlasma",
+      "q_yanki_kilic",
+      "q_yanki_kefilsiz_aile"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_52_riza_kayigi",
+    "no": 52,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Rıza Kayığı",
+    "titleKey": "story.sp_52_riza_kayigi.title",
+    "summaryKey": "story.sp_52_riza_kayigi.sum",
+    "regionId": "karadeniz",
+    "nodeId": "node_samsun",
+    "npcs": [
+      "npc_karadeniz_temel",
+      "npc_hacibekir",
+      "npc_ferhat"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil III: Rıza",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 192.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_cam_odunu",
+          "qty": 20,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_samsun",
+        "flag_bekir_defter_yak",
+        "flag_bekir_defter_sat",
+        "flag_bekir_defter_ahi",
+        "flag_kadirga_baris",
+        "flag_kadirga_dovus"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_samsun"
+    ],
+    "readsFlags": [
+      "flag_kefalet_samsun",
+      "flag_bekir_defter_yak",
+      "flag_bekir_defter_sat",
+      "flag_bekir_defter_ahi",
+      "flag_kadirga_baris",
+      "flag_kadirga_dovus"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_bekir_defteri",
+      "fs_bekir_borc"
+    ],
+    "sideQuests": [
+      "q_kefalet_samsun",
+      "q_yanki_bekir_defter",
+      "q_uyku_samsun"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_53_sirrin_sofrasi",
+    "no": 53,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Sırrın Sofrası",
+    "titleKey": "story.sp_53_sirrin_sofrasi.title",
+    "summaryKey": "story.sp_53_sirrin_sofrasi.sum",
+    "regionId": "akdeniz",
+    "nodeId": "node_gulek_hani",
+    "npcs": [
+      "npc_belkis",
+      "npc_akdeniz_defne_kuzeni",
+      "npc_akdeniz_kaya_kardesi"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil IV: Sır",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 196.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_dag_kekigi",
+          "qty": 30,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_ay_cicegi",
+          "qty": 5,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_mersin",
+        "flag_sahmaran_oldur",
+        "flag_sahmaran_panzehir",
+        "flag_sahmaran_soz",
+        "flag_defter_kopya"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_mersin"
+    ],
+    "readsFlags": [
+      "flag_kefalet_mersin",
+      "flag_sahmaran_oldur",
+      "flag_sahmaran_panzehir",
+      "flag_sahmaran_soz",
+      "flag_defter_kopya"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_belkis_sir",
+      "fs_ali_misafir",
+      "fs_rustem_sigorta"
+    ],
+    "sideQuests": [
+      "q_kefalet_mersin",
+      "q_uyku_mersin"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_54_vaktin_feneri",
+    "no": 54,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Vaktin Feneri",
+    "titleKey": "story.sp_54_vaktin_feneri.title",
+    "summaryKey": "story.sp_54_vaktin_feneri.sum",
+    "regionId": "ege",
+    "nodeId": "node_aydin",
+    "npcs": [
+      "npc_eleni",
+      "npc_nusret",
+      "npc_ege_zeytin"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil V: Vakit",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 200.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_tunc_kulce",
+          "qty": 6,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_aydin",
+        "flag_kogus_goruldu",
+        "flag_yedi_uyur_cevap",
+        "flag_matteo_itiraf"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_aydin",
+      "flag_nusret_kayit_acti"
+    ],
+    "readsFlags": [
+      "flag_kefalet_aydin",
+      "flag_kogus_goruldu",
+      "flag_yedi_uyur_cevap",
+      "flag_matteo_itiraf"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_vakit",
+      "fs_nusret_vicdan",
+      "fs_hasan_uyku",
+      "fs_kostas",
+      "fs_uyanis_riski"
+    ],
+    "sideQuests": [
+      "q_kefalet_aydin",
+      "q_uyku_aydin"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_55_kefalet_bedesteni",
+    "no": 55,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Kefalet Bedesteni",
+    "titleKey": "story.sp_55_kefalet_bedesteni.title",
+    "summaryKey": "story.sp_55_kefalet_bedesteni.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_marmara_emine",
+      "npc_nuri",
+      "npc_marmara_hagop_kuzeni"
+    ],
+    "kind": "kefil",
+    "beat": "Kefil VI: Kefalet",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 204.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_buyuk_heybe",
+          "qty": 6,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_kefalet_istanbul",
+        "flag_matteo_kefil_evet",
+        "flag_matteo_kefil_emine",
+        "flag_alkarisi_muhurlendi",
+        "flag_alkarisi_dovus",
+        "flag_zumrut_red",
+        "flag_zumrut_oyala",
+        "flag_zumrut_ortak"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_oy_istanbul",
+      "flag_nuri_taraf_ahit",
+      "flag_nuri_taraf_konsey"
+    ],
+    "readsFlags": [
+      "flag_kefalet_istanbul",
+      "flag_matteo_kefil_evet",
+      "flag_matteo_kefil_emine",
+      "flag_alkarisi_muhurlendi",
+      "flag_alkarisi_dovus",
+      "flag_zumrut_red",
+      "flag_zumrut_oyala",
+      "flag_zumrut_ortak"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_nuri_iki_yuz",
+      "fs_matteo_kefil_ak_damga",
+      "fs_alkarisi_isim"
+    ],
+    "sideQuests": [
+      "q_kefalet_istanbul",
+      "q_uyku_istanbul",
+      "q_ustalik_motif"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 110
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_56_kefil_sofrasi",
+    "no": 56,
+    "kisim": "sk_8_alti_kefil",
+    "title": "Kefil Sofrası",
+    "titleKey": "story.sp_56_kefil_sofrasi.title",
+    "summaryKey": "story.sp_56_kefil_sofrasi.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_murad",
+      "npc_defne",
+      "trv_yesil_dervis",
+      "npc_karadeniz_zeynep",
+      "npc_ankara_ahi",
+      "npc_karadeniz_temel",
+      "npc_belkis",
+      "npc_eleni",
+      "npc_marmara_emine"
+    ],
+    "kind": "festival",
+    "beat": "Altı Kefil: ortak eylem",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 208.5,
+      "needs": [
+        {
+          "t": "item",
+          "id": "item_sivas_boregi",
+          "qty": 60,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_ay_serbeti",
+          "qty": 30,
+          "consume": true
+        },
+        {
+          "t": "item",
+          "id": "item_pot_sifa",
+          "qty": 20,
+          "consume": true
+        }
+      ],
+      "reads": [
+        "flag_oy_sivas",
+        "flag_oy_ankara",
+        "flag_oy_samsun",
+        "flag_oy_mersin",
+        "flag_oy_aydin",
+        "flag_oy_istanbul",
+        "flag_sofra_plani",
+        "flag_murad_affet",
+        "flag_murad_sart",
+        "flag_murad_ceza"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_hizir_4",
+      "flag_sofra_yapildi"
+    ],
+    "readsFlags": [
+      "flag_oy_sivas",
+      "flag_oy_ankara",
+      "flag_oy_samsun",
+      "flag_oy_mersin",
+      "flag_oy_aydin",
+      "flag_oy_istanbul",
+      "flag_sofra_plani",
+      "flag_murad_affet",
+      "flag_murad_sart",
+      "flag_murad_ceza"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_hizir_han",
+      "fs_hizir_yayla",
+      "fs_hizir_efes",
+      "fs_murad_corba",
+      "fs_sofra_butcesi",
+      "fs_uyanis_riski",
+      "fs_ilk_soz",
+      "fs_tas_bekci"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": true,
+    "originVariants": false,
+    "letter": "L9",
+    "legacyStepId": null,
+    "reward": {
+      "akce": 200
+    },
+    "giveItems": [],
+    "wordsBudget": 1100,
+    "readMinutes": 7.6
+  },
+  {
+    "id": "sp_57_muhakeme_cagrisi",
+    "no": 57,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Muhakeme Çağrısı",
+    "titleKey": "story.sp_57_muhakeme_cagrisi.title",
+    "summaryKey": "story.sp_57_muhakeme_cagrisi.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_karakas",
+      "npc_nuri",
+      "npc_nusret"
+    ],
+    "kind": "sahne",
+    "beat": "Son perde açılır",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 212.5,
+      "needs": [],
+      "reads": [
+        "flag_oy_sivas",
+        "flag_oy_ankara",
+        "flag_oy_samsun",
+        "flag_oy_mersin",
+        "flag_oy_aydin",
+        "flag_oy_istanbul",
+        "flag_rehine_tam",
+        "flag_rehine_sahte",
+        "flag_rehine_ateskes"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_muhakeme_acildi"
+    ],
+    "readsFlags": [
+      "flag_oy_sivas",
+      "flag_oy_ankara",
+      "flag_oy_samsun",
+      "flag_oy_mersin",
+      "flag_oy_aydin",
+      "flag_oy_istanbul",
+      "flag_rehine_tam",
+      "flag_rehine_sahte",
+      "flag_rehine_ateskes"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_matteo_kefil_ak_damga",
+      "fs_ateskes_kefil"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 850,
+    "readMinutes": 5.9
+  },
+  {
+    "id": "sp_58_taniklarin_sofrasi",
+    "no": 58,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Tanıkların Sofrası",
+    "titleKey": "story.sp_58_taniklarin_sofrasi.title",
+    "summaryKey": "story.sp_58_taniklarin_sofrasi.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_marmara_hagop_kuzeni",
+      "npc_ankara_selma",
+      "npc_ege_zeytin",
+      "npc_mahmut",
+      "npc_hatice"
+    ],
+    "kind": "arastirma",
+    "beat": "Müttefik toplama",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 216.5,
+      "needs": [],
+      "reads": [
+        "flag_kefilsiz_siginak",
+        "flag_kefilsiz_ihbar",
+        "flag_bekir_defter_ahi",
+        "flag_defter_kopya",
+        "flag_kogus_goruldu",
+        "flag_nusret_kayit_acti",
+        "flag_ruhsat_hagop_kefil"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_taniklar_toplandi"
+    ],
+    "readsFlags": [
+      "flag_kefilsiz_siginak",
+      "flag_kefilsiz_ihbar",
+      "flag_bekir_defter_ahi",
+      "flag_defter_kopya",
+      "flag_kogus_goruldu",
+      "flag_nusret_kayit_acti",
+      "flag_ruhsat_hagop_kefil"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [],
+    "sideQuests": [
+      "q_uyku_sivas",
+      "q_uyku_samsun",
+      "q_uyku_aydin",
+      "q_uyku_istanbul",
+      "q_uyku_mersin",
+      "sq_gece_sifasi"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 900,
+    "readMinutes": 6.2
+  },
+  {
+    "id": "sp_59_karakasla_gece",
+    "no": 59,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Karakaş’la Gece",
+    "titleKey": "story.sp_59_karakasla_gece.title",
+    "summaryKey": "story.sp_59_karakasla_gece.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_karakas",
+      "npc_boz_omer"
+    ],
+    "kind": "karar",
+    "beat": "Son düşmanla yüzleşme",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 220.5,
+      "needs": [],
+      "reads": [
+        "flag_gecit_kopru",
+        "flag_gecit_anlasma",
+        "flag_gecit_kilic",
+        "flag_rehine_ateskes",
+        "flag_matteo_kefil_evet"
+      ]
+    },
+    "decisionId": "d_karakas",
+    "setsFlags": [
+      "flag_karakas_kazanildi",
+      "flag_karakas_tarafsiz",
+      "flag_karakas_dusman"
+    ],
+    "readsFlags": [
+      "flag_gecit_kopru",
+      "flag_gecit_anlasma",
+      "flag_gecit_kilic",
+      "flag_rehine_ateskes",
+      "flag_matteo_kefil_evet"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_karakas_bakis",
+      "fs_ateskes_kefil",
+      "fs_nuri_iki_yuz"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 950,
+    "readMinutes": 6.6
+  },
+  {
+    "id": "sp_60_muhakeme_iddia",
+    "no": 60,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Muhakeme I: İddia",
+    "titleKey": "story.sp_60_muhakeme_iddia.title",
+    "summaryKey": "story.sp_60_muhakeme_iddia.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_nusret",
+      "npc_rustem",
+      "npc_hacibekir",
+      "npc_rifat",
+      "npc_mahmut"
+    ],
+    "kind": "final",
+    "beat": "Muhakeme açılış",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 224.5,
+      "needs": [],
+      "reads": [
+        "flag_defter_kopya",
+        "flag_bekir_defter_yak",
+        "flag_bekir_defter_sat",
+        "flag_bekir_defter_ahi",
+        "flag_taniklar_toplandi",
+        "flag_kogus_goruldu",
+        "flag_kefilsiz_siginak",
+        "flag_ruhsat_hagop_kefil",
+        "flag_galata_ahi_denizci",
+        "flag_galata_venedik",
+        "flag_galata_baris"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_iddia_okundu"
+    ],
+    "readsFlags": [
+      "flag_defter_kopya",
+      "flag_bekir_defter_yak",
+      "flag_bekir_defter_sat",
+      "flag_bekir_defter_ahi",
+      "flag_taniklar_toplandi",
+      "flag_kogus_goruldu",
+      "flag_kefilsiz_siginak",
+      "flag_ruhsat_hagop_kefil",
+      "flag_galata_ahi_denizci",
+      "flag_galata_venedik",
+      "flag_galata_baris"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_rustem_sigorta",
+      "fs_bekir_defteri",
+      "fs_defter_kopya",
+      "fs_galata_karar"
+    ],
+    "sideQuests": [
+      "q_yanki_galata_ahi",
+      "q_yanki_galata_venedik",
+      "q_yanki_galata_baris"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1000,
+    "readMinutes": 6.9
+  },
+  {
+    "id": "sp_61_muhakeme_savunma",
+    "no": 61,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Muhakeme II: Savunma",
+    "titleKey": "story.sp_61_muhakeme_savunma.title",
+    "summaryKey": "story.sp_61_muhakeme_savunma.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_murad",
+      "npc_nusret",
+      "npc_karakas",
+      "npc_kerem"
+    ],
+    "kind": "final",
+    "beat": "Muhakeme doruğu",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 228.5,
+      "needs": [],
+      "reads": [
+        "flag_murad_affet",
+        "flag_murad_sart",
+        "flag_murad_ceza",
+        "flag_kerem_af",
+        "flag_kerem_ceza",
+        "flag_kerem_cift_ajan",
+        "flag_karakas_kazanildi",
+        "flag_karakas_tarafsiz",
+        "flag_karakas_dusman",
+        "flag_sofra_yapildi",
+        "flag_nusret_kayit_acti"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [
+      "flag_muhakeme_tamam"
+    ],
+    "readsFlags": [
+      "flag_murad_affet",
+      "flag_murad_sart",
+      "flag_murad_ceza",
+      "flag_kerem_af",
+      "flag_kerem_ceza",
+      "flag_kerem_cift_ajan",
+      "flag_karakas_kazanildi",
+      "flag_karakas_tarafsiz",
+      "flag_karakas_dusman",
+      "flag_sofra_yapildi",
+      "flag_nusret_kayit_acti"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_nare",
+      "fs_zumrut_cay",
+      "fs_nusret_vicdan",
+      "fs_nuri_iki_yuz",
+      "fs_alkarisi_isim",
+      "fs_uyanis_riski",
+      "fs_m2_orte"
+    ],
+    "sideQuests": [
+      "q_gonul_kerem"
+    ],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1100,
+    "readMinutes": 7.6
+  },
+  {
+    "id": "sp_62_kadim_muhur",
+    "no": 62,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Kadim Mühür",
+    "titleKey": "story.sp_62_kadim_muhur.title",
+    "summaryKey": "story.sp_62_kadim_muhur.sum",
+    "regionId": "marmara",
+    "nodeId": "node_istanbul",
+    "npcs": [
+      "npc_zumrut",
+      "npc_murad",
+      "npc_defne",
+      "npc_hanci_hagop",
+      "npc_matteo_conti"
+    ],
+    "kind": "karar",
+    "beat": "Nihai seçim",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 232.5,
+      "needs": [],
+      "reads": [
+        "flag_oy_sivas",
+        "flag_oy_ankara",
+        "flag_oy_samsun",
+        "flag_oy_mersin",
+        "flag_oy_aydin",
+        "flag_oy_istanbul",
+        "flag_ahi_icazeti",
+        "flag_hizir_1",
+        "flag_hizir_2",
+        "flag_hizir_3",
+        "flag_hizir_4",
+        "flag_kerem_af",
+        "flag_murad_affet",
+        "flag_karakas_kazanildi",
+        "flag_zumrut_ortak",
+        "flag_rehine_ateskes"
+      ]
+    },
+    "decisionId": "act3_kadim_muhur",
+    "setsFlags": [
+      "flag_son_a",
+      "flag_son_b",
+      "flag_son_c",
+      "flag_son_c2",
+      "flag_son_d"
+    ],
+    "readsFlags": [
+      "flag_oy_sivas",
+      "flag_oy_ankara",
+      "flag_oy_samsun",
+      "flag_oy_mersin",
+      "flag_oy_aydin",
+      "flag_oy_istanbul",
+      "flag_ahi_icazeti",
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3",
+      "flag_hizir_4",
+      "flag_kerem_af",
+      "flag_murad_affet",
+      "flag_karakas_kazanildi",
+      "flag_zumrut_ortak",
+      "flag_rehine_ateskes"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_ucu_acik",
+      "fs_kimseye_guvenme",
+      "fs_hizir_han"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": false,
+    "letter": null,
+    "legacyStepId": "st_16_istanbul_final",
+    "reward": {
+      "akce": 500
+    },
+    "giveItems": [],
+    "wordsBudget": 1100,
+    "readMinutes": 7.6
+  },
+  {
+    "id": "sp_63_uc_gun_epilog",
+    "no": 63,
+    "kisim": "sk_9_buyuk_muhakeme",
+    "title": "Üç Gün: Epilog",
+    "titleKey": "story.sp_63_uc_gun_epilog.title",
+    "summaryKey": "story.sp_63_uc_gun_epilog.sum",
+    "regionId": "sivas",
+    "nodeId": "node_sultan_hani",
+    "npcs": [
+      "npc_hanci_hagop",
+      "npc_defne",
+      "npc_murad",
+      "npc_ankara_selma",
+      "npc_ege_zeytin"
+    ],
+    "kind": "festival",
+    "beat": "Yeni denge",
+    "gate": {
+      "afterSimHours": 4.0,
+      "cumSimHours": 236.5,
+      "needs": [],
+      "reads": [
+        "flag_son_a",
+        "flag_son_b",
+        "flag_son_c",
+        "flag_son_c2",
+        "flag_son_d",
+        "flag_oy_sivas",
+        "flag_oy_ankara",
+        "flag_oy_samsun",
+        "flag_oy_mersin",
+        "flag_oy_aydin",
+        "flag_oy_istanbul",
+        "flag_dilek_yigitlik",
+        "flag_dilek_hikmet",
+        "flag_dilek_merhamet",
+        "flag_dilek_kurnazlik",
+        "flag_m1_dinledi",
+        "flag_m2_dinledi",
+        "flag_defne_barisma",
+        "flag_hizir_1",
+        "flag_hizir_2",
+        "flag_hizir_3",
+        "flag_hizir_4"
+      ]
+    },
+    "decisionId": null,
+    "setsFlags": [],
+    "readsFlags": [
+      "flag_son_a",
+      "flag_son_b",
+      "flag_son_c",
+      "flag_son_c2",
+      "flag_son_d",
+      "flag_oy_sivas",
+      "flag_oy_ankara",
+      "flag_oy_samsun",
+      "flag_oy_mersin",
+      "flag_oy_aydin",
+      "flag_oy_istanbul",
+      "flag_dilek_yigitlik",
+      "flag_dilek_hikmet",
+      "flag_dilek_merhamet",
+      "flag_dilek_kurnazlik",
+      "flag_m1_dinledi",
+      "flag_m2_dinledi",
+      "flag_defne_barisma",
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3",
+      "flag_hizir_4"
+    ],
+    "clues": [],
+    "plants": [],
+    "payoffs": [
+      "fs_dilek",
+      "fs_uc_gun",
+      "fs_ilk_soz",
+      "fs_selma_baba",
+      "fs_hasan_uyku",
+      "fs_kostas",
+      "fs_hizir_han"
+    ],
+    "sideQuests": [],
+    "unlocks": null,
+    "enemyId": null,
+    "hostage": false,
+    "hizir": false,
+    "originVariants": true,
+    "letter": null,
+    "legacyStepId": null,
+    "reward": {
+      "akce": 0
+    },
+    "giveItems": [],
+    "wordsBudget": 1200,
+    "readMinutes": 8.3
+  }
+]

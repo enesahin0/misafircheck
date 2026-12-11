@@ -1,0 +1,227 @@
+[
+  {
+    "no": 1,
+    "id": "sk_1_zemheri",
+    "name": "Zemheri",
+    "season": "Kış",
+    "region": "sivas",
+    "perde": [
+      1,
+      7
+    ],
+    "act": "I",
+    "circle": "1 Konfor + 2 İhtiyaç",
+    "festival": "Zemheri ve Ocak Geceleri",
+    "question": "Pusula neden döndü ve Murad'ın mektubuna güvenilir mi?",
+    "answer": "Mektup gerçek; Konsey Sultan Hanı'nın altını kazıyor; ilk Parça (SÖZ) uyanıyor.",
+    "gaps": [
+      0,
+      1.5,
+      2.5,
+      3.0,
+      3.0,
+      3.5,
+      3.5
+    ]
+  },
+  {
+    "no": 2,
+    "id": "sk_2_hidirellez",
+    "name": "Hıdırellez",
+    "season": "Bahar",
+    "region": "ic_anadolu",
+    "perde": [
+      8,
+      14
+    ],
+    "act": "I",
+    "circle": "3 Git (eşik)",
+    "festival": "Hıdırellez",
+    "question": "Bozkır Kurtları kim ve Ankara'daki Ahi kapısı kimi korumak zorunda?",
+    "answer": "Kurtlar 'kefilsiz' bırakılmış insanlar; Konsey ruhsat ve kefalet ağıyla düzeni kuruyor; geçit kararı verilir.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      3.5,
+      4.0,
+      4.0
+    ]
+  },
+  {
+    "no": 3,
+    "id": "sk_3_yayla_gocu",
+    "name": "Yayla Göçü",
+    "season": "Yaz",
+    "region": "karadeniz",
+    "perde": [
+      15,
+      21
+    ],
+    "act": "IIa",
+    "circle": "4 Ara (deneme/dost)",
+    "festival": "Yayla Göçü ve Er Meydanı",
+    "question": "Hayalet Kadırga kimin ve peçeli ulak kim?",
+    "answer": "Kadırga Murad'ın ağı; ulak Zeynep; sandıklar Konsey'in gerçek defterleri.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      4.0,
+      4.0,
+      3.5
+    ]
+  },
+  {
+    "no": 4,
+    "id": "sk_4_bag_bozumu",
+    "name": "Bağ Bozumu",
+    "season": "Güz",
+    "region": "akdeniz",
+    "perde": [
+      22,
+      28
+    ],
+    "act": "IIa",
+    "circle": "4 Ara (düşman yüzünü gösterir)",
+    "festival": "Bağ Bozumu",
+    "question": "Kızıl Mühür Konseyi nedir ve Matteo gerçekten hain mi?",
+    "answer": "Konsey kefaleti satan bir düzen; Matteo'yu suçlayan mektup yarı gerçek, yarı sahte.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      4.0,
+      4.0,
+      3.5
+    ]
+  },
+  {
+    "no": 5,
+    "id": "sk_5_ocak_geceleri",
+    "name": "Ocak Geceleri",
+    "season": "Kış",
+    "region": "ege",
+    "perde": [
+      29,
+      35
+    ],
+    "act": "IIa",
+    "circle": "5 Bul (orta nokta)",
+    "festival": "Ocak Geceleri",
+    "question": "'Uyku hastalığı' nedir ve Konsey'in gücü nereden geliyor?",
+    "answer": "Hastalar uyuyan kefillerdir; Konsey bir uyku ekonomisi kurmuş. Parça V (VAKİT) alınır.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      4.0,
+      4.0,
+      3.5
+    ]
+  },
+  {
+    "no": 6,
+    "id": "sk_6_kapalicarsi",
+    "name": "Kapalıçarşı",
+    "season": "Bahar",
+    "region": "marmara",
+    "perde": [
+      36,
+      42
+    ],
+    "act": "IIb",
+    "circle": "6 Al (bedel)",
+    "festival": "Kapalıçarşı Mezadı",
+    "question": "Zümrüt Hatun ne istiyor ve 'Gölge' kim?",
+    "answer": "Zümrüt kızı için ahdi bitirmek ister; Gölge Kerem'dir; Konsey rehine ile Parçaları alır.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      4.0,
+      4.0,
+      3.5
+    ]
+  },
+  {
+    "no": 7,
+    "id": "sk_7_donus",
+    "name": "Dönüş",
+    "season": "Yaz",
+    "region": "ic_anadolu",
+    "perde": [
+      43,
+      49
+    ],
+    "act": "IIb",
+    "circle": "7 Dön",
+    "festival": "Göreme Gece Kervanı",
+    "question": "Murad nerede, neden yalan söyledi ve şimdi ne yapılabilir?",
+    "answer": "Murad Göreme yeraltında; ahit 'ucu açık' yazılmış; çözüm ahdi karşılıklı bitirmek.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      3.5,
+      4.0,
+      4.0,
+      3.5
+    ]
+  },
+  {
+    "no": 8,
+    "id": "sk_8_alti_kefil",
+    "name": "Altı Kefil",
+    "season": "Güz",
+    "region": "sivas",
+    "perde": [
+      50,
+      56
+    ],
+    "act": "III",
+    "circle": "7 Dön (müttefik toplama)",
+    "festival": "Kefil Sofrası",
+    "question": "Altı bölge yeni bir ahdi taşıyabilir mi?",
+    "answer": "Her Kefil kendi bedelini tartar; Kefil Sofrası ahdin şartını yerine getirir.",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ]
+  },
+  {
+    "no": 9,
+    "id": "sk_9_buyuk_muhakeme",
+    "name": "Büyük Muhakeme",
+    "season": "Kış",
+    "region": "marmara",
+    "perde": [
+      57,
+      63
+    ],
+    "act": "III",
+    "circle": "8 Değiş",
+    "festival": "Büyük Zemheri",
+    "question": "Mühür kimin elinde, hangi bedelle kalacak?",
+    "answer": "Dört son: Altı Ahit, Altın Kervan, Uyuyan Bekçi, Üç Gün Kanunu (gizli).",
+    "gaps": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.0
+    ]
+  }
+]

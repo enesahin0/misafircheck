@@ -1,0 +1,145 @@
+{
+  "witnesses": [
+    {
+      "id": "w_defter_kopya",
+      "name": "Gülek defter kopyası",
+      "flag": "flag_defter_kopya",
+      "w": 2,
+      "proves": "uyku ekonomisinin kayıtları"
+    },
+    {
+      "id": "w_bekir_defter",
+      "name": "Bekir’in defteri",
+      "flag": "flag_bekir_defter_ahi",
+      "w": 2,
+      "proves": "borç tuzağı ve yatak bedeli",
+      "neg": "flag_bekir_defter_sat"
+    },
+    {
+      "id": "w_selma",
+      "name": "Selma",
+      "flag": "flag_selma_tanik",
+      "w": 1,
+      "proves": "gece şifası ve yatak bedeli"
+    },
+    {
+      "id": "w_sedef",
+      "name": "Sedef’in annesi",
+      "flag": "flag_tanik_sedef",
+      "w": 1,
+      "proves": "Sivas Şifaiyesi’ndeki uyku"
+    },
+    {
+      "id": "w_cemil",
+      "name": "Cemil",
+      "flag": "flag_tanik_cemil",
+      "w": 1,
+      "proves": "Bekir sözleşmesi ve ak damga"
+    },
+    {
+      "id": "w_ali",
+      "name": "Yörük Ali",
+      "flag": "flag_tanik_ali",
+      "w": 1,
+      "proves": "Kara Kış’ta hanların açık kapısı"
+    },
+    {
+      "id": "w_ayse",
+      "name": "Ayşe",
+      "flag": "flag_tanik_ayse",
+      "w": 1,
+      "proves": "‘hastalık’ yalanı"
+    },
+    {
+      "id": "w_kefilsiz",
+      "name": "Kefilsiz aile",
+      "flag": "flag_tanik_kefilsiz",
+      "w": 1,
+      "proves": "kefilsiz sınıfının oluşumu"
+    },
+    {
+      "id": "w_nusret",
+      "name": "Nusret Efendi",
+      "flag": "flag_nusret_kayit_acti",
+      "w": 2,
+      "proves": "Şifaiye kayıtları (iç tanık)"
+    },
+    {
+      "id": "w_kerem",
+      "name": "Kerem",
+      "flag": "flag_kerem_af",
+      "w": 2,
+      "proves": "Gölge’nin itirafı",
+      "alt": "flag_kerem_cift_ajan"
+    },
+    {
+      "id": "w_murad",
+      "name": "Murad",
+      "flag": "flag_murad_affet",
+      "w": 3,
+      "proves": "Mühürdarlık geçmişi ve ahit hatası",
+      "alt": "flag_murad_sart"
+    },
+    {
+      "id": "w_karakas",
+      "name": "Karakaş",
+      "flag": "flag_karakas_kazanildi",
+      "w": 2,
+      "proves": "Kara Kış’ta kervan ve kefilsiz avı",
+      "alt": "flag_karakas_tarafsiz"
+    },
+    {
+      "id": "w_nare",
+      "name": "Nare’nin eli (Sofra etkisi)",
+      "flag": "flag_sofra_yapildi",
+      "w": 2,
+      "proves": "ahit şartı yerine geliyor"
+    },
+    {
+      "id": "w_nare_oda",
+      "name": "Nare’nin odası",
+      "flag": "flag_nare_gordu",
+      "w": 1,
+      "proves": "Zümrüt’ün gerçek sebebi"
+    },
+    {
+      "id": "w_nuri",
+      "name": "Nuri",
+      "flag": "flag_nuri_taraf_ahit",
+      "w": 1,
+      "proves": "Konsey’in dedikodu ağı"
+    },
+    {
+      "id": "w_matteo",
+      "name": "Matteo",
+      "flag": "flag_matteo_kefil_evet",
+      "w": 2,
+      "proves": "rota haritası ve kefil bedeli",
+      "alt": "flag_matteo_itiraf"
+    },
+    {
+      "id": "w_dugun",
+      "name": "Düğün konukları",
+      "flag": "flag_dugun_yapildi",
+      "w": 1,
+      "proves": "iyilik tanıklığı"
+    }
+  ],
+  "tiers": [
+    {
+      "min": 16,
+      "name": "Konsey ilkeden mahkûm",
+      "note": "Konsey meşruiyetini yitirir (halk önünde mahkûm); epilogda uyanışlar törenle anılır"
+    },
+    {
+      "min": 8,
+      "name": "Islah kararı",
+      "note": "Konsey meşruiyeti sarsılır; yetkisi kısıtlanır"
+    },
+    {
+      "min": 0,
+      "name": "Konsey direnir",
+      "note": "Konsey meşruiyetini korur; epilog notu ‘Muhakeme tartışmalı’, uyanışlar itirazlı geçer"
+    }
+  ]
+}

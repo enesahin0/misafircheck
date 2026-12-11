@@ -1,0 +1,405 @@
+[
+  {
+    "id": "R1",
+    "perde": 7,
+    "title": "Mektup gerçek",
+    "truth": "Murad’ın mektubu sahte değil; pusulanın dönmesi gerçek bir alarm.",
+    "clues": [
+      {
+        "id": "clue_pusula_isinir",
+        "perde": 1,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_murad_el_yazisi",
+        "perde": 2,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_kekik_murekkep",
+        "perde": 3,
+        "mode": "duyusal"
+      },
+      {
+        "id": "clue_kapak_halka",
+        "perde": 7,
+        "mode": "nesne"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R2",
+    "perde": 14,
+    "title": "Kurtlar kefilsiz bırakılmış insanlar",
+    "truth": "Bozkır Kurtları eşkıya değil; Konsey’in ruhsat düzeninde kefili düşenler.",
+    "clues": [
+      {
+        "id": "clue_kurt_koku",
+        "perde": 5,
+        "mode": "duyusal"
+      },
+      {
+        "id": "clue_kefilsiz_ilan",
+        "perde": 8,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_borc_defteri",
+        "perde": 9,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_kizil_olcu",
+        "perde": 10,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_kurt_izi",
+        "perde": 12,
+        "mode": "diyalog"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R3",
+    "perde": 20,
+    "title": "Peçeli ulak Zeynep",
+    "truth": "Murad’ın mektuplarını taşıyan peçeli ulak Zeynep’tir.",
+    "clues": [
+      {
+        "id": "clue_pecel_ulak",
+        "perde": 2,
+        "mode": "gözlem"
+      },
+      {
+        "id": "clue_murad_arma",
+        "perde": 15,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_kemence_mum",
+        "perde": 16,
+        "mode": "duyusal"
+      },
+      {
+        "id": "clue_zeynep_goreme",
+        "perde": 20,
+        "mode": "diyalog"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R4",
+    "perde": 24,
+    "title": "Kızıl Mühür Konseyi",
+    "truth": "Ruhsatı, ölçüyü, borcu ve sigortayı tek elden yöneten bir düzen var: Kızıl Mühür Konseyi.",
+    "clues": [
+      {
+        "id": "clue_ruhsat_damgasi",
+        "perde": 2,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_kizil_olcu",
+        "perde": 10,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_bekir_panik",
+        "perde": 18,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_kara_kis_ali",
+        "perde": 23,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_kizil_mum_konsey",
+        "perde": 24,
+        "mode": "nesne"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R5",
+    "perde": 29,
+    "title": "Matteo’nun mektubu sahte",
+    "truth": "F1 mektubu Matteo’nun değil; yarı gerçeğe sahte satırlar eklenmiş, kâğıt Kerem’in defteriyle aynı.",
+    "clues": [
+      {
+        "id": "clue_kerem_kagit",
+        "perde": 10,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_gulek_defterleri",
+        "perde": 27,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_f1_mektup",
+        "perde": 28,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_f1_filigran",
+        "perde": 29,
+        "mode": "nesne"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R6",
+    "perde": 32,
+    "title": "Uyku hastalığı yok: uyuyanlar kefil",
+    "truth": "Uyuyanlar ahdi bozulan kefillerdir; Konsey bir ‘uyku ekonomisi’ kurmuştur.",
+    "clues": [
+      {
+        "id": "clue_ak_damga_sedef",
+        "perde": 6,
+        "mode": "gözlem"
+      },
+      {
+        "id": "clue_selma_baba",
+        "perde": 11,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_yatak_bedeli_ismail",
+        "perde": 18,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_kostas_uyku",
+        "perde": 30,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_hasan_uyku",
+        "perde": 31,
+        "mode": "gözlem"
+      },
+      {
+        "id": "clue_tonik_kekik_muhur",
+        "perde": 31,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_buyuk_kogus",
+        "perde": 32,
+        "mode": "yer"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R7",
+    "perde": 46,
+    "title": "Zümrüt’ün kızı Nare uyuyor",
+    "truth": "Başkâtip Zümrüt’ün kızı Nare, Kara Kış ahdinin altı kefilinden biridir.",
+    "clues": [
+      {
+        "id": "clue_nusret_ziyaret",
+        "perde": 32,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_zumrut_alt_kat",
+        "perde": 36,
+        "mode": "gözlem"
+      },
+      {
+        "id": "clue_nare_adi",
+        "perde": 39,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_nare_zumrut",
+        "perde": 46,
+        "mode": "diyalog"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R8",
+    "perde": 43,
+    "title": "Murad yaşıyor, Defne biliyordu",
+    "truth": "Murad Göreme yeraltında yaşıyor; Defne ona bakıyor.",
+    "clues": [
+      {
+        "id": "clue_defne_kacamak_a",
+        "perde": 3,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_defne_tonik",
+        "perde": 9,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_aksaray_tunel",
+        "perde": 13,
+        "mode": "yer"
+      },
+      {
+        "id": "clue_zeynep_goreme",
+        "perde": 20,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_tonik_kekik_muhur",
+        "perde": 31,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_murad_hayatta",
+        "perde": 43,
+        "mode": "gözlem"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R9",
+    "perde": 41,
+    "title": "‘Gölge’ Kerem’dir",
+    "truth": "Konsey’in muhbiri ‘Gölge’ Kerem’dir; sebebi kız kardeşi Hümeyra’nın yatak bedeli.",
+    "clues": [
+      {
+        "id": "clue_kerem_kagit",
+        "perde": 10,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_kerem_hep_once",
+        "perde": 17,
+        "mode": "gözlem"
+      },
+      {
+        "id": "clue_gulek_defterleri",
+        "perde": 27,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_yatak_makbuzu",
+        "perde": 36,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_taze_murekkep",
+        "perde": 38,
+        "mode": "duyusal"
+      },
+      {
+        "id": "clue_golge_birlesik",
+        "perde": 41,
+        "mode": "belge"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R10",
+    "perde": 46,
+    "title": "Kapak, Ahit Metni’dir",
+    "truth": "Pusula kapağının altındaki yazı altı satırlık Ahit Metni’dir; her satır bir Kapı’dır.",
+    "clues": [
+      {
+        "id": "clue_kapak_cizik",
+        "perde": 1,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_kapak_halka",
+        "perde": 7,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_alti_kapi_sozu",
+        "perde": 6,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_vakit_halka",
+        "perde": 33,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_ahit_metni",
+        "perde": 46,
+        "mode": "belge"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R11",
+    "perde": 46,
+    "title": "Kara Kış ahdi ‘ucu açık’",
+    "truth": "Zümrüt’ün çizim hatası: ‘bütün aç doyana dek’ süresiz ahittir; ancak şartı yerine gelirse biter.",
+    "clues": [
+      {
+        "id": "clue_murad_muhurdar",
+        "perde": 27,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_vakit_halka",
+        "perde": 33,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_m2_orte",
+        "perde": 34,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_nare_adi",
+        "perde": 39,
+        "mode": "diyalog"
+      },
+      {
+        "id": "clue_ucu_acik",
+        "perde": 46,
+        "mode": "belge"
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "R12",
+    "perde": 27,
+    "title": "Murad Konsey’in eski Mühürdarıydı",
+    "truth": "Murad Kara Kış’tan önce Konsey’in Sivas Mühürdarı’ydı; ahdi uyarmış, dinlenmemiş, ayrılmış.",
+    "clues": [
+      {
+        "id": "clue_ruhsat_damgasi",
+        "perde": 2,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_murad_arma",
+        "perde": 15,
+        "mode": "nesne"
+      },
+      {
+        "id": "clue_seyir_defteri",
+        "perde": 20,
+        "mode": "belge"
+      },
+      {
+        "id": "clue_murad_muhurdar",
+        "perde": 27,
+        "mode": "diyalog"
+      }
+    ],
+    "ok": true
+  }
+]

@@ -1,0 +1,196 @@
+[
+  {
+    "id": "merhametli",
+    "name": "Merhametli Usta",
+    "oy": 6,
+    "oy_list": [
+      "sivas",
+      "ankara",
+      "samsun",
+      "mersin",
+      "aydin",
+      "istanbul"
+    ],
+    "hizir": 4,
+    "W": 26,
+    "tier": "Konsey ilkeden mahkûm",
+    "traits": {
+      "yigitlik": 18,
+      "hikmet": 26,
+      "merhamet": 218,
+      "kurnazlik": 10
+    },
+    "ends": {
+      "A": "Güçlü",
+      "B": "Kırılgan",
+      "C": "Zayıf",
+      "C2": "Açık",
+      "D": "Açık"
+    },
+    "chosen": "a",
+    "flag_count": 51
+  },
+  {
+    "id": "kurnaz",
+    "name": "Kurnaz Tüccar",
+    "oy": 2,
+    "oy_list": [
+      "sivas",
+      "mersin"
+    ],
+    "hizir": 1,
+    "W": 6,
+    "tier": "Konsey direnir",
+    "traits": {
+      "yigitlik": 10,
+      "hikmet": 58,
+      "merhamet": 10,
+      "kurnazlik": 163
+    },
+    "ends": {
+      "A": "Kırılgan",
+      "B": "Güçlü",
+      "C": "Zayıf",
+      "C2": "Kapalı",
+      "D": "Kilitli"
+    },
+    "chosen": "b",
+    "flag_count": 28
+  },
+  {
+    "id": "yigit",
+    "name": "Yiğit Muhafız",
+    "oy": 2,
+    "oy_list": [
+      "ankara",
+      "samsun"
+    ],
+    "hizir": 1,
+    "W": 3,
+    "tier": "Konsey direnir",
+    "traits": {
+      "yigitlik": 148,
+      "hikmet": 42,
+      "merhamet": 16,
+      "kurnazlik": 18
+    },
+    "ends": {
+      "A": "Kırılgan",
+      "B": "Kırılgan",
+      "C": "Güçlü",
+      "C2": "Kapalı",
+      "D": "Kilitli"
+    },
+    "chosen": "c",
+    "flag_count": 29
+  },
+  {
+    "id": "hikmet",
+    "name": "Hikmet Âlimi",
+    "oy": 5,
+    "oy_list": [
+      "sivas",
+      "ankara",
+      "samsun",
+      "mersin",
+      "aydin"
+    ],
+    "hizir": 3,
+    "W": 22,
+    "tier": "Konsey ilkeden mahkûm",
+    "traits": {
+      "yigitlik": 35,
+      "hikmet": 161,
+      "merhamet": 63,
+      "kurnazlik": 10
+    },
+    "ends": {
+      "A": "Güçlü",
+      "B": "Kırılgan",
+      "C": "Güçlü",
+      "C2": "Kapalı",
+      "D": "Kilitli"
+    },
+    "chosen": "c",
+    "flag_count": 45
+  },
+  {
+    "id": "hizir",
+    "name": "Hızır’ın Misafiri (kusursuz yol)",
+    "oy": 6,
+    "oy_list": [
+      "sivas",
+      "ankara",
+      "samsun",
+      "mersin",
+      "aydin",
+      "istanbul"
+    ],
+    "hizir": 4,
+    "W": 26,
+    "tier": "Konsey ilkeden mahkûm",
+    "traits": {
+      "yigitlik": 18,
+      "hikmet": 79,
+      "merhamet": 167,
+      "kurnazlik": 10
+    },
+    "ends": {
+      "A": "Güçlü",
+      "B": "Kırılgan",
+      "C": "Güçlü",
+      "C2": "Açık",
+      "D": "Açık"
+    },
+    "chosen": "d",
+    "flag_count": 51
+  },
+  {
+    "id": "acele",
+    "name": "Acele Eden (yan görevsiz)",
+    "oy": 0,
+    "oy_list": [],
+    "hizir": 0,
+    "W": 0,
+    "tier": "Konsey direnir",
+    "traits": {
+      "yigitlik": 107,
+      "hikmet": 22,
+      "merhamet": 16,
+      "kurnazlik": 69
+    },
+    "ends": {
+      "A": "Kırılgan",
+      "B": "Güçlü",
+      "C": "Güçlü",
+      "C2": "Kapalı",
+      "D": "Kilitli"
+    },
+    "chosen": "b",
+    "flag_count": 21
+  },
+  {
+    "id": "yalniz",
+    "name": "Yalnız Kurt (yoldaşları reddeder)",
+    "oy": 0,
+    "oy_list": [],
+    "hizir": 0,
+    "W": 0,
+    "tier": "Konsey direnir",
+    "traits": {
+      "yigitlik": 106,
+      "hikmet": 30,
+      "merhamet": 10,
+      "kurnazlik": 75
+    },
+    "ends": {
+      "A": "Kırılgan",
+      "B": "Güçlü",
+      "C": "Güçlü",
+      "C2": "Kapalı",
+      "D": "Kilitli"
+    },
+    "chosen": "c",
+    "flag_count": 21
+  }
+]

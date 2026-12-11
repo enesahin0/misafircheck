@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dlc_karadeniz_obur",
+    "name": "Karadeniz’in Gölgesi (Obur)",
+    "hook": "Kefilsizler/Zigana: uyku ekonomisinden kaçan kefilsizlerin sığınağı Karadeniz yaylalarında; ‘obur’ halk dilinde Kara Kış’ın aç hayaleti.",
+    "tie": "P15–P21 yan kolu; D06 sonucu etkiler",
+    "w": "[Ö]"
+  },
+  {
+    "id": "dlc_kizil_krater",
+    "name": "Gökten Düşen: Kızıl Krater",
+    "hook": "Temel oyunda uzay/göktaşı yok [P GDD §3]: Mühür parçaları DÜNYASAL madenlerden (Kadim Oltu-Altın, Horasan çeliği); DLC yalnız ‘farklı bir mühür’ dokunuşu olarak göktaşı ekler.",
+    "tie": "Bağ yok (kasıtlı) — çakışma önlenir",
+    "w": "[P kısıt] [Ö bağ]"
+  },
+  {
+    "id": "dlc_istanbul_hayaleti",
+    "name": "İstanbul’un Hayaleti",
+    "hook": "Alkarısı’nın adı (P38) ve Bedesten mahzeni; D14 sonuna göre mahzenin sakinleri değişir.",
+    "tie": "P38, P62 sonrası",
+    "w": "[Ö]"
+  },
+  {
+    "id": "dlc_sahmaran_bahcesi",
+    "name": "Şahmaran’ın Bahçesi",
+    "hook": "İlk ahdin yeri: Belkıs’ın mağarası; M1’in ‘ilk öğün’ yeri; D07 kararına göre giriş şartı değişir.",
+    "tie": "P23–P27, P53",
+    "w": "[Ö]"
+  },
+  {
+    "id": "dlc_yedinci_kapi",
+    "name": "Yedinci Kapı (devam kancası)",
+    "hook": "DUNYA-HIKAYE’deki 7. bölge (Fırat & Güneydoğu): P62 sonunda Kapı Taşı’nda çatlak, P63’te pusula yeni yöne döner.",
+    "tie": "P62–P63",
+    "w": "[P 7. bölge bilgisi] [Ö bağ]"
+  }
+]

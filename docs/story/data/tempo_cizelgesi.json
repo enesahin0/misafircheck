@@ -1,0 +1,401 @@
+{
+  "totalSimHours": 236.5,
+  "personas": [
+    {
+      "id": "p1",
+      "name": "Gündelik (günde 1 oturum, 25 dk)",
+      "h_per_day": 4.0,
+      "days": 59.1,
+      "note": "0,42 sa canlı + 3,6 sa çevrimdışı (0,60×6 sa tavan) [P N-2]"
+    },
+    {
+      "id": "p2",
+      "name": "Düzenli (günde 2 oturum)",
+      "h_per_day": 7.6,
+      "days": 31.1,
+      "note": "2×0,42 + 2×3,6 sa"
+    },
+    {
+      "id": "p3",
+      "name": "Hevesli (günde 3 oturum)",
+      "h_per_day": 11.2,
+      "days": 21.1,
+      "note": "3×0,42 + 3×3,6 sa"
+    },
+    {
+      "id": "p4",
+      "name": "Haftasonu (2 gün × 3 oturum)",
+      "h_per_day": 3.2,
+      "days": 73.9,
+      "note": "haftada 22,4 sa ÷ 7"
+    },
+    {
+      "id": "p5",
+      "name": "7/24 açık (sekme açık)",
+      "h_per_day": 24.0,
+      "days": 9.9,
+      "note": "1 mevsim=1 hafta varsayımı bu kipte geçerli"
+    }
+  ],
+  "schedule": [
+    {
+      "no": 1,
+      "gap": 0,
+      "cum": 0.0
+    },
+    {
+      "no": 2,
+      "gap": 1.5,
+      "cum": 1.5
+    },
+    {
+      "no": 3,
+      "gap": 2.5,
+      "cum": 4.0
+    },
+    {
+      "no": 4,
+      "gap": 3.0,
+      "cum": 7.0
+    },
+    {
+      "no": 5,
+      "gap": 3.0,
+      "cum": 10.0
+    },
+    {
+      "no": 6,
+      "gap": 3.5,
+      "cum": 13.5
+    },
+    {
+      "no": 7,
+      "gap": 3.5,
+      "cum": 17.0
+    },
+    {
+      "no": 8,
+      "gap": 4.0,
+      "cum": 21.0
+    },
+    {
+      "no": 9,
+      "gap": 4.0,
+      "cum": 25.0
+    },
+    {
+      "no": 10,
+      "gap": 4.0,
+      "cum": 29.0
+    },
+    {
+      "no": 11,
+      "gap": 3.5,
+      "cum": 32.5
+    },
+    {
+      "no": 12,
+      "gap": 3.5,
+      "cum": 36.0
+    },
+    {
+      "no": 13,
+      "gap": 4.0,
+      "cum": 40.0
+    },
+    {
+      "no": 14,
+      "gap": 4.0,
+      "cum": 44.0
+    },
+    {
+      "no": 15,
+      "gap": 4.0,
+      "cum": 48.0
+    },
+    {
+      "no": 16,
+      "gap": 4.0,
+      "cum": 52.0
+    },
+    {
+      "no": 17,
+      "gap": 4.0,
+      "cum": 56.0
+    },
+    {
+      "no": 18,
+      "gap": 3.5,
+      "cum": 59.5
+    },
+    {
+      "no": 19,
+      "gap": 4.0,
+      "cum": 63.5
+    },
+    {
+      "no": 20,
+      "gap": 4.0,
+      "cum": 67.5
+    },
+    {
+      "no": 21,
+      "gap": 3.5,
+      "cum": 71.0
+    },
+    {
+      "no": 22,
+      "gap": 5.0,
+      "cum": 76.0
+    },
+    {
+      "no": 23,
+      "gap": 4.0,
+      "cum": 80.0
+    },
+    {
+      "no": 24,
+      "gap": 4.0,
+      "cum": 84.0
+    },
+    {
+      "no": 25,
+      "gap": 3.5,
+      "cum": 87.5
+    },
+    {
+      "no": 26,
+      "gap": 4.0,
+      "cum": 91.5
+    },
+    {
+      "no": 27,
+      "gap": 4.0,
+      "cum": 95.5
+    },
+    {
+      "no": 28,
+      "gap": 3.5,
+      "cum": 99.0
+    },
+    {
+      "no": 29,
+      "gap": 4.5,
+      "cum": 103.5
+    },
+    {
+      "no": 30,
+      "gap": 4.0,
+      "cum": 107.5
+    },
+    {
+      "no": 31,
+      "gap": 4.0,
+      "cum": 111.5
+    },
+    {
+      "no": 32,
+      "gap": 3.5,
+      "cum": 115.0
+    },
+    {
+      "no": 33,
+      "gap": 4.0,
+      "cum": 119.0
+    },
+    {
+      "no": 34,
+      "gap": 4.0,
+      "cum": 123.0
+    },
+    {
+      "no": 35,
+      "gap": 3.5,
+      "cum": 126.5
+    },
+    {
+      "no": 36,
+      "gap": 4.0,
+      "cum": 130.5
+    },
+    {
+      "no": 37,
+      "gap": 4.0,
+      "cum": 134.5
+    },
+    {
+      "no": 38,
+      "gap": 4.0,
+      "cum": 138.5
+    },
+    {
+      "no": 39,
+      "gap": 3.5,
+      "cum": 142.0
+    },
+    {
+      "no": 40,
+      "gap": 4.0,
+      "cum": 146.0
+    },
+    {
+      "no": 41,
+      "gap": 4.0,
+      "cum": 150.0
+    },
+    {
+      "no": 42,
+      "gap": 3.5,
+      "cum": 153.5
+    },
+    {
+      "no": 43,
+      "gap": 4.0,
+      "cum": 157.5
+    },
+    {
+      "no": 44,
+      "gap": 4.0,
+      "cum": 161.5
+    },
+    {
+      "no": 45,
+      "gap": 4.0,
+      "cum": 165.5
+    },
+    {
+      "no": 46,
+      "gap": 3.5,
+      "cum": 169.0
+    },
+    {
+      "no": 47,
+      "gap": 4.0,
+      "cum": 173.0
+    },
+    {
+      "no": 48,
+      "gap": 4.0,
+      "cum": 177.0
+    },
+    {
+      "no": 49,
+      "gap": 3.5,
+      "cum": 180.5
+    },
+    {
+      "no": 50,
+      "gap": 4.0,
+      "cum": 184.5
+    },
+    {
+      "no": 51,
+      "gap": 4.0,
+      "cum": 188.5
+    },
+    {
+      "no": 52,
+      "gap": 4.0,
+      "cum": 192.5
+    },
+    {
+      "no": 53,
+      "gap": 4.0,
+      "cum": 196.5
+    },
+    {
+      "no": 54,
+      "gap": 4.0,
+      "cum": 200.5
+    },
+    {
+      "no": 55,
+      "gap": 4.0,
+      "cum": 204.5
+    },
+    {
+      "no": 56,
+      "gap": 4.0,
+      "cum": 208.5
+    },
+    {
+      "no": 57,
+      "gap": 4.0,
+      "cum": 212.5
+    },
+    {
+      "no": 58,
+      "gap": 4.0,
+      "cum": 216.5
+    },
+    {
+      "no": 59,
+      "gap": 4.0,
+      "cum": 220.5
+    },
+    {
+      "no": 60,
+      "gap": 4.0,
+      "cum": 224.5
+    },
+    {
+      "no": 61,
+      "gap": 4.0,
+      "cum": 228.5
+    },
+    {
+      "no": 62,
+      "gap": 4.0,
+      "cum": 232.5
+    },
+    {
+      "no": 63,
+      "gap": 4.0,
+      "cum": 236.5
+    }
+  ],
+  "skillGates": [
+    {
+      "perde": 4,
+      "skill": "smithing",
+      "lv": 8,
+      "hoursBestRate": 0.12,
+      "cumSimHours": 7.0
+    },
+    {
+      "perde": 13,
+      "skill": "tailoring",
+      "lv": 15,
+      "hoursBestRate": 0.38,
+      "cumSimHours": 40.0
+    },
+    {
+      "perde": 21,
+      "skill": "forestry",
+      "lv": 20,
+      "hoursBestRate": 0.59,
+      "cumSimHours": 71.0
+    },
+    {
+      "perde": 26,
+      "skill": "cooking",
+      "lv": 22,
+      "hoursBestRate": 0.71,
+      "cumSimHours": 91.5
+    },
+    {
+      "perde": 33,
+      "skill": "alchemy",
+      "lv": 28,
+      "hoursBestRate": 1.26,
+      "cumSimHours": 119.0
+    },
+    {
+      "perde": 38,
+      "skill": "ahilik",
+      "lv": 25,
+      "hoursBestRate": 0.94,
+      "cumSimHours": 138.5
+    }
+  ]
+}

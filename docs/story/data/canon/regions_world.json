@@ -1,0 +1,621 @@
+{
+  "overworldAsset": "assets/images/map_anatolia_overworld_a3.png",
+  "overworldLinks": [
+    {
+      "from": "node_istanbul",
+      "to": "node_aydin",
+      "distanceKm": 440
+    },
+    {
+      "from": "node_istanbul",
+      "to": "node_ankara",
+      "distanceKm": 450
+    },
+    {
+      "from": "node_istanbul",
+      "to": "node_samsun",
+      "distanceKm": 680
+    },
+    {
+      "from": "node_aydin",
+      "to": "node_ankara",
+      "distanceKm": 540
+    },
+    {
+      "from": "node_aydin",
+      "to": "node_mersin",
+      "distanceKm": 690
+    },
+    {
+      "from": "node_ankara",
+      "to": "node_samsun",
+      "distanceKm": 410
+    },
+    {
+      "from": "node_ankara",
+      "to": "node_mersin",
+      "distanceKm": 480
+    },
+    {
+      "from": "node_ankara",
+      "to": "node_sivas",
+      "distanceKm": 440
+    },
+    {
+      "from": "node_samsun",
+      "to": "node_sivas",
+      "distanceKm": 340
+    },
+    {
+      "from": "node_mersin",
+      "to": "node_sivas",
+      "distanceKm": 510
+    }
+  ],
+  "regions": [
+    {
+      "id": "marmara",
+      "name": "Marmara Bölgesi",
+      "castleId": "node_istanbul",
+      "castleName": "İstanbul Kalesi",
+      "worldX": 0.205,
+      "worldY": 0.275,
+      "worldBounds": [
+        0.06,
+        0.15,
+        0.31,
+        0.4
+      ],
+      "mapAsset": "assets/images/map_region_marmara_a3.png",
+      "note": "Boğaz limanları, Galata Kulesi & deniz ticareti",
+      "nodes": [
+        {
+          "id": "node_istanbul",
+          "name": "İstanbul Kalesi",
+          "kind": "castle",
+          "x": 0.38,
+          "y": 0.43,
+          "note": "Galata & Kapalıçarşı · Cevher +%55"
+        },
+        {
+          "id": "node_iznik",
+          "name": "İznik",
+          "kind": "town",
+          "x": 0.68,
+          "y": 0.19,
+          "note": "Çini atölyeleri & göl kıyısı pazarı"
+        },
+        {
+          "id": "node_bursa",
+          "name": "Bursa",
+          "kind": "town",
+          "x": 0.48,
+          "y": 0.63,
+          "note": "İpek hanları & Uludağ eteği"
+        },
+        {
+          "id": "node_gebze_hani",
+          "name": "Gebze Hanı",
+          "kind": "inn",
+          "x": 0.91,
+          "y": 0.22,
+          "note": "Anadolu geçişi taş kervan durağı"
+        },
+        {
+          "id": "node_izmit_hani",
+          "name": "İzmit Hanı",
+          "kind": "inn",
+          "x": 0.86,
+          "y": 0.56,
+          "note": "Körfez kıyısı dinlenme hanı"
+        },
+        {
+          "id": "node_bilecik_hani",
+          "name": "Bilecik Hanı",
+          "kind": "inn",
+          "x": 0.85,
+          "y": 0.76,
+          "note": "Vadi geçidi eski kervansaray"
+        },
+        {
+          "id": "node_yalova",
+          "name": "Yalova",
+          "kind": "village",
+          "x": 0.25,
+          "y": 0.71,
+          "note": "Şifalı kaplıca & orman köyü"
+        },
+        {
+          "id": "node_mudanya",
+          "name": "Mudanya",
+          "kind": "village",
+          "x": 0.44,
+          "y": 0.79,
+          "note": "Zeytinli kıyı balıkçı köyü"
+        },
+        {
+          "id": "node_sapanca",
+          "name": "Sapanca",
+          "kind": "village",
+          "x": 0.74,
+          "y": 0.88,
+          "note": "Göl kenarı kereste & şifalı ot köyü"
+        }
+      ]
+    },
+    {
+      "id": "karadeniz",
+      "name": "Karadeniz Bölgesi",
+      "castleId": "node_samsun",
+      "castleName": "Samsun Kalesi",
+      "worldX": 0.545,
+      "worldY": 0.235,
+      "worldBounds": [
+        0.36,
+        0.12,
+        0.78,
+        0.34
+      ],
+      "mapAsset": "assets/images/map_region_karadeniz_a3.png",
+      "note": "Sisli iskeleler, kestane ormanları & taka ticareti",
+      "nodes": [
+        {
+          "id": "node_samsun",
+          "name": "Samsun Kalesi",
+          "kind": "castle",
+          "x": 0.66,
+          "y": 0.18,
+          "note": "Karadeniz limanı · Kereste +%40"
+        },
+        {
+          "id": "node_sinop",
+          "name": "Sinop",
+          "kind": "town",
+          "x": 0.18,
+          "y": 0.31,
+          "note": "Tarihi tersane & sakin burun limanı"
+        },
+        {
+          "id": "node_amasya",
+          "name": "Amasya",
+          "kind": "town",
+          "x": 0.74,
+          "y": 0.54,
+          "note": "Yeşilırmak kıyısı elma & bakır çarşısı"
+        },
+        {
+          "id": "node_bafra_hani",
+          "name": "Bafra Hanı",
+          "kind": "inn",
+          "x": 0.19,
+          "y": 0.75,
+          "note": "Odun fırınlı meşhur pide & yol hanı"
+        },
+        {
+          "id": "node_kastamonu_hani",
+          "name": "Kastamonu Hanı",
+          "kind": "inn",
+          "x": 0.83,
+          "y": 0.81,
+          "note": "Sisli geçit kervan sığınağı"
+        },
+        {
+          "id": "node_alacam",
+          "name": "Alaçam",
+          "kind": "village",
+          "x": 0.2,
+          "y": 0.6,
+          "note": "Gür çam & kestane orman köyü"
+        },
+        {
+          "id": "node_kavak",
+          "name": "Kavak",
+          "kind": "village",
+          "x": 0.46,
+          "y": 0.7,
+          "note": "Yayla yolu oduncu yerleşimi"
+        },
+        {
+          "id": "node_ladik",
+          "name": "Ladik",
+          "kind": "village",
+          "x": 0.62,
+          "y": 0.93,
+          "note": "Göl kıyısı şifalı ot & maden köyü"
+        }
+      ]
+    },
+    {
+      "id": "ege",
+      "name": "Ege Bölgesi",
+      "castleId": "node_aydin",
+      "castleName": "Aydın Kalesi",
+      "worldX": 0.165,
+      "worldY": 0.615,
+      "worldBounds": [
+        0.05,
+        0.42,
+        0.3,
+        0.82
+      ],
+      "mapAsset": "assets/images/map_region_ege_a3.png",
+      "note": "Zeytinlikler, antik mermer limanlar & kadırgalar",
+      "nodes": [
+        {
+          "id": "node_aydin",
+          "name": "Aydın Kalesi",
+          "kind": "castle",
+          "x": 0.64,
+          "y": 0.43,
+          "note": "Menderes ovası · Şifalı Ot +%45"
+        },
+        {
+          "id": "node_izmir",
+          "name": "İzmir",
+          "kind": "town",
+          "x": 0.38,
+          "y": 0.1,
+          "note": "Büyük kıyı limanı & kumaş bedesteni"
+        },
+        {
+          "id": "node_kusadasi",
+          "name": "Kuşadası",
+          "kind": "town",
+          "x": 0.35,
+          "y": 0.42,
+          "note": "Güvercinada açık deniz iskelesi"
+        },
+        {
+          "id": "node_efes",
+          "name": "Efes",
+          "kind": "town",
+          "x": 0.66,
+          "y": 0.62,
+          "note": "Mermer sütunlu kadim ticaret şehri"
+        },
+        {
+          "id": "node_tire_hani",
+          "name": "Tire Hanı",
+          "kind": "inn",
+          "x": 0.68,
+          "y": 0.12,
+          "note": "Keçe ve baharat tüccarları hanı"
+        },
+        {
+          "id": "node_soke_hani",
+          "name": "Söke Hanı",
+          "kind": "inn",
+          "x": 0.88,
+          "y": 0.32,
+          "note": "Ova kavşağı geniş kervansaray"
+        },
+        {
+          "id": "node_mugla_hani",
+          "name": "Muğla Hanı",
+          "kind": "inn",
+          "x": 0.83,
+          "y": 0.84,
+          "note": "Çam kokulu güney geçidi hanı"
+        },
+        {
+          "id": "node_odemis",
+          "name": "Ödemiş",
+          "kind": "village",
+          "x": 0.7,
+          "y": 0.03,
+          "note": "Bozdağ eteği ipek & incir köyü"
+        },
+        {
+          "id": "node_nazilli",
+          "name": "Nazilli",
+          "kind": "village",
+          "x": 0.76,
+          "y": 0.26,
+          "note": "Bereketli incir & dokuma köyü"
+        },
+        {
+          "id": "node_didim",
+          "name": "Didim",
+          "kind": "village",
+          "x": 0.12,
+          "y": 0.48,
+          "note": "Rüzgârlı kıyı tapınak köyü"
+        },
+        {
+          "id": "node_sultanhisar",
+          "name": "Sultanhisar",
+          "kind": "village",
+          "x": 0.48,
+          "y": 0.62,
+          "note": "Narenciye & zeytinlik yerleşimi"
+        },
+        {
+          "id": "node_bozdogan",
+          "name": "Bozdoğan",
+          "kind": "village",
+          "x": 0.89,
+          "y": 0.58,
+          "note": "Dağ eteği reçine & arıcılık köyü"
+        }
+      ]
+    },
+    {
+      "id": "akdeniz",
+      "name": "Akdeniz Bölgesi",
+      "castleId": "node_mersin",
+      "castleName": "Mersin Kalesi",
+      "worldX": 0.475,
+      "worldY": 0.785,
+      "worldBounds": [
+        0.31,
+        0.64,
+        0.68,
+        0.94
+      ],
+      "mapAsset": "assets/images/map_region_akdeniz_a3.png",
+      "note": "Toros geçitleri, narenciye bahçeleri & baharat limanı",
+      "nodes": [
+        {
+          "id": "node_mersin",
+          "name": "Mersin Kalesi",
+          "kind": "castle",
+          "x": 0.34,
+          "y": 0.64,
+          "note": "Akdeniz iskelesi · Baharat & Ot +%50"
+        },
+        {
+          "id": "node_tarsus",
+          "name": "Tarsus",
+          "kind": "town",
+          "x": 0.25,
+          "y": 0.26,
+          "note": "Kadim Roma yolu & şelale çarşısı"
+        },
+        {
+          "id": "node_alanya",
+          "name": "Alanya",
+          "kind": "town",
+          "x": 0.86,
+          "y": 0.56,
+          "note": "Kızıl Kule tersanesi & turunç pazarı"
+        },
+        {
+          "id": "node_liman_hani",
+          "name": "Liman Hanı",
+          "kind": "inn",
+          "x": 0.34,
+          "y": 0.4,
+          "note": "Kadırga kaptanlarının konakladığı han"
+        },
+        {
+          "id": "node_gulek_hani",
+          "name": "Gülek Hanı",
+          "kind": "inn",
+          "x": 0.79,
+          "y": 0.33,
+          "note": "Toros Boğazı kartal yuvası kervansaray"
+        },
+        {
+          "id": "node_camliyayla",
+          "name": "Çamlıyayla",
+          "kind": "village",
+          "x": 0.58,
+          "y": 0.24,
+          "note": "Serin Toros sedir ormanı köyü"
+        },
+        {
+          "id": "node_silifke",
+          "name": "Silifke",
+          "kind": "village",
+          "x": 0.69,
+          "y": 0.45,
+          "note": "Göksu kıyısı nar & şifalı ot köyü"
+        },
+        {
+          "id": "node_mut",
+          "name": "Mut",
+          "kind": "village",
+          "x": 0.93,
+          "y": 0.42,
+          "note": "Kaya oyma geçit & zeytin köyü"
+        }
+      ]
+    },
+    {
+      "id": "ic_anadolu",
+      "name": "İç Anadolu Bölgesi",
+      "castleId": "node_ankara",
+      "castleName": "Ankara Kalesi",
+      "worldX": 0.445,
+      "worldY": 0.465,
+      "worldBounds": [
+        0.31,
+        0.34,
+        0.64,
+        0.63
+      ],
+      "mapAsset": "assets/images/map_region_ic_anadolu_a3.png",
+      "note": "Ahî loncaları, altın bozkır & peri bacaları",
+      "nodes": [
+        {
+          "id": "node_ankara",
+          "name": "Ankara Kalesi",
+          "kind": "castle",
+          "x": 0.2,
+          "y": 0.15,
+          "note": "Ahî merkezi · Külçe +%40"
+        },
+        {
+          "id": "node_beypazari",
+          "name": "Beypazarı",
+          "kind": "town",
+          "x": 0.16,
+          "y": 0.51,
+          "note": "Gümüş telkâri & konak çarşısı"
+        },
+        {
+          "id": "node_konya",
+          "name": "Konya",
+          "kind": "town",
+          "x": 0.22,
+          "y": 0.85,
+          "note": "Selçuklu başkent pazarı & ilim ocağı"
+        },
+        {
+          "id": "node_kizilcahamam_hani",
+          "name": "Kızılcahamam Hanı",
+          "kind": "inn",
+          "x": 0.72,
+          "y": 0.19,
+          "note": "Çam ormanı sınırında sıcak su hanı"
+        },
+        {
+          "id": "node_aksaray_kervansaray",
+          "name": "Aksaray Kervansarayı",
+          "kind": "inn",
+          "x": 0.77,
+          "y": 0.86,
+          "note": "İpek Yolu’nun en görkemli taş hanı"
+        },
+        {
+          "id": "node_polatli",
+          "name": "Polatlı",
+          "kind": "village",
+          "x": 0.21,
+          "y": 0.36,
+          "note": "Altın buğday tarlaları & bozkır köyü"
+        },
+        {
+          "id": "node_goreme",
+          "name": "Göreme",
+          "kind": "village",
+          "x": 0.76,
+          "y": 0.33,
+          "note": "Peri bacaları arası taş oyma köy"
+        },
+        {
+          "id": "node_haymana",
+          "name": "Haymana",
+          "kind": "village",
+          "x": 0.21,
+          "y": 0.64,
+          "note": "Bozkır şifalı su & yün köyü"
+        },
+        {
+          "id": "node_urgup",
+          "name": "Ürgüp",
+          "kind": "village",
+          "x": 0.66,
+          "y": 0.64,
+          "note": "Bağcılık & kehribar taş ustaları"
+        },
+        {
+          "id": "node_nigde",
+          "name": "Niğde",
+          "kind": "village",
+          "x": 0.85,
+          "y": 0.71,
+          "note": "Aladağ eteği bakır & demir damarı"
+        },
+        {
+          "id": "node_karapinar",
+          "name": "Karapınar",
+          "kind": "village",
+          "x": 0.51,
+          "y": 0.92,
+          "note": "Tuzlu bozkır & volkanik obruk köyü"
+        }
+      ]
+    },
+    {
+      "id": "sivas",
+      "name": "Sivas Bölgesi",
+      "castleId": "node_sivas",
+      "castleName": "Sivas Kalesi",
+      "worldX": 0.745,
+      "worldY": 0.455,
+      "worldBounds": [
+        0.64,
+        0.32,
+        0.95,
+        0.66
+      ],
+      "mapAsset": "assets/images/map_region_sivas_a3.png",
+      "note": "Gök Medrese, demir örsleri & Selçuklu kervan geçidi",
+      "nodes": [
+        {
+          "id": "node_sivas",
+          "name": "Sivas Kalesi",
+          "kind": "castle",
+          "x": 0.54,
+          "y": 0.46,
+          "note": "Gök Medrese & Demirci Çarşısı · Külçe +%50"
+        },
+        {
+          "id": "node_yildizeli",
+          "name": "Yıldızeli",
+          "kind": "town",
+          "x": 0.1,
+          "y": 0.34,
+          "note": "Batı geçidi kervan kasabası"
+        },
+        {
+          "id": "node_sarkisla",
+          "name": "Şarkışla",
+          "kind": "town",
+          "x": 0.17,
+          "y": 0.65,
+          "note": "Âşıklar diyarı kilim & halı pazarı"
+        },
+        {
+          "id": "node_sultan_hani",
+          "name": "Sultan Hanı",
+          "kind": "inn",
+          "x": 0.72,
+          "y": 0.25,
+          "note": "Hancı Hagop’un ünlü taş kervansarayı"
+        },
+        {
+          "id": "node_kangal_hani",
+          "name": "Kangal Hanı",
+          "kind": "inn",
+          "x": 0.76,
+          "y": 0.8,
+          "note": "Güney yayla geçidi güvenli yol hanı"
+        },
+        {
+          "id": "node_gokcepinar",
+          "name": "Gökçepınar",
+          "kind": "village",
+          "x": 0.36,
+          "y": 0.14,
+          "note": "Berrak pınarlı demir & şifalı ot köyü"
+        },
+        {
+          "id": "node_camlibel",
+          "name": "Çamlıbel",
+          "kind": "village",
+          "x": 0.25,
+          "y": 0.2,
+          "note": "Yüksek çam geçidi kereste köyü"
+        },
+        {
+          "id": "node_hafik",
+          "name": "Hafik",
+          "kind": "village",
+          "x": 0.63,
+          "y": 0.11,
+          "note": "Göl kenarı sakin balıkçı & taş köyü"
+        },
+        {
+          "id": "node_divrigi",
+          "name": "Divriği",
+          "kind": "village",
+          "x": 0.71,
+          "y": 0.62,
+          "note": "Ulu Cami taş işçiliği & zengin demir ocağı"
+        }
+      ]
+    }
+  ]
+}

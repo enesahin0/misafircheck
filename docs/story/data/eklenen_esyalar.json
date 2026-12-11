@@ -1,0 +1,219 @@
+[
+  {
+    "id": "item_pusula_kapagi",
+    "nameKey": "item.pusula_kapagi.name",
+    "category": "relic",
+    "rarity": "legendary",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.2,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story"
+    ],
+    "spriteId": "ico_pusula_kapagi"
+  },
+  {
+    "id": "item_pusula_govdesi",
+    "nameKey": "item.pusula_govdesi.name",
+    "category": "relic",
+    "rarity": "legendary",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.4,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story"
+    ],
+    "spriteId": "ico_pusula_govdesi"
+  },
+  {
+    "id": "item_kapi_anahtari_demir",
+    "nameKey": "item.kapi_anahtari_demir.name",
+    "category": "relic",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.3,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "key"
+    ],
+    "spriteId": "ico_kapi_anahtari_demir"
+  },
+  {
+    "id": "item_kapi_kilimi",
+    "nameKey": "item.kapi_kilimi.name",
+    "category": "relic",
+    "rarity": "rare",
+    "tier": 2,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 1.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "textile"
+    ],
+    "spriteId": "ico_kapi_kilimi"
+  },
+  {
+    "id": "item_parca_soz",
+    "nameKey": "item.parca_soz.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_soz"
+  },
+  {
+    "id": "item_parca_emek",
+    "nameKey": "item.parca_emek.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_emek"
+  },
+  {
+    "id": "item_parca_riza",
+    "nameKey": "item.parca_riza.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_riza"
+  },
+  {
+    "id": "item_parca_sir",
+    "nameKey": "item.parca_sir.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_sir"
+  },
+  {
+    "id": "item_parca_vakit",
+    "nameKey": "item.parca_vakit.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_vakit"
+  },
+  {
+    "id": "item_parca_kefalet",
+    "nameKey": "item.parca_kefalet.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_parca_kefalet"
+  },
+  {
+    "id": "item_tunc_kulce",
+    "nameKey": "item.tunc_kulce.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 2,
+    "baseValue": 45,
+    "stackable": true,
+    "weight": 1.1,
+    "tags": [
+      "bar",
+      "metal",
+      "tier2"
+    ],
+    "spriteId": "ico_tunc_kulce"
+  },
+  {
+    "id": "item_sahte_parca",
+    "nameKey": "item.sahte_parca.name",
+    "category": "relic",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.5,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story",
+      "seal_piece"
+    ],
+    "spriteId": "ico_sahte_parca"
+  },
+  {
+    "id": "item_kefil_pusulasi",
+    "nameKey": "item.kefil_pusulasi.name",
+    "category": "relic",
+    "rarity": "legendary",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.4,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "story"
+    ],
+    "spriteId": "ico_kefil_pusulasi"
+  }
+]

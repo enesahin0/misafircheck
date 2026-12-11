@@ -1,0 +1,1565 @@
+{
+ "tarih": "2026-12-10",
+ "toplam": 222,
+ "sayim": {
+  "ok": 168,
+  "engelli": 40,
+  "hata": 14
+ },
+ "sonuc": [
+  {
+   "url": "https://gamedevreports.substack.com/p/gameanalytics-mobile-gaming-benchmarks",
+   "code": 200,
+   "final": "https://gamedevreports.substack.com/p/gameanalytics-mobile-gaming-benchmarks",
+   "ms": 1212,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/460590",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/460590",
+   "ms": 1583,
+   "class": "ok"
+  },
+  {
+   "url": "https://devdocs.xbox.com/gaming/accessibility/xbox-accessibility-guidelines/109",
+   "code": 200,
+   "final": "https://docs.xbox.com/",
+   "ms": 806,
+   "class": "ok"
+  },
+  {
+   "url": "https://wiki.guildwars2.com/wiki/Story_Journal",
+   "code": 200,
+   "final": "https://wiki.guildwars2.com/wiki/Story_Journal",
+   "ms": 667,
+   "class": "ok"
+  },
+  {
+   "url": "https://studiobinder.com/blog/dan-harmon-story-circle",
+   "code": 200,
+   "final": "https://www.studiobinder.com/blog/dan-harmon-story-circle/",
+   "ms": 1027,
+   "class": "ok"
+  },
+  {
+   "url": "https://reedsy.com/blog/guide/story-structure/dan-harmon-story-circle/",
+   "code": 200,
+   "final": "https://reedsy.com/blog/guide/story-structure/dan-harmon-story-circle/",
+   "ms": 831,
+   "class": "ok"
+  },
+  {
+   "url": "https://academic.macmillan.com/academictrade/9780865479937/theanatomyofstory",
+   "code": 200,
+   "final": "https://academic.macmillan.com/academictrade/9780865479937/theanatomyofstory/",
+   "ms": 364,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.publishersweekly.com/9780865479517",
+   "code": 200,
+   "final": "https://www.publishersweekly.com/9780865479517",
+   "ms": 444,
+   "class": "ok"
+  },
+  {
+   "url": "https://medium.com/@pirangy/the-seven-key-steps-of-story-structure-john-truby-the-anatomy-of-story-d04a9c60031f",
+   "code": 403,
+   "final": "https://medium.com/@pirangy/the-seven-key-steps-of-story-structure-john-truby-the-anatomy-of-story-d04a9c60031f",
+   "ms": 282,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.simonandschuster.com/books/The-Art-of-Dramatic-Writing/Lajos-Egri/9780671213329",
+   "code": 403,
+   "final": "https://www.simonandschuster.com/books/The-Art-of-Dramatic-Writing/Lajos-Egri/9780671213329",
+   "ms": 194,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lajos_Egri",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Lajos_Egri",
+   "ms": 238,
+   "class": "ok"
+  },
+  {
+   "url": "https://mckeestory.com/do-your-scenes-turn/",
+   "code": 200,
+   "final": "https://mckeestory.com/do-your-scenes-turn/",
+   "ms": 1609,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/character-arcs-2/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/character-arcs-2/",
+   "ms": 64,
+   "class": "hata"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/character-arcs-3/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/character-arcs-3/",
+   "ms": 85,
+   "class": "hata"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/character-arcs-4/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/character-arcs-4/",
+   "ms": 87,
+   "class": "hata"
+  },
+  {
+   "url": "https://umbrex.com/?p=400250",
+   "code": 520,
+   "final": "https://umbrex.com/?p=400250",
+   "ms": 128,
+   "class": "hata"
+  },
+  {
+   "url": "https://scriptmag.com/features/column-d-screenplay-structure-dreaded-page-numbers",
+   "code": 200,
+   "final": "https://scriptmag.com/features/column-d-screenplay-structure-dreaded-page-numbers",
+   "ms": 149,
+   "class": "ok"
+  },
+  {
+   "url": "https://studiobinder.com/blog/syd-field-screenwriting",
+   "code": 200,
+   "final": "https://www.studiobinder.com/blog/syd-field-screenwriting/",
+   "ms": 836,
+   "class": "ok"
+  },
+  {
+   "url": "https://blog.reedsy.com/guide/story-structure/save-the-cat-beat-sheet",
+   "code": 200,
+   "final": "https://reedsy.com/blog/guide/story-structure/save-the-cat-beat-sheet/",
+   "ms": 962,
+   "class": "ok"
+  },
+  {
+   "url": "https://umbrex.com/?p=400280",
+   "code": 520,
+   "final": "https://umbrex.com/?p=400280",
+   "ms": 140,
+   "class": "hata"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/The_Writer%27s_Journey:_Mythic_Structure_For_Writers",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/The_Writer%27s_Journey:_Mythic_Structure_For_Writers",
+   "ms": 215,
+   "class": "ok"
+  },
+  {
+   "url": "https://blog.reedsy.com/guide/story-structure/heros-journey/",
+   "code": 200,
+   "final": "https://reedsy.com:443/blog/guide/story-structure/heros-journey/",
+   "ms": 753,
+   "class": "ok"
+  },
+  {
+   "url": "https://theconversation.com/are-you-monomythic-joseph-campbell-and-the-heros-journey-27074",
+   "code": 200,
+   "final": "https://theconversation.com/are-you-monomythic-joseph-campbell-and-the-heros-journey-27074",
+   "ms": 157,
+   "class": "ok"
+  },
+  {
+   "url": "https://writingexcuses.com/writing-excuses-7-41-seven-point-story-structure/",
+   "code": 200,
+   "final": "https://writingexcuses.com/writing-excuses-7-41-seven-point-story-structure/",
+   "ms": 155,
+   "class": "ok"
+  },
+  {
+   "url": "https://reedsy.com/blog/guide/story-structure/seven-point-story-structure/",
+   "code": 200,
+   "final": "https://reedsy.com/blog/guide/story-structure/seven-point-story-structure/",
+   "ms": 405,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Kish%C5%8Dtenketsu",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Kish%C5%8Dtenketsu",
+   "ms": 244,
+   "class": "ok"
+  },
+  {
+   "url": "https://mythicscribes.com/?p=6914",
+   "code": 200,
+   "final": "https://mythicscribes.com/plot/kishotenketsu/",
+   "ms": 1912,
+   "class": "ok"
+  },
+  {
+   "url": "https://thealexandrian.net/?p=7985",
+   "code": 200,
+   "final": "https://thealexandrian.net/wordpress/7985/roleplaying-games/node-based-scenario-design-part-3-inverting-the-three-clue-rule",
+   "ms": 462,
+   "class": "ok"
+  },
+  {
+   "url": "https://thealexandrian.net/creations/misc/node-design/node-design.html",
+   "code": 200,
+   "final": "https://thealexandrian.net/creations/misc/node-design/node-design.html",
+   "ms": 146,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.ifwiki.org/Standard_Patterns_in_Choice-Based_Games",
+   "code": 200,
+   "final": "https://www.ifwiki.org/Standard_Patterns_in_Choice-Based_Games",
+   "ms": 288,
+   "class": "ok"
+  },
+  {
+   "url": "https://emshort.blog/2016/11/05/small-scale-structures-in-cyoa/",
+   "code": 403,
+   "final": "https://emshort.blog/2016/11/05/small-scale-structures-in-cyoa/",
+   "ms": 111,
+   "class": "engelli"
+  },
+  {
+   "url": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "code": 403,
+   "final": "https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/",
+   "ms": 125,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.failbettergames.com/fallen-london-writer-guidelines-part-i/",
+   "code": 200,
+   "final": "https://www.failbettergames.com/news/fallen-london-writer-guidelines-part-i",
+   "ms": 344,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fallen_London",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Fallen_London",
+   "ms": 102,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-",
+   "ms": 194,
+   "class": "ok"
+  },
+  {
+   "url": "https://pub.dev/packages/ink_dart",
+   "code": 200,
+   "final": "https://pub.dev/packages/ink_dart",
+   "ms": 80,
+   "class": "ok"
+  },
+  {
+   "url": "https://pub.dev/packages/flutter_ink",
+   "code": 200,
+   "final": "https://pub.dev/packages/flutter_ink",
+   "ms": 71,
+   "class": "ok"
+  },
+  {
+   "url": "https://github.com/inkle/ink",
+   "code": 403,
+   "final": "https://github.com/inkle/ink",
+   "ms": 58,
+   "class": "engelli"
+  },
+  {
+   "url": "https://gdconf.com/news/roguelikes-and-narrative-design-hades-creative-director-greg-kasavin-gdc-podcast-ep-16",
+   "code": 200,
+   "final": "https://gdconf.com/article/roguelikes-and-narrative-design-with-hades-creative-director-greg-kasavin-gdc-podcast-ep-16/",
+   "ms": 1023,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/how-supergiant-weaves-narrative-rewards-into-i-hades-i-cycle-of-perpetual-death",
+   "ms": 225,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamespot.com/articles/hades-writer-explains-script-philosophy-after-player-discovers-incredible-detail/1100-6482650/",
+   "code": 403,
+   "final": "https://www.gamespot.com/articles/hades-writer-explains-script-philosophy-after-player-discovers-incredible-detail/1100-6482650/",
+   "ms": 185,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.pcgamer.com/games/rpg/disco-elysium-had-so-much-text-it-broke-the-branching-narrative-software-we-were-writing-too-much",
+   "code": 200,
+   "final": "https://www.pcgamer.com/games/rpg/disco-elysium-had-so-much-text-it-broke-the-branching-narrative-software-we-were-writing-too-much/",
+   "ms": 233,
+   "class": "ok"
+  },
+  {
+   "url": "https://informit.com/articles/article.aspx?p=2228802",
+   "code": 200,
+   "final": "https://www.informit.com:443/articles/",
+   "ms": 1547,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/A_Dark_Room",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/A_Dark_Room",
+   "ms": 123,
+   "class": "ok"
+  },
+  {
+   "url": "https://media.gdcvault.com/GDC+2021/ArthurDavis_ADarkRoomNarrativeReview.pdf",
+   "code": 200,
+   "final": "https://media.gdcvault.com/GDC+2021/ArthurDavis_ADarkRoomNarrativeReview.pdf",
+   "ms": 129,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Universal_Paperclips",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Universal_Paperclips",
+   "ms": 83,
+   "class": "ok"
+  },
+  {
+   "url": "https://if50.substack.com/p/2017-universal-paperclips",
+   "code": 200,
+   "final": "https://if50.substack.com/p/2017-universal-paperclips",
+   "ms": 158,
+   "class": "ok"
+  },
+  {
+   "url": "https://antimatter-dimensions.fandom.com/wiki/Celestials",
+   "code": 403,
+   "final": "https://antimatter-dimensions.fandom.com/wiki/Celestials",
+   "ms": 163,
+   "class": "engelli"
+  },
+  {
+   "url": "https://fallenlondon.wiki/wiki/Beginner's_Guide",
+   "code": 200,
+   "final": "https://fallenlondon.wiki/wiki/Beginner's_Guide",
+   "ms": 109,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamesbrief.com/2012/09/my-f2p-journey-fallen-london/",
+   "code": 200,
+   "final": "https://www.gamesbrief.com/2012/09/my-f2p-journey-fallen-london/",
+   "ms": 746,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.failbettergames.com/news/candles-and-their-cousins",
+   "code": 200,
+   "final": "https://www.failbettergames.com/news/candles-and-their-cousins",
+   "ms": 282,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.pcgamer.com/au/how-reigns-and-its-forthcoming-sequel-make-their-tinderocracy-work",
+   "code": 200,
+   "final": "https://www.pcgamer.com/how-reigns-and-its-forthcoming-sequel-make-their-tinderocracy-work/",
+   "ms": 1038,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.inverse.com/article/23117-reigns-francois-alliot-nerial-developer-interview",
+   "code": 200,
+   "final": "https://www.inverse.com/gaming/23117-reigns-francois-alliot-nerial-developer-interview",
+   "ms": 249,
+   "class": "ok"
+  },
+  {
+   "url": "https://stardewvalleywiki.com/Friendship",
+   "code": 200,
+   "final": "https://stardewvalleywiki.com/Friendship",
+   "ms": 281,
+   "class": "ok"
+  },
+  {
+   "url": "https://stardewvalleywiki.com/Heart",
+   "code": 200,
+   "final": "https://stardewvalleywiki.com/Heart",
+   "ms": 427,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/business/how-citizen-sleeper-was-inspired-by-tabletop-rpgs-and-gig-work",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/business/how-citizen-sleeper-was-inspired-by-tabletop-rpgs-and-gig-work",
+   "ms": 126,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedeveloper.com/art/deep-dive-the-art-of-pentiment",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/art/deep-dive-the-art-of-pentiment",
+   "ms": 231,
+   "class": "ok"
+  },
+  {
+   "url": "https://superjumpmagazine.com/crafting-pentiments-medieval-narrative",
+   "code": 200,
+   "final": "https://www.superjumpmagazine.com/crafting-pentiments-medieval-narrative/",
+   "ms": 623,
+   "class": "ok"
+  },
+  {
+   "url": "https://gameinformer.com/b/features/archive/2016/08/20/the-story-behind-the-story-of-the-witcher-3",
+   "code": 200,
+   "final": "https://gameinformer.com/b/features/archive/2016/08/20/the-story-behind-the-story-of-the-witcher-3",
+   "ms": 112,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/marketing/10-key-takeaways-from-the-quest-design-of-cyberpunk-2077-and-the-witcher-3",
+   "ms": 110,
+   "class": "ok"
+  },
+  {
+   "url": "https://mcvuk.com/the-witcher-3-quest-designers-talk-balancing-story-with-gameplay-and-declaring-war-on-fetch-quests/",
+   "code": 403,
+   "final": "https://mcvuk.com/the-witcher-3-quest-designers-talk-balancing-story-with-gameplay-and-declaring-war-on-fetch-quests/",
+   "ms": 68,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.kayseri.bel.tr/uploads/pdf/kultepe_kanis.pdf",
+   "code": 200,
+   "final": "https://www.kayseri.bel.tr/uploads/pdf/kultepe_kanis.pdf",
+   "ms": 4415,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.ntv.com.tr/sanat/ticaretin-5-bin-yillik-izleri-unesco-listesinde,ttBGsEBQ1kqSovcNGZlRAg",
+   "code": 200,
+   "final": "https://www.ntv.com.tr/sanat/ticaretin-5-bin-yillik-izleri-unesco-listesinde,ttBGsEBQ1kqSovcNGZlRAg",
+   "ms": 226,
+   "class": "ok"
+  },
+  {
+   "url": "https://hurriyet.com.tr/gundem/camur-zarfta-korunuyordu-kirmadan-okumayi-basardilar-43202895",
+   "code": 200,
+   "final": "https://www.hurriyet.com.tr/gundem/camur-zarfta-korunuyordu-kirmadan-okumayi-basardilar-43202895",
+   "ms": 1855,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/kultepe-oren-yeri-0388a",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/kultepe-oren-yeri-0388a",
+   "ms": 1141,
+   "class": "ok"
+  },
+  {
+   "url": "https://publish.mersin.edu.tr/index.php/icel/article/download/29/22/832",
+   "code": 0,
+   "final": "https://publish.mersin.edu.tr/index.php/icel/article/download/29/22/832",
+   "ms": 259,
+   "class": "hata"
+  },
+  {
+   "url": "https://www.motleyturkey.com/the-myth-of-sahmeran",
+   "code": 403,
+   "final": "https://www.motleyturkey.com/the-myth-of-sahmeran",
+   "ms": 542,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.ntv.com.tr/n-life/kultur-ve-sanat/sahmeran-sahmaran-hikayesi-nereden-geliyor-iste-sahmeran-efsanesi,achUwJ30YkGR0J8YmVZFNA",
+   "code": 200,
+   "final": "https://www.ntv.com.tr/n-life/kultur-ve-sanat/sahmeran-sahmaran-hikayesi-nereden-geliyor-iste-sahmeran-efsanesi,achUwJ30YkGR0J8YmVZFNA",
+   "ms": 210,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.wikipedia.org/wiki/Shahmeran_Hamam",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Shahmeran_Hamam",
+   "ms": 249,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/3368096",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/3368096",
+   "ms": 1442,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/tr/download/article-file/441243",
+   "code": 200,
+   "final": "https://dergipark.org.tr/tr/download/article-file/441243",
+   "ms": 1175,
+   "class": "ok"
+  },
+  {
+   "url": "https://ich.unesco.org/en/RL/spring-celebration-hdrellez-01284",
+   "code": 200,
+   "final": "https://ich.unesco.org/en/RL/spring-celebration-hdrellez-01284",
+   "ms": 5419,
+   "class": "ok"
+  },
+  {
+   "url": "https://ich.unesco.org/en/Decisions/12.COM/11.b.33",
+   "code": 200,
+   "final": "https://ich.unesco.org/en/Decisions/12.COM/11.b.33",
+   "ms": 778,
+   "class": "ok"
+  },
+  {
+   "url": "https://belleten.gov.tr/tam-metin/1736/tur",
+   "code": 200,
+   "final": "https://belleten.gov.tr/tam-metin/1736/tur",
+   "ms": 926,
+   "class": "ok"
+  },
+  {
+   "url": "https://esnafkoop.ticaret.gov.tr/data/619cf34813b8768f14ee21b7/Ahiname_14_031221.pdf",
+   "code": 200,
+   "final": "https://esnafkoop.ticaret.gov.tr/data/619cf34813b8768f14ee21b7/Ahiname_14_031221.pdf",
+   "ms": 45008,
+   "class": "ok"
+  },
+  {
+   "url": "https://archive.org/download/ahilik-arsivi-sempozyum-ansiklopedi/Ahilik%20Ansiklopedisi%20Cilt-I.pdf",
+   "code": 200,
+   "final": "https://ia600602.us.archive.org/12/items/ahilik-arsivi-sempozyum-ansiklopedi/Ahilik%20Ansiklopedisi%20Cilt-I.pdf",
+   "ms": 20029,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/ahilik-5",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/ahilik-5",
+   "ms": 905,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.haberturk.com/konya-haberleri/39201848-konyada-ahilik-haftasi-set-kusanma-toreniyle-kutlandi",
+   "code": 200,
+   "final": "https://yerel-haberler.haberturk.com/konya-haberleri/konyada-ahilik-haftasi-set-kusanma-toreniyle-kutlandi-39201848",
+   "ms": 2491,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/2504832",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/2504832",
+   "ms": 1462,
+   "class": "ok"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/kervansaray",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/kervansaray",
+   "ms": 736,
+   "class": "ok"
+  },
+  {
+   "url": "https://acikbilim.yok.gov.tr/handle/20.500.12812/424499",
+   "code": 0,
+   "final": "https://acikbilim.yok.gov.tr/handle/20.500.12812/424499",
+   "ms": 51,
+   "class": "hata"
+  },
+  {
+   "url": "https://acikerisim.fsm.edu.tr/bitstreams/9b31919e-0d10-49f6-8057-8df94466ee43/download",
+   "code": 200,
+   "final": "https://acikerisim.fsm.edu.tr/server/api/core/bitstreams/9b31919e-0d10-49f6-8057-8df94466ee43/content",
+   "ms": 20040,
+   "class": "ok"
+  },
+  {
+   "url": "https://wikiwand.com/en/articles/List_of_Seljuk_hans_and_kervansarays_in_Turkey",
+   "code": 403,
+   "final": "https://wikiwand.com/en/articles/List_of_Seljuk_hans_and_kervansarays_in_Turkey",
+   "ms": 243,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sultan_Han",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Sultan_Han",
+   "ms": 219,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Book_of_Dede_Korkut",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Book_of_Dede_Korkut",
+   "ms": 151,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.turkedebiyati.org/dede-korkut-hikayelerinin-ozeti/",
+   "code": 200,
+   "final": "https://www.turkedebiyati.org/dede-korkut-hikayelerinin-ozeti/",
+   "ms": 505,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tepeg%C3%B6z",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Tepeg%C3%B6z",
+   "ms": 211,
+   "class": "ok"
+  },
+  {
+   "url": "https://iranicaonline.org/articles/kroglu-i-literary-tradition",
+   "code": 403,
+   "final": "https://iranicaonline.org/articles/kroglu-i-literary-tradition",
+   "ms": 122,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Koroghlu",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Koroghlu",
+   "ms": 222,
+   "class": "ok"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/evliya-celebi",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/evliya-celebi",
+   "ms": 522,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.worldhistory.org/Evliya_Celebi/",
+   "code": 403,
+   "final": "https://www.worldhistory.org/Evliya_Celebi/",
+   "ms": 148,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Seyahatname",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Seyahatname",
+   "ms": 95,
+   "class": "ok"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/meddah",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/meddah",
+   "ms": 651,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Meddah",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Meddah",
+   "ms": 96,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/135981",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/135981",
+   "ms": 1483,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.bilgenc.com/masal-tekerlemeleri/",
+   "code": 403,
+   "final": "https://www.bilgenc.com/masal-tekerlemeleri/",
+   "ms": 432,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Derinkuyu_Underground_City",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Derinkuyu_Underground_City",
+   "ms": 199,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.history.com/articles/derinkuyu-turkey-underground-city",
+   "code": 200,
+   "final": "https://www.history.com/articles/derinkuyu-turkey-underground-city",
+   "ms": 256,
+   "class": "ok"
+  },
+  {
+   "url": "https://whc.unesco.org/en/list/358",
+   "code": 403,
+   "final": "https://whc.unesco.org/en/list/358",
+   "ms": 110,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Divri%C4%9Fi_Great_Mosque",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Divri%C4%9Fi_Great_Mosque",
+   "ms": 368,
+   "class": "ok"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/gokmedrese--sivas",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/gokmedrese--sivas",
+   "ms": 725,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/G%C3%B6k_Medrese,_Sivas",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/G%C3%B6k_Medrese,_Sivas",
+   "ms": 265,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Eshab-%C4%B1_Kehf_Cave",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Eshab-%C4%B1_Kehf_Cave",
+   "ms": 181,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/eshab-i-kehf-tarsus-9db69",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/eshab-i-kehf-tarsus-9db69",
+   "ms": 1078,
+   "class": "ok"
+  },
+  {
+   "url": "https://madainproject.com/cave_of_the_seven_sleepers",
+   "code": 200,
+   "final": "https://madainproject.com/cave_of_the_seven_sleepers",
+   "ms": 435,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/simurg-zumruduanka",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/simurg-zumruduanka",
+   "ms": 714,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.turkedebiyati.org/anka/",
+   "code": 200,
+   "final": "https://www.turkedebiyati.org/anka/",
+   "ms": 370,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.worldhistory.org/article/797/ancient-greek-coins/",
+   "code": 403,
+   "final": "https://www.worldhistory.org/article/797/ancient-greek-coins/",
+   "ms": 354,
+   "class": "engelli"
+  },
+  {
+   "url": "https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis",
+   "code": 200,
+   "final": "https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis",
+   "ms": 390,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Croeseid",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Croeseid",
+   "ms": 91,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/kapalicarsi-7d9f5461",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/kapalicarsi-7d9f5461",
+   "ms": 1120,
+   "class": "ok"
+  },
+  {
+   "url": "https://istanbultarihi.ist/561-istanbuls-bedestens",
+   "code": 200,
+   "final": "https://istanbultarihi.ist/561-istanbuls-bedestens",
+   "ms": 861,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Galata",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Galata",
+   "ms": 227,
+   "class": "ok"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/ceneviz",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/ceneviz",
+   "ms": 443,
+   "class": "ok"
+  },
+  {
+   "url": "https://archnet.org/sites/8249",
+   "code": 429,
+   "final": "https://archnet.org/sites/8249",
+   "ms": 217,
+   "class": "engelli"
+  },
+  {
+   "url": "https://ich.unesco.org/en/RL/karagz-turkish-shadow-theatre-00180",
+   "code": 200,
+   "final": "https://ich.unesco.org/en/RL/karagz-turkish-shadow-theatre-00180",
+   "ms": 837,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/tr/detay/karakoncolos-312b9",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/karakoncolos-312b9",
+   "ms": 1204,
+   "class": "ok"
+  },
+  {
+   "url": "https://academicrepository.khas.edu.tr/entities/publication/84d461af-5586-4c43-9c58-f44979f0b9e2",
+   "code": 403,
+   "final": "https://academicrepository.khas.edu.tr/entities/publication/84d461af-5586-4c43-9c58-f44979f0b9e2",
+   "ms": 835,
+   "class": "engelli"
+  },
+  {
+   "url": "https://whc.unesco.org/en/list/377",
+   "code": 403,
+   "final": "https://whc.unesco.org/en/list/377",
+   "ms": 103,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.unesco.org/silkroad/silk-road-themes/documentary-heritage/hittite-cuneiform-tablets-bogazkoy",
+   "code": 200,
+   "final": "https://www.unesco.org/en/silkroads",
+   "ms": 2427,
+   "class": "ok"
+  },
+  {
+   "url": "https://penn.museum/sites/gordion/?p=326",
+   "code": 200,
+   "final": "https://www.penn.museum/sites/",
+   "ms": 366,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.worldhistory.org/Gordium/",
+   "code": 403,
+   "final": "https://www.worldhistory.org/Gordium/",
+   "ms": 144,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Seal_of_Solomon",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Seal_of_Solomon",
+   "ms": 152,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.jewishencyclopedia.com/articles/13843-solomon",
+   "code": 200,
+   "final": "https://www.jewishencyclopedia.com/articles/13843-solomon",
+   "ms": 233,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.metmuseum.org/en/essays/amulets-and-talismans-from-the-islamic-world",
+   "code": 429,
+   "final": "https://www.metmuseum.org/en/essays/amulets-and-talismans-from-the-islamic-world",
+   "ms": 244,
+   "class": "engelli"
+  },
+  {
+   "url": "https://islamansiklopedisi.org.tr/koza-hani",
+   "code": 200,
+   "final": "https://islamansiklopedisi.org.tr/koza-hani",
+   "ms": 718,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/214597",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/214597",
+   "ms": 1489,
+   "class": "ok"
+  },
+  {
+   "url": "https://kureansiklopedi.com/detay/turk-kulturunde-vampirler",
+   "code": 200,
+   "final": "https://kureansiklopedi.com/tr/detay/turk-kulturunde-vampirler",
+   "ms": 1383,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Sumela_Monastery",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Sumela_Monastery",
+   "ms": 111,
+   "class": "ok"
+  },
+  {
+   "url": "https://tor.com/2009/11/02/mosaics-and-charioteers-guy-gavriel-kays-sarantine-mosaic",
+   "code": 403,
+   "final": "https://reactormag.com/2009/11/02/mosaics-and-charioteers-guy-gavriel-kays-sarantine-mosaic",
+   "ms": 439,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lord_of_Emperors",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Lord_of_Emperors",
+   "ms": 105,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.penguinrandomhouse.com/series/BQR/sarantine-mosaic/",
+   "code": 200,
+   "final": "https://www.penguinrandomhouse.com/series/BQR/sarantine-mosaic/",
+   "ms": 272,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.arts.gov/sites/default/files/Readers-Guide-WizardofEarthsea.pdf",
+   "code": 200,
+   "final": "https://www.arts.gov/sites/default/files/Readers-Guide-WizardofEarthsea.pdf",
+   "ms": 191,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Le_Guin_and_Taoism",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Le_Guin_and_Taoism",
+   "ms": 128,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.litcharts.com/lit/a-wizard-of-earthsea/themes/cosmic-balance",
+   "code": 200,
+   "final": "https://www.litcharts.com/lit/a-wizard-of-earthsea/themes/cosmic-balance",
+   "ms": 666,
+   "class": "ok"
+  },
+  {
+   "url": "https://faq.brandonsanderson.com/knowledge-base/what-are-sandersons-laws-of-magic/",
+   "code": 200,
+   "final": "https://faq.brandonsanderson.com/knowledge-base/what-are-sandersons-laws-of-magic/",
+   "ms": 380,
+   "class": "ok"
+  },
+  {
+   "url": "https://coppermind.net/wiki/Sanderson%27s_Laws_of_Magic",
+   "code": 403,
+   "final": "https://coppermind.net/wiki/Sanderson%27s_Laws_of_Magic",
+   "ms": 117,
+   "class": "engelli"
+  },
+  {
+   "url": "https://brandonsanderson.com/sandersons-second-law/",
+   "code": 403,
+   "final": "https://brandonsanderson.com/sandersons-second-law/",
+   "ms": 157,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/The_Lies_of_Locke_Lamora",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/The_Lies_of_Locke_Lamora",
+   "ms": 169,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.npr.org/2015/08/29/435543005/the-gentlemen-bastards-unfold-sumptuous-stories-within-stories",
+   "code": 403,
+   "final": "https://www.npr.org/2015/08/29/435543005/the-gentlemen-bastards-unfold-sumptuous-stories-within-stories",
+   "ms": 182,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/%C4%B0hsan_Oktay_Anar",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/%C4%B0hsan_Oktay_Anar",
+   "ms": 198,
+   "class": "ok"
+  },
+  {
+   "url": "https://dergipark.org.tr/en/download/article-file/186779",
+   "code": 200,
+   "final": "https://dergipark.org.tr/en/download/article-file/186779",
+   "ms": 1361,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.goodreads.com/author/show/5818972.Bar___M_stecapl_o_lu",
+   "code": 202,
+   "final": "https://www.goodreads.com/author/show/5818972.Bar___M_stecapl_o_lu",
+   "ms": 64,
+   "class": "ok"
+  },
+  {
+   "url": "https://bookbot.com/series/the-perg-legends",
+   "code": 200,
+   "final": "https://bookbot.com/series/the-perg-legends",
+   "ms": 602,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.hurriyet.com.tr/kitap-sanat/bu-topraklarin-hayal-gucune-resmi-gecit-yaptirmak-istedim-41777492",
+   "code": 200,
+   "final": "https://www.hurriyet.com.tr/kitap-sanat/bu-topraklarin-hayal-gucune-resmi-gecit-yaptirmak-istedim-41777492",
+   "ms": 786,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.wikipedia.org/wiki/Jonathan_Strange_%26_Mr_Norrell",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Jonathan_Strange_&_Mr_Norrell",
+   "ms": 394,
+   "class": "ok"
+  },
+  {
+   "url": "https://blog.oup.com/2015/06/jonathan-strange-mr-norrell-magic/",
+   "code": 403,
+   "final": "https://blog.oup.com/2015/06/jonathan-strange-mr-norrell-magic/",
+   "ms": 339,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/The_Fifth_Season_(novel)",
+   "ms": 90,
+   "class": "ok"
+  },
+  {
+   "url": "https://nkjemisin.com/2015/08/tricking-readers-into-acceptance/",
+   "code": 0,
+   "final": "https://nkjemisin.com/2015/08/tricking-readers-into-acceptance/",
+   "ms": 10009,
+   "class": "hata"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Samarkand_(novel)",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Samarkand_(novel)",
+   "ms": 259,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.wikipedia.org/wiki/Assassin%27s_Apprentice",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Assassin's_Apprentice",
+   "ms": 245,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.penguinrandomhouse.com/series/ROE/realm-of-the-elderlings/",
+   "code": 200,
+   "final": "https://www.penguinrandomhouse.com/series/ROE/farseer-trilogy/",
+   "ms": 127,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ankh-Morpork",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Ankh-Morpork",
+   "ms": 89,
+   "class": "ok"
+  },
+  {
+   "url": "https://wiki.lspace.org/Guilds",
+   "code": 200,
+   "final": "https://wiki.lspace.org/Guilds",
+   "ms": 445,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/My_Name_Is_Red",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/My_Name_Is_Red",
+   "ms": 97,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.ebsco.com/research-starters/literature-and-writing/my-name-red-orhan-pamuk",
+   "code": 200,
+   "final": "https://www.ebsco.com/research-starters/literature-and-writing/my-name-red-orhan-pamuk/",
+   "ms": 324,
+   "class": "ok"
+  },
+  {
+   "url": "https://fanfare.metafilter.com/show/the-name-of-the-wind",
+   "code": 403,
+   "final": "https://fanfare.metafilter.com/show/the-name-of-the-wind",
+   "ms": 115,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.britannica.com/topic/The-Name-of-the-Rose-novel-by-Eco",
+   "code": 403,
+   "final": "https://www.britannica.com/topic/The-Name-of-the-Rose-novel-by-Eco",
+   "ms": 172,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.nybooks.com/articles/1983/07/21/murder-in-the-monastery/",
+   "code": 200,
+   "final": "https://www.nybooks.com/articles/1983/07/21/murder-in-the-monastery/",
+   "ms": 115,
+   "class": "ok"
+  },
+  {
+   "url": "https://reactormag.com/what-makes-an-unreliable-narrator-severians-voice-in-gene-wolfes-the-book-of-the-new-sun/",
+   "code": 200,
+   "final": "https://reactormag.com/what-makes-an-unreliable-narrator-severians-voice-in-gene-wolfes-the-book-of-the-new-sun/",
+   "ms": 276,
+   "class": "ok"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Gene_Wolfe",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Gene_Wolfe",
+   "ms": 131,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.wikipedia.org/wiki/Lajos_Egri",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Lajos_Egri",
+   "ms": 285,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.supersummary.com/the-art-of-dramatic-writing/summary",
+   "code": 429,
+   "final": "https://www.supersummary.com/the-art-of-dramatic-writing/summary",
+   "ms": 86,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.goodreads.com/author_blog_posts/6058330-story-and-the-dimensions-of-character?tab=author",
+   "code": 200,
+   "final": "https://www.goodreads.com/author_blog_posts/6058330-story-and-the-dimensions-of-character?tab=author",
+   "ms": 279,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.writersstore.com/blogs/news/the-character-web",
+   "code": 403,
+   "final": "https://www.writersstore.com/blogs/news/the-character-web",
+   "ms": 131,
+   "class": "engelli"
+  },
+  {
+   "url": "https://publishingcrawl.com/p/john-trubys-theory-of-opponents",
+   "code": 200,
+   "final": "https://publishingcrawl.com/p/john-trubys-theory-of-opponents",
+   "ms": 164,
+   "class": "ok"
+  },
+  {
+   "url": "https://writersstore.com/blogs/news/structure-and-character-excerpted-with-permission-from-the-book-story-part-one",
+   "code": 403,
+   "final": "https://writersstore.com/blogs/news/structure-and-character-excerpted-with-permission-from-the-book-story-part-one",
+   "ms": 110,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/doubt-key-flat-character-arcs/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/doubt-key-flat-character-arcs/",
+   "ms": 50,
+   "class": "hata"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/flat-character-arc-1/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/flat-character-arc-1/",
+   "ms": 99,
+   "class": "hata"
+  },
+  {
+   "url": "https://dramatica.com/theory/book/chapters/04.html",
+   "code": 200,
+   "final": "https://dramatica.com/theory/book/chapters/04.html",
+   "ms": 137,
+   "class": "ok"
+  },
+  {
+   "url": "https://storymind.com/blog/the-8-archetypal-characters/",
+   "code": 200,
+   "final": "https://storymind.com/blog/the-8-archetypal-characters/",
+   "ms": 723,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/8-%C2%BD-character-archetypes-writing/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/8-%C2%BD-character-archetypes-writing/",
+   "ms": 81,
+   "class": "hata"
+  },
+  {
+   "url": "https://tingley-acting.pages.dev/blog/craft-and-technique/objective-obstacle-tactic-the-tools-that-do-the-work/",
+   "code": 200,
+   "final": "https://tingley-acting.pages.dev/blog/craft-and-technique/objective-obstacle-tactic-the-tools-that-do-the-work/",
+   "ms": 194,
+   "class": "ok"
+  },
+  {
+   "url": "https://fiveable.me/acting-for-the-stage/unit-3/integrating-objectives-obstacles-actions-scene-work/study-guide/QZ1wfJTdKEvxKUM0",
+   "code": 200,
+   "final": "https://fiveable.me/subject-unavailable?from=acting-for-the-stage&subject=Acting+for+the+Stage",
+   "ms": 621,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.theatrefolk.com/dta_lesson_plans/script-analysis-the-actor-s-perspective-the-stanislavski-method",
+   "code": 200,
+   "final": "https://www.theatrefolk.com/dta_lesson_plans/script-analysis-the-actor-s-perspective-the-stanislavski-method",
+   "ms": 226,
+   "class": "ok"
+  },
+  {
+   "url": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/ca7b8c17-18ca-43e3-abd5-9b0f5f975398/content",
+   "code": 200,
+   "final": "https://aaltodoc.aalto.fi/server/api/core/bitstreams/ca7b8c17-18ca-43e3-abd5-9b0f5f975398/content",
+   "ms": 1034,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.finaldraft.com/blog/how-to-write-subtext-in-dialogue",
+   "code": 200,
+   "final": "https://www.finaldraft.com/blog/how-to-write-subtext-in-dialogue",
+   "ms": 216,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.finaldraft.com/blog/what-is-the-iceberg-theory-and-how-can-it-help-your-writing",
+   "code": 200,
+   "final": "https://www.finaldraft.com/blog/what-is-the-iceberg-theory-and-how-can-it-help-your-writing",
+   "ms": 198,
+   "class": "ok"
+  },
+  {
+   "url": "https://nofilmschool.com/screenplay-subtext",
+   "code": 200,
+   "final": "https://nofilmschool.com/subtext-in-screenwriting",
+   "ms": 376,
+   "class": "ok"
+  },
+  {
+   "url": "https://authorlink.com/writing-insights/on-the-nose-dialogue-vs-great-subtext/",
+   "code": 200,
+   "final": "https://authorlink.com/writing-insights/on-the-nose-dialogue-vs-great-subtext/",
+   "ms": 514,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.masterclass.com/articles/how-to-write-subtext",
+   "code": 403,
+   "final": "https://www.masterclass.com/articles/how-to-write-subtext",
+   "ms": 110,
+   "class": "engelli"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Scene_and_sequel",
+   "code": 200,
+   "final": "https://en.wikipedia.org/wiki/Scene_and_sequel",
+   "ms": 197,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.helpingwritersbecomeauthors.com/scene-structure/",
+   "code": 0,
+   "final": "https://www.helpingwritersbecomeauthors.com/scene-structure/",
+   "ms": 126,
+   "class": "hata"
+  },
+  {
+   "url": "https://writershelpingwriters.net/2015/01/writing-patterns-fiction-scene-sequel/",
+   "code": 200,
+   "final": "https://writershelpingwriters.net/2015/01/writing-patterns-fiction-scene-sequel/",
+   "ms": 808,
+   "class": "ok"
+  },
+  {
+   "url": "https://nofilmschool.com/alfred-hitchcock-and-francois-truffaut-explain-surprise-vs-suspense",
+   "code": 200,
+   "final": "https://nofilmschool.com/alfred-hitchcock-and-francois-truffaut-explain-surprise-vs-suspense",
+   "ms": 188,
+   "class": "ok"
+  },
+  {
+   "url": "https://writersdigest.com/write-better-fiction/surprise-vs-suspense-and-how-to-pair-them-in-your-writing",
+   "code": 200,
+   "final": "https://www.writersdigest.com/write-better-fiction/surprise-vs-suspense-and-how-to-pair-them-in-your-writing",
+   "ms": 271,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.johnyorkestory.com/five-act-structure/",
+   "code": 200,
+   "final": "https://www.johnyorkestory.com/five-act-structure/",
+   "ms": 1212,
+   "class": "ok"
+  },
+  {
+   "url": "https://thescriptblog.com/on-john-yorkes-into-the-woods",
+   "code": 0,
+   "final": "https://thescriptblog.com/on-john-yorkes-into-the-woods",
+   "ms": 558,
+   "class": "hata"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/what-you-give-is-what-you-get-environmental-storytelling-in-games",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/what-you-give-is-what-you-get-environmental-storytelling-in-games",
+   "ms": 282,
+   "class": "ok"
+  },
+  {
+   "url": "https://sol.sbc.org.br/index.php/sbgames/article/download/45370/45131/",
+   "code": 0,
+   "final": "https://sol.sbc.org.br/index.php/sbgames/article/download/45370/45131/",
+   "ms": 10009,
+   "class": "hata"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/adding-life-to-worlds-with-dialogue-barks",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/adding-life-to-worlds-with-dialogue-barks",
+   "ms": 258,
+   "class": "ok"
+  },
+  {
+   "url": "https://howtowriteagame.substack.com/p/how-to-write-video-game-barks",
+   "code": 200,
+   "final": "https://howtowriteagame.substack.com/p/how-to-write-video-game-barks",
+   "ms": 152,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/game-platforms/8-key-principles-of-writing-effective-game-dialogue",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/game-platforms/8-key-principles-of-writing-effective-game-dialogue",
+   "ms": 114,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/worldbuilding-with-npc-dialogue-a-beginner-s-guide",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/worldbuilding-with-npc-dialogue-a-beginner-s-guide",
+   "ms": 145,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/breaking-down-gta-v-s-pedestrian-dialogue-system-an-analysis-with-speculative-examples",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/breaking-down-gta-v-s-pedestrian-dialogue-system-an-analysis-with-speculative-examples",
+   "ms": 213,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/branching-conversation-systems-and-the-working-writer-part-5-arts-and-craft",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/branching-conversation-systems-and-the-working-writer-part-5-arts-and-craft",
+   "ms": 114,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedeveloper.com/design/companions-creating-player-bonds",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/companions-creating-player-bonds",
+   "ms": 235,
+   "class": "ok"
+  },
+  {
+   "url": "https://pcgamer.com/games/rpg/larian-gave-baldurs-gate-3-its-acclaimed-reactivity-by-approaching-it-as-weird-dungeon-masters",
+   "code": 200,
+   "final": "https://www.pcgamer.com/games/rpg/larian-gave-baldurs-gate-3-its-acclaimed-reactivity-by-approaching-it-as-weird-dungeon-masters/",
+   "ms": 373,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/baldur-s-gate/baldurs-gate-3-writer-says-the-rpgs-reputation-system-exists-because-larian-cant-just-let-players-break-party-members-we-would-be-working-on-the-game-forever/",
+   "code": 200,
+   "final": "https://www.gamesradar.com/games/baldur-s-gate/baldurs-gate-3-writer-says-the-rpgs-reputation-system-exists-because-larian-cant-just-let-players-break-party-members-we-would-be-working-on-the-game-forever/",
+   "ms": 161,
+   "class": "ok"
+  },
+  {
+   "url": "https://pcgamer.com/games/rpg/to-create-its-cast-of-baldurs-gate-3-companions-larian-came-up-with-hundreds-and-hundreds-of-character-concepts-it-was-a-huge-huge-list",
+   "code": 200,
+   "final": "https://www.pcgamer.com/games/rpg/to-create-its-cast-of-baldurs-gate-3-companions-larian-came-up-with-hundreds-and-hundreds-of-character-concepts-it-was-a-huge-huge-list/",
+   "ms": 771,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/games/rpg/the-thing-i-wanted-more-of-from-baldurs-gate-3-is-also-something-larian-wants-to-improve-on-in-divinity-more-interaction-between-companions",
+   "code": 200,
+   "final": "https://www.gamesradar.com/games/rpg/the-thing-i-wanted-more-of-from-baldurs-gate-3-is-also-something-larian-wants-to-improve-on-in-divinity-more-interaction-between-companions/",
+   "ms": 412,
+   "class": "ok"
+  },
+  {
+   "url": "https://kotaku.com/baldurs-gate-3-romance-sex-scenes-gale-halsin-approval-2000658473",
+   "code": 403,
+   "final": "https://kotaku.com/baldurs-gate-3-romance-sex-scenes-gale-halsin-approval-2000658473",
+   "ms": 77,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/design/looking-at-mass-effect-2-design-decisions-and-why-they-work",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/design/looking-at-mass-effect-2-design-decisions-and-why-they-work",
+   "ms": 124,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.rpgsite.net/feature/11111-mass-effect-2-loyalty-missions-consequences-how-to-gain-loyalty-resolve-conflicts",
+   "code": 200,
+   "final": "https://www.rpgsite.net/feature/11111-mass-effect-2-loyalty-missions-consequences-how-to-gain-loyalty-resolve-conflicts",
+   "ms": 315,
+   "class": "ok"
+  },
+  {
+   "url": "https://popmatters.com/122619-the-loyalty-missions-of-mass-effect-2-part-1-2496182041.html",
+   "code": 200,
+   "final": "https://www.popmatters.com/122619-the-loyalty-missions-of-mass-effect-2-part-1-2496182041.html",
+   "ms": 1210,
+   "class": "ok"
+  },
+  {
+   "url": "https://strategywiki.org/wiki/Fire_Emblem_Awakening/Supports",
+   "code": 403,
+   "final": "https://strategywiki.org/wiki/Fire_Emblem_Awakening/Supports",
+   "ms": 125,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.siliconera.com/getting-invested-fire-emblem-fates-supports-relationships/",
+   "code": 200,
+   "final": "https://www.siliconera.com/getting-invested-fire-emblem-fates-supports-relationships/",
+   "ms": 155,
+   "class": "ok"
+  },
+  {
+   "url": "https://gamedev.net/blogs/entry/2295046/",
+   "code": 403,
+   "final": "https://gamedev.net/blogs/entry/2295046/",
+   "ms": 92,
+   "class": "engelli"
+  },
+  {
+   "url": "https://audiokinetic.com/en/a-speed-run-through-the-world-of-voice-design",
+   "code": 200,
+   "final": "https://www.audiokinetic.com/en/community/blog/a-speed-run-through-the-world-of-voice-design/",
+   "ms": 445,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamesradar.com/you-no-talk-good-how-dialogue-defines-the-games-we-play",
+   "code": 200,
+   "final": "https://www.gamesradar.com/you-no-talk-good-how-dialogue-defines-the-games-we-play/",
+   "ms": 280,
+   "class": "ok"
+  },
+  {
+   "url": "https://rpgmaker.net/articles/125",
+   "code": 403,
+   "final": "https://rpgmaker.net/articles/125",
+   "ms": 224,
+   "class": "engelli"
+  },
+  {
+   "url": "https://acikders.ankara.edu.tr/pluginfile.php/91183/mod_resource/content/1/Senaryo%20Yazim%20Bicimi.docx",
+   "code": 200,
+   "final": "https://acikders.ankara.edu.tr/pluginfile.php/91183/mod_resource/content/1/Senaryo%20Yazim%20Bicimi.docx",
+   "ms": 991,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.iienstitu.com/blog/diyalog-ve-senaryoda-diyalog-yazimi",
+   "code": 403,
+   "final": "https://www.iienstitu.com/blog/diyalog-ve-senaryoda-diyalog-yazimi",
+   "ms": 152,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.iienstitu.com/tr/blog/senaryo-yazma-teknikleri",
+   "code": 403,
+   "final": "https://www.iienstitu.com/tr/blog/senaryo-yazma-teknikleri",
+   "ms": 153,
+   "class": "engelli"
+  },
+  {
+   "url": "https://www.localizedirect.com/posts/turkish-game-localization",
+   "code": 200,
+   "final": "https://www.localizedirect.com/posts/turkish-game-localization",
+   "ms": 376,
+   "class": "ok"
+  },
+  {
+   "url": "https://games.logrusit.com/en/news/localization-for-turkey/",
+   "code": 200,
+   "final": "https://games.logrusit.com/en/news/localization-for-turkey/",
+   "ms": 772,
+   "class": "ok"
+  },
+  {
+   "url": "https://www.gamedeveloper.com/production/developers-make-your-game-localization-friendly-a-few-tips-part-2-",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/production/developers-make-your-game-localization-friendly-a-few-tips-part-2-",
+   "ms": 144,
+   "class": "ok"
+  },
+  {
+   "url": "https://medium.com/@Alconost/how-to-prepare-game-for-localization-cda2aa3ea294",
+   "code": 403,
+   "final": "https://medium.com/@Alconost/how-to-prepare-game-for-localization-cda2aa3ea294",
+   "ms": 105,
+   "class": "engelli"
+  },
+  {
+   "url": "https://blog.arcweave.com/top-10-tools-for-narrative-design",
+   "code": 200,
+   "final": "https://blog.arcweave.com/top-10-tools-for-narrative-design/",
+   "ms": 733,
+   "class": "ok"
+  },
+  {
+   "url": "https://medium.com/game-writing-guide/game-story-tool-compendium-4870011a7d12",
+   "code": 403,
+   "final": "https://medium.com/game-writing-guide/game-story-tool-compendium-4870011a7d12",
+   "ms": 95,
+   "class": "engelli"
+  },
+  {
+   "url": "https://medium.com/@haikus_by_KN/authoring-interactive-narrative-in-twine-2-vs-ink-a-quick-and-dirty-comparison-using-examples-e695eb4dfc3e",
+   "code": 403,
+   "final": "https://medium.com/@haikus_by_KN/authoring-interactive-narrative-in-twine-2-vs-ink-a-quick-and-dirty-comparison-using-examples-e695eb4dfc3e",
+   "ms": 91,
+   "class": "engelli"
+  },
+  {
+   "url": "https://gamedeveloper.com/game-platforms/the-best-free-tools-for-narrative-games",
+   "code": 200,
+   "final": "https://www.gamedeveloper.com/game-platforms/the-best-free-tools-for-narrative-games",
+   "ms": 239,
+   "class": "ok"
+  }
+ ]
+}

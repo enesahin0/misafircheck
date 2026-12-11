@@ -1,0 +1,701 @@
+[
+  {
+    "id": "item_bakir_cevheri",
+    "nameKey": "item.bakir_cevheri.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 1,
+    "baseValue": 5,
+    "stackable": true,
+    "weight": 1.0,
+    "tags": [
+      "ore",
+      "metal",
+      "tier1"
+    ],
+    "spriteId": "ico_bakir_cevheri"
+  },
+  {
+    "id": "item_tunc_cevheri",
+    "nameKey": "item.tunc_cevheri.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 2,
+    "baseValue": 11,
+    "stackable": true,
+    "weight": 1.1,
+    "tags": [
+      "ore",
+      "metal",
+      "tier2"
+    ],
+    "spriteId": "ico_tunc_cevheri"
+  },
+  {
+    "id": "item_demir_cevheri",
+    "nameKey": "item.demir_cevheri.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 3,
+    "baseValue": 25,
+    "stackable": true,
+    "weight": 1.2,
+    "tags": [
+      "ore",
+      "metal",
+      "tier3",
+      "sivas_abundant"
+    ],
+    "spriteId": "ico_demir_cevheri"
+  },
+  {
+    "id": "item_celik_cevheri",
+    "nameKey": "item.celik_cevheri.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 4,
+    "baseValue": 55,
+    "stackable": true,
+    "weight": 1.3,
+    "tags": [
+      "ore",
+      "metal",
+      "tier4"
+    ],
+    "spriteId": "ico_celik_cevheri"
+  },
+  {
+    "id": "item_gumus_cevheri",
+    "nameKey": "item.gumus_cevheri.name",
+    "category": "resource",
+    "rarity": "uncommon",
+    "tier": 5,
+    "baseValue": 120,
+    "stackable": true,
+    "weight": 1.2,
+    "tags": [
+      "ore",
+      "metal",
+      "tier5"
+    ],
+    "spriteId": "ico_gumus_cevheri"
+  },
+  {
+    "id": "item_horasan_cevheri",
+    "nameKey": "item.horasan_cevheri.name",
+    "category": "resource",
+    "rarity": "uncommon",
+    "tier": 6,
+    "baseValue": 260,
+    "stackable": true,
+    "weight": 1.4,
+    "tags": [
+      "ore",
+      "metal",
+      "tier6"
+    ],
+    "spriteId": "ico_horasan_cevheri"
+  },
+  {
+    "id": "item_kadim_oltu_cevheri",
+    "nameKey": "item.kadim_oltu_cevheri.name",
+    "category": "resource",
+    "rarity": "rare",
+    "tier": 7,
+    "baseValue": 575,
+    "stackable": true,
+    "weight": 1.5,
+    "tags": [
+      "ore",
+      "metal",
+      "tier7"
+    ],
+    "spriteId": "ico_kadim_oltu_cevheri"
+  },
+  {
+    "id": "item_bakir_kulce",
+    "nameKey": "item.bakir_kulce.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 1,
+    "baseValue": 24,
+    "stackable": true,
+    "weight": 1.1,
+    "tags": [
+      "bar",
+      "metal",
+      "tier1"
+    ],
+    "spriteId": "ico_bakir_kulce"
+  },
+  {
+    "id": "item_demir_kulce",
+    "nameKey": "item.demir_kulce.name",
+    "category": "resource",
+    "rarity": "uncommon",
+    "tier": 3,
+    "baseValue": 85,
+    "stackable": true,
+    "weight": 1.3,
+    "tags": [
+      "bar",
+      "metal",
+      "tier3"
+    ],
+    "spriteId": "ico_demir_kulce"
+  },
+  {
+    "id": "item_bakir_kazma",
+    "nameKey": "item.bakir_kazma.name",
+    "category": "tool",
+    "rarity": "uncommon",
+    "tier": 1,
+    "baseValue": 110,
+    "stackable": true,
+    "weight": 1.5,
+    "toolSkill": "mining",
+    "speedBonusPct": 10,
+    "tags": [
+      "tool",
+      "mining_tool"
+    ],
+    "spriteId": "ico_bakir_kazma"
+  },
+  {
+    "id": "item_horasan_kilic",
+    "nameKey": "item.horasan_kilic.name",
+    "category": "equipment",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 480,
+    "stackable": true,
+    "weight": 1.8,
+    "tags": [
+      "weapon",
+      "sword"
+    ],
+    "spriteId": "ico_horasan_kilic"
+  },
+  {
+    "id": "item_cam_odunu",
+    "nameKey": "item.cam_odunu.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 1,
+    "baseValue": 5,
+    "stackable": true,
+    "weight": 0.9,
+    "tags": [
+      "timber",
+      "tier1"
+    ],
+    "spriteId": "ico_cam_odunu"
+  },
+  {
+    "id": "item_dag_kekigi",
+    "nameKey": "item.dag_kekigi.name",
+    "category": "resource",
+    "rarity": "common",
+    "tier": 1,
+    "baseValue": 7,
+    "stackable": true,
+    "weight": 0.2,
+    "tags": [
+      "herb",
+      "spice"
+    ],
+    "spriteId": "ico_dag_kekigi"
+  },
+  {
+    "id": "item_ay_cicegi",
+    "nameKey": "item.ay_cicegi.name",
+    "category": "resource",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 95,
+    "stackable": true,
+    "weight": 0.1,
+    "tags": [
+      "herb",
+      "night_only"
+    ],
+    "spriteId": "ico_ay_cicegi"
+  },
+  {
+    "id": "item_oltu_tasi",
+    "nameKey": "item.oltu_tasi.name",
+    "category": "resource",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 140,
+    "stackable": true,
+    "weight": 0.3,
+    "tags": [
+      "gem",
+      "luxury"
+    ],
+    "spriteId": "ico_oltu_tasi"
+  },
+  {
+    "id": "item_catlak_muhur_yuzugu",
+    "nameKey": "item.catlak_muhur_yuzugu.name",
+    "category": "quest_trigger",
+    "rarity": "rare",
+    "tier": 0,
+    "baseValue": 120,
+    "stackable": false,
+    "weight": 0.1,
+    "triggersQuestId": "q_side_catlak_muhur",
+    "nonTradable": true,
+    "tags": [
+      "mystery",
+      "side_quest_starter"
+    ],
+    "spriteId": "ico_catlak_muhur_yuzugu"
+  },
+  {
+    "id": "item_yoldas_vasak",
+    "nameKey": "item.yoldas_vasak.name",
+    "category": "companion",
+    "rarity": "very_rare",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": false,
+    "weight": 0.0,
+    "nonTradable": true,
+    "tags": [
+      "companion",
+      "mining_pet"
+    ],
+    "spriteId": "ico_yoldas_vasak"
+  },
+  {
+    "id": "item_erciyes_kalbi",
+    "nameKey": "item.erciyes_kalbi.name",
+    "category": "relic",
+    "rarity": "legendary",
+    "tier": 0,
+    "baseValue": 2500,
+    "stackable": false,
+    "weight": 0.4,
+    "nonTradable": true,
+    "tags": [
+      "relic",
+      "fire_affinity"
+    ],
+    "spriteId": "ico_erciyes_kalbi"
+  },
+  {
+    "id": "item_sivas_boregi",
+    "nameKey": "item.sivas_boregi.name",
+    "category": "food",
+    "rarity": "uncommon",
+    "tier": 2,
+    "baseValue": 36,
+    "stackable": true,
+    "weight": 0.4,
+    "foodEffect": {
+      "healHp": 18,
+      "travelSpeedPct": 6,
+      "travelDurationMin": 20
+    },
+    "tags": [
+      "cooked_food",
+      "travel_ration"
+    ],
+    "spriteId": "ico_sivas_boregi"
+  },
+  {
+    "id": "item_ay_serbeti",
+    "nameKey": "item.ay_serbeti.name",
+    "category": "potion",
+    "rarity": "rare",
+    "tier": 3,
+    "baseValue": 165,
+    "stackable": true,
+    "weight": 0.3,
+    "tags": [
+      "potion",
+      "buff"
+    ],
+    "spriteId": "ico_ay_serbeti"
+  },
+  {
+    "id": "item_buyuk_heybe",
+    "nameKey": "item.buyuk_heybe.name",
+    "category": "bag_upgrade",
+    "rarity": "rare",
+    "tier": 2,
+    "baseValue": 650,
+    "stackable": false,
+    "weight": 0.5,
+    "tags": [
+      "bag",
+      "rare_market_find"
+    ],
+    "spriteId": "ico_buyuk_heybe"
+  },
+  {
+    "id": "item_miras_yildizi",
+    "nameKey": "item.miras_yildizi.name",
+    "category": "currency",
+    "rarity": "legacy",
+    "tier": 0,
+    "baseValue": 0,
+    "stackable": true,
+    "weight": 0.0,
+    "nonTradable": true,
+    "tags": [
+      "prestige_only",
+      "property_currency"
+    ],
+    "spriteId": "ico_imparatorluk_yildizi"
+  },
+  {
+    "id": "item_wpn_celik_kilic",
+    "nameKey": "item.item_wpn_celik_kilic.name",
+    "category": "weapon",
+    "rarity": "rare",
+    "baseValue": 320,
+    "spriteId": "ico_wpn_celik_kilic",
+    "tags": [
+      "weapon",
+      "metal"
+    ]
+  },
+  {
+    "id": "item_wpn_yay",
+    "nameKey": "item.item_wpn_yay.name",
+    "category": "weapon",
+    "rarity": "rare",
+    "baseValue": 360,
+    "spriteId": "ico_wpn_yay",
+    "tags": [
+      "weapon",
+      "timber"
+    ]
+  },
+  {
+    "id": "item_wpn_inci_pala",
+    "nameKey": "item.item_wpn_inci_pala.name",
+    "category": "weapon",
+    "rarity": "very_rare",
+    "baseValue": 620,
+    "spriteId": "ico_wpn_inci_pala",
+    "tags": [
+      "weapon",
+      "rare"
+    ]
+  },
+  {
+    "id": "item_armor_deri",
+    "nameKey": "item.item_armor_deri.name",
+    "category": "armor",
+    "rarity": "common",
+    "baseValue": 95,
+    "spriteId": "ico_armor_deri",
+    "tags": [
+      "armor",
+      "leather"
+    ]
+  },
+  {
+    "id": "item_armor_tunc",
+    "nameKey": "item.item_armor_tunc.name",
+    "category": "armor",
+    "rarity": "uncommon",
+    "baseValue": 210,
+    "spriteId": "ico_armor_tunc",
+    "tags": [
+      "armor",
+      "metal"
+    ]
+  },
+  {
+    "id": "item_armor_celik",
+    "nameKey": "item.item_armor_celik.name",
+    "category": "armor",
+    "rarity": "very_rare",
+    "baseValue": 520,
+    "spriteId": "ico_armor_celik",
+    "tags": [
+      "armor",
+      "metal"
+    ]
+  },
+  {
+    "id": "item_armor_kaftan",
+    "nameKey": "item.item_armor_kaftan.name",
+    "category": "armor",
+    "rarity": "very_rare",
+    "baseValue": 580,
+    "spriteId": "ico_armor_kaftan",
+    "tags": [
+      "armor",
+      "silk"
+    ]
+  },
+  {
+    "id": "item_helm_deri",
+    "nameKey": "item.item_helm_deri.name",
+    "category": "armor",
+    "rarity": "common",
+    "baseValue": 75,
+    "spriteId": "ico_helm_deri",
+    "tags": [
+      "armor",
+      "leather"
+    ]
+  },
+  {
+    "id": "item_helm_demir",
+    "nameKey": "item.item_helm_demir.name",
+    "category": "armor",
+    "rarity": "rare",
+    "baseValue": 310,
+    "spriteId": "ico_helm_demir",
+    "tags": [
+      "armor",
+      "metal"
+    ]
+  },
+  {
+    "id": "item_helm_karacelik",
+    "nameKey": "item.item_helm_karacelik.name",
+    "category": "armor",
+    "rarity": "very_rare",
+    "baseValue": 680,
+    "spriteId": "ico_helm_karacelik",
+    "tags": [
+      "armor",
+      "metal"
+    ]
+  },
+  {
+    "id": "item_talisman_nazar",
+    "nameKey": "item.item_talisman_nazar.name",
+    "category": "relic",
+    "rarity": "rare",
+    "baseValue": 260,
+    "spriteId": "ico_talisman_nazar",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_talisman_golge",
+    "nameKey": "item.item_talisman_golge.name",
+    "category": "relic",
+    "rarity": "rare",
+    "baseValue": 380,
+    "spriteId": "ico_talisman_golge",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_talisman_sahmaran",
+    "nameKey": "item.item_talisman_sahmaran.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "baseValue": 820,
+    "spriteId": "ico_talisman_sahmaran",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_talisman_saat",
+    "nameKey": "item.item_talisman_saat.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "baseValue": 920,
+    "spriteId": "ico_talisman_saat",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_talisman_usturlap",
+    "nameKey": "item.item_talisman_usturlap.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "baseValue": 980,
+    "spriteId": "ico_talisman_usturlap",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_talisman_hizir",
+    "nameKey": "item.item_talisman_hizir.name",
+    "category": "relic",
+    "rarity": "legendary",
+    "baseValue": 1600,
+    "spriteId": "ico_talisman_hizir",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_saz_tilsimi",
+    "nameKey": "item.item_saz_tilsimi.name",
+    "category": "relic",
+    "rarity": "uncommon",
+    "baseValue": 220,
+    "spriteId": "ico_rare_saz",
+    "tags": [
+      "relic",
+      "talisman"
+    ]
+  },
+  {
+    "id": "item_tool_celik_kazma",
+    "nameKey": "item.item_tool_celik_kazma.name",
+    "category": "tool",
+    "rarity": "very_rare",
+    "baseValue": 460,
+    "spriteId": "ico_tool_celik_kazma",
+    "tags": [
+      "tool",
+      "metal"
+    ],
+    "toolSkill": "mining",
+    "speedBonusPct": 24
+  },
+  {
+    "id": "item_pot_sifa",
+    "nameKey": "item.item_pot_sifa.name",
+    "category": "potion",
+    "rarity": "uncommon",
+    "baseValue": 90,
+    "spriteId": "ico_pot_sifa",
+    "tags": [
+      "potion",
+      "herb"
+    ]
+  },
+  {
+    "id": "item_pot_kuvvet",
+    "nameKey": "item.item_pot_kuvvet.name",
+    "category": "potion",
+    "rarity": "uncommon",
+    "baseValue": 110,
+    "spriteId": "ico_pot_kuvvet",
+    "tags": [
+      "potion",
+      "herb"
+    ]
+  },
+  {
+    "id": "item_pot_hiz",
+    "nameKey": "item.item_pot_hiz.name",
+    "category": "potion",
+    "rarity": "uncommon",
+    "baseValue": 125,
+    "spriteId": "ico_pot_hiz",
+    "tags": [
+      "potion",
+      "alchemy"
+    ]
+  },
+  {
+    "id": "item_pot_panzehir",
+    "nameKey": "item.item_pot_panzehir.name",
+    "category": "potion",
+    "rarity": "rare",
+    "baseValue": 160,
+    "spriteId": "ico_pot_panzehir",
+    "tags": [
+      "potion",
+      "alchemy"
+    ]
+  },
+  {
+    "id": "item_pot_zehir",
+    "nameKey": "item.item_pot_zehir.name",
+    "category": "potion",
+    "rarity": "uncommon",
+    "baseValue": 140,
+    "spriteId": "ico_pot_zehir",
+    "tags": [
+      "potion",
+      "alchemy"
+    ]
+  },
+  {
+    "id": "item_pot_ebedi",
+    "nameKey": "item.item_pot_ebedi.name",
+    "category": "potion",
+    "rarity": "legendary",
+    "baseValue": 500,
+    "spriteId": "ico_pot_ebedi",
+    "tags": [
+      "potion",
+      "legendary"
+    ]
+  },
+  {
+    "id": "item_koz_run",
+    "nameKey": "item.item_koz_run.name",
+    "category": "material",
+    "rarity": "rare",
+    "baseValue": 240,
+    "spriteId": "ico_rare_koz_run",
+    "tags": [
+      "relic",
+      "ore"
+    ]
+  },
+  {
+    "id": "item_bedesten_anahtari",
+    "nameKey": "item.item_bedesten_anahtari.name",
+    "category": "relic",
+    "rarity": "rare",
+    "baseValue": 350,
+    "spriteId": "ico_rare_anahtar",
+    "tags": [
+      "relic"
+    ]
+  },
+  {
+    "id": "item_deniz_pusulasi",
+    "nameKey": "item.item_deniz_pusulasi.name",
+    "category": "relic",
+    "rarity": "rare",
+    "baseValue": 310,
+    "spriteId": "ico_rare_pusula",
+    "tags": [
+      "relic"
+    ]
+  },
+  {
+    "id": "item_gokyuzu_parsomeni",
+    "nameKey": "item.item_gokyuzu_parsomeni.name",
+    "category": "relic",
+    "rarity": "very_rare",
+    "baseValue": 560,
+    "spriteId": "ico_rare_parshomen",
+    "tags": [
+      "relic"
+    ]
+  },
+  {
+    "id": "item_has_ipek",
+    "nameKey": "item.item_has_ipek.name",
+    "category": "material",
+    "rarity": "rare",
+    "baseValue": 180,
+    "spriteId": "ico_rare_ipek",
+    "tags": [
+      "silk",
+      "luxury"
+    ]
+  }
+]

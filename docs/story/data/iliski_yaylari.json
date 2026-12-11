@@ -1,0 +1,98 @@
+[
+  {
+    "npc": "npc_defne",
+    "name": "Şifacı Defne",
+    "lie": "Sır saklamak korur.",
+    "truth": "Sır paylaşılınca yük hafifler.",
+    "key": [
+      3,
+      9,
+      31,
+      45
+    ],
+    "heart30": "Kekik Kokusu (P12)",
+    "heart60": "Zehra’nın adı (P45)",
+    "heart90": "Birlikte sır (flag_defne_barisma + q_gonul_defne)",
+    "end": "Evlilik adayı (kadın NPC; erkek oyuncu)"
+  },
+  {
+    "npc": "npc_matteo_conti",
+    "name": "Matteo Conti",
+    "lie": "Bir kez yanlış yapan hep yanlıştır.",
+    "truth": "Bedelini bilerek yeniden güven.",
+    "key": [
+      28,
+      29,
+      37,
+      42
+    ],
+    "heart30": "Defterdeki Satır (P29)",
+    "heart60": "Kefil olmak (P37)",
+    "heart90": "Ateşkes kefaleti (P42/P57)",
+    "end": "Evlilik adayı (erkek NPC; kadın oyuncu)"
+  },
+  {
+    "npc": "npc_eleni",
+    "name": "Kaptan Eleni",
+    "lie": "Özgürlük kimseye bağlanmamaktır.",
+    "truth": "Özgürlük, bedeli paylaşabilmektir.",
+    "key": [
+      29,
+      30,
+      33,
+      54
+    ],
+    "heart30": "Fener Bekçisi (P30)",
+    "heart60": "Vakit (P33)",
+    "heart90": "Fener ve Koğuş (P54)",
+    "end": "Evlilik adayı (kadın NPC; erkek oyuncu)"
+  },
+  {
+    "npc": "npc_karadeniz_zeynep",
+    "name": "Yaylalı Zeynep",
+    "lie": "Yüzünü gösteren sözünü bozar.",
+    "truth": "Yüzünü açmak da bir güvendir.",
+    "key": [
+      16,
+      17,
+      20,
+      56
+    ],
+    "heart30": "Peçenin Ardı (P16)",
+    "heart60": "Ulak itirafı (P20)",
+    "heart90": "Peçe iner (P56 sonrası)",
+    "end": "Evlilik adayı (kadın NPC; erkek oyuncu)"
+  },
+  {
+    "npc": "npc_kerem",
+    "name": "Kerem",
+    "lie": "Küçük ihanetler büyük bedelden ucuzdur.",
+    "truth": "Bedeli paylaşmadan sır tutmak ihanettir.",
+    "key": [
+      8,
+      9,
+      17,
+      29,
+      41,
+      61
+    ],
+    "heart30": "Yol Notları (P12)",
+    "heart60": "Gölge’nin yüzü (P41)",
+    "heart90": "Af ya da kopuş (D15)",
+    "end": "Evlilik adayı yalnız karşı cins (kodda erkek NPC; kadın oyuncu); Af gerekir"
+  },
+  {
+    "npc": "npc_mehmet",
+    "name": "Kervancı Mehmet",
+    "lie": "Rakamlar yalan söylemez.",
+    "truth": "Yazılmayan sayfa da bir hesaptır.",
+    "key": [
+      9,
+      14
+    ],
+    "heart30": "Rakam ve Sır (P9)",
+    "heart60": "Borç Defteri (P14)",
+    "heart90": "—",
+    "end": "Dost (evlilik adayı değil)"
+  }
+]

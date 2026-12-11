@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "flag_ahi_icazeti",
+    "desc": "Ahi icazeti (A sonu şartı)",
+    "setBy": [
+      "P51"
+    ],
+    "readBy": [
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_ahi_sinav_gecti",
+    "desc": "Ahi üç soru sınavı geçildi",
+    "setBy": [
+      "q_kefalet_ankara"
+    ],
+    "readBy": [
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_ahit_metni_okundu",
+    "desc": "Ahit Metni okundu (R10–R11)",
+    "setBy": [
+      "P46"
+    ],
+    "readBy": [
+      "P47",
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_alkarisi_dovus",
+    "desc": "Alkarısı dövüşle bastırıldı",
+    "setBy": [
+      "P38"
+    ],
+    "readBy": [
+      "P55"
+    ]
+  },
+  {
+    "id": "flag_alkarisi_muhurlendi",
+    "desc": "Alkarısı Oltu taşıyla mühürlendi",
+    "setBy": [
+      "P38"
+    ],
+    "readBy": [
+      "P55"
+    ]
+  },
+  {
+    "id": "flag_anahtar_hazir",
+    "desc": "Sivas Kapısı demir anahtarı döküldü",
+    "setBy": [
+      "P04"
+    ],
+    "readBy": [
+      "P05"
+    ]
+  },
+  {
+    "id": "flag_bekir_defter_ahi",
+    "desc": "D06: defter Ahi mahkemesine verildi",
+    "setBy": [
+      "D06",
+      "P21"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P52",
+      "P58",
+      "P60",
+      "q_kefalet_samsun",
+      "q_yanki_bekir_defter"
+    ]
+  },
+  {
+    "id": "flag_bekir_defter_sat",
+    "desc": "D06: defter Rüstem’e satıldı",
+    "setBy": [
+      "D06",
+      "P21"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P52",
+      "P60",
+      "q_yanki_bekir_defter"
+    ]
+  },
+  {
+    "id": "flag_bekir_defter_yak",
+    "desc": "D06: Bekir’in defteri yakıldı",
+    "setBy": [
+      "D06",
+      "P21"
+    ],
+    "readBy": [
+      "P52",
+      "P60",
+      "q_yanki_bekir_defter"
+    ]
+  },
+  {
+    "id": "flag_defne_barisma",
+    "desc": "Defne ile P45’te barışıldı",
+    "setBy": [
+      "P45"
+    ],
+    "readBy": [
+      "P63",
+      "q_gonul_defne"
+    ]
+  },
+  {
+    "id": "flag_defne_guven",
+    "desc": "Defne’ye güvenildi, izlenmedi",
+    "setBy": [
+      "P31"
+    ],
+    "readBy": [
+      "P45"
+    ]
+  },
+  {
+    "id": "flag_defne_takip",
+    "desc": "Defne’nin tonik sandıkları izlendi",
+    "setBy": [
+      "P31"
+    ],
+    "readBy": [
+      "P45"
+    ]
+  },
+  {
+    "id": "flag_defter_kopya",
+    "desc": "Gülek kefalet defterinin kopyası alındı",
+    "setBy": [
+      "P27"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P53",
+      "P58",
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_defter_sandik_yolu",
+    "desc": "Sandıkların Gülek yolu öğrenildi",
+    "setBy": [
+      "P20"
+    ],
+    "readBy": [
+      "P27"
+    ]
+  },
+  {
+    "id": "flag_delil_bekir",
+    "desc": "Bekir deliller Ahi’de",
+    "setBy": [
+      "q_yanki_bekir_defter"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_dilek_hikmet",
+    "desc": "Hıdırellez dileği: Hikmet",
+    "setBy": [
+      "P12"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_dilek_kurnazlik",
+    "desc": "Hıdırellez dileği: Kurnazlık",
+    "setBy": [
+      "P12"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_dilek_merhamet",
+    "desc": "Hıdırellez dileği: Merhamet",
+    "setBy": [
+      "P12"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_dilek_yigitlik",
+    "desc": "Hıdırellez dileği: Yiğitlik",
+    "setBy": [
+      "P12"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_dugun_yapildi",
+    "desc": "Dursun’un kızının düğünü yapıldı",
+    "setBy": [
+      "sq_dugun_hazirligi"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_f1_okundu",
+    "desc": "F1 sahte Matteo mektubu okundu",
+    "setBy": [
+      "P28"
+    ],
+    "readBy": [
+      "P29"
+    ]
+  },
+  {
+    "id": "flag_f2_sahte_anladi",
+    "desc": "F2 sahte Hagop mektubu çözüldü",
+    "setBy": [
+      "P36"
+    ],
+    "readBy": [
+      "P42",
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_galata_ahi_denizci",
+    "desc": "D09: Ahi–denizci birliği",
+    "setBy": [
+      "D09",
+      "P35"
+    ],
+    "readBy": [
+      "P60",
+      "q_yanki_galata_ahi"
+    ]
+  },
+  {
+    "id": "flag_galata_baris",
+    "desc": "D09: barış haritası",
+    "setBy": [
+      "D09",
+      "P35"
+    ],
+    "readBy": [
+      "P60",
+      "q_yanki_galata_baris"
+    ]
+  },
+  {
+    "id": "flag_galata_venedik",
+    "desc": "D09: Venedik gölge limanları",
+    "setBy": [
+      "D09",
+      "P35"
+    ],
+    "readBy": [
+      "P60",
+      "q_yanki_galata_venedik"
+    ]
+  },
+  {
+    "id": "flag_gecit_anlasma",
+    "desc": "D01: gizli anlaşma yolu",
+    "setBy": [
+      "D01",
+      "P14"
+    ],
+    "readBy": [
+      "P51",
+      "P59",
+      "q_yanki_anlasma"
+    ]
+  },
+  {
+    "id": "flag_gecit_kilic",
+    "desc": "D01: kılıç yolu",
+    "setBy": [
+      "D01",
+      "P14"
+    ],
+    "readBy": [
+      "P51",
+      "P59",
+      "q_yanki_kilic"
+    ]
+  },
+  {
+    "id": "flag_gecit_kopru",
+    "desc": "D01: köprü yolu",
+    "setBy": [
+      "D01",
+      "P14"
+    ],
+    "readBy": [
+      "P51",
+      "P59",
+      "q_yanki_kopru"
+    ]
+  },
+  {
+    "id": "flag_gonul_defne",
+    "desc": "Gönül kolu açıldı/tamamlandı: defne",
+    "setBy": [
+      "q_gonul_defne"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_gonul_eleni",
+    "desc": "Gönül kolu açıldı/tamamlandı: eleni",
+    "setBy": [
+      "q_gonul_eleni"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_gonul_kerem",
+    "desc": "Gönül kolu açıldı/tamamlandı: kerem",
+    "setBy": [
+      "q_gonul_kerem"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_gonul_matteo",
+    "desc": "Gönül kolu açıldı/tamamlandı: matteo",
+    "setBy": [
+      "q_gonul_matteo"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_gonul_mehmet",
+    "desc": "Gönül kolu açıldı/tamamlandı: mehmet",
+    "setBy": [
+      "q_gonul_mehmet"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_gonul_zeynep",
+    "desc": "Gönül kolu açıldı/tamamlandı: zeynep",
+    "setBy": [
+      "q_gonul_zeynep"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_goreme_koylu_saklar",
+    "desc": "Göreme köylüsü misafirlik sığınağı verdi",
+    "setBy": [
+      "P48"
+    ],
+    "readBy": [
+      "P49"
+    ]
+  },
+  {
+    "id": "flag_goreme_tunel_kacis",
+    "desc": "Aksaray tüneliyle kaçıldı",
+    "setBy": [
+      "P48"
+    ],
+    "readBy": [
+      "P49"
+    ]
+  },
+  {
+    "id": "flag_hizir_1",
+    "desc": "Hızır izi 1 (misafirperver seçenek)",
+    "setBy": [
+      "P01"
+    ],
+    "readBy": [
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_hizir_2",
+    "desc": "Hızır izi 2",
+    "setBy": [
+      "P17"
+    ],
+    "readBy": [
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_hizir_3",
+    "desc": "Hızır izi 3",
+    "setBy": [
+      "P34"
+    ],
+    "readBy": [
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_hizir_4",
+    "desc": "Hızır izi 4",
+    "setBy": [
+      "P56"
+    ],
+    "readBy": [
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_iddia_okundu",
+    "desc": "Muhakeme I tamam",
+    "setBy": [
+      "P60"
+    ],
+    "readBy": [
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_kadirga_baris",
+    "desc": "Hayalet Kadırga barışla geçildi",
+    "setBy": [
+      "P19"
+    ],
+    "readBy": [
+      "P52"
+    ]
+  },
+  {
+    "id": "flag_kadirga_dovus",
+    "desc": "Hayalet Kadırga dövüşle geçildi",
+    "setBy": [
+      "P19"
+    ],
+    "readBy": [
+      "P52"
+    ]
+  },
+  {
+    "id": "flag_kapi_yolu",
+    "desc": "Pusula gövdesi alındı; Kapı Yolu açıldı",
+    "setBy": [
+      "P40"
+    ],
+    "readBy": [
+      "P43",
+      "P56"
+    ]
+  },
+  {
+    "id": "flag_karakas_dusman",
+    "desc": "D13: Karakaş düşman",
+    "setBy": [
+      "D13",
+      "P59"
+    ],
+    "readBy": [
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_karakas_kazanildi",
+    "desc": "D13: Karakaş kazanıldı",
+    "setBy": [
+      "D13",
+      "P59"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P61",
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_karakas_tarafsiz",
+    "desc": "D13: Karakaş tarafsız",
+    "setBy": [
+      "D13",
+      "P59"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_kefalet_ankara",
+    "desc": "Kapı Kefil’i parçayı teslim etti (ankara)",
+    "setBy": [
+      "P14"
+    ],
+    "readBy": [
+      "P38",
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_kefalet_aydin",
+    "desc": "Kapı Kefil’i parçayı teslim etti (aydin)",
+    "setBy": [
+      "P33"
+    ],
+    "readBy": [
+      "P38",
+      "P54"
+    ]
+  },
+  {
+    "id": "flag_kefalet_istanbul",
+    "desc": "Kapı Kefil’i parçayı teslim etti (istanbul)",
+    "setBy": [
+      "P38"
+    ],
+    "readBy": [
+      "P55"
+    ]
+  },
+  {
+    "id": "flag_kefalet_mersin",
+    "desc": "Kapı Kefil’i parçayı teslim etti (mersin)",
+    "setBy": [
+      "P27"
+    ],
+    "readBy": [
+      "P38",
+      "P53"
+    ]
+  },
+  {
+    "id": "flag_kefalet_samsun",
+    "desc": "Kapı Kefil’i parçayı teslim etti (samsun)",
+    "setBy": [
+      "P21"
+    ],
+    "readBy": [
+      "P38",
+      "P52"
+    ]
+  },
+  {
+    "id": "flag_kefalet_sivas",
+    "desc": "Kapı Kefil’i parçayı teslim etti (sivas)",
+    "setBy": [
+      "P07"
+    ],
+    "readBy": [
+      "P38",
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_kefilsiz_ihbar",
+    "desc": "Kefilsiz aile Rıfat’a bildirildi",
+    "setBy": [
+      "D04",
+      "P10"
+    ],
+    "readBy": [
+      "P51",
+      "P58",
+      "q_yanki_kefilsiz_aile"
+    ]
+  },
+  {
+    "id": "flag_kefilsiz_kefil",
+    "desc": "Kefilsiz aileye kefil olundu",
+    "setBy": [
+      "D04",
+      "P10"
+    ],
+    "readBy": [
+      "P51",
+      "q_yanki_kefilsiz_aile"
+    ]
+  },
+  {
+    "id": "flag_kefilsiz_siginak",
+    "desc": "Kefilsiz aile Ahi loncasına sığındırıldı",
+    "setBy": [
+      "D04",
+      "P10"
+    ],
+    "readBy": [
+      "P51",
+      "P58",
+      "P60",
+      "q_yanki_kefilsiz_aile"
+    ]
+  },
+  {
+    "id": "flag_kerem_af",
+    "desc": "D15: Kerem affedildi",
+    "setBy": [
+      "D15",
+      "P41"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P61",
+      "P62",
+      "q_gonul_kerem"
+    ]
+  },
+  {
+    "id": "flag_kerem_ceza",
+    "desc": "D15: Kerem cezalandırıldı",
+    "setBy": [
+      "D15",
+      "P41"
+    ],
+    "readBy": [
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_kerem_cift_ajan",
+    "desc": "D15: Kerem çift ajan",
+    "setBy": [
+      "D15",
+      "P41"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_kerem_reddedildi",
+    "desc": "Kerem’in teklifi reddedildi",
+    "setBy": [
+      "D05",
+      "P09"
+    ],
+    "readBy": [
+      "P41"
+    ]
+  },
+  {
+    "id": "flag_kerem_yoldas",
+    "desc": "Kerem yoldaş alındı",
+    "setBy": [
+      "D05",
+      "P09"
+    ],
+    "readBy": [
+      "P41",
+      "q_gonul_kerem"
+    ]
+  },
+  {
+    "id": "flag_kogus_goruldu",
+    "desc": "Efes Büyük Koğuşu görüldü (R6)",
+    "setBy": [
+      "P32"
+    ],
+    "readBy": [
+      "P54",
+      "P58",
+      "P60",
+      "q_uyku_aydin"
+    ]
+  },
+  {
+    "id": "flag_konsey_bilinen",
+    "desc": "Kızıl Mühür Konseyi’nin adı öğrenildi (R4)",
+    "setBy": [
+      "P24"
+    ],
+    "readBy": [
+      "P36",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_konsey_dikkat_1",
+    "desc": "Ruhsat direnişi: Konsey seni izlemeye aldı",
+    "setBy": [
+      "P02"
+    ],
+    "readBy": [
+      "P24",
+      "P36"
+    ]
+  },
+  {
+    "id": "flag_kurt_borek",
+    "desc": "Kurt böreğe yatıştı",
+    "setBy": [
+      "D03",
+      "P05"
+    ],
+    "readBy": [
+      "P14"
+    ]
+  },
+  {
+    "id": "flag_kurt_dovus",
+    "desc": "Kurt dövüşle alt edildi",
+    "setBy": [
+      "D03",
+      "P05"
+    ],
+    "readBy": [
+      "P14"
+    ]
+  },
+  {
+    "id": "flag_kurt_koku",
+    "desc": "Kurt kapağın kekik kokusunu tanıdı",
+    "setBy": [
+      "D03",
+      "P05"
+    ],
+    "readBy": [
+      "P14"
+    ]
+  },
+  {
+    "id": "flag_m1_dinledi",
+    "desc": "Ocak Gecesi’nde M1 ‘İlk Söz’ dinlendi",
+    "setBy": [
+      "P07"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_m2_dinledi",
+    "desc": "Ocak Geceleri’nde M2 ‘Uyuyan Kefiller’ dinlendi",
+    "setBy": [
+      "P34"
+    ],
+    "readBy": [
+      "P61",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_matteo_itiraf",
+    "desc": "Matteo rota haritası günahını kendi isteğiyle itiraf etti",
+    "setBy": [
+      "P29"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P37",
+      "P54",
+      "q_gonul_matteo"
+    ]
+  },
+  {
+    "id": "flag_matteo_kefil_emine",
+    "desc": "D08: Emine kefil oldu",
+    "setBy": [
+      "D08",
+      "P37"
+    ],
+    "readBy": [
+      "P55"
+    ]
+  },
+  {
+    "id": "flag_matteo_kefil_evet",
+    "desc": "D08: Matteo’ya kefil olundu",
+    "setBy": [
+      "D08",
+      "P37"
+    ],
+    "readBy": [
+      "D11",
+      "Muhakeme",
+      "P42",
+      "P55",
+      "P59",
+      "q_gonul_matteo",
+      "q_kefalet_istanbul"
+    ]
+  },
+  {
+    "id": "flag_matteo_kefil_hayir",
+    "desc": "D08: Matteo’ya kefil olunmadı",
+    "setBy": [
+      "D08",
+      "P37"
+    ],
+    "readBy": [
+      "P42",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_mezat_altin",
+    "desc": "Pusula gövdesi altınla alındı",
+    "setBy": [
+      "P40"
+    ],
+    "readBy": [
+      "P59"
+    ]
+  },
+  {
+    "id": "flag_mezat_harita",
+    "desc": "Pusula gövdesi harita takasıyla alındı",
+    "setBy": [
+      "P40"
+    ],
+    "readBy": [
+      "P59"
+    ]
+  },
+  {
+    "id": "flag_mezat_nuri",
+    "desc": "Pusula gövdesi Nuri’nin ağıyla alındı",
+    "setBy": [
+      "P40"
+    ],
+    "readBy": [
+      "P42",
+      "P59"
+    ]
+  },
+  {
+    "id": "flag_muhakeme_acildi",
+    "desc": "Büyük Muhakeme toplandı",
+    "setBy": [
+      "P57"
+    ],
+    "readBy": [
+      "P58",
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_muhakeme_tamam",
+    "desc": "Muhakeme II tamam",
+    "setBy": [
+      "P61"
+    ],
+    "readBy": [
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_murad_affet",
+    "desc": "D12: Murad affedildi",
+    "setBy": [
+      "D12",
+      "P44"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P56",
+      "P61",
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_murad_ceza",
+    "desc": "D12: Murad cezalandırıldı",
+    "setBy": [
+      "D12",
+      "P44"
+    ],
+    "readBy": [
+      "P56",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_murad_sart",
+    "desc": "D12: şartlı af",
+    "setBy": [
+      "D12",
+      "P44"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P56",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_nare_gordu",
+    "desc": "Nare’nin odası görüldü",
+    "setBy": [
+      "q_uyku_istanbul"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_nuri_taraf_ahit",
+    "desc": "Nuri Ahit tarafını seçti",
+    "setBy": [
+      "P55"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P59",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_nuri_taraf_konsey",
+    "desc": "Nuri Konsey tarafında kaldı",
+    "setBy": [
+      "P55"
+    ],
+    "readBy": [
+      "P59",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_nusret_kayit_acti",
+    "desc": "Nusret yatak kayıtlarını açtı",
+    "setBy": [
+      "P54"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P58",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_oy_ankara",
+    "desc": "K8 oyu: ankara Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P51"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_oy_aydin",
+    "desc": "K8 oyu: aydin Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P54"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_oy_istanbul",
+    "desc": "K8 oyu: istanbul Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P55"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_oy_mersin",
+    "desc": "K8 oyu: mersin Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P53"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_oy_samsun",
+    "desc": "K8 oyu: samsun Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P52"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_oy_sivas",
+    "desc": "K8 oyu: sivas Kefil’i Muhakeme talebine ‘evet’ dedi",
+    "setBy": [
+      "P50"
+    ],
+    "readBy": [
+      "P56",
+      "P57",
+      "P62",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_pusula_onarildi",
+    "desc": "Kefil Pusulası onarıldı",
+    "setBy": [
+      "P49"
+    ],
+    "readBy": [
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_qk_ankara",
+    "desc": "q_kefalet_ankara tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_ankara"
+    ],
+    "readBy": [
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_qk_aydin",
+    "desc": "q_kefalet_aydin tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_aydin"
+    ],
+    "readBy": [
+      "P54"
+    ]
+  },
+  {
+    "id": "flag_qk_istanbul",
+    "desc": "q_kefalet_istanbul tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_istanbul"
+    ],
+    "readBy": [
+      "P55"
+    ]
+  },
+  {
+    "id": "flag_qk_mersin",
+    "desc": "q_kefalet_mersin tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_mersin"
+    ],
+    "readBy": [
+      "P53"
+    ]
+  },
+  {
+    "id": "flag_qk_samsun",
+    "desc": "q_kefalet_samsun tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_samsun"
+    ],
+    "readBy": [
+      "P52"
+    ]
+  },
+  {
+    "id": "flag_qk_sivas",
+    "desc": "q_kefalet_sivas tamamlandı (Kefil güveni)",
+    "setBy": [
+      "q_kefalet_sivas"
+    ],
+    "readBy": [
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_rehine_ateskes",
+    "desc": "D11: Matteo kefaletli ateşkes",
+    "setBy": [
+      "D11",
+      "P42"
+    ],
+    "readBy": [
+      "P48",
+      "P57",
+      "P59",
+      "P62"
+    ]
+  },
+  {
+    "id": "flag_rehine_kisi_defne",
+    "desc": "P42 rehinesi: defne",
+    "setBy": [
+      "P42"
+    ],
+    "readBy": [
+      "P44",
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_kisi_eleni",
+    "desc": "P42 rehinesi: eleni",
+    "setBy": [
+      "P42"
+    ],
+    "readBy": [
+      "P44",
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_kisi_hagop",
+    "desc": "P42 rehinesi: hagop",
+    "setBy": [
+      "P42"
+    ],
+    "readBy": [
+      "P44",
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_kisi_matteo",
+    "desc": "P42 rehinesi: matteo",
+    "setBy": [
+      "P42"
+    ],
+    "readBy": [
+      "P44",
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_kisi_zeynep",
+    "desc": "P42 rehinesi: zeynep",
+    "setBy": [
+      "P42"
+    ],
+    "readBy": [
+      "P44",
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_sahte",
+    "desc": "D11: sahte parça",
+    "setBy": [
+      "D11",
+      "P42"
+    ],
+    "readBy": [
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_rehine_tam",
+    "desc": "D11: tam teslim",
+    "setBy": [
+      "D11",
+      "P42"
+    ],
+    "readBy": [
+      "P48",
+      "P57"
+    ]
+  },
+  {
+    "id": "flag_ruhsat_direnis",
+    "desc": "Ruhsat reddedildi",
+    "setBy": [
+      "D02",
+      "P02"
+    ],
+    "readBy": [
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_ruhsat_hagop_kefil",
+    "desc": "Hagop ruhsatın kefili oldu (ak damga)",
+    "setBy": [
+      "D02",
+      "P02"
+    ],
+    "readBy": [
+      "P50",
+      "P58",
+      "P60",
+      "q_kefalet_sivas"
+    ]
+  },
+  {
+    "id": "flag_ruhsat_ode",
+    "desc": "Han ruhsat harcı ödendi",
+    "setBy": [
+      "D02",
+      "P02"
+    ],
+    "readBy": [
+      "P50"
+    ]
+  },
+  {
+    "id": "flag_sahmaran_oldur",
+    "desc": "D07: muhafız öldürüldü",
+    "setBy": [
+      "D07",
+      "P25"
+    ],
+    "readBy": [
+      "P53"
+    ]
+  },
+  {
+    "id": "flag_sahmaran_panzehir",
+    "desc": "D07: muhafız şifa iksiriyle yatıştırıldı",
+    "setBy": [
+      "D07",
+      "P25"
+    ],
+    "readBy": [
+      "P53"
+    ]
+  },
+  {
+    "id": "flag_sahmaran_soz",
+    "desc": "D07: mağara sırrı için söz verildi",
+    "setBy": [
+      "D07",
+      "P25"
+    ],
+    "readBy": [
+      "P53",
+      "q_kefalet_mersin"
+    ]
+  },
+  {
+    "id": "flag_sahte_parca_hazir",
+    "desc": "Sahte parça kalıbı hazır",
+    "setBy": [
+      "q_side_sahte_parca"
+    ],
+    "readBy": [
+      "D11",
+      "P42"
+    ]
+  },
+  {
+    "id": "flag_selma_tanik",
+    "desc": "Selma Muhakeme tanığı",
+    "setBy": [
+      "sq_gece_sifasi"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_sofra_plani",
+    "desc": "Kefil Sofrası planı kuruldu",
+    "setBy": [
+      "P47"
+    ],
+    "readBy": [
+      "P56"
+    ]
+  },
+  {
+    "id": "flag_sofra_yapildi",
+    "desc": "Kefil Sofrası yapıldı",
+    "setBy": [
+      "P56"
+    ],
+    "readBy": [
+      "Muhakeme",
+      "P61"
+    ]
+  },
+  {
+    "id": "flag_son_a",
+    "desc": "D14: Altı Ahit",
+    "setBy": [
+      "D14",
+      "P62"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_son_b",
+    "desc": "D14: Altın Kervan",
+    "setBy": [
+      "D14",
+      "P62"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_son_c",
+    "desc": "D14: Uyuyan Bekçi",
+    "setBy": [
+      "D14",
+      "P62"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_son_c2",
+    "desc": "D14: Murad’ın Fedası (C alt sonu)",
+    "setBy": [
+      "P62"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_son_d",
+    "desc": "D14: Üç Gün Kanunu (gizli)",
+    "setBy": [
+      "D14",
+      "P62"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_tanik_ali",
+    "desc": "Yörük Ali tanık",
+    "setBy": [
+      "q_uyku_mersin"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_tanik_ayse",
+    "desc": "Ayşe tanık",
+    "setBy": [
+      "q_uyku_aydin"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_tanik_cemil",
+    "desc": "Cemil tanık",
+    "setBy": [
+      "q_uyku_samsun"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_tanik_kefilsiz",
+    "desc": "Kefilsiz aile tanık",
+    "setBy": [
+      "q_yanki_kefilsiz_aile"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_tanik_sedef",
+    "desc": "Sedef’in annesi tanık",
+    "setBy": [
+      "q_uyku_sivas"
+    ],
+    "readBy": [
+      "Muhakeme"
+    ]
+  },
+  {
+    "id": "flag_taniklar_toplandi",
+    "desc": "Tanıklar toplandı",
+    "setBy": [
+      "P58"
+    ],
+    "readBy": [
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_tas_bekci_dovus",
+    "desc": "Taş Bekçi devrildi",
+    "setBy": [
+      "P43"
+    ],
+    "readBy": [
+      "P44"
+    ]
+  },
+  {
+    "id": "flag_tas_bekci_onar",
+    "desc": "Taş Bekçi’nin kaidesi onarıldı",
+    "setBy": [
+      "P43"
+    ],
+    "readBy": [
+      "P44"
+    ]
+  },
+  {
+    "id": "flag_ustalik_ahsap",
+    "desc": "Ustalık zinciri tamamlandı: ahsap",
+    "setBy": [
+      "q_ustalik_ahsap"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_ustalik_baharat",
+    "desc": "Ustalık zinciri tamamlandı: baharat",
+    "setBy": [
+      "q_ustalik_baharat"
+    ],
+    "readBy": [
+      "P47",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_ustalik_cam",
+    "desc": "Ustalık zinciri tamamlandı: cam",
+    "setBy": [
+      "q_ustalik_cam"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_ustalik_demir",
+    "desc": "Ustalık zinciri tamamlandı: demir",
+    "setBy": [
+      "q_ustalik_demir"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_ustalik_dokuma",
+    "desc": "Ustalık zinciri tamamlandı: dokuma",
+    "setBy": [
+      "q_ustalik_dokuma"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_ustalik_motif",
+    "desc": "Ustalık zinciri tamamlandı: motif",
+    "setBy": [
+      "q_ustalik_motif"
+    ],
+    "readBy": [
+      "P55",
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_yanki_anlasma",
+    "desc": "Yankı görevi tamamlandı: anlasma",
+    "setBy": [
+      "q_yanki_anlasma"
+    ],
+    "readBy": [
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_yanki_galata_ahi",
+    "desc": "Yankı görevi tamamlandı: galata_ahi",
+    "setBy": [
+      "q_yanki_galata_ahi"
+    ],
+    "readBy": [
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_yanki_galata_baris",
+    "desc": "Yankı görevi tamamlandı: galata_baris",
+    "setBy": [
+      "q_yanki_galata_baris"
+    ],
+    "readBy": [
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_yanki_galata_venedik",
+    "desc": "Yankı görevi tamamlandı: galata_venedik",
+    "setBy": [
+      "q_yanki_galata_venedik"
+    ],
+    "readBy": [
+      "P60"
+    ]
+  },
+  {
+    "id": "flag_yanki_kilic",
+    "desc": "Yankı görevi tamamlandı: kilic",
+    "setBy": [
+      "q_yanki_kilic"
+    ],
+    "readBy": [
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_yanki_kopru",
+    "desc": "Yankı görevi tamamlandı: kopru",
+    "setBy": [
+      "q_yanki_kopru"
+    ],
+    "readBy": [
+      "P51"
+    ]
+  },
+  {
+    "id": "flag_yedi_uyur_cevap",
+    "desc": "Yedi Uyurlar anma gecesindeki M2 yalanına cevap verildi",
+    "setBy": [
+      "P34"
+    ],
+    "readBy": [
+      "P54"
+    ]
+  },
+  {
+    "id": "flag_yuzuk_teslim",
+    "desc": "Çatlak Mühür Yüzüğü teslim edildi",
+    "setBy": [
+      "q_side_catlak_muhur"
+    ],
+    "readBy": [
+      "P63"
+    ]
+  },
+  {
+    "id": "flag_zumrut_ortak",
+    "desc": "D10: geçici ortaklık",
+    "setBy": [
+      "D10",
+      "P39"
+    ],
+    "readBy": [
+      "P42",
+      "P55",
+      "P62",
+      "q_uyku_istanbul"
+    ]
+  },
+  {
+    "id": "flag_zumrut_oyala",
+    "desc": "D10: Zümrüt oyalandı",
+    "setBy": [
+      "D10",
+      "P39"
+    ],
+    "readBy": [
+      "P42",
+      "P55",
+      "q_uyku_istanbul"
+    ]
+  },
+  {
+    "id": "flag_zumrut_red",
+    "desc": "D10: ortaklık reddedildi",
+    "setBy": [
+      "D10",
+      "P39"
+    ],
+    "readBy": [
+      "P42",
+      "P55",
+      "q_uyku_istanbul"
+    ]
+  }
+]

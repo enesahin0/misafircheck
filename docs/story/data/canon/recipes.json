@@ -1,0 +1,322 @@
+[
+  {
+    "id": "rec_bakir_kulce",
+    "nameKey": "rec.bakir_kulce.name",
+    "skill": "smithing",
+    "requiredLevel": 1,
+    "baseDurationSec": 3.5,
+    "xpReward": 12,
+    "inputs": [
+      {
+        "itemId": "item_bakir_cevheri",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_bakir_kulce",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_bakir_kazma",
+    "nameKey": "rec.bakir_kazma.name",
+    "skill": "smithing",
+    "requiredLevel": 1,
+    "baseDurationSec": 5.5,
+    "xpReward": 28,
+    "inputs": [
+      {
+        "itemId": "item_bakir_kulce",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_bakir_kazma",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_demir_kulce",
+    "nameKey": "rec.demir_kulce.name",
+    "skill": "smithing",
+    "requiredLevel": 5,
+    "baseDurationSec": 4.8,
+    "xpReward": 26,
+    "inputs": [
+      {
+        "itemId": "item_demir_cevheri",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_demir_kulce",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_horasan_kilic",
+    "nameKey": "rec.horasan_kilic.name",
+    "skill": "smithing",
+    "requiredLevel": 10,
+    "baseDurationSec": 7.5,
+    "xpReward": 68,
+    "inputs": [
+      {
+        "itemId": "item_demir_kulce",
+        "qty": 2
+      },
+      {
+        "itemId": "item_oltu_tasi",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_horasan_kilic",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_sivas_boregi",
+    "nameKey": "rec.sivas_boregi.name",
+    "skill": "cooking",
+    "requiredLevel": 1,
+    "baseDurationSec": 4.0,
+    "xpReward": 18,
+    "inputs": [
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 2
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_sivas_boregi",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_ay_serbeti",
+    "nameKey": "rec.ay_serbeti.name",
+    "skill": "cooking",
+    "requiredLevel": 5,
+    "baseDurationSec": 5.5,
+    "xpReward": 45,
+    "inputs": [
+      {
+        "itemId": "item_ay_cicegi",
+        "qty": 1
+      },
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_ay_serbeti",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_buyuk_heybe",
+    "nameKey": "rec.buyuk_heybe.name",
+    "skill": "tailoring",
+    "requiredLevel": 1,
+    "baseDurationSec": 8.0,
+    "xpReward": 55,
+    "inputs": [
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 4
+      },
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 4
+      },
+      {
+        "itemId": "item_bakir_kulce",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_buyuk_heybe",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_armor_deri",
+    "nameKey": "rec.armor_deri.name",
+    "skill": "smithing",
+    "requiredLevel": 1,
+    "baseDurationSec": 4.0,
+    "xpReward": 32,
+    "inputs": [
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 2
+      },
+      {
+        "itemId": "item_bakir_cevheri",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_armor_deri",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_helm_deri",
+    "nameKey": "rec.helm_deri.name",
+    "skill": "smithing",
+    "requiredLevel": 1,
+    "baseDurationSec": 3.5,
+    "xpReward": 28,
+    "inputs": [
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 2
+      },
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_helm_deri",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_pot_sifa",
+    "nameKey": "rec.pot_sifa.name",
+    "skill": "alchemy",
+    "requiredLevel": 1,
+    "baseDurationSec": 3.5,
+    "xpReward": 35,
+    "inputs": [
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_pot_sifa",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_pot_kuvvet",
+    "nameKey": "rec.pot_kuvvet.name",
+    "skill": "alchemy",
+    "requiredLevel": 1,
+    "baseDurationSec": 4.0,
+    "xpReward": 42,
+    "inputs": [
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 2
+      },
+      {
+        "itemId": "item_demir_cevheri",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_pot_kuvvet",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_wpn_celik_kilic",
+    "nameKey": "rec.wpn_celik_kilic.name",
+    "skill": "smithing",
+    "requiredLevel": 5,
+    "baseDurationSec": 5.5,
+    "xpReward": 85,
+    "inputs": [
+      {
+        "itemId": "item_demir_cevheri",
+        "qty": 4
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_wpn_celik_kilic",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_armor_tunc",
+    "nameKey": "rec.armor_tunc.name",
+    "skill": "smithing",
+    "requiredLevel": 10,
+    "baseDurationSec": 4.8,
+    "xpReward": 90,
+    "inputs": [
+      {
+        "itemId": "item_tunc_cevheri",
+        "qty": 3
+      },
+      {
+        "itemId": "item_cam_odunu",
+        "qty": 2
+      }
+    ],
+    "outputItemId": "item_armor_tunc",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_helm_demir",
+    "nameKey": "rec.helm_demir.name",
+    "skill": "smithing",
+    "requiredLevel": 18,
+    "baseDurationSec": 5.2,
+    "xpReward": 135,
+    "inputs": [
+      {
+        "itemId": "item_demir_cevheri",
+        "qty": 4
+      },
+      {
+        "itemId": "item_oltu_tasi",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_helm_demir",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_pot_hiz",
+    "nameKey": "rec.pot_hiz.name",
+    "skill": "alchemy",
+    "requiredLevel": 12,
+    "baseDurationSec": 4.2,
+    "xpReward": 95,
+    "inputs": [
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 3
+      },
+      {
+        "itemId": "item_bakir_cevheri",
+        "qty": 1
+      }
+    ],
+    "outputItemId": "item_pot_hiz",
+    "outputQty": 1
+  },
+  {
+    "id": "rec_pot_panzehir",
+    "nameKey": "rec.pot_panzehir.name",
+    "skill": "alchemy",
+    "requiredLevel": 24,
+    "baseDurationSec": 5.0,
+    "xpReward": 165,
+    "inputs": [
+      {
+        "itemId": "item_ay_cicegi",
+        "qty": 1
+      },
+      {
+        "itemId": "item_dag_kekigi",
+        "qty": 3
+      }
+    ],
+    "outputItemId": "item_pot_panzehir",
+    "outputQty": 1
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "clue_kapak_cizik",
+    "perde": 1,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_pusula_isinir",
+    "perde": 1,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_murad_el_yazisi",
+    "perde": 2,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_pecel_ulak",
+    "perde": 2,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_ruhsat_damgasi",
+    "perde": 2,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_defne_kacamak_a",
+    "perde": 3,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_kekik_murekkep",
+    "perde": 3,
+    "mode": "duyusal"
+  },
+  {
+    "id": "clue_kurt_koku",
+    "perde": 5,
+    "mode": "duyusal"
+  },
+  {
+    "id": "clue_ak_damga_sedef",
+    "perde": 6,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_alti_kapi_sozu",
+    "perde": 6,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_kapak_halka",
+    "perde": 7,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kefilsiz_ilan",
+    "perde": 8,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_borc_defteri",
+    "perde": 9,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_defne_tonik",
+    "perde": 9,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kerem_kagit",
+    "perde": 10,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kizil_olcu",
+    "perde": 10,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_selma_baba",
+    "perde": 11,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_kurt_izi",
+    "perde": 12,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_aksaray_tunel",
+    "perde": 13,
+    "mode": "yer"
+  },
+  {
+    "id": "clue_murad_arma",
+    "perde": 15,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kemence_mum",
+    "perde": 16,
+    "mode": "duyusal"
+  },
+  {
+    "id": "clue_kerem_hep_once",
+    "perde": 17,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_bekir_panik",
+    "perde": 18,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_yatak_bedeli_ismail",
+    "perde": 18,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_seyir_defteri",
+    "perde": 20,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_zeynep_goreme",
+    "perde": 20,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_baharat_isaretleri",
+    "perde": 22,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kara_kis_ali",
+    "perde": 23,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_kizil_mum_konsey",
+    "perde": 24,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_ucdamga_sigorta",
+    "perde": 24,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_murad_corba",
+    "perde": 26,
+    "mode": "duyusal"
+  },
+  {
+    "id": "clue_gulek_defterleri",
+    "perde": 27,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_murad_muhurdar",
+    "perde": 27,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_f1_mektup",
+    "perde": 28,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_f1_filigran",
+    "perde": 29,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kerem_kagit_b",
+    "perde": 29,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_kostas_uyku",
+    "perde": 30,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_hasan_uyku",
+    "perde": 31,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_tonik_kekik_muhur",
+    "perde": 31,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_ak_damga_hepsi",
+    "perde": 32,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_buyuk_kogus",
+    "perde": 32,
+    "mode": "yer"
+  },
+  {
+    "id": "clue_nusret_ziyaret",
+    "perde": 32,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_vakit_halka",
+    "perde": 33,
+    "mode": "nesne"
+  },
+  {
+    "id": "clue_m2_orte",
+    "perde": 34,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_f2_kuyruksuz_g",
+    "perde": 36,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_yatak_makbuzu",
+    "perde": 36,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_zumrut_alt_kat",
+    "perde": 36,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_taze_murekkep",
+    "perde": 38,
+    "mode": "duyusal"
+  },
+  {
+    "id": "clue_zorlu_riza_ruhu",
+    "perde": 38,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_nare_adi",
+    "perde": 39,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_golge_birlesik",
+    "perde": 41,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_murad_hayatta",
+    "perde": 43,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_murad_alarm",
+    "perde": 44,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_murad_zehra",
+    "perde": 44,
+    "mode": "gözlem"
+  },
+  {
+    "id": "clue_defne_itiraf",
+    "perde": 45,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_ahit_metni",
+    "perde": 46,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_nare_zumrut",
+    "perde": 46,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_ucu_acik",
+    "perde": 46,
+    "mode": "belge"
+  },
+  {
+    "id": "clue_sofra_sarti",
+    "perde": 47,
+    "mode": "diyalog"
+  },
+  {
+    "id": "clue_kefil_pusulasi",
+    "perde": 49,
+    "mode": "nesne"
+  }
+]

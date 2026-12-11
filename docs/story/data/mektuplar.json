@@ -1,0 +1,90 @@
+[
+  {
+    "id": "L1",
+    "carrier": "npc_hanci_hagop",
+    "perde": 2,
+    "kind": "Murad",
+    "tone": "Kuru şefkat; zanaat benzetmesi",
+    "gist": "Yola çıkma; kapılar kazılıyor; Defne’ye git; Kurtlar’a güvenme (yarı yanlış)."
+  },
+  {
+    "id": "L2",
+    "carrier": "npc_hanci_hagop",
+    "perde": 7,
+    "kind": "Murad",
+    "tone": "Emir gibi öneri",
+    "gist": "Ankara’da Ahi Baba’ya fermanı göster; kimseye anlatma."
+  },
+  {
+    "id": "L3",
+    "carrier": "npc_mehmet",
+    "perde": 14,
+    "kind": "Murad",
+    "tone": "Sis ve fener benzetmesi",
+    "gist": "Kuzeye, sisin içine; Kadırga seni bulur."
+  },
+  {
+    "id": "L4",
+    "carrier": "npc_ferhat",
+    "perde": 21,
+    "kind": "Murad",
+    "tone": "Baharat benzetmesi",
+    "gist": "Güneye; baharatın şifresi yolu açar."
+  },
+  {
+    "id": "L5",
+    "carrier": "npc_karadeniz_zeynep",
+    "perde": 28,
+    "kind": "Murad",
+    "tone": "Kısa",
+    "gist": "Ege’de Eleni’ye git; fener yanmıyorsa nedenini sor."
+  },
+  {
+    "id": "L6",
+    "carrier": "npc_eleni",
+    "perde": 35,
+    "kind": "Murad",
+    "tone": "Utangaç",
+    "gist": "Bedesten’de Emine var; kimseye güvenme, ama Emine’nin tezgâhında bekle."
+  },
+  {
+    "id": "L7",
+    "carrier": "npc_sivas_dursun",
+    "perde": 42,
+    "kind": "Murad",
+    "tone": "Sakin",
+    "gist": "Eğer bunu okuyorsan sonuna geldin. Göreme."
+  },
+  {
+    "id": "L8",
+    "carrier": "npc_defne",
+    "perde": 49,
+    "kind": "Murad",
+    "tone": "Açık",
+    "gist": "Bedel görünür olduktan sonra güven başlar."
+  },
+  {
+    "id": "L9",
+    "carrier": "npc_murad",
+    "perde": 56,
+    "kind": "Murad",
+    "tone": "Veda",
+    "gist": "Artık bu kapıdan ben değil, sen geçeceksin."
+  },
+  {
+    "id": "F1",
+    "carrier": "npc_rustem",
+    "perde": 28,
+    "kind": "Sahte (Gölge/Kerem, Rüstem eliyle)",
+    "tone": "Matteo taklidi",
+    "gist": "Matteo’nun gerçek günahına (rota satışı) sahte ‘Konsey’e rapor’ satırları eklenmiş; üç hilal filigranı."
+  },
+  {
+    "id": "F2",
+    "carrier": "npc_nuri",
+    "perde": 36,
+    "kind": "Sahte (Gölge/Kerem)",
+    "tone": "Hagop taklidi",
+    "gist": "Hagop’un ağzından Zümrüt’e ‘parça yerini söylerim’; ğ’ler kuyruklu (Hagop kuyruksuz yazar)."
+  }
+]
