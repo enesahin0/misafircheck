@@ -11,7 +11,7 @@ PERDES_2 = [
    "Murad’ın işaretleri baharat adlarıyla yazılı; limanda sigorta tekeli var.", "Selin: ‘Gülek’e Ali götürür; ama önce kapıdaki ilanı oku.’",
    needs=[item("item_bakir_cevheri", 4, True)], clues=["clue_baharat_isaretleri"], plants=["fs_baharat_kodu", "fs_ucdamga_afis"],
    side=["q_ustalik_baharat", "q_kefalet_mersin"], unlock=dict(nodes=["node_gulek_hani", "node_silifke", "node_alanya", "node_mut"]),
-   words=750, legacy="st_10_mersin_selin", reward=dict(akce=240), tone=["kurnazlik", "hikmet", "merhamet"]),
+   words=750, legacy="st_10_mersin_selin", reward=dict(akce=240), tone=["kurnazlik", "hikmet", "merhamet", "yigitlik"]),
 
  P(23, "toroslarda_uc_gun", "Torosların Misafiri", "akdeniz", "node_camliyayla",
    ["npc_akdeniz_kaya_kardesi", "npc_belkis"], "yolculuk", "Eşik / kültürel kural",
@@ -19,16 +19,17 @@ PERDES_2 = [
    ["Yörük konağı: üç gün kuralı ve ilk sofra", "Ali’nin Kara Kış anlatısı: ‘Hanlar kapı açıktı; sonra kâğıt geldi’", "Gece yürüyüşü: kayada Şahmaran izi, uzaktan bir gözcü silueti"],
    "Kara Kış 24 yıl önceydi; üç gün kanunu yaşayan bir gelenek.", "Gülek Hanı’nın kapısında kırmızı mumlu bir tabela: ‘Geçit Sigorta Bürosu’.",
    clues=["clue_kara_kis_ali"], plants=["fs_uc_gun", "fs_sahmaran_izi", "fs_ali_misafir"], side=["q_hamsi_gunu"], words=800,
-   reward=dict(akce=60), tone=["merhamet", "hikmet", "yigitlik"]),
+   reward=dict(akce=60), tone=["merhamet", "hikmet", "yigitlik", "kurnazlik"]),
 
  P(24, "kizil_muhur", "Kızıl Mühür", "akdeniz", "node_gulek_hani",
    ["npc_rustem", "npc_akdeniz_defne_kuzeni"], "kirilma", "Düşman yüzünü gösterir",
    "Gülek Hanı’nın avlusunda ‘Geçit Sigorta Bürosu’ kurulmuştur. Rüstem Ağa ‘Üç Damga Sigortası’ satar ve Kızıl Mühür Konseyi’nin adını ilk kez yüksek sesle söyler; pusulayı görmek ister. Kapağı gösterir, saklar ya da kandırırsın.",
    ["Bürodaki kâtipler, kırmızı balmumu ve poliçe çekmeceleri", "Rüstem’in sunumu: ‘Güven pahalı bir mal, ben ucuzluyorum’ (Konsey adı)", "Pusula kapağı pazarlığı: göster / sakla / sahte bir kapak göster"],
    "Konsey bir ruhsat-sigorta düzeni; Rüstem pusulanın alarm olduğunu biliyor.", "Rüstem: ‘Bu hanın altını sana ücretsiz göstereceğim. Yeter ki yarın yine gel.’",
-   sets=["flag_konsey_bilinen"], clues=["clue_kizil_mum_konsey", "clue_ucdamga_sigorta"], plants=["fs_rustem_sigorta", "fs_gulek_mahzen"],
+   sets=["flag_konsey_bilinen"], reads=["flag_bekir_defter_yak", "flag_bekir_defter_sat", "flag_bekir_defter_ahi"],
+   clues=["clue_kizil_mum_konsey", "clue_ucdamga_sigorta"], plants=["fs_rustem_sigorta", "fs_gulek_mahzen"],
    payoffs=["fs_ruhsat_mumu", "fs_ucdamga_afis"], side=["q_kefalet_mersin", "q_ustalik_baharat"], words=850, letter=None,
-   reward=dict(akce=40), tone=["kurnazlik", "hikmet", "yigitlik"]),
+   reward=dict(akce=40), tone=["kurnazlik", "hikmet", "yigitlik", "merhamet"]),
 
  P(25, "sahmaranin_gozcusu", "Şahmaran’ın Gözcüsü", "akdeniz", "node_gulek_hani",
    ["npc_belkis", "npc_akdeniz_defne_kuzeni"], "karar", "Sınav / değer seçimi",
@@ -36,8 +37,8 @@ PERDES_2 = [
    ["Mağara girişi: yılan pulundan yapılmış kapı, Belkıs’ın fısıltısı", "Muhafız karşılaşması: kılıç / şifa iksiri / sır sözü (Karar D07)", "Belkıs: ‘Sır saklamak yalan söylemek değildir; yalan söylemek sır saklamak değildir’"],
    "Belkıs sır tutar, yalan söylemez; Şahmaran ahdi eski bir söz üzerine kurulu.", "Belkıs: ‘Sandık benim ninemin. Anahtarı yemekte.’",
    decision="d_sahmaran_muhafizi", sets=["flag_sahmaran_oldur", "flag_sahmaran_panzehir", "flag_sahmaran_soz"], enemy="enemy_sahmaran_muhafiz",
-   needs=[], payoffs=["fs_sahmaran_izi"], plants=["fs_belkis_sir"], unlock=dict(region="ege", nodes=["node_aydin", "node_kusadasi", "node_soke_hani", "node_efes"]),
-   words=850, legacy="st_11_mersin_ihanet", reward=dict(akce=360, item="item_pot_panzehir"), tone=["yigitlik", "merhamet", "hikmet"]),
+   needs=[], side=["q_kefalet_mersin"], payoffs=["fs_sahmaran_izi"], plants=["fs_belkis_sir"], unlock=dict(region="ege", nodes=["node_aydin", "node_kusadasi", "node_soke_hani", "node_efes"]),
+   words=850, legacy="st_11_mersin_ihanet", reward=dict(akce=360, item="item_pot_panzehir"), tone=["yigitlik", "merhamet", "hikmet", "kurnazlik"]),
 
  P(26, "baharat_sifresi", "Baharat Şifresi", "akdeniz", "node_gulek_hani",
    ["npc_belkis", "npc_akdeniz_defne_kuzeni"], "zanaat", "Yetenek sınavı (Kapı IV)",
@@ -46,7 +47,7 @@ PERDES_2 = [
    "Murad bu çorbayı sana neden hep pişirirdi: şifre, ihtiyat.", "Sandığın dibinde bir kâğıt: ‘Hana inecek merdiven sağdaki raf.’",
    needs=[skill("cooking", 22), item("item_ay_serbeti", 1, True), item("item_sivas_boregi", 1, True), item("item_dag_kekigi", 3, True)],
    clues=["clue_murad_corba"], plants=["fs_murad_corba"], origin=True, side=["q_ustalik_baharat"], words=800, reward=dict(akce=120),
-   tone=["hikmet", "merhamet"]),
+   tone=["hikmet", "merhamet", "kurnazlik", "yigitlik"]),
 
  P(27, "gulek_sir", "Gülek Hanı: Sır", "akdeniz", "node_gulek_hani",
    ["npc_belkis", "npc_rustem"], "yuzlesme", "Gerçeğin yarısı",
@@ -54,8 +55,8 @@ PERDES_2 = [
    ["Mahzen: Rüstem’in kâtipleri yokken defterlerin kopyası (çal / kopyala / bırak)", "Belkıs’ın sorusu: ‘Sır ile yalan arasındaki fark?’ (3 cevap)", "Parça IV’ün teslimi; Belkıs’ın kefalet töreni"],
    "Murad Konsey’in eski Mühürdarı; defterler Gülek’te; Parça IV senin.", "Belkıs: ‘Güvenini kaybettiysen, gerçeği hâlâ sen seçersin.’",
    sets=["flag_kefalet_mersin", "flag_defter_kopya"], clues=["clue_murad_muhurdar", "clue_gulek_defterleri"], payoffs=["fs_defter_sandiklari", "fs_gulek_mahzen"],
-   plants=["fs_defter_kopya"], side=["q_kefalet_mersin"], words=900, reward=dict(akce=130), tone=["hikmet", "merhamet", "kurnazlik"],
-   give=[item("item_parca_sir", 1)]),
+   plants=["fs_defter_kopya"], side=["q_kefalet_mersin"], words=900, reward=dict(akce=130), tone=["hikmet", "merhamet", "kurnazlik", "yigitlik"],
+   reads=["flag_sahmaran_oldur", "flag_sahmaran_panzehir", "flag_sahmaran_soz"], give=[item("item_parca_sir", 1)]),
 
  P(28, "bag_bozumu", "Bağ Bozumu ve Sahte Mektup", "akdeniz", "node_tarsus",
    ["npc_akdeniz_defne_kuzeni", "npc_rustem", "npc_akdeniz_kaya_kardesi", "npc_karadeniz_zeynep"], "festival", "Nefes alma / kasıtlı yanlış iz",
@@ -63,7 +64,7 @@ PERDES_2 = [
    ["Bağ Bozumu: pekmez kazanı, halay ve sofra; Hızır izi yok (kasıtlı boşluk)", "Düşen mektup: Matteo imzalı rapor (F1) — yarı gerçek, yarı sahte", "Zeynep’in kemençesiyle gelen Murad mektubu #5: ‘Ege’de Eleni’ye git’"],
    "Matteo suçlanıyor; mektup tam doğru değil; Murad Ege’yi gösteriyor.", "Mektubun kâğıdında üç hilal filigranı var; ama sen mumun ışığında bunu görmeyebilirsin.",
    sets=["flag_f1_okundu"], clues=["clue_f1_mektup"], plants=["fs_f1_kagit"], payoffs=["fs_kerem_kagit"], side=["q_incir_yarisi", "q_gonul_matteo"],
-   words=850, letter="L5", reward=dict(akce=70), tone=["kurnazlik", "hikmet", "merhamet"]),
+   words=850, letter="L5", reward=dict(akce=70), tone=["kurnazlik", "hikmet", "merhamet", "yigitlik"]),
 
  # ================================================================= KISIM 5 — OCAK GECELERİ (EGE)
  P(29, "kiyi_fenerinin_sirri", "Aydın Rıhtımı: Kıyı Fenerinin Sırrı", "ege", "node_aydin",

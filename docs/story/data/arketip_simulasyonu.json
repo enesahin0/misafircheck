@@ -17,7 +17,7 @@
     "traits": {
       "yigitlik": 18,
       "hikmet": 26,
-      "merhamet": 218,
+      "merhamet": 219,
       "kurnazlik": 10
     },
     "ends": {
@@ -45,7 +45,7 @@
       "yigitlik": 10,
       "hikmet": 58,
       "merhamet": 10,
-      "kurnazlik": 166
+      "kurnazlik": 169
     },
     "ends": {
       "A": "Kırılgan",
@@ -69,7 +69,7 @@
     "W": 3,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 154,
+      "yigitlik": 158,
       "hikmet": 42,
       "merhamet": 16,
       "kurnazlik": 18
@@ -132,7 +132,7 @@
     "traits": {
       "yigitlik": 18,
       "hikmet": 79,
-      "merhamet": 167,
+      "merhamet": 168,
       "kurnazlik": 10
     },
     "ends": {
@@ -154,7 +154,7 @@
     "W": 0,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 113,
+      "yigitlik": 117,
       "hikmet": 22,
       "merhamet": 16,
       "kurnazlik": 69
@@ -178,7 +178,7 @@
     "W": 0,
     "tier": "Konsey direnir",
     "traits": {
-      "yigitlik": 112,
+      "yigitlik": 116,
       "hikmet": 30,
       "merhamet": 10,
       "kurnazlik": 75

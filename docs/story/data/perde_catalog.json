@@ -1414,13 +1414,21 @@
       "afterSimHours": 4.0,
       "cumSimHours": 84.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_bekir_defter_yak",
+        "flag_bekir_defter_sat",
+        "flag_bekir_defter_ahi"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_konsey_bilinen"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_bekir_defter_yak",
+      "flag_bekir_defter_sat",
+      "flag_bekir_defter_ahi"
+    ],
     "clues": [
       "clue_kizil_mum_konsey",
       "clue_ucdamga_sigorta"
@@ -1486,7 +1494,9 @@
     "payoffs": [
       "fs_sahmaran_izi"
     ],
-    "sideQuests": [],
+    "sideQuests": [
+      "q_kefalet_mersin"
+    ],
     "unlocks": {
       "region": "ege",
       "nodes": [
@@ -1601,14 +1611,22 @@
       "afterSimHours": 4.0,
       "cumSimHours": 95.5,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_sahmaran_oldur",
+        "flag_sahmaran_panzehir",
+        "flag_sahmaran_soz"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_kefalet_mersin",
       "flag_defter_kopya"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_sahmaran_oldur",
+      "flag_sahmaran_panzehir",
+      "flag_sahmaran_soz"
+    ],
     "clues": [
       "clue_murad_muhurdar",
       "clue_gulek_defterleri"

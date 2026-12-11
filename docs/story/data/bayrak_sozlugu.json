@@ -69,6 +69,7 @@
     ],
     "readBy": [
       "Muhakeme",
+      "P24",
       "P52",
       "P58",
       "P60",
@@ -85,6 +86,7 @@
     ],
     "readBy": [
       "Muhakeme",
+      "P24",
       "P52",
       "P60",
       "q_yanki_bekir_defter"
@@ -98,6 +100,7 @@
       "P21"
     ],
     "readBy": [
+      "P24",
       "P52",
       "P60",
       "q_yanki_bekir_defter"
@@ -1255,6 +1258,7 @@
       "P25"
     ],
     "readBy": [
+      "P27",
       "P53"
     ]
   },
@@ -1266,6 +1270,7 @@
       "P25"
     ],
     "readBy": [
+      "P27",
       "P53"
     ]
   },
@@ -1277,6 +1282,7 @@
       "P25"
     ],
     "readBy": [
+      "P27",
       "P53",
       "q_kefalet_mersin"
     ]
