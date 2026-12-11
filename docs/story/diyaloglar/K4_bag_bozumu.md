@@ -446,8 +446,8 @@
 `n19` **Şahmaran İzci Belkıs:** “Tadını tanıdı. Sandık yalnız sana açılırdı, Murad öyle kurmuş. Çorba şifreydi ama asıl ihtiyattı.”  → `n20`
 `n20` *Kapak yavaşça kalkar. İçinde yağlı bir bez; bezin üstünde, Murad’ın el yazısıyla katlanmış bir not.*  
   ↳ *etki:* ipucu `clue_murad_corba`  → `n21`
-`n21` ✉ **Murad (mektup):** _Evlat, çorba dört tattır: tatlı kapıyı yumuşatır, tuz kapıyı korur, acı kapıyı uyarır. Dördüncüsünü ben koymadım; o senin._  → `n22`
-`n22` ✉ **Murad (mektup):** _‘Tuzu yetmedi’ dediğimde yetmeyen tuz değildi; sofradaki boş yerdi. Tadı yazıya dökmedim: yazı ele geçer, tat geçmez. — M._  → `n23`
+`n21` ✉ **Murad:** _Evlat, çorba dört tattır: tatlı kapıyı yumuşatır, tuz kapıyı korur, acı kapıyı uyarır. Dördüncüsünü ben koymadım; o senin._  → `n22`
+`n22` ✉ **Murad:** _‘Tuzu yetmedi’ dediğimde yetmeyen tuz değildi; sofradaki boş yerdi. Tadı yazıya dökmedim: yazı ele geçer, tat geçmez. — M._  → `n23`
 `n23` *Notun altında deri bir kese: yüz yirmi akçe ve üstünde ‘yol parası’ yazılı bir etiket. Murad seni hiç aç yola çıkarmazdı.*  
   ↳ *etki:* +120 akçe; ipucu-sunum `kese_aldin`  → `n24`
 `n24` **Baharatçı Selin:** “Bir de benden. Ankara’dan Selma Hanım’ın tiftik bohçası geldi; atkı sana. Kâğıdında babasının yatak bedelinin son taksitini ödemiş.”  → `n25`
@@ -640,8 +640,8 @@
 `n52h` *Peçesi hafifçe kıpırdar; bir şarkının ilk dizesini mırıldanıp keser. Cevap yerine yayı tele indirir.*  
   ↳ *etki:* ilişki Yaylalı Zeynep +2  → `n53`
 `n53` *Üzüm sapını çözersin: yağlı bezin içinde tanıdık el, iki satır.*  → `n54`
-`n54` ✉ **Murad (mektup):** _Evlat. Ege. Eleni._  → `n55`
-`n55` ✉ **Murad (mektup):** _Fener yanmıyorsa nedenini sor; yanıyorsa daha çok sor. — M._  
+`n54` ✉ **Murad:** _Evlat. Ege. Eleni._  → `n55`
+`n55` ✉ **Murad:** _Fener yanmıyorsa nedenini sor; yanıyorsa daha çok sor. — M._  
   ↳ *etki:* ipucu-sunum `mektup_l5`  → `n56`
 `n56` *Bir elinde Murad’ın iki satırı, öbüründe Rüstem’in kâğıdı: biri Eleni’ye çağırıyor, öbürü Matteo’yu karalıyor. İkisi de Ege’yi gösteriyor.*
   - ▸ **[Hikmet]** “Önce ikisini de tart; sonra yürü.” → `n57h`  *etki:* Hikmet +2

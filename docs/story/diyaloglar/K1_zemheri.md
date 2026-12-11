@@ -342,9 +342,9 @@
   ↳ *etki:* ilişki Hagop +3  → `n35`
 `n34c` **Hagop:** “Taş seçmez; kefil ‘ben varım’ der, taş bunu duyar. Seçen bendim. Bedelini de ben yazdım.”  → `n35`
 `n35` *Hagop cebinden ikinci mektubu çıkarır. Zarfın üstünde Murad’ın yazısı: ‘Ocak gecesi, ilk halka yanınca ver.’*  → `n36`
-`n36` ✉ **Murad (mektup):** _Evlat, Hagop avucundaki izi gizlemeye çalışacak; sen görmemiş ol. Görmüş olmak, bir borcu hatırlamaktır._  → `n37`
-`n37` ✉ **Murad (mektup):** _Ankara’ya git. Sandıktan çıkan geçiş fermanını Ahi Baba Süleyman’a göster; ‘eline, beline, diline’ sınavından geçmeden kapı açılmaz._  → `n38`
-`n38` ✉ **Murad (mektup):** _Kimseye anlatma. Anlatırsan söz havaya, havadan kulağa, kulaktan deftere geçer. — M._  → `n39`
+`n36` ✉ **Murad:** _Evlat, Hagop avucundaki izi gizlemeye çalışacak; sen görmemiş ol. Görmüş olmak, bir borcu hatırlamaktır._  → `n37`
+`n37` ✉ **Murad:** _Ankara’ya git. Sandıktan çıkan geçiş fermanını Ahi Baba Süleyman’a göster; ‘eline, beline, diline’ sınavından geçmeden kapı açılmaz._  → `n38`
+`n38` ✉ **Murad:** _Kimseye anlatma. Anlatırsan söz havaya, havadan kulağa, kulaktan deftere geçer. — M._  → `n39`
 `n39` *Dışarıda kar, Sivas’a, Gökçepınar’a, Ankara yoluna aynı yumuşaklıkla yağıyor.*  → `n40`
 `n40` *İlk halka yanıyor; beşi karanlık. Her biri başka birinin avucuna bağlı.*  
   ↳ *etki:* +210 akçe; açılır `node_ankara`; açılır `node_kizilcahamam_hani`; açılır `node_polatli`; açılır `node_beypazari`; **Perde biter** `sp_07_ilk_soz`

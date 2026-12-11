@@ -647,7 +647,7 @@
 `n95` *Arkanda ağır bir ayak sesi; çekiç sapı kadar ağır. Dursun avlunun ortasındaki demir tartı kütüğüne, Bedesten’in örsüne elini koyuyor.*  → `n96`
 `n96` *Hiçbir şey söylemeden koynundan mühürlü bir zarf çıkarıp kütüğün üstüne bırakıyor. Mühür kekik mumundan.*  → `n97`
 `n97` *Çekicinin sapı kütüğe bir kez vuruyor. Dursun karanlığa karışıyor; zarf örsün üstünde, senin açmanı bekliyor.*  → `n98`
-`n98` ✉ **Murad (mektup):** _Eğer bunu okuyorsan sonuna geldin. Sonlar kapı gibidir; arkasını bilen azdır._  → `n99`
-`n99` ✉ **Murad (mektup):** _Göreme. Öbür yarıyı hâlâ yazmadım; yüz yüze yazarız. — M._  
+`n98` ✉ **Murad:** _Eğer bunu okuyorsan sonuna geldin. Sonlar kapı gibidir; arkasını bilen azdır._  → `n99`
+`n99` ✉ **Murad:** _Göreme. Öbür yarıyı hâlâ yazmadım; yüz yüze yazarız. — M._  
   ↳ *etki:* ipucu-sunum `mektup_l7`; **Perde biter** `sp_42_rehine`
 

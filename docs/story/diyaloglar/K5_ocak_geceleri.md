@@ -690,7 +690,7 @@
   ↳ *etki:* +300 akçe; açılır `node_istanbul`; açılır `node_iznik`; açılır `node_gebze_hani`; açılır `node_bursa`; ipucu-sunum `kese_aldin`  → `n41`
 `n41` **Kaptan Eleni:** “Bir şey daha var. Peçeli bir kadın bıraktı; adını vermedi, kemençe kutusu taşıyordu. Mühür kekik mumu.”  → `n42`
 `n42` *Zarfın kapağında kekik kokulu mum; içinde tek yaprak kâğıt, acele etmeden yazılmış bir mektup.*  → `n43`
-`n43` ✉ **Murad (mektup):** _Evlat. Bunu yazmak kolay değil… İstanbul’a varınca Bedesten’e git._  → `n44`
-`n44` ✉ **Murad (mektup):** _Bedesten’de Emine var. Kimseye güvenme; ama Emine’nin tezgâhında bekle. — M._  
+`n43` ✉ **Murad:** _Evlat. Bunu yazmak kolay değil… İstanbul’a varınca Bedesten’e git._  → `n44`
+`n44` ✉ **Murad:** _Bedesten’de Emine var. Kimseye güvenme; ama Emine’nin tezgâhında bekle. — M._  
   ↳ *etki:* ipucu-sunum `mektup_l6`; **Perde biter** `sp_35_deniz_ittifaki`
 

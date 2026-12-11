@@ -10,7 +10,7 @@ PERDES_3 = [
    ["Kapı Yolu: pusulanın çizdiği altı hanlı ışık, Aksaray tüneli", "Defne’nin bekleyişi: ‘Gelmeni istedim ama inmeni istemedim’", "Taş Bekçi: kaide onarımı (2 demir külçe) / dövüş (Murad’ın son kilidi)"],
    "Murad yaşıyor; Defne baştan beri biliyordu; Kapı Yolu artık hikâye ulaşımı.", "Bekçi kenara çekilir; yeraltında küçük bir kandil yanıyor.",
    enemy="enemy_kadim_tas_bekci", sets=["flag_tas_bekci_onar", "flag_tas_bekci_dovus"], clues=["clue_murad_hayatta"], payoffs=["fs_aksaray_tunel", "fs_kapi_yolu"],
-   plants=["fs_tas_bekci"], origin=True, side=["q_gonul_defne"], words=850, reward=dict(akce=140), tone=["merhamet", "yigitlik", "hikmet"]),
+   plants=["fs_tas_bekci"], origin=True, side=["q_gonul_defne"], words=850, reward=dict(akce=140), tone=["merhamet", "yigitlik", "hikmet", "kurnazlik"]),
 
  P(44, "murad", "Murad", "ic_anadolu", "node_goreme",
    ["npc_murad", "npc_defne"], "karar", "Büyük yüzleşme",
@@ -18,7 +18,7 @@ PERDES_3 = [
    ["Yeraltı odası: Murad, Zehra’nın yatağı, kekik kokusu", "Murad’ın ilk cümlesi sessizlik; ikincisi: ‘Seni çırak olarak değil, kefil olarak seçtim’", "Karar D12: affet / yüzleş (ceza) / şart koş (Muhakeme’de tanıklık)"],
    "Murad kaçtı; sebep karısı ve Kara Kış ahdi; pusula alarm olarak kuruldu.", "Murad: ‘Ahit Metni kapağın altında. Önce Defne’yi dinle.’",
    decision="d_murad_affi", sets=["flag_murad_affet", "flag_murad_ceza", "flag_murad_sart"], clues=["clue_murad_zehra", "clue_murad_alarm"], payoffs=["fs_altin_kervan_adi"],
-   origin=True, words=1000, reward=dict(akce=0), tone=["merhamet", "yigitlik", "hikmet"]),
+   origin=True, words=1000, reward=dict(akce=0), tone=["merhamet", "yigitlik", "hikmet", "kurnazlik"]),
 
  P(45, "defnenin_sirri", "Defne’nin Sırrı", "ic_anadolu", "node_goreme",
    ["npc_defne", "npc_murad"], "iliski", "Rehberin itirafı",
@@ -26,7 +26,7 @@ PERDES_3 = [
    ["Mağara kandili: Defne’nin ‘Zehra’ya bakıyorum’ itirafı", "Takip/güven bayrağına göre iki ton: öfke ve rahatlama", "İlişki seçimi: affet, mesafe koy, birlikte plan yap"],
    "Defne’nin sırrı: Murad’ı o gizli tuttu; Zehra uyuyor; tonik ağı onun işi.", "Defne: ‘Bu kez sırrı birlikte taşıyalım.’",
    reads=["flag_defne_takip", "flag_defne_guven"], sets=["flag_defne_barisma"], clues=["clue_defne_itiraf"], payoffs=["fs_defne_sir", "fs_defne_tonik", "fs_sifaiye_murekkebi"], side=["q_gonul_defne"],
-   words=900, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik"]),
+   words=900, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik", "yigitlik"]),
 
  P(46, "ahit_metni", "Ahit Metni", "ic_anadolu", "node_goreme",
    ["npc_murad", "npc_defne"], "bulmaca", "İkinci açıklama",
@@ -34,7 +34,7 @@ PERDES_3 = [
    ["Kekik buharı altında kapağın gizli yazısı", "Altı satır: Söz, Emek, Rıza, Sır, Vakit, Kefalet — her biri bir Kapı", "Murad’ın açıklaması: ‘ucu açık’ ahit; Nare ve Zehra aynı ahdin kefilleri"],
    "Ahit Metni her Kapı’nın tanımı; Kara Kış ahdi süresiz; Zümrüt’ün sebebi kızıdır.", "Murad: ‘Süresiz ahdi yalnız bitirenler bitirir; biz hâlâ onu bitirmedik.’",
    sets=["flag_ahit_metni_okundu"], clues=["clue_ahit_metni", "clue_ucu_acik", "clue_nare_zumrut"], payoffs=["fs_kapak_cizik", "fs_kimseye_guvenme", "fs_nare", "fs_zumrut_cay"],
-   plants=["fs_ucu_acik"], words=1000, reward=dict(akce=0), tone=["hikmet", "merhamet"]),
+   plants=["fs_ucu_acik"], words=1000, reward=dict(akce=0), tone=["hikmet", "merhamet", "yigitlik", "kurnazlik"]),
 
  P(47, "sofranin_hesabi", "Sofranın Hesabı", "ic_anadolu", "node_goreme",
    ["npc_murad", "npc_matteo_conti", "npc_defne"], "sahne", "Plan kurma",
@@ -42,7 +42,7 @@ PERDES_3 = [
    ["Matteo’nun defteri: altı hanın günlük porsiyon hesabı", "Murad’ın ilkesi: ‘Rıza olmadan sofra ahdi yerine getirmez’", "Plan: altı kefil görevi + sofra; gelen riskler (Konsey, kış)"],
    "Kefil Sofrası ahdin şartını gerçekten yerine getirebilir; altı oy gerekli.", "Matteo: ‘Hesabı yaptım. Sorun hesapta değil; insanlarda.’",
    sets=["flag_sofra_plani"], clues=["clue_sofra_sarti"], plants=["fs_sofra_butcesi"], payoffs=["fs_baharat_kodu", "fs_murad_corba"], side=["q_gonul_matteo", "q_ustalik_baharat"],
-   words=850, reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet"]),
+   words=850, reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet", "yigitlik"]),
 
  P(48, "goremede_gece", "Göreme’de Gece", "ic_anadolu", "node_urgup",
    ["npc_karakas", "npc_murad", "npc_defne", "npc_nuri"], "macera", "Konsey’in yanıtı",
@@ -57,8 +57,9 @@ PERDES_3 = [
    "Altı Kapı’nın izleri pusulaya katman katman işlenir; Murad ilk kez gözünün içine bakarak konuşur. Artık pusula Kefil Pusulası’dır: altı kefilin avucunu gösterir. Mektup #8 Muhakeme’nin gerçek maliyetini yazar.",
    ["Atölye: altı katman — her Kapı bir cila ve bir yazı", "Murad’ın ilk yüz yüze cümlesi (mektup yerine konuşma)", "Mektup #8: ‘Bedel görünür olduktan sonra güven başlar.’"],
    "Kefil Pusulası altı kefili gösteriyor; oy zamanı.", "Pusula Sivas’a dönüyor: Hagop ilk durak.",
+   reads=["flag_goreme_koylu_saklar", "flag_goreme_tunel_kacis"],
    sets=["flag_pusula_onarildi"], clues=["clue_kefil_pusulasi"], payoffs=["fs_ucu_acik"], words=900, letter="L8",
-   reward=dict(akce=0), tone=["hikmet", "merhamet"], give=[item("item_kefil_pusulasi", 1)]),
+   reward=dict(akce=0), tone=["hikmet", "merhamet", "yigitlik"], give=[item("item_kefil_pusulasi", 1)]),
 
  # ================================================================= KISIM 8 — ALTI KEFİL
  P(50, "han_kanunu", "Han Kanunu", "sivas", "node_sultan_hani",

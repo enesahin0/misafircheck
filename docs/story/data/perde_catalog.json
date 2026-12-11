@@ -3028,13 +3028,19 @@
       "afterSimHours": 3.5,
       "cumSimHours": 180.5,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_goreme_koylu_saklar",
+        "flag_goreme_tunel_kacis"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_pusula_onarildi"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_goreme_koylu_saklar",
+      "flag_goreme_tunel_kacis"
+    ],
     "clues": [
       "clue_kefil_pusulasi"
     ],

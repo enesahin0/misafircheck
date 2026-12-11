@@ -62,7 +62,7 @@ BANNED = ["seçilmiş kişi", "kehanet", "karanlık güçler", "ezelî", "ebedî
 SPK_TR = {"narrator": "Anlatıcı"}
 for k, v in C.CAST.items():
     SPK_TR[k] = v["name"].split("(")[0].strip()
-SPK_TR.update({"npc_hanci_hagop": "Hagop", "npc_defne": "Defne", "npc_murad": "Murad (mektup)", "npc_mahmut": "Mahmut", "npc_hatice": "Hatice"})
+SPK_TR.update({"npc_hanci_hagop": "Hagop", "npc_defne": "Defne", "npc_murad": "Murad", "npc_mahmut": "Mahmut", "npc_hatice": "Hatice"})
 TONE_TR = {"merhamet": "Merhamet", "kurnazlik": "Kurnazlık", "hikmet": "Hikmet", "yigitlik": "Yiğitlik", None: ""}
 
 checks = []

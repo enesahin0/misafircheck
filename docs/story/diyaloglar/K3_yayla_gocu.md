@@ -629,9 +629,9 @@
 `n61a` **Tekne Ağası Hacı Bekir:** “Ahi’ye. Süleyman’ın yanına… İyi. Hesap kapıdan sorulur, evladım; ben kapıya gelirim. Tespihim yanımda.”  → `n71`
 `n71` **Ferhat Reis:** “Pruva kutusu bu kıyıdan çıkmaz; konuşan olursa fener söner. Ama sana bir şey var: ‘Kutu açılırsa ver’ dedi Murad. Fenersiz taşıdım.”  → `n72`
 `n72` *Deri kılıflı, balmumu mühürlü bir mektup. Mühürün kokusu kekik değil; sıcak, kuru bir koku: kimyon.*  → `n73`
-`n73` ✉ **Murad (mektup):** _Evlat, güney kokuyla konuşur. Kimyon ‘geçit açık’ der, safran ‘tehlike’, karabiber ‘yalan’._  → `n74`
-`n74` ✉ **Murad (mektup):** _Her kokuyu aynı kâseye koyarsan hepsi yemek olur, hiçbiri anlam._  → `n75`
-`n75` ✉ **Murad (mektup):** _Gülek’te Belkıs var. Ona yalan söyleme; eksik söylersen anlar, yalan söylersen mağara unutmaz. — M._  → `n76`
+`n73` ✉ **Murad:** _Evlat, güney kokuyla konuşur. Kimyon ‘geçit açık’ der, safran ‘tehlike’, karabiber ‘yalan’._  → `n74`
+`n74` ✉ **Murad:** _Her kokuyu aynı kâseye koyarsan hepsi yemek olur, hiçbiri anlam._  → `n75`
+`n75` ✉ **Murad:** _Gülek’te Belkıs var. Ona yalan söyleme; eksik söylersen anlar, yalan söylersen mağara unutmaz. — M._  → `n76`
 `n76` **Ferhat Reis:** “Güneye. Baharatın şifresi yolu açar. Fenerle değil, burunla okunur o yol. İki fener.”  
   ↳ *etki:* açılır `node_mersin`; açılır `node_tarsus`; açılır `node_liman_hani`; açılır `node_camliyayla`; **Perde biter** `sp_21_pruva_kutusu`
 

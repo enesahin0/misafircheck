@@ -559,10 +559,10 @@
 `n26g` **Ahi Baba Süleyman:** “Bugün yazılmaz. Teşekkür ederim, usta; sen bilmeden bir yük aldın.”  
   ↳ *etki:* ilişki Ahi Baba Süleyman +3  → `n27`
 `n27` **Kervancı Mehmet:** “Mektup sana. Peçeli bir kadın bıraktı; yaylı bir şarkı mırıldanıp gözden kayboldu. Okumadım; yazılmayan sayfanın arasındaydı.”  → `n28`
-`n28` ✉ **Murad (mektup):** _Evlat, Bozkır’ı geçtiysen ya köprü kurdun ya anlaşma yaptın ya kılıç çektin. Hangisi olduğunu bilmeden yazıyorum._  → `n29`
-`n29` ✉ **Murad (mektup):** _Çünkü hangisi olsa aynı şeyi söylerdim: kuzeye git. Karadeniz’de sis fener gibidir; neyi göstermediği, neyi gösterdiğinden önemlidir._  → `n30`
-`n30` ✉ **Murad (mektup):** _Fenersiz bir kadırga seni bulur; kaptanı fenersiz seyreden birini tanır, sen de tanırsın._  → `n30b`
-`n30b` ✉ **Murad (mektup):** _Korkma; sisin içinde herkes birbirine eşit uzaklıkta durur. — M._  → `n31`
+`n28` ✉ **Murad:** _Evlat, Bozkır’ı geçtiysen ya köprü kurdun ya anlaşma yaptın ya kılıç çektin. Hangisi olduğunu bilmeden yazıyorum._  → `n29`
+`n29` ✉ **Murad:** _Çünkü hangisi olsa aynı şeyi söylerdim: kuzeye git. Karadeniz’de sis fener gibidir; neyi göstermediği, neyi gösterdiğinden önemlidir._  → `n30`
+`n30` ✉ **Murad:** _Fenersiz bir kadırga seni bulur; kaptanı fenersiz seyreden birini tanır, sen de tanırsın._  → `n30b`
+`n30b` ✉ **Murad:** _Korkma; sisin içinde herkes birbirine eşit uzaklıkta durur. — M._  → `n31`
 `n31` *Süleyman kuzeye döner; rüzgâr seni arkadan iter. Haymana’nın ardında yol var; yolun ardında sis.*  
   ↳ *etki:* +220 akçe; açılır `node_samsun`; açılır `node_sinop`; açılır `node_bafra_hani`; açılır `node_alacam`; **Perde biter** `sp_14_bozkir_gecidi`
 
