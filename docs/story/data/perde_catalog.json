@@ -465,11 +465,19 @@
       "afterSimHours": 4.0,
       "cumSimHours": 21.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_ruhsat_hagop_kefil",
+        "flag_ruhsat_ode",
+        "flag_ruhsat_direnis"
+      ]
     },
     "decisionId": null,
     "setsFlags": [],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_ruhsat_hagop_kefil",
+      "flag_ruhsat_ode",
+      "flag_ruhsat_direnis"
+    ],
     "clues": [
       "clue_kefilsiz_ilan"
     ],
@@ -693,7 +701,9 @@
       "afterSimHours": 3.5,
       "cumSimHours": 36.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_kerem_yoldas"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
@@ -702,7 +712,9 @@
       "flag_dilek_merhamet",
       "flag_dilek_kurnazlik"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_kerem_yoldas"
+    ],
     "clues": [
       "clue_kurt_izi"
     ],
@@ -818,7 +830,12 @@
       "afterSimHours": 4.0,
       "cumSimHours": 44.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_kurt_borek",
+        "flag_kurt_dovus",
+        "flag_kurt_koku",
+        "flag_kerem_yoldas"
+      ]
     },
     "decisionId": "act1_bozkir_gecidi",
     "setsFlags": [
@@ -827,7 +844,12 @@
       "flag_gecit_kilic",
       "flag_kefalet_ankara"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_kurt_borek",
+      "flag_kurt_dovus",
+      "flag_kurt_koku",
+      "flag_kerem_yoldas"
+    ],
     "clues": [
       "clue_kurt_izi"
     ],

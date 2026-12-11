@@ -248,7 +248,12 @@ if GRP == "ana":
     KKJ = jl(os.path.join(out, "data", "karakter_kitabi.json"))
     PNO = {pid_: p_["no"] for pid_, p_ in PERDES.items()}
     DEC_OF = collections.defaultdict(list)
+    # kanon seçeneklerinin özellik kazancı build_story.py’deki gibi uygulanır (karar tablosu = kitap = veri)
+    _CS = {(c_["decisionNo"], c_["bookOption"]): c_["traitGain"] for c_ in jl(os.path.join(out, "data", "canon_secenekler.json"))}
     for dd_ in _M.DECISIONS:
+        for o_ in dd_["opts"]:
+            if (dd_["no"], o_["id"]) in _CS:
+                o_["gain"] = _CS[(dd_["no"], o_["id"])]
         DEC_OF[dd_["perde"]].append(dd_)
     byp = collections.defaultdict(list)
     for did_, d_ in DS.items():
@@ -365,6 +370,10 @@ if GRP == "ana":
         unread = [f_ for f_ in p_["readsFlags"] if f_ not in condflags]
         if unread:
             warns.append(("D27", pid, "koşulda kullanılmayan okur bayrak: %s" % unread))
+        # D31 koşulda okunan her bayrak Perde kartında ‘reads’ (ya da kendi ‘sets’) alanında bildirilmiş olmalı
+        undeclared = sorted(f_ for f_ in condflags if f_ not in p_["readsFlags"] and f_ not in p_["setsFlags"])
+        if undeclared:
+            errs["D31"].append((pid, "Perde kartında (reads) bildirilmemiş okunan bayrak: %s" % undeclared))
         # D18 ses: yasaklı sözcükler + imza
         for d_ in ds_:
             by_spk = collections.defaultdict(list)
@@ -404,7 +413,8 @@ if GRP == "ana":
                 ("D21", "Her uç düğüm yalnız kendi Perde’sini bitirir (complete_perde)"), ("D22", "Köken varyantlı Perde’lerde üç köken de yönlendirilir"),
                 ("D23", "Mektup taşıyan Perde’de mektup düğümü (style=letter) var"), ("D24", "Karar seçenekleri diyalogda var; bayrak + özellik kazanımı karar tablosuyla aynı"),
                 ("D26", "Her ana Perde diyaloğu (tüm dallar dahil) Perde sözcük bütçesinin ≥ %50’si"), ("D29", "Konuşanlar Perde kadrosundadır (mektup yazarı hariç)"),
-                ("D30", "Bekleme çıkışı (perde_bekliyor) yalnız kapılı Perde’de; kapısız Perde’nin her uç düğümü Perde’yi bitirir")]
+                ("D30", "Bekleme çıkışı (perde_bekliyor) yalnız kapılı Perde’de; kapısız Perde’nin her uç düğümü Perde’yi bitirir"),
+                ("D31", "Koşulda okunan her bayrak Perde kartının ‘reads’ (ya da ‘sets’) alanında bildirilmiş")]
 
 CHK_LIST = [("D01", "Her ‘next’ hedefi var"), ("D02", "Her düğüm başlangıçtan erişilebilir"), ("D03", "Her düğümden bir çıkışa yol var (sonsuz döngü yok)"),
                     ("D04", "Düğüm metni ≤140, seçenek ≤90 karakter ve boş değil"), ("D05", "Konuşmacılar ‘narrator’ ya da bilinen NPC"),

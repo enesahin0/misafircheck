@@ -78,8 +78,9 @@ PERDES_1 = [
    "Ankara’da Ahi lonca kapısı ferman ister; Ahi Baba Süleyman seni ‘eline, beline, diline’ sınavından geçirir. Pazarda Muhtesib Rıfat Bey’in Kızıl Ölçü tebliği ve ilan tahtasındaki kefilsiz listesi göze çarpar. Gezgin kâtip Kerem ‘yol notları’ satar.",
    ["Ahi lonca kapısı: ferman ve üçlü soru", "Pazar: Kızıl Ölçü dayatması; Selma’nın tezgâhı", "Kerem’in yol notları: ilk yararlı ipucu (güven kazanır)"],
    "Ahi düzeni ile Muhtesib’in ‘Kızıl Ölçü’sü çatışıyor; kefilsiz bir sınıf var.", "Kerem: ‘Aynı yöne gidiyoruz; neden birlikte gitmeyelim?’",
+   reads=["flag_ruhsat_hagop_kefil", "flag_ruhsat_ode", "flag_ruhsat_direnis"],
    clues=["clue_kefilsiz_ilan"], plants=["fs_kefilsiz_ilan", "fs_kerem_not"], side=["sq_gece_sifasi", "q_kefalet_ankara"],
-   words=750, reward=dict(akce=60), tone=["hikmet", "merhamet", "kurnazlik"]),
+   words=750, reward=dict(akce=60), tone=["hikmet", "merhamet", "kurnazlik", "yigitlik"]),
 
  P(9, "borc_defteri", "Bozkırın Borç Defteri", "ic_anadolu", "node_ankara",
    ["npc_mehmet", "npc_kerem", "npc_defne"], "arastirma", "Araştırma",
@@ -106,7 +107,7 @@ PERDES_1 = [
    "Köprü onarılabilir; Selma’nın babası da bir yerde uyuyor.", "Selma: ‘Bu ay yatak bedelini ödeyemezsem babam alt koğuşa alınırmış.’",
    needs=[item("item_cam_odunu", 5, True)], clues=["clue_selma_baba"], plants=["fs_selma_baba", "fs_yatak_bedeli"],
    side=["sq_gece_sifasi", "q_ustalik_dokuma"], unlock=dict(nodes=["node_konya", "node_nigde", "node_karapinar"]),
-   words=700, legacy="st_6_bozkir_erzak", reward=dict(akce=210), tone=["merhamet", "hikmet", "kurnazlik"]),
+   words=700, legacy="st_6_bozkir_erzak", reward=dict(akce=210), tone=["merhamet", "hikmet", "kurnazlik", "yigitlik"]),
 
  P(12, "hidirellez", "Hıdırellez", "ic_anadolu", "node_ankara",
    ["npc_ankara_ahi", "npc_ankara_selma", "npc_kerem", "npc_defne"], "festival", "Nefes alma / ilişki kapısı",
@@ -114,7 +115,7 @@ PERDES_1 = [
    ["Hıdırellez sabahı: dilek ağacı ve dilek seçimi (4 huy)", "Kurtların elçisi: ‘Geçidi açan kefilini gösterir’", "Akşam ateşi: yoldaşlarla sohbet"],
    "Kurtlar ile pazarlık mümkün; dilek seçimi hatırlanacak.", "Elçi: ‘Bozkırın sesi üç gün sonra Haymana’da.’",
    sets=["flag_dilek_yigitlik", "flag_dilek_hikmet", "flag_dilek_merhamet", "flag_dilek_kurnazlik"], clues=["clue_kurt_izi"],
-   plants=["fs_dilek"], side=["q_gonul_defne", "q_gonul_kerem", "q_gonul_mehmet"], words=800,
+   reads=["flag_kerem_yoldas"], plants=["fs_dilek"], side=["q_gonul_defne", "q_gonul_kerem", "q_gonul_mehmet"], words=800,
    reward=dict(akce=80), tone=["yigitlik", "hikmet", "merhamet", "kurnazlik"]),
 
  P(13, "kapi_kilimi", "Kapı Kilimi", "ic_anadolu", "node_aksaray_kervansaray",
@@ -132,6 +133,7 @@ PERDES_1 = [
    ["Geçitte Boz Ömer: ‘kefilsiz’ kelimesinin tarifi", "Üç yol (Karar D01): köprü / anlaşma / kılıç", "Ahi Baba’nın kefalet töreni; Parça II uyanır; mektup #3"],
    "Kurtlar kefilsizlerdir; seçimin Ömer’in geleceğini belirler.", "Mektup #3: ‘Kuzeye, sisin içine. Kadırga seni bulur.’",
    decision="act1_bozkir_gecidi", sets=["flag_gecit_kopru", "flag_gecit_anlasma", "flag_gecit_kilic", "flag_kefalet_ankara"],
+   reads=["flag_kurt_borek", "flag_kurt_dovus", "flag_kurt_koku", "flag_kerem_yoldas"],
    clues=["clue_kurt_izi"], payoffs=["fs_pence_izi", "fs_kefilsiz_ilan", "fs_kurt_koku"], plants=["fs_ahi_kefalet"],
    side=["q_yanki_kopru", "q_yanki_anlasma", "q_yanki_kilic"], unlock=dict(region="karadeniz", nodes=["node_samsun", "node_sinop", "node_bafra_hani", "node_alacam"]),
    enemy="enemy_yol_eskiyasi", words=1000, letter="L3", legacy="st_7_bozkir_karar",
