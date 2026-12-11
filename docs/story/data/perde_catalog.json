@@ -2189,13 +2189,21 @@
       "afterSimHours": 4.0,
       "cumSimHours": 130.5,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_galata_ahi_denizci",
+        "flag_galata_venedik",
+        "flag_galata_baris"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
       "flag_f2_sahte_anladi"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_galata_ahi_denizci",
+      "flag_galata_venedik",
+      "flag_galata_baris"
+    ],
     "clues": [
       "clue_f2_kuyruksuz_g",
       "clue_yatak_makbuzu",
@@ -2330,7 +2338,15 @@
           "id": "flag_kefalet_aydin"
         }
       ],
-      "reads": []
+      "reads": [
+        "flag_matteo_kefil_evet",
+        "flag_matteo_kefil_emine",
+        "flag_kefalet_sivas",
+        "flag_kefalet_ankara",
+        "flag_kefalet_samsun",
+        "flag_kefalet_mersin",
+        "flag_kefalet_aydin"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
@@ -2338,7 +2354,15 @@
       "flag_alkarisi_muhurlendi",
       "flag_alkarisi_dovus"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_matteo_kefil_evet",
+      "flag_matteo_kefil_emine",
+      "flag_kefalet_sivas",
+      "flag_kefalet_ankara",
+      "flag_kefalet_samsun",
+      "flag_kefalet_mersin",
+      "flag_kefalet_aydin"
+    ],
     "clues": [
       "clue_zorlu_riza_ruhu",
       "clue_taze_murekkep"
@@ -2406,7 +2430,9 @@
       "afterSimHours": 3.5,
       "cumSimHours": 142.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_matteo_kefil_evet"
+      ]
     },
     "decisionId": "d_zumrut_teklifi",
     "setsFlags": [
@@ -2414,7 +2440,9 @@
       "flag_zumrut_oyala",
       "flag_zumrut_ortak"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_matteo_kefil_evet"
+    ],
     "clues": [
       "clue_nare_adi"
     ],
@@ -2461,7 +2489,11 @@
       "afterSimHours": 4.0,
       "cumSimHours": 146.0,
       "needs": [],
-      "reads": []
+      "reads": [
+        "flag_zumrut_ortak",
+        "flag_zumrut_red",
+        "flag_zumrut_oyala"
+      ]
     },
     "decisionId": null,
     "setsFlags": [
@@ -2470,7 +2502,11 @@
       "flag_mezat_harita",
       "flag_mezat_nuri"
     ],
-    "readsFlags": [],
+    "readsFlags": [
+      "flag_zumrut_ortak",
+      "flag_zumrut_red",
+      "flag_zumrut_oyala"
+    ],
     "clues": [],
     "plants": [
       "fs_kapi_yolu",
@@ -2592,7 +2628,8 @@
         "flag_matteo_kefil_hayir",
         "flag_zumrut_ortak",
         "flag_zumrut_red",
-        "flag_zumrut_oyala"
+        "flag_zumrut_oyala",
+        "flag_sahte_parca_hazir"
       ]
     },
     "decisionId": "d_rehine_takasi",
@@ -2611,7 +2648,8 @@
       "flag_matteo_kefil_hayir",
       "flag_zumrut_ortak",
       "flag_zumrut_red",
-      "flag_zumrut_oyala"
+      "flag_zumrut_oyala",
+      "flag_sahte_parca_hazir"
     ],
     "clues": [],
     "plants": [

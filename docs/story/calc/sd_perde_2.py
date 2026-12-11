@@ -134,8 +134,9 @@ PERDES_2 = [
    "Galata rıhtımında Kirkor’un hanı ve Nuri’nin fısıltılar çarşısı. Bedesten’in üstünde kırmızı sancak var. Hagop’un el yazısıyla Zümrüt’e yazılmış bir mektup (F2) ortaya çıkar; Kirkor ‘Hagop ğ’yi hep kuyruksuz yazar’ diyerek ince bir ayrıntıyla sahteliği gösterir.",
    ["Galata iskelesi, Kirkor’un hanı, Nuri’nin ilk dedikodusu", "F2: ‘Hagop’un’ mektubu — güveni bölmek için", "Kirkor’un uyarısı: kuyruksuz ğ; Kerem’in odasında yatak makbuzu (Hümeyra, Efes)"],
    "Konsey güveni bölmeye çalışıyor; Kerem’in kız kardeşi yatakta.", "Kerem: ‘Makbuzu görmedin, değil mi?’ — ve gülümser.",
+   reads=["flag_galata_ahi_denizci", "flag_galata_venedik", "flag_galata_baris"],
    sets=["flag_f2_sahte_anladi"], clues=["clue_f2_kuyruksuz_g", "clue_yatak_makbuzu", "clue_zumrut_alt_kat"], plants=["fs_nuri_iki_yuz", "fs_makbuz"], payoffs=["fs_hagop_ak_damga", "fs_hagop_el"],
-   side=["q_gonul_matteo", "q_uyku_istanbul"], words=850, reward=dict(akce=60), tone=["hikmet", "kurnazlik", "merhamet"]),
+   side=["q_gonul_matteo", "q_uyku_istanbul"], words=850, reward=dict(akce=60), tone=["hikmet", "kurnazlik", "merhamet", "yigitlik"]),
 
  P(37, "matteonun_kefili", "Matteo’nun Kefili", "marmara", "node_istanbul",
    ["npc_matteo_conti", "npc_marmara_emine", "npc_nuri"], "karar", "Güven bedeli",
@@ -143,7 +144,7 @@ PERDES_2 = [
    ["Esnaf kapısı: yabancı tüccar için kefil şartı", "Matteo’nun itirafı ve isteği (itiraf bayrağına göre değişir)", "Karar D08: kefil ol / Emine’ye yönlendir / reddet"],
    "Kefil olmak görünür bir bedel taşır; Matteo bunu bilerek ister.", "Bedesten kapısındaki bekçi avucundaki izi görüp başını eğer.",
    decision="d_matteo_kefil", sets=["flag_matteo_kefil_evet", "flag_matteo_kefil_emine", "flag_matteo_kefil_hayir"], reads=["flag_matteo_itiraf"],
-   plants=["fs_matteo_kefil_ak_damga"], payoffs=["fs_matteo_itiraf"], side=["q_gonul_matteo", "q_kefalet_istanbul"], words=850, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik"]),
+   plants=["fs_matteo_kefil_ak_damga"], payoffs=["fs_matteo_itiraf"], side=["q_gonul_matteo", "q_kefalet_istanbul"], words=850, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik", "yigitlik"]),
 
  P(38, "bedesten_mahzeni", "Bedesten Mahzeninin Gölgesi", "marmara", "node_istanbul",
    ["npc_marmara_emine", "npc_matteo_conti"], "zanaat", "Yetenek sınavı (Kapı VI)",
@@ -151,6 +152,7 @@ PERDES_2 = [
    ["Mühürhane kapısı: altı avuç yuvası", "Mahzen bekçisi Alkarısı: zorlu rızanın hatırası (Oltu taşıyla mühürle / dövüş)", "Emine’nin kefalet töreni: ‘Kefalet, ödünç alınan ağırlık’; Parça VI"],
    "Altı parça tamam; zorla alınan rıza geride bir ruh bırakır.", "Emine: ‘Parçaları bir arada tutma. Birlikte olmaları bile bir ahittir.’",
    needs=[skill("ahilik", 25), flag("flag_kefalet_sivas"), flag("flag_kefalet_ankara"), flag("flag_kefalet_samsun"), flag("flag_kefalet_mersin"), flag("flag_kefalet_aydin")],
+   reads=["flag_matteo_kefil_evet", "flag_matteo_kefil_emine", "flag_kefalet_sivas", "flag_kefalet_ankara", "flag_kefalet_samsun", "flag_kefalet_mersin", "flag_kefalet_aydin"],
    sets=["flag_kefalet_istanbul", "flag_alkarisi_muhurlendi", "flag_alkarisi_dovus"], enemy="enemy_gece_alkarisi", clues=["clue_zorlu_riza_ruhu", "clue_taze_murekkep"],
    plants=["fs_alkarisi_isim", "fs_taze_murekkep"], side=["q_kefalet_istanbul", "q_ustalik_motif"], unlock=dict(nodes=["node_izmit_hani", "node_bilecik_hani", "node_yalova", "node_mudanya", "node_sapanca"]),
    words=950, legacy="st_15_istanbul_galata", reward=dict(akce=420), tone=["merhamet", "hikmet", "yigitlik"], give=[item("item_parca_kefalet", 1), item("item_bedesten_anahtari", 1)]),
@@ -161,7 +163,8 @@ PERDES_2 = [
    ["Köşkün kapısı: Karakaş’ın sessiz nöbeti", "Zümrüt’ün teklifi: ‘Ortak ol; kızım uyanır, düzen kalır’", "Karar D10: reddet / oyala / ortak ol (kıyas: ‘Ahit Metni’ henüz bilinmiyor)"],
    "Zümrüt kızı Nare için mühürü istiyor; Konsey’in başı bir anne.", "Zümrüt: ‘Kızımın adı Nare. Kimse bir kez bile sormadı.’",
    decision="d_zumrut_teklifi", sets=["flag_zumrut_red", "flag_zumrut_oyala", "flag_zumrut_ortak"], clues=["clue_nare_adi"], plants=["fs_nare", "fs_zumrut_cay"],
-   side=["q_gonul_matteo"], words=950, reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet"]),
+   side=["q_gonul_matteo"], words=950, reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet", "yigitlik"],
+   reads=["flag_matteo_kefil_evet"]),
 
  P(40, "kapalicarsi_mezadi", "Kapalıçarşı Mezadı", "marmara", "node_istanbul",
    ["npc_nuri", "npc_matteo_conti", "npc_rustem", "npc_marmara_emine"], "macera", "Kapılar birleşir",
@@ -169,7 +172,8 @@ PERDES_2 = [
    ["Mezat salonu: Rüstem, Nusret’in vekili ve Nuri", "Teklif: altın / harita takası / Nuri’nin ağı (kurnazlık)", "Gövde kapağa oturur: Kapı Yolu açılır, Bedesten’de alarm çalar"],
    "Pusula çalışıyor; Konsey kapağın Ahit Metni olduğunu fark etmeye başlıyor.", "Alarm: kırmızı sancaklar Bedesten’in üstüne çekilir.",
    sets=["flag_kapi_yolu", "flag_mezat_altin", "flag_mezat_harita", "flag_mezat_nuri"], plants=["fs_kapi_yolu", "fs_mezat_alarm"], payoffs=["fs_pusula_doner", "fs_kapak_cizik"],
-   words=900, reward=dict(akce=0), tone=["kurnazlik", "yigitlik", "hikmet"], give=[item("item_pusula_govdesi", 1)]),
+   words=900, reward=dict(akce=0), tone=["kurnazlik", "yigitlik", "hikmet", "merhamet"], give=[item("item_pusula_govdesi", 1)],
+   reads=["flag_zumrut_ortak", "flag_zumrut_red", "flag_zumrut_oyala"]),
 
  P(41, "golgenin_yuzu", "Gölge’nin Yüzü", "marmara", "node_istanbul",
    ["npc_kerem", "npc_nuri", "npc_marmara_hagop_kuzeni"], "yuzlesme", "Gölge ortaya çıkar",
@@ -186,6 +190,6 @@ PERDES_2 = [
    ["Bedesten’de tuzak: rehinenin yüzü (en yakın dost)", "Zümrüt’ün şartı ve Karakaş’ın sessizliği", "Karar D11: tam teslim / sahte parça / Matteo’nun kefaletiyle ateşkes"],
    "Rehin bir dost; Zümrüt rızayı zorlayarak da geçerli sayıyor.", "Mektup #7: ‘Eğer bunu okuyorsan sonuna geldin. Göreme.’",
    decision="d_rehine_takasi", sets=["flag_rehine_tam", "flag_rehine_sahte", "flag_rehine_ateskes", "flag_rehine_kisi_defne", "flag_rehine_kisi_hagop", "flag_rehine_kisi_eleni", "flag_rehine_kisi_zeynep", "flag_rehine_kisi_matteo"],
-   rehine=True, reads=["flag_matteo_kefil_evet", "flag_matteo_kefil_hayir", "flag_zumrut_ortak", "flag_zumrut_red", "flag_zumrut_oyala"], payoffs=["fs_dursun_taklit", "fs_mezat_alarm"], plants=["fs_ateskes_kefil"],
-   side=["q_side_sahte_parca"], words=1000, letter="L7", reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet"]),
+   rehine=True, reads=["flag_matteo_kefil_evet", "flag_matteo_kefil_hayir", "flag_zumrut_ortak", "flag_zumrut_red", "flag_zumrut_oyala", "flag_sahte_parca_hazir"], payoffs=["fs_dursun_taklit", "fs_mezat_alarm"], plants=["fs_ateskes_kefil"],
+   side=["q_side_sahte_parca"], words=1000, letter="L7", reward=dict(akce=0), tone=["hikmet", "kurnazlik", "merhamet", "yigitlik"]),
 ]

@@ -21620,5 +21620,5277 @@
     ]
    }
   }
+ },
+ {
+  "id": "dlg_sp36_galataya_inis",
+  "npcId": "npc_marmara_hagop_kuzeni",
+  "perdeId": "sp_36_galataya_inis",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "galata_iskelesi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n03",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n04"
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n04",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n05",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_galata_ahi_denizci"
+      },
+      "next": "n05a"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_galata_venedik"
+      },
+      "next": "n05v"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_galata_baris"
+      },
+      "next": "n05b"
+     },
+     {
+      "next": "n06"
+     }
+    ],
+    "choices": []
+   },
+   "n05a": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n05a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n05v": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n05v",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n05b": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n05b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n06",
+    "effects": [
+     {
+      "type": "add_relationship",
+      "npcId": "npc_marmara_hagop_kuzeni",
+      "value": 3
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06b"
+     }
+    ]
+   },
+   "n06b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n06b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n07"
+     }
+    ]
+   },
+   "n07": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n07",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n08": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n08",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n09"
+     }
+    ]
+   },
+   "n09": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n09",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n10"
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n10",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n11": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n11",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11b"
+     }
+    ]
+   },
+   "n11b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n11b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n12",
+    "choices": [
+     {
+      "textKey": "dlg.sp36.n12.c1",
+      "next": "n13a",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp36.n12.c2",
+      "next": "n13b",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp36.n12.c3",
+      "next": "n13c",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp36.n12.c4",
+      "next": "n20",
+      "tone": "yigitlik"
+     }
+    ]
+   },
+   "n13a": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n13a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n13b": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n13b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n13c": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n13c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14c"
+     }
+    ]
+   },
+   "n14c": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n14c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n15c"
+     }
+    ]
+   },
+   "n15c": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n15c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n16c"
+     }
+    ]
+   },
+   "n16c": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n16c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22"
+     }
+    ]
+   },
+   "n22": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n22",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n23"
+     }
+    ]
+   },
+   "n23": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n23",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n24": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n24",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n25"
+     }
+    ]
+   },
+   "n25": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n25",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n26": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n26",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n27"
+     }
+    ]
+   },
+   "n27": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n27",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n28"
+     }
+    ]
+   },
+   "n28": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n28",
+    "choices": [
+     {
+      "textKey": "dlg.sp36.n28.c1",
+      "next": "n29h",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp36.n28.c2",
+      "next": "n29k",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp36.n28.c3",
+      "next": "n29y",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_nuri",
+        "value": -3
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp36.n28.c4",
+      "next": "n29m",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_marmara_hagop_kuzeni",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   },
+   "n29h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n29h",
+    "effects": [
+     {
+      "type": "add_trait",
+      "trait": "hikmet",
+      "value": 2
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34"
+     }
+    ]
+   },
+   "n29k": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n29k",
+    "effects": [
+     {
+      "type": "add_trait",
+      "trait": "kurnazlik",
+      "value": 2
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30k"
+     }
+    ]
+   },
+   "n30k": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n30k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34"
+     }
+    ]
+   },
+   "n29y": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n29y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30y"
+     }
+    ]
+   },
+   "n30y": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n30y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34"
+     }
+    ]
+   },
+   "n29m": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n29m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30m"
+     }
+    ]
+   },
+   "n30m": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n30m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34"
+     }
+    ]
+   },
+   "n34": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n34",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_f2_kuyruksuz_g"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n35"
+     }
+    ]
+   },
+   "n35": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n35",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n36"
+     }
+    ]
+   },
+   "n36": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n36",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n37"
+     }
+    ]
+   },
+   "n37": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n37",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n37b"
+     }
+    ]
+   },
+   "n37b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n37b",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_f2_sahte_anladi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n38"
+     }
+    ]
+   },
+   "n38": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp36.n38",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n38b"
+     }
+    ]
+   },
+   "n38b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n38b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n39"
+     }
+    ]
+   },
+   "n39": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n39",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n40": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n40",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n41"
+     }
+    ]
+   },
+   "n41": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n41",
+    "effects": [
+     {
+      "type": "add_gold",
+      "value": 60
+     },
+     {
+      "type": "cue",
+      "id": "kese_aldin"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n42"
+     }
+    ]
+   },
+   "n42": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp36.n42",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n45"
+     }
+    ]
+   },
+   "n45": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n45",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n46"
+     }
+    ]
+   },
+   "n46": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp36.n46",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n47",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n48"
+     }
+    ]
+   },
+   "n48": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n48",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_zumrut_alt_kat"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n49"
+     }
+    ]
+   },
+   "n49": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n49",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n50"
+     }
+    ]
+   },
+   "n50": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n50",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_yatak_makbuzu"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "dlg.sp36.n50.c1",
+      "next": "n51m",
+      "tone": "merhamet"
+     },
+     {
+      "textKey": "dlg.sp36.n50.c2",
+      "next": "n51k",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp36.n50.c3",
+      "next": "n51y",
+      "tone": "yigitlik"
+     }
+    ]
+   },
+   "n51m": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n51m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n52"
+     }
+    ]
+   },
+   "n51k": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n51k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n52"
+     }
+    ]
+   },
+   "n51y": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n51y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n52"
+     }
+    ]
+   },
+   "n52": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n52",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n53"
+     }
+    ]
+   },
+   "n53": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp36.n53",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n54"
+     }
+    ]
+   },
+   "n54": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp36.n54",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_36_galataya_inis"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp37_matteonun_kefili",
+  "npcId": "npc_matteo_conti",
+  "perdeId": "sp_37_matteonun_kefili",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "bedesten_kapisi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n03",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n04"
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp37.n04",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp37.n05",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05b"
+     }
+    ]
+   },
+   "n05b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n05b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n06",
+    "choices": [
+     {
+      "textKey": "dlg.sp37.n06.c1",
+      "next": "n07y",
+      "tone": "yigitlik"
+     },
+     {
+      "textKey": "dlg.sp37.n06.c2",
+      "next": "n07h",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp37.n06.c3",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07y": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n07y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n07h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n08": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n08",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n09"
+     }
+    ]
+   },
+   "n09": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n09",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n10"
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n10",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n11": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n11",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n12",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_itiraf"
+      },
+      "next": "n13a"
+     },
+     {
+      "next": "n13b"
+     }
+    ],
+    "choices": []
+   },
+   "n13a": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n13a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14"
+     }
+    ]
+   },
+   "n13b": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n13b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14"
+     }
+    ]
+   },
+   "n14": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n14",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n15"
+     }
+    ]
+   },
+   "n15": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n15",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n16"
+     }
+    ]
+   },
+   "n16": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n16",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n17"
+     }
+    ]
+   },
+   "n17": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n17",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n18"
+     }
+    ]
+   },
+   "n18": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n18",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19"
+     }
+    ]
+   },
+   "n19": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n19",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20b"
+     }
+    ]
+   },
+   "n20b": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n20b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20c"
+     }
+    ]
+   },
+   "n20c": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n20c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n21",
+    "choices": [
+     {
+      "textKey": "dlg.sp37.n21.c1",
+      "next": "n22a",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp37.n21.c2",
+      "next": "n22b",
+      "tone": "merhamet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp37.n21.c3",
+      "next": "n22c",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp37.n21.c4",
+      "next": "n30"
+     }
+    ]
+   },
+   "n22a": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n22a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22a2"
+     }
+    ]
+   },
+   "n22a2": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n22a2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n22b": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n22b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n22c": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n22c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n30": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n30",
+    "choices": [
+     {
+      "textKey": "dlg.sp37.n30.c1",
+      "next": "n31e",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_matteo_kefil_evet"
+       },
+       {
+        "type": "add_trait",
+        "trait": "merhamet",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp37.n30.c2",
+      "next": "n31m",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_matteo_kefil_emine"
+       },
+       {
+        "type": "add_trait",
+        "trait": "kurnazlik",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp37.n30.c3",
+      "next": "n31h",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_matteo_kefil_hayir"
+       },
+       {
+        "type": "add_trait",
+        "trait": "hikmet",
+        "value": 6
+       }
+      ]
+     }
+    ]
+   },
+   "n31e": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31e",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31e2"
+     }
+    ]
+   },
+   "n31e2": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31e2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31e3"
+     }
+    ]
+   },
+   "n31e3": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n31e3",
+    "choices": [
+     {
+      "textKey": "dlg.sp37.n31e3.c1",
+      "next": "n32m",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp37.n31e3.c2",
+      "next": "n32k",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp37.n31e3.c3",
+      "next": "n32y",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp37.n31e3.c4",
+      "next": "n32h",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "n32m": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n32m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33"
+     }
+    ]
+   },
+   "n32k": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n32k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33"
+     }
+    ]
+   },
+   "n32y": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n32y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33"
+     }
+    ]
+   },
+   "n32h": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n32h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33"
+     }
+    ]
+   },
+   "n33": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n33",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "ak_damga"
+     },
+     {
+      "type": "add_relationship",
+      "npcId": "npc_matteo_conti",
+      "value": 10
+     },
+     {
+      "type": "add_relationship",
+      "npcId": "npc_marmara_emine",
+      "value": 5
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34"
+     }
+    ]
+   },
+   "n34": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n34",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n35"
+     }
+    ]
+   },
+   "n35": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n35",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n36"
+     }
+    ]
+   },
+   "n36": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp37.n36",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n37"
+     }
+    ]
+   },
+   "n37": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n37",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_37_matteonun_kefili"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   },
+   "n31m": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n31m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31m2"
+     }
+    ]
+   },
+   "n31m2": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n31m2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31m3"
+     }
+    ]
+   },
+   "n31m3": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31m3",
+    "effects": [
+     {
+      "type": "add_relationship",
+      "npcId": "npc_matteo_conti",
+      "value": 3
+     },
+     {
+      "type": "add_relationship",
+      "npcId": "npc_marmara_emine",
+      "value": 2
+     },
+     {
+      "type": "cue",
+      "id": "kefil_emine"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31m4"
+     }
+    ]
+   },
+   "n31m4": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31m4",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_37_matteonun_kefili"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   },
+   "n31h": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp37.n31h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31h2"
+     }
+    ]
+   },
+   "n31h2": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp37.n31h2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31h3"
+     }
+    ]
+   },
+   "n31h3": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31h3",
+    "effects": [
+     {
+      "type": "add_relationship",
+      "npcId": "npc_matteo_conti",
+      "value": -6
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31h4"
+     }
+    ]
+   },
+   "n31h4": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp37.n31h4",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_37_matteonun_kefili"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp38_bedesten_mahzeni",
+  "npcId": "npc_marmara_emine",
+  "perdeId": "sp_38_bedesten_mahzeni",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "muhurhane_kapisi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n03",
+    "route": [
+     {
+      "conditions": {
+       "minSkill": {
+        "ahilik": 25
+       }
+      },
+      "next": "n04"
+     },
+     {
+      "next": "n03x"
+     }
+    ],
+    "choices": []
+   },
+   "n03x": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n03x",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "perde_bekliyor"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n04",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n05",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kefalet_sivas"
+      },
+      "next": "n06"
+     },
+     {
+      "next": "n05x"
+     }
+    ],
+    "choices": []
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n06",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kefalet_ankara"
+      },
+      "next": "n07"
+     },
+     {
+      "next": "n05x"
+     }
+    ],
+    "choices": []
+   },
+   "n07": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n07",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kefalet_samsun"
+      },
+      "next": "n08"
+     },
+     {
+      "next": "n05x"
+     }
+    ],
+    "choices": []
+   },
+   "n08": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n08",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kefalet_mersin"
+      },
+      "next": "n09"
+     },
+     {
+      "next": "n05x"
+     }
+    ],
+    "choices": []
+   },
+   "n09": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n09",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kefalet_aydin"
+      },
+      "next": "n10"
+     },
+     {
+      "next": "n05x"
+     }
+    ],
+    "choices": []
+   },
+   "n05x": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n05x",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "perde_bekliyor"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n10",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_evet"
+      },
+      "next": "n10a"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_emine"
+      },
+      "next": "n10b"
+     },
+     {
+      "next": "n10c"
+     }
+    ],
+    "choices": []
+   },
+   "n10a": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n10a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n10b": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n10b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n10c": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n10c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n11": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n11",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_taze_murekkep"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp38.n12",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n13"
+     }
+    ]
+   },
+   "n13": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n13",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22"
+     }
+    ]
+   },
+   "n22": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n22",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_zorlu_riza_ruhu"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n23"
+     }
+    ]
+   },
+   "n23": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp38.n23",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n24": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n24",
+    "choices": [
+     {
+      "textKey": "dlg.sp38.n24.c1",
+      "next": "n25h",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp38.n24.c2",
+      "next": "n26m",
+      "tone": "merhamet",
+      "conditions": {
+       "hasItem": {
+        "itemId": "item_oltu_tasi",
+        "qty": 1
+       }
+      },
+      "lockedTextKey": "dlg.sp38.n24.c2.lock",
+      "effects": [
+       {
+        "type": "take_item",
+        "itemId": "item_oltu_tasi",
+        "qty": 1
+       },
+       {
+        "type": "set_world_flag",
+        "flag": "flag_alkarisi_muhurlendi"
+       },
+       {
+        "type": "add_trait",
+        "trait": "merhamet",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp38.n24.c3",
+      "next": "n26y",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_alkarisi_dovus"
+       },
+       {
+        "type": "add_trait",
+        "trait": "yigitlik",
+        "value": 8
+       },
+       {
+        "type": "cue",
+        "id": "alkarisi_dovus"
+       }
+      ]
+     }
+    ]
+   },
+   "n25h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n25h",
+    "effects": [
+     {
+      "type": "add_trait",
+      "trait": "hikmet",
+      "value": 2
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n25h2"
+     }
+    ]
+   },
+   "n25h2": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n25h2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n26m": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n26m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26m2"
+     }
+    ]
+   },
+   "n26m2": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n26m2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n27a"
+     }
+    ]
+   },
+   "n26y": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n26y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26y2"
+     }
+    ]
+   },
+   "n26y2": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n26y2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n27b"
+     }
+    ]
+   },
+   "n27a": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n27a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n28"
+     }
+    ]
+   },
+   "n27b": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n27b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n28"
+     }
+    ]
+   },
+   "n28": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp38.n28",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n30": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n30",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31"
+     }
+    ]
+   },
+   "n31": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n31",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32"
+     }
+    ]
+   },
+   "n32": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n32",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33"
+     }
+    ]
+   },
+   "n33": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n33",
+    "effects": [
+     {
+      "type": "give_item",
+      "itemId": "item_parca_kefalet",
+      "qty": 1
+     },
+     {
+      "type": "set_world_flag",
+      "flag": "flag_kefalet_istanbul"
+     },
+     {
+      "type": "cue",
+      "id": "parca_uyandi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n33b": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n33b",
+    "choices": [
+     {
+      "textKey": "dlg.sp38.n33b.c1",
+      "next": "n33m",
+      "tone": "merhamet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp38.n33b.c2",
+      "next": "n33k",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp38.n33b.c3",
+      "next": "n33h",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp38.n33b.c4",
+      "next": "n34"
+     }
+    ]
+   },
+   "n33m": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n33m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n33k": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n33k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n33h": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n33h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n34": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n34",
+    "effects": [
+     {
+      "type": "give_item",
+      "itemId": "item_bedesten_anahtari",
+      "qty": 1
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n35"
+     }
+    ]
+   },
+   "n35": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n35",
+    "effects": [
+     {
+      "type": "add_gold",
+      "value": 420
+     },
+     {
+      "type": "cue",
+      "id": "kese_aldin"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n36"
+     }
+    ]
+   },
+   "n36": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n36",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n37"
+     }
+    ]
+   },
+   "n37": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n37",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n38"
+     }
+    ]
+   },
+   "n38": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n38",
+    "route": [
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_marmara_emine": 45
+       }
+      },
+      "next": "n38a"
+     },
+     {
+      "next": "n38b"
+     }
+    ],
+    "choices": []
+   },
+   "n38a": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n38a",
+    "effects": [
+     {
+      "type": "start_quest",
+      "questId": "q_kefalet_istanbul"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n39"
+     }
+    ]
+   },
+   "n38b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n38b",
+    "effects": [
+     {
+      "type": "pend_quest",
+      "questId": "q_kefalet_istanbul"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n39"
+     }
+    ]
+   },
+   "n39": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp38.n39",
+    "effects": [
+     {
+      "type": "unlock_node",
+      "nodeId": "node_izmit_hani"
+     },
+     {
+      "type": "unlock_node",
+      "nodeId": "node_bilecik_hani"
+     },
+     {
+      "type": "unlock_node",
+      "nodeId": "node_yalova"
+     },
+     {
+      "type": "unlock_node",
+      "nodeId": "node_mudanya"
+     },
+     {
+      "type": "unlock_node",
+      "nodeId": "node_sapanca"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n40": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp38.n40",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_38_bedesten_mahzeni"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp39_zumrutun_cayi",
+  "npcId": "npc_zumrut",
+  "perdeId": "sp_39_zumrutun_cayi",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "davet_kagidi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n03",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n04"
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n04",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp39.n05",
+    "choices": [
+     {
+      "textKey": "dlg.sp39.n05.c1",
+      "next": "n05a",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp39.n05.c2",
+      "next": "n05b",
+      "tone": "yigitlik"
+     },
+     {
+      "textKey": "dlg.sp39.n05.c3",
+      "next": "n05c",
+      "tone": "kurnazlik"
+     }
+    ]
+   },
+   "n05a": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp39.n05a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n05b": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp39.n05b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n05c": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n05c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05d"
+     }
+    ]
+   },
+   "n05d": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp39.n05d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n06",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n10"
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n10",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "kosk_ici"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n11"
+     }
+    ]
+   },
+   "n11": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n11",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n12",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_evet"
+      },
+      "next": "n12a"
+     },
+     {
+      "next": "n13"
+     }
+    ],
+    "choices": []
+   },
+   "n12a": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n12a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n13"
+     }
+    ]
+   },
+   "n13": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n13",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14"
+     }
+    ]
+   },
+   "n14": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n14",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n15"
+     }
+    ]
+   },
+   "n15": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n15",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n16"
+     }
+    ]
+   },
+   "n16": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n16",
+    "choices": [
+     {
+      "textKey": "dlg.sp39.n16.c1",
+      "next": "n17a",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp39.n16.c2",
+      "next": "n17b",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp39.n16.c3",
+      "next": "n17c",
+      "tone": "merhamet"
+     }
+    ]
+   },
+   "n17a": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n17a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n17b": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n17b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n17c": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n17c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22"
+     }
+    ]
+   },
+   "n22": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n22",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n23"
+     }
+    ]
+   },
+   "n23": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n23",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n24": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n24",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n25"
+     }
+    ]
+   },
+   "n25": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n25",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n26": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n26",
+    "choices": [
+     {
+      "textKey": "dlg.sp39.n26.c1",
+      "next": "n27a",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp39.n26.c2",
+      "next": "n27b",
+      "tone": "merhamet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp39.n26.c3",
+      "next": "n27c",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp39.n26.c4",
+      "next": "n27d",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp39.n26.c5",
+      "next": "n30"
+     }
+    ]
+   },
+   "n27a": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n27a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n27b": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n27b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n27c": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n27c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n27d": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n27d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n27e"
+     }
+    ]
+   },
+   "n27e": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n27e",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n26"
+     }
+    ]
+   },
+   "n30": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n30",
+    "choices": [
+     {
+      "textKey": "dlg.sp39.n30.c1",
+      "next": "n31r",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_zumrut_red"
+       },
+       {
+        "type": "add_trait",
+        "trait": "yigitlik",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp39.n30.c2",
+      "next": "n31o",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_zumrut_oyala"
+       },
+       {
+        "type": "add_trait",
+        "trait": "kurnazlik",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp39.n30.c3",
+      "next": "n31k",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_zumrut_ortak"
+       },
+       {
+        "type": "add_trait",
+        "trait": "hikmet",
+        "value": 8
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_defne",
+        "value": -10
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_hanci_hagop",
+        "value": -10
+       }
+      ]
+     }
+    ]
+   },
+   "n31r": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n31r",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31r2"
+     }
+    ]
+   },
+   "n31r2": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n31r2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32r"
+     }
+    ]
+   },
+   "n32r": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n32r",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n31o": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n31o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32o"
+     }
+    ]
+   },
+   "n32o": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n32o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33o"
+     }
+    ]
+   },
+   "n33o": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n33o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n34o"
+     }
+    ]
+   },
+   "n34o": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n34o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n35o"
+     }
+    ]
+   },
+   "n35o": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp39.n35o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n31k": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n31k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32k"
+     }
+    ]
+   },
+   "n32k": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n32k",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "arsiv_anahtari"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33k"
+     }
+    ]
+   },
+   "n33k": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n33k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n40": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp39.n40",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n41"
+     }
+    ]
+   },
+   "n41": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp39.n41",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_nare_adi"
+     },
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_39_zumrutun_cayi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp40_kapalicarsi_mezadi",
+  "npcId": "npc_nuri",
+  "perdeId": "sp_40_kapalicarsi_mezadi",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "mezat_salonu"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n03",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n04"
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n04",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n05",
+    "choices": [
+     {
+      "textKey": "dlg.sp40.n05.c1",
+      "next": "n05a",
+      "tone": "merhamet",
+      "conditions": {
+       "minGold": 40
+      },
+      "lockedTextKey": "dlg.sp40.n05.c1.lock",
+      "effects": [
+       {
+        "type": "add_gold",
+        "value": -40
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_ankara_selma",
+        "value": 4
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp40.n05.c2",
+      "next": "n06"
+     }
+    ]
+   },
+   "n05a": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n05a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n06",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n07"
+     }
+    ]
+   },
+   "n07": {
+    "speaker": "npc_rustem",
+    "textKey": "dlg.sp40.n07",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n08": {
+    "speaker": "npc_rustem",
+    "textKey": "dlg.sp40.n08",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n09"
+     }
+    ]
+   },
+   "n09": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp40.n09",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n10"
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n10",
+    "choices": [
+     {
+      "textKey": "dlg.sp40.n10.c1",
+      "next": "n11y",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp40.n10.c2",
+      "next": "n11k",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp40.n10.c3",
+      "next": "n11h",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_matteo_conti",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "n11y": {
+    "speaker": "npc_rustem",
+    "textKey": "dlg.sp40.n11y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n11k": {
+    "speaker": "npc_rustem",
+    "textKey": "dlg.sp40.n11k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n11h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n11h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp40.n12",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22"
+     }
+    ]
+   },
+   "n22": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n22",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n23"
+     }
+    ]
+   },
+   "n23": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n23",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_ortak"
+      },
+      "next": "n23o"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_red"
+      },
+      "next": "n23r"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_oyala"
+      },
+      "next": "n23d"
+     },
+     {
+      "next": "n24"
+     }
+    ],
+    "choices": []
+   },
+   "n23o": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n23o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n23r": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n23r",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n23d": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n23d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n24"
+     }
+    ]
+   },
+   "n24": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp40.n24",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n25"
+     }
+    ]
+   },
+   "n25": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp40.n25",
+    "choices": [
+     {
+      "textKey": "dlg.sp40.n25.c1",
+      "next": "n30a",
+      "tone": "yigitlik",
+      "conditions": {
+       "minGold": 300
+      },
+      "lockedTextKey": "dlg.sp40.n25.c1.lock",
+      "effects": [
+       {
+        "type": "add_gold",
+        "value": -300
+       },
+       {
+        "type": "set_world_flag",
+        "flag": "flag_mezat_altin"
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp40.n25.c2",
+      "next": "n30b",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_mezat_harita"
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp40.n25.c3",
+      "next": "n30c",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_mezat_nuri"
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_nuri",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "n30a": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n30a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31a"
+     }
+    ]
+   },
+   "n31a": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n31a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n30b": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp40.n30b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31b"
+     }
+    ]
+   },
+   "n31b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n31b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32b"
+     }
+    ]
+   },
+   "n32b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n32b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n33b": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp40.n33b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n30c": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n30c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31c"
+     }
+    ]
+   },
+   "n31c": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n31c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n32c"
+     }
+    ]
+   },
+   "n32c": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n32c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n40"
+     }
+    ]
+   },
+   "n40": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n40",
+    "effects": [
+     {
+      "type": "give_item",
+      "itemId": "item_pusula_govdesi",
+      "qty": 1
+     },
+     {
+      "type": "set_world_flag",
+      "flag": "flag_kapi_yolu"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n41"
+     }
+    ]
+   },
+   "n41": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n41",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n42"
+     }
+    ]
+   },
+   "n42": {
+    "speaker": "npc_marmara_emine",
+    "textKey": "dlg.sp40.n42",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n43"
+     }
+    ]
+   },
+   "n43": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n43",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n44"
+     }
+    ]
+   },
+   "n44": {
+    "speaker": "npc_rustem",
+    "textKey": "dlg.sp40.n44",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n45"
+     }
+    ]
+   },
+   "n45": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n45",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n46"
+     }
+    ]
+   },
+   "n46": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp40.n46",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp40.n47",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "alarm_borusu"
+     },
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_40_kapalicarsi_mezadi"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp41_golgenin_yuzu",
+  "npcId": "npc_kerem",
+  "perdeId": "sp_41_golgenin_yuzu",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "kirkor_han_gece"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp41.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n03",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_kerem_yoldas"
+      },
+      "next": "n04y"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_kerem_reddedildi"
+      },
+      "next": "n04r"
+     },
+     {
+      "next": "n04r"
+     }
+    ],
+    "choices": []
+   },
+   "n04y": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n04y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n04r": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n04r",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n05",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05b"
+     }
+    ]
+   },
+   "n05b": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp41.n05b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05c"
+     }
+    ]
+   },
+   "n05c": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n05c",
+    "choices": [
+     {
+      "textKey": "dlg.sp41.n05c.c1",
+      "next": "n05d",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp41.n05c.c2",
+      "next": "n06",
+      "tone": "yigitlik"
+     }
+    ]
+   },
+   "n05d": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp41.n05d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05e"
+     }
+    ]
+   },
+   "n05e": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp41.n05e",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n06",
+    "route": [
+     {
+      "conditions": {
+       "hasClue": "clue_kerem_kagit"
+      },
+      "next": "n07"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_kerem_hep_once"
+      },
+      "next": "n13"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_yatak_makbuzu"
+      },
+      "next": "n19"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_taze_murekkep"
+      },
+      "next": "n24"
+     },
+     {
+      "next": "n30z"
+     }
+    ],
+    "choices": []
+   },
+   "n07": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n07",
+    "choices": [
+     {
+      "textKey": "dlg.sp41.n07.c1",
+      "next": "n08",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp41.n07.c2",
+      "next": "n08",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_kerem",
+        "value": -1
+       }
+      ]
+     }
+    ]
+   },
+   "n08": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n08",
+    "route": [
+     {
+      "conditions": {
+       "hasClue": "clue_kerem_hep_once"
+      },
+      "next": "n13"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_yatak_makbuzu"
+      },
+      "next": "n19"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_taze_murekkep"
+      },
+      "next": "n24"
+     },
+     {
+      "next": "n30"
+     }
+    ],
+    "choices": []
+   },
+   "n13": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n13",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14"
+     }
+    ]
+   },
+   "n14": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n14",
+    "route": [
+     {
+      "conditions": {
+       "hasClue": "clue_yatak_makbuzu"
+      },
+      "next": "n19"
+     },
+     {
+      "conditions": {
+       "hasClue": "clue_taze_murekkep"
+      },
+      "next": "n24"
+     },
+     {
+      "next": "n30"
+     }
+    ],
+    "choices": []
+   },
+   "n19": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n19",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19b"
+     }
+    ]
+   },
+   "n19b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n19b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n22"
+     }
+    ]
+   },
+   "n22": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n22",
+    "route": [
+     {
+      "conditions": {
+       "hasClue": "clue_taze_murekkep"
+      },
+      "next": "n24"
+     },
+     {
+      "next": "n30"
+     }
+    ],
+    "choices": []
+   },
+   "n24": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n24",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n25"
+     }
+    ]
+   },
+   "n25": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n25",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n30z": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n30z",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n30": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n30",
+    "choices": [
+     {
+      "textKey": "dlg.sp41.n30.c1",
+      "next": "n40",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp41.n30.c2",
+      "next": "n40",
+      "tone": "yigitlik"
+     },
+     {
+      "textKey": "dlg.sp41.n30.c3",
+      "next": "n40",
+      "tone": "merhamet"
+     }
+    ]
+   },
+   "n40": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n40",
+    "effects": [
+     {
+      "type": "add_clue",
+      "clueId": "clue_golge_birlesik"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n41"
+     }
+    ]
+   },
+   "n41": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n41",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n42"
+     }
+    ]
+   },
+   "n42": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n42",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n43"
+     }
+    ]
+   },
+   "n43": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n43",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n44"
+     }
+    ]
+   },
+   "n44": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n44",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n45"
+     }
+    ]
+   },
+   "n45": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n45",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n46"
+     }
+    ]
+   },
+   "n46": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n46",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n46b"
+     }
+    ]
+   },
+   "n46b": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n46b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n47",
+    "choices": [
+     {
+      "textKey": "dlg.sp41.n47.c1",
+      "next": "n47a",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp41.n47.c2",
+      "next": "n47b",
+      "tone": "merhamet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp41.n47.c3",
+      "next": "n47c",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp41.n47.c4",
+      "next": "n47d",
+      "tone": "yigitlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp41.n47.c5",
+      "next": "n50"
+     }
+    ]
+   },
+   "n47a": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n47a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47c": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n47c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47d": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n47d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n47b": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n47b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n47"
+     }
+    ]
+   },
+   "n50": {
+    "speaker": "npc_marmara_hagop_kuzeni",
+    "textKey": "dlg.sp41.n50",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n51"
+     }
+    ]
+   },
+   "n51": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp41.n51",
+    "choices": [
+     {
+      "textKey": "dlg.sp41.n51.c1",
+      "next": "n60a",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_kerem_af"
+       },
+       {
+        "type": "add_trait",
+        "trait": "merhamet",
+        "value": 8
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_kerem",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp41.n51.c2",
+      "next": "n60b",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_kerem_ceza"
+       },
+       {
+        "type": "add_trait",
+        "trait": "yigitlik",
+        "value": 8
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_kerem",
+        "value": -15
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp41.n51.c3",
+      "next": "n60c",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_kerem_cift_ajan"
+       },
+       {
+        "type": "add_trait",
+        "trait": "kurnazlik",
+        "value": 10
+       },
+       {
+        "type": "add_relationship",
+        "npcId": "npc_kerem",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "n60a": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n60a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n60b": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n60b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n60c": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n60c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n90": {
+    "speaker": "npc_kerem",
+    "textKey": "dlg.sp41.n90",
+    "effects": [
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_41_golgenin_yuzu"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "dlg_sp42_rehine",
+  "npcId": "npc_zumrut",
+  "perdeId": "sp_42_rehine",
+  "nodeId": "node_istanbul",
+  "startNode": "n01",
+  "nodes": {
+   "n01": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n01",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "bedesten_sancak"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n02"
+     }
+    ]
+   },
+   "n02": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n02",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n03"
+     }
+    ]
+   },
+   "n03": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n03",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n04"
+     }
+    ]
+   },
+   "n04": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n04",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n04.c1",
+      "next": "n04a",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp42.n04.c2",
+      "next": "n04b",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp42.n04.c3",
+      "next": "n04c",
+      "tone": "merhamet"
+     },
+     {
+      "textKey": "dlg.sp42.n04.c4",
+      "next": "n04d",
+      "tone": "yigitlik"
+     }
+    ]
+   },
+   "n04a": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n04a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n04b": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n04b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n04c": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n04c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n04d": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n04d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n05"
+     }
+    ]
+   },
+   "n05": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n05",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n06"
+     }
+    ]
+   },
+   "n06": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n06",
+    "route": [
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_defne": 70
+       }
+      },
+      "next": "n07d"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_matteo_conti": 70
+       }
+      },
+      "next": "n07m"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_eleni": 70
+       }
+      },
+      "next": "n07e"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_karadeniz_zeynep": 70
+       }
+      },
+      "next": "n07z"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_defne": 50
+       }
+      },
+      "next": "n07d"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_matteo_conti": 50
+       }
+      },
+      "next": "n07m"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_eleni": 50
+       }
+      },
+      "next": "n07e"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_karadeniz_zeynep": 50
+       }
+      },
+      "next": "n07z"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_defne": 30
+       }
+      },
+      "next": "n07d"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_matteo_conti": 30
+       }
+      },
+      "next": "n07m"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_eleni": 30
+       }
+      },
+      "next": "n07e"
+     },
+     {
+      "conditions": {
+       "minRelationship": {
+        "npc_karadeniz_zeynep": 30
+       }
+      },
+      "next": "n07z"
+     },
+     {
+      "next": "n07h"
+     }
+    ],
+    "choices": []
+   },
+   "n07d": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n07d",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_rehine_kisi_defne"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07m": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n07m",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_rehine_kisi_matteo"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n07m2"
+     }
+    ]
+   },
+   "n07m2": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n07m2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07e": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n07e",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_rehine_kisi_eleni"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07z": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n07z",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_rehine_kisi_zeynep"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n07h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n07h",
+    "effects": [
+     {
+      "type": "set_world_flag",
+      "flag": "flag_rehine_kisi_hagop"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n08"
+     }
+    ]
+   },
+   "n08": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n08",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n10"
+     }
+    ]
+   },
+   "n10": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n10",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_ortak"
+      },
+      "next": "n11o"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_red"
+      },
+      "next": "n11r"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_oyala"
+      },
+      "next": "n11d"
+     },
+     {
+      "next": "n12"
+     }
+    ],
+    "choices": []
+   },
+   "n11o": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n11o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n11r": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n11r",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n11d": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n11d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n12"
+     }
+    ]
+   },
+   "n12": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n12",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n13"
+     }
+    ]
+   },
+   "n13": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n13",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n14"
+     }
+    ]
+   },
+   "n14": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n14",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n15"
+     }
+    ]
+   },
+   "n15": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n15",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n16"
+     }
+    ]
+   },
+   "n16": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp42.n16",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n17"
+     }
+    ]
+   },
+   "n17": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n17",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n17.c1",
+      "next": "n18a",
+      "tone": "hikmet"
+     },
+     {
+      "textKey": "dlg.sp42.n17.c2",
+      "next": "n18b",
+      "tone": "yigitlik"
+     },
+     {
+      "textKey": "dlg.sp42.n17.c3",
+      "next": "n18c",
+      "tone": "kurnazlik"
+     },
+     {
+      "textKey": "dlg.sp42.n17.c4",
+      "next": "n18d",
+      "tone": "merhamet"
+     }
+    ]
+   },
+   "n18a": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n18a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19"
+     }
+    ]
+   },
+   "n18b": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n18b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n18b2"
+     }
+    ]
+   },
+   "n18b2": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp42.n18b2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19"
+     }
+    ]
+   },
+   "n18c": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n18c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19"
+     }
+    ]
+   },
+   "n18d": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n18d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n19"
+     }
+    ]
+   },
+   "n19": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n19",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n20"
+     }
+    ]
+   },
+   "n20": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n20",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n21"
+     }
+    ]
+   },
+   "n21": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n21",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n30": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n30",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n30.c1",
+      "next": "n31",
+      "tone": "hikmet",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp42.n30.c2",
+      "next": "n32",
+      "tone": "kurnazlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp42.n30.c3",
+      "next": "n33",
+      "tone": "yigitlik",
+      "once": true
+     },
+     {
+      "textKey": "dlg.sp42.n30.c4",
+      "next": "n50"
+     }
+    ]
+   },
+   "n31": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n31",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_evet"
+      },
+      "next": "n31e"
+     },
+     {
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_hayir"
+      },
+      "next": "n31h"
+     },
+     {
+      "next": "n31d"
+     }
+    ],
+    "choices": []
+   },
+   "n31e": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n31e",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n31e2"
+     }
+    ]
+   },
+   "n31e2": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n31e2",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n31h": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n31h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n31d": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n31d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n32": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n32",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_sahte_parca_hazir"
+      },
+      "next": "n32c"
+     },
+     {
+      "next": "n32d"
+     }
+    ],
+    "choices": []
+   },
+   "n32c": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n32c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n32d": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n32d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n33": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n33",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33b"
+     }
+    ]
+   },
+   "n33b": {
+    "speaker": "npc_nuri",
+    "textKey": "dlg.sp42.n33b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n33c"
+     }
+    ]
+   },
+   "n33c": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n33c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n30"
+     }
+    ]
+   },
+   "n50": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n50",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n50.c1",
+      "next": "n60",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_rehine_tam"
+       },
+       {
+        "type": "add_trait",
+        "trait": "merhamet",
+        "value": 6
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n50.c2",
+      "next": "n70",
+      "tone": "kurnazlik",
+      "conditions": {
+       "worldFlag": "flag_sahte_parca_hazir"
+      },
+      "lockedTextKey": "dlg.sp42.n50.c2.lock",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_rehine_sahte"
+       },
+       {
+        "type": "add_trait",
+        "trait": "kurnazlik",
+        "value": 8
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n50.c3",
+      "next": "n80",
+      "tone": "hikmet",
+      "conditions": {
+       "worldFlag": "flag_matteo_kefil_evet"
+      },
+      "lockedTextKey": "dlg.sp42.n50.c3.lock",
+      "effects": [
+       {
+        "type": "set_world_flag",
+        "flag": "flag_rehine_ateskes"
+       },
+       {
+        "type": "add_trait",
+        "trait": "hikmet",
+        "value": 8
+       }
+      ]
+     }
+    ]
+   },
+   "n60": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n60",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n61"
+     }
+    ]
+   },
+   "n61": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n61",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n62"
+     }
+    ]
+   },
+   "n62": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n62",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n63"
+     }
+    ]
+   },
+   "n63": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n63",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n64"
+     }
+    ]
+   },
+   "n64": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n64",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n64b"
+     }
+    ]
+   },
+   "n64b": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n64b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n70": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n70",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n71"
+     }
+    ]
+   },
+   "n71": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n71",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n72"
+     }
+    ]
+   },
+   "n72": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n72",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n72.c1",
+      "next": "n73a",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_relationship",
+        "npcId": "npc_sivas_dursun",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n72.c2",
+      "next": "n73b",
+      "tone": "merhamet"
+     },
+     {
+      "textKey": "dlg.sp42.n72.c3",
+      "next": "n73c",
+      "tone": "hikmet"
+     }
+    ]
+   },
+   "n73a": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n73a",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n74"
+     }
+    ]
+   },
+   "n73b": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n73b",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n74"
+     }
+    ]
+   },
+   "n73c": {
+    "speaker": "npc_sivas_dursun",
+    "textKey": "dlg.sp42.n73c",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n74"
+     }
+    ]
+   },
+   "n74": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n74",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_zumrut_oyala"
+      },
+      "next": "n75o"
+     },
+     {
+      "next": "n75d"
+     }
+    ],
+    "choices": []
+   },
+   "n75o": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n75o",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n76"
+     }
+    ]
+   },
+   "n75d": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n75d",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n76"
+     }
+    ]
+   },
+   "n76": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n76",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n77"
+     }
+    ]
+   },
+   "n77": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n77",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n78"
+     }
+    ]
+   },
+   "n78": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp42.n78",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n80": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n80",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n81"
+     }
+    ]
+   },
+   "n81": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n81",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n82"
+     }
+    ]
+   },
+   "n82": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n82",
+    "route": [
+     {
+      "conditions": {
+       "worldFlag": "flag_rehine_kisi_matteo"
+      },
+      "next": "n83m"
+     },
+     {
+      "next": "n83"
+     }
+    ],
+    "choices": []
+   },
+   "n83": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n83",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n84"
+     }
+    ]
+   },
+   "n83m": {
+    "speaker": "npc_matteo_conti",
+    "textKey": "dlg.sp42.n83m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n84"
+     }
+    ]
+   },
+   "n84": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n84",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n85"
+     }
+    ]
+   },
+   "n85": {
+    "speaker": "npc_karakas",
+    "textKey": "dlg.sp42.n85",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n86"
+     }
+    ]
+   },
+   "n86": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n86",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n87"
+     }
+    ]
+   },
+   "n87": {
+    "speaker": "npc_zumrut",
+    "textKey": "dlg.sp42.n87",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n88"
+     }
+    ]
+   },
+   "n88": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n88",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n90"
+     }
+    ]
+   },
+   "n90": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n90",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n91"
+     }
+    ]
+   },
+   "n91": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n91",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n92"
+     }
+    ]
+   },
+   "n92": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n92",
+    "choices": [
+     {
+      "textKey": "dlg.sp42.n92.c1",
+      "next": "n93y",
+      "tone": "yigitlik",
+      "effects": [
+       {
+        "type": "add_trait",
+        "trait": "yigitlik",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n92.c2",
+      "next": "n93h",
+      "tone": "hikmet",
+      "effects": [
+       {
+        "type": "add_trait",
+        "trait": "hikmet",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n92.c3",
+      "next": "n93k",
+      "tone": "kurnazlik",
+      "effects": [
+       {
+        "type": "add_trait",
+        "trait": "kurnazlik",
+        "value": 2
+       }
+      ]
+     },
+     {
+      "textKey": "dlg.sp42.n92.c4",
+      "next": "n93m",
+      "tone": "merhamet",
+      "effects": [
+       {
+        "type": "add_trait",
+        "trait": "merhamet",
+        "value": 2
+       }
+      ]
+     }
+    ]
+   },
+   "n93y": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n93y",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n94"
+     }
+    ]
+   },
+   "n93h": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n93h",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n94"
+     }
+    ]
+   },
+   "n93k": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n93k",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n94"
+     }
+    ]
+   },
+   "n93m": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n93m",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n94"
+     }
+    ]
+   },
+   "n94": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n94",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n95"
+     }
+    ]
+   },
+   "n95": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n95",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n96"
+     }
+    ]
+   },
+   "n96": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n96",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n97"
+     }
+    ]
+   },
+   "n97": {
+    "speaker": "narrator",
+    "textKey": "dlg.sp42.n97",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n98"
+     }
+    ]
+   },
+   "n98": {
+    "speaker": "npc_murad",
+    "textKey": "dlg.sp42.n98",
+    "style": "letter",
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": "n99"
+     }
+    ]
+   },
+   "n99": {
+    "speaker": "npc_murad",
+    "textKey": "dlg.sp42.n99",
+    "style": "letter",
+    "effects": [
+     {
+      "type": "cue",
+      "id": "mektup_l7"
+     },
+     {
+      "type": "complete_perde",
+      "perdeId": "sp_42_rehine"
+     }
+    ],
+    "choices": [
+     {
+      "textKey": "common.continue",
+      "next": null
+     }
+    ]
+   }
+  }
  }
 ]

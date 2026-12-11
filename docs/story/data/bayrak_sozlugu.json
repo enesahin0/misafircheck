@@ -252,6 +252,7 @@
       "P35"
     ],
     "readBy": [
+      "P36",
       "P60",
       "q_yanki_galata_ahi"
     ]
@@ -264,6 +265,7 @@
       "P35"
     ],
     "readBy": [
+      "P36",
       "P60",
       "q_yanki_galata_baris"
     ]
@@ -276,6 +278,7 @@
       "P35"
     ],
     "readBy": [
+      "P36",
       "P60",
       "q_yanki_galata_venedik"
     ]
@@ -799,6 +802,7 @@
       "P37"
     ],
     "readBy": [
+      "P38",
       "P55"
     ]
   },
@@ -812,6 +816,8 @@
     "readBy": [
       "D11",
       "Muhakeme",
+      "P38",
+      "P39",
       "P42",
       "P55",
       "P59",
@@ -1615,6 +1621,7 @@
       "P39"
     ],
     "readBy": [
+      "P40",
       "P42",
       "P55",
       "P62",
@@ -1629,6 +1636,7 @@
       "P39"
     ],
     "readBy": [
+      "P40",
       "P42",
       "P55",
       "q_uyku_istanbul"
@@ -1642,6 +1650,7 @@
       "P39"
     ],
     "readBy": [
+      "P40",
       "P42",
       "P55",
       "q_uyku_istanbul"
