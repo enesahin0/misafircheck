@@ -3689,7 +3689,13 @@
         "flag_oy_istanbul",
         "flag_rehine_tam",
         "flag_rehine_sahte",
-        "flag_rehine_ateskes"
+        "flag_rehine_ateskes",
+        "flag_zumrut_ortak",
+        "flag_zumrut_red",
+        "flag_zumrut_oyala",
+        "flag_nuri_taraf_ahit",
+        "flag_nuri_taraf_konsey",
+        "flag_nusret_kayit_acti"
       ]
     },
     "decisionId": null,
@@ -3705,7 +3711,13 @@
       "flag_oy_istanbul",
       "flag_rehine_tam",
       "flag_rehine_sahte",
-      "flag_rehine_ateskes"
+      "flag_rehine_ateskes",
+      "flag_zumrut_ortak",
+      "flag_zumrut_red",
+      "flag_zumrut_oyala",
+      "flag_nuri_taraf_ahit",
+      "flag_nuri_taraf_konsey",
+      "flag_nusret_kayit_acti"
     ],
     "clues": [],
     "plants": [],
@@ -3757,7 +3769,13 @@
         "flag_defter_kopya",
         "flag_kogus_goruldu",
         "flag_nusret_kayit_acti",
-        "flag_ruhsat_hagop_kefil"
+        "flag_ruhsat_hagop_kefil",
+        "flag_selma_tanik",
+        "flag_tanik_sedef",
+        "flag_tanik_ayse",
+        "flag_tanik_cemil",
+        "flag_tanik_ali",
+        "flag_tanik_kefilsiz"
       ]
     },
     "decisionId": null,
@@ -3771,7 +3789,13 @@
       "flag_defter_kopya",
       "flag_kogus_goruldu",
       "flag_nusret_kayit_acti",
-      "flag_ruhsat_hagop_kefil"
+      "flag_ruhsat_hagop_kefil",
+      "flag_selma_tanik",
+      "flag_tanik_sedef",
+      "flag_tanik_ayse",
+      "flag_tanik_cemil",
+      "flag_tanik_ali",
+      "flag_tanik_kefilsiz"
     ],
     "clues": [],
     "plants": [],
@@ -3894,7 +3918,14 @@
         "flag_ruhsat_hagop_kefil",
         "flag_galata_ahi_denizci",
         "flag_galata_venedik",
-        "flag_galata_baris"
+        "flag_galata_baris",
+        "flag_tanik_sedef",
+        "flag_selma_tanik",
+        "flag_tanik_ayse",
+        "flag_tanik_cemil",
+        "flag_tanik_ali",
+        "flag_tanik_kefilsiz",
+        "flag_nusret_kayit_acti"
       ]
     },
     "decisionId": null,
@@ -3912,7 +3943,14 @@
       "flag_ruhsat_hagop_kefil",
       "flag_galata_ahi_denizci",
       "flag_galata_venedik",
-      "flag_galata_baris"
+      "flag_galata_baris",
+      "flag_tanik_sedef",
+      "flag_selma_tanik",
+      "flag_tanik_ayse",
+      "flag_tanik_cemil",
+      "flag_tanik_ali",
+      "flag_tanik_kefilsiz",
+      "flag_nusret_kayit_acti"
     ],
     "clues": [],
     "plants": [],
@@ -3974,7 +4012,8 @@
         "flag_karakas_tarafsiz",
         "flag_karakas_dusman",
         "flag_sofra_yapildi",
-        "flag_nusret_kayit_acti"
+        "flag_nusret_kayit_acti",
+        "flag_nare_gordu"
       ]
     },
     "decisionId": null,
@@ -3992,7 +4031,8 @@
       "flag_karakas_tarafsiz",
       "flag_karakas_dusman",
       "flag_sofra_yapildi",
-      "flag_nusret_kayit_acti"
+      "flag_nusret_kayit_acti",
+      "flag_nare_gordu"
     ],
     "clues": [],
     "plants": [],

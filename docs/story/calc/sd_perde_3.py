@@ -128,7 +128,8 @@ PERDES_3 = [
    "Altı kefilin oyu, Kızıl Mühür Konseyi’nin kendi kanununa göre ‘Büyük Muhakeme’ talebidir: Zümrüt bunu kabul etmek zorundadır. Bedesten büyük salonu hazırlanır. Nusret ‘ya hakikat ya hapis’ der; Karakaş nöbeti yoğunlaştırır.",
    ["Bedesten büyük salonu: Muhakeme kürsüsü, kırmızı sancaklar", "Zümrüt’ün kabulü: ‘Kanun bizim, ama kanun bizi de bağlar’", "Karşılıklı hazırlık: oy sayısına göre salon doluluğu ve Karakaş’ın mesafesi"],
    "Muhakeme toplanacak; oy sayısı salonun gücünü belirler.", "Nuri: ‘İki taraf da bana ödeme yaptı; ama bu kez tarafımı seçtim.’",
-   reads=["flag_oy_sivas", "flag_oy_ankara", "flag_oy_samsun", "flag_oy_mersin", "flag_oy_aydin", "flag_oy_istanbul", "flag_rehine_tam", "flag_rehine_sahte", "flag_rehine_ateskes"],
+   reads=["flag_oy_sivas", "flag_oy_ankara", "flag_oy_samsun", "flag_oy_mersin", "flag_oy_aydin", "flag_oy_istanbul", "flag_rehine_tam", "flag_rehine_sahte", "flag_rehine_ateskes",
+          "flag_zumrut_ortak", "flag_zumrut_red", "flag_zumrut_oyala", "flag_nuri_taraf_ahit", "flag_nuri_taraf_konsey", "flag_nusret_kayit_acti"],
    sets=["flag_muhakeme_acildi"], payoffs=["fs_matteo_kefil_ak_damga", "fs_ateskes_kefil"], words=850, reward=dict(akce=0), tone=["hikmet", "kurnazlik"]),
 
  P(58, "taniklarin_sofrasi", "Tanıkların Sofrası", "marmara", "node_istanbul",
@@ -136,7 +137,8 @@ PERDES_3 = [
    "Kirkor’un hanında tanıklar toplanır: Selma, Ayşe, İsmail’in oğlu Cemil, Sedef’in annesi, Mahmut Efendi. Kimin geleceği önceki yan görevlere bağlıdır. Her tanık bir bedel taşır; sen bedeli görünür kılarsın.",
    ["Han avlusu: tanıkların karşılaması", "Her tanığın yan görev bağı (Selma, Ayşe, Cemil, Sedef, Mahmut)", "Tanıklık için bedel: korku, borç, utanç — onları dinle ya da zorla"],
    "Tanık sayısı ve ağırlığı yan görevlere göre belirlenir.", "Mahmut: ‘Usulen tanık olacağım; ama usul de insan yapımıdır.’",
-   reads=["flag_kefilsiz_siginak", "flag_kefilsiz_ihbar", "flag_bekir_defter_ahi", "flag_defter_kopya", "flag_kogus_goruldu", "flag_nusret_kayit_acti", "flag_ruhsat_hagop_kefil"], sets=["flag_taniklar_toplandi"],
+   reads=["flag_kefilsiz_siginak", "flag_kefilsiz_ihbar", "flag_bekir_defter_ahi", "flag_defter_kopya", "flag_kogus_goruldu", "flag_nusret_kayit_acti", "flag_ruhsat_hagop_kefil",
+          "flag_selma_tanik", "flag_tanik_sedef", "flag_tanik_ayse", "flag_tanik_cemil", "flag_tanik_ali", "flag_tanik_kefilsiz"], sets=["flag_taniklar_toplandi"],
    side=["q_uyku_sivas", "q_uyku_samsun", "q_uyku_aydin", "q_uyku_istanbul", "q_uyku_mersin", "sq_gece_sifasi"], words=900, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik"]),
 
  P(59, "karakasla_gece", "Karakaş’la Gece", "marmara", "node_istanbul",
@@ -152,7 +154,8 @@ PERDES_3 = [
    "Salon dolar. İddia altı başlıkta okunur: zorla rıza, borç tuzakları, yatak bedeli, kefilsiz avı, rehine, örtü hikâyesi. Defter kopyası, Bekir’in defteri ve tanıklar sırayla çağrılır; her biri önceki seçimlerinin sonucudur.",
    ["İddianame: altı suç başlığı", "Tanıklar: defter kopyası, Bekir’in defteri, Selma, Ayşe, Cemil", "Konsey yüzlerinin savunması: Rüstem’in sigortası, Rıfat’ın ölçüsü, Mahmut’un usulü"],
    "Muhakeme’nin ağırlığı tanıklarla belirleniyor.", "Zümrüt: ‘Savunmamı yarın yapacağım. Bu gece salonu yalnız bırakın.’",
-   reads=["flag_defter_kopya", "flag_bekir_defter_yak", "flag_bekir_defter_sat", "flag_bekir_defter_ahi", "flag_taniklar_toplandi", "flag_kogus_goruldu", "flag_kefilsiz_siginak", "flag_ruhsat_hagop_kefil", "flag_galata_ahi_denizci", "flag_galata_venedik", "flag_galata_baris"],
+   reads=["flag_defter_kopya", "flag_bekir_defter_yak", "flag_bekir_defter_sat", "flag_bekir_defter_ahi", "flag_taniklar_toplandi", "flag_kogus_goruldu", "flag_kefilsiz_siginak", "flag_ruhsat_hagop_kefil", "flag_galata_ahi_denizci", "flag_galata_venedik", "flag_galata_baris",
+          "flag_tanik_sedef", "flag_selma_tanik", "flag_tanik_ayse", "flag_tanik_cemil", "flag_tanik_ali", "flag_tanik_kefilsiz", "flag_nusret_kayit_acti"],
    sets=["flag_iddia_okundu"], payoffs=["fs_rustem_sigorta", "fs_bekir_defteri", "fs_defter_kopya", "fs_galata_karar"], side=["q_yanki_galata_ahi", "q_yanki_galata_venedik", "q_yanki_galata_baris"],
    words=1000, reward=dict(akce=0), tone=["hikmet", "merhamet", "yigitlik"]),
 
@@ -161,7 +164,7 @@ PERDES_3 = [
    "Zümrüt savunmasında Kara Kış’ı anlatır: ahdi yanlış yazdığını, kızını uyuttuğunu. Murad ilk kez halka konuşur. Sofra’nın etkisiyle Nare’nin eli kıpırdar. Nusret taraf değiştirir, Karakaş kararını verir, Kerem tanıklık eder (affedildiyse).",
    ["Zümrüt’ün savunması: ‘Güvence olmadan güven olmaz’ ve çöküşü", "Murad’ın tanıklığı (D12’ye göre ton) ve Kerem’in itirafı (D15)", "Nare’nin eli: kızını ilk kez ‘hâlâ burada’ diye gören anne"],
    "Zümrüt’ün hatası ve sebebi anlaşılıyor; Konsey’in düzeni çöküyor.", "Zümrüt: ‘Mühürü bana ya da size verme. Kimseye de bırakma.’",
-   reads=["flag_murad_affet", "flag_murad_sart", "flag_murad_ceza", "flag_kerem_af", "flag_kerem_ceza", "flag_kerem_cift_ajan", "flag_karakas_kazanildi", "flag_karakas_tarafsiz", "flag_karakas_dusman", "flag_sofra_yapildi", "flag_nusret_kayit_acti"],
+   reads=["flag_murad_affet", "flag_murad_sart", "flag_murad_ceza", "flag_kerem_af", "flag_kerem_ceza", "flag_kerem_cift_ajan", "flag_karakas_kazanildi", "flag_karakas_tarafsiz", "flag_karakas_dusman", "flag_sofra_yapildi", "flag_nusret_kayit_acti", "flag_nare_gordu"],
    sets=["flag_muhakeme_tamam"], payoffs=["fs_nare", "fs_zumrut_cay", "fs_nusret_vicdan", "fs_nuri_iki_yuz", "fs_alkarisi_isim", "fs_uyanis_riski", "fs_m2_orte"], side=["q_gonul_kerem"],
    words=1100, reward=dict(akce=0), tone=["merhamet", "hikmet", "kurnazlik"]),
 

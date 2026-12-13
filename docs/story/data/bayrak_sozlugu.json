@@ -939,7 +939,8 @@
       "q_uyku_istanbul"
     ],
     "readBy": [
-      "Muhakeme"
+      "Muhakeme",
+      "P61"
     ]
   },
   {
@@ -950,6 +951,7 @@
     ],
     "readBy": [
       "Muhakeme",
+      "P57",
       "P59",
       "P61"
     ]
@@ -961,6 +963,7 @@
       "P55"
     ],
     "readBy": [
+      "P57",
       "P59",
       "P61"
     ]
@@ -973,7 +976,9 @@
     ],
     "readBy": [
       "Muhakeme",
+      "P57",
       "P58",
+      "P60",
       "P61"
     ]
   },
@@ -1318,7 +1323,9 @@
       "sq_gece_sifasi"
     ],
     "readBy": [
-      "Muhakeme"
+      "Muhakeme",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1404,7 +1411,9 @@
     ],
     "readBy": [
       "Muhakeme",
-      "P53"
+      "P53",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1415,7 +1424,9 @@
     ],
     "readBy": [
       "Muhakeme",
-      "P54"
+      "P54",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1425,7 +1436,9 @@
       "q_uyku_samsun"
     ],
     "readBy": [
-      "Muhakeme"
+      "Muhakeme",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1435,7 +1448,9 @@
       "q_yanki_kefilsiz_aile"
     ],
     "readBy": [
-      "Muhakeme"
+      "Muhakeme",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1445,7 +1460,9 @@
       "q_uyku_sivas"
     ],
     "readBy": [
-      "Muhakeme"
+      "Muhakeme",
+      "P58",
+      "P60"
     ]
   },
   {
@@ -1631,6 +1648,7 @@
       "P40",
       "P42",
       "P55",
+      "P57",
       "P62",
       "q_uyku_istanbul"
     ]
@@ -1646,6 +1664,7 @@
       "P40",
       "P42",
       "P55",
+      "P57",
       "q_uyku_istanbul"
     ]
   },
@@ -1660,6 +1679,7 @@
       "P40",
       "P42",
       "P55",
+      "P57",
       "q_uyku_istanbul"
     ]
   }

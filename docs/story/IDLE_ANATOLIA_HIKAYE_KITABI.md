@@ -3550,7 +3550,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Oyuncu öğrenir:** Muhakeme toplanacak; oy sayısı salonun gücünü belirler.  
 **Kanca:** Nuri: ‘İki taraf da bana ödeme yaptı; ama bu kez tarafımı seçtim.’
 - **Bayrak (set):** `flag_muhakeme_acildi`
-- **Bayrak (okur):** `flag_oy_sivas`, `flag_oy_ankara`, `flag_oy_samsun`, `flag_oy_mersin`, `flag_oy_aydin`, `flag_oy_istanbul`, `flag_rehine_tam`, `flag_rehine_sahte`, `flag_rehine_ateskes`
+- **Bayrak (okur):** `flag_oy_sivas`, `flag_oy_ankara`, `flag_oy_samsun`, `flag_oy_mersin`, `flag_oy_aydin`, `flag_oy_istanbul`, `flag_rehine_tam`, `flag_rehine_sahte`, `flag_rehine_ateskes`, `flag_zumrut_ortak`, `flag_zumrut_red`, `flag_zumrut_oyala`, `flag_nuri_taraf_ahit`, `flag_nuri_taraf_konsey`, `flag_nusret_kayit_acti`
 - **Meyve:** `fs_matteo_kefil_ak_damga`, `fs_ateskes_kefil`
 - **Ton seçenekleri:** Hikmet / Kurnazlık
 
@@ -3567,7 +3567,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Oyuncu öğrenir:** Tanık sayısı ve ağırlığı yan görevlere göre belirlenir.  
 **Kanca:** Mahmut: ‘Usulen tanık olacağım; ama usul de insan yapımıdır.’
 - **Bayrak (set):** `flag_taniklar_toplandi`
-- **Bayrak (okur):** `flag_kefilsiz_siginak`, `flag_kefilsiz_ihbar`, `flag_bekir_defter_ahi`, `flag_defter_kopya`, `flag_kogus_goruldu`, `flag_nusret_kayit_acti`, `flag_ruhsat_hagop_kefil`
+- **Bayrak (okur):** `flag_kefilsiz_siginak`, `flag_kefilsiz_ihbar`, `flag_bekir_defter_ahi`, `flag_defter_kopya`, `flag_kogus_goruldu`, `flag_nusret_kayit_acti`, `flag_ruhsat_hagop_kefil`, `flag_selma_tanik`, `flag_tanik_sedef`, `flag_tanik_ayse`, `flag_tanik_cemil`, `flag_tanik_ali`, `flag_tanik_kefilsiz`
 - **Yan görev bağı:** `q_uyku_sivas`, `q_uyku_samsun`, `q_uyku_aydin`, `q_uyku_istanbul`, `q_uyku_mersin`, `sq_gece_sifasi`
 - **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık
 
@@ -3602,7 +3602,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Oyuncu öğrenir:** Muhakeme’nin ağırlığı tanıklarla belirleniyor.  
 **Kanca:** Zümrüt: ‘Savunmamı yarın yapacağım. Bu gece salonu yalnız bırakın.’
 - **Bayrak (set):** `flag_iddia_okundu`
-- **Bayrak (okur):** `flag_defter_kopya`, `flag_bekir_defter_yak`, `flag_bekir_defter_sat`, `flag_bekir_defter_ahi`, `flag_taniklar_toplandi`, `flag_kogus_goruldu`, `flag_kefilsiz_siginak`, `flag_ruhsat_hagop_kefil`, `flag_galata_ahi_denizci`, `flag_galata_venedik`, `flag_galata_baris`
+- **Bayrak (okur):** `flag_defter_kopya`, `flag_bekir_defter_yak`, `flag_bekir_defter_sat`, `flag_bekir_defter_ahi`, `flag_taniklar_toplandi`, `flag_kogus_goruldu`, `flag_kefilsiz_siginak`, `flag_ruhsat_hagop_kefil`, `flag_galata_ahi_denizci`, `flag_galata_venedik`, `flag_galata_baris`, `flag_tanik_sedef`, `flag_selma_tanik`, `flag_tanik_ayse`, `flag_tanik_cemil`, `flag_tanik_ali`, `flag_tanik_kefilsiz`, `flag_nusret_kayit_acti`
 - **Meyve:** `fs_rustem_sigorta`, `fs_bekir_defteri`, `fs_defter_kopya`, `fs_galata_karar`
 - **Yan görev bağı:** `q_yanki_galata_ahi`, `q_yanki_galata_venedik`, `q_yanki_galata_baris`
 - **Ton seçenekleri:** Hikmet / Merhamet / Yiğitlik
@@ -3620,7 +3620,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Oyuncu öğrenir:** Zümrüt’ün hatası ve sebebi anlaşılıyor; Konsey’in düzeni çöküyor.  
 **Kanca:** Zümrüt: ‘Mühürü bana ya da size verme. Kimseye de bırakma.’
 - **Bayrak (set):** `flag_muhakeme_tamam`
-- **Bayrak (okur):** `flag_murad_affet`, `flag_murad_sart`, `flag_murad_ceza`, `flag_kerem_af`, `flag_kerem_ceza`, `flag_kerem_cift_ajan`, `flag_karakas_kazanildi`, `flag_karakas_tarafsiz`, `flag_karakas_dusman`, `flag_sofra_yapildi`, `flag_nusret_kayit_acti`
+- **Bayrak (okur):** `flag_murad_affet`, `flag_murad_sart`, `flag_murad_ceza`, `flag_kerem_af`, `flag_kerem_ceza`, `flag_kerem_cift_ajan`, `flag_karakas_kazanildi`, `flag_karakas_tarafsiz`, `flag_karakas_dusman`, `flag_sofra_yapildi`, `flag_nusret_kayit_acti`, `flag_nare_gordu`
 - **Meyve:** `fs_nare`, `fs_zumrut_cay`, `fs_nusret_vicdan`, `fs_nuri_iki_yuz`, `fs_alkarisi_isim`, `fs_uyanis_riski`, `fs_m2_orte`
 - **Yan görev bağı:** `q_gonul_kerem`
 - **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık
@@ -3760,9 +3760,9 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 | D09 | P35 | Galata Loncası | Ahi–denizci birliği | `flag_galata_ahi_denizci` | P36, P60, q_yanki_galata_ahi |
 |  |  |  | Venedik gölge limanları | `flag_galata_venedik` | P36, P60, q_yanki_galata_venedik |
 |  |  |  | Barış haritası | `flag_galata_baris` | P36, P60, q_yanki_galata_baris |
-| D10 | P39 | Zümrüt’ün teklifi | Reddet | `flag_zumrut_red` | P40, P42, P55, q_uyku_istanbul |
-|  |  |  | Oyala (gizli bilgi topla) | `flag_zumrut_oyala` | P40, P42, P55, q_uyku_istanbul |
-|  |  |  | Geçici ortaklık | `flag_zumrut_ortak` | P40, P42, P55, P62, q_uyku_istanbul |
+| D10 | P39 | Zümrüt’ün teklifi | Reddet | `flag_zumrut_red` | P40, P42, P55, P57, q_uyku_istanbul |
+|  |  |  | Oyala (gizli bilgi topla) | `flag_zumrut_oyala` | P40, P42, P55, P57, q_uyku_istanbul |
+|  |  |  | Geçici ortaklık | `flag_zumrut_ortak` | P40, P42, P55, P57, P62, q_uyku_istanbul |
 | D11 | P42 | Rehine takası | Tam teslim | `flag_rehine_tam` | P48, P57 |
 |  |  |  | Sahte parça | `flag_rehine_sahte` | P48, P57 |
 |  |  |  | Matteo’nun kefaletiyle ateşkes | `flag_rehine_ateskes` | P48, P57, P59, P62 |
@@ -4105,10 +4105,10 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_murad_affet` | D12: Murad affedildi | D12, P44 | Muhakeme, P56, P61, P62 |
 | `flag_murad_ceza` | D12: Murad cezalandırıldı | D12, P44 | P56, P61 |
 | `flag_murad_sart` | D12: şartlı af | D12, P44 | Muhakeme, P56, P61 |
-| `flag_nare_gordu` | Nare’nin odası görüldü | q_uyku_istanbul | Muhakeme |
-| `flag_nuri_taraf_ahit` | Nuri Ahit tarafını seçti | P55 | Muhakeme, P59, P61 |
-| `flag_nuri_taraf_konsey` | Nuri Konsey tarafında kaldı | P55 | P59, P61 |
-| `flag_nusret_kayit_acti` | Nusret yatak kayıtlarını açtı | P54 | Muhakeme, P58, P61 |
+| `flag_nare_gordu` | Nare’nin odası görüldü | q_uyku_istanbul | Muhakeme, P61 |
+| `flag_nuri_taraf_ahit` | Nuri Ahit tarafını seçti | P55 | Muhakeme, P57, P59, P61 |
+| `flag_nuri_taraf_konsey` | Nuri Konsey tarafında kaldı | P55 | P57, P59, P61 |
+| `flag_nusret_kayit_acti` | Nusret yatak kayıtlarını açtı | P54 | Muhakeme, P57, P58, P60, P61 |
 | `flag_oy_ankara` | K8 oyu: ankara Kefil’i Muhakeme talebine ‘evet’ dedi | P51 | P56, P57, P62, P63 |
 | `flag_oy_aydin` | K8 oyu: aydin Kefil’i Muhakeme talebine ‘evet’ dedi | P54 | P56, P57, P62, P63 |
 | `flag_oy_istanbul` | K8 oyu: istanbul Kefil’i Muhakeme talebine ‘evet’ dedi | P55 | P56, P57, P62, P63 |
@@ -4137,7 +4137,7 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_sahmaran_panzehir` | D07: muhafız şifa iksiriyle yatıştırıldı | D07, P25 | P27, P53 |
 | `flag_sahmaran_soz` | D07: mağara sırrı için söz verildi | D07, P25 | P27, P53, q_kefalet_mersin |
 | `flag_sahte_parca_hazir` | Sahte parça kalıbı hazır | q_side_sahte_parca | D11, P42 |
-| `flag_selma_tanik` | Selma Muhakeme tanığı | sq_gece_sifasi | Muhakeme |
+| `flag_selma_tanik` | Selma Muhakeme tanığı | sq_gece_sifasi | Muhakeme, P58, P60 |
 | `flag_sofra_plani` | Kefil Sofrası planı kuruldu | P47 | P56 |
 | `flag_sofra_yapildi` | Kefil Sofrası yapıldı | P56 | Muhakeme, P61 |
 | `flag_son_a` | D14: Altı Ahit | D14, P62 | P63 |
@@ -4145,11 +4145,11 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_son_c` | D14: Uyuyan Bekçi | D14, P62 | P63 |
 | `flag_son_c2` | D14: Murad’ın Fedası (C alt sonu) | P62 | P63 |
 | `flag_son_d` | D14: Üç Gün Kanunu (gizli) | D14, P62 | P63 |
-| `flag_tanik_ali` | Yörük Ali tanık | q_uyku_mersin | Muhakeme, P53 |
-| `flag_tanik_ayse` | Ayşe tanık | q_uyku_aydin | Muhakeme, P54 |
-| `flag_tanik_cemil` | Cemil tanık | q_uyku_samsun | Muhakeme |
-| `flag_tanik_kefilsiz` | Kefilsiz aile tanık | q_yanki_kefilsiz_aile | Muhakeme |
-| `flag_tanik_sedef` | Sedef’in annesi tanık | q_uyku_sivas | Muhakeme |
+| `flag_tanik_ali` | Yörük Ali tanık | q_uyku_mersin | Muhakeme, P53, P58, P60 |
+| `flag_tanik_ayse` | Ayşe tanık | q_uyku_aydin | Muhakeme, P54, P58, P60 |
+| `flag_tanik_cemil` | Cemil tanık | q_uyku_samsun | Muhakeme, P58, P60 |
+| `flag_tanik_kefilsiz` | Kefilsiz aile tanık | q_yanki_kefilsiz_aile | Muhakeme, P58, P60 |
+| `flag_tanik_sedef` | Sedef’in annesi tanık | q_uyku_sivas | Muhakeme, P58, P60 |
 | `flag_taniklar_toplandi` | Tanıklar toplandı | P58 | P60 |
 | `flag_tas_bekci_dovus` | Taş Bekçi devrildi | P43 | P44 |
 | `flag_tas_bekci_onar` | Taş Bekçi’nin kaidesi onarıldı | P43 | P44 |
@@ -4167,9 +4167,9 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_yanki_kopru` | Yankı görevi tamamlandı: kopru | q_yanki_kopru | P51 |
 | `flag_yedi_uyur_cevap` | Yedi Uyurlar anma gecesindeki M2 yalanına cevap verildi | P34 | P54 |
 | `flag_yuzuk_teslim` | Çatlak Mühür Yüzüğü teslim edildi | q_side_catlak_muhur | P63 |
-| `flag_zumrut_ortak` | D10: geçici ortaklık | D10, P39 | P40, P42, P55, P62, q_uyku_istanbul |
-| `flag_zumrut_oyala` | D10: Zümrüt oyalandı | D10, P39 | P40, P42, P55, q_uyku_istanbul |
-| `flag_zumrut_red` | D10: ortaklık reddedildi | D10, P39 | P40, P42, P55, q_uyku_istanbul |
+| `flag_zumrut_ortak` | D10: geçici ortaklık | D10, P39 | P40, P42, P55, P57, P62, q_uyku_istanbul |
+| `flag_zumrut_oyala` | D10: Zümrüt oyalandı | D10, P39 | P40, P42, P55, P57, q_uyku_istanbul |
+| `flag_zumrut_red` | D10: ortaklık reddedildi | D10, P39 | P40, P42, P55, P57, q_uyku_istanbul |
 
 <a id="s9"></a>
 ## 9. Yan görev ağı (42 görev, 8 tip)
@@ -7380,10 +7380,10 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `parts/S00 … S21` (25 dosya) | 416203 | kitabın düzyazı parçaları ({{VAL}}/{{GEN}} yer tutuculu) — düzenlemek için |
 | `data/alti_kapi.json` | 2688 | Altı Kapı: Parça, kilit, Kefil, Konsey yüzü, Perde |
 | `data/arketip_simulasyonu.json` | 3480 | Oyuncu arketipi benzetimi: oy/ağırlık/son erişimi |
-| `data/bayrak_sozlugu.json` | 26537 | 146 bayrak: anlam, set eden, okuyan |
+| `data/bayrak_sozlugu.json` | 26797 | 146 bayrak: anlam, set eden, okuyan |
 | `data/canon_secenekler.json` | 2708 | 9 kanon seçeneğinin kitap karşılığı ve ödülü (N-8) |
-| `data/dialogues_ana.json` | 694064 | — |
-| `data/dialogues_ana_compat.json` | 703199 | — |
+| `data/dialogues_ana.json` | 814446 | — |
+| `data/dialogues_ana_compat.json` | 830422 | — |
 | `data/dialogues_vs.json` | 33134 | Dikey dilim diyalogları (kitap biçimi) |
 | `data/dialogues_vs_compat.json` | 33498 | Dikey dilim diyalogları (kanon yükleyici uyumlu biçim) |
 | `data/dlc_kancalari.json` | 1523 | 5 devam kancası (DLC) |
@@ -7403,11 +7403,11 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `data/miths.json` | 773 | 3 mit (masal) künyesi |
 | `data/muhakeme_taniklari.json` | 3517 | Büyük Muhakeme tanıkları ve ağırlık katmanları |
 | `data/npcs_additions.json` | 8784 | 15 yeni NPC (kanon NPC kaydı biçimi) |
-| `data/perde_catalog.json` | 91601 | 63 Perde: bölge, düğüm, kişiler, kapı, ödül, karar/ipucu/tohum bağları, süre bütçesi |
+| `data/perde_catalog.json` | 92725 | 63 Perde: bölge, düğüm, kişiler, kapı, ödül, karar/ipucu/tohum bağları, süre bütçesi |
 | `data/quests_vs.json` | 1133 | Dikey dilim yan görev tanımı |
 | `data/sonlar.json` | 2710 | A/B/C/C2/D sonları, güçlü/zayıf biçim koşulları |
 | `data/tempo_cizelgesi.json` | 5842 | Perde başı süre, persona günleri, beceri kapıları |
-| `data/tr_dialogue_ana.json` | 444771 | — |
+| `data/tr_dialogue_ana.json` | 509780 | — |
 | `data/tr_dialogue_vs.json` | 17434 | Dikey dilim Türkçe metinleri (anahtar → metin) |
 | `data/tr_story.json` | 63290 | Ana hat Türkçe metin anahtarları (Perde, karar, Kısım, NPC, eşya, tarif) |
 | `data/yan_gorevler.json` | 21797 | 42 yan görev: tip, veren, bölge, ana hat bağı, ödül |
@@ -7442,6 +7442,7 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `calc/sd_dlg_k6.py` | 81710 | — |
 | `calc/sd_dlg_k7.py` | 66862 | — |
 | `calc/sd_dlg_k8.py` | 124762 | — |
+| `calc/sd_dlg_k9.py` | 122559 | — |
 | `calc/sd_dlg_lib.py` | 1873 | — |
 | `calc/sd_gen_extra.py` | 14923 | Altı Kapı, kanon adım, bayrak grubu, Kısım künyesi vb. MD parçaları |
 | `calc/sd_lib.py` | 2022 | ortak sabitler (özellikler, tür adları) |
@@ -7449,7 +7450,7 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `calc/sd_misc.py` | 44740 | kararlar, ifşalar, mektuplar, sonlar, bayrak açıklamaları, DLC, benzetim verisi |
 | `calc/sd_perde_1.py` | 23859 | Perde verisi P01–P21 |
 | `calc/sd_perde_2.py` | 26292 | Perde verisi P22–P42 |
-| `calc/sd_perde_3.py` | 26462 | Perde verisi P43–P63 |
+| `calc/sd_perde_3.py` | 26914 | Perde verisi P43–P63 |
 | `calc/sd_side.py` | 18250 | 42 yan görev verisi |
 | `calc/verify_book.py` | 14367 | birleşik kitabı denetler (B01–B15) |
 | `calc/verify_ids.py` | 3008 | metindeki kimlikleri veriyle eşler |
@@ -7488,8 +7489,8 @@ Hepsi **yalnız Python 3 standart kütüphanesi** kullanır (üçüncü taraf pa
 | `arketip_simulasyonu.json` | liste | 7 | `id`, `name`, `oy`, `oy_list`, `hizir`, `W`, `tier`, `traits`, `ends`, `chosen`, `flag_count` |
 | `bayrak_sozlugu.json` | liste | 146 | `id`, `desc`, `setBy`, `readBy` |
 | `canon_secenekler.json` | liste | 9 | `decisionNo`, `decision`, `bookOption`, `flag`, `opt`, `akce`, `stars`, `item`, `combat`, `craftPct`, `marketPct`, `traitGain` |
-| `dialogues_ana.json` | liste | 53 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
-| `dialogues_ana_compat.json` | liste | 53 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
+| `dialogues_ana.json` | liste | 60 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
+| `dialogues_ana_compat.json` | liste | 60 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dialogues_vs.json` | liste | 5 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dialogues_vs_compat.json` | liste | 5 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dlc_kancalari.json` | liste | 5 | `id`, `name`, `hook`, `tie`, `w` |
@@ -7513,7 +7514,7 @@ Hepsi **yalnız Python 3 standart kütüphanesi** kullanır (üçüncü taraf pa
 | `quests_vs.json` | liste | 1 | `id`, `titleKey`, `type`, `prerequisites`, `stages` |
 | `sonlar.json` | liste | 5 | `id`, `name`, `trait`, `canon`, `idea`, `strong`, `weak`, `sleepers`, `cost` |
 | `tempo_cizelgesi.json` | nesne | 4 | `totalSimHours`, `personas`, `schedule`, `skillGates` |
-| `tr_dialogue_ana.json` | sözlük (metin) | 3730 | <anahtar>: <metin> |
+| `tr_dialogue_ana.json` | sözlük (metin) | 4321 | <anahtar>: <metin> |
 | `tr_dialogue_vs.json` | sözlük (metin) | 178 | <anahtar>: <metin> |
 | `tr_story.json` | sözlük (metin) | 557 | <anahtar>: <metin> |
 | `yan_gorevler.json` | liste | 42 | `id`, `tip`, `title`, `giver`, `region`, `avail`, `main`, `sum`, `req`, `reward`, `sets`, `reads`, `legacy`, `note` |
