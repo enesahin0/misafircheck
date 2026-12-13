@@ -188,18 +188,18 @@ FLAG_DOC = {
 # Diğer bayrakları OKUYAN kayıtlar: flag → [Perde no | "yan:id" | "son" | "muhakeme"]  (Perde 'reads' ve karar/yan görev 'reads' ayrıca sayılır)
 EXTRA_READS = {
  "flag_konsey_dikkat_1": [24, 36], "flag_anahtar_hazir": [5], "flag_kurt_borek": [14], "flag_kurt_dovus": [14], "flag_kurt_koku": [14], "flag_defter_sandik_yolu": [27],
- "flag_konsey_bilinen": [36, 57], "flag_f1_okundu": [29], "flag_f2_sahte_anladi": [42, 50], "flag_kapi_yolu": [43, 56], "flag_mezat_altin": [59], "flag_mezat_harita": [59],
+ "flag_konsey_bilinen": [36, 57], "flag_f1_okundu": [29], "flag_f2_sahte_anladi": [42], "flag_kapi_yolu": [43, 56], "flag_mezat_altin": [59], "flag_mezat_harita": [59],
  "flag_mezat_nuri": [42, 59], "flag_rehine_kisi_defne": [44, 48, 57], "flag_rehine_kisi_hagop": [44, 48, 57], "flag_rehine_kisi_eleni": [44, 48, 57], "flag_rehine_kisi_zeynep": [44, 48, 57],
  "flag_rehine_kisi_matteo": [44, 48, 57], "flag_tas_bekci_onar": [44], "flag_tas_bekci_dovus": [44], "flag_ahit_metni_okundu": [47, 62], "flag_goreme_koylu_saklar": [49], "flag_goreme_tunel_kacis": [49],
  "flag_pusula_onarildi": [50], "flag_nuri_taraf_ahit": [59, 61], "flag_nuri_taraf_konsey": [59, 61], "flag_muhakeme_acildi": [58, 60], "flag_iddia_okundu": [61], "flag_muhakeme_tamam": [62],
- "flag_qk_sivas": [50], "flag_qk_ankara": [51], "flag_qk_samsun": [52], "flag_qk_mersin": [53], "flag_qk_aydin": [54], "flag_qk_istanbul": [55], "flag_ahi_sinav_gecti": [51],
- "flag_yanki_kopru": [51], "flag_yanki_anlasma": [51], "flag_yanki_kilic": [51], "flag_yanki_galata_ahi": [60], "flag_yanki_galata_venedik": [60], "flag_yanki_galata_baris": [60],
- "flag_ustalik_demir": [63], "flag_ustalik_dokuma": [63], "flag_ustalik_ahsap": [63], "flag_ustalik_baharat": [47, 63], "flag_ustalik_cam": [63], "flag_ustalik_motif": [55, 63],
+ 
+ "flag_yanki_galata_ahi": [60], "flag_yanki_galata_venedik": [60], "flag_yanki_galata_baris": [60],
+ "flag_ustalik_demir": [63], "flag_ustalik_dokuma": [63], "flag_ustalik_ahsap": [63], "flag_ustalik_baharat": [47, 63], "flag_ustalik_cam": [63], "flag_ustalik_motif": [63],
  "flag_gonul_defne": [63], "flag_gonul_matteo": [63], "flag_gonul_eleni": [63], "flag_gonul_zeynep": [63], "flag_gonul_kerem": [63], "flag_gonul_mehmet": [63],
  "flag_sahte_parca_hazir": [42], "flag_yuzuk_teslim": [63], "flag_selma_tanik": ["muhakeme"], "flag_dugun_yapildi": ["muhakeme", 63], "flag_tanik_sedef": ["muhakeme"], "flag_tanik_cemil": ["muhakeme"],
  "flag_tanik_ali": ["muhakeme"], "flag_tanik_ayse": ["muhakeme"], "flag_nare_gordu": ["muhakeme"], "flag_tanik_kefilsiz": ["muhakeme"], "flag_delil_bekir": ["muhakeme"],
  "flag_matteo_kefil_hayir": [42, 57], "flag_m2_dinledi": [61], "flag_son_a": [63], "flag_son_b": [63], "flag_son_c": [63], "flag_son_c2": [63], "flag_son_d": [63], "flag_kerem_ceza": [61], "flag_murad_ceza": [61],
- "flag_kefilsiz_siginak": [51, 58], "flag_kadirga_baris": [52], "flag_kadirga_dovus": [52],
+ "flag_kefilsiz_siginak": [51, 58],
 }
 
 # ------------------------------------------------------------------ Mektuplar

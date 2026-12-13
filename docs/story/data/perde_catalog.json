@@ -3101,7 +3101,9 @@
         "flag_kefalet_sivas",
         "flag_ruhsat_hagop_kefil",
         "flag_ruhsat_ode",
-        "flag_ruhsat_direnis"
+        "flag_ruhsat_direnis",
+        "flag_qk_sivas",
+        "flag_f2_sahte_anladi"
       ]
     },
     "decisionId": null,
@@ -3112,7 +3114,9 @@
       "flag_kefalet_sivas",
       "flag_ruhsat_hagop_kefil",
       "flag_ruhsat_ode",
-      "flag_ruhsat_direnis"
+      "flag_ruhsat_direnis",
+      "flag_qk_sivas",
+      "flag_f2_sahte_anladi"
     ],
     "clues": [],
     "plants": [],
@@ -3173,7 +3177,12 @@
         "flag_gecit_kilic",
         "flag_kefilsiz_siginak",
         "flag_kefilsiz_kefil",
-        "flag_kefilsiz_ihbar"
+        "flag_kefilsiz_ihbar",
+        "flag_qk_ankara",
+        "flag_ahi_sinav_gecti",
+        "flag_yanki_kopru",
+        "flag_yanki_anlasma",
+        "flag_yanki_kilic"
       ]
     },
     "decisionId": null,
@@ -3188,7 +3197,12 @@
       "flag_gecit_kilic",
       "flag_kefilsiz_siginak",
       "flag_kefilsiz_kefil",
-      "flag_kefilsiz_ihbar"
+      "flag_kefilsiz_ihbar",
+      "flag_qk_ankara",
+      "flag_ahi_sinav_gecti",
+      "flag_yanki_kopru",
+      "flag_yanki_anlasma",
+      "flag_yanki_kilic"
     ],
     "clues": [],
     "plants": [],
@@ -3247,6 +3261,7 @@
       ],
       "reads": [
         "flag_kefalet_samsun",
+        "flag_qk_samsun",
         "flag_bekir_defter_yak",
         "flag_bekir_defter_sat",
         "flag_bekir_defter_ahi",
@@ -3260,6 +3275,7 @@
     ],
     "readsFlags": [
       "flag_kefalet_samsun",
+      "flag_qk_samsun",
       "flag_bekir_defter_yak",
       "flag_bekir_defter_sat",
       "flag_bekir_defter_ahi",
@@ -3326,10 +3342,12 @@
       ],
       "reads": [
         "flag_kefalet_mersin",
+        "flag_qk_mersin",
         "flag_sahmaran_oldur",
         "flag_sahmaran_panzehir",
         "flag_sahmaran_soz",
-        "flag_defter_kopya"
+        "flag_defter_kopya",
+        "flag_tanik_ali"
       ]
     },
     "decisionId": null,
@@ -3338,10 +3356,12 @@
     ],
     "readsFlags": [
       "flag_kefalet_mersin",
+      "flag_qk_mersin",
       "flag_sahmaran_oldur",
       "flag_sahmaran_panzehir",
       "flag_sahmaran_soz",
-      "flag_defter_kopya"
+      "flag_defter_kopya",
+      "flag_tanik_ali"
     ],
     "clues": [],
     "plants": [],
@@ -3397,6 +3417,8 @@
       ],
       "reads": [
         "flag_kefalet_aydin",
+        "flag_qk_aydin",
+        "flag_tanik_ayse",
         "flag_kogus_goruldu",
         "flag_yedi_uyur_cevap",
         "flag_matteo_itiraf"
@@ -3409,6 +3431,8 @@
     ],
     "readsFlags": [
       "flag_kefalet_aydin",
+      "flag_qk_aydin",
+      "flag_tanik_ayse",
       "flag_kogus_goruldu",
       "flag_yedi_uyur_cevap",
       "flag_matteo_itiraf"
@@ -3469,6 +3493,9 @@
       ],
       "reads": [
         "flag_kefalet_istanbul",
+        "flag_qk_istanbul",
+        "flag_ustalik_motif",
+        "flag_mezat_nuri",
         "flag_matteo_kefil_evet",
         "flag_matteo_kefil_emine",
         "flag_alkarisi_muhurlendi",
@@ -3486,6 +3513,9 @@
     ],
     "readsFlags": [
       "flag_kefalet_istanbul",
+      "flag_qk_istanbul",
+      "flag_ustalik_motif",
+      "flag_mezat_nuri",
       "flag_matteo_kefil_evet",
       "flag_matteo_kefil_emine",
       "flag_alkarisi_muhurlendi",
@@ -3576,7 +3606,10 @@
         "flag_sofra_plani",
         "flag_murad_affet",
         "flag_murad_sart",
-        "flag_murad_ceza"
+        "flag_murad_ceza",
+        "flag_hizir_1",
+        "flag_hizir_2",
+        "flag_hizir_3"
       ]
     },
     "decisionId": null,
@@ -3594,7 +3627,10 @@
       "flag_sofra_plani",
       "flag_murad_affet",
       "flag_murad_sart",
-      "flag_murad_ceza"
+      "flag_murad_ceza",
+      "flag_hizir_1",
+      "flag_hizir_2",
+      "flag_hizir_3"
     ],
     "clues": [],
     "plants": [],

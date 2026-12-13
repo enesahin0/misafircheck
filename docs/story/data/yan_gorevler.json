@@ -174,14 +174,15 @@
       27,
       53
     ],
-    "sum": "Belkıs’ın sınavı: Rüstem’in casusu mağarayı sorduğunda ‘bilmiyorum’ (yalan) yerine ‘söyleyemem’ (sır) de.",
+    "sum": "Belkıs’ın sınavı: Rüstem’in casusu mağarayı sorduğunda ‘bilmiyorum’ (yalan) yerine ‘söyleyemem’ (sır) de. Muhafızı öldürdüysen ek koşul: kefilsiz bir aileye bir gece kapını aç.",
     "req": "Belkıs ilişki ≥45",
     "reward": "Belkıs oyu güvencesi",
     "sets": [
       "flag_qk_mersin"
     ],
     "reads": [
-      "flag_sahmaran_soz"
+      "flag_sahmaran_soz",
+      "flag_sahmaran_oldur"
     ]
   },
   {
@@ -276,7 +277,7 @@
       53,
       58
     ],
-    "sum": "Ali’nin kardeşi Kaya yaylada uyuyor; çadırı hâlâ kurulu. Üç gün kanunuyla ağırlanır, sonra Kaya’nın ‘kefili olduğu’ ahdi öğrenirsin.",
+    "sum": "Ali’nin oğlu yaylada uyuyor; çadırı hâlâ kurulu. Üç gün kanunuyla ağırlanırsın; dördüncü gün Ali, oğlunun kâğıda avucunu bastığı geceyi anlatır.",
     "req": "üç gün misafirlik (3 simüle gün)",
     "reward": "Muhakeme tanığı: Ali",
     "sets": [

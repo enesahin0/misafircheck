@@ -3377,11 +3377,11 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Hagop: ‘Bir han tek başına ahit olmaz; ama bir han başlatır.’
 - **Kapı (mekanik):** item_sivas_boregi ×20 (tüketilir)
 - **Bayrak (set):** `flag_oy_sivas`
-- **Bayrak (okur):** `flag_kefalet_sivas`, `flag_ruhsat_hagop_kefil`, `flag_ruhsat_ode`, `flag_ruhsat_direnis`
+- **Bayrak (okur):** `flag_kefalet_sivas`, `flag_ruhsat_hagop_kefil`, `flag_ruhsat_ode`, `flag_ruhsat_direnis`, `flag_qk_sivas`, `flag_f2_sahte_anladi`
 - **Meyve:** `fs_kapi_tasi`, `fs_ilk_soz`, `fs_uc_gun`
 - **Yan görev bağı:** `q_kefalet_sivas`, `sq_kervan_tekeri`
 - **Ödül:** 100 akçe
-- **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık
+- **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık / Yiğitlik
 
 #### P51 · Ahi Terazisi
 - **Yer:** İç Anadolu · `node_ankara`
@@ -3397,7 +3397,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Süleyman: ‘Eline, beline, diline sahip ol. Şimdi bir de kapına.’
 - **Kapı (mekanik):** item_demir_kulce ×6 (tüketilir)
 - **Bayrak (set):** `flag_oy_ankara`, `flag_ahi_icazeti`
-- **Bayrak (okur):** `flag_kefalet_ankara`, `flag_gecit_kopru`, `flag_gecit_anlasma`, `flag_gecit_kilic`, `flag_kefilsiz_siginak`, `flag_kefilsiz_kefil`, `flag_kefilsiz_ihbar`
+- **Bayrak (okur):** `flag_kefalet_ankara`, `flag_gecit_kopru`, `flag_gecit_anlasma`, `flag_gecit_kilic`, `flag_kefilsiz_siginak`, `flag_kefilsiz_kefil`, `flag_kefilsiz_ihbar`, `flag_qk_ankara`, `flag_ahi_sinav_gecti`, `flag_yanki_kopru`, `flag_yanki_anlasma`, `flag_yanki_kilic`
 - **Meyve:** `fs_ahi_kefalet`, `fs_kefilsiz_ilan`, `fs_pence_izi`
 - **Yan görev bağı:** `q_kefalet_ankara`, `q_yanki_kopru`, `q_yanki_anlasma`, `q_yanki_kilic`, `q_yanki_kefilsiz_aile`
 - **Ödül:** 110 akçe
@@ -3417,11 +3417,11 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Temel: ‘Gecenin fenerini yakalım, uşağum; kadırga bu kez bizi bulsun.’
 - **Kapı (mekanik):** item_cam_odunu ×20 (tüketilir)
 - **Bayrak (set):** `flag_oy_samsun`
-- **Bayrak (okur):** `flag_kefalet_samsun`, `flag_bekir_defter_yak`, `flag_bekir_defter_sat`, `flag_bekir_defter_ahi`, `flag_kadirga_baris`, `flag_kadirga_dovus`
+- **Bayrak (okur):** `flag_kefalet_samsun`, `flag_qk_samsun`, `flag_bekir_defter_yak`, `flag_bekir_defter_sat`, `flag_bekir_defter_ahi`, `flag_kadirga_baris`, `flag_kadirga_dovus`
 - **Meyve:** `fs_bekir_defteri`, `fs_bekir_borc`
 - **Yan görev bağı:** `q_kefalet_samsun`, `q_yanki_bekir_defter`, `q_uyku_samsun`
 - **Ödül:** 110 akçe
-- **Ton seçenekleri:** Merhamet / Yiğitlik / Kurnazlık
+- **Ton seçenekleri:** Merhamet / Yiğitlik / Kurnazlık / Hikmet
 
 #### P53 · Sırrın Sofrası
 - **Yer:** Akdeniz · `node_gulek_hani`
@@ -3437,11 +3437,11 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Belkıs: ‘Mağara sözünü unutmaz; ama paylaşılan söz unutulmaz.’
 - **Kapı (mekanik):** item_dag_kekigi ×30 (tüketilir); item_ay_cicegi ×5 (tüketilir)
 - **Bayrak (set):** `flag_oy_mersin`
-- **Bayrak (okur):** `flag_kefalet_mersin`, `flag_sahmaran_oldur`, `flag_sahmaran_panzehir`, `flag_sahmaran_soz`, `flag_defter_kopya`
+- **Bayrak (okur):** `flag_kefalet_mersin`, `flag_qk_mersin`, `flag_sahmaran_oldur`, `flag_sahmaran_panzehir`, `flag_sahmaran_soz`, `flag_defter_kopya`, `flag_tanik_ali`
 - **Meyve:** `fs_belkis_sir`, `fs_ali_misafir`, `fs_rustem_sigorta`
 - **Yan görev bağı:** `q_kefalet_mersin`, `q_uyku_mersin`
 - **Ödül:** 110 akçe
-- **Ton seçenekleri:** Hikmet / Merhamet
+- **Ton seçenekleri:** Hikmet / Merhamet / Yiğitlik / Kurnazlık
 
 #### P54 · Vaktin Feneri
 - **Yer:** Ege · `node_aydin`
@@ -3457,11 +3457,11 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Nusret: ‘Hastalarımız huzurda diye düşünmek kolaydı.’
 - **Kapı (mekanik):** item_tunc_kulce ×6 (tüketilir)
 - **Bayrak (set):** `flag_oy_aydin`, `flag_nusret_kayit_acti`
-- **Bayrak (okur):** `flag_kefalet_aydin`, `flag_kogus_goruldu`, `flag_yedi_uyur_cevap`, `flag_matteo_itiraf`
+- **Bayrak (okur):** `flag_kefalet_aydin`, `flag_qk_aydin`, `flag_tanik_ayse`, `flag_kogus_goruldu`, `flag_yedi_uyur_cevap`, `flag_matteo_itiraf`
 - **Meyve:** `fs_vakit`, `fs_nusret_vicdan`, `fs_hasan_uyku`, `fs_kostas`, `fs_uyanis_riski`
 - **Yan görev bağı:** `q_kefalet_aydin`, `q_uyku_aydin`
 - **Ödül:** 110 akçe
-- **Ton seçenekleri:** Merhamet / Hikmet / Yiğitlik
+- **Ton seçenekleri:** Merhamet / Hikmet / Yiğitlik / Kurnazlık
 
 #### P55 · Kefalet Bedesteni
 - **Yer:** Marmara · `node_istanbul`
@@ -3477,11 +3477,11 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Emine: ‘Kefalet ödünç alınmış ağırlıktır; bu kez ödünç vereni biliyorum.’
 - **Kapı (mekanik):** item_buyuk_heybe ×6 (tüketilir)
 - **Bayrak (set):** `flag_oy_istanbul`, `flag_nuri_taraf_ahit`, `flag_nuri_taraf_konsey`
-- **Bayrak (okur):** `flag_kefalet_istanbul`, `flag_matteo_kefil_evet`, `flag_matteo_kefil_emine`, `flag_alkarisi_muhurlendi`, `flag_alkarisi_dovus`, `flag_zumrut_red`, `flag_zumrut_oyala`, `flag_zumrut_ortak`
+- **Bayrak (okur):** `flag_kefalet_istanbul`, `flag_qk_istanbul`, `flag_ustalik_motif`, `flag_mezat_nuri`, `flag_matteo_kefil_evet`, `flag_matteo_kefil_emine`, `flag_alkarisi_muhurlendi`, `flag_alkarisi_dovus`, `flag_zumrut_red`, `flag_zumrut_oyala`, `flag_zumrut_ortak`
 - **Meyve:** `fs_nuri_iki_yuz`, `fs_matteo_kefil_ak_damga`, `fs_alkarisi_isim`
 - **Yan görev bağı:** `q_kefalet_istanbul`, `q_uyku_istanbul`, `q_ustalik_motif`
 - **Ödül:** 110 akçe
-- **Ton seçenekleri:** Merhamet / Kurnazlık / Hikmet
+- **Ton seçenekleri:** Merhamet / Kurnazlık / Hikmet / Yiğitlik
 
 #### P56 · Kefil Sofrası
 - **Yer:** Sivas · `node_sultan_hani`
@@ -3497,12 +3497,12 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 **Kanca:** Mektup #9: ‘Artık bu kapıdan ben değil, sen geçeceksin.’
 - **Kapı (mekanik):** item_sivas_boregi ×60 (tüketilir); item_ay_serbeti ×30 (tüketilir); item_pot_sifa ×20 (tüketilir)
 - **Bayrak (set):** `flag_hizir_4`, `flag_sofra_yapildi`
-- **Bayrak (okur):** `flag_oy_sivas`, `flag_oy_ankara`, `flag_oy_samsun`, `flag_oy_mersin`, `flag_oy_aydin`, `flag_oy_istanbul`, `flag_sofra_plani`, `flag_murad_affet`, `flag_murad_sart`, `flag_murad_ceza`
+- **Bayrak (okur):** `flag_oy_sivas`, `flag_oy_ankara`, `flag_oy_samsun`, `flag_oy_mersin`, `flag_oy_aydin`, `flag_oy_istanbul`, `flag_sofra_plani`, `flag_murad_affet`, `flag_murad_sart`, `flag_murad_ceza`, `flag_hizir_1`, `flag_hizir_2`, `flag_hizir_3`
 - **Meyve:** `fs_hizir_han`, `fs_hizir_yayla`, `fs_hizir_efes`, `fs_murad_corba`, `fs_sofra_butcesi`, `fs_uyanis_riski`, `fs_ilk_soz`, `fs_tas_bekci`
 - **Ödül:** 200 akçe
 - **Mektup:** L9
 - **Not:** Hızır izi
-- **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık
+- **Ton seçenekleri:** Merhamet / Hikmet / Kurnazlık / Yiğitlik
 
 ---
 
@@ -3751,7 +3751,7 @@ Her Kısım **tek bir dramatik soru** sorar ve bir sonrakine bir *cevap + yeni s
 | D06 | P21 | Hacı Bekir’in defteri | Yak | `flag_bekir_defter_yak` | P24, P52, P60, q_yanki_bekir_defter |
 |  |  |  | Rüstem’e sat | `flag_bekir_defter_sat` | Muhakeme, P24, P52, P60, q_yanki_bekir_defter |
 |  |  |  | Ahi mahkemesine ver | `flag_bekir_defter_ahi` | Muhakeme, P24, P52, P58, P60, q_kefalet_samsun, q_yanki_bekir_defter |
-| D07 | P25 | Şahmaran Muhafızı | Kılıçla geç | `flag_sahmaran_oldur` | P27, P53 |
+| D07 | P25 | Şahmaran Muhafızı | Kılıçla geç | `flag_sahmaran_oldur` | P27, P53, q_kefalet_mersin |
 |  |  |  | 1 şifa iksiri sun (barışçıl) [P enemies.json] | `flag_sahmaran_panzehir` | P27, P53 |
 |  |  |  | Sır sözü ver | `flag_sahmaran_soz` | P27, P53, q_kefalet_mersin |
 | D08 | P37 | Matteo’nun kefili | Kefil ol | `flag_matteo_kefil_evet` | D11, Muhakeme, P38, P39, P42, P55, P59, q_gonul_matteo, q_kefalet_istanbul |
@@ -4060,9 +4060,9 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_gonul_zeynep` | Gönül kolu açıldı/tamamlandı: zeynep | q_gonul_zeynep | P63 |
 | `flag_goreme_koylu_saklar` | Göreme köylüsü misafirlik sığınağı verdi | P48 | P49 |
 | `flag_goreme_tunel_kacis` | Aksaray tüneliyle kaçıldı | P48 | P49 |
-| `flag_hizir_1` | Hızır izi 1 (misafirperver seçenek) | P01 | P62, P63 |
-| `flag_hizir_2` | Hızır izi 2 | P17 | P62, P63 |
-| `flag_hizir_3` | Hızır izi 3 | P34 | P62, P63 |
+| `flag_hizir_1` | Hızır izi 1 (misafirperver seçenek) | P01 | P56, P62, P63 |
+| `flag_hizir_2` | Hızır izi 2 | P17 | P56, P62, P63 |
+| `flag_hizir_3` | Hızır izi 3 | P34 | P56, P62, P63 |
 | `flag_hizir_4` | Hızır izi 4 | P56 | P62, P63 |
 | `flag_iddia_okundu` | Muhakeme I tamam | P60 | P61 |
 | `flag_kadirga_baris` | Hayalet Kadırga barışla geçildi | P19 | P20, P52 |
@@ -4099,7 +4099,7 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_matteo_kefil_hayir` | D08: Matteo’ya kefil olunmadı | D08, P37 | P42, P57 |
 | `flag_mezat_altin` | Pusula gövdesi altınla alındı | P40 | P59 |
 | `flag_mezat_harita` | Pusula gövdesi harita takasıyla alındı | P40 | P59 |
-| `flag_mezat_nuri` | Pusula gövdesi Nuri’nin ağıyla alındı | P40 | P42, P59 |
+| `flag_mezat_nuri` | Pusula gövdesi Nuri’nin ağıyla alındı | P40 | P42, P55, P59 |
 | `flag_muhakeme_acildi` | Büyük Muhakeme toplandı | P57 | P58, P60 |
 | `flag_muhakeme_tamam` | Muhakeme II tamam | P61 | P62 |
 | `flag_murad_affet` | D12: Murad affedildi | D12, P44 | Muhakeme, P56, P61, P62 |
@@ -4133,7 +4133,7 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_ruhsat_direnis` | Ruhsat reddedildi | D02, P02 | P08, P50 |
 | `flag_ruhsat_hagop_kefil` | Hagop ruhsatın kefili oldu (ak damga) | D02, P02 | P08, P50, P58, P60, q_kefalet_sivas |
 | `flag_ruhsat_ode` | Han ruhsat harcı ödendi | D02, P02 | P08, P50 |
-| `flag_sahmaran_oldur` | D07: muhafız öldürüldü | D07, P25 | P27, P53 |
+| `flag_sahmaran_oldur` | D07: muhafız öldürüldü | D07, P25 | P27, P53, q_kefalet_mersin |
 | `flag_sahmaran_panzehir` | D07: muhafız şifa iksiriyle yatıştırıldı | D07, P25 | P27, P53 |
 | `flag_sahmaran_soz` | D07: mağara sırrı için söz verildi | D07, P25 | P27, P53, q_kefalet_mersin |
 | `flag_sahte_parca_hazir` | Sahte parça kalıbı hazır | q_side_sahte_parca | D11, P42 |
@@ -4145,8 +4145,8 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `flag_son_c` | D14: Uyuyan Bekçi | D14, P62 | P63 |
 | `flag_son_c2` | D14: Murad’ın Fedası (C alt sonu) | P62 | P63 |
 | `flag_son_d` | D14: Üç Gün Kanunu (gizli) | D14, P62 | P63 |
-| `flag_tanik_ali` | Yörük Ali tanık | q_uyku_mersin | Muhakeme |
-| `flag_tanik_ayse` | Ayşe tanık | q_uyku_aydin | Muhakeme |
+| `flag_tanik_ali` | Yörük Ali tanık | q_uyku_mersin | Muhakeme, P53 |
+| `flag_tanik_ayse` | Ayşe tanık | q_uyku_aydin | Muhakeme, P54 |
 | `flag_tanik_cemil` | Cemil tanık | q_uyku_samsun | Muhakeme |
 | `flag_tanik_kefilsiz` | Kefilsiz aile tanık | q_yanki_kefilsiz_aile | Muhakeme |
 | `flag_tanik_sedef` | Sedef’in annesi tanık | q_uyku_sivas | Muhakeme |
@@ -4263,12 +4263,12 @@ Bayraklar dünyanın *hafızasıdır*. Adlandırma: `flag_<alan>_<ad>` (yalnız 
 | `q_kefalet_sivas` | A | Hagop’un Eski Borcu | Hancı Hagop | Sivas | P07 | P07, P50 | Hagop Kara Kış’ta hanı açık tutmak için Konsey’den borç aldı; faizi ‘kefalet’tir. Borcu kapatırsan oy kesinleşir. | Hagop oyu güvencesi · +ak damga yükü yok |
 | `q_kefalet_ankara` | A | Üç Soru, Üç Düğüm | Ahi Baba Süleyman | İç Anadolu | P08 | P08, P51 | Ahi Baba’nın sınavı: elin (zanaat), belin (rüşvet reddi), dilin (dürüst yanıt). Geçersen Ahi icazeti yolu açılır. | Ahi sınavı bayrağı |
 | `q_kefalet_samsun` | A | Fenersiz Gece | Reis Temel | Karadeniz | P15 | P18, P52 | Temel borç kayığına bağlı teknesini kurtarmak ister; hamsi ticaretiyle borcu erit ya da Ahi mahkemesine başvur. | Temel oyu güvencesi |
-| `q_kefalet_mersin` | A | Yılanın Sözü | Belkıs | Akdeniz | P24 | P24, P27, P53 | Belkıs’ın sınavı: Rüstem’in casusu mağarayı sorduğunda ‘bilmiyorum’ (yalan) yerine ‘söyleyemem’ (sır) de. | Belkıs oyu güvencesi |
+| `q_kefalet_mersin` | A | Yılanın Sözü | Belkıs | Akdeniz | P24 | P24, P27, P53 | Belkıs’ın sınavı: Rüstem’in casusu mağarayı sorduğunda ‘bilmiyorum’ (yalan) yerine ‘söyleyemem’ (sır) de. Muhafızı öldürdüysen ek koşul: kefilsiz bir aileye bir gece kapını aç. | Belkıs oyu güvencesi |
 | `q_kefalet_aydin` | A | Fener Yağı | Kaptan Eleni | Ege | P29 | P33, P54 | Kıyı Feneri’ni 3 simüle gün boyunca yanık tut (yağ, fitil, nöbet): vakit vermek böyle başlar. | Eleni oyu güvencesi |
 | `q_kefalet_istanbul` | A | Çözgü ve Atkı | İpekçi Emine | Marmara | P36 | P38, P55 | Emine’nin çıraklık sınavı: kendi hikâyeni anlatan bir motif dokumak (tailoring ≥20). | Emine oyu güvencesi · motif |
 | `q_uyku_sivas` | B | Sedef’in Annesi | Şifacı Defne | Sivas | P06 | P06, P32, P58 | Sivas Şifaiyesi’nde Sedef uyuyor; annesi her gün kapının önünde bekler. Mektup oku, şerbet taşı; avucundaki ak damgayı Defne açıklar. | Muhakeme tanığı: Sedef’in annesi |
 | `q_uyku_samsun` | B | Cemil’in Feneri | Reis Temel | Karadeniz | P18 | P18, P32, P58 | Balıkçı İsmail uyuyor; oğlu Cemil babasının fenerini yakmaya devam ediyor. Yağ ve fitil götür; Bekir sözleşmesini oku. | Muhakeme tanığı: Cemil |
-| `q_uyku_mersin` | B | Kaya Kardeşin Yaylası | Yörük Ali | Akdeniz | P23 | P23, P53, P58 | Ali’nin kardeşi Kaya yaylada uyuyor; çadırı hâlâ kurulu. Üç gün kanunuyla ağırlanır, sonra Kaya’nın ‘kefili olduğu’ ahdi öğrenirsin. | Muhakeme tanığı: Ali |
+| `q_uyku_mersin` | B | Kaya Kardeşin Yaylası | Yörük Ali | Akdeniz | P23 | P23, P53, P58 | Ali’nin oğlu yaylada uyuyor; çadırı hâlâ kurulu. Üç gün kanunuyla ağırlanırsın; dördüncü gün Ali, oğlunun kâğıda avucunu bastığı geceyi anlatır. | Muhakeme tanığı: Ali |
 | `q_uyku_aydin` | B | Hasan’ın Yatağı | Zeytinci Ayşe | Ege | P31 | P31, P32, P54, P63 | Ayşe kocası Hasan’ın başucunda incir reçeli bırakır; ‘hastalık’ sözü yıkılınca öfkesini sana mı Nusret’e mi yönelteceğini seçersin. | Muhakeme tanığı: Ayşe |
 | `q_uyku_istanbul` | B | Nare’nin Odası | Zümrüt Hatun | Marmara | P39 | P39, P46, P61 | Zümrüt seni Mühürhane’nin alt katındaki Nare’nin odasına götürür; ya da gizlice girersin. Nare’nin avucundaki ak damga hiç sönmemiştir. | Nare’nin eli (P61 sahnesi güçlenir) |
 | `q_yanki_kopru` | C | Köprünün Çocukları | Boz Ömer | İç Anadolu | P15 | P14, P51, P59 | D01 köprü yolu: köylüler köprüyü her bahar yeniler; Boz Ömer’in adamlarından biri köprü bekçisi olur. | Ahi ilişkisi · Merhamet |
@@ -4454,12 +4454,12 @@ Seçilen sonun **kanon bonusu her zaman verilir** (A/B/C kodda zaten `permanent_
 | Arketip | Oy | Hızır | Muhakeme W | Karar | Yiğ/Hik/Mer/Kur | A | B | C | C2 | D | Seçilen |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Merhametli Usta | 6 | 4 | 26 | Konsey ilkeden mahkûm | Y18/H26/M220/K10 | Güçlü | Kırılgan | Zayıf | Açık | Açık | A |
-| Kurnaz Tüccar | 2 | 1 | 6 | Konsey direnir | Y10/H58/M10/K175 | Kırılgan | Güçlü | Zayıf | Kapalı | Kilitli | B |
-| Yiğit Muhafız | 2 | 1 | 3 | Konsey direnir | Y169/H42/M16/K18 | Kırılgan | Kırılgan | Güçlü | Kapalı | Kilitli | C |
-| Hikmet Âlimi | 5 | 3 | 22 | Konsey ilkeden mahkûm | Y35/H162/M63/K10 | Güçlü | Kırılgan | Güçlü | Kapalı | Kilitli | C |
+| Kurnaz Tüccar | 2 | 1 | 6 | Konsey direnir | Y10/H58/M10/K177 | Kırılgan | Güçlü | Zayıf | Kapalı | Kilitli | B |
+| Yiğit Muhafız | 2 | 1 | 3 | Konsey direnir | Y173/H42/M16/K18 | Kırılgan | Kırılgan | Güçlü | Kapalı | Kilitli | C |
+| Hikmet Âlimi | 5 | 3 | 22 | Konsey ilkeden mahkûm | Y35/H163/M63/K10 | Güçlü | Kırılgan | Güçlü | Kapalı | Kilitli | C |
 | Hızır’ın Misafiri (kusursuz yol) | 6 | 4 | 26 | Konsey ilkeden mahkûm | Y18/H79/M169/K10 | Güçlü | Kırılgan | Güçlü | Açık | Açık | D |
-| Acele Eden (yan görevsiz) | 0 | 0 | 0 | Konsey direnir | Y128/H22/M16/K69 | Kırılgan | Güçlü | Güçlü | Kapalı | Kilitli | B |
-| Yalnız Kurt (yoldaşları reddeder) | 0 | 0 | 0 | Konsey direnir | Y127/H30/M10/K75 | Kırılgan | Güçlü | Güçlü | Kapalı | Kilitli | C |
+| Acele Eden (yan görevsiz) | 0 | 0 | 0 | Konsey direnir | Y132/H22/M16/K69 | Kırılgan | Güçlü | Güçlü | Kapalı | Kilitli | B |
+| Yalnız Kurt (yoldaşları reddeder) | 0 | 0 | 0 | Konsey direnir | Y131/H30/M10/K75 | Kırılgan | Güçlü | Güçlü | Kapalı | Kilitli | C |
 
 > **Okuma.** *Merhametli Usta* ve *Hızır’ın Misafiri* D’yi açabilir; *Acele Eden* (yan görevsiz) ve *Yalnız Kurt* (yoldaşları reddeder) **kilitli** kalır: hikâye, yardım edilmeden kazanılan zaferi *kötülemez* ama “Üç Gün”ü onlara **açmaz** — bu, temanın mekanik karşılığıdır.
 >
@@ -5576,7 +5576,7 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 | V27 | Yan görev bölgesi, görevin açıldığı Perde’ye dek açılmış | OK | [] |
 | V28 | Perde’lerin ‘yan görev bağı’ kimlikleri yan görev listesinde var | OK | [] |
 | V29 | Her yan görev en az bir Perde’den bağlanıyor (Sıcak görevler hariç) | OK | [] |
-| V30 | Dört özellik de Perde tonlarında dengeli (her biri ≥ %30) | OK | {'merhamet': 61, 'kurnazlik': 49, 'hikmet': 59, 'yigitlik': 49} |
+| V30 | Dört özellik de Perde tonlarında dengeli (her biri ≥ %30) | OK | {'merhamet': 61, 'kurnazlik': 51, 'hikmet': 60, 'yigitlik': 53} |
 | V31 | Hızır izi: dört Perde (P1, P17, P34, P56) ve flag_hizir_1..4 | OK | [1, 17, 34, 56] |
 | V32 | P24’e dek oyuncuya görünen metin ve NPC etiketlerinde ‘Konsey’ adı geçmez | OK | [] |
 | V33 | Her mektubun taşıyıcısı (carrier) mektubun geldiği Perde’de sahnededir | OK | [] |
@@ -7380,10 +7380,10 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `parts/S00 … S21` (25 dosya) | 416203 | kitabın düzyazı parçaları ({{VAL}}/{{GEN}} yer tutuculu) — düzenlemek için |
 | `data/alti_kapi.json` | 2688 | Altı Kapı: Parça, kilit, Kefil, Konsey yüzü, Perde |
 | `data/arketip_simulasyonu.json` | 3480 | Oyuncu arketipi benzetimi: oy/ağırlık/son erişimi |
-| `data/bayrak_sozlugu.json` | 26433 | 146 bayrak: anlam, set eden, okuyan |
+| `data/bayrak_sozlugu.json` | 26537 | 146 bayrak: anlam, set eden, okuyan |
 | `data/canon_secenekler.json` | 2708 | 9 kanon seçeneğinin kitap karşılığı ve ödülü (N-8) |
-| `data/dialogues_ana.json` | 548219 | — |
-| `data/dialogues_ana_compat.json` | 553209 | — |
+| `data/dialogues_ana.json` | 694064 | — |
+| `data/dialogues_ana_compat.json` | 703199 | — |
 | `data/dialogues_vs.json` | 33134 | Dikey dilim diyalogları (kitap biçimi) |
 | `data/dialogues_vs_compat.json` | 33498 | Dikey dilim diyalogları (kanon yükleyici uyumlu biçim) |
 | `data/dlc_kancalari.json` | 1523 | 5 devam kancası (DLC) |
@@ -7403,14 +7403,14 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `data/miths.json` | 773 | 3 mit (masal) künyesi |
 | `data/muhakeme_taniklari.json` | 3517 | Büyük Muhakeme tanıkları ve ağırlık katmanları |
 | `data/npcs_additions.json` | 8784 | 15 yeni NPC (kanon NPC kaydı biçimi) |
-| `data/perde_catalog.json` | 90661 | 63 Perde: bölge, düğüm, kişiler, kapı, ödül, karar/ipucu/tohum bağları, süre bütçesi |
+| `data/perde_catalog.json` | 91601 | 63 Perde: bölge, düğüm, kişiler, kapı, ödül, karar/ipucu/tohum bağları, süre bütçesi |
 | `data/quests_vs.json` | 1133 | Dikey dilim yan görev tanımı |
 | `data/sonlar.json` | 2710 | A/B/C/C2/D sonları, güçlü/zayıf biçim koşulları |
 | `data/tempo_cizelgesi.json` | 5842 | Perde başı süre, persona günleri, beceri kapıları |
-| `data/tr_dialogue_ana.json` | 350684 | — |
+| `data/tr_dialogue_ana.json` | 444771 | — |
 | `data/tr_dialogue_vs.json` | 17434 | Dikey dilim Türkçe metinleri (anahtar → metin) |
 | `data/tr_story.json` | 63290 | Ana hat Türkçe metin anahtarları (Perde, karar, Kısım, NPC, eşya, tarif) |
-| `data/yan_gorevler.json` | 21673 | 42 yan görev: tip, veren, bölge, ana hat bağı, ödül |
+| `data/yan_gorevler.json` | 21797 | 42 yan görev: tip, veren, bölge, ana hat bağı, ödül |
 | `data/canon/dart_item_ids.json` | 659 | Dart kodundaki eşya kimlikleri (anlık görüntü) [P] |
 | `data/canon/enemies.json` | 4050 | kanon düşmanlar [P] |
 | `data/canon/initial_nodes.json` | 71 | başlangıçta açık düğümler [P] |
@@ -7441,15 +7441,16 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `calc/sd_dlg_k5.py` | 82312 | — |
 | `calc/sd_dlg_k6.py` | 81710 | — |
 | `calc/sd_dlg_k7.py` | 66862 | — |
+| `calc/sd_dlg_k8.py` | 124762 | — |
 | `calc/sd_dlg_lib.py` | 1873 | — |
 | `calc/sd_gen_extra.py` | 14923 | Altı Kapı, kanon adım, bayrak grubu, Kısım künyesi vb. MD parçaları |
 | `calc/sd_lib.py` | 2022 | ortak sabitler (özellikler, tür adları) |
 | `calc/sd_links.py` | 1708 | Markdown bağlantı çıkarıcı (parantez dengeli) |
-| `calc/sd_misc.py` | 45057 | kararlar, ifşalar, mektuplar, sonlar, bayrak açıklamaları, DLC, benzetim verisi |
+| `calc/sd_misc.py` | 44740 | kararlar, ifşalar, mektuplar, sonlar, bayrak açıklamaları, DLC, benzetim verisi |
 | `calc/sd_perde_1.py` | 23859 | Perde verisi P01–P21 |
 | `calc/sd_perde_2.py` | 26292 | Perde verisi P22–P42 |
-| `calc/sd_perde_3.py` | 26024 | Perde verisi P43–P63 |
-| `calc/sd_side.py` | 18132 | 42 yan görev verisi |
+| `calc/sd_perde_3.py` | 26462 | Perde verisi P43–P63 |
+| `calc/sd_side.py` | 18250 | 42 yan görev verisi |
 | `calc/verify_book.py` | 14367 | birleşik kitabı denetler (B01–B15) |
 | `calc/verify_ids.py` | 3008 | metindeki kimlikleri veriyle eşler |
 
@@ -7487,8 +7488,8 @@ Hepsi **yalnız Python 3 standart kütüphanesi** kullanır (üçüncü taraf pa
 | `arketip_simulasyonu.json` | liste | 7 | `id`, `name`, `oy`, `oy_list`, `hizir`, `W`, `tier`, `traits`, `ends`, `chosen`, `flag_count` |
 | `bayrak_sozlugu.json` | liste | 146 | `id`, `desc`, `setBy`, `readBy` |
 | `canon_secenekler.json` | liste | 9 | `decisionNo`, `decision`, `bookOption`, `flag`, `opt`, `akce`, `stars`, `item`, `combat`, `craftPct`, `marketPct`, `traitGain` |
-| `dialogues_ana.json` | liste | 46 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
-| `dialogues_ana_compat.json` | liste | 46 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
+| `dialogues_ana.json` | liste | 53 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
+| `dialogues_ana_compat.json` | liste | 53 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dialogues_vs.json` | liste | 5 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dialogues_vs_compat.json` | liste | 5 | `id`, `npcId`, `perdeId`, `nodeId`, `startNode`, `nodes` |
 | `dlc_kancalari.json` | liste | 5 | `id`, `name`, `hook`, `tie`, `w` |
@@ -7512,7 +7513,7 @@ Hepsi **yalnız Python 3 standart kütüphanesi** kullanır (üçüncü taraf pa
 | `quests_vs.json` | liste | 1 | `id`, `titleKey`, `type`, `prerequisites`, `stages` |
 | `sonlar.json` | liste | 5 | `id`, `name`, `trait`, `canon`, `idea`, `strong`, `weak`, `sleepers`, `cost` |
 | `tempo_cizelgesi.json` | nesne | 4 | `totalSimHours`, `personas`, `schedule`, `skillGates` |
-| `tr_dialogue_ana.json` | sözlük (metin) | 2944 | <anahtar>: <metin> |
+| `tr_dialogue_ana.json` | sözlük (metin) | 3730 | <anahtar>: <metin> |
 | `tr_dialogue_vs.json` | sözlük (metin) | 178 | <anahtar>: <metin> |
 | `tr_story.json` | sözlük (metin) | 557 | <anahtar>: <metin> |
 | `yan_gorevler.json` | liste | 42 | `id`, `tip`, `title`, `giver`, `region`, `avail`, `main`, `sum`, `req`, `reward`, `sets`, `reads`, `legacy`, `note` |
