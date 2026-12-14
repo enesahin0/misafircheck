@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Ana hikâye diyalogları için ortak yazım yardımcıları (sd_dlg_k1.py … sd_dlg_k9.py bunu içe aktarır).
-DSL, dikey dilimdekiyle aynıdır (sd_dialogue.py); burada yalnız ‘ana’ grubuna kayıt ve doğrusal parça kısayolu vardır."""
+"""Ana hikâye diyalogları için ortak yazım yardımcıları (sd_dlg_k1.py … sd_dlg_k9.py ve yan görevler sd_dlg_q*.py bunu içe aktarır).
+DSL, dikey dilimdekiyle aynıdır (sd_dialogue.py); burada yalnız ‘ana’ grubuna kayıt ve doğrusal parça kısayolu vardır.
+Yan görev dosyaları ek olarak görev tanımı kurucularını kullanır: quest / stage / branch / r_talk / r_all / r_wait."""
 import sd_dialogue as _G
 from sd_dialogue import (N, C, rel, flag, clue, advq, trait, give, take, gold, unlock, startq, pendq, cue, done, toast,  # noqa: F401
-                         c_origin, c_item, c_flag, c_noflag, c_gold, c_skill, c_trait, c_rel, c_clue, bekle)
+                         c_origin, c_item, c_flag, c_noflag, c_gold, c_skill, c_trait, c_rel, c_clue, bekle,
+                         quest, stage, branch, r_talk, r_all, r_wait)
 
 NAR = "narrator"
 

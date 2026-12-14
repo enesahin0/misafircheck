@@ -38,7 +38,7 @@ SIDE = [
  # ---------------- Tip A — Kefalet
  dict(id="q_kefalet_sivas", tip="A", title="Hagop’un Eski Borcu", giver="npc_hanci_hagop", region="sivas", avail=7, main=[7, 50],
       sum="Hagop Kara Kış’ta hanı açık tutmak için Konsey’den borç aldı; faizi ‘kefalet’tir. Borcu kapatırsan oy kesinleşir.",
-      req="Kefil ilişki ≥45 · 300 akçe ya da 60 Sivas böreği", reward="Hagop oyu güvencesi · +ak damga yükü yok", sets=["flag_qk_sivas"], reads=["flag_ruhsat_hagop_kefil"]),
+      req="Kefil ilişki ≥45 · 300 akçe ya da 9 Sivas böreği (değer eşdeğeri)", reward="Hagop oyu güvencesi · +ak damga yükü yok", sets=["flag_qk_sivas"], reads=["flag_ruhsat_hagop_kefil"]),
  dict(id="q_kefalet_ankara", tip="A", title="Üç Soru, Üç Düğüm", giver="npc_ankara_ahi", region="ic_anadolu", avail=8, main=[8, 51],
       sum="Ahi Baba’nın sınavı: elin (zanaat), belin (rüşvet reddi), dilin (dürüst yanıt). Geçersen Ahi icazeti yolu açılır.",
       req="Ankara kefili ilişki ≥45 · ahilik ≥15", reward="Ahi sınavı bayrağı", sets=["flag_qk_ankara", "flag_ahi_sinav_gecti"], reads=[]),
@@ -91,7 +91,7 @@ SIDE = [
       req="flag_galata_baris", reward="Dengeli bonus hatırası", sets=["flag_yanki_galata_baris"], reads=["flag_galata_baris"]),
  dict(id="q_yanki_kefilsiz_aile", tip="C", title="Sığınan Aile", giver="npc_ankara_ahi", region="ic_anadolu", avail=11, main=[10, 51, 58],
       sum="D04 sonucu: sığındırdığın ailenin çocuğu Ahi çırağı olur (ya da ihbar edilen aile Muhakeme’de tanık gelir).",
-      req="flag_kefilsiz_siginak / ihbar / isci", reward="Muhakeme tanığı ya da çırak", sets=["flag_tanik_kefilsiz"], reads=["flag_kefilsiz_siginak", "flag_kefilsiz_ihbar", "flag_kefilsiz_kefil"]),
+      req="flag_kefilsiz_siginak / ihbar / kefil", reward="Muhakeme tanığı ya da çırak", sets=["flag_tanik_kefilsiz"], reads=["flag_kefilsiz_siginak", "flag_kefilsiz_ihbar", "flag_kefilsiz_kefil"]),
  dict(id="q_yanki_bekir_defter", tip="C", title="Defterin Külü", giver="npc_karadeniz_temel", region="karadeniz", avail=22, main=[21, 52, 60],
       sum="D06 sonucu: defter yakıldıysa borçlular nefes alır ama kanıt kalmaz; satıldıysa Rüstem’e geçer; Ahi’ye verildiyse Muhakeme delili.",
       req="D06 bayrakları", reward="Delil ya da özgürlük", sets=["flag_delil_bekir"], reads=["flag_bekir_defter_yak", "flag_bekir_defter_sat", "flag_bekir_defter_ahi"]),

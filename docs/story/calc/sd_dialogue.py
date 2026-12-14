@@ -55,6 +55,46 @@ def c_rel(npc, n): return {"minRelationship": {npc: n}}                         
 def bekle(): return {"type": "cue", "id": "perde_bekliyor"}                                       # [Ö] kapı koşulu eksik: diyalog Perde’yi bitirmeden kapanır
 
 
+# ---- yan görev tanımı (yalnız ‘ana’ grup: build_dialogue.py ana → quests_ana.json). Başlık, veren, bölge ve Perde bağı
+# yan görev kartından (sd_side.py) gelir; burada yalnız aşama yapısı ve bağlı diyaloglar yazılır. q_uyku_sivas (vs) elle yazılıdır.
+QD = {}
+
+
+def quest(qid, short, node, stages, pre=None, cast=()):
+    """node: verenin harita düğümü; pre: ek öncüller {'minRelationship': {npc: n}, 'minSkill': {beceri: n}, 'requiresFlags': [bayrak]}
+    (storyPerde kartın ‘avail’ alanından üretilir); cast: bu görevin diyaloglarında konuşabilecek NPC’ler (anlatıcı hariç)."""
+    assert qid not in QD, qid
+    QD[qid] = dict(id=qid, short=short, node=node, stages=list(stages), pre=dict(pre or {}), cast=list(cast))
+    return QD[qid]
+
+
+def stage(sid, obj, req=None, branches=None, flags=(), rep=None, traits=None, items=(), gold=0):
+    """Aşama: ya tek `req` (isteğe bağlı flags/rep/traits/items/gold = aşama tamamlanınca) ya da `branches` (any_of).
+    Aşama kimliği `st_<sıra>_<ad>`; son aşamadan sonraki sanal aşama `st_<n+1>_done`dır (advance_quest ile varılır)."""
+    assert (req is None) != (branches is None), ("stage: ya req ya branches", sid)
+    return dict(id=sid, obj=obj, req=req, branches=list(branches or []), flags=list(flags), rep=dict(rep or {}), traits=dict(traits or {}), items=list(items), gold=gold)
+
+
+def branch(bid, label, req, flags=(), rep=None, traits=None, items=(), gold=0):
+    return dict(id=bid, label=label, req=req, flags=list(flags), rep=dict(rep or {}), traits=dict(traits or {}), items=list(items), gold=gold)
+
+
+# gereksinim kurucuları (VERI-SEMALARI §7 türleri + kitabın dört eki; hepsi [Ö] biçim önerisi)
+def r_talk(npc, dlg): return {"type": "talk_npc", "npcId": npc, "dialogueId": dlg}
+def r_wait(days): return {"type": "wait_days", "days": days}                                       # [Ö] n simüle gün (yalnız q_kefalet_aydin, q_uyku_mersin)
+
+
+def r_all(npc, dlg, items=(), gold=0):
+    """Eşya ve/veya akçe teslimi + diyalog: items = [(eşya, adet), …]."""
+    r = {"type": "all_of"}
+    if items:
+        r["items"] = [dict(itemId=i, qty=n) for i, n in items]
+    if gold:
+        r["gold"] = gold
+    r["talk"] = dict(npcId=npc, dialogueId=dlg)
+    return r
+
+
 # =====================================================================================================
 # PERDE 1 — Pusulanın Döndüğü Gece
 # =====================================================================================================
