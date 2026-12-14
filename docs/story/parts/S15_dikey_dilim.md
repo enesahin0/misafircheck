@@ -1,7 +1,9 @@
 <a id="s15"></a>
 ## 15. Dikey dilim — P1–P3 ve bir yan görev, tam diyalogla
 
-> **Bu bölüm kitabın “çalışan örneğidir.”** Altmış üç Perde’nin hepsini diyalog olarak yazmak aylar sürer; ama *bir dilimi uçtan uca, tüm dallarıyla* yazmak kitabın vaadini sınar: Perde kartı → sahne → diyalog düğümü → veri → doğrulayıcı. Dilim **kitabın geri kalanının kalitesini garanti etmez**; yalnız **biçimi ve yöntemi** kanıtlar.
+> **Bu bölüm kitabın “çalışan örneğidir.”** Altmış üç Perde’nin hepsini diyalog olarak yazmak büyük bir iştir; *bir dilimi uçtan uca, tüm dallarıyla* yazmak ise kitabın vaadini önce küçük bir yerde sınar: Perde kartı → sahne → diyalog düğümü → veri → doğrulayıcı. Dilim **kitabın geri kalanının kalitesini garanti etmez**; yalnız **biçimi ve yöntemi** kanıtlar.
+
+> **Güncelleme.** Dilim yazıldıktan sonra P04–P63’ün tamamı da aynı DSL ve aynı kalıplarla **taslak olarak** yazıldı (`dialogues_ana.json`; okunabilir döküm: `diyaloglar/`): {{VAL:ana_dlgs}} diyalog, {{VAL:ana_nodes}} düğüm, ≈ {{VAL:ana_words}} sözcük (tüm dallar dahil); `build_dialogue.py … ana` {{VAL:checks_ana}} denetimle {{VAL:fail_ana}} hata, {{VAL:warn_ana}} uyarı verir. Bu bölümün anlattığı **dilim** hâlâ P1–P3 + bir yan görevin iki diyaloğudur (D01–D{{VAL:checks_dialogue}} onun içindir). Ana diyaloglar **hiçbir insan tarafından okunmadı, hiçbiri oynanmadı**; yukarıdaki “kalite garanti edilmez” cümlesi onlar için de geçerlidir.
 
 ### 15.1 Dilim neye yarar?
 
@@ -49,7 +51,7 @@ Aynı verinin ham JSON’u — köken varyantı ve efektlerle birlikte açılı�
 
 ### 15.6 Dilimden çıkan yazım kalıpları (şablon olarak kullanın)
 
-Aşağıdaki sekiz kalıp *dilimde gerçekten kullanılmıştır*; kalan 60 Perde’yi yazarken aynı kalıpları tekrar kullanmak hem maliyeti hem tutarsızlığı düşürür.
+Aşağıdaki sekiz kalıp *dilimde gerçekten kullanılmıştır*; kalan 60 Perde’yi yazarken (ve yazılmış taslağı elden geçirirken) aynı kalıpları kullanmak hem maliyeti hem tutarsızlığı düşürür.
 
 | # | Kalıp | Dilimde nerede | Neden işe yarar |
 |---|---|---|---|

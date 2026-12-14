@@ -197,9 +197,15 @@ except Exception as e:  # noqa: BLE001
     rec("B10", "Damla uzunluğu iddiası", False, "hesaplanamadı: %s" % e)
 
 # ---------------------------------------------------------------- B11
-STALE = ["35–53", "yalnız dört ekleme (M-07)", "Mevcut görev modeli (VERI-SEMALARI", "kodda var)"]
+STALE = ["35–53", "yalnız dört ekleme (M-07)", "Mevcut görev modeli (VERI-SEMALARI", "kodda var)",
+         # P04–P63 yazıldıktan sonra yanlış kalan cümleler
+         "3 ana Perde + 2 yan görev", "P1–P3 + 2 yan görev", "P04–P63 diyalogları yazılmamı", "P4–P63 diyalogları (60 Perde)"]
 st = [s for s in STALE if s in text]
-rec("B11", "Eskimiş/yanlış kalmış ifadeler yok", not st, "bulunan=%s" % st)
+# bu sayılar kitapta doğrudur ama {{VAL:…}} ile verilir; düzyazı parçasına elle yazılırsa veri değişince eskir → parçalarda aranır
+STALE_PARTS = ["126 düğüm", "1760 sözcük", "1.760 sözcük"]
+raw_parts = "\n".join(open(f_, encoding="utf-8").read() for f_ in sorted(glob.glob(os.path.join(PARTS, "S*.md"))))
+stp = [s for s in STALE_PARTS if s in raw_parts]
+rec("B11", "Eskimiş/yanlış kalmış ifadeler yok; sayılar düzyazıya elle yazılmamış", not st and not stp, "bulunan=%s elle_yazılmış_sayı=%s" % (st, stp))
 
 # ---------------------------------------------------------------- B12
 cards = re.findall(r"^#### P(\d\d) · ", text, re.M)
@@ -220,7 +226,7 @@ EXT_OK = {"quests.json", "dialogues.json", "world_events.json", "manifest.json",
 # kullanıcının projesindeki gerçek dosyalar (Drive kopyasında doğrulandı): uygulama girişi, diyalog çubuğu bileşeni, ana hikâye tasarım belgesi
 EXT_OK |= {"main.dart", "dialogue_bar_overlay.dart", "ana_hikaye_tasarimi.md"}
 # betikler çalıştırılınca out/ altında OLUŞAN dosyalar (pakette gönderilmez; §21.2) ve planlı/yazılmamış veri
-BUILD_OUT = {"report.json", "report.md", "char_report.json", "char_report.md", "char_stats.json", "dilim_report.json", "extra_stats.json", "book_stats.json", "book_report.json", "lint_loc_report.txt"}
+BUILD_OUT = {"report.json", "report.md", "char_report.json", "char_report.md", "char_stats.json", "dilim_report.json", "ana_report.json", "extra_stats.json", "book_stats.json", "book_report.json", "lint_loc_report.txt"}
 PLANNED = {"damlalar.json"}
 EXT_OK |= BUILD_OUT | PLANNED
 bad_files = set()

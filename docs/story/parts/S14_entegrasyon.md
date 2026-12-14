@@ -41,7 +41,7 @@
 | Dilim | Kapsam | Kabul ölçütü |
 |---|---|---|
 | **0** | WP-1 yamaları | 16 kanon adım **baştan sona** tamamlanabilir (E-01 kapalı); eski testler geçer |
-| **1** | WP-2 + WP-4 (asgari) + WP-7: P1–P3 dikey dilim (§15) | İlk ≈ 12 dakika oynanır; 126 düğüm, {{VAL:dlg_choices}} seçenek, tüm bayraklar yazılır/okunur |
+| **1** | WP-2 + WP-4 (asgari) + WP-7: P1–P3 dikey dilim (§15) | İlk ≈ 12 dakika oynanır; {{VAL:dlg_nodes}} düğüm, {{VAL:dlg_choices}} seçenek, tüm bayraklar yazılır/okunur |
 | **2** | Kısım 1 (P1–P7) + 5 yan görev bağı + Defter (asgari) | K1 bitirilir; göç testi (§14.8) geçer |
 | **3** | Kısım 2 … 9, sırayla (yazım hattı §17.10) | Her Kısım sonunda `build_story.py`, `build_char.py` ve oyun-içi “sıfırdan bitir” yeşil |
 | **4** | P57–P63 (Muhakeme, sonlar, epilog) + denge/QA | Dört son erişilebilir; W = 0 ile P62 açık; offline testleri (§14.9) |
@@ -182,7 +182,7 @@ Dört ek şunlardır:
 4. Düğümde `choices` ve `route` yoksa **otomatik** ilerler (`common.continue`).
 5. `style: "letter"` taşıyan düğüm **belge çerçevesiyle** gösterilir (dilimde Murad’ın mektupları böyledir).
 
-**Uyumluluk.** `dialogues_vs_compat.json`, `route`’u “Devam” seçeneklerine açarak yalnız `choices` + `conditions` bilen bir çalışma zamanında da yürütülebilir kılar; `dialogues_vs.json` ise `route`’lu orijinal biçimdir. İkisi *aynı* diyalogları (126 düğüm) taşır.
+**Uyumluluk.** `dialogues_vs_compat.json`, `route`’u “Devam” seçeneklerine açarak yalnız `choices` + `conditions` bilen bir çalışma zamanında da yürütülebilir kılar; `dialogues_vs.json` ise `route`’lu orijinal biçimdir. İkisi *aynı* diyalogları ({{VAL:dlg_nodes}} düğüm) taşır; `dialogues_ana.json` ve `dialogues_ana_compat.json` (P04–P63 taslağı) **aynı iki biçimdedir**.
 
 **Kip alanları** (§6.14; hepsi isteğe bağlıdır, eski veri aynen çalışır):
 
@@ -218,7 +218,8 @@ Altı **Han Köşesi** vuruşu (HK1–HK6; P14, P21, P28, P35, P42, P49) Hagop�
 | `perde_catalog.json` | **{{VAL:perde}} Perde**: bölge, düğüm, kişiler, kapı, ödül, karar, set/okuma bayrakları, ipucu/tohum/meyve | `StoryRegistry` (yeni) yükler; `StoryCatalog.livingStorySteps` yerine geçer | yeni |
 | `kader_kararlari.json` · `ifsalar.json` · `ipuclari.json` · `foreshadow_defteri.json` · `bayrak_sozlugu.json` | Karar, ifşa, ipucu, tohum, bayrak sözlükleri | Doğrulama + Defter metinleri; **çalışma zamanı yalnız bayrak ve ipucu kimliklerini kullanır** (tohum/ifşa tasarım katmanıdır) | yeni |
 | `yan_gorevler.json` · `quests_vs.json` | 42 yan görev kartı · dikey dilim görev gövdesi | Görev sistemi (M-07); gövdeler yazım aşamasında tamamlanır | yeni |
-| `dialogues_vs.json` (+ `_compat`) · `tr_dialogue_vs.json` | P1–P3 + 2 yan görev diyaloğu (126 düğüm) · 178 metin anahtarı | Diyalog çalışma zamanı (M-05) | yeni |
+| `dialogues_vs.json` (+ `_compat`) · `tr_dialogue_vs.json` | P1–P3 + bir yan görevin iki diyaloğu ({{VAL:dlg_nodes}} düğüm) · {{VAL:dlg_keys}} metin anahtarı | Diyalog çalışma zamanı (M-05) | yeni |
+| `dialogues_ana.json` (+ `_compat`) · `tr_dialogue_ana.json` | P04–P63 ana diyalogları — **taslak** ({{VAL:ana_dlgs}} diyalog, {{VAL:ana_nodes}} düğüm) · {{VAL:ana_keys}} metin anahtarı | Diyalog çalışma zamanı (M-05); içe almadan **önce bir insan okuması** önerilir | yeni |
 | `tr_story.json` | {{VAL:tr_keys_story}} metin anahtarı (Perde başlık/özet/sahne/bilgi/kanca, karar, Kısım, NPC adı, eşya adı) | `tr.json`’a **birleştirilir** (§14.7) | yeni |
 | `npcs_additions.json` | 15 yeni NPC | `npcs.json`’a eklenir (WP-1) | **yama** |
 | `eklenen_esyalar.json` · `eklenen_tarifler.json` | 13 yeni eşya · 4 yeni tarif (E-01 dahil) | `items.json`, `recipes.json`’a eklenir (WP-1) | **yama** |

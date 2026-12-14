@@ -153,6 +153,38 @@ def compute_vals():
     V["tone_kurnazlik"] = tones["kurnazlik"]
     V["tone_hikmet"] = tones["hikmet"]
     V["tone_yigitlik"] = tones["yigitlik"]
+    # ana diyaloglar (P04–P63) ve yan görev diyalogları: build_dialogue.py … ana (kimliği `dlg_q_` ile başlayan = yan görev diyaloğu)
+    ap = os.path.join(OUT, "ana_report.json")
+    if not os.path.exists(ap):
+        sys.exit("ana_report.json yok: önce build_char.py, sonra `build_dialogue.py <canon> <out> ana` çalıştırın (README, “Zinciri çalıştırmak”).")
+    ar = jl(OUT, "ana_report.json")
+    a_main = [s for s in ar["stats"] if not s["id"].startswith("dlg_q_")]
+    a_side = [s for s in ar["stats"] if s["id"].startswith("dlg_q_")]
+    v_side = [s for s in dr["stats"] if s["id"].startswith("dlg_q_")]
+    a_words = sum(s["words"] for s in a_main)
+    a_budget = sum(s["budget"] for s in a_main)
+    V["ana_dlgs"] = len(a_main)
+    V["ana_nodes"] = fnum(sum(s["nodes"] for s in a_main))
+    V["ana_choices"] = fnum(sum(s["choices"] for s in a_main))
+    V["ana_words"] = fnum(a_words)
+    V["ana_budget"] = fnum(a_budget)
+    V["ana_budget_pct"] = fnum(100.0 * a_words / a_budget, 1)
+    V["ana_read_min_avg"] = fnum(sum(s["readMin"] for s in a_main) / len(a_main), 1)
+    V["ana_keys"] = fnum(ar["textKeys"])
+    V["checks_ana"] = len(ar["checks"])
+    V["fail_ana"] = sum(1 for c in ar["checks"] if not c["ok"])
+    V["warn_ana"] = len(ar["warnings"])
+    for t_ in ("merhamet", "hikmet", "kurnazlik", "yigitlik"):
+        V["ana_tone_" + t_] = fnum(ar["toneShare"][t_], 1)
+    V["dlg_all_words"] = fnum(a_words + sum(s["words"] for s in dr["stats"]) + sum(s["words"] for s in a_side))
+    # yan görev diyalogları: kart sayısı ve yazılanlar (kimlik kalıbı `dlg_<görev kimliği>_<npc>`)
+    side_ids = [s["id"] for s in a_side + v_side]
+    new_q = [q for q in jl(DATA, "yan_gorevler.json") if not q.get("legacy")]
+    wr_q = [q for q in new_q if any(i.startswith("dlg_%s_" % q["id"]) for i in side_ids)]
+    V["side_new"] = len(new_q)
+    V["side_written"] = len(wr_q)
+    V["side_unwritten"] = len(new_q) - len(wr_q)
+    V["side_dlgs"] = len(side_ids)
     # metin anahtarları
     tr = jl(DATA, "tr_story.json")
     V["tr_keys_story"] = len(tr)
@@ -388,6 +420,9 @@ FILE_DESC = {
     "dialogues_vs_compat.json": "Dikey dilim diyalogları (kanon yükleyici uyumlu biçim)",
     "quests_vs.json": "Dikey dilim yan görev tanımı",
     "tr_dialogue_vs.json": "Dikey dilim Türkçe metinleri (anahtar → metin)",
+    "dialogues_ana.json": "Ana hikâye diyalogları P04–P63 (taslak; kitap biçimi)",
+    "dialogues_ana_compat.json": "Ana hikâye diyalogları (kanon yükleyici uyumlu biçim)",
+    "tr_dialogue_ana.json": "Ana hikâye diyaloglarının Türkçe metinleri (anahtar → metin)",
     "tr_story.json": "Ana hat Türkçe metin anahtarları (Perde, karar, Kısım, NPC, eşya, tarif)",
     "npcs_additions.json": "15 yeni NPC (kanon NPC kaydı biçimi)",
     "eklenen_esyalar.json": "13 yeni eşya (kanon yükleyici biçimi)",
@@ -418,13 +453,23 @@ SCRIPT_DESC = {
     "sd_side.py": "42 yan görev verisi",
     "sd_misc.py": "kararlar, ifşalar, mektuplar, sonlar, bayrak açıklamaları, DLC, benzetim verisi",
     "sd_dialogue.py": "diyalog yazım DSL’i ve dikey dilim diyalogları",
+    "sd_dlg_lib.py": "ana diyaloglar için DSL kaplaması (grup `ana`, `AND`, `seq`)",
+    "sd_dlg_k1.py": "ana diyaloglar K1 Zemheri (P04–P07)",
+    "sd_dlg_k2.py": "ana diyaloglar K2 Hıdırellez (P08–P14)",
+    "sd_dlg_k3.py": "ana diyaloglar K3 Yayla Göçü (P15–P21)",
+    "sd_dlg_k4.py": "ana diyaloglar K4 Bağ Bozumu (P22–P28)",
+    "sd_dlg_k5.py": "ana diyaloglar K5 Ocak Geceleri (P29–P35)",
+    "sd_dlg_k6.py": "ana diyaloglar K6 Kapalıçarşı (P36–P42)",
+    "sd_dlg_k7.py": "ana diyaloglar K7 Dönüş (P43–P49)",
+    "sd_dlg_k8.py": "ana diyaloglar K8 Altı Kefil (P50–P56)",
+    "sd_dlg_k9.py": "ana diyaloglar K9 Büyük Muhakeme (P57–P63)",
     "sd_char_a.py": "Karakter Kitabı kartları (katman A)",
     "sd_char_b.py": "Karakter Kitabı kartları (katman B, C, Hızır)",
     "sd_char_ops.py": "düetler, kanallar, sahne kartları, kipler",
     "sd_gen_extra.py": "Altı Kapı, kanon adım, bayrak grubu, Kısım künyesi vb. MD parçaları",
     "sd_links.py": "Markdown bağlantı çıkarıcı (parantez dengeli)",
     "build_story.py": "ana veri + V01–V35 denetimleri",
-    "build_dialogue.py": "dikey dilim diyalogları + D01–D13 denetimleri",
+    "build_dialogue.py": "diyaloglar: dikey dilim + D01–D13 (varsayılan); `ana` kipinde ana hikâye diyalogları + ek denetimler (D14–D31)",
     "build_char.py": "Karakter Kitabı + C01–C20 denetimleri",
     "lint_loc.py": "yerelleştirme lint’i (LOC01–LOC06)",
     "check_links.py": "dış bağlantı denetimi (ağ ister)",
@@ -441,10 +486,15 @@ def gen_dosya_agaci():
     rows.append(("`README.md`", "—", "paket özeti ve dizin yerleşimi"))
     pf = files
     rows.append(("`parts/S00 … S21` (%d dosya)" % len(pf), str(sum(os.path.getsize(f) for f in pf)), "kitabın düzyazı parçaları (\\{\\{VAL\\}\\}/\\{\\{GEN\\}\\} yer tutuculu) — düzenlemek için"))
+    dd = os.path.join(OUT, "diyaloglar")
+    if os.path.isdir(dd):
+        dfs = sorted(f for f in os.listdir(dd) if f.endswith(".md"))
+        rows.append(("`diyaloglar/K1 … K9` (%d dosya)" % len(dfs), str(sum(os.path.getsize(os.path.join(dd, f)) for f in dfs)),
+                     "ana diyalogların okunabilir dökümü (betik üretir; elle düzenlenmez)"))
     for fn in sorted(os.listdir(DATA)):
         if fn.endswith(".json"):
             rows.append(("`data/%s`" % fn, str(os.path.getsize(os.path.join(DATA, fn))), FILE_DESC.get(fn, "—")))
-    canon = os.path.join(os.path.dirname(os.path.abspath(OUT)), "data", "canon")
+    canon =os.path.join(os.path.dirname(os.path.abspath(OUT)), "data", "canon")
     if os.path.isdir(canon):
         for fn in sorted(os.listdir(canon)):
             rows.append(("`data/canon/%s`" % fn, str(os.path.getsize(os.path.join(canon, fn))), CANON_DESC.get(fn, "—") + " [P]"))

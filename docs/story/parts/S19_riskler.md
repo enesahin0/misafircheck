@@ -71,7 +71,7 @@
 
 | Kod | Risk | Etki | Önlem / durum | Bölüm |
 |---|---|---|---|---|
-| **R-METIN** | **En büyük iş kalemi:** P04–P63 diyalogları, 60 ipucu satırı, 11 mektubun JSON metni, damlalar (≈ 150–250), `reactiveGreetings` yazılmadı; 189 sahne satırı *künyedir*, metin değil | Y | Dilim şablonu (§15), atölye süreci (§17.10), Kısım Kısım yazım | §14.10.2, §17.10.2 |
+| **R-METIN** | **En büyük iş kalemi:** P04–P63 diyalogları **taslak olarak yazıldı** ama hiçbir insan okumadı (okuma ve elden geçirme işi duruyor); {{VAL:side_unwritten}} yan görev diyaloğu, 60 ipucu satırı, 11 mektubun JSON metni, damlalar (≈ 150–250) ve `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir*, metin değil | Y | Dilim şablonu (§15), atölye süreci (§17.10), Kısım Kısım okuma ve yazım | §14.10.2, §17.10.2 |
 | **R-SES** | Ses ayrımı yalnız **sözcük ayrımı lint’iyle** (C14) ölçülür; *doğallık, mizah, “gerçek ses”* test edilmedi | O | Kör ses testi (§17.1.2); üç okuma (§17.10.1) | §6.16, §17 |
 | **R-ISIM** | **P8’de 4 yeni isim** (Süleyman, Selma, Rıfat, Kerem) → isim bütçesi uyarısı (C17 danışma) | D–O | Kerem P8’de *adsız* yol arkadaşı, adı P9’da (§6.17) | §6.17 |
 | **R-GECYUZ** | **Geç yüz:** Matteo ve Eleni’nin ilk sahnesi **P29**, Zümrüt ve Karakaş’ın **P39** — oyuncu bağı geç kurulabilir | O | İzler erken (P2 paraf, P9 defter, P14 ad; §13.19); kanallar (mektup, söylenti) ve Han Köşesi; *bağ* sorusu oyun testinde | §13.19, §6.13 |
@@ -112,7 +112,7 @@ Kitabın cevaplayamadığı, kullanıcıya ya da ilk oyun/okuma testine kalan so
 | 1 | **K-1 (★)** ve **K-7 (gerçek-zaman tabanı)** | Ekonomi/IAP’i etkiler; sonra değişmesi pahalı | Ürün sahibi |
 | 2 | **K-6 (göç armağanları)** | WP-2’yi (6–9 gün) belirler; eski kayıtlı oyuncu varsa kritik | Mühendis + ürün sahibi |
 | 3 | **R-2 / R-4 (romantizm kapsamı, `flag_gonul_*`)** | Motor değişikliği ve NPC yaylarını etkiler | Ürün sahibi + yazar |
-| 4 | **K-2 (bekçi sözü)** | P44 ve P61 yazılmadan önce kesinleşmeli | Yazar |
+| 4 | **K-2 (bekçi sözü)** | P44 ve P61 taslağı **bekçi sözü cümlesini içermiyor** (Murad’ın yıpranma betimi de yok); karar verilince bu iki diyalog ve §13.6 buna göre düzeltilmeli | Yazar |
 | 5 | **K-3 / K-4 (kadro ayrıntıları, gizli son D)** | Portre/sanat işini ve P62’yi belirler | Ürün sahibi + sanatçı |
 | 6 | **Kültürel okuma planı** (§19.3) | Metinler yazılmadan *kart aşamasında* ilk okuma yapılırsa en ucuzu | Yayıncı |
 | 7 | **K-5 (yedinci değer)** | Yalnız DLC’yi etkiler | DLC yazarı |

@@ -2,7 +2,7 @@
 
 > **Hikâye kitabı + entegrasyon paketi (v1.0)** · Hazırlanma tarihi: 10 Aralık 2026 · Temel alınan paket: `IDLE_ANATOLIA_DRIVE_PAKETI` (sürüm `0.2.0-alpha`, GDD v2.2) · Önceki çalışma: `docs/IDLE_ANATOLIA_ARASTIRMA_RAPORU.md` (bu kitapta **“Araştırma Raporu”** diye anılır)
 >
-> **Bu dosyayla birlikte gelenler:** `docs/story/data/` (oyuna alınabilir JSON paketi: 63 Perde kataloğu, kararlar, bayrak/ipucu/tohum sözlükleri, yan görevler, sonlar, mektuplar, dikey dilim diyalogları, Türkçe metin anahtarları) · `docs/story/data/canon/` (doğrulama için kullanılan kanon anlık görüntüsü) · `docs/story/calc/` (bu kitaptaki bütün sayıları ve kimlikleri üreten/denetleyen betikler) · `docs/story/README.md`.
+> **Bu dosyayla birlikte gelenler:** `docs/story/data/` (oyuna alınabilir JSON paketi: 63 Perde kataloğu, kararlar, bayrak/ipucu/tohum sözlükleri, yan görevler, sonlar, mektuplar, dikey dilim ve ana hikâye diyalogları, Türkçe metin anahtarları) · `docs/story/diyaloglar/` (ana diyalogların okunabilir dökümü) · `docs/story/tanitim/` (tek sayfa PDF ve karakter kartları) · `docs/story/data/canon/` (doğrulama için kullanılan kanon anlık görüntüsü) · `docs/story/calc/` (bu kitaptaki bütün sayıları ve kimlikleri üreten/denetleyen betikler) · `docs/story/README.md`.
 >
 > **Bu belge ne için?** Oyunun ana hikâyesini **baştan sona** — dünya, mantık, kadro, 63 sahnelik iskelet, kararlar, yan görevler, sonlar, tempo — kurmak ve bunu başka bir projeye (oyunu geliştirdiğiniz kod tabanına) **doğrudan alabileceğiniz** biçimde vermek için. Bu oturumda oyuna **kod yazılmadı**; paket okundu, hikâye tasarlandı, tasarım **betiklerle** tutarlılık için denetlendi ve web'de araştırıldı.
 
@@ -115,15 +115,18 @@
 | `docs/story/data/kader_kararlari.json`, `ifsalar.json`, `ipuclari.json`, `foreshadow_defteri.json`, `bayrak_sozlugu.json` | karar, ifşa, ipucu, tohum, bayrak sözlükleri |
 | `docs/story/data/yan_gorevler.json`, `iliski_yaylari.json`, `sonlar.json`, `muhakeme_taniklari.json`, `mektuplar.json`, `miths.json` | yan görev ağı, ilişki yayları, sonlar, duruşma, mektup, masal |
 | `docs/story/data/dialogues_vs.json` (+ `dialogues_vs_compat.json`), `quests_vs.json`, `tr_dialogue_vs.json`, `tr_story.json` | dikey dilim diyalogları (VERI-SEMALARI uyumlu), görev, metin anahtarları |
+| `docs/story/data/dialogues_ana.json` (+ `dialogues_ana_compat.json`), `tr_dialogue_ana.json` | ana hikâye diyalogları P04–P63 — **taslak** (60 diyalog, 3399 düğüm, 4321 metin anahtarı); aynı biçim |
+| `docs/story/diyaloglar/K1_… … K9_….md` | ana diyalogların **okunabilir dökümü** (Kısım başına bir dosya; betik üretir, elle düzenlenmez) |
+| `docs/story/tanitim/` | hikâyeyi bilmeyen birine: tek sayfa PDF, karakter kartları (PDF + Markdown) ve bunları üreten kaynaklar (`tanitim/README.md`) |
 | `docs/story/data/karakter_kitabi.json` | **Karakter Kitabı**: 32 kart, 21 düet, 66 kanal, 66 sahne kartı, 7 diyalog kipi (yazım hattı verisi; oyuna girmez) |
 | `docs/story/data/canon_secenekler.json`, `migration_states.json` | 9 kanon seçeneğinin kitap karşılığı ve ödülü (N-8); 17 kanon indeksinin göç sonucu (§14.8) |
 | `docs/story/data/npcs_additions.json`, `eklenen_esyalar.json`, `eklenen_tarifler.json`, `migration_map.json`, `tempo_cizelgesi.json`, `arketip_simulasyonu.json`, `dlc_kancalari.json`, `alti_kapi.json`, `kisim_catalog.json` | kadro eklemeleri, yeni eşya/tarif, st_* göçü, tempo, simülasyon, DLC, kapı/kısım |
-| `docs/story/calc/` | `build_story.py` (35 denetim), `build_dialogue.py` (13 denetim), `build_char.py` (20 denetim), `verify_ids.py`, `assemble_story.py`, `verify_book.py` (+ kendi sınaması `mut_book.py`); veri kaynakları `sd_*.py` |
+| `docs/story/calc/` | `build_story.py` (35 denetim), `build_dialogue.py` (13 denetim; `ana` kipinde 26 denetim), `build_char.py` (20 denetim), `verify_ids.py`, `assemble_story.py`, `verify_book.py` (+ kendi sınaması `mut_book.py`); veri kaynakları `sd_*.py` (ana diyaloglar: `sd_dlg_k1.py … sd_dlg_k9.py`) |
 
 ### 0.5 Bu kitabın dürüst sınırları (kısa)
 
 1. Uygulama **derlenmedi / çalıştırılmadı**; hiçbir şey **oynanmadı**. Motor davranışı kod okumayla çıkarıldı **[P]**. Ayrıntı: §20.
-2. 63 Perde’nin **hepsinin diyaloğu yazılmadı**; **3 ana Perde + 2 yan görev** (≈ 1760 sözcük, tüm dallar dahil) tam diyalog olarak yazıldı ve doğrulandı (§15); dört kilit sahne ve dokuz mektup *örnek metin* olarak verildi (§16). Kalanı için Perde kartı + yazım rehberi vardır (§7, §17).
+2. 63 Perde’nin **hepsinin diyaloğu taslak olarak yazıldı**: P01–P03 dikey dilim (126 düğüm, ≈ 1760 sözcük) ve P04–P63 (60 diyalog, 3399 düğüm, ≈ 53.243 sözcük; tüm dallar dahil). Hepsi yalnız **betik denetimlerinden** geçti (ana diyaloglarda 26 denetim: yapı, kimlik ve bayrak tutarlılığı, ton dağılımı, yasak sözler…); **hiçbir insan okumadı, hiçbiri oynanmadı** — betikler metnin *iyi yazılıp yazılmadığını* ölçmez (§15, §17.10). 37 yeni yan görev kartından 1 tanesinin diyaloğu yazıldı (2 diyalog); kalan 36 için kart + yazım rehberi vardır. 60 ipucu satırı, 11 mektubun JSON metni, damlalar ve reaktif selamlamalar yazılmadı (§14.7.1). Dört kilit sahne ve dokuz mektup *örnek metin* olarak §16’dadır.
 3. Web kaynaklarının çoğu ansiklopedik/akademik özet ya da blogdur; arama özetleri okundu, kaynakların tam metni tek tek incelenmedi (§20).
 4. Sayılar (süre, sözcük, bayrak sayısı vb.) **tasarım hedefidir**, ölçüm değildir; bir oyuncu testiyle doğrulanması gerekir.
 
@@ -177,7 +180,8 @@
 | Mektup / sahte mektup / masal | **9 / 2 / 3** | taşıyıcı mantığı §13 |
 | Yeni NPC / eşya / tarif | **15 / 13 / 4** | kanon kimlikleri korunur |
 | Beceri kapısı yükü | **≈ 4,00 sim. saat** (%1,7) | zanaat kapısı hikâyeyi *bekletmez*, çeşnilendirir |
-| Dikey dilim (tam diyalog) | **126 düğüm, ≈ 1760 sözcük** | P1–P3 + 2 yan görev; 13 denetim yeşil |
+| Dikey dilim (tam diyalog) | **126 düğüm, ≈ 1760 sözcük** | P1–P3 + bir yan görevin iki diyaloğu; 13 denetim yeşil |
+| Ana diyaloglar P04–P63 (**taslak**) | **3399 düğüm, ≈ 53.243 sözcük** | 60 diyalog, 888 seçenek; 26 betik denetimi yeşil — **hiçbir insan okumadı** (§15, §20) |
 | Karakter Kitabı | **32 kart · 21 düet · 66 kanal · 66 sahne kartı** | 7 diyalog kipi; 20 denetim yeşil (§6.7–§6.18) |
 
 > **Önemli not (süre):** “200–300 saat” bu oyunda **simüle oyun saatidir**, duvar saati değil (N-2, §3). Takvim, ekran kapalıyken *çevrimdışı ilerleme* (≤ 6 sa × 0,60 hız) ile akar; günde 25 dakikalık bir oturum yaklaşık **4 simüle saat** getirir. Bu yüzden hikâye **takvim mevsimine değil, Perde sayacına ve “son Perde’den beri geçen simüle saat” kapısına** bağlanır (§3.5).
@@ -210,7 +214,7 @@ Tüm açık sorular ve riskler: **§19**.
 3. **Hikâye ilerlemesini kimliğe taşı** (E-07): `completedPerdeIds` + `activePerdeId`; `st_*` → `sp_*` göçü (§14.8).
 4. **Veri paketini içe al**: `perde_catalog.json`, sözlükler, `tr_story.json`.
 5. **Dikey dilimi çalıştır**: P1–P3 (`dialogues_vs.json`) — oyun içinde ilk 12 dakikayı oynat.
-6. Kalan Perde diyaloglarını **§17 ses rehberi** ve §7 kartlarıyla yazdır; her Kısım sonunda lint (§14.9).
+6. P04–P63 diyalogları **taslak olarak yazıldı** (`dialogues_ana.json`; okunabilir döküm: `diyaloglar/`). **Önce bir insan okusun** (ses, ton, sızıntı, tutarlılık); yan görevlerin kalanını **§17 ses rehberi** ve §7 kartlarıyla yazdır; her Kısım sonunda lint (§14.9).
 
 <a id="s2"></a>
 ## 2. Mevcut hikâyenin dürüst denetimi
@@ -5118,7 +5122,7 @@ Dört ek şunlardır:
 4. Düğümde `choices` ve `route` yoksa **otomatik** ilerler (`common.continue`).
 5. `style: "letter"` taşıyan düğüm **belge çerçevesiyle** gösterilir (dilimde Murad’ın mektupları böyledir).
 
-**Uyumluluk.** `dialogues_vs_compat.json`, `route`’u “Devam” seçeneklerine açarak yalnız `choices` + `conditions` bilen bir çalışma zamanında da yürütülebilir kılar; `dialogues_vs.json` ise `route`’lu orijinal biçimdir. İkisi *aynı* diyalogları (126 düğüm) taşır.
+**Uyumluluk.** `dialogues_vs_compat.json`, `route`’u “Devam” seçeneklerine açarak yalnız `choices` + `conditions` bilen bir çalışma zamanında da yürütülebilir kılar; `dialogues_vs.json` ise `route`’lu orijinal biçimdir. İkisi *aynı* diyalogları (126 düğüm) taşır; `dialogues_ana.json` ve `dialogues_ana_compat.json` (P04–P63 taslağı) **aynı iki biçimdedir**.
 
 **Kip alanları** (§6.14; hepsi isteğe bağlıdır, eski veri aynen çalışır):
 
@@ -5154,7 +5158,8 @@ Altı **Han Köşesi** vuruşu (HK1–HK6; P14, P21, P28, P35, P42, P49) Hagop�
 | `perde_catalog.json` | **63 Perde**: bölge, düğüm, kişiler, kapı, ödül, karar, set/okuma bayrakları, ipucu/tohum/meyve | `StoryRegistry` (yeni) yükler; `StoryCatalog.livingStorySteps` yerine geçer | yeni |
 | `kader_kararlari.json` · `ifsalar.json` · `ipuclari.json` · `foreshadow_defteri.json` · `bayrak_sozlugu.json` | Karar, ifşa, ipucu, tohum, bayrak sözlükleri | Doğrulama + Defter metinleri; **çalışma zamanı yalnız bayrak ve ipucu kimliklerini kullanır** (tohum/ifşa tasarım katmanıdır) | yeni |
 | `yan_gorevler.json` · `quests_vs.json` | 42 yan görev kartı · dikey dilim görev gövdesi | Görev sistemi (M-07); gövdeler yazım aşamasında tamamlanır | yeni |
-| `dialogues_vs.json` (+ `_compat`) · `tr_dialogue_vs.json` | P1–P3 + 2 yan görev diyaloğu (126 düğüm) · 178 metin anahtarı | Diyalog çalışma zamanı (M-05) | yeni |
+| `dialogues_vs.json` (+ `_compat`) · `tr_dialogue_vs.json` | P1–P3 + bir yan görevin iki diyaloğu (126 düğüm) · 178 metin anahtarı | Diyalog çalışma zamanı (M-05) | yeni |
+| `dialogues_ana.json` (+ `_compat`) · `tr_dialogue_ana.json` | P04–P63 ana diyalogları — **taslak** (60 diyalog, 3399 düğüm) · 4321 metin anahtarı | Diyalog çalışma zamanı (M-05); içe almadan **önce bir insan okuması** önerilir | yeni |
 | `tr_story.json` | 557 metin anahtarı (Perde başlık/özet/sahne/bilgi/kanca, karar, Kısım, NPC adı, eşya adı) | `tr.json`’a **birleştirilir** (§14.7) | yeni |
 | `npcs_additions.json` | 15 yeni NPC | `npcs.json`’a eklenir (WP-1) | **yama** |
 | `eklenen_esyalar.json` · `eklenen_tarifler.json` | 13 yeni eşya · 4 yeni tarif (E-01 dahil) | `items.json`, `recipes.json`’a eklenir (WP-1) | **yama** |
@@ -5323,13 +5328,15 @@ VERI-SEMALARI §6’nın planlı biçimidir **[P: planlı, kodda yok]**: her NPC
 | `rec.<ad>.name` | 4 | `rec.tunc_kulce.name` | Yeni tariflerin `nameKey`’i |
 | **`tr_story.json` toplamı** | **557** | | |
 | `dlg.<kısa>.<düğüm>` · `quest.…` · `common.continue` | **178** | `dlg.sp01.n03.c1` | Dikey dilim diyalogları (`tr_dialogue_vs.json`, §15) |
+| `dlg.<kısa>.<düğüm>` · `common.continue` | **4321** | `dlg.sp07.n14.c1` | Ana hikâye diyalogları P04–P63 (`tr_dialogue_ana.json`; **taslak**, §15) |
 
 Kanon `tr.json` eşya adlarında iki desen kullanır (`item.miras_yildizi.name` ve `item.item_wpn_celik_kilic.name`) **[P]**; yükleyici *`nameKey` alanını okuduğundan* desen önemli değildir — önemli olan JSON’daki `nameKey` ile `tr` anahtarının aynı olmasıdır (LOC02, V35).
 
 > **Veri durumu (dürüst tablo).**
-> **Tam yazılı, oyuna hazır:** 63 başlık, 63 özet, 63 bilgi, 63 kanca, 15 karar (soru + başlık + seçenekler), 9 Kısım adı, 15 NPC + 13 eşya + 4 tarif adı, 5 diyalog (126 düğüm).
-> **Künye düzeyinde:** 189 sahne satırı (`scene1–3`) — sahne *amacıdır*, sahne *metni* değil; yazım hattı bunları diyaloğa çevirir (§17.10).
-> **Yazılmadı:** 60 ipucunun Defter satırları (`clue.<id>.text`), 11 mektubun JSON metni (dokuzu §16.5’te örnek olarak yazılıdır; anahtara taşınmadı), damlalar (≈ 150–250 kayıt; 12 örnek §16.9’da), P4–P63 diyalogları (60 Perde), NPC `reactiveGreetings` listeleri. Bunlar **WP-6 ve yazım hattının** işidir (§14.10).
+> **Tam yazılı, oyuna hazır:** 63 başlık, 63 özet, 63 bilgi, 63 kanca, 15 karar (soru + başlık + seçenekler), 9 Kısım adı, 15 NPC + 13 eşya + 4 tarif adı.
+> **Taslak olarak yazılı (betik denetimli, insan okumadı, oynanmadı):** 63 Perde’nin tamamının diyaloğu — P01–P03 dikey dilim (126 düğüm) ve P04–P63 (60 diyalog, 3399 düğüm) — ile 37 yeni yan görev kartından 1 tanesinin diyalogları (2 diyalog).
+> **Künye düzeyinde:** 189 sahne satırı (`scene1–3`) — sahne *amacıdır*, sahne *metni* değil; diyaloglar bunlara dayanır ama onların yerine geçmez (§17.10).
+> **Yazılmadı:** 60 ipucunun Defter satırları (`clue.<id>.text`), 11 mektubun JSON metni (dokuzu §16.5’te örnek olarak yazılıdır; ana diyaloglardaki mektup düğümleri `style: letter` ile metni diyalog içinde taşır ve `mektuplar.json` künyelerine anahtarla bağlanmamıştır), damlalar (≈ 150–250 kayıt; 12 örnek §16.9’da), kalan 36 yan görevin diyalogları, NPC `reactiveGreetings` listeleri. Bunlar **WP-6 ve yazım hattının** işidir (§14.10).
 
 #### 14.7.2 Birleştirme kuralları [Ö]
 
@@ -5540,6 +5547,7 @@ cd docs/story/calc
 python3 -I build_story.py    ../data/canon ../out    # V01–V35  (63 Perde, kararlar, ipucu, tempo, göç, şema)
 python3 -I build_dialogue.py ../data/canon ../out    # D01–D13  (dikey dilim diyalogları)
 python3 -I build_char.py     ../out                  # C01–C20  (Karakter Kitabı)
+python3 -I build_dialogue.py ../data/canon ../out ana  # 26 denetim  (ana diyaloglar P04–P63; build_char’tan SONRA)
 python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 ```
 
@@ -5643,13 +5651,13 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 | **WP-1** | **İçerik yamaları (K0):** 13 eşya + 4 tarif + 15 NPC birleştir; **E-01**; kimlik uyumu (N-1); `pubspec` klasörü; 13 simge + 15 portre (yer tutucu) | `eklenen_*.json`, `npcs_additions.json` | 16 kanon adım **baştan sona** tamamlanır; V35; yükleyici çökmez | — | 2–3 gün |
 | **WP-2** | **Hikâye çalışma zamanı:** M-01, M-02, M-03, M-11; `perde_catalog.json` yükleyici; durum makinesi; **göç (§14.8)** | `perde_catalog.json`, `migration_*.json`, `canon_secenekler.json` | T4, T5 geçer; çifte ödül yok | WP-1 | 6–9 gün |
 | **WP-3** | **Presence override** (M-04) | §14.2.3, §6.5 | T12 | WP-2 | 2–3 gün |
-| **WP-4** | **Diyalog çalışma zamanı + kipler** (M-05, M-06): `nodes`, `route`, koşul/efekt sözlüğü, ≤ 3 portre | `dialogues_vs*.json`, `tr_dialogue_vs.json` | D01–D13 yeşil; 126 düğüm oynanır; T9 | WP-1 | 8–12 gün |
+| **WP-4** | **Diyalog çalışma zamanı + kipler** (M-05, M-06): `nodes`, `route`, koşul/efekt sözlüğü, ≤ 3 portre | `dialogues_vs*.json`, `dialogues_ana*.json`, `tr_dialogue_*.json` | D01–D13 (dilim) ve ana denetimler yeşil; dilimin 126 düğümü oynanır; T9 | WP-1 | 8–12 gün |
 | **WP-5** | **Görev motoru** (VERI-SEMALARI §7 aşamalı model — **kodda yok**, §14.2.4) + dört ek, yan görev ağı (42), `flag_gonul_*` (M-10), `wisdom` (M-12) | `yan_gorevler.json`, `quests_vs.json` | T6, T8; LT13 | WP-2 | 11–18 gün |
 | **WP-6** | **Defter/Seyahatname** (M-08), damlalar + `reactiveGreetings` + Han Köşesi (M-09) | `tr_story`, §14.7.5, §14.6 | T10, T11 | WP-2, WP-4 | 6–9 gün |
 | **WP-7** | **Yerelleştirme birleştirme + lint** | `tr_story.json`, `lint_loc.py` | LT-loc yeşil; ekranda ham anahtar yok | WP-1 | 2–3 gün |
 | **WP-8** | **Yazım hattı ve araç:** Ink/Yarn → `dialogues.json` dönüştürücü (isteğe bağlı), CI zinciri (§14.9.2), LT14–LT17 | §17.10, `build_*.py` | Yeni bir Perde diyaloğu yazılınca CI otomatik denetler | WP-4 | 4–6 gün |
 
-**Toplam motor işi ≈ 41–63 kişi-günü [Ö]** (bunun 6–10 günü aşamalı görev motorunun *kendisidir*; kodda yalnız “getir” modeli olduğu için eklenmiştir). Bunun *dışında* kalan en büyük iş **içerik yazımıdır**: P4–P63 diyalogları (≈ 55.200 sözcük hedefinin dikey dilim dışındaki kısmı), 60 ipucu satırı, mektuplar, damlalar, reaktif selamlamalar. Yazım hızı **kişiye ve kaliteye bağlıdır**; bu pakette *ölçülmüş* bir sözcük/gün verisi yoktur — bir iki Perde’yi yazıp ölçmek, takvimi tahmin etmenin tek dürüst yoludur.
+**Toplam motor işi ≈ 41–63 kişi-günü [Ö]** (bunun 6–10 günü aşamalı görev motorunun *kendisidir*; kodda yalnız “getir” modeli olduğu için eklenmiştir). Bunun *dışında* kalan en büyük iş **içerik yazımıdır**: P4–P63 diyalogları **taslak olarak yazıldı** ama insan okuması ve elden geçirilmesi gerekir (≈ 55.200 sözcük hedefine karşı ≈ 53.243 sözcük taslak); kalan yan görev diyalogları, 60 ipucu satırı, mektuplar, damlalar, reaktif selamlamalar yazılmamıştır. Yazım hızı **kişiye ve kaliteye bağlıdır**; bu pakette *ölçülmüş* bir sözcük/gün verisi yoktur — bir iki Perde’yi yazıp ölçmek, takvimi tahmin etmenin tek dürüst yoludur.
 
 #### 14.10.1 İlk hafta (S01 §1.6 ile aynı sıra)
 
@@ -5664,8 +5672,8 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 
 1. `rec_kapi_kilimi` bir *Büyük Heybe* tüketir; kanonda tiftik/yün hammaddesi yoktur (§12.6).
 2. 13 yeni **simge** ve 15 yeni **portre** çizilmedi; `spriteId`/`portraitId` değerleri yer tutucu *adlardır*.
-3. 60 ipucu satırı, 11 mektubun JSON metni, damlalar ve reaktif selamlamalar **yazılmadı** (§14.7.1).
-4. 189 sahne satırı **künye**dir, sahne metni değil.
+3. 60 ipucu satırı, 11 mektubun JSON metni, damlalar ve reaktif selamlamalar **yazılmadı** (§14.7.1); 36 yan görevin diyaloğu yazılmadı.
+4. 189 sahne satırı **künye**dir, sahne metni değil; P04–P63 diyalogları **taslaktır** — hiçbir insan okumadı, hiçbiri oynanmadı.
 5. LT09 için **otomatik Dart çıkarıcı yoktur**; kanon anlık görüntüsü statik okumayla elle çıkarıldı.
 6. **Ekonomi benzetimi yapılmadı** (LT-ekonomi); akçe/saat eğrisi bir tasarım hedefidir.
 7. `reactiveGreetings` ve diyalog **kipleri** kodda yoktur (yalnız veri/şema önerisi) — LT14–LT17 bu yüzden şartnamedir.
@@ -5674,7 +5682,9 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 <a id="s15"></a>
 ## 15. Dikey dilim — P1–P3 ve bir yan görev, tam diyalogla
 
-> **Bu bölüm kitabın “çalışan örneğidir.”** Altmış üç Perde’nin hepsini diyalog olarak yazmak aylar sürer; ama *bir dilimi uçtan uca, tüm dallarıyla* yazmak kitabın vaadini sınar: Perde kartı → sahne → diyalog düğümü → veri → doğrulayıcı. Dilim **kitabın geri kalanının kalitesini garanti etmez**; yalnız **biçimi ve yöntemi** kanıtlar.
+> **Bu bölüm kitabın “çalışan örneğidir.”** Altmış üç Perde’nin hepsini diyalog olarak yazmak büyük bir iştir; *bir dilimi uçtan uca, tüm dallarıyla* yazmak ise kitabın vaadini önce küçük bir yerde sınar: Perde kartı → sahne → diyalog düğümü → veri → doğrulayıcı. Dilim **kitabın geri kalanının kalitesini garanti etmez**; yalnız **biçimi ve yöntemi** kanıtlar.
+
+> **Güncelleme.** Dilim yazıldıktan sonra P04–P63’ün tamamı da aynı DSL ve aynı kalıplarla **taslak olarak** yazıldı (`dialogues_ana.json`; okunabilir döküm: `diyaloglar/`): 60 diyalog, 3399 düğüm, ≈ 53.243 sözcük (tüm dallar dahil); `build_dialogue.py … ana` 26 denetimle 0 hata, 0 uyarı verir. Bu bölümün anlattığı **dilim** hâlâ P1–P3 + bir yan görevin iki diyaloğudur (D01–D13 onun içindir). Ana diyaloglar **hiçbir insan tarafından okunmadı, hiçbiri oynanmadı**; yukarıdaki “kalite garanti edilmez” cümlesi onlar için de geçerlidir.
 
 ### 15.1 Dilim neye yarar?
 
@@ -6056,7 +6066,7 @@ Aynı verinin ham JSON’u — köken varyantı ve efektlerle birlikte açılı�
 
 ### 15.6 Dilimden çıkan yazım kalıpları (şablon olarak kullanın)
 
-Aşağıdaki sekiz kalıp *dilimde gerçekten kullanılmıştır*; kalan 60 Perde’yi yazarken aynı kalıpları tekrar kullanmak hem maliyeti hem tutarsızlığı düşürür.
+Aşağıdaki sekiz kalıp *dilimde gerçekten kullanılmıştır*; kalan 60 Perde’yi yazarken (ve yazılmış taslağı elden geçirirken) aynı kalıpları kullanmak hem maliyeti hem tutarsızlığı düşürür.
 
 | # | Kalıp | Dilimde nerede | Neden işe yarar |
 |---|---|---|---|
@@ -6483,7 +6493,7 @@ Seçenek metnine ton etiketi **yazılmaz**; etiket `tone` alanına yazılır ve 
 6. **Kapı ekler, kapatmaz.** Kapılı seçenek ana yolun *yanına* eklenir; hiçbir ana yol bir özelliğe, eşyaya ya da akçeye kilitlenmez (§8.1 kural 5; V24–V26; P62’de C seçeneği her zaman seçilebilir). Dilimdeki kapılar kaynak kapılarıdır: `minGold` (60 akçe), `hasItem` (dağ kekiği, şifa iksiri), `worldFlag`; **`minTrait` kapalı sözlükte vardır ama dilimde kullanılmamıştır** **[P; denenmedi]** — ilk `minTrait` seçeneği yazılırken D07 ile sınanır.
 7. **Kilitli seçenek gerekçesiyle gösterilir ya da gizlenir.** Önerim **[Ö]:** derinlik kapılarında (isteğe bağlı sahne zenginliği) `lockedTextKey` ile gerekçe göster (dilimde “[60 akçe gerekir]”, “[2 şifa iksiri gerekir]”); ana hikâye kapılarında *gizle* ki oyuncu eksiklik hissetmesin.
 8. **Bedeli gizleyen seçenek yazma.** Gizli bedel (ilişki, Konsey dikkati) *metinde ima edilir*, sayıyla gösterilmez; ertelenmiş bedel (Muhakeme’de karşı delil) önceden **ipucuyla** sezdirilir (§8.1 kural 2, §17.6).
-9. **Ton dengesi.** Perde düzeyinde dört özelliğin her biri ≥ %30 Perde’de bulunur (V30). **Diyalog düzeyinde bu ölçülmez:** dilimde ton etiketli 38 seçeneğin dağılımı Merhamet 16, Kurnazlık 10, Hikmet 10, Yiğitlik 2’dir **[P]**. Dilim sakin sahnelerden (han, mektup, şifa) oluştuğundan Yiğitlik az çıkar; savaş/yüzleşme Perde’lerinde dengelenmesi gerekir. *Kısım başına her tonun asgari sayısını uyaran yumuşak bir denetim önerilir* **[Ö; yazılmadı]** (§14.10.2, §19).
+9. **Ton dengesi.** Perde düzeyinde dört özelliğin her biri ≥ %30 Perde’de bulunur (V30). **Diyalog düzeyinde** `build_dialogue.py … ana` D19 ile dört tonun her birinin ton etiketli seçeneklerin %15–40’ı arasında kalmasını denetler; P04–P63 taslağında ölçülen dağılım Merhamet %29,1, Hikmet %28,2, Kurnazlık %21,8, Yiğitlik %20,9’dir **[P]**. Dikey dilimde ton etiketli 38 seçeneğin dağılımı (adet) Merhamet 16, Kurnazlık 10, Hikmet 10, Yiğitlik 2’dir **[P]**; dilim sakin sahnelerden (han, mektup, şifa) oluştuğundan Yiğitlik az çıkar. *Kısım başına her tonun asgari sayısını uyaran yumuşak bir denetim önerilir* **[Ö; yazılmadı]** (§14.10.2, §19).
 
 #### 17.2.3 Karar sahnesi formülü [Ö]
 
@@ -6622,7 +6632,7 @@ Oyuncu **7+ gün** dönmezse Defter’de “Şimdiye dek” kartı çıkar (§3.
 
 **Yanlış bölme:** aynı paragrafı 140’ta *mekanik* kesmek (“…göze alamıyor, çünkü” / “han geleneği der ki…”) satır sonuna bağlaç düşürür ve ilk düğümü 196 karakterde bırakır — hem D04’ü aşar hem okunmaz.
 
-**JSON biçimi (örnek; paket verisinde değildir — P07 diyaloğu yazılmamıştır, metin §16.1’dedir):**
+**JSON biçimi (örnek; paket verisi değildir — P07’nin gerçek diyaloğu `dlg_sp07_ilk_soz` olarak `dialogues_ana.json`’dadır ve düğüm yapısı bu örnekten farklıdır; örnek metin §16.1’dedir):**
 
 ```json
 {
@@ -6763,7 +6773,7 @@ Oyun **yalnız Türkçedir**; asıl risk, ileride İngilizceye çevirmektir ve b
 4. **Damlalar en sona:** Perde metinleri oturduktan sonra, ses imzası netken (§17.7).
 5. **Mektuplar** taşıyıcı Perde yazılmadan kilitlenmez (V33).
 
-**Dürüst durum.** Pakette *yazılı* diyalog, ana metin bütçesinin (55.200 sözcük) küçük bir kesridir: dilimde 1760 sözcük (tüm dallar dahil) ve §16 örnekleri. **P04–P63 diyalogları yazılmamıştır**; bu, paketin dışında kalan **en büyük iş kalemidir** (§14.10.2, §19).
+**Dürüst durum.** Pakette *yazılı* diyalog artık 63 Perde’nin tamamını kapsar: dilimde 1760 sözcük, P04–P63’te ≈ 53.243 sözcük (tüm dallar dahil; P04–P63 bütçesi 52.950, ana metin bütçesi 55.200 sözcük) ve §16 örnekleri. Ama P04–P63 **taslaktır**: betik denetimlerinden geçti, **hiçbir insan okumadı, hiçbiri oynanmadı**. Betikler sesin, ritmin ve inandırıcılığın iyi olup olmadığını ölçmez; bu yüzden bu bölümdeki *insan okuması* adımı (§17.10.1) yapılmadan hiçbir Perde ‘bitti’ sayılmamalıdır. Yan görev diyaloglarının büyük kısmı ve diğer metinler yazılmamıştır; **en büyük iş kalemi artık bu okuma ve elden geçirmedir** (§14.10.2, §19).
 
 #### 17.10.3 Perde taslak şablonu
 
@@ -7008,7 +7018,7 @@ N(d, "n01", "narrator", "Fırtına gökyüzünü kapı gibi yere indirmiş. Sult
 
 | Kod | Risk | Etki | Önlem / durum | Bölüm |
 |---|---|---|---|---|
-| **R-METIN** | **En büyük iş kalemi:** P04–P63 diyalogları, 60 ipucu satırı, 11 mektubun JSON metni, damlalar (≈ 150–250), `reactiveGreetings` yazılmadı; 189 sahne satırı *künyedir*, metin değil | Y | Dilim şablonu (§15), atölye süreci (§17.10), Kısım Kısım yazım | §14.10.2, §17.10.2 |
+| **R-METIN** | **En büyük iş kalemi:** P04–P63 diyalogları **taslak olarak yazıldı** ama hiçbir insan okumadı (okuma ve elden geçirme işi duruyor); 36 yan görev diyaloğu, 60 ipucu satırı, 11 mektubun JSON metni, damlalar (≈ 150–250) ve `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir*, metin değil | Y | Dilim şablonu (§15), atölye süreci (§17.10), Kısım Kısım okuma ve yazım | §14.10.2, §17.10.2 |
 | **R-SES** | Ses ayrımı yalnız **sözcük ayrımı lint’iyle** (C14) ölçülür; *doğallık, mizah, “gerçek ses”* test edilmedi | O | Kör ses testi (§17.1.2); üç okuma (§17.10.1) | §6.16, §17 |
 | **R-ISIM** | **P8’de 4 yeni isim** (Süleyman, Selma, Rıfat, Kerem) → isim bütçesi uyarısı (C17 danışma) | D–O | Kerem P8’de *adsız* yol arkadaşı, adı P9’da (§6.17) | §6.17 |
 | **R-GECYUZ** | **Geç yüz:** Matteo ve Eleni’nin ilk sahnesi **P29**, Zümrüt ve Karakaş’ın **P39** — oyuncu bağı geç kurulabilir | O | İzler erken (P2 paraf, P9 defter, P14 ad; §13.19); kanallar (mektup, söylenti) ve Han Köşesi; *bağ* sorusu oyun testinde | §13.19, §6.13 |
@@ -7049,7 +7059,7 @@ Kitabın cevaplayamadığı, kullanıcıya ya da ilk oyun/okuma testine kalan so
 | 1 | **K-1 (★)** ve **K-7 (gerçek-zaman tabanı)** | Ekonomi/IAP’i etkiler; sonra değişmesi pahalı | Ürün sahibi |
 | 2 | **K-6 (göç armağanları)** | WP-2’yi (6–9 gün) belirler; eski kayıtlı oyuncu varsa kritik | Mühendis + ürün sahibi |
 | 3 | **R-2 / R-4 (romantizm kapsamı, `flag_gonul_*`)** | Motor değişikliği ve NPC yaylarını etkiler | Ürün sahibi + yazar |
-| 4 | **K-2 (bekçi sözü)** | P44 ve P61 yazılmadan önce kesinleşmeli | Yazar |
+| 4 | **K-2 (bekçi sözü)** | P44 ve P61 taslağı **bekçi sözü cümlesini içermiyor** (Murad’ın yıpranma betimi de yok); karar verilince bu iki diyalog ve §13.6 buna göre düzeltilmeli | Yazar |
 | 5 | **K-3 / K-4 (kadro ayrıntıları, gizli son D)** | Portre/sanat işini ve P62’yi belirler | Ürün sahibi + sanatçı |
 | 6 | **Kültürel okuma planı** (§19.3) | Metinler yazılmadan *kart aşamasında* ilk okuma yapılırsa en ucuzu | Yayıncı |
 | 7 | **K-5 (yedinci değer)** | Yalnız DLC’yi etkiler | DLC yazarı |
@@ -7076,11 +7086,12 @@ Kitabın cevaplayamadığı, kullanıcıya ya da ilk oyun/okuma testine kalan so
 | ✔ | Ana senaryo, dünya, 9 Kısım × 7 Perde = 63 Perde, kararlar, ifşalar, ipuçları, tohumlar, yan görevler, sonlar | §5–§11 |
 | ✔ | Karakter Kitabı: 32 kart, 21 düet, 66 kanal, 66 sahne kartı | §6.7–§6.18 |
 | ✔ | JSON veri paketi; entegrasyon ve kayıt göçü tasarımı | §14 |
-| ✔ | Dikey dilim: P1–P3 + 2 yan görev **tam diyalog** (126 düğüm, 1760 sözcük) | §15 |
-| ✔ | Doğrulayıcılar: V01–V35, D01–D13, C01–C20, `lint_loc.py` (LOC01–LOC06), `verify_ids.py`, `verify_book.py` | §14.9, §21 |
+| ✔ | Dikey dilim: P1–P3 + bir yan görevin iki diyaloğu **tam diyalog** (126 düğüm, 1760 sözcük) | §15 |
+| ✔ | **Taslak:** P04–P63 ana diyalogları (60 diyalog, 3399 düğüm, ≈ 53.243 sözcük; 26 betik denetimi, 0 hata) — **hiçbir insan okumadı, oynanmadı** | §15, §17.10 |
+| ✔ | Doğrulayıcılar: V01–V35, D01–D13 (dilim) ve 26 ana diyalog denetimi (D01–D31 arasından), C01–C20, `lint_loc.py` (LOC01–LOC06), `verify_ids.py`, `verify_book.py` | §14.9, §21 |
 | ✘ | **Uygulama derlenmedi / çalıştırılmadı; hiçbir şey oynanmadı** | — |
 | ✘ | **Ekonomi benzetimi yok** (akçe/saat, sonların sayısal dengesi) | §12, §19.4 (R-DENGE) |
-| ✘ | P04–P63 diyalogları, 60 ipucu satırı, 11 mektubun JSON metni, damlalar, `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir* | §14.10.2, §19.4 (R-METIN) |
+| ✘ | P04–P63 diyaloglarını **hiçbir insan okumadı**; 36 yan görev diyaloğu, 60 ipucu satırı, 11 mektubun JSON metni, damlalar, `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir* | §14.10.2, §19.4 (R-METIN) |
 | ✘ | 13 yeni simge, 15 yeni portre çizilmedi | §19.4 (R-SANAT) |
 | ✘ | **Yerel kültürel okuma yapılmadı**; hukukî/telif incelemesi yapılmadı | §19.3 |
 | ✘ | Oyuncu/okuma testi yapılmadı (ton, mizah, ses doğallığı, bağ) | §17.11, §19.5 |
@@ -7377,13 +7388,14 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 |---|---|---|
 | `IDLE_ANATOLIA_HIKAYE_KITABI.md` | — | bu kitap (kendi boyutu burada yazılmaz) |
 | `README.md` | — | paket özeti ve dizin yerleşimi |
-| `parts/S00 … S21` (25 dosya) | 416203 | kitabın düzyazı parçaları ({{VAL}}/{{GEN}} yer tutuculu) — düzenlemek için |
+| `parts/S00 … S21` (25 dosya) | 422622 | kitabın düzyazı parçaları ({{VAL}}/{{GEN}} yer tutuculu) — düzenlemek için |
+| `diyaloglar/K1 … K9` (9 dosya) | 680943 | ana diyalogların okunabilir dökümü (betik üretir; elle düzenlenmez) |
 | `data/alti_kapi.json` | 2688 | Altı Kapı: Parça, kilit, Kefil, Konsey yüzü, Perde |
 | `data/arketip_simulasyonu.json` | 3480 | Oyuncu arketipi benzetimi: oy/ağırlık/son erişimi |
 | `data/bayrak_sozlugu.json` | 26797 | 146 bayrak: anlam, set eden, okuyan |
 | `data/canon_secenekler.json` | 2708 | 9 kanon seçeneğinin kitap karşılığı ve ödülü (N-8) |
-| `data/dialogues_ana.json` | 814446 | — |
-| `data/dialogues_ana_compat.json` | 830422 | — |
+| `data/dialogues_ana.json` | 814446 | Ana hikâye diyalogları P04–P63 (taslak; kitap biçimi) |
+| `data/dialogues_ana_compat.json` | 830422 | Ana hikâye diyalogları (kanon yükleyici uyumlu biçim) |
 | `data/dialogues_vs.json` | 33134 | Dikey dilim diyalogları (kitap biçimi) |
 | `data/dialogues_vs_compat.json` | 33498 | Dikey dilim diyalogları (kanon yükleyici uyumlu biçim) |
 | `data/dlc_kancalari.json` | 1523 | 5 devam kancası (DLC) |
@@ -7407,7 +7419,7 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `data/quests_vs.json` | 1133 | Dikey dilim yan görev tanımı |
 | `data/sonlar.json` | 2710 | A/B/C/C2/D sonları, güçlü/zayıf biçim koşulları |
 | `data/tempo_cizelgesi.json` | 5842 | Perde başı süre, persona günleri, beceri kapıları |
-| `data/tr_dialogue_ana.json` | 509780 | — |
+| `data/tr_dialogue_ana.json` | 509780 | Ana hikâye diyaloglarının Türkçe metinleri (anahtar → metin) |
 | `data/tr_dialogue_vs.json` | 17434 | Dikey dilim Türkçe metinleri (anahtar → metin) |
 | `data/tr_story.json` | 63290 | Ana hat Türkçe metin anahtarları (Perde, karar, Kısım, NPC, eşya, tarif) |
 | `data/yan_gorevler.json` | 21797 | 42 yan görev: tip, veren, bölge, ana hat bağı, ödül |
@@ -7422,9 +7434,9 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `data/canon/story_options_extract.json` | 2624 | 3 kanon karar adımının seçenek anlık görüntüsü (Dart kodundan elle çıkarıldı) [P] |
 | `data/canon/story_steps_extract.jsonl` | 5874 | 16 kanon hikâye adımı (Dart kodundan elle çıkarıldı) [P] |
 | `data/canon/tr.json` | 6407 | kanon Türkçe metin anahtarları [P] |
-| `calc/assemble_story.py` | 27764 | kitabı parçalardan birleştirir (bu betik) |
+| `calc/assemble_story.py` | 31152 | kitabı parçalardan birleştirir (bu betik) |
 | `calc/build_char.py` | 32626 | Karakter Kitabı + C01–C20 denetimleri |
-| `calc/build_dialogue.py` | 33402 | dikey dilim diyalogları + D01–D13 denetimleri |
+| `calc/build_dialogue.py` | 33402 | diyaloglar: dikey dilim + D01–D13 (varsayılan); `ana` kipinde ana hikâye diyalogları + ek denetimler (D14–D31) |
 | `calc/build_story.py` | 58670 | ana veri + V01–V35 denetimleri |
 | `calc/check_links.py` | 3419 | dış bağlantı denetimi (ağ ister) |
 | `calc/lint_loc.py` | 7609 | yerelleştirme lint’i (LOC01–LOC06) |
@@ -7434,16 +7446,16 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `calc/sd_char_b.py` | 18211 | Karakter Kitabı kartları (katman B, C, Hızır) |
 | `calc/sd_char_ops.py` | 32544 | düetler, kanallar, sahne kartları, kipler |
 | `calc/sd_dialogue.py` | 29156 | diyalog yazım DSL’i ve dikey dilim diyalogları |
-| `calc/sd_dlg_k1.py` | 34657 | — |
-| `calc/sd_dlg_k2.py` | 59376 | — |
-| `calc/sd_dlg_k3.py` | 69483 | — |
-| `calc/sd_dlg_k4.py` | 76391 | — |
-| `calc/sd_dlg_k5.py` | 82312 | — |
-| `calc/sd_dlg_k6.py` | 81710 | — |
-| `calc/sd_dlg_k7.py` | 66862 | — |
-| `calc/sd_dlg_k8.py` | 124762 | — |
-| `calc/sd_dlg_k9.py` | 122559 | — |
-| `calc/sd_dlg_lib.py` | 1873 | — |
+| `calc/sd_dlg_k1.py` | 34657 | ana diyaloglar K1 Zemheri (P04–P07) |
+| `calc/sd_dlg_k2.py` | 59376 | ana diyaloglar K2 Hıdırellez (P08–P14) |
+| `calc/sd_dlg_k3.py` | 69483 | ana diyaloglar K3 Yayla Göçü (P15–P21) |
+| `calc/sd_dlg_k4.py` | 76391 | ana diyaloglar K4 Bağ Bozumu (P22–P28) |
+| `calc/sd_dlg_k5.py` | 82312 | ana diyaloglar K5 Ocak Geceleri (P29–P35) |
+| `calc/sd_dlg_k6.py` | 81710 | ana diyaloglar K6 Kapalıçarşı (P36–P42) |
+| `calc/sd_dlg_k7.py` | 66862 | ana diyaloglar K7 Dönüş (P43–P49) |
+| `calc/sd_dlg_k8.py` | 124762 | ana diyaloglar K8 Altı Kefil (P50–P56) |
+| `calc/sd_dlg_k9.py` | 122559 | ana diyaloglar K9 Büyük Muhakeme (P57–P63) |
+| `calc/sd_dlg_lib.py` | 1873 | ana diyaloglar için DSL kaplaması (grup `ana`, `AND`, `seq`) |
 | `calc/sd_gen_extra.py` | 14923 | Altı Kapı, kanon adım, bayrak grubu, Kısım künyesi vb. MD parçaları |
 | `calc/sd_lib.py` | 2022 | ortak sabitler (özellikler, tür adları) |
 | `calc/sd_links.py` | 1708 | Markdown bağlantı çıkarıcı (parantez dengeli) |
@@ -7452,7 +7464,7 @@ Depo içinde `docs/story/` altında durur (kitap + veri + betikler). Boyutlar ba
 | `calc/sd_perde_2.py` | 26292 | Perde verisi P22–P42 |
 | `calc/sd_perde_3.py` | 26914 | Perde verisi P43–P63 |
 | `calc/sd_side.py` | 18250 | 42 yan görev verisi |
-| `calc/verify_book.py` | 14367 | birleşik kitabı denetler (B01–B15) |
+| `calc/verify_book.py` | 15054 | birleşik kitabı denetler (B01–B15) |
 | `calc/verify_ids.py` | 3008 | metindeki kimlikleri veriyle eşler |
 
 > **Not.** `data/*.json` dosyalarının hepsi **betikle üretilir** (`calc/sd_*.py` → `build_*.py`); elle düzenlemeyin, kaynak `sd_*.py` dosyasını düzenleyip zinciri yeniden çalıştırın (§21.2). Oyuna *alınacak* dosyalar §14.3.1’deki “dosya haritası”ndadır; `karakter_kitabi.json`, `tempo_cizelgesi.json`, `arketip_simulasyonu.json` ve `link_check.json` **yazım/denetim verisidir**, oyuna girmez.
@@ -7466,14 +7478,15 @@ Hepsi **yalnız Python 3 standart kütüphanesi** kullanır (üçüncü taraf pa
 | 1 | `python3 -I build_story.py ../data/canon ../out` | 63 Perde, kararlar, ifşalar, bayraklar, yan görevler, sonlar, tempo, göç; **V01–V35** | `out/data/*.json`, `out/gen/*.md`, `out/report.json` | 35 denetim, **0 hata** |
 | 2 | `python3 -I build_dialogue.py ../data/canon ../out` | Dikey dilim diyalogları (DSL: `sd_dialogue.py`); **D01–D13** | `dialogues_vs*.json`, `tr_dialogue_vs.json`, `dilim_report.json` | 13 denetim, **0 hata** |
 | 3 | `python3 -I build_char.py ../out` | Karakter Kitabı; **C01–C20** | `karakter_kitabi.json`, `char_report.*`, `char_stats.json`, `gen/kk_*.md` | 20 denetim, **0 hata**, 1 uyarı |
-| 4 | `python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data` | Kanon `tr.json` + kitap anahtarlarını birleştirir; **LOC01–LOC06** (§14.7.4) | stdout (+ `out/lint_loc_report.txt`) | 861 anahtar birleşti, 735 başvuru/kalıp denetlendi — hata: 0, uyarı: 0 |
-| 5 | `python3 -I check_links.py ../parts ../out/data/link_check.json` | Dış bağlantıları `curl` ile dener (**ağ ister**) | `link_check.json` | §20.3 |
-| 6 | `python3 -I assemble_story.py ../parts ../out ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md` | Düzyazı parçalarını + `{{VAL}}`/`{{GEN}}` yer tutucularını birleştirir | kitap, `out/book_stats.json` | tanımsız yer tutucu **hatadır** (çıkış kodu 1) |
-| 7 | `python3 -I verify_book.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../parts` | Birleşik kitabı denetler: bağlantılar, tablolar, §-başvuruları, e-posta/anahtar/model-adı taraması… | stdout | çıkış kodu 0 = geçti |
-| 8 | `python3 -I verify_ids.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../data/canon` | Metinde ``kod biçiminde`` geçen kimlikler veride ya da kanonda var mı | stdout | çıkış kodu 0 = geçti |
-| 9 | `python3 -I mut_book.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../parts` | **7’nin kendi sınaması (isteğe bağlı):** kitabın kasıtlı bozulmuş kopyalarında `verify_book.py` hata veriyor mu | stdout (geçici dosyalar silinir; gerçek rapora dokunmaz) | 17/17 mutant yakalandı |
+| 4 | `python3 -I build_dialogue.py ../data/canon ../out ana` | **Ana hikâye diyalogları P04–P63** (DSL kaplaması `sd_dlg_lib.py`; kaynak `sd_dlg_k1.py … sd_dlg_k9.py`); 26 denetim (D01–D31 arasından). **Adım 3’ten sonra** çalışmalıdır: `karakter_kitabi.json` ister | `dialogues_ana*.json`, `tr_dialogue_ana.json`, `ana_report.json`, `out/diyaloglar/K*.md` | 26 denetim, **0 hata**, 0 uyarı |
+| 5 | `python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data` | Kanon `tr.json` + kitap anahtarlarını birleştirir; **LOC01–LOC06** (§14.7.4) | stdout (+ `out/lint_loc_report.txt`) | 861 anahtar birleşti, 735 başvuru/kalıp denetlendi — hata: 0, uyarı: 0 |
+| 6 | `python3 -I check_links.py ../parts ../out/data/link_check.json` | Dış bağlantıları `curl` ile dener (**ağ ister**) | `link_check.json` | §20.3 |
+| 7 | `python3 -I assemble_story.py ../parts ../out ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md` | Düzyazı parçalarını + `{{VAL}}`/`{{GEN}}` yer tutucularını birleştirir | kitap, `out/book_stats.json` | tanımsız yer tutucu **hatadır** (çıkış kodu 1) |
+| 8 | `python3 -I verify_book.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../parts` | Birleşik kitabı denetler: bağlantılar, tablolar, §-başvuruları, e-posta/anahtar/model-adı taraması… | stdout | çıkış kodu 0 = geçti |
+| 9 | `python3 -I verify_ids.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../data/canon` | Metinde ``kod biçiminde`` geçen kimlikler veride ya da kanonda var mı | stdout | çıkış kodu 0 = geçti |
+| 10 | `python3 -I mut_book.py ../out/IDLE_ANATOLIA_HIKAYE_KITABI.md ../out ../parts` | **8’in kendi sınaması (isteğe bağlı):** kitabın kasıtlı bozulmuş kopyalarında `verify_book.py` hata veriyor mu | stdout (geçici dosyalar silinir; gerçek rapora dokunmaz) | 17/17 mutant yakalandı |
 
-**Sıra neden böyle?** 2 ve 3, 1’in yazdığı veriye ihtiyaç duyar; 4, 1–3’ün çıktısını okur; 6, 1–5’in çıktısını (`gen/`, `data/`, `link_check.json`, `report.json`, `char_stats.json`, `dilim_report.json`) okur; 9, 7’yi sınar. `out/` yoksa oluşturulur; betikler aynı adlı **mevcut dosyaların üzerine yazar**.
+**Sıra neden böyle?** 2 ve 3, 1’in yazdığı veriye ihtiyaç duyar; 4, 1’in ve 3’ün çıktısını (Perde kataloğu, bayrak/ipucu sözlükleri, Karakter Kitabı) okur; 5, 1–4’ün çıktısını okur; 7, 1–6’nın çıktısını (`gen/`, `data/`, `link_check.json`, `report.json`, `char_stats.json`, `dilim_report.json`, `ana_report.json`) okur; 10, 8’i sınar. `out/` yoksa oluşturulur; betikler aynı adlı **mevcut dosyaların üzerine yazar**.
 
 **Doğrulayıcıların ne ölçmediği** §20.3’te; **mutasyon sınaması kapsamı** da orada. Kısacası: yeşil çıktı “iç tutarlılık sağlandı” demektir, “hikâye iyi / oyun çalışıyor” demek **değildir**.
 

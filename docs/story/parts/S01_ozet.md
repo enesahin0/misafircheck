@@ -48,7 +48,8 @@
 | Mektup / sahte mektup / masal | **{{VAL:letters_L}} / {{VAL:letters_F}} / {{VAL:myths}}** | taşıyıcı mantığı §13 |
 | Yeni NPC / eşya / tarif | **{{VAL:npc_new}} / {{VAL:items_new}} / {{VAL:recipes_new}}** | kanon kimlikleri korunur |
 | Beceri kapısı yükü | **≈ {{VAL:skill_gate_h}} sim. saat** (%{{VAL:skill_gate_pct}}) | zanaat kapısı hikâyeyi *bekletmez*, çeşnilendirir |
-| Dikey dilim (tam diyalog) | **{{VAL:dlg_nodes}} düğüm, ≈ {{VAL:dlg_words}} sözcük** | P1–P3 + 2 yan görev; 13 denetim yeşil |
+| Dikey dilim (tam diyalog) | **{{VAL:dlg_nodes}} düğüm, ≈ {{VAL:dlg_words}} sözcük** | P1–P3 + bir yan görevin iki diyaloğu; {{VAL:checks_dialogue}} denetim yeşil |
+| Ana diyaloglar P04–P63 (**taslak**) | **{{VAL:ana_nodes}} düğüm, ≈ {{VAL:ana_words}} sözcük** | {{VAL:ana_dlgs}} diyalog, {{VAL:ana_choices}} seçenek; {{VAL:checks_ana}} betik denetimi yeşil — **hiçbir insan okumadı** (§15, §20) |
 | Karakter Kitabı | **{{VAL:kk_cards}} kart · {{VAL:kk_dyads}} düet · {{VAL:kk_channels}} kanal · {{VAL:kk_scenes}} sahne kartı** | {{VAL:kk_modes}} diyalog kipi; {{VAL:kk_checks}} denetim yeşil (§6.7–§6.18) |
 
 > **Önemli not (süre):** “200–300 saat” bu oyunda **simüle oyun saatidir**, duvar saati değil (N-2, §3). Takvim, ekran kapalıyken *çevrimdışı ilerleme* (≤ 6 sa × 0,60 hız) ile akar; günde 25 dakikalık bir oturum yaklaşık **4 simüle saat** getirir. Bu yüzden hikâye **takvim mevsimine değil, Perde sayacına ve “son Perde’den beri geçen simüle saat” kapısına** bağlanır (§3.5).
@@ -81,4 +82,4 @@ Tüm açık sorular ve riskler: **§19**.
 3. **Hikâye ilerlemesini kimliğe taşı** (E-07): `completedPerdeIds` + `activePerdeId`; `st_*` → `sp_*` göçü (§14.8).
 4. **Veri paketini içe al**: `perde_catalog.json`, sözlükler, `tr_story.json`.
 5. **Dikey dilimi çalıştır**: P1–P3 (`dialogues_vs.json`) — oyun içinde ilk 12 dakikayı oynat.
-6. Kalan Perde diyaloglarını **§17 ses rehberi** ve §7 kartlarıyla yazdır; her Kısım sonunda lint (§14.9).
+6. P04–P63 diyalogları **taslak olarak yazıldı** (`dialogues_ana.json`; okunabilir döküm: `diyaloglar/`). **Önce bir insan okusun** (ses, ton, sızıntı, tutarlılık); yan görevlerin kalanını **§17 ses rehberi** ve §7 kartlarıyla yazdır; her Kısım sonunda lint (§14.9).

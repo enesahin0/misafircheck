@@ -18,13 +18,15 @@
 | `rec.<ad>.name` | {{VAL:tr_k_rec}} | `rec.tunc_kulce.name` | Yeni tariflerin `nameKey`’i |
 | **`tr_story.json` toplamı** | **{{VAL:tr_keys_story}}** | | |
 | `dlg.<kısa>.<düğüm>` · `quest.…` · `common.continue` | **{{VAL:dlg_keys}}** | `dlg.sp01.n03.c1` | Dikey dilim diyalogları (`tr_dialogue_vs.json`, §15) |
+| `dlg.<kısa>.<düğüm>` · `common.continue` | **{{VAL:ana_keys}}** | `dlg.sp07.n14.c1` | Ana hikâye diyalogları P04–P63 (`tr_dialogue_ana.json`; **taslak**, §15) |
 
 Kanon `tr.json` eşya adlarında iki desen kullanır (`item.miras_yildizi.name` ve `item.item_wpn_celik_kilic.name`) **[P]**; yükleyici *`nameKey` alanını okuduğundan* desen önemli değildir — önemli olan JSON’daki `nameKey` ile `tr` anahtarının aynı olmasıdır (LOC02, V35).
 
 > **Veri durumu (dürüst tablo).**
-> **Tam yazılı, oyuna hazır:** 63 başlık, 63 özet, 63 bilgi, 63 kanca, 15 karar (soru + başlık + seçenekler), 9 Kısım adı, 15 NPC + 13 eşya + 4 tarif adı, 5 diyalog (126 düğüm).
-> **Künye düzeyinde:** 189 sahne satırı (`scene1–3`) — sahne *amacıdır*, sahne *metni* değil; yazım hattı bunları diyaloğa çevirir (§17.10).
-> **Yazılmadı:** 60 ipucunun Defter satırları (`clue.<id>.text`), 11 mektubun JSON metni (dokuzu §16.5’te örnek olarak yazılıdır; anahtara taşınmadı), damlalar (≈ 150–250 kayıt; 12 örnek §16.9’da), P4–P63 diyalogları (60 Perde), NPC `reactiveGreetings` listeleri. Bunlar **WP-6 ve yazım hattının** işidir (§14.10).
+> **Tam yazılı, oyuna hazır:** 63 başlık, 63 özet, 63 bilgi, 63 kanca, 15 karar (soru + başlık + seçenekler), 9 Kısım adı, 15 NPC + 13 eşya + 4 tarif adı.
+> **Taslak olarak yazılı (betik denetimli, insan okumadı, oynanmadı):** {{VAL:perde}} Perde’nin tamamının diyaloğu — P01–P03 dikey dilim ({{VAL:dlg_nodes}} düğüm) ve P04–P63 ({{VAL:ana_dlgs}} diyalog, {{VAL:ana_nodes}} düğüm) — ile {{VAL:side_new}} yeni yan görev kartından {{VAL:side_written}} tanesinin diyalogları ({{VAL:side_dlgs}} diyalog).
+> **Künye düzeyinde:** 189 sahne satırı (`scene1–3`) — sahne *amacıdır*, sahne *metni* değil; diyaloglar bunlara dayanır ama onların yerine geçmez (§17.10).
+> **Yazılmadı:** 60 ipucunun Defter satırları (`clue.<id>.text`), 11 mektubun JSON metni (dokuzu §16.5’te örnek olarak yazılıdır; ana diyaloglardaki mektup düğümleri `style: letter` ile metni diyalog içinde taşır ve `mektuplar.json` künyelerine anahtarla bağlanmamıştır), damlalar (≈ 150–250 kayıt; 12 örnek §16.9’da), kalan {{VAL:side_unwritten}} yan görevin diyalogları, NPC `reactiveGreetings` listeleri. Bunlar **WP-6 ve yazım hattının** işidir (§14.10).
 
 #### 14.7.2 Birleştirme kuralları [Ö]
 
@@ -180,6 +182,7 @@ cd docs/story/calc
 python3 -I build_story.py    ../data/canon ../out    # V01–V{{VAL:checks_story}}  (63 Perde, kararlar, ipucu, tempo, göç, şema)
 python3 -I build_dialogue.py ../data/canon ../out    # D01–D{{VAL:checks_dialogue}}  (dikey dilim diyalogları)
 python3 -I build_char.py     ../out                  # C01–C{{VAL:kk_checks}}  (Karakter Kitabı)
+python3 -I build_dialogue.py ../data/canon ../out ana  # {{VAL:checks_ana}} denetim  (ana diyaloglar P04–P63; build_char’tan SONRA)
 python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 ```
 
@@ -247,13 +250,13 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 | **WP-1** | **İçerik yamaları (K0):** 13 eşya + 4 tarif + 15 NPC birleştir; **E-01**; kimlik uyumu (N-1); `pubspec` klasörü; 13 simge + 15 portre (yer tutucu) | `eklenen_*.json`, `npcs_additions.json` | 16 kanon adım **baştan sona** tamamlanır; V35; yükleyici çökmez | — | 2–3 gün |
 | **WP-2** | **Hikâye çalışma zamanı:** M-01, M-02, M-03, M-11; `perde_catalog.json` yükleyici; durum makinesi; **göç (§14.8)** | `perde_catalog.json`, `migration_*.json`, `canon_secenekler.json` | T4, T5 geçer; çifte ödül yok | WP-1 | 6–9 gün |
 | **WP-3** | **Presence override** (M-04) | §14.2.3, §6.5 | T12 | WP-2 | 2–3 gün |
-| **WP-4** | **Diyalog çalışma zamanı + kipler** (M-05, M-06): `nodes`, `route`, koşul/efekt sözlüğü, ≤ 3 portre | `dialogues_vs*.json`, `tr_dialogue_vs.json` | D01–D13 yeşil; 126 düğüm oynanır; T9 | WP-1 | 8–12 gün |
+| **WP-4** | **Diyalog çalışma zamanı + kipler** (M-05, M-06): `nodes`, `route`, koşul/efekt sözlüğü, ≤ 3 portre | `dialogues_vs*.json`, `dialogues_ana*.json`, `tr_dialogue_*.json` | D01–D13 (dilim) ve ana denetimler yeşil; dilimin {{VAL:dlg_nodes}} düğümü oynanır; T9 | WP-1 | 8–12 gün |
 | **WP-5** | **Görev motoru** (VERI-SEMALARI §7 aşamalı model — **kodda yok**, §14.2.4) + dört ek, yan görev ağı (42), `flag_gonul_*` (M-10), `wisdom` (M-12) | `yan_gorevler.json`, `quests_vs.json` | T6, T8; LT13 | WP-2 | 11–18 gün |
 | **WP-6** | **Defter/Seyahatname** (M-08), damlalar + `reactiveGreetings` + Han Köşesi (M-09) | `tr_story`, §14.7.5, §14.6 | T10, T11 | WP-2, WP-4 | 6–9 gün |
 | **WP-7** | **Yerelleştirme birleştirme + lint** | `tr_story.json`, `lint_loc.py` | LT-loc yeşil; ekranda ham anahtar yok | WP-1 | 2–3 gün |
 | **WP-8** | **Yazım hattı ve araç:** Ink/Yarn → `dialogues.json` dönüştürücü (isteğe bağlı), CI zinciri (§14.9.2), LT14–LT17 | §17.10, `build_*.py` | Yeni bir Perde diyaloğu yazılınca CI otomatik denetler | WP-4 | 4–6 gün |
 
-**Toplam motor işi ≈ 41–63 kişi-günü [Ö]** (bunun 6–10 günü aşamalı görev motorunun *kendisidir*; kodda yalnız “getir” modeli olduğu için eklenmiştir). Bunun *dışında* kalan en büyük iş **içerik yazımıdır**: P4–P63 diyalogları (≈ {{VAL:words_main}} sözcük hedefinin dikey dilim dışındaki kısmı), 60 ipucu satırı, mektuplar, damlalar, reaktif selamlamalar. Yazım hızı **kişiye ve kaliteye bağlıdır**; bu pakette *ölçülmüş* bir sözcük/gün verisi yoktur — bir iki Perde’yi yazıp ölçmek, takvimi tahmin etmenin tek dürüst yoludur.
+**Toplam motor işi ≈ 41–63 kişi-günü [Ö]** (bunun 6–10 günü aşamalı görev motorunun *kendisidir*; kodda yalnız “getir” modeli olduğu için eklenmiştir). Bunun *dışında* kalan en büyük iş **içerik yazımıdır**: P4–P63 diyalogları **taslak olarak yazıldı** ama insan okuması ve elden geçirilmesi gerekir (≈ {{VAL:words_main}} sözcük hedefine karşı ≈ {{VAL:ana_words}} sözcük taslak); kalan yan görev diyalogları, 60 ipucu satırı, mektuplar, damlalar, reaktif selamlamalar yazılmamıştır. Yazım hızı **kişiye ve kaliteye bağlıdır**; bu pakette *ölçülmüş* bir sözcük/gün verisi yoktur — bir iki Perde’yi yazıp ölçmek, takvimi tahmin etmenin tek dürüst yoludur.
 
 #### 14.10.1 İlk hafta (S01 §1.6 ile aynı sıra)
 
@@ -268,8 +271,8 @@ python3 -I lint_loc.py --canon-tr ../data/canon/tr.json --data ../out/data
 
 1. `rec_kapi_kilimi` bir *Büyük Heybe* tüketir; kanonda tiftik/yün hammaddesi yoktur (§12.6).
 2. 13 yeni **simge** ve 15 yeni **portre** çizilmedi; `spriteId`/`portraitId` değerleri yer tutucu *adlardır*.
-3. 60 ipucu satırı, 11 mektubun JSON metni, damlalar ve reaktif selamlamalar **yazılmadı** (§14.7.1).
-4. 189 sahne satırı **künye**dir, sahne metni değil.
+3. 60 ipucu satırı, 11 mektubun JSON metni, damlalar ve reaktif selamlamalar **yazılmadı** (§14.7.1); {{VAL:side_unwritten}} yan görevin diyaloğu yazılmadı.
+4. 189 sahne satırı **künye**dir, sahne metni değil; P04–P63 diyalogları **taslaktır** — hiçbir insan okumadı, hiçbiri oynanmadı.
 5. LT09 için **otomatik Dart çıkarıcı yoktur**; kanon anlık görüntüsü statik okumayla elle çıkarıldı.
 6. **Ekonomi benzetimi yapılmadı** (LT-ekonomi); akçe/saat eğrisi bir tasarım hedefidir.
 7. `reactiveGreetings` ve diyalog **kipleri** kodda yoktur (yalnız veri/şema önerisi) — LT14–LT17 bu yüzden şartnamedir.

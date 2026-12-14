@@ -20,11 +20,12 @@
 | ✔ | Ana senaryo, dünya, 9 Kısım × 7 Perde = {{VAL:perde}} Perde, kararlar, ifşalar, ipuçları, tohumlar, yan görevler, sonlar | §5–§11 |
 | ✔ | Karakter Kitabı: {{VAL:kk_cards}} kart, {{VAL:kk_dyads}} düet, {{VAL:kk_channels}} kanal, {{VAL:kk_scenes}} sahne kartı | §6.7–§6.18 |
 | ✔ | JSON veri paketi; entegrasyon ve kayıt göçü tasarımı | §14 |
-| ✔ | Dikey dilim: P1–P3 + 2 yan görev **tam diyalog** ({{VAL:dlg_nodes}} düğüm, {{VAL:dlg_words}} sözcük) | §15 |
-| ✔ | Doğrulayıcılar: V01–V{{VAL:checks_story}}, D01–D{{VAL:checks_dialogue}}, C01–C{{VAL:kk_checks}}, `lint_loc.py` (LOC01–LOC06), `verify_ids.py`, `verify_book.py` | §14.9, §21 |
+| ✔ | Dikey dilim: P1–P3 + bir yan görevin iki diyaloğu **tam diyalog** ({{VAL:dlg_nodes}} düğüm, {{VAL:dlg_words}} sözcük) | §15 |
+| ✔ | **Taslak:** P04–P63 ana diyalogları ({{VAL:ana_dlgs}} diyalog, {{VAL:ana_nodes}} düğüm, ≈ {{VAL:ana_words}} sözcük; {{VAL:checks_ana}} betik denetimi, {{VAL:fail_ana}} hata) — **hiçbir insan okumadı, oynanmadı** | §15, §17.10 |
+| ✔ | Doğrulayıcılar: V01–V{{VAL:checks_story}}, D01–D{{VAL:checks_dialogue}} (dilim) ve {{VAL:checks_ana}} ana diyalog denetimi (D01–D31 arasından), C01–C{{VAL:kk_checks}}, `lint_loc.py` (LOC01–LOC06), `verify_ids.py`, `verify_book.py` | §14.9, §21 |
 | ✘ | **Uygulama derlenmedi / çalıştırılmadı; hiçbir şey oynanmadı** | — |
 | ✘ | **Ekonomi benzetimi yok** (akçe/saat, sonların sayısal dengesi) | §12, §19.4 (R-DENGE) |
-| ✘ | P04–P63 diyalogları, 60 ipucu satırı, 11 mektubun JSON metni, damlalar, `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir* | §14.10.2, §19.4 (R-METIN) |
+| ✘ | P04–P63 diyaloglarını **hiçbir insan okumadı**; {{VAL:side_unwritten}} yan görev diyaloğu, 60 ipucu satırı, 11 mektubun JSON metni, damlalar, `reactiveGreetings` **yazılmadı**; 189 sahne satırı *künyedir* | §14.10.2, §19.4 (R-METIN) |
 | ✘ | 13 yeni simge, 15 yeni portre çizilmedi | §19.4 (R-SANAT) |
 | ✘ | **Yerel kültürel okuma yapılmadı**; hukukî/telif incelemesi yapılmadı | §19.3 |
 | ✘ | Oyuncu/okuma testi yapılmadı (ton, mizah, ses doğallığı, bağ) | §17.11, §19.5 |

@@ -97,7 +97,7 @@ Seçenek metnine ton etiketi **yazılmaz**; etiket `tone` alanına yazılır ve 
 6. **Kapı ekler, kapatmaz.** Kapılı seçenek ana yolun *yanına* eklenir; hiçbir ana yol bir özelliğe, eşyaya ya da akçeye kilitlenmez (§8.1 kural 5; V24–V26; P62’de C seçeneği her zaman seçilebilir). Dilimdeki kapılar kaynak kapılarıdır: `minGold` (60 akçe), `hasItem` (dağ kekiği, şifa iksiri), `worldFlag`; **`minTrait` kapalı sözlükte vardır ama dilimde kullanılmamıştır** **[P; denenmedi]** — ilk `minTrait` seçeneği yazılırken D07 ile sınanır.
 7. **Kilitli seçenek gerekçesiyle gösterilir ya da gizlenir.** Önerim **[Ö]:** derinlik kapılarında (isteğe bağlı sahne zenginliği) `lockedTextKey` ile gerekçe göster (dilimde “[60 akçe gerekir]”, “[2 şifa iksiri gerekir]”); ana hikâye kapılarında *gizle* ki oyuncu eksiklik hissetmesin.
 8. **Bedeli gizleyen seçenek yazma.** Gizli bedel (ilişki, Konsey dikkati) *metinde ima edilir*, sayıyla gösterilmez; ertelenmiş bedel (Muhakeme’de karşı delil) önceden **ipucuyla** sezdirilir (§8.1 kural 2, §17.6).
-9. **Ton dengesi.** Perde düzeyinde dört özelliğin her biri ≥ %30 Perde’de bulunur (V30). **Diyalog düzeyinde bu ölçülmez:** dilimde ton etiketli {{VAL:tone_total}} seçeneğin dağılımı Merhamet {{VAL:tone_merhamet}}, Kurnazlık {{VAL:tone_kurnazlik}}, Hikmet {{VAL:tone_hikmet}}, Yiğitlik {{VAL:tone_yigitlik}}’dir **[P]**. Dilim sakin sahnelerden (han, mektup, şifa) oluştuğundan Yiğitlik az çıkar; savaş/yüzleşme Perde’lerinde dengelenmesi gerekir. *Kısım başına her tonun asgari sayısını uyaran yumuşak bir denetim önerilir* **[Ö; yazılmadı]** (§14.10.2, §19).
+9. **Ton dengesi.** Perde düzeyinde dört özelliğin her biri ≥ %30 Perde’de bulunur (V30). **Diyalog düzeyinde** `build_dialogue.py … ana` D19 ile dört tonun her birinin ton etiketli seçeneklerin %15–40’ı arasında kalmasını denetler; P04–P63 taslağında ölçülen dağılım Merhamet %{{VAL:ana_tone_merhamet}}, Hikmet %{{VAL:ana_tone_hikmet}}, Kurnazlık %{{VAL:ana_tone_kurnazlik}}, Yiğitlik %{{VAL:ana_tone_yigitlik}}’dir **[P]**. Dikey dilimde ton etiketli {{VAL:tone_total}} seçeneğin dağılımı (adet) Merhamet {{VAL:tone_merhamet}}, Kurnazlık {{VAL:tone_kurnazlik}}, Hikmet {{VAL:tone_hikmet}}, Yiğitlik {{VAL:tone_yigitlik}}’dir **[P]**; dilim sakin sahnelerden (han, mektup, şifa) oluştuğundan Yiğitlik az çıkar. *Kısım başına her tonun asgari sayısını uyaran yumuşak bir denetim önerilir* **[Ö; yazılmadı]** (§14.10.2, §19).
 
 #### 17.2.3 Karar sahnesi formülü [Ö]
 
@@ -236,7 +236,7 @@ Oyuncu **7+ gün** dönmezse Defter’de “Şimdiye dek” kartı çıkar (§3.
 
 **Yanlış bölme:** aynı paragrafı 140’ta *mekanik* kesmek (“…göze alamıyor, çünkü” / “han geleneği der ki…”) satır sonuna bağlaç düşürür ve ilk düğümü 196 karakterde bırakır — hem D04’ü aşar hem okunmaz.
 
-**JSON biçimi (örnek; paket verisinde değildir — P07 diyaloğu yazılmamıştır, metin §16.1’dedir):**
+**JSON biçimi (örnek; paket verisi değildir — P07’nin gerçek diyaloğu `dlg_sp07_ilk_soz` olarak `dialogues_ana.json`’dadır ve düğüm yapısı bu örnekten farklıdır; örnek metin §16.1’dedir):**
 
 ```json
 {
@@ -377,7 +377,7 @@ Oyun **yalnız Türkçedir**; asıl risk, ileride İngilizceye çevirmektir ve b
 4. **Damlalar en sona:** Perde metinleri oturduktan sonra, ses imzası netken (§17.7).
 5. **Mektuplar** taşıyıcı Perde yazılmadan kilitlenmez (V33).
 
-**Dürüst durum.** Pakette *yazılı* diyalog, ana metin bütçesinin ({{VAL:words_main}} sözcük) küçük bir kesridir: dilimde {{VAL:dlg_words}} sözcük (tüm dallar dahil) ve §16 örnekleri. **P04–P63 diyalogları yazılmamıştır**; bu, paketin dışında kalan **en büyük iş kalemidir** (§14.10.2, §19).
+**Dürüst durum.** Pakette *yazılı* diyalog artık {{VAL:perde}} Perde’nin tamamını kapsar: dilimde {{VAL:dlg_words}} sözcük, P04–P63’te ≈ {{VAL:ana_words}} sözcük (tüm dallar dahil; P04–P63 bütçesi {{VAL:ana_budget}}, ana metin bütçesi {{VAL:words_main}} sözcük) ve §16 örnekleri. Ama P04–P63 **taslaktır**: betik denetimlerinden geçti, **hiçbir insan okumadı, hiçbiri oynanmadı**. Betikler sesin, ritmin ve inandırıcılığın iyi olup olmadığını ölçmez; bu yüzden bu bölümdeki *insan okuması* adımı (§17.10.1) yapılmadan hiçbir Perde ‘bitti’ sayılmamalıdır. Yan görev diyaloglarının büyük kısmı ve diğer metinler yazılmamıştır; **en büyük iş kalemi artık bu okuma ve elden geçirmedir** (§14.10.2, §19).
 
 #### 17.10.3 Perde taslak şablonu
 
