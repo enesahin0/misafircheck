@@ -26,6 +26,7 @@ Her iddianın yanında kanıt etiketi vardır: **[P]** proje dosyasından doğru
 | `calc/` | Üretim ve denetim betikleri (yalnız Python 3 standart kütüphanesi; `check_links.py` ayrıca `curl` ister). Ana diyalogların kaynağı: `sd_dlg_k1.py … sd_dlg_k9.py` |
 | `diyaloglar/` | Ana diyalogların **okunabilir dökümü** (`K1_zemheri.md … K9_buyuk_muhakeme.md`, Kısım başına bir dosya). `build_dialogue.py … ana` üretir; elle düzenlemeyin |
 | `tanitim/` | Hikâyeyi bilmeyen birine: tek sayfa PDF, karakter kartları (PDF + Markdown) ve bunları yeniden üreten kaynaklar. Bkz. `tanitim/README.md` (zincirin parçası değildir) |
+| `YAZIM_AYARI.md` | **Diyalog yazacaksan önce bunu oku:** oyuncuya görünen metnin kuralları, kötü→iyi örnekler, sahne kartı biçimi, kabul kapıları. Denetim betiği `calc/kontrol_yazim.py` (zincirin parçası değildir). Mevcut ana diyalogların yalnız %23'ü bu kurallara uyuyor |
 
 > **`data/` ile `out/` farkı.** Betikler çıktıyı `docs/story/out/` altına yazar (yoksa oluşturur) ve orayı **pakete koymadık**; `data/` o çıktının (`out/data/`) gönderilen kopyasıdır. Zinciri çalıştırırsanız `diff -r data out/data` yalnız `canon/` farkını göstermelidir. Veri dosyalarını **elle düzenlemeyin**: kaynak `calc/sd_*.py`’dir; değiştirip zinciri yeniden çalıştırın.
 
