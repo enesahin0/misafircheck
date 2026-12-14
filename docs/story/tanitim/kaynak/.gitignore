@@ -1,0 +1,7 @@
+# yeniden üretilebilir ara çıktılar (PDF ve MD tanitim/ altında saklanır)
+node_modules/
+package-lock.json
+*/fonts/
+tek_sayfa/onepager.html
+karakter_kartlari/cards.html
+__pycache__/
