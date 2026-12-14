@@ -8,7 +8,7 @@ Neden var: ilk 60 Perde diyaloğu yapı olarak denetlendi ama **okunmadı**; oyu
 
 1. **Düz hikâye (§2) kullanıcı tarafından onaylanmadan tek satır diyalog yazma.**
 2. **Bir seferde yalnız bir sahne** yaz. Kullanıcı onaylamadan sonrakine geçme. Toplu üretim yok.
-3. Her sahneyle birlikte `kontrol_yazim.py` çıktısını ver. Sonuç **GEÇTİ** olmalı.
+3. Sahneyi vermeden önce §3'teki kuralları kendin tek tek kontrol et. Betik çıktısı **uydurma**: betiği DENETÇİ çalıştırır ve **GEÇTİ** vermeden sahne kabul edilmez.
 4. `IDLE_ANATOLIA_HIKAYE_KITABI.md`, `diyaloglar/` ve `data/dialogues_ana.json` eski dille yazılmıştır: **okuma, taklit etme.** Her sahne için DENETÇİ sana kısa bir *sahne özeti* verir (§5); kimlikleri ve bayrakları o verir, sen uydurma.
 
 ## 1. Oyun ve metnin yeri
