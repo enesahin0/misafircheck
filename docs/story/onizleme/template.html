@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sırrın Sofrası — kutucuk önizleme</title>
+<style>
+:root{--ink:#3a2412;--parch:#f4e4bd;--brown:#6b3f1f;--gold:#c89b5a;--bg:#15161a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:#e8e6df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:520px;margin:0 auto;padding:10px 12px 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:15px;margin:0;font-weight:700}
+.seg{display:flex;border:1px solid #3a3c46;border-radius:8px;overflow:hidden}
+.seg button{background:#1f2027;color:#cfcdc4;border:0;padding:7px 12px;font:600 13px system-ui;cursor:pointer}
+.seg button.on{background:var(--gold);color:#2a1a0c}
+.hint{max-width:520px;margin:0 auto;padding:0 12px 8px;font-size:12.5px;color:#9a988f}
+#wrap{max-width:520px;margin:0 auto;padding:0 12px 14px}
+#stage{position:relative;height:min(76vh,700px);aspect-ratio:9/16;max-width:100%;margin:0 auto;overflow:hidden;border-radius:12px;border:3px solid #050507;background:#000;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+#who{position:absolute;left:8px;top:8px;display:flex;gap:6px;z-index:3}
+#who img{width:36px;height:36px;border:2px solid rgba(0,0,0,.55);border-radius:6px;opacity:.5;filter:grayscale(.7);transition:.18s;background:#222}
+#who img.on{opacity:1;filter:none;border-color:var(--gold);transform:translateY(-2px)}
+#box{position:absolute;left:8px;right:8px;bottom:8px;min-height:22%;display:flex;gap:10px;align-items:stretch;padding:12px 12px 14px;border:4px solid var(--brown);border-radius:10px;background:var(--parch);box-shadow:inset 0 0 0 2px var(--gold),0 6px 0 rgba(0,0,0,.4);transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.9,.3,1.15);z-index:4}
+#box.up{transform:none}
+#pic{flex:0 0 27%;align-self:flex-start;aspect-ratio:1;border:3px solid var(--brown);border-radius:7px;overflow:hidden;background:#222;box-shadow:0 0 0 2px var(--gold)}
+#pic img{width:100%;height:100%;object-fit:cover;display:block}
+#box.talk #pic img{animation:bob .28s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+#name{position:absolute;left:14px;top:-15px;background:var(--brown);color:#fbefd0;font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:3px 11px;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+#txt{flex:1;font-size:clamp(15px,4.3vw,19px);line-height:1.4;color:var(--ink);font-weight:600;min-height:4.2em;padding-top:4px}
+#arrow{position:absolute;right:12px;bottom:5px;color:var(--brown);font-size:14px;visibility:hidden;animation:blink .9s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+#box.cap{background:#161824;border-color:#7a7d99;box-shadow:inset 0 0 0 2px #3b3e56,0 6px 0 rgba(0,0,0,.4);min-height:15%;align-items:center}
+#box.cap #pic,#box.cap #name{display:none}
+#box.cap #txt{color:#e9e5d3;font-style:italic;font-weight:500;min-height:2.6em}
+#box.cap #arrow{color:#e9e5d3}
+#choices{position:absolute;left:8px;right:8px;display:none;flex-direction:column;gap:7px;z-index:5}
+.ch{display:flex;gap:9px;align-items:flex-start;text-align:left;border:3px solid var(--brown);background:var(--parch);color:var(--ink);padding:9px 11px;border-radius:9px;font:600 14.5px/1.32 system-ui;box-shadow:0 3px 0 rgba(0,0,0,.4);cursor:pointer;animation:pop .22s ease-out both}
+.ch:hover{background:#fff1cf}
+@keyframes pop{from{transform:translateY(8px);opacity:0}}
+.tone{flex:0 0 auto;font:700 10.5px ui-monospace,Menlo,monospace;color:#fff;border-radius:5px;padding:3px 6px;margin-top:1px}
+.t-merhamet{background:#3f8f5b}.t-hikmet{background:#3b6fb0}.t-yigitlik{background:#b0443b}.t-kurnazlik{background:#7b4fa0}
+#title,#end{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:8px;background:rgba(6,7,14,.62);color:#f4e4bd}
+#title h2{font:700 27px Georgia,serif;margin:0}
+#title p{margin:0;opacity:.9;font-size:14px}
+.tap{margin-top:16px;font-size:13px;opacity:.85;animation:blink 1s steps(2) infinite}
+#end{display:none;background:rgba(6,7,14,.78)}
+#end h3{margin:0 0 4px;font-size:18px}
+#end .num{font-size:15px;line-height:1.5}
+#end button{margin-top:10px;border:3px solid var(--brown);background:var(--parch);color:var(--ink);font:700 14px system-ui;padding:9px 14px;border-radius:9px;cursor:pointer}
+#cmp{max-width:460px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px}
+#cmp div{background:#1d1e25;border:1px solid #33343d;border-radius:9px;padding:9px 10px;line-height:1.45}
+#cmp b{display:block;font-size:13px;margin-bottom:3px;color:#f0d9a4}
+#note{max-width:460px;margin:8px auto 0;font-size:12px;color:#8f8d85;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sırrın Sofrası · tek sahne</h1>
+  <div class="seg"><button id="bYeni" class="on">Yeni (kutucuk)</button><button id="bEski">Eski (şimdiki metin)</button></div>
+</header>
+<div class="hint">Dokun ya da Boşluk tuşu: ilerle · seçenekleri tıkla (ya da 1–4). Aynı sahnenin iki hâli, aynı kutuda.</div>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="bg" width="126" height="224"></canvas>
+    <canvas id="fx" width="126" height="224"></canvas>
+    <div id="vig"></div>
+    <div id="who"></div>
+    <div id="choices"></div>
+    <div id="box"><div id="name"></div><div id="pic"><img alt=""></div><div id="txt"></div><div id="arrow">▼</div></div>
+    <div id="title"><h2></h2><p></p><div class="tap">dokun: başla</div></div>
+    <div id="end"><h3>Sahne bitti</h3><div class="num"></div><button id="again">Baştan oyna</button> <button id="other"></button></div>
+  </div>
+  <div id="cmp"></div>
+  <div id="note"></div>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=s=>document.querySelector(s);
+const stage=$("#stage"),box=$("#box"),picimg=$("#pic img"),nameEl=$("#name"),txt=$("#txt"),arrow=$("#arrow"),chEl=$("#choices"),who=$("#who"),titleEl=$("#title"),endEl=$("#end");
+const TONE={merhamet:"Merhamet",hikmet:"Hikmet",yigitlik:"Yiğitlik",kurnazlik:"Kurnazlık"};
+let mode="yeni",S=D.yeni,cur=null,full="",idx=0,timer=null,typing=false,waiting=false,started=false,count=0,words=0,caps=0;
+const wc=t=>t.trim().split(/\s+/).length;
+const fmt=n=>String(Math.round(n*10)/10).replace(".",",");
+
+/* ---- istatistik: ilk seçeneklerle yürüyen yol ---- */
+function sim(sc){let id=sc.start,b=0,w=0,c=0,seen={};while(id&&sc.nodes[id]&&!seen[id]){seen[id]=1;const n=sc.nodes[id];b++;w+=wc(n.t);if(n.w==="cap")c++;id=(n.c&&n.c.length)?n.c[0].n:n.n}return{b,w,c}}
+const ST={eski:sim(D.eski),yeni:sim(D.yeni)};
+function cmpHtml(){const row=(k,t)=>{const s=ST[k];return `<div><b>${t}</b>${s.b} kutucuk · ${s.w} kelime<br>kutucuk başına ${fmt(s.w/s.b)} kelime<br>anlatıcı kutusu: ${s.c}</div>`};$("#cmp").innerHTML=row("eski","Eski metin")+row("yeni","Yeni metin");$("#note").textContent="Ölçü yalnız bu sahne içindir (ilk seçeneklerle giden yol). Oyunun tamamında kutucukların %37’si anlatıcıydı; bu sahne o ortalamadan daha temiz bir örnek.";}
+cmpHtml();
+
+/* ---- sahnedeki kişiler ---- */
+function buildWho(){who.innerHTML="";["belkis","ali","selin"].forEach(k=>{const i=new Image();i.src=D.portraits[k];i.dataset.k=k;i.title=D.names[k];who.appendChild(i)})}
+function hl(k){[...who.children].forEach(i=>i.classList.toggle("on",i.dataset.k===k))}
+buildWho();
+
+/* ---- akış ---- */
+function setMode(m){mode=m;S=D[m];$("#bYeni").classList.toggle("on",m==="yeni");$("#bEski").classList.toggle("on",m==="eski");reset()}
+function reset(){clearInterval(timer);typing=false;waiting=false;started=false;count=0;words=0;caps=0;cur=null;box.classList.remove("up","talk","cap");chEl.style.display="none";endEl.style.display="none";hl(null);titleEl.style.display="flex";titleEl.querySelector("h2").textContent=D.title.h;titleEl.querySelector("p").textContent=D.title.s+(mode==="eski"?" · ESKİ METİN":"")}
+function begin(){started=true;titleEl.style.display="none";go(S.start)}
+function go(id){if(!id||!S.nodes[id])return finish();cur=S.nodes[id];count++;words+=wc(cur.t);if(cur.w==="cap")caps++;show(cur)}
+function show(n){const cap=n.w==="cap";box.classList.toggle("cap",cap);box.classList.remove("up");void box.offsetWidth;box.classList.add("up");
+  if(!cap){picimg.src=D.portraits[n.w];nameEl.textContent=D.names[n.w];hl(n.w)}else{hl(null)}
+  txt.textContent="";arrow.style.visibility="hidden";chEl.style.display="none";chEl.innerHTML="";
+  full=n.t;idx=0;typing=true;box.classList.toggle("talk",!cap);clearInterval(timer);
+  timer=setInterval(()=>{idx++;txt.textContent=full.slice(0,idx);if(idx>=full.length){clearInterval(timer);typing=false;done()}},21)}
+function done(){box.classList.remove("talk");if(cur.c&&cur.c.length){showChoices(cur.c)}else{arrow.style.visibility="visible"}}
+function showChoices(list){chEl.innerHTML="";list.forEach((c,i)=>{const b=document.createElement("button");b.className="ch";b.innerHTML=`<span class="tone t-${c.tone}">${i+1} · ${TONE[c.tone]||""}</span><span></span>`;b.lastChild.textContent=c.t;b.onclick=ev=>{ev.stopPropagation();pick(i)};chEl.appendChild(b)});
+  chEl.style.bottom=(box.offsetHeight+18)+"px";chEl.style.display="flex";waiting=true}
+function pick(i){if(!waiting)return;const c=cur.c[i];if(!c)return;waiting=false;chEl.style.display="none";go(c.n)}
+function advance(){if(!started)return begin();if(endEl.style.display==="flex")return;if(typing){clearInterval(timer);txt.textContent=full;typing=false;done();return}if(waiting)return;go(cur.n)}
+function finish(){box.classList.remove("up");hl(null);const other=mode==="yeni"?"eski":"yeni";
+  endEl.querySelector(".num").innerHTML=`Bu oynayışta: <b>${count}</b> kutucuk · <b>${words}</b> kelime · anlatıcı kutusu <b>${caps}</b><br><span style="opacity:.8;font-size:13px">kutucuk başına ${fmt(words/count)} kelime</span>`;
+  $("#other").textContent=(other==="yeni"?"Yeni":"Eski")+" hâlini oyna";endEl.style.display="flex"}
+stage.addEventListener("click",advance);
+document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){e.preventDefault();advance()}else if(/^[1-4]$/.test(e.key)){pick(+e.key-1)}});
+$("#bYeni").onclick=()=>setMode("yeni");$("#bEski").onclick=()=>setMode("eski");
+$("#again").onclick=e=>{e.stopPropagation();reset()};
+$("#other").onclick=e=>{e.stopPropagation();setMode(mode==="yeni"?"eski":"yeni")};
+endEl.addEventListener("click",e=>e.stopPropagation());
+
+/* ---- piksel sahne (126x224, mağara ağzında alçak sofra) ---- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function drawBG(){const c=$("#bg").getContext("2d"),W=126,H=224,R=rng(11);const p=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)};
+  ["#0b1030","#10173d","#161e49","#1d2653","#262e5c","#313a68"].forEach((col,i)=>p(0,i*11,W,11,col));
+  for(let i=0;i<38;i++)p(R()*W,R()*46,1,1,R()<.3?"#fff3c2":"#8e9bd0");
+  p(100,9,7,7,"#f1ead0");p(102,8,3,9,"#f1ead0");p(99,11,9,3,"#f1ead0");p(103,10,2,2,"#d6cca4");
+  for(let x=0;x<W;x++){p(x,50+Math.sin(x/8)*6+Math.sin(x/3.7)*2,1,H,"#1b2145")}
+  for(let x=0;x<W;x++){p(x,64+Math.sin(x/6.5+2)*7+Math.sin(x/2.9)*2,1,H,"#12162f")}
+  /* kaya yüzü */
+  for(let x=0;x<W;x++){const top=70+Math.sin(x/5)*3+(R()<.3?1:0);for(let y=top;y<110;y++){const t=(y-top)/40;const base=t<.5?"#2b221d":"#221a16";p(x,y,1,1,R()<.1?"#3a2d26":R()<.06?"#15100d":base)}}
+  /* mağara kemeri */
+  const cx=63,by=106,ry=34,rx=21;for(let y=by-ry;y<=by;y++){const k=1-Math.pow((by-y)/ry,2);if(k<=0)continue;const hw=Math.round(rx*Math.sqrt(k));p(cx-hw-1,y,2*hw+2,1,"#0c0907");p(cx-hw,y,2*hw,1,"#050403")}
+  /* pullu kapı */
+  const dx0=cx-13,dx1=cx+13,dtop=82;for(let y=dtop;y<=by;y++){const r=(y-dtop);const hw=r<8?Math.round(13*Math.sqrt(1-Math.pow((8-r)/8,2))):13;for(let x=cx-hw;x<cx+hw;x++){const row=Math.floor((y-dtop)/3),off=(row%2)*2;const ph=(x-dx0+off)%4;const sc=(y-dtop)%3;p(x,y,1,1,sc===0?"#2f8a82":sc===1?"#237069":"#174d48");if(ph===0)p(x,y,1,1,"#0f3a36")}}
+  p(cx-1,95,3,3,"#d3a94c");p(cx,96,1,1,"#7a5a1c");
+  /* zemin */
+  for(let y=106;y<H;y++){const t=(y-106)/118;const col=t<.25?"#46372b":t<.6?"#3a2d23":"#2a2019";for(let x=0;x<W;x++){p(x,y,1,1,R()<.08?"#54443a":R()<.05?"#1e1610":col)}}
+  for(let y=110;y<H;y+=12)for(let x=((y/12)%2)*9;x<W;x+=18)p(x,y,16,1,"#2a2019");
+  /* kilim */
+  p(14,110,98,26,"#6e2a2a");p(14,110,98,2,"#c89b42");p(14,134,98,2,"#c89b42");for(let x=16;x<110;x+=4)p(x,120+((x/4)%2)*2,3,2,"#d9b25c");for(let x=14;x<112;x+=7)p(x,112,2,2,"#e8d9a8");
+  /* sofra masası + minderler */
+  p(46,118,34,7,"#6a4527");p(46,118,34,1,"#8b6238");p(46,125,34,3,"#45291a");
+  p(21,117,16,12,"#9a3a3a");p(21,117,16,2,"#bb5757");p(21,127,16,2,"#6e2424");
+  p(89,117,16,12,"#35608f");p(89,117,16,2,"#5584b8");p(89,127,16,2,"#223f60");
+  p(50,109,26,6,"#a5802f");p(50,109,26,1,"#c9a24a");
+  p(50,129,26,6,"#4a4a56");p(50,129,26,1,"#6a6a78");for(let x=51;x<75;x+=3)p(x,133,2,1,"#5a5a68");
+  /* bakır kazan (soğuk) */
+  p(56,113,14,9,"#b46a3a");p(58,111,10,2,"#8a4a24");p(59,111,8,1,"#2d150a");p(57,114,2,5,"#e4a06b");p(54,114,2,3,"#8a4a24");p(70,114,2,3,"#8a4a24");p(57,122,12,1,"#6e3a1c");
+  /* meşale sapları */
+  p(23,88,2,18,"#6b4a2b");p(101,88,2,18,"#6b4a2b");p(21,86,6,3,"#4a3220");p(99,86,6,3,"#4a3220")}
+function drawFx(){const c=$("#fx").getContext("2d");c.clearRect(0,0,126,224);[[24,83],[102,83]].forEach(([x,y])=>{const f=Math.random()*3|0;
+  const g=c.createRadialGradient(x,y,1,x,y,34);g.addColorStop(0,"rgba(255,170,70,.34)");g.addColorStop(1,"rgba(255,170,70,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,34,0,7);c.fill();
+  c.fillStyle="#e8561c";c.fillRect(x-2,y-4+f%2,4,5);c.fillStyle="#ff9a2a";c.fillRect(x-1,y-6+f%2,3,4);c.fillStyle="#ffe27a";c.fillRect(x,y-4+f%2,1,3)})}
+drawBG();drawFx();setInterval(drawFx,150);reset();
+})();
+</script>
+</body>
+</html>

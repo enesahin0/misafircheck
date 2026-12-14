@@ -27,6 +27,7 @@ Her iddianın yanında kanıt etiketi vardır: **[P]** proje dosyasından doğru
 | `diyaloglar/` | Ana diyalogların **okunabilir dökümü** (`K1_zemheri.md … K9_buyuk_muhakeme.md`, Kısım başına bir dosya). `build_dialogue.py … ana` üretir; elle düzenlemeyin |
 | `tanitim/` | Hikâyeyi bilmeyen birine: tek sayfa PDF, karakter kartları (PDF + Markdown) ve bunları yeniden üreten kaynaklar. Bkz. `tanitim/README.md` (zincirin parçası değildir) |
 | `YAZIM_AYARI.md` | **Diyalog yazacaksan önce bunu oku:** oyuncuya görünen metnin kuralları, kötü→iyi örnekler, sahne kartı biçimi, kabul kapıları. Denetim betiği `calc/kontrol_yazim.py` (zincirin parçası değildir). Mevcut ana diyalogların yalnız %23'ü bu kurallara uyuyor |
+| `DEVRALMA.md` · `onizleme/` | Yeni oturum için devralma notu (durum, kırmızı çizgiler, ilk işler, açık kararlar); kutucuk önizleyici (`onizleme/build_onizleme.py` telefonda oynanan tek HTML üretir) |
 
 > **`data/` ile `out/` farkı.** Betikler çıktıyı `docs/story/out/` altına yazar (yoksa oluşturur) ve orayı **pakete koymadık**; `data/` o çıktının (`out/data/`) gönderilen kopyasıdır. Zinciri çalıştırırsanız `diff -r data out/data` yalnız `canon/` farkını göstermelidir. Veri dosyalarını **elle düzenlemeyin**: kaynak `calc/sd_*.py`’dir; değiştirip zinciri yeniden çalıştırın.
 
