@@ -1,0 +1,12 @@
+import { describe, expect, it } from 'vitest';
+import OUT from '../hamur/src/outlines.json';
+import { PINS, type Poly, Spread, areaOf, best, cutOut, field, fill, polyArea, rollWord, sheet, wordOf } from '../hamur/src/free.ts';
+const P = OUT as unknown as Record<string, Poly>, D = field(sheet(14, 1));
+const pull = (s: Spread, a: number, off: number, p: { long: number; heft: number }) => { s.lift(); const c = Math.cos(a), n = Math.sin(a); for (let t = -3.4; t < 3.4; t += 0.2) s.roll(-n * off + c * t, c * off + n * t, -n * off + c * (t + 0.2), c * off + n * (t + 0.2), p.long, p.heft); }, V = Math.PI / 2;
+describe('Cookie Mood: dough without squares', () => {
+  it('a sheet has the size it is asked for', () => { expect(polyArea(sheet(14, 1))).toBeCloseTo(14, 1); expect(Math.abs(areaOf(D) - 14)).toBeLessThan(0.3); });
+  it('a cutter in the middle is full, half over the edge it is not, beside the dough it is empty', () => { const x = Math.max(...sheet(14, 1).map((p) => p[0]!)); expect(fill(D, P.heart!, 0, 0)).toBe(1); const h = fill(D, P.heart!, x, 0); expect(h).toBeGreaterThan(0.3); expect(h).toBeLessThan(0.7); expect(fill(D, P.heart!, x + 2, 0)).toBe(0); expect(wordOf(1)).toBe('perfect'); expect(wordOf(0.9)).toBe('good'); expect(wordOf(h)).toBe('bad'); });
+  it('a cut takes the cookie out of the dough, and the same place is empty afterwards', () => { const E = cutOut(D, P.star!, 0.5, 0); const lost = areaOf(D) - areaOf(E); expect(lost).toBeGreaterThan(polyArea(P.star!)); expect(lost).toBeLessThan(polyArea(P.star!) * 1.2); expect(fill(E, P.star!, 0.5, 0)).toBeLessThan(0.02); expect(best(E, P.heart!).f).toBeGreaterThan(0.95); });
+  it('rolling over the same place again and again never opens the dough', () => { const s = new Spread(D, 0.6); for (let i = 0; i < 12; i++) pull(s, V, 0, PINS[0]); expect(s.closing).toBe(false); const d = s.done; pull(s, V, 0, PINS[0]); expect(s.done - d).toBeLessThan(0.001); });
+  it('the small pin needs five good pulls, the middle one more than one, the big one a single pull', () => { const go = (p: (typeof PINS)[number], ways: [number, number][]) => { const s = new Spread(D, 0.6); let n = 0; for (const [a, o] of ways) { if (s.closing) break; pull(s, a, o, p); n++; } return s.closing ? n : 99; }; expect(go(PINS[0], [[V, -1], [V, 1], [0, -1], [0, 1], [V, 0]])).toBe(5); expect(go(PINS[1], [[V, 0], [0, 0]])).toBeGreaterThan(1); expect(go(PINS[2], [[V, 0]])).toBe(1); expect(rollWord(5, 5)).toBe('perfect'); expect(rollWord(7, 5)).toBe('good'); expect(rollWord(8, 5)).toBe('bad'); });
+});

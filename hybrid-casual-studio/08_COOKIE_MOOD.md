@@ -49,6 +49,12 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 
 **İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`, ilk üç pişirmede 1,35 saniye, en dar 0,90), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
 
+**Elle kesme denemesi (22 Aralık, kurucu istedi; asıl oyuna henüz girmedi):** ayrı sayfa, `npm run hamur:deneme` → `hamur/dist-deneme/deneme.html`. Kurucunun derdi: "oyunda hata yapma şansım yok".
+- Hamurda kare yok (`src/free.ts`): kalıp nereye konursa oradan keser, taşan yer kurabiyede eksik kalır. Doluluk %96,5 ve üstü Mükemmel, %86 ve üstü İyi, altı Kötü. Kötü kesim bölümü bitirmez. Geri al yok.
+- Merdane hamurun üstünde gezdirilir (`Spread`): yalnız geçtiği yer açılır, aynı yerden geçmek bir şey kazandırmaz, hamur kesik çizgili en büyük alana kadar büyür. Küçük merdane en iyi 5, orta 2, büyük 1 çekiş (`tools/pins.ts` ölçer). En iyi sayı Mükemmel, 1-2 fazlası İyi.
+- Yoğurunca hamurun %6'sı gider.
+- Kurucu beğenirse sıra: elle süsleme (kurabiye başına 2-3 saniye, aynı üç söz), sonra merdane geliştirme ve özellikli merdaneler (mühürle), sonra 62 bölümün hamur miktarını yeniden ayarlama. Üç mühür kesme, pişirme, süsleme olur.
+
 **İki tepsi, canlı logo, yanan kurabiye (22 Aralık, kurucu istedi):**
 - Bir tepside en fazla 4 kurabiye durur. 5 ve üstü siparişler iki tepsiye bölünür (`Level.first`, bölmeyi `tools/trays.ts` yapar; yoğurma sayısı değişmez, dikkatsiz oynayışın kazanma oranı eskisine yakın tutulur). İlk tepsi dolunca sağa kayıp gider, ikincisi gelir (`main.ts` `swap`). "Sırada" etiketi ikinci tepsinin kalıplarını önceden gösterir. Tek pişirme: iki tepsi arka arkaya fırına girer. `tools/levels.ts`, `cocoa.ts` ya da `colour.ts` yeniden çalıştırılırsa ardından `trays.ts` de çalıştırılmalı.
 - Kurabiyeler tepside gerçek enlerine göre ortalanır (`WIDE`).
