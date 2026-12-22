@@ -345,7 +345,7 @@ export class UI {
       const st = save.stars.slice(i * 10, i * 10 + 10).reduce((a, b) => a + (b || 0), 0);
       return `<figure class="${open ? '' : 'off'}${i === now ? ' here' : ''}"><img src="${postcard(c.id)}" alt="" loading="lazy"><figcaption><b>${t(`city_${c.id}` as Key)}</b><small>${open ? `${st}/30 ★` : t('locked', { n: i * 10 + 1 })}</small></figcaption></figure>`;
     }).join('')}</div>`, {});
-    this.$('.album .here')?.scrollIntoView({ block: 'center' });
+    this.$('.album .here')?.scrollIntoView({ block: 'nearest' });
   }
   /** Covers the screen with the next stop's postcard while its look is being built. */
   travel(stop: number, arrive: () => void): void {
