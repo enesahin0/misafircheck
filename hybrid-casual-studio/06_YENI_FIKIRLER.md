@@ -39,3 +39,5 @@ Kurucu ilk denemeleri görsel olarak basit buldu. **Son Hamur** ve **Balık Hik�
 | Minyatür Şehir | Akşam maketi, sığ odak | Işık yüksek binadan alçak komşuya akar, kat ekleyerek yol açılır | Bütün şehir yanar, tramvay ve havai fişek |
 
 Denetlenen: 12 bölümün hepsi hem dokunma girdisiyle hem Çözüm düğmesiyle kazanıldı; Tatlı, Balık ve Hamur'da kaybetme yolu da denendi. Denetlenmeyen: gerçek telefonda akıcılık ve ses. Tatlı Tezgâhı ve Minyatür Şehir için benzer oyun taraması yapılmadı.
+
+**Kurucunun kararı:** Son Hamur geliştirilmek üzere ayrıldı. Balık Hikâyesi’nin görsel tarzı çok beğenildi; başka oyunlarda kullanmak için `07_KIL_STILI.md` yazıldı. Tatlı Tezgâhı ve Minyatür Şehir için karar yok.
