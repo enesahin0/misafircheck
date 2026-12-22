@@ -1,11 +1,12 @@
 /** Firework shows: rockets, bursts (gfx/burst.ts) and small sparks. */
 import { Color, Mesh, MeshStandardMaterial, type Scene, type ShaderMaterial } from 'three';
-import type { Backdrop } from '../gfx/backdrop';
+import type { Sky } from '../gfx/sky';
 import { burstGeometry, burstLife, burstMaterial } from '../gfx/burst';
 import type { Clock } from '../gfx/clock';
 import { ease } from '../gfx/clock';
 import { Dust } from '../gfx/dust';
 import { rocketGeometry } from '../gfx/props';
+import { LAYER } from './kit';
 import { PAINTS } from './textures';
 
 /** radius of a burst of size 1 in CSS px */
@@ -21,10 +22,9 @@ export class Fireworks {
   /** device pixels per CSS pixel in the sky picture */
   px = 1;
   toWorld: (x: number, y: number) => [number, number] = (x, y) => [x, y];
-  toUv: (x: number, y: number) => [number, number] = () => [0.5, 0.5];
-  /** the light that falls on the rack */
+  /** the light that falls on the scene */
   onLight: (x: number, y: number, c: Color, power: number) => void = () => {};
-  constructor(private front: Scene, private back: Backdrop, private clock: Clock) {
+  constructor(private front: Scene, private back: Sky, private clock: Clock) {
     this.glow = new Dust(front, 520, true); this.smoke = new Dust(front, 140, false);
   }
   get count() { return this.live.length; }
@@ -36,7 +36,7 @@ export class Fireworks {
     m.uniforms.R.value = RADIUS * scale; m.uniforms.wide.value *= this.px * (0.8 + 0.2 * scale); this.view(m);
     const o = new Mesh(burstGeometry(color), m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, 0); o.rotation.set((Math.random() - 0.5) * 0.7, Math.random() * 6.28, 0); o.rotation.order = 'XYZ'; o.frustumCulled = false; o.renderOrder = 5;
     this.back.scene.add(o); this.live.push({ o, m, t: 0, life: burstLife(color) });
-    const [u, v] = this.toUv(x, y), power = (this.calm ? 0.3 : 1) * scale; this.back.light(u, v, col.clone().lerp(new Color('#fff'), 0.18), power); this.onLight(x, y, col, power);
+    this.onLight(x, y, col, (this.calm ? 0.3 : 1) * scale);
   }
   /** size of the sky picture in pixels */
   size: [number, number] = [390, 844];
@@ -52,7 +52,7 @@ export class Fireworks {
   }
   /** rocket flies up with a trail, then calls `done` at the top */
   rocket(x: number, y: number, tx: number, ty: number, color: number, ms: number, done: () => void, size = 26): void {
-    const c = new Color(PAINTS[color].hex), gold = new Color('#ffc46b'), o = new Mesh(rocketGeometry, new MeshStandardMaterial({ color: c, vertexColors: true, emissive: c, emissiveIntensity: 1.1, roughness: 0.3 }));
+    const c = new Color(PAINTS[color].hex), gold = new Color('#ffc46b'), o = new Mesh(rocketGeometry, new MeshStandardMaterial({ color: c, vertexColors: true, emissive: c, emissiveIntensity: 0.7, roughness: 0.3, transparent: true })); o.renderOrder = LAYER.rocket;
     const st = { p: 0 }, y0 = y; this.front.add(o); this.rockets.add(o); this.puff(x, y, 7);
     this.clock.to(st, { p: 1 }, { ms, ease: ease.inCubic, step: () => {
       const e = st.p, cx = x + (tx - x) * e * e, cy = y0 + (ty - y0) * e, [wx, wy] = this.toWorld(cx, cy);

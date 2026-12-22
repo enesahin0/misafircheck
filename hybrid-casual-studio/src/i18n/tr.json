@@ -7,7 +7,7 @@
  "moves": "hamle",
  "next": "Sıradaki",
  "retry": "Tekrar dene",
- "home": "Ana ekran",
+ "home": "Ana sayfa",
  "close": "Kapat",
  "free": "Ücretsiz",
  "shop": "Mağaza",
@@ -105,5 +105,18 @@
  "city_copenhagen": "Kopenhag",
  "city_cairo": "Kahire",
  "city_mexico": "Meksiko",
- "city_singapore": "Singapur"
+ "city_singapore": "Singapur",
+ "giftShort": "Hediye",
+ "offerShort": "Fırsat",
+ "streakShort": "Seri",
+ "showShort": "Gösteri",
+ "cities": "Şehirler",
+ "cats": "Kediler",
+ "catsBody": "Arkadaşını seç. Terasta dokununca zıplar!",
+ "levelWord": "Bölüm",
+ "cat0": "Tarçın",
+ "cat1": "Pamuk",
+ "cat2": "Düğme",
+ "cat3": "Duman",
+ "cat4": "Smokin"
 }

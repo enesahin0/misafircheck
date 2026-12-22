@@ -1,9 +1,0 @@
-/* Felt patches with a running stitch along the edge. */
-html[data-look=knit]{--panel:#f6eddd;--panel-sh:inset 0 0 0 1px #fffaf0,0 3px 0 #c9b79a,0 7px 12px rgba(12,28,52,.35);--ink:#2b3d63;--icon:#cf4a3c;--r:18px;--rc:34px;--rb:24px;--card:#f8f0e2;--card-sh:inset 0 0 0 9px #5d7fae,inset 0 0 0 11px #fff6e6,0 7px 0 #3d5a85,0 24px 44px rgba(8,20,42,.55);--card-ink:#2b3d63;--soft:#59678a;--head:#b83c30;--well:#ebdfc9;--well-sh:none;--line:#dccdb2;
---boost:#cf4a3c;--boost-sh:0 4px 0 #8d2a22,0 9px 14px rgba(12,28,52,.35);--boost-ink:#fff6e8;--boost-icon:#ffe7bd;--go:#f0ad35;--go-ink:#4c2708;--go-sh:0 5px 0 #b26f10,0 11px 16px rgba(12,28,52,.3);--alt:#5073a8;--alt-sh:0 5px 0 #324f7c;--buy:#2b8a5f;--buy-sh:0 5px 0 #17603f;--ad:#3a68c4;--ad-sh:0 4px 0 #234489;--good:#2b8a5f;--hero:#456b9f;--warn:#a8432a;--star:#f0a526;--star-off:#dccdb2;--fill:#cf4a3c;--track:#dacbb0;--tag:#cf4a3c;--sky-hot:#ffe2a0;--sky-sh:0 1px 0 #10284a,0 2px 5px #0c2140,0 0 9px #0c2140;
---logo1:#fff8ea;--logo1-sh:0 3px 0 #cbd9e6,0 7px 0 #456b9f,0 14px 18px rgba(8,20,42,.5);--logo2:#ffc34a;--logo2-sh:0 3px 0 #e58a2a,0 7px 0 #a8372b,0 14px 18px rgba(8,20,42,.5);--pop-sh:0 4px 0 #b83c30,0 10px 14px rgba(8,20,42,.55);--veil:14 30 54}
-html[data-look=knit] :is(.pill,.round,.mid,.tile,.tour,.boost,.cta,.adbtn,.offer,.tip,.toast,.row.hero):not(:focus-visible){outline:2px dashed var(--th,#c4a27a);outline-offset:-6px}
-html[data-look=knit] :is(.pill,.round):not(:focus-visible){outline-width:1.5px;outline-offset:-4px}
-html[data-look=knit] .boost{--th:#f5b9a4}html[data-look=knit] .cta{--th:#fff0c4}html[data-look=knit] :is(.cta.alt,.offer,.row.hero,.adbtn){--th:#bcd0ec}html[data-look=knit] .gemcta{--th:#b6e4cc}
-html[data-look=knit] .card{padding:32px 24px 26px}html[data-look=knit] .modal.shop .card{padding-inline:20px}html[data-look=knit] .x{top:18px;right:18px}
-html[data-look=knit] .pop.info{top:26vh}html[data-look=knit] .chain{top:calc(32.5vh - 58px)}

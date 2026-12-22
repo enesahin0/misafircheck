@@ -34,10 +34,10 @@ export function buildShow(n: number): LevelDef {
   }
   throw new Error('show: no layout');
 }
-const EMOJI = ['❤️', '⭐', '💚', '💎', '💜', '🌸', '🧡', '🤍', '💙'];
+const EMOJI = ['❤️', '⭐', '🍀', '💧', '🌙', '🌸', '⚡', '🤍', '🟦'];
 /** Spoiler-free result: rockets in launch order, a dot where the chain broke. */
 export function shareText(n: number, launches: { color: number; chain: number }[], score: number, won: boolean): string {
   const row = launches.map((l, i) => (i && l.chain === 1 ? '·' : '') + EMOJI[l.color]).join('');
   const best = Math.max(0, ...launches.map((l) => l.chain));
-  return `Sortacular Daily Show #${n}\n${row}${won ? ' 🎆' : ' 💨'}\n🔗x${best}  ${score}`;
+  return `Popati Daily Show #${n}\n${row}${won ? ' 🎆' : ' 💨'}\n🔗x${best}  ${score}`;
 }

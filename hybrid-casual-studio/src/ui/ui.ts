@@ -4,13 +4,11 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import economy from '../config/economy.json';
 import release from '../config/release.json';
-import { signPicture } from '../looks/sign';
 import { CITIES, cityAt, cityOf } from '../game/city';
-import { shellDataUrl } from '../game/textures';
 import type { App } from '../game/app';
 import { streakAfterLoss, streakMoves } from '../game/app';
 import type { MoveResult, State } from '../core/rules';
-import { FINALE_CHAIN, FUSE_MOVES } from '../core/rules';
+import { FINALE_CHAIN, FUSE_MOVES, starsFor } from '../core/rules';
 import { showNumber } from '../core/show';
 import { adsMode, openAdPrivacy, watchRewarded } from '../services/ads';
 import { track } from '../services/analytics';
@@ -20,29 +18,14 @@ import { buy, catalog, gemValue, product, restore } from '../services/iap';
 import { LANGS, currentLang, t, type Key } from '../services/i18n';
 import { persist, save, today, totalStars, type Booster } from '../services/save';
 
-const I = {
-  gem: '<svg viewBox="0 0 24 24" class="i gem"><path d="M6 3h12l4 6-10 12L2 9z" fill="#4be0ff"/><path d="M6 3l3 6h6l3-6M2 9h20M9 9l3 12 3-12" fill="none" stroke="#0a78b8" stroke-width="1.3"/><path d="M6 3h6L9 9H2z" fill="#c9f6ff"/></svg>',
-  star: '<svg viewBox="0 0 24 24" class="i"><path d="M12 1.8l3.1 6.6 7.1.9-5.2 5 1.3 7.2L12 18l-6.3 3.5L7 14.3 1.8 9.3l7.1-.9z" fill="currentColor"/></svg>',
-  play: '<svg viewBox="0 0 24 24" class="i"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
-  gear: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M13.8 2l.5 2.6c.6.2 1.2.5 1.7.9l2.5-.9 1.8 3.1-2 1.7a7 7 0 010 2l2 1.7-1.8 3.1-2.5-.9c-.5.4-1.1.7-1.7.9l-.5 2.8h-3.6l-.5-2.8c-.6-.2-1.2-.5-1.7-.9l-2.5.9-1.8-3.1 2-1.7a7 7 0 010-2l-2-1.7 1.8-3.1 2.5.9c.5-.4 1.1-.7 1.7-.9L10.200 2zM12 7.600a2.800 2.800 0 100 5.600 2.800 2.800 0 000-5.600z"/></svg>',
-  bag: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M5 8h14l1.200 13H3.800zM8 9V7a4 4 0 018 0v2h-2V7a2 2 0 00-4 0v2z"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" class="i"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></g></svg>',
-  gift: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M3 8h18v4H3zM4.500 13.500h6.500V21H4.500zM13 13.500h6.500V21H13zM12 7C8 7 6 5.500 7 3.500s4-.5 5 3.500c1-4 4-5.500 5-3.500S16 7 12 7z"/></svg>',
-  cal: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M4 5h3V3h2v2h6V3h2v2h3v16H4zm2 5v9h12v-9z"/><path fill="currentColor" d="M12 11l1 2.100 2.300.3-1.700 1.600.4 2.300-2-1.100-2 1.100.4-2.300-1.700-1.600 2.300-.3z"/></svg>',
-  undo: '<svg viewBox="0 0 24 24" class="i"><path fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" d="M8 5L4 9l4 4M4.500 9H14a5 5 0 010 10H9"/></svg>',
-  tube: '<svg viewBox="0 0 24 24" class="i"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" d="M5 4h8M6.500 4v12.500a2.500 2.500 0 005 0V4M18 9v7M14.500 12.500h7"/></svg>',
-  remix: '<svg viewBox="0 0 24 24" class="i"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M3 7h4l9 10h5M3 17h4l2.500-2.800M13.500 9.800L16 7h5M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500"/></svg>',
-  shield: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z"/></svg>',
-  flame: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M13 2c1 4 6 6.500 6 12a7 7 0 01-14 0c0-3 1.500-4.500 3-6.500.3 2 1 3 2 3.500C9.500 8 10.500 4.500 13 2z"/></svg>',
-  pig: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M4 12c0-4 3.500-6 8-6 1.500 0 2.800.2 4 .7L19 5v3.500c.8.700 1.300 1.500 1.600 2.500H22v4h-2c-.5.900-1.200 1.600-2 2.100V20h-3v-1.700H9.500V20h-3v-2.700C5 16.200 4 14.400 4 12z"/></svg>',
-  ad: '<svg viewBox="0 0 24 24" class="i"><path fill="currentColor" d="M3 5h18v14H3zm7 3.500v7l6-3.500z" fill-rule="evenodd"/></svg>',
-  x: '<svg viewBox="0 0 24 24" class="i"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>',
-};
+/** Pictures from tools/art, by file name */
+const files = import.meta.glob<string>('../assets/kit/*.webp', { eager: true, query: '?url', import: 'default' });
+const kit = (name: string): string => files[`../assets/kit/${name}.webp`] ?? '';
+const icon = (name: string): Html => `<img class="i" src="${kit(`i-${name}`)}" alt="" draggable="false">`;
+const I = { gem: icon('gem'), star: icon('star'), play: icon('play'), gear: icon('gear'), bag: icon('bag'), globe: icon('globe'), gift: icon('gift'), ticket: icon('ticket'), undo: icon('undo'), tube: icon('tube'), remix: icon('mix'), shield: icon('shield'), flame: icon('flame'), pig: icon('pig'), ad: icon('ad'), home: icon('home'), rocket: icon('rocket'), paw: icon('paw'), coin: icon('coin'), lock: icon('lock') };
+const CATS = 5;
 type Html = string;
 const fmt = (n: number) => n.toLocaleString(currentLang());
-
-const cards = import.meta.glob<string>('../assets/cities/*.webp', { eager: true, query: '?url', import: 'default' });
-const postcard = (id: string): string => cards[`../assets/cities/${id}.webp`] ?? '';
 
 export class UI {
   app!: App;
@@ -75,13 +58,13 @@ export class UI {
   }
   blocked(): boolean { return this.modals.length > 0; }
   closeAll(): void { this.modals.forEach((m) => m.remove()); this.modals = []; }
-  private modal(cls: string, html: Html, actions: Record<string, (b: HTMLElement) => unknown>, closable = true): HTMLElement {
+  private modal(cls: string, title: string, html: Html, actions: Record<string, (b: HTMLElement) => unknown>, closable = true, above: Html = ''): HTMLElement {
     const m = document.createElement('div');
     m.className = `modal ${cls}`;
-    m.innerHTML = `<div class="card" role="dialog" aria-modal="true">${closable ? `<button class="x" data-a="close" aria-label="${t('close')}">${I.x}</button>` : ''}${html}</div>`;
+    m.innerHTML = `<div class="wrap">${above}<div class="card" role="dialog" aria-modal="true"><h2${title.length > 20 ? ' class="tight"' : ''}><span>${title}</span></h2>${closable ? `<button class="x" data-a="close" aria-label="${t('close')}"></button>` : ''}<div class="scroll">${html}</div></div></div>`;
     const close = () => { m.remove(); this.modals = this.modals.filter((k) => k !== m); this.wallet(); };
     this.wire(m, { close, ...actions });
-    if (closable) m.addEventListener('click', (e) => { if (e.target === m) close(); });
+    if (closable) m.addEventListener('click', (e) => { if (e.target === m || (e.target as HTMLElement).className === 'wrap') close(); });
     this.root.append(m); this.modals.push(m);
     return m;
   }
@@ -90,7 +73,10 @@ export class UI {
     if (top) { this.$('[data-a=close]', top)?.click(); return; }
     if (this.app.mode === 'play') this.settings(); else void Native.minimizeApp();
   }
-  private walletHtml(): Html { return `<button class="pill wallet" data-a="shop" aria-label="${t('shop')}">${I.gem}<b class="gems">${fmt(save.gems)}</b><i class="plus">+</i></button>`; }
+  private walletHtml(): Html { return `<button class="pill wallet" data-a="shop" aria-label="${t('shop')}">${I.gem}<b class="gems">${fmt(save.gems)}</b><i class="plus"></i></button>`; }
+  private purse(): Html { return `<span class="pill purse">${I.gem}<b class="gems">${fmt(save.gems)}</b></span>`; }
+  private cat(k = save.cat): Html { return `<img class="body" src="${kit(`cat${k}`)}" alt="" draggable="false"><img class="blink" src="${kit(`blink${k}`)}" alt="" draggable="false">`; }
+  private sign(city: number): Html { const name = t(`city_${cityAt(city).id}` as Key); return `<div class="sign${name.length > 9 ? ' w3' : name.length > 6 ? ' w2' : ''}"><span>${name}</span></div>`; }
   wallet(): void { document.querySelectorAll('.gems').forEach((e) => { e.textContent = fmt(save.gems); }); }
   private cost(gems: number): Html { return `<span class="cost">${I.gem}${gems}<small>≈ ${gemValue(gems)}</small></span>`; }
 
@@ -99,29 +85,33 @@ export class UI {
     this.closeAll(); this.clearTip();
     document.documentElement.lang = currentLang();
     const n = save.level, city = cityOf(n), p = (n - 1) % 10, giftReady = save.daily.last !== today(), showDone = save.show.date === today();
-    const cityName = t(`city_${CITIES[city % CITIES.length].id}` as Key);
     const starterOn = n >= economy.starterOfferFromLevel && !save.owned.includes('starter_pack');
+    const tile = (a: string, pic: Html, label: string, badge = '') => `<button class="tile" data-a="${a}">${pic}<b class="o">${label}</b>${badge ? `<i class="badge">${badge}</i>` : ''}</button>`;
+    const tab = (a: string, pic: Html, label: string, on = false, dot = false) => `<button class="${on ? 'on' : ''}" data-a="${a}"${on ? ' aria-current="page"' : ''}>${pic}<b class="o">${label}</b>${dot ? '<i class="badge">!</i>' : ''}</button>`;
     this.root.innerHTML = `
       <div class="home">
-        <header>${this.walletHtml()}<span class="pill"><span class="gold">${I.star}</span><b>${fmt(totalStars())}</b></span><span class="sp"></span><button class="round" data-a="settings" aria-label="${t('settings')}">${I.gear}</button></header>
-        <h1 class="logo"><span>Sort</span><span>acular</span></h1>
-        <div class="sp2"></div>
-        <div class="side">
-          <button class="tile" data-a="show">${I.cal}<span>${t('show')}</span>${showDone ? '<i class="ok">✓</i>' : '<i class="dot"></i>'}</button>
-          <button class="tile" data-a="gift">${I.gift}<span>${t('gift')}</span>${giftReady ? '<i class="dot"></i>' : ''}</button>
-          <button class="tile" data-a="album">${I.globe}<span>${t('album')}</span></button>
-          <button class="tile" data-a="shop">${I.bag}<span>${t('shop')}</span></button>
-        </div>
-        ${starterOn ? `<button class="offer" data-a="starter"><b>${t('starter')}</b><span>${this.grantHtml('starter_pack')}</span><em>${product('starter_pack').price}</em></button>` : ''}
-        <div class="tour"><div><b>${cityName}</b><small>${p}/10</small></div><div class="bar"><i style="width:${p * 10}%"></i></div></div>
-        <button class="cta" data-a="play">${I.play}<span>${save.run.level === n ? t('continue') : t('play')}<small>${t('level', { n })}</small></span></button>
-        ${save.winStreak >= 2 ? `<div class="streak">${I.flame}${t('streak')} ${save.winStreak}${streakMoves(save.winStreak) ? ` · ${t('addMoves', { n: streakMoves(save.winStreak) })}` : ''}</div>` : '<div class="streak ghost">&nbsp;</div>'}
+        <button class="mascot" data-a="pet" aria-label="${t(`cat${save.cat}` as Key)}">${this.cat()}</button>
+        <header>${this.walletHtml()}<span class="pill">${I.star}<b>${fmt(totalStars())}</b></span><span class="sp"></span><button class="round" data-a="settings" aria-label="${t('settings')}">${I.gear}</button></header>
+        <h1 class="logo"><img src="${kit('logo')}" alt="Popati" draggable="false"></h1>
+        ${this.sign(city)}
+        <div class="trip"><i style="width:${p * 10}%"></i><b class="o">${p}/10</b></div>
+        <div class="side left">${tile('gift', I.gift, t('giftShort'), giftReady ? '1' : '')}</div>
+        <div class="side right">${starterOn ? tile('starter', I.coin, t('offerShort')) : ''}${save.winStreak >= 2 ? tile('streak', I.rocket, `${t('streakShort')} ${save.winStreak}`) : ''}</div>
+        <span class="sp"></span>
+        <button class="cta play" data-a="play"><span class="o">${t('level', { n })}</span></button>
+        <nav>${tab('shop', I.bag, t('shop'))}${tab('cats', I.paw, t('cats'))}${tab('home', I.home, t('home'), true)}${tab('album', I.globe, t('cities'))}${tab('show', I.ticket, t('showShort'), false, !showDone)}</nav>
       </div>`;
     const home = this.$('.home')!;
     this.wire(home, {
-      play: () => this.app.play(), shop: () => this.shop('home'), settings: () => this.settings(), album: () => this.album(),
+      play: () => this.app.play(), shop: () => this.shop('home'), settings: () => this.settings(), album: () => this.album(), cats: () => this.cats(), pet: (b) => this.pet(b), home: () => {},
       gift: () => this.gift(), show: () => this.show(), starter: () => this.offer('starter_pack', 'home'),
+      streak: () => this.message(`${t('streak')}: ${save.winStreak} · ${t('addMoves', { n: streakMoves(save.winStreak) })}`),
     });
+  }
+  /** The cat hops when it is stroked. */
+  private pet(b: HTMLElement): void {
+    b.animate([{ transform: 'none' }, { transform: 'scale(1.05,.93)', offset: 0.2 }, { transform: 'translateY(-7%) scale(.97,1.04)', offset: 0.5 }, { transform: 'scale(1.04,.95)', offset: 0.8 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' });
+    const s = this.app.stage; s.fx.burst(s.vw * (0.3 + Math.random() * 0.4), s.vh * 0.3, Math.floor(Math.random() * 9), 0.6); audio.reveal();
   }
 
   // ---------- HUD ----------
@@ -130,13 +120,14 @@ export class UI {
     const d = app.def, tag = app.isShow ? t('show') : d.tag === 'hard' ? t('hard') : d.tag === 'finale' ? t('finale') : '';
     this.root.innerHTML = `
       <div class="hud ${d.tag}">
-        <header><button class="round" data-a="menu" aria-label="${t('settings')}">${I.gear}</button>
-          <div class="mid"><small>${app.isShow ? `#${-d.id}` : t('level', { n: d.id })}</small><b class="moves">${app.state.moves}</b><small>${t('moves')}</small></div>
-          ${this.walletHtml()}</header>
-        ${tag ? `<div class="tag">${tag}</div>` : ''}
+        <header><div class="lv"><small class="o">${app.isShow ? t('showShort') : t('levelWord')}</small><b class="o">${app.isShow ? `#${-d.id}` : d.id}</b></div>
+          <div class="mid"><b class="moves">${app.state.moves}</b><small>${t('moves')}</small></div>
+          <div class="live">${I.star.repeat(3)}</div></header>
+        ${this.sign(cityOf(app.isShow ? save.level : d.id))}
+        ${tag ? `<div class="tag o">${tag}</div>` : ''}
         <div class="chain" aria-live="polite"></div>
         <div class="tip" hidden></div>
-        <footer>${(['undo', 'tube', 'remix'] as Booster[]).map((k) => `<button class="boost" data-a="${k}" data-k="${k}">${I[k]}<span>${t(k)}</span><i></i></button>`).join('')}</footer>
+        <footer>${(['undo', 'tube', 'remix'] as Booster[]).map((k) => `<button class="boost" data-a="${k}" data-k="${k}">${I[k]}<b class="o">${t(k)}</b><i class="badge"></i></button>`).join('')}<button class="boost" data-a="menu">${I.gear}<b class="o">${t('settings')}</b></button></footer>
       </div>`;
     this.hud = this.$('.hud')!;
     this.wire(this.hud, {
@@ -148,11 +139,11 @@ export class UI {
     this.score(app.state); this.chain(app.state);
   }
   boosters(app: App): void {
-    this.hud.querySelectorAll<HTMLButtonElement>('.boost').forEach((b) => {
+    this.hud.querySelectorAll<HTMLButtonElement>('.boost[data-k]').forEach((b) => {
       const k = b.dataset.k as Booster, locked = !app.isShow && save.level < economy.boosterUnlock[k];
       b.disabled = locked;
       b.title = locked ? t('locked', { n: economy.boosterUnlock[k] }) : t(k);
-      this.$('i', b)!.textContent = locked ? '🔒' : save[k] > 0 ? String(save[k]) : '+';
+      const c = this.$('i.badge', b)!; c.className = `badge${locked ? ' lock' : save[k] > 0 ? '' : ' more'}`; c.textContent = locked || save[k] <= 0 ? '' : String(save[k]);
     });
     this.wallet();
   }
@@ -166,9 +157,10 @@ export class UI {
       const f = document.createElement('i'); f.className = 'gain'; f.textContent = `+${gained}`; m.parentElement!.append(f); setTimeout(() => f.remove(), 900);
     }
   }
-  score(_s: State): void { /* score is shown on the result card; the HUD stays calm on purpose */ }
+  score(s: State): void { const n = this.app.isShow ? (s.launched ? 3 : 0) : s.launched ? starsFor(this.app.def, s.score) : 0; this.root.querySelectorAll('.live .i').forEach((e, k) => e.classList.toggle('on', k < n)); }
   chain(s: State): void {
     const c = this.$('.chain'); if (!c) return;
+    this.hud.classList.toggle('burning', s.chain > 0);
     c.className = `chain${s.chain ? ' on' : ''}${s.chain >= FINALE_CHAIN ? ' hot' : ''}`;
     c.innerHTML = s.chain ? `<b>${t('chain', { n: s.chain })}</b><small>${t('fuseHint', { n: s.fuse || FUSE_MOVES })}</small>` : '';
   }
@@ -176,7 +168,7 @@ export class UI {
     const word = t(r.chain >= 4 ? 'w4' : (`w${r.chain}` as Key));
     if (r.chain < FINALE_CHAIN || r.chain === FINALE_CHAIN) this.pop(word, r.chain >= FINALE_CHAIN ? 'finale' : `h${r.chain}`);
     const p = document.createElement('div'); p.className = 'points'; p.textContent = `+${fmt(r.points)}`;
-    p.style.left = `${Math.max(50, Math.min(innerWidth - 50, x))}px`; p.style.top = `${y + 46}px`;
+    p.style.left = `${Math.max(50, Math.min(this.app.stage.vw - 50, x))}px`; p.style.top = `${y + 46}px`;
     this.root.append(p); setTimeout(() => p.remove(), 1000);
     this.chain(this.app.state);
   }
@@ -188,7 +180,7 @@ export class UI {
   toast(key: Key, vars = {}): void { this.message(t(key, vars)); }
   private message(text: string): void {
     document.querySelectorAll('.toast').forEach((e) => e.remove());
-    const e = document.createElement('div'); e.className = 'toast'; e.textContent = text; document.body.append(e); setTimeout(() => e.remove(), 2600);
+    const e = document.createElement('div'); e.className = 'toast'; e.textContent = text; this.root.parentElement!.append(e); setTimeout(() => e.remove(), 2600);
   }
   tip(key: Key, ms = 0): void {
     const e = this.$('.tip'); if (!e) return;
@@ -203,8 +195,7 @@ export class UI {
     this.clearTip();
     const show = app.isShow, doubleOk = r.gems > 0 && !show;
     const cityName = t(`city_${CITIES[r.city % CITIES.length].id}` as Key);
-    const m = this.modal('win', `
-      <h2>${r.chest ? t('chest', { city: cityName }) : t('win')}</h2>
+    const m = this.modal('win', r.chest ? t('chest', { city: cityName }) : t('win'), `
       <div class="stars">${[0, 1, 2].map((i) => `<span class="${i < r.stars ? 'on' : ''}" style="--i:${i}">${I.star}</span>`).join('')}</div>
       <dl><div><dt>${t('score')}</dt><dd>${fmt(app.state.score)}</dd></div><div><dt>${t('bestChain')}</dt><dd>x${app.state.maxChain}</dd></div><div><dt>${t('moves')}</dt><dd>+${r.left}</dd></div></dl>
       ${r.chest ? `<div class="chestbox">${I.gift}<p>${t('chestBody')}</p><div class="grants">${this.items(economy.cityChest)}</div></div>` : ''}
@@ -221,7 +212,7 @@ export class UI {
         save.gems += r.gems; persist(); track('gems_earn', { n: r.gems, source: 'double' });
         b.remove(); this.$('.earn span', m)!.textContent = String(r.gems * 2); this.wallet(); audio.coin(3);
       },
-    }, false);
+    }, false, `<div class="peek">${this.cat()}</div>`);
     for (let i = 0; i < r.stars; i++) setTimeout(() => { audio.star(i); buzz('light'); }, 260 + i * 230);
   }
 
@@ -235,10 +226,9 @@ export class UI {
     const offer = !app.isShow && save.lossesHere >= 1 && save.lastOffer !== today();
     if (offer) { save.lastOffer = today(); persist(); track('iap_view', { product: 'out_of_moves_offer' }); }
     const colors = [...new Set(app.state.tubes.flat().map((s) => s & 15))];
-    this.modal('fail', `
-      <h2>${t(why === 'moves' ? 'failMoves' : 'failStuck')}</h2>
+    this.modal('fail', t(why === 'moves' ? 'failMoves' : 'failStuck'), `${this.purse()}
       <p class="near">${left === 1 ? t('left1') : t('left', { n: left })}</p>
-      <div class="shells">${colors.map((c) => `<img alt="" src="${shellDataUrl(c)}">`).join('')}</div>
+      <div class="shells">${colors.map((c) => `<img alt="" src="${kit(`shell${c}`)}">`).join('')}</div>
       ${cost !== undefined ? `<button class="cta gemcta" data-a="gems">${what}${this.cost(cost)}</button>` : ''}
       ${!app.usedAdMoves ? `<button class="adbtn" data-a="ad">${I.ad}${adWhat} · ${t('free')}</button>` : ''}
       <button class="cta alt" data-a="again">${t('retry')}</button>
@@ -255,8 +245,8 @@ export class UI {
 
   // ---------- shop ----------
   private items(g: Record<string, unknown>): Html {
-    const icon: Record<string, string> = { gems: I.gem, undo: I.undo, tube: I.tube, remix: I.remix, shield: I.shield, moves: '' };
-    return Object.entries(g).filter(([k]) => k in icon).map(([k, v]) => (k === 'moves' ? `<span>${t('addMoves', { n: v as number })}</span>` : `<span>${icon[k]}${v}</span>`)).join('');
+    const pics: Record<string, string> = { gems: I.gem, undo: I.undo, tube: I.tube, remix: I.remix, shield: I.shield, moves: '' };
+    return Object.entries(g).filter(([k]) => k in pics).map(([k, v]) => (k === 'moves' ? `<span>${t('addMoves', { n: v as number })}</span>` : `<span>${pics[k]}${v}</span>`)).join('');
   }
   private grantHtml(id: string): Html { return this.items(product(id).grant as Record<string, unknown>); }
   private async purchase(id: string, source: string): Promise<boolean> {
@@ -268,7 +258,7 @@ export class UI {
   offer(id: string, source: string): void {
     track('iap_view', { product: id, source });
     const p = product(id), ads = id === 'remove_ads_forever';
-    const m = this.modal('single', `<h2>${t(ads ? 'removeAds' : 'starter')}</h2><p>${ads ? t('removeAdsBody', { n: p.grant.gems! }) : t('once')}</p>
+    const m = this.modal('single', t(ads ? 'removeAds' : 'starter'), `<p>${ads ? t('removeAdsBody', { n: p.grant.gems! }) : t('once')}</p>
       <div class="grants big">${this.grantHtml(id)}</div><button class="cta" data-a="buy">${t('buy')} · ${p.price}</button>`, {
       buy: async () => { if (await this.purchase(id, source)) { this.$('[data-a=close]', m)?.click(); m.remove(); this.modals = this.modals.filter((k) => k !== m); if (this.app.mode === 'home') this.home(); } },
     });
@@ -279,7 +269,7 @@ export class UI {
     const price = (id: string) => (own(id) ? `<em class="own">${t('owned')}</em>` : `<em>${product(id).price}</em>`);
     const full = economy.piggy.full, piggyReady = save.piggy >= full;
     const adLeft = economy.ads.rewardedGemsPerDay - (save.adGems.date === today() ? save.adGems.n : 0);
-    const body = () => `<h2>${t('shop')}</h2><div class="list">
+    const body = () => `${this.purse()}<div class="list">
       <button class="row hero" data-a="buy" data-id="remove_ads_forever" ${save.noAds ? 'disabled' : ''}><div><b>${t('removeAds')}</b><small>${t('removeAdsBody', { n: 500 })}</small></div>${price('remove_ads_forever')}</button>
       ${own('starter_pack') ? '' : `<button class="row" data-a="buy" data-id="starter_pack"><div><b>${t('starter')}</b><small class="grants">${this.grantHtml('starter_pack')}</small></div>${price('starter_pack')}</button>`}
       <div class="grid">${catalog.filter((p) => p.id.startsWith('gems_')).map((p) => `<button class="gemcard" data-a="buy" data-id="${p.id}">${I.gem}<b>${fmt(p.grant.gems!)}</b><em>${p.price}</em></button>`).join('')}
@@ -287,7 +277,7 @@ export class UI {
       <button class="row" data-a="buy" data-id="piggy_bank" ${piggyReady ? '' : 'disabled'}><div><b>${I.pig} ${t('piggy')} ${fmt(save.piggy)}/${fmt(full)}</b><small>${t('piggyBody', { n: full })}</small><div class="bar"><i style="width:${(save.piggy / full) * 100}%"></i></div></div>${price('piggy_bank')}</button>
       <button class="row" data-a="buy" data-id="streak_shield_3"><div><b>${I.shield} ${t('shield')} x3</b><small>${t('streak')}: ${save.winStreak} · ${t('shield')}: ${save.shields}</small></div>${price('streak_shield_3')}</button>
       </div><button class="link" data-a="restore">${t('restore')}</button>`;
-    const m = this.modal('shop', `<div class="body">${body()}</div>`, {
+    const m = this.modal('shop', t('shop'), `<div class="body">${body()}</div>`, {
       buy: async (b) => { if (await this.purchase(b.dataset.id!, source)) { this.closeModal(m); if (source === 'home') this.home(); else if (!this.app.isShow || this.app.mode === 'play') this.refreshFail(); } },
       adgems: async () => {
         if (!(await watchRewarded('shop_gems'))) return;
@@ -303,7 +293,7 @@ export class UI {
 
   buyBooster(app: App, k: Booster): void {
     const cost = economy.boosterCost[k];
-    const m = this.modal('single', `<div class="bigicon">${I[k]}</div><h2>${t(k)}</h2><p>${t(`${k}Body` as Key)}</p><button class="cta gemcta" data-a="buy">${t('buy')}${this.cost(cost)}</button>`, {
+    const m = this.modal('single', t(k), `${this.purse()}<div class="bigicon">${I[k]}</div><p>${t(`${k}Body` as Key)}</p><button class="cta gemcta" data-a="buy">${t('buy')}${this.cost(cost)}</button>`, {
       buy: () => {
         if (save.gems < cost) { this.toast('notEnough'); this.closeModal(m); this.shop('booster'); return; }
         save.gems -= cost; save[k]++; persist(); track('gems_spend', { n: cost, on: k });
@@ -315,7 +305,7 @@ export class UI {
   // ---------- other screens ----------
   gift(): void {
     const ready = save.daily.last !== today(), day = save.daily.day % 7;
-    const m = this.modal('gift', `<h2>${t('gift')}</h2><p>${t('giftBody')}</p><div class="days">${economy.daily.map((g, i) => `<div class="${i < day ? 'done' : i === day && ready ? 'now' : ''}"><small>${i + 1}</small>${this.items(g)}</div>`).join('')}</div>
+    const m = this.modal('gift', t('gift'), `<p>${t('giftBody')}</p><div class="days">${economy.daily.map((g, i) => `<div class="${i < day ? 'done' : i === day && ready ? 'now' : ''}"><small>${i + 1}</small>${this.items(g)}</div>`).join('')}</div>
       <button class="cta" data-a="claim" ${ready ? '' : 'disabled'}>${ready ? t('claim') : t('claimed')}</button>`, {
       claim: () => {
         const g = economy.daily[day] as { gems?: number; undo?: number; remix?: number; tube?: number; shield?: number };
@@ -328,7 +318,7 @@ export class UI {
   }
   show(): void {
     const done = save.show.date === today();
-    this.modal('single', `<div class="bigicon">${I.cal}</div><h2>${t('show')} #${showNumber(today())}</h2>${done ? `<p>${t('showDone')}</p><pre>${save.show.result}</pre><button class="cta" data-a="share">${t('share')}</button><button class="ghostbtn" data-a="go">${t('retry')}</button>` : `<p>${t('showBody')}</p><button class="cta" data-a="go">${t('play')}</button>`}`, {
+    this.modal('single', `${t('show')} #${showNumber(today())}`, `<div class="bigicon">${I.ticket}</div>${done ? `<p>${t('showDone')}</p><pre>${save.show.result}</pre><button class="cta" data-a="share">${t('share')}</button><button class="ghostbtn" data-a="go">${t('retry')}</button>` : `<p>${t('showBody')}</p><button class="cta" data-a="go">${t('play')}</button>`}`, {
       go: () => { this.closeAll(); this.app.playShow(); }, share: () => this.share(save.show.result),
     });
   }
@@ -341,26 +331,30 @@ export class UI {
   }
   album(): void {
     const now = cityOf(save.level), lap = Math.floor(now / CITIES.length) * CITIES.length;
-    this.modal('album', `<h2>${t('album')}</h2><div class="cities">${CITIES.map((c, k) => {
+    this.modal('album', t('album'), `<div class="list">${CITIES.map((c, k) => {
       const i = lap && k > now - lap ? lap - CITIES.length + k : lap + k, open = i <= now; // after a full lap every card stays open
       const st = save.stars.slice(i * 10, i * 10 + 10).reduce((a, b) => a + (b || 0), 0);
-      return `<figure class="${open ? '' : 'off'}${i === now ? ' here' : ''}"><img src="${postcard(c.id)}" alt="" loading="lazy"><figcaption><b>${t(`city_${c.id}` as Key)}</b><small>${open ? `${st}/30 ★` : t('locked', { n: i * 10 + 1 })}</small></figcaption></figure>`;
+      return `<div class="row${open ? '' : ' off'}${i === now ? ' here' : ''}">${open ? (c.painted ? `<img class="scene" src="${kit('istanbul')}" alt="">` : I.globe) : I.lock}<div><b>${t(`city_${c.id}` as Key)}</b><small>${open ? `${st}/30 ★` : t('locked', { n: i * 10 + 1 })}</small></div></div>`;
     }).join('')}</div>`, {});
     this.$('.album .here')?.scrollIntoView({ block: 'nearest' });
   }
-  /** Covers the screen with the next stop's postcard while its look is being built. */
+  /** Which cat sits on the terrace. */
+  cats(): void {
+    const m = this.modal('cats', t('cats'), `<p>${t('catsBody')}</p><div class="catlist">${Array.from({ length: CATS }, (_, k) => `<button class="${k === save.cat ? 'on' : ''}" data-a="pick" data-k="${k}" aria-pressed="${k === save.cat}"><span><img src="${kit(`cat${k}`)}" alt=""></span><b>${t(`cat${k}` as Key)}</b></button>`).join('')}</div>`, {
+      pick: (b) => { save.cat = Number(b.dataset.k); persist(); track('cat_pick', { k: save.cat }); this.closeModal(m); this.home(); const c = this.$('.mascot'); if (c) this.pet(c); },
+    });
+  }
+  /** Covers the screen while the tour moves on to its next stop. */
   travel(stop: number, arrive: () => void): void {
     this.closeAll(); this.clearTip(); document.querySelector('.travel')?.remove();
-    const c = cityAt(stop), el = document.createElement('div'); el.className = 'travel';
-    el.innerHTML = `<div><img src="${postcard(c.id)}" alt=""><p>${t('nextStop')}</p><h2>${t(`city_${c.id}` as Key)}</h2></div>`; document.body.append(el);
-    void signPicture(c.id, t(`city_${c.id}` as Key)).then((sign) => { sign.setAttribute('aria-hidden', 'true'); el.querySelector('img')?.after(sign); });
-    const picture = el.querySelector('img')!, shown = Promise.race([picture.decode().catch(() => {}), new Promise((r) => setTimeout(r, 500))]);
-    void shown.then(() => setTimeout(() => { arrive(); setTimeout(() => { el.classList.add('gone'); setTimeout(() => el.remove(), 420); }, 900); }, 420));
+    const el = document.createElement('div'); el.className = 'travel';
+    el.innerHTML = `<div><p class="o">${t('nextStop')}</p>${this.sign(stop)}<div class="ride">${this.cat()}</div></div>`; this.root.parentElement!.append(el);
+    setTimeout(() => { arrive(); setTimeout(() => { el.classList.add('gone'); setTimeout(() => el.remove(), 420); }, 1000); }, 420);
   }
   settings(): void {
     const s = save.settings, inLevel = this.app.mode === 'play';
     const sw = (k: 'sound' | 'music' | 'haptics' | 'calm') => `<label class="sw"><span>${t(k)}</span><input type="checkbox" data-s="${k}" ${s[k] ? 'checked' : ''}><i></i></label>`;
-    const m = this.modal('settings', `<h2>${t('settings')}</h2>${sw('sound')}${sw('music')}${sw('haptics')}${sw('calm')}
+    const m = this.modal('settings', t('settings'), `${sw('sound')}${sw('music')}${sw('haptics')}${sw('calm')}
       <label class="sw"><span>${t('lang')}</span><select>${LANGS.map(([k, n]) => `<option value="${k}" ${k === currentLang() ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${inLevel ? `<button class="cta alt" data-a="restart">${t('restart')}</button><button class="ghostbtn" data-a="quit">${t('home')}</button>` : `<button class="link" data-a="restore">${t('restore')}</button>`}
       ${release.privacyPolicyUrl ? `<a class="link" href="${release.privacyPolicyUrl}" target="_blank" rel="noopener">${t('privacy')}</a>` : ''}
@@ -373,7 +367,7 @@ export class UI {
     m.addEventListener('change', (e) => {
       const el = e.target as HTMLInputElement;
       if (el.dataset.s) { (s as any)[el.dataset.s] = el.checked; this.app.stage.fx.calm = s.calm; audio.unlock(); audio.refresh(); }
-      else { s.lang = el.value; document.documentElement.lang = s.lang; this.app.stage.nameSign(); this.closeAll(); if (inLevel) { this.level(this.app, 0); } else this.home(); this.settings(); }
+      else { s.lang = el.value; document.documentElement.lang = s.lang; this.closeAll(); if (inLevel) { this.level(this.app, 0); } else this.home(); this.settings(); }
       persist();
     });
   }

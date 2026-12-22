@@ -98,6 +98,6 @@ describe('endless and daily', () => {
   it('numbers days and builds the share text', () => {
     expect(showNumber('2026-12-21')).toBe(1);
     expect(showNumber('2027-01-01')).toBe(12);
-    expect(shareText(3, [{ color: 0, chain: 1 }, { color: 3, chain: 2 }, { color: 1, chain: 1 }], 900, true)).toContain('❤️💎·⭐ 🎆');
+    expect(shareText(3, [{ color: 0, chain: 1 }, { color: 3, chain: 2 }, { color: 1, chain: 1 }], 900, true)).toContain('❤️💧·⭐ 🎆');
   });
 });

@@ -105,5 +105,18 @@
  "city_copenhagen": "Copenhagen",
  "city_cairo": "Cairo",
  "city_mexico": "Mexico City",
- "city_singapore": "Singapore"
+ "city_singapore": "Singapore",
+ "giftShort": "Gift",
+ "offerShort": "Offer",
+ "streakShort": "Streak",
+ "showShort": "Show",
+ "cities": "Cities",
+ "cats": "Cats",
+ "catsBody": "Pick your friend. Tap it on the terrace and it hops!",
+ "levelWord": "Level",
+ "cat0": "Ginger",
+ "cat1": "Snow",
+ "cat2": "Button",
+ "cat3": "Misty",
+ "cat4": "Tux"
 }

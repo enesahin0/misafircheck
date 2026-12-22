@@ -105,5 +105,18 @@
  "city_copenhagen": "Kopenhagen",
  "city_cairo": "Kairo",
  "city_mexico": "Mexiko-Stadt",
- "city_singapore": "Singapur"
+ "city_singapore": "Singapur",
+ "giftShort": "Geschenk",
+ "offerShort": "Angebot",
+ "streakShort": "Serie",
+ "showShort": "Show",
+ "cities": "Städte",
+ "cats": "Katzen",
+ "catsBody": "Such dir einen Freund aus. Tipp ihn auf der Terrasse an, dann hüpft er!",
+ "levelWord": "Level",
+ "cat0": "Ingwer",
+ "cat1": "Flocke",
+ "cat2": "Knopf",
+ "cat3": "Nebel",
+ "cat4": "Smoking"
 }

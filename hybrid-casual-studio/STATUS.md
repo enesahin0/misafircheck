@@ -1,4 +1,4 @@
-# STATUS — Sortacular
+# STATUS — Popati (eski çalışma adı: Sortacular)
 
 Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki adım"dan devam eder.
 
@@ -16,32 +16,33 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 7 Yeni fikirler (kurucu istedi) | Bitti: Son Hamur ve Balık Hikâyesi seçildi | `06_`, `prototypes/` |
 | 8 Üç boyutlu vitrinler | Son Hamur geliştirilmek üzere ayrıldı; Balık Hikâyesi'nin kil stili saklandı | `showcase/`, `07_` |
 | 9 Sortacular'ın üç boyutlu yenilenmesi (kurucu istedi) | Bitti: sahne, arayüz, simge, mağaza görselleri, APK | `src/gfx/`, `src/game/`, `store/` |
-| 10 Yirmi şehir, yirmi görünüm | Oyunda çalışıyor, ama kurucu "çok yapay zeka duruyor" dedi: **yaygınlaştırma durdu** | `src/looks/` |
-| 11 Tek çizim tarzı (Blender) | İstanbul ana ekranı ve bölüm ekranı resim olarak hazır, **kurucunun onayı bekleniyor** | `tools/art/` |
+| 10 Yirmi şehir, yirmi görünüm | Bırakıldı: kurucu "çok yapay zeka duruyor" dedi. Kod silindi, git geçmişinde duruyor | – |
+| 11 Tek çizim tarzı (Blender) | **Oyunda çalışıyor**: İstanbul terası, 5 kedi, tek arayüz takımı, Popati logosu | `tools/art/`, `src/assets/kit/`, `src/game/kit.ts` |
 
 ## Alınan kararlar
 
-- Oyun: **Sortacular**, havai fişekli renk sıralama. Yenilik mekanikte: zincir fitili hamle geri kazandırır. Yedek: Parcel Loop.
+- Oyun: **Popati** (pop + pati), havai fişekli renk sıralama. Ad kurucunun onayını bekliyor. ABD ve Türkiye App Store ile Google Play aramasında aynı adda uygulama bulunmadı; marka tescili uzmanca kontrol edilmedi (yakın adlar: POPI, POPOGAME). Yenilik mekanikte: zincir fitili hamle geri kazandırır. Yedek: Parcel Loop.
 - Teknoloji: Three.js 0.187 + TypeScript + Vite (Phaser kaldırıldı), Capacitor 9 ile Android/iOS.
-- Uygulama kimliği `com.sortacular.game`. İlk Play yüklemesinden sonra değiştirilemez.
+- Uygulama kimliği hâlâ `com.sortacular.game`. İlk Play yüklemesinden sonra değiştirilemez; **ad onaylanınca yüklemeden önce değiştirilecek**. Kayıt anahtarları (`sortacular-save-v1`) deneme oyuncularının ilerlemesi silinmesin diye aynı kaldı.
 - Mağaza ve reklamlar "mock" modda. `npm run check:release` bu hâlde mağaza sürümünü engeller.
 
-## Çizim tarzı (açık)
+## Çizim tarzı
 
-- Kurucunun geri bildirimi: tuşlar, çizimler ve genel tasarım yapay zeka işi gibi; önce tek ekranda çizim tarzı seçilmeli. Şehir silüetlerini ve noktalı/taç yapraklı havai fişekleri de beğenmedi.
-- Ders: tutan oyunlarda **tek** arayüz takımı var, yalnız arkadaki sahne değişiyor; ikonlar ve tuşlar üç boyutlu render, düz çizgi ikon yok; ana ekranda az öğe var.
-- Yeni yön: her parça Blender'da modellenir (`tools/art/`: `kit` malzeme ve şekiller, `cat` maskot, `icons`, `ui` tuş/logo/tabela, `board` tahta, `scene` İstanbul terası). Çalıştırma: `pip install bpy pillow scipy`, sonra `python scene.py home.png 0.85 34`. Havai fişekçi kedi maskot, her şehirde yerel bir eşyayla gezer.
-- Kurucu ilk kediyi köşeli buldu. `tools/art/kitty.py` gerçek tüylü 5 maskot adayı üretir (`python kitty.py 0..4 cikti.png 0.8 22 0.9`): turuncu tekir, Van kedisi, kıvrık kulak, mavi gözlü pofuduk, smokinli. İlk gözleri korkutucu buldu; küçültüldü, koyulaştırıldı. **Kurucunun kedi seçimi bekleniyor.**
-- Bunlar henüz oyunda değil. Onaydan sonra: önce İstanbul'u oyuna geçir, telefonda dene, sonra diğer şehirlerin sahneleri.
-- Kod tarafında hazır: şehir tabelaları oyuncunun dilinde (`src/looks/sign.ts`), silüetler kaldırıldı, ince ışıklı fişekler (`src/gfx/burst.ts`). Albüm resimlerinin yarısı yeni yarısı eski; mağaza görselleri, APK ve oyun sayfası eski sürümde.
-- Yazı tipleri: Lilita One, Berkshire Swash ve `src/assets/signs/` içindekiler, hepsi OFL-1.1.
+- Ders: tutan oyunlarda **tek** arayüz takımı var, yalnız arkadaki sahne değişiyor; ikonlar ve tuşlar üç boyutlu render; ana ekranda az öğe var.
+- Her parça Blender'da modellenir (`tools/art/`: `kit`, `kitty` kediler, `icons`, `ui` tuş/logo/tabela, `board` tahta, `scene` teras). Kurulum: `pip install bpy pillow scipy`. Teras: `python scene.py bare bg.png .85 34`; kedi ve göz kırpma: `python scene.py mascot 1 c1.png .75 18 cat|face`; tahta: `python board.py frame`, `python board.py trough`.
+- `python3 pack.py <oyun>/src/assets/kit` bütün resimleri keser, ikonları görünen sınırına göre **tam ortalar**, kenarları yumuşatır ve oyunun kullandığı dosyaları yazar.
+- Yazı tipi "Popati Sans" = Lilita One + eksik Türkçe harfler (`tools/art/font.py`). Tabelalar Berkshire Swash, logo Titan One. Hepsi OFL-1.1.
+- Kedi HTML katmanında durur: nefes alır, göz kırpar, dokununca zıplar. Kediler ekranından beşi de seçilir (`save.cat`, başlangıç Van kedisi).
+- Şehir sırası İstanbul'la başlar. **Yalnız İstanbul'un sahnesi çizildi**; öbür duraklar şimdilik aynı terası ve aynı tabelayı kullanır, sadece ad değişir.
+- Mağaza ekran görüntüleri (`store/`) eski tarzda; simge yeni.
 
 ## Doğrulananlar
 
 - 27 testin hepsi geçti; 120 bölüm güçlendiricisiz çözülebiliyor.
 - Test APK'sı ve R8 açık release paketi derlendi. İkisi de 16 KB zip hizasını geçti; release içindeki 64 bit kitaplıklar da hizalı.
 - GitHub Actions ilk çalışmada yeşil.
-- Üç boyutlu sürüm: 3 rastgele oyuncu koşusu, 8 pencere boyutu senaryosu, Almanca ve Türkçe ekranlar, 40 kez bölüm kurmada bellek artışı yok. En kalabalık sahnede kare başına 176 çizim çağrısı.
+- Popati sürümü: 6 rastgele oyuncu koşusu (bölüm 1, 6, 10, 19, 34, 60) hatasız; 5 dilde taşma taraması; 360x640, 390x844, 412x915 ve masaüstü ekranları gözle kontrol edildi; tek dosyalık sayfa sıkı güvenlik kuralıyla çalıştı.
+- Eski üç boyutlu sürüm: 3 rastgele oyuncu koşusu, 8 pencere boyutu senaryosu, Almanca ve Türkçe ekranlar, 40 kez bölüm kurmada bellek artışı yok. En kalabalık sahnede kare başına 176 çizim çağrısı.
 
 ## Doğrulanmayanlar
 
@@ -52,8 +53,8 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 
 ## Sıradaki adım
 
-0. Kurucu yeni çizim tarzını (İstanbul örneği) onaylar ya da değiştirtir; onaylanmadan başka şehre geçilmez. Son Hamur ve kil stili kenarda bekliyor.
-1. Kurucu yeni üç boyutlu APK'yı telefonda dener; bulunan hatalar düzeltilir.
+0. Kurucu yeni sürümü oynar: tarz, "Popati" adı ve havai fişekler için karar verir.
+1. Onaydan sonra: uygulama kimliği yeni ada göre değişir, öbür şehirlerin sahneleri tek tek çizilir, mağaza görselleri yenilenir. Son Hamur ve kil stili kenarda bekliyor.
 2. Analiz servisi bağlanır (Firebase veya GameAnalytics hesabı gerekir).
 3. Play, AdMob ve RevenueCat hesapları açılınca `04_` belgesindeki "Canlıya geçiş" adımları uygulanır.
 4. Kapalı test başlar.

@@ -5,7 +5,7 @@
 export type EventName =
   | 'app_open' | 'level_start' | 'level_complete' | 'level_fail' | 'level_continue' | 'booster_use'
   | 'iap_view' | 'iap_click' | 'iap_success' | 'iap_fail' | 'ad_offer' | 'ad_watch' | 'ad_skip'
-  | 'gems_earn' | 'gems_spend' | 'daily_claim' | 'chest_open' | 'tutorial_step' | 'error';
+  | 'gems_earn' | 'gems_spend' | 'daily_claim' | 'chest_open' | 'tutorial_step' | 'cat_pick' | 'error';
 type Params = Record<string, string | number | boolean>;
 type Sink = (name: EventName, params: Params) => void;
 

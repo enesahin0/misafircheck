@@ -27,9 +27,11 @@ export interface SaveData {
   seen: string[];
   grantedTx: string[];
   txSynced: boolean;
+  /** which cat sits on the terrace, 0..4 */
+  cat: number;
   settings: { sound: boolean; music: boolean; haptics: boolean; calm: boolean; lang: string };
 }
-const KEY = 'sortacular-save-v1';
+const KEY = 'sortacular-save-v1'; // the first working title; renaming the key would lose the progress of testers
 
 export function freshSave(): SaveData {
   return {
@@ -38,7 +40,7 @@ export function freshSave(): SaveData {
     shields: 0, noAds: false, owned: [], winStreak: 0, bestStreak: 0, piggy: 0, stars: [], chests: [],
     daily: { last: '', day: 0 }, adGems: { date: '', n: 0 },
     show: { date: '', score: 0, result: '' }, run: { level: 0, json: '' }, lossesHere: 0, lastOffer: '', winsSinceAd: 0, lastAdAt: 0, seen: [],
-    grantedTx: [], txSynced: false,
+    grantedTx: [], txSynced: false, cat: 1,
     settings: { sound: true, music: true, haptics: true, calm: false, lang: '' },
   };
 }
@@ -60,6 +62,7 @@ export function sanitize(raw: unknown): SaveData {
   const s = merge(base, raw) as SaveData;
   s.v = 1;
   s.level = Math.max(1, Math.floor(s.level));
+  s.cat = Math.floor(s.cat) % 5;
   return s;
 }
 

@@ -105,5 +105,18 @@
  "city_copenhagen": "Copenhague",
  "city_cairo": "El Cairo",
  "city_mexico": "Ciudad de México",
- "city_singapore": "Singapur"
+ "city_singapore": "Singapur",
+ "giftShort": "Regalo",
+ "offerShort": "Oferta",
+ "streakShort": "Racha",
+ "showShort": "Show",
+ "cities": "Ciudades",
+ "cats": "Gatos",
+ "catsBody": "Elige a tu amigo. Tócalo en la terraza y saltará.",
+ "levelWord": "Nivel",
+ "cat0": "Canela",
+ "cat1": "Nieve",
+ "cat2": "Botón",
+ "cat3": "Bruma",
+ "cat4": "Esmoquin"
 }

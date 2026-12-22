@@ -105,5 +105,18 @@
  "city_copenhagen": "Copenhague",
  "city_cairo": "Le Caire",
  "city_mexico": "Mexico",
- "city_singapore": "Singapour"
+ "city_singapore": "Singapour",
+ "giftShort": "Cadeau",
+ "offerShort": "Offre",
+ "streakShort": "Série",
+ "showShort": "Show",
+ "cities": "Villes",
+ "cats": "Chats",
+ "catsBody": "Choisis ton ami. Touche-le sur la terrasse et il saute !",
+ "levelWord": "Niveau",
+ "cat0": "Caramel",
+ "cat1": "Neige",
+ "cat2": "Bouton",
+ "cat3": "Brume",
+ "cat4": "Smoking"
 }

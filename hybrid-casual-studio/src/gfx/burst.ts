@@ -7,8 +7,8 @@ interface Kind { /** threads */ n: number; /** seconds of light behind each head
 const KINDS: Record<string, Kind> = {
   heart: { n: 128, trail: 0.68, life: 2.3, drag: 2.3, fall: 78, wide: 1.6, core: '#ffd9a0', coreN: 34, gold: 0.05, shape: 'globe' },
   star: { n: 112, trail: 1.1, life: 2.8, drag: 2.1, fall: 120, wide: 1.35, gold: 1, shape: 'globe' },
-  triangle: { n: 34, trail: 0.95, life: 2.5, drag: 2.0, fall: 125, wide: 2.6, gold: 0.25, core: '#eaffd0', coreN: 26, shape: 'palm' },
-  diamond: { n: 140, trail: 0.62, life: 2.2, drag: 2.4, fall: 70, wide: 1.5, core: '#ffffff', coreN: 38, shape: 'globe' },
+  clover: { n: 34, trail: 0.95, life: 2.5, drag: 2.0, fall: 125, wide: 2.6, gold: 0.25, core: '#eaffd0', coreN: 26, shape: 'palm' },
+  drop: { n: 140, trail: 0.62, life: 2.2, drag: 2.4, fall: 70, wide: 1.5, core: '#ffffff', coreN: 38, shape: 'globe' },
   moon: { n: 58, trail: 0.24, life: 2.2, drag: 2.3, fall: 72, wide: 2.1, core: '#ffc4f2', coreN: 74, shape: 'ring' },
   flower: { n: 134, trail: 0.72, life: 2.3, drag: 2.3, fall: 82, wide: 1.5, core: '#fff0b8', coreN: 44, shape: 'globe' },
   bolt: { n: 100, trail: 1.3, life: 3.0, drag: 1.95, fall: 150, wide: 1.3, gold: 0.75, shape: 'globe' },

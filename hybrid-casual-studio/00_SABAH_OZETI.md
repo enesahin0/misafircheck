@@ -1,5 +1,7 @@
 # 00 — Sabah özeti (3 dakika)
 
+> **22 Aralık güncellemesi:** Oyunun yeni adı ve tarzı için `STATUS.md` geçerlidir. Bu belgede geçen "Sortacular" bugünkü Popati'dir.
+
 ## Hangi oyun?
 
 **Sortacular: Firework Sort.** Tüplerdeki renkleri sıralarsın. Dört aynı renk havai fişek olup fırlar. Üç hamle içinde bir daha fırlatırsan zincir uzar ve **hamle geri kazanırsın**; dörtlü zincirde büyük final başlar.

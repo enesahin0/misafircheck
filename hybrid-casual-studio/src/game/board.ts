@@ -1,11 +1,10 @@
 /** Draws the tubes and plays every move animation. Holds no rules: it only shows what rules.ts decided. */
-import { Color, Group, Mesh, type Object3D, type Scene, type ShaderMaterial } from 'three';
+import { Color, Mesh, type Group, type Scene } from 'three';
 import { CAP, canPour, colorOf, isHidden, topGroup, type MoveResult, type State } from '../core/rules';
 import { ease, type Clock } from '../gfx/clock';
-import { resources, type Freeable } from '../gfx/free';
-import type { Look, RackParts, TubeSkin } from '../looks/look';
 import { audio } from '../services/audio';
 import { buzz } from '../services/haptics';
+import { LAYER, type Kit, type Rope, type TubeSkin } from './kit';
 import { PAINTS, STEP, TUBE_H, TUBE_W } from './textures';
 import type { Fireworks } from './fireworks';
 
@@ -20,19 +19,12 @@ export class Board {
   private selected = -1;
   private state!: State;
   private hint: { stop: () => void } | null = null;
-  private rack = new Group();
-  private parts: RackParts | null = null;
+  private crate: Mesh | null = null;
   private time = 0;
   /** where the fuse rope hangs: left end, right end, height */
-  rope = { x0: 0, x1: 0, y: 0 };
-  /** 0..1 party mode of the string lights */
-  party = 0;
-  /** graphics memory of everything shown since the look was chosen */
-  readonly used = new Set<Freeable>();
-  boom = new Color(0);
-  constructor(private scene: Scene, private clock: Clock, private fx: Fireworks, private area: () => Area, private skySpot: () => { x: number; y: number }, private toWorld: (x: number, y: number) => [number, number], private screen: () => { w: number; h: number }, private look: Look) { scene.add(this.rack); }
+  rope: Rope = { x0: 0, x1: 0, y: 0 };
+  constructor(private scene: Scene, private clock: Clock, private fx: Fireworks, private area: () => Area, private skySpot: () => { x: number; y: number }, private toWorld: (x: number, y: number) => [number, number], private kit: Kit) {}
 
-  setLook(look: Look): void { const st = this.tubes.length ? this.state : null; this.clear(); this.look = look; if (st) this.show(st, false); }
   /** (Re)creates everything from the state. */
   show(state: State, intro: boolean): void {
     this.clear();
@@ -46,20 +38,19 @@ export class Board {
   }
   clear(): void {
     this.hint?.stop(); this.hint = null;
-    if (this.tubes.length) { resources(this.rack, this.used); for (const t of this.tubes) { resources(t.body, this.used); t.shells.forEach((o) => resources(o.mesh, this.used)); } }
-    for (const t of this.tubes) { this.clock.kill(t); this.clock.kill(t.glow); t.shells.forEach((o) => this.drop(o)); this.scene.remove(t.body); t.body.traverse((o) => { const m = (o as Mesh).material as ShaderMaterial | undefined; if (m?.isShaderMaterial) m.dispose(); }); }
+    for (const t of this.tubes) { this.clock.kill(t); this.clock.kill(t.glow); t.shells.forEach((o) => this.drop(o)); this.scene.remove(t.body); }
     this.tubes = []; this.selected = -1; this.clearRack();
   }
-  private clearRack(): void { this.rack.traverse((o: Object3D) => { const m = o as Mesh; if (m.isMesh && m.userData.own) m.geometry.dispose(); }); this.rack.clear(); this.parts?.dispose?.(); this.parts = null; }
+  private clearRack(): void { if (this.crate) { this.crate.geometry.dispose(); this.scene.remove(this.crate); this.crate = null; } }
   private drop(o: ShellView): void { this.clock.kill(o); this.scene.remove(o.mesh); }
 
   private makeShell(s: number): ShellView {
-    const kind = isHidden(s) ? 'hidden' : `s${colorOf(s)}`, mesh = new Mesh(isHidden(s) ? this.look.shells.hidden : this.look.shells.colors[colorOf(s)], this.look.shells.mat);
-    mesh.castShadow = mesh.receiveShadow = true; this.scene.add(mesh);
+    const kind = isHidden(s) ? 'hidden' : `s${colorOf(s)}`, mesh = new Mesh(isHidden(s) ? this.kit.shells.hidden : this.kit.shells.colors[colorOf(s)], this.kit.shells.mat);
+    mesh.renderOrder = LAYER.shell; this.scene.add(mesh);
     return { kind, mesh, x: 0, y: 0, z: 0, sx: 1, sy: 1, roll: 0, spin: 0, lift: 0 };
   }
   private makeTube(i: number): void {
-    const wet = this.state.soaked[i], skin = this.look.tube(wet); this.scene.add(skin.group);
+    const wet = this.state.soaked[i], skin = this.kit.tube(wet); this.scene.add(skin.group);
     this.tubes[i] = { x: 0, y: 0, dx: 0, k: 1, sq: 0, busy: 0, body: skin.group, skin, glow: { a: 0, tint: new Color('#fff') }, wet: wet ? 1 : 0, shells: this.state.tubes[i].map((s) => this.makeShell(s)) };
   }
 
@@ -69,27 +60,24 @@ export class Board {
     const rows = Math.max(...slots.map((s) => s.row)) + 1;
     const perRow = Array.from({ length: rows }, (_, r) => slots.filter((s) => s.row === r).length);
     const cols = Math.max(...perRow);
-    const gapX = 0.2, gapY = 0.72;
-    this.s = Math.min(a.w / (cols * (TUBE_W + gapX) + 0.5), a.h / (rows * TUBE_H + (rows - 1) * gapY + 1.2), 66);
-    const s = this.s, pitch = Math.min((TUBE_W + gapX) * s * 1.22, (a.w - s * 0.5) / cols);
+    const gapX = 0.12, gapY = 0.3;
+    this.s = Math.min((a.w - 56) / (cols * (TUBE_W + gapX)), (a.h - 62) / (rows * TUBE_H + (rows - 1) * gapY), 62);
+    const s = this.s, pitch = Math.min((TUBE_W + gapX) * s * 1.3, (a.w - 56) / cols);
     const rowH = TUBE_H * s, total = rows * rowH + (rows - 1) * gapY * s;
-    const top = a.y + (a.h - total - 1.2 * s) * 0.5 + 0.65 * s;
+    const top = a.y + (a.h - total) / 2;
     this.tubes.forEach((t, i) => {
       const { row, col } = slots[i], x = a.x + a.w / 2 + (col - (perRow[row] - 1) / 2) * pitch, y = top + row * (rowH + gapY * s) + rowH / 2;
       const moved = animate && t.x; this.clock.kill(t); t.k = 1; t.dx = 0; t.sq = 0;
       if (moved) this.clock.to(t, { x, y }, { ms: 260, ease: ease.outCubic }); else { t.x = x; t.y = y; }
       t.shells.forEach((o, j) => { const p = this.spotAt(x, y, j); this.clock.kill(o); Object.assign(o, { sx: 1, sy: 1, roll: 0, spin: 0, lift: 0, z: 0 }); if (moved) this.clock.to(o, p, { ms: 260, ease: ease.outCubic }); else { o.x = p.x; o.y = p.y; } });
     });
-    this.buildRack(a, perRow, pitch, top, rowH, gapY * s);
+    this.build(a.x + a.w / 2, Math.max(...perRow) * pitch, top, total);
   }
-  private buildRack(a: Area, perRow: number[], pitch: number, top: number, rowH: number, gap: number): void {
-    this.clearRack();
-    const s = this.s, { w: vw, h: vh } = this.screen();
-    this.parts = this.look.rack({
-      s, cx: a.x + a.w / 2, wide: Math.max(...perRow) * pitch + 0.22 * s, top, rowH, gap, pitch, perRow, areaTop: a.y, vw, vh, world: this.toWorld, group: this.rack,
-      add: (g, m, x, y, z, k = s) => { const o = new Mesh(g, m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, z * s); o.scale.setScalar(k); o.castShadow = o.receiveShadow = true; o.userData.own = true; this.rack.add(o); return o; },
-    });
-    this.rope = this.parts.rope;
+  /** The crate around all tubes: 22 px of wood and a little air. The fuse lies on its upper rail. */
+  private build(cx: number, w: number, top: number, h: number): void {
+    this.clearRack(); const pad = 28, width = w + pad * 2, height = h + pad * 2 + 6, [x, y] = this.toWorld(cx, top + h / 2);
+    this.crate = this.kit.crate(width, height, 48); this.crate.position.set(x, y, 0); this.scene.add(this.crate);
+    this.rope = { x0: cx - width / 2 + 40, x1: cx + width / 2 - 40, y: top - pad + 9 };
   }
   private spotAt(x: number, y: number, height: number) { return { x, y: y + (TUBE_H / 2 - 0.72 - height * STEP) * this.s }; }
   private spot(tube: number, height: number) { const t = this.tubes[tube]; return this.spotAt(t.x, t.y, height); }
@@ -172,7 +160,7 @@ export class Board {
       const top = a.shells.at(-1)!;
       this.clock.after(170, () => {
         audio.reveal();
-        const color = colorOf(this.state.tubes[from].at(-1) ?? 0), swap = () => { if (top.kind !== 'hidden') return; top.kind = `s${color}`; top.mesh.geometry = this.look.shells.colors[color]; };
+        const color = colorOf(this.state.tubes[from].at(-1) ?? 0), swap = () => { if (top.kind !== 'hidden') return; top.kind = `s${color}`; top.mesh.geometry = this.kit.shells.colors[color]; };
         this.clock.to(top, { spin: Math.PI * 2 }, { ms: 340, ease: ease.outCubic, step: (t) => { if (t > 0.18) swap(); }, done: () => { swap(); top.spin = 0; } });
         this.fx.sparks(top.x, top.y, 0xffe2a0, 12, 110, 0.12);
       });
@@ -186,7 +174,7 @@ export class Board {
     this.clock.kill(t.glow); t.glow.tint.set(PAINTS[r.color].hex); t.glow.a = 1.7;
     this.clock.to(t, { sq: 0.13 }, { ms: 90, yoyo: true, ease: ease.outQuad });
     gone.forEach((o, h) => {
-      this.clock.kill(o); o.mesh.material = this.look.shells.hot; o.mesh.castShadow = false;
+      this.clock.kill(o); o.mesh.material = this.kit.shells.hot;
       this.clock.to(o, { y: rimY, sx: 0.4, sy: 0.7 }, { ms: 110, delay: 20 + (CAP - h) * 11, ease: ease.inCubic, done: () => this.drop(o) });
     });
     const rise = Math.max(250, 380 - r.chain * 18);
@@ -233,17 +221,16 @@ export class Board {
   /** Moves the models to where the numbers above say they are. */
   sync(dt: number): void {
     this.time += dt; const s = this.s, time = this.time;
-    this.tubes.forEach((t, i) => {
+    this.tubes.forEach((t) => {
       const [x, y] = this.toWorld(t.x + t.dx, t.y), k = s * Math.max(0.001, t.k), foot = (t.sq * TUBE_H * k) / 2;
       t.body.position.set(x, y - foot, 0); t.body.scale.set(k * (1 + t.sq * 0.6), k * (1 - t.sq), k * (1 + t.sq * 0.6));
-      t.skin.update({ time, glow: t.glow.a, tint: t.glow.tint, boom: this.boom, wet: t.wet, index: i });
-      t.shells.forEach((o, j) => this.place(o, t.dx, i, j, y, t.k));
+      t.skin.update({ time, glow: t.glow.a, tint: t.glow.tint, wet: t.wet });
+      t.shells.forEach((o, j) => this.place(o, t.dx, j));
     });
-    this.parts?.update?.(time, this.party, this.boom);
   }
-  private place(o: ShellView, dx: number, i: number, j: number, _ty: number, _k: number): void {
+  private place(o: ShellView, dx: number, j: number): void {
     const s = this.s, [x, y] = this.toWorld(o.x + dx, o.y - o.lift * s), up = o.lift * 2;
     o.mesh.position.set(x, y, o.z + Math.min(0.8, o.lift) * s); o.mesh.scale.set(s * o.sx, s * o.sy, s * o.sx);
-    o.mesh.rotation.set(0, o.spin + Math.sin(this.time * 4 + j) * 0.16 * up + Math.sin(i * 7.3 + j * 3.1) * 0.05, o.roll + Math.sin(this.time * 5 + j) * 0.05 * up);
+    o.mesh.rotation.set(0, o.spin + Math.sin(this.time * 4 + j) * 0.12 * up, o.roll + Math.sin(this.time * 5 + j) * 0.05 * up);
   }
 }

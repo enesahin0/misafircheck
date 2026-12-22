@@ -3,7 +3,7 @@ from kit import *
 from scipy.spatial import cKDTree
 A=lambda h:np.array(lin(h))
 nz=lambda v:v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
-DENS=1.0
+DENS=1.0; BLINK=False
 def hairmat():
     m=bpy.data.materials.new('hair'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; out=next(x for x in n if x.type=='OUTPUT_MATERIAL')
     a=n.new('ShaderNodeAttribute'); a.attribute_name='col'; hi=n.new('ShaderNodeHairInfo')
@@ -49,9 +49,10 @@ def eyes(H,cols,S):
             x,y,z=p.T; x=x+s*.035; d=np.hypot(x,(z+.01)*1.03); a=np.arctan2(z,x); c=np.tile(WH*.95,(len(p),1)); fib=.5+.5*np.sin(a*46+np.sin(a*17)*2); g=mix(mix(np.tile(Dk*1.6+I*.35,(len(p),1)),np.tile(I,(len(p),1)),sm(.45,-.05,z)),np.tile(Lt,(len(p),1)),sm(.0,-.72,z)*.85); g=g*(1-.16*fib*sm(.5,.8,d))[:,None]
             g=mix(g,np.tile(Dk*.5,(len(p),1)),sm(.74,1.0,d)); c=mix(c,g,sm(1.2,1.1,d)); return mix(c,np.tile(K,(len(p),1)),sm(.90,.56,np.hypot(x*1.02,z-.10)))
         paint(e,ce)
-        for z0,no,sd in ((S.get('lidz',.955),(-s*.04,-.05,1),71),(-.80,(-s*.12,.10,-1),81)):
-            lid=sphere(mat('#ffffff',.8,vcol=True),(0,.002,.002),(.284,.220,.314),(math.radians(-4),0,0),q,96); bm=bmesh.new(); bm.from_mesh(lid.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,z0),plane_no=no,clear_inner=True); bm.to_mesh(lid.data); bm.free(); lid.data.update(); up=1 if z0>0 else -1
-            paint(lid,lambda p:S['head'](np.array([[s*.385,-.70,.24 if up>0 else -.34]]*len(p)))); fur(lid,4200,lambda p,n:np.full(len(p),.05),lambda p,n:np.c_[p[:,0]*.6,0*p[:,0]-.1,up*np.ones(len(p))],.32,sd+s,clump=.2,grav=0)
+        for z0,no,sd in ((-2,(0,0,1),71),) if BLINK else ((S.get('lidz',.955),(-s*.04,-.05,1),71),(-.80,(-s*.12,.10,-1),81)):
+            lid=sphere(mat('#ffffff',.8,vcol=True),(0,.002,.002),(.284,.220,.314),(math.radians(-4),0,0),q,96); bm=bmesh.new(); bm.from_mesh(lid.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,z0),plane_no=no,clear_inner=True); bm.to_mesh(lid.data); bm.free(); lid.data.update(); up=1 if z0>0 or BLINK else -1
+            paint(lid,lambda p:S['head'](np.array([[s*.385,-.70,.24 if up>0 else -.34]]*len(p)))); fur(lid,9000 if BLINK else 4200,lambda p,n:np.full(len(p),.05),lambda p,n:np.c_[p[:,0]*.6,0*p[:,0]-.1,up*np.ones(len(p))],.32,sd+s,clump=.2,grav=0)
+        if BLINK: tube(mat('#3a1c14',.6),[(x,-.262*math.sqrt(1-(x/.31)**2)-.015,-.05-.075*(1-(x/.23)**2)) for x in np.linspace(-.23,.23,7)],.016,parent=q,taper=[.4,1,1.2,1.3,1.2,1,.4]); continue
         hl=mat('#ffffff',.3,emit=2.6)
         w=-.03; sphere(hl,(w-.055,-.180,.105),(.080,.02,.088),(math.radians(-28),0,0),q); sphere(hl,(w+.095,-.184,-.10),(.034,.012,.036),(0,0,0),q)
 def cat(k,parent=None,loc=(0,0,0),rot=(0,0,0),scale=1,tilt=5):

@@ -102,11 +102,25 @@ def terrace(level=False):
     G=empty((1.62,3.55,1.26),(0,0,math.radians(200)),.62); w=mat('#ffffff',.6,sss=.1); gr=mat('#9fb0c8',.6); blob([((0,0,.42),(.26,.42,.25)),((0,.30,.62),(.17,.18,.24)),((0,.38,.85),(.19,.20,.18)),((0,-.42,.40),(.12,.25,.09))],w,.025,8,None,G); 
     for s in (-1,1): sphere(gr,(s*.20,-.10,.46),(.09,.42,.19),(-.1,0,0),G); sphere(mat('#15131c',.1,coat=1),(s*.115,.53,.90),.03,parent=G); tube(mat('#f39a1e',.5),[(s*.1,0,.2),(s*.1,.02,.0)],.022,parent=G)
     lathe(mat('#f7a01e',.4,coat=.5),[(.055,0),(.04,.12),(0,.22)],(0,.55,.83),(math.radians(-100),0,0),parent=G)
-def shot(name,scale,spp,level=False):
+def studio(level=False):
+    area((-4.5,-6,7),(0,.5,1.2),1000,2.4,'#fff1de'); area((5,4.5,5.5),(0,.5,1.5),620,2.2,'#ff9a70'); area((-5,5,5),(0,.5,1.5),420,2.5,'#8fa8ff'); area((2,-8,2.5),(0,.5,1.4),170,5,'#ffe2c4')
+    camera((0,-13.8,3.7),(0,1.2,2.72),50,dof=(14,.9)) if not level else camera((0,-13.8,5.0),(0,1.2,5.2),50,dof=(5,.35)); s=bpy.context.scene; s.view_settings.exposure=-.05; s.view_settings.look='None'
+CROP=dict(cat=(0,1,.34,.87),face=(.24,.76,.48,.64)) # left, right, top, bottom as part of the picture
+def mascot(k,name,scale,spp,part):
+    """one cat alone on a clear ground that only keeps its shadow"""
+    import kitty; kitty.BLINK=part=='face'; kitty.DENS=.85; s=reset(int(1170*scale),int(2532*scale),spp,True); c=s.cycles; c.max_bounces=10; c.transmission_bounces=8; c.adaptive_threshold=.03; s.cycles_curves.shape='RIBBONS'; s.cycles_curves.subdivisions=2; sky(0)
+    if part=='cat': f=box(mat('#d9824e',.7),(0,-2.5,-.05),(16,19,.1),0); f.is_shadow_catcher=True
+    R=kitty.cat(k,None,(.10,.10,0),(0,0,math.radians(-5)),1.06); rocket(R,(-.47,-1.0,.88),(math.radians(-6),math.radians(-24),0),.68)
+    if kitty.CATS[k]['hold']=='spark': sparkler(R,(1.17,-.62,1.58),(math.radians(-8),math.radians(12),0))
+    studio(); fl=[o for o in bpy.data.objects if o.type=='LIGHT']; fl[-1].visible_glossy=False; l,q,t,b=CROP[part]; d=s.render; d.use_border=d.use_crop_to_border=True; d.border_min_x,d.border_max_x,d.border_min_y,d.border_max_y=l,q,1-b,1-t; render(name)
+def shot(name,scale,spp,level=False,bare=False):
     s=reset(int(1170*scale),int(2532*scale),spp,False); s.cycles.sample_clamp_indirect=4; terrace(level)
+    if bare: studio(level); render(name); return
     if not level:
         R=cat(None,(.12,.15,0),(0,0,math.radians(-7)),1.02); sparkler(R,(1.10,-.42,2.10),(math.radians(-8),math.radians(10),0)); rocket(R,(-.44,-.80,1.12),(math.radians(-10),math.radians(-24),0),.95)
         firework((-5.4,40,14.2),3.5,'#ff5a7e',120,5,1); firework((6.0,46,17.0),4.6,'#ffc24a',140,5,2); firework((-3.2,60,28),6.2,'#7fd4ff',150,4.5,3)
     area((-4.5,-6,7),(0,.5,1.2),1000,2.4,'#fff1de'); area((5,4.5,5.5),(0,.5,1.5),620,2.2,'#ff9a70'); area((-5,5,5),(0,.5,1.5),420,2.5,'#8fa8ff'); area((2,-8,2.5),(0,.5,1.4),170,5,'#ffe2c4')
     camera((0,-13.8,3.7),(0,1.2,2.72),50,dof=(14,.9)) if not level else camera((0,-13.8,5.0),(0,1.2,5.2),50,dof=(5,.35)); s.view_settings.exposure=-.05; s.view_settings.look='None'; render(name)
-if __name__=='__main__': shot(sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),len(sys.argv)>4)
+if __name__=='__main__' and sys.argv[1]=='mascot': mascot(int(sys.argv[2]),sys.argv[3],float(sys.argv[4]),int(sys.argv[5]),sys.argv[6])
+elif __name__=='__main__' and sys.argv[1]=='bare': shot(sys.argv[2],float(sys.argv[3]),int(sys.argv[4]),bare=True)
+elif __name__=='__main__': shot(sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),len(sys.argv)>4)

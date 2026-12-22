@@ -1,7 +1,7 @@
 {
   "appId": "com.sortacular.game",
-  "appName": "Sortacular",
+  "appName": "Popati",
   "webDir": "dist",
-  "backgroundColor": "#0a0b2e",
+  "backgroundColor": "#3b2f7d",
   "android": { "allowMixedContent": false }
 }

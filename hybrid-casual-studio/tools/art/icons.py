@@ -55,7 +55,27 @@ def i_home(R):
     e=empty((0,0,-.05),(math.radians(10),0,math.radians(26)),1,R); w=mat('#fff0d4',.5,sss=.1); r=mat('#e8432e',.42,coat=.5); box(w,(0,0,-.38),(1.25,1.15,1.0),.07,parent=e); 
     me=bpy.data.meshes.new('r'); me.from_pydata([(-.86,-.80,0),(.86,-.80,0),(.86,.80,0),(-.86,.80,0),(0,-.80,.86),(0,.80,.86)],[],[(0,1,4),(1,2,5,4),(2,3,5),(3,0,4,5),(0,3,2,1)]); o=obj(me,r,(0,0,.08),parent=e,smooth=True); q=o.modifiers.new('b','BEVEL'); q.width=.09; q.segments=5; q.limit_method='NONE'
     box(mat('#8a4a22',.5),(0,-.58,-.55),(.40,.10,.64),.05,parent=e); box(mat('#ffcf4a',.4,emit=.6),(0,-.62,.30),(.26,.08,.26),.05,parent=e); box(mat('#c9d3e6',.5),(.42,.2,.72),(.24,.24,.50),.04,parent=e)
-def i_rocket(R): rocket(R,(-.12,0,.18),(0,math.radians(36),0),1.45)
+def i_rocket(R):
+    from cat import rocket; e=rocket(R,(-.16,0,-.22),(0,math.radians(36),0),1.72)
+    for o in list(e.children):
+        if o.type=='MESH' and abs(o.location.z+.62)<.01: o.scale=(1.5,1.5,.38); o.location.z=-.42
+    for a,l in ((-14,.42),(0,.58),(14,.42)): t=math.radians(a); lathe(mat('#ffb52e',.4,emit=1.2,ecol='#ff8a1f'),[(0,-l),(.05,-l*.6),(.075,-.08),(.05,0),(0,.02)],(math.sin(t)*.05,.05,-.34),(0,t,0),1,e)
+def i_flame(R):
+    for m,k,y in ((mat('#ff6a1c',.35,coat=.8,sss=.1),1,0),(mat('#ffc83a',.35,coat=.8,emit=.25),.58,-.26)):
+        q=np.linspace(0,1,40); L=[(-.78*math.sin(math.pi*t)**.75*(1-.45*t)-.10*math.sin(t*6)*t,-1.0+2.05*t) for t in q]; Rr=[(.78*math.sin(math.pi*t)**.75*(1-.38*t)-.10*math.sin(t*6)*t+.10*math.exp(-((t-.62)/.07)**2),-1.0+2.05*t) for t in q[::-1]]; shape2d(m,[(x*k,z*k-(1-k)*.42) for x,z in L[1:]+Rr[1:]],.10,.10,(0,y,0),parent=R)
+def i_paw(R):
+    m=mat('#ff8fa8',.38,coat=.7,sss=.2); w=mat('#fff3e2',.5,coat=.3); shape2d(w,circ(1.02),.10,.14,parent=R); blob([((0,0,-.28),(.40,.14,.30)),((-.20,0,-.40),(.22,.13,.20)),((.20,0,-.40),(.22,.13,.20))],m,.03,8,None,R,(0,-.26,0))
+    for x,z in ((-.56,.10),(-.22,.44),(.22,.44),(.56,.10)): sphere(m,(x,-.26,z),(.165,.12,.20),(0,math.radians(x*28),0),R)
+def i_play(R): shape2d(mat('#ffffff',.3,coat=.8),[(-.6,.8),(-.6,-.8),(.85,0)],.12,.16,parent=R)
+def i_ad(R): shape2d(mat('#ffffff',.35,coat=.7),rr(2.0,1.5,.34),.10,.10,parent=R); shape2d(mat('#2f6bff',.35,coat=.7),[(-.30,.44),(-.30,-.44),(.46,0)],.05,.08,(0,-.22,0),parent=R)
+def i_shield(R):
+    o=[(0,1.05),(.45,.88),(.88,.80),(.88,.05),(.70,-.48),(.36,-.84),(0,-1.08)]; o=o+[(-x,z) for x,z in o[-2:0:-1]]; shape2d(gold(),o[::-1],.08,.12,parent=R); shape2d(mat('#2f8bff',.3,coat=1),[(x*.78,z*.78) for x,z in o][::-1],.08,.08,(0,-.14,0),parent=R); shape2d(mat('#fff8ea',.35,coat=.6),star(.42,.22,rnd=.12),.03,.05,(0,-.30,0),parent=R)
+def i_pig(R):
+    m=mat('#ff9ab5',.42,coat=.6,sss=.2); d=mat('#ef6f92',.45,coat=.5); e=empty((0,0,-.05),(math.radians(6),0,math.radians(20)),1.02,R); blob([((0,0,0),(.92,.70,.70)),((0,-.55,.05),(.42,.35,.38))],m,.035,8,None,e); cyl(d,(0,-.92,.02),.24,.16,.05,(math.radians(90),0,0),e)
+    for s in (-1,1): sphere(mat('#7a2745',.5),(s*.09,-1.01,.02),(.04,.03,.07),parent=e); sphere(mat('#1b1020',.1,coat=1),(s*.30,-.80,.28),.07,parent=e); blob([((s*(.36+.12*t),-.42,.52+.30*t),(.17*(1-t)+.04,.07,.10)) for t in np.linspace(0,1,6)],d,.025,5,None,e); cyl(d,(s*.42,-.30,-.72),.17,.36,.05,parent=e); cyl(d,(s*.42,.30,-.72),.17,.36,.05,parent=e)
+    lathe(gold(),[(0,-.06),(.30,-.06),(.33,-.03),(.33,.03),(.30,.06),(0,.06)],(0,.0,.86),(0,math.radians(90),math.radians(90)),1,e)
+def i_lock(R):
+    shape2d(mat('#c8d2e8',.3,.4,coat=.6),[(.62*math.cos(t),.22+.62*math.sin(t)) for t in np.linspace(0,math.pi,24)]+[(-.62,-.3),(-.36,-.3)]+[(.36*math.cos(t),.22+.36*math.sin(t)) for t in np.linspace(math.pi,0,24)]+[(.36,-.3),(.62,-.3)],.06,.08,(0,.05,.18),parent=R); shape2d(mat('#ffb52e',.3,.3,coat=.8),rr(1.7,1.25,.28),.18,.12,(0,0,-.42),parent=R); shape2d(mat('#7a3f0c',.5),circ(.17),.02,.02,(0,-.32,-.34),parent=R); box(mat('#7a3f0c',.5),(0,-.32,-.62),(.14,.05,.34),.03,parent=R)
 def i_undo(R):
     m=mat('#ffffff',.35,coat=.7); pts=[(.62*math.cos(math.radians(a)),0,.62*math.sin(math.radians(a))) for a in np.linspace(-120,140,12)]; o=tube(mat('#35a7ff',.35,coat=.8),pts,.19,parent=R); a=math.radians(148); shape2d(mat('#35a7ff',.35,coat=.8),[(-.52,0),(.10,.52),(.26,-.50)],.10,.10,(-.50,0,.38),(math.radians(90),math.radians(28),0),parent=R)
 def i_tube(R):
@@ -65,8 +85,11 @@ def i_tube(R):
 def i_mix(R):
     for k in (0,1):
         s=1 if k==0 else -1; m=mat('#a04bf0' if k==0 else '#ffb21f',.35,coat=.8); pts=[(-.95,s*.12,-.48*s),(-.40,s*.12,-.46*s),(.05,s*.1,0),(.38,s*.12,.46*s),(.62,s*.12,.48*s)]; tube(m,pts,.145,parent=R); shape2d(m,[(-.05,.36),(-.05,-.36),(.46,0)],.08,.08,(.62,s*.12,.48*s),parent=R)
-SH=[('#ff3b4e','heart'),('#ffb300','star'),('#2f6bff','square'),('#14b8ff','drop'),('#ff4fb0','flower'),('#8f45ff','moon'),('#23c552','clover')]
+SH=[('#ff3b4e','heart'),('#ffb300','star'),('#2458f0','square'),('#19bdf5','drop'),('#ff5cb6','flower'),('#a441ea','moon'),('#1fbf50','clover'),('#ff7a1a','bolt'),('#eef2fb','ring'),('#5b6796','ask')]
 def sym(k):
+    if k=='bolt': return [(x*.62,z*.66) for x,z in ((.30,1),(-.62,-.14),(-.10,-.14),(-.30,-1),(.62,.18),(.08,.18))]
+    if k=='ring': return circ(.52,n=60)
+    if k=='ask': return []
     if k=='heart': return [(.62*(16*math.sin(t)**3)/17,.62*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/17+.04) for t in np.linspace(0,2*math.pi,61)[:-1]]
     if k=='star': return star(.64,.33,rnd=.17)
     if k=='square': return [(x*.5**.5-y*.5**.5,x*.5**.5+y*.5**.5) for x,y in rr(.80,.80,.16)]
