@@ -34,11 +34,11 @@ describe('Cookie Mood', () => {
     const stopped: number[] = [], par = () => ({ value: 0, setTargetAtTime() {}, cancelScheduledValues() {} }), node = () => ({ connect() {}, gain: par() }); snd.ac = { currentTime: 1, createGain: node, createBufferSource: () => ({ ...node(), playbackRate: par(), start() {}, stop: (t: number) => stopped.push(t) }) } as unknown as AudioContext; for (const k of LOOPS) snd.bank.set(k, [{ duration: 2 } as AudioBuffer]);
     for (const k of LOOPS) snd.loop(k, 0.5); expect(snd.loops.size).toBe(3); snd.loop('stretch', 0); expect(snd.loops.size).toBe(2); snd.hush(); expect(snd.loops.size).toBe(0); expect(stopped).toEqual([1.5, 1.5, 1.5]); snd.ac = null;
   });
-  it('the rolling pin always finishes, at every frame rate and sheet size, alone or by hand', () => {
+  it('the rolling pin finishes at every frame rate and sheet size, but only when the player moves it', () => {
     const N = 184, at = (i: number) => (i / (N - 1) - 0.5) * 9.4;
-    for (const fps of [9, 24, 30, 60, 90, 120, 144]) for (let h = 1; h <= 6; h++) for (const how of ['auto', 'idle', 'drag', 'tiny']) {
-      const r = new Roller(N, at); r.start(h, how === 'auto'); let t = 0, g = 0; for (; t < 20 && g < 1; t += 1 / fps) { const held = how === 'drag' || how === 'tiny'; if (held) r.drag((Math.sin(t * 5) > 0 ? -1 : 1) * (how === 'drag' ? 11 : 1.5) / fps); g = r.step(1 / fps, held); }
-      if (how !== 'tiny') expect(`${fps} ${h} ${how} ${t < (how === 'drag' ? 6.5 : 4.5)}`).toBe(`${fps} ${h} ${how} true`); else { for (; t < 40 && g < 1; t += 1 / fps) g = r.step(1 / fps, false); expect(g).toBe(1); }
+    for (const fps of [9, 24, 30, 60, 90, 120, 144]) for (let h = 1; h <= 6; h++) for (const how of ['idle', 'drag', 'tiny']) {
+      const r = new Roller(N, at); r.start(h); let t = 0, g = 0; for (; t < 20 && g < 1; t += 1 / fps) { if (how !== 'idle') r.drag((Math.sin(t * 5) > 0 ? -1 : 1) * (how === 'drag' ? 11 : 1.5) / fps); g = r.step(1 / fps); }
+      if (how === 'idle') expect(g).toBeLessThan(0.7); else expect(`${fps} ${h} ${how} ${t < (how === 'drag' ? 6.5 : 20)}`).toBe(`${fps} ${h} ${how} true`);
     }
   });
 });

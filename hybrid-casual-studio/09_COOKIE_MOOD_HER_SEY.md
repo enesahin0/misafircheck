@@ -50,12 +50,12 @@ Dikkat: 14. bölümdeki kesin kararlara uymayan fikir verme. Oyunda zaten olan �
 
 1. **Ana menü:** Logo, ortada dokununca yerinde çöküp geri esneyen canlı bir hamur topu, Başla, Ayarlar ve Vitrin.
 2. **Görevler:** Başla'ya basınca hamur ekranda kalır, bölümün görev kartı gelir: kaç kurabiye, hangileri, hangi renkte pişecek, bazen en fazla kaç yoğurma.
-3. **Açılış:** Merdane hamuru kendiliğinden açar, kare çizgileri belirir.
+3. **Açılış:** Oyuncu merdaneyi yukarı aşağı gezdirip hamuru açar, kare çizgileri belirir.
 4. **Kesme:** Alttaki yeşil tepside bakır kalıplar durur. Oyuncu kalıbı sürükler, kalıp uygun yere oturur, altındaki kareler ışıklanır. Bırakınca kurabiye kesilir ve tepsideki yerine uçar.
 5. **Yoğurma:** Kalıplar sığmayınca Yoğur tuşuna basılır. Tuşun üstünde yeni hamurun şekli küçük bir resimle önceden görünür. Parçalar toplanır, oyuncu hamuru parmağıyla bastırır, çeker, bırakır. Çubuk dolunca hamur pürüzsüz olur.
-6. **Merdane:** Oyuncu merdaneyi yukarı aşağı gezdirir, hamur yeniden açılır. Dokunmazsa oyun kendisi yapar.
-7. **Fırın:** Bütün kurabiyeler kesilince tepsi fırına girer, kapak kapanır, zilli saat çıkar. İbre yeşile gelince saate basılır, çınn, tepsi çıkar.
-8. **Süsleme:** Kurabiyeler tek tek kendiliğinden şekerlenir.
+6. **Merdane:** Oyuncu merdaneyi yukarı aşağı gezdirir, hamur yeniden açılır. Oyun hiçbir işi kendi yapmaz; uzun süre dokunulmazsa küçük bir eldiven hareketi gösterir.
+7. **Fırın:** Bütün kurabiyeler kesilince "Fırına ver" tuşu çıkar. Basınca tepsi fırına girer, kapak kapanır, zilli saat çıkar. İbre yeşildeyken saate basılır, çınn, tepsi çıkar. Erken basınca çiğ kalır, çok beklenirse yanar; ikisinde de tepsi yeniden pişirilir.
+8. **Süsleme:** Oyuncu parmağını kurabiyelerin üstünde gezdirir, dokunduğu kurabiye şekerlenir ve sırayla bir nota çalar.
 9. **Bölüm sonu:** Bir mahalleli çıkıp teşekkür eder. Kazanılan ve artan hamur kaba dolar. Kap dolduysa büyük bir hamur işi pişer ve vitrine konur.
 
 ## 3. Kurallar
@@ -132,7 +132,7 @@ Her bölümde en çok üç görev olur:
 | Açık, altın ya da koyu renkte pişir | +2 hamur | Ceza yok |
 | En fazla # kez yoğur (bazı bölümlerde) | +2 hamur | Ceza yok |
 
-**Fırın:** Kırmızı beyaz, gözleri olan sevimli bir fırın. İçi görünmez. Zilli saatte ibre döner, istenen renge göre yeşil bölgenin yeri değişir. **Yalnız saate basılır.** Erken basınca saat "DAHA DEĞİL" der ve devam eder. Geç kalınırsa kurabiye koyulaşır, görev kaçar. İbre yaklaşık 6,5 saniyede sona varır, yeşilde yaklaşık 1,3 saniye kalır.
+**Fırın:** Kırmızı beyaz, gözleri olan sevimli bir fırın. İçi görünmez. Zilli saatte ibre döner, istenen renge göre yeşil bölgenin yeri değişir. **Yalnız saate basılır.** Yeşil alan ilk pişirmelerde 1,35 saniye sürer, bölümler ilerledikçe daralır (1,15 → 0,95 → 0,80 → 0,68 → 0,56). İlk dört pişirmede erken basmak sayılmaz ("DAHA DEĞİL"), sonra sayılır: çok erken = çiğ, biraz erken = soluk, biraz geç = koyu, çok geç = yanık. Çiğ ya da yanık tepsi yeniden pişirilir, yalnız renk ödülü (+2) gider. İlk yedi pişirmede saat BEKLE / BAS! der, sonra yalnız DURDUR yazar.
 
 ## 7. Kazanç ve vitrin
 
@@ -276,7 +276,7 @@ Yazılar hep kısa: Başla · Hadi! · Yoğur · Bastır, çek, bırak! · Merda
 3. **Vitrin 32. bölüm civarında doluyor.** Sonrası için büyük amaç yok.
 4. **Vitrin yalnız seyirlik.** Konan ekmek oyunu değiştirmiyor.
 5. **Müşterinin siparişle bağı zayıf.** Kim ne istedi belli değil.
-6. **Süsleme kendiliğinden oluyor.** Oyuncunun eseri gibi hissettirmiyor.
+6. **Süslemede seçim yok.** Oyuncu artık kendi süslüyor ama rengi ya da şekeri seçmiyor.
 7. Gerçek oyuncularla ölçüm yapılmadı; bunlar tahmindir.
 
 ## 16. Masadaki fikirler (henüz hiçbiri yapılmadı)

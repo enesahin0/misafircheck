@@ -20,7 +20,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 
 | Eksik | Yapılan |
 |---|---|
-| Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Dokunulmazsa oyun kendisi yapar |
+| Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Oyun kendisi yapmaz; uzun beklenirse eldiven gösterir |
 | Ses azdı | 21 ses, 42 kayıt; hepsi gerçek kayıt (freesound.org, CC0, liste `hamur/src/snd/CREDITS.md`). Yoğurma ve merdane sesi parmağın hızını izler |
 | 3 bölüm vardı | 62 bölüm (16'sı kakaolu, 6'sı sarı ve mavi); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`, `tools/colour.ts`). 62'den sonra 20 ve sonrası dönerek gelir |
 | Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
@@ -46,6 +46,8 @@ Düzeltilen resimler (22 Aralık): bütün çam kurabiyelerinin gövdesindeki si
 Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırtıklıydı (`dough.ts` `upload`: kenardaki noktalar dış çizgiye oturtulur), aşçı tepsiye değmiyordu, konuşma balonunun ucu kırıktı, BAŞLA'daki harflerin içi doluydu, COOKIE'deki E belirsizdi, MOOD'daki kurabiyeler aşağıdaydı, dil ağız çizgisinin içinden geçiyordu. Uygulama simgesi artık ısırılmış, göz kırpan kurabiye; damlaları dağınık, logodakiler eskisi gibi. Yarım bırakılan bölümden menüye dönüp küçük bir bölüme başlayınca oyunun takılması da düzeltildi.
 
 **Tente ve tabela inişi (22 Aralık):** vitrinde önce tente yukarıdan iner (`.tente`, resim `awnshop`), sonra tabela ipleriyle düşüp hafif sallanır (`.board`, `tabela0` tek parça tahta, `tabela2` ışıklı). Bölüme girerken ve her yeni bölümde aynı sıra: tente, yuvarlak tuşlar, bölüm tabelası. Çay saati bitince eski tabela yukarı çekilir, ışıklısı iner. Tente artık `shop` resminin içinde değil, ayrı parça. "Hareketi azalt" açıksa hepsi yerinde durur.
+
+**İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
 
 **APK yalnız kurucu isteyince yapılır** (22 Aralık kararı).
 

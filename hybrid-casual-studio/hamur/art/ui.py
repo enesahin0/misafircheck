@@ -45,7 +45,14 @@ def icon2(k):
 def tall():
     """the same awning with long stripes for the shop window; it also reaches far above the screen, so it can swing in from there"""
     awn(9); [setattr(o,'location',o.location-V((0,1.45,0))) for o in bpy.data.objects if o.type in ('MESH','CURVE') and o.parent is None]
-W2=dict(awn=(awn,9.4,3.1,22,True),awnshop=(tall,9.4,6.0,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),signg=(lambda:panel(3.6,1.05,.36,'#f0ab2a'),4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#fff0d2'),4.5,1.9,30,True))
+def hand():
+    """a baker's white glove that points: shows a move when nobody touches the dough"""
+    w=mat('#fffaf0',.55,coat=.25); r=mat(RED,.4,coat=.5)
+    def lim(a,b,k,z=.45): tube(w,[(*a,z),(*b,z)],k); sphere(w,(*a,z),(k,k,k)); sphere(w,(*b,z),(k,k,k))
+    lim((-.42,.95),(-.36,-.35),.27); sphere(w,(.02,-.72,.42),(.74,.68,.44))
+    for i,x in enumerate((.10,.46,.74)): lim((x,.10-.10*i),(x-.03,-.55),.235-.015*i,.62)
+    lim((-.92,-.10),(-.45,-.62),.225,.50); tube(r,[(-.42,-1.42,.45),(.46,-1.42,.45)],.27); sphere(r,(-.42,-1.42,.45),(.27,.27,.27)); sphere(r,(.46,-1.42,.45),(.27,.27,.27))
+W2=dict(hand=(hand,3.0,3.8,90,True),awn=(awn,9.4,3.1,22,True),awnshop=(tall,9.4,6.0,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),signg=(lambda:panel(3.6,1.05,.36,'#f0ab2a'),4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#fff0d2'),4.5,1.9,30,True))
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a[:3]=='ic_': sheet(a,lambda:icon2(a[3:]),2.3,2.1,120,shadow=False)
