@@ -41,7 +41,11 @@ def icon2(k):
     if k=='buzz':
         slab(br,Polygon(rr_(.78,1.3,.16)),0,.3,.08); slab(w,Polygon(rr_(.52,.86,.05)),.2,.33,.03)
         for s in (-1,1): tube(br,[(s*.62,.32,.2),(s*.74,.11,.2),(s*.62,-.11,.2),(s*.74,-.32,.2)],.065)
-    if k=='star': pass
+    if k=='seal':
+        # red wax pressed with the stamp of the bakery: a golden heart
+        P=[(math.cos(t)*(.90+.045*math.sin(5*t+.6)+.03*math.sin(3*t+2)),math.sin(t)*(.90+.045*math.sin(5*t+.6)+.03*math.sin(3*t+2))) for t in np.linspace(0,6.283,90)[:-1]]
+        m=mat('#d3202a',.24,coat=1,sss=.05); slab(m,Polygon(P),0,.30,.14); d=Point(0,0).buffer(.68,48); slab(m,d.difference(d.buffer(-.10)),.24,.42,.05)
+        slab(mat('#ffc94a',.25,coat=1),rnd(Polygon(bez((0,-.44),((-.16,-.30),(-.46,-.10),(-.46,.13)),((-.46,.40),(-.10,.44),(0,.20)),((.10,.44),(.46,.40),(.46,.13)),((.46,-.10),(.16,-.30),(0,-.44)))),.03),.26,.44,.07)
 def tall():
     """the same awning with long stripes for the shop window; it also reaches far above the screen, so it can swing in from there"""
     awn(9); [setattr(o,'location',o.location-V((0,1.45,0))) for o in bpy.data.objects if o.type in ('MESH','CURVE') and o.parent is None]

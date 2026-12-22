@@ -49,14 +49,14 @@ Dikkat: 14. bölümdeki kesin kararlara uymayan fikir verme. Oyunda zaten olan �
 ## 2. Bir bölüm baştan sona
 
 1. **Ana menü:** Logo, ortada dokununca yerinde çöküp geri esneyen canlı bir hamur topu, Başla, Ayarlar ve Vitrin.
-2. **Görevler:** Başla'ya basınca hamur ekranda kalır, bölümün görev kartı gelir: kaç kurabiye, hangileri, hangi renkte pişecek, bazen en fazla kaç yoğurma.
-3. **Açılış:** Oyuncu merdaneyi yukarı aşağı gezdirip hamuru açar, kare çizgileri belirir.
+2. **Görevler:** Başla'ya basınca hamur ekranda kalır, bölümün görev kartı gelir: kaç kurabiye, hangileri, en fazla kaç yoğurma, hangi renkte pişecek. Her görevin yanında bir mühür yeri vardır.
+3. **Açılış:** Oyuncu merdaneyi bir kez boydan boya çekip hamuru açar, kare çizgileri belirir.
 4. **Kesme:** Alttaki yeşil tepside bakır kalıplar durur. Oyuncu kalıbı sürükler, kalıp uygun yere oturur, altındaki kareler ışıklanır. Bırakınca kurabiye kesilir ve tepsideki yerine uçar.
 5. **Yoğurma:** Kalıplar sığmayınca Yoğur tuşuna basılır. Tuşun üstünde yeni hamurun şekli küçük bir resimle önceden görünür. Parçalar toplanır, oyuncu hamuru parmağıyla bastırır, çeker, bırakır. Çubuk dolunca hamur pürüzsüz olur.
-6. **Merdane:** Oyuncu merdaneyi yukarı aşağı gezdirir, hamur yeniden açılır. Oyun hiçbir işi kendi yapmaz; uzun süre dokunulmazsa küçük bir eldiven hareketi gösterir.
+6. **Merdane:** Oyuncu merdaneyi yine bir kez çeker, hamur yeniden açılır. Oyun hiçbir işi kendi yapmaz; uzun süre dokunulmazsa küçük bir eldiven hareketi gösterir.
 7. **Fırın:** Bütün kurabiyeler kesilince "Fırına ver" tuşu çıkar. Basınca tepsi fırına girer, kapak kapanır, zilli saat çıkar. İbre yeşildeyken saate basılır, çınn, tepsi çıkar. Erken basınca çiğ kalır, çok beklenirse yanar; ikisinde de tepsi yeniden pişirilir.
 8. **Süsleme:** Oyuncu parmağını kurabiyelerin üstünde gezdirir, dokunduğu kurabiye şekerlenir ve sırayla bir nota çalar.
-9. **Bölüm sonu:** Bir mahalleli çıkıp teşekkür eder. Kazanılan ve artan hamur kaba dolar. Kap dolduysa büyük bir hamur işi pişer ve vitrine konur.
+9. **Bölüm sonu:** Bir mahalleli çıkıp teşekkür eder. Kazanılan mühürler karta tek tek basılır. Yeterince mühür biriktiyse büyük bir hamur işi pişer ve vitrine konur. Eksik mühür varsa "Tekrar dene" tuşu çıkar.
 
 ## 3. Kurallar
 
@@ -124,40 +124,38 @@ Sade, kakaolu ya da damlalı siparişler bitmeden Yoğur tuşu kilitlidir; yoksa
 
 ## 6. Görevler ve fırın
 
-Her bölümde en çok üç görev olur:
+Her bölümde üç görev, her görev için bir **mühür** vardır:
 
 | Görev | Tutunca | Tutmazsa |
 |---|---|---|
-| Bütün kurabiyeleri kes | Bölüm biter | Bölüm sürer |
-| Açık, altın ya da koyu renkte pişir | +2 hamur | Ceza yok |
-| En fazla # kez yoğur (bazı bölümlerde) | +2 hamur | Ceza yok |
+| Bütün kurabiyeleri kes | 1 mühür | Bölüm sürer |
+| En fazla # kez yoğur (hesaplanan en az sayı) | 1 mühür | Mühür gelmez. Ek hamur alınca da gelmez |
+| Açık, altın ya da koyu renkte pişir | 1 mühür | Mühür gelmez |
 
-**Fırın:** Kırmızı beyaz, gözleri olan sevimli bir fırın. İçi görünmez. Zilli saatte ibre döner, istenen renge göre yeşil bölgenin yeri değişir. **Yalnız saate basılır.** Yeşil alan ilk pişirmelerde 1,35 saniye sürer, bölümler ilerledikçe daralır (1,15 → 0,95 → 0,80 → 0,68 → 0,56). İlk dört pişirmede erken basmak sayılmaz ("DAHA DEĞİL"), sonra sayılır: çok erken = çiğ, biraz erken = soluk, biraz geç = koyu, çok geç = yanık. Çiğ ya da yanık tepsi yeniden pişirilir, yalnız renk ödülü (+2) gider. İlk yedi pişirmede saat BEKLE / BAS! der, sonra yalnız DURDUR yazar.
+**Fırın:** Kırmızı beyaz, gözleri olan sevimli bir fırın. İçi görünmez. Zilli saatte ibre döner, istenen renge göre yeşil bölgenin yeri değişir. **Yalnız saate basılır.** Yeşil alan ilk pişirmelerde 1,35 saniye sürer, bölümler ilerledikçe daralır (1,15 → 1,00 → 0,90). İlk dört pişirmede erken basmak sayılmaz ("DAHA DEĞİL"), sonra sayılır: çok erken = çiğ, biraz erken = soluk, biraz geç = koyu, çok geç = yanık. Çiğ ya da yanık tepsi yeniden pişirilir, yalnız renk mührü gider. İlk yedi pişirmede saat BEKLE / BAS! der, sonra yalnız DURDUR yazar.
 
 ## 7. Kazanç ve vitrin
 
-Oyunda tek kazanç **artan hamurdur**. Yıldız, altın, elmas yok.
+Oyunda tek kazanç **mühürdür**. Altın, elmas yok; artan hamur ödül değildir. Mühür harcanmaz, birikir. Toplam yetince sıradaki hamur işi pişer:
 
-Kazanılan hamur = tepsiden sonra artan kareler + görev ödülleri. Kaba dolar. Kap dolunca sıradaki hamur işi pişer:
-
-| Sıra | Vitrine konan | Gereken hamur |
+| Sıra | Vitrine konan | Gereken toplam mühür |
 |---|---|---|
 | 1 | Poğaça | 5 |
-| 2 | Simit | 9 |
-| 3 | Baget | 13 |
-| 4 | Kruvasan | 17 |
-| 5 | Çörek | 21 |
-| 6 | Pide | 25 |
-| 7 | Köy ekmeği | 29 |
-| 8 | Kurabiye ev | 34 |
+| 2 | Simit | 12 |
+| 3 | Baget | 20 |
+| 4 | Kruvasan | 32 |
+| 5 | Çörek | 48 |
+| 6 | Pide | 68 |
+| 7 | Köy ekmeği | 92 |
+| 8 | Kurabiye ev | 120 |
 
-Toplam 153 hamur gerekir. Hesaba göre bütün görevleri tutturan biri vitrini **32. bölüm civarında bitirir**; sonrasında hamurun bir işi kalmaz. Bu bilinen bir eksiktir.
+62 bölümde en çok 186 mühür vardır. Hepsini alan biri vitrini 40. bölümde, bölüm başına iki mühür alan biri 60. bölümde bitirir. Eksik mühürler "Tekrar dene" ile sonradan alınabilir.
 
 62. bölümden sonra 21 ile 62 arasındaki bölümler karışık sırayla yeniden gelir.
 
 ### Sipariş kutusu ve tabela
 
-Poğaça pişince vitrinde bir **Çay saati** kutusu belirir. Dokununca özel bir bölüm açılır: iki yerde yan yana iki kalıp vardır, **"ya bu ya şu"**. Oyuncu birini keser, öbürü kaybolur. Dört ihtimalin dördü de bitirilebilir ama yalnız biri hiç yoğurma istemez. Kutu bitince vitrindeki eski tahta tabela düşer, yerine ışıklı **"Fırınım"** tabelası asılır ve oyundaki bölüm tabelası altın kenarlı olur. Şimdilik bir kutu var; sıradaki ürünlere de kutu eklenebilir.
+Üçüncü ekmek (baget) pişince vitrinde bir **Çay saati** kutusu belirir. Dokununca özel bir bölüm açılır: iki yerde yan yana iki kalıp vardır, **"ya bu ya şu"**. Oyuncu birini keser, öbürü kaybolur. Dört ihtimalin dördü de bitirilebilir ama yalnız biri hiç yoğurma istemez. Kutu bitince vitrindeki eski tahta tabela düşer, yerine ışıklı **"Fırınım"** tabelası asılır ve oyundaki bölüm tabelası altın kenarlı olur. Şimdilik bir kutu var; sıradaki ürünlere de kutu eklenebilir.
 
 ## 8. Kişiler
 
@@ -180,74 +178,74 @@ Poğaça pişince vitrinde bir **Çay saati** kutusu belirir. Dokununca özel bi
 
 "Fazla" = hamurun siparişten fazla olan karesi; her yoğurma bundan 1 yer. "En az yoğurma" = hesaplanan en iyi sonuç.
 
-| Bölüm | Hamur | Sipariş | En az yoğurma | Fazla | Pişirme | Yoğurma görevi |
-|---|---|---|---|---|---|---|
-| 1 | 2×2 | kalp | 0 | 0 | altın |  |
-| 2 | 3×3 | kalp, ay | 0 | 2 | altın |  |
-| 3 | 3×3 | 2 kalp | 1 | 1 | altın |  |
-| 4 | 4×3 | çam, kalp, nokta | 0 | 3 | açık |  |
-| 5 | 4×3 | 3 ay, nokta | 1 | 2 | altın |  |
-| 6 | 4×3 | kalp, ay, 2 nokta | 0 | 3 | koyu |  |
-| 7 | 4×4 | 2 çam, kalp, şeker | 1 | 2 | altın | en fazla 1 yoğurma |
-| 8 | 4×3 | kalp (sade), kalp (kakaolu) | 0 | 4 | altın |  |
-| 9 | 4×3 | kalp (sade), şeker (kakaolu), kalp (ebruli) | 1 | 2 | altın | en fazla 1 yoğurma |
-| 10 | 4×4 | yıldız, çam, ay, şeker | 1 | 2 | açık |  |
-| 11 | 4×4 | çam (sade), ay (kakaolu), şeker (kakaolu), ay (ebruli) | 1 | 4 | altın |  |
-| 12 | 4×4 | çam, kalp, 2 ay | 1 | 2 | koyu | en fazla 1 yoğurma |
-| 13 | 4×4 | çam, ay, 3 şeker | 0 | 3 | altın |  |
-| 14 | 4×4 | kalp (sade), şeker (sade), nokta (sade), çam (kakaolu), ay (ebruli) | 1 | 2 | altın | en fazla 1 yoğurma |
-| 15 | 5×4 | yıldız, 2 kalp, havuç, şeker | 1 | 2 | altın |  |
-| 16 | 5×4 | yıldız, kalp, 2 ay, havuç | 1 | 2 | açık |  |
-| 17 | 5×4 | yıldız (sade), ay (sade), havuç (kakaolu), şeker (kakaolu), çam (ebruli) | 1 | 3 | altın | en fazla 1 yoğurma |
-| 18 | 5×4 | yıldız (damlalı), çam, 2 havuç, şeker | 1 | 3 | koyu |  |
-| 19 | 5×4 | yıldız, çam, 2 ay, şeker (damlalı) | 1 | 3 | altın | en fazla 1 yoğurma |
-| 20 | 5×4 | yıldız (sade), havuç (sade), şeker (sade), havuç (kakaolu), şeker (kakaolu), ay (ebruli) | 1 | 2 | altın |  |
-| 21 | 5×4 | kalp (damlalı), kalp, ay, havuç (damlalı), şeker | 0 | 4 | altın |  |
-| 22 | 4×3 | şeker (sarı), şeker (mavi), kalp (yeşil) | 1 | 4 | açık | en fazla 1 yoğurma |
-| 23 | 4×4 | kalp (sarı), kalp (serbest renk), yıldız (yeşil), nokta (yeşil) | 1 | 2 | altın |  |
-| 24 | 5×5 | 2 kurabiye adam, çam, kalp | 1 | 5 | koyu | en fazla 1 yoğurma |
-| 25 | 4×4 | çam (sarı), şeker (sarı), şeker (mavi), ay (serbest renk), kalp (yeşil) | 1 | 1 | altın |  |
-| 26 | 5×4 | 2 ay (sade), havuç (kakaolu), şeker (kakaolu), yıldız (ebruli) | 1 | 4 | altın |  |
-| 27 | 5×5 | kurabiye adam, 2 yıldız, taç | 1 | 4 | altın | en fazla 1 yoğurma |
-| 28 | 5×4 | kalp (sarı), ay (sarı), ay (mavi), ay (serbest renk), kalp (yeşil) | 1 | 3 | açık |  |
-| 29 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | altın | en fazla 1 yoğurma |
-| 30 | 5×5 | kalp (sade), taç (kakaolu), yıldız (ebruli), havuç (ebruli), 2 şeker (ebruli) | 1 | 4 | koyu |  |
-| 31 | 5×4 | yıldız (sarı), ay (sarı), nokta (mavi), çam (serbest renk), ay (yeşil), şeker (yeşil) | 1 | 2 | altın |  |
-| 32 | 5×5 | kurabiye adam, yıldız, çam, kalp, havuç | 1 | 3 | altın | en fazla 1 yoğurma |
-| 33 | 5×5 | 2 taç, 2 havuç, 2 şeker | 0 | 5 | altın |  |
-| 34 | 5×5 | çam (sarı), şeker (sarı), ay (mavi), çam (serbest renk), yıldız (yeşil), ay (yeşil), şeker (yeşil) | 1 | 2 | açık | en fazla 1 yoğurma |
-| 35 | 5×5 | yıldız (sade), çam (kakaolu), kalp (ebruli), çam (ebruli), ay (ebruli) | 1 | 5 | altın |  |
-| 36 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | koyu |  |
-| 37 | 5×5 | kurabiye adam, çam, 2 çam (damlalı), şeker | 1 | 5 | altın | en fazla 1 yoğurma |
-| 38 | 5×5 | ay (sade), şeker (sade), çam (kakaolu), yıldız (ebruli), çam (ebruli), kalp (ebruli) | 2 | 3 | altın |  |
-| 39 | 5×5 | 2 kurabiye adam, taç, kalp, şeker | 1 | 2 | altın | en fazla 1 yoğurma |
-| 40 | 5×5 | kurabiye adam, yıldız, 2 çam, şeker | 2 | 2 | açık |  |
-| 41 | 5×5 | kurabiye adam, taç, yıldız, kalp (damlalı), şeker | 1 | 3 | altın |  |
-| 42 | 5×5 | yıldız (sade), havuç (sade), şeker (kakaolu), yıldız (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 5 | koyu | en fazla 1 yoğurma |
-| 43 | 5×5 | kurabiye adam, taç, 2 çam, ay | 1 | 3 | altın |  |
-| 44 | 5×5 | kurabiye adam, yıldız, 2 çam, kalp | 2 | 2 | altın | en fazla 2 yoğurma |
-| 45 | 5×5 | taç (damlalı), 2 taç, ay (damlalı), ay | 1 | 2 | altın |  |
-| 46 | 5×5 | 2 havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), taç (ebruli), şeker (ebruli) | 1 | 4 | açık |  |
-| 47 | 5×5 | 3 yıldız, taç, şeker | 1 | 3 | altın | en fazla 1 yoğurma |
-| 48 | 5×5 | taç, 2 çam, kalp, havuç | 1 | 5 | koyu |  |
-| 49 | 6×5 | kalp (sade), kalp (kakaolu), havuç (kakaolu), yıldız (ebruli), çam (ebruli), ay (ebruli), şeker (ebruli) | 1 | 5 | altın | en fazla 1 yoğurma |
-| 50 | 6×5 | kurabiye adam, 3 yıldız, 2 ay | 1 | 3 | altın |  |
-| 51 | 6×5 | taç, 2 yıldız, 2 çam, şeker (damlalı) | 1 | 5 | altın |  |
-| 52 | 6×5 | taç, 4 çam, kalp | 2 | 2 | açık | en fazla 2 yoğurma |
-| 53 | 6×5 | kurabiye adam (sade), yıldız (sade), havuç (kakaolu), 2 şeker (kakaolu), kalp (ebruli), havuç (ebruli), ay (ebruli) | 1 | 2 | altın |  |
-| 54 | 6×5 | 2 kurabiye adam, 2 çam, 2 kalp | 1 | 2 | koyu | en fazla 1 yoğurma |
-| 55 | 6×5 | taç (damlalı), 3 yıldız, ay, şeker (damlalı) | 1 | 5 | altın |  |
-| 56 | 6×5 | 4 yıldız, çam, kalp | 2 | 2 | altın |  |
-| 57 | 6×5 | havuç (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), taç (ebruli), kalp (ebruli), havuç (ebruli) | 2 | 4 | altın | en fazla 2 yoğurma |
-| 58 | 6×5 | 2 yıldız, taç, çam, 2 ay | 1 | 2 | açık |  |
-| 59 | 6×5 | taç (damlalı), 3 yıldız, kalp, havuç | 1 | 3 | altın | en fazla 1 yoğurma |
-| 60 | 6×5 | taç, 2 yıldız, 3 çam | 2 | 3 | koyu |  |
-| 61 | 6×5 | havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), çam (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 4 | altın |  |
-| 62 | 6×5 | 2 kurabiye adam, taç, 3 ay | 1 | 4 | altın | en fazla 1 yoğurma |
+| Bölüm | Hamur | Sipariş | En az yoğurma (mühür sınırı) | Fazla | Pişirme |
+|---|---|---|---|---|---|
+| 1 | 2×2 | kalp | 0 | 0 | altın |
+| 2 | 3×3 | kalp, ay | 0 | 2 | altın |
+| 3 | 3×3 | 2 kalp | 1 | 1 | altın |
+| 4 | 4×3 | 2 havuç, kalp, şeker | 0 | 0 | açık |
+| 5 | 4×3 | 2 kalp, 2 şeker | 0 | 0 | altın |
+| 6 | 4×3 | 2 havuç, kalp | 0 | 2 | koyu |
+| 7 | 4×3 | çam, kalp, şeker | 0 | 2 | altın |
+| 8 | 4×3 | kalp (sade), şeker (sade), kalp (kakaolu), şeker (kakaolu) | 0 | 0 | altın |
+| 9 | 4×4 | kalp (sade), ay (sade), kalp (kakaolu), kalp (ebruli) | 1 | 1 | altın |
+| 10 | 4×4 | yıldız, 2 kalp, şeker | 1 | 1 | açık |
+| 11 | 4×4 | çam (sade), ay (kakaolu), şeker (kakaolu), ay (ebruli) | 1 | 4 | altın |
+| 12 | 4×4 | çam, kalp, 2 ay | 1 | 2 | koyu |
+| 13 | 4×4 | çam, ay, 3 şeker | 0 | 3 | altın |
+| 14 | 4×4 | kalp (sade), şeker (sade), nokta (sade), çam (kakaolu), ay (ebruli) | 1 | 2 | altın |
+| 15 | 5×4 | yıldız, 2 kalp, havuç, şeker | 1 | 2 | altın |
+| 16 | 5×4 | yıldız, kalp, 2 ay, havuç | 1 | 2 | açık |
+| 17 | 5×4 | yıldız (sade), ay (sade), havuç (kakaolu), şeker (kakaolu), çam (ebruli) | 1 | 3 | altın |
+| 18 | 5×4 | yıldız (damlalı), çam, 2 havuç, şeker | 1 | 3 | koyu |
+| 19 | 5×4 | yıldız, çam, 2 ay, şeker (damlalı) | 1 | 3 | altın |
+| 20 | 5×4 | yıldız (sade), havuç (sade), şeker (sade), havuç (kakaolu), şeker (kakaolu), ay (ebruli) | 1 | 2 | altın |
+| 21 | 5×4 | kalp (damlalı), kalp, ay, havuç (damlalı), şeker | 0 | 4 | altın |
+| 22 | 4×3 | şeker (sarı), şeker (mavi), kalp (yeşil) | 1 | 4 | açık |
+| 23 | 4×4 | kalp (sarı), kalp (serbest renk), yıldız (yeşil), nokta (yeşil) | 1 | 2 | altın |
+| 24 | 5×5 | 2 kurabiye adam, çam, kalp | 1 | 5 | koyu |
+| 25 | 4×4 | çam (sarı), şeker (sarı), şeker (mavi), ay (serbest renk), kalp (yeşil) | 1 | 1 | altın |
+| 26 | 5×4 | 2 ay (sade), havuç (kakaolu), şeker (kakaolu), yıldız (ebruli) | 1 | 4 | altın |
+| 27 | 5×5 | kurabiye adam, 2 yıldız, taç | 1 | 4 | altın |
+| 28 | 5×4 | kalp (sarı), ay (sarı), ay (mavi), ay (serbest renk), kalp (yeşil) | 1 | 3 | açık |
+| 29 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | altın |
+| 30 | 5×5 | kalp (sade), taç (kakaolu), yıldız (ebruli), havuç (ebruli), 2 şeker (ebruli) | 1 | 4 | koyu |
+| 31 | 5×4 | yıldız (sarı), ay (sarı), nokta (mavi), çam (serbest renk), ay (yeşil), şeker (yeşil) | 1 | 2 | altın |
+| 32 | 5×5 | kurabiye adam, yıldız, çam, kalp, havuç | 1 | 3 | altın |
+| 33 | 5×5 | 2 taç, 2 havuç, 2 şeker | 0 | 5 | altın |
+| 34 | 5×5 | çam (sarı), şeker (sarı), ay (mavi), çam (serbest renk), yıldız (yeşil), ay (yeşil), şeker (yeşil) | 1 | 2 | açık |
+| 35 | 5×5 | yıldız (sade), çam (kakaolu), kalp (ebruli), çam (ebruli), ay (ebruli) | 1 | 5 | altın |
+| 36 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | koyu |
+| 37 | 5×5 | kurabiye adam, çam, 2 çam (damlalı), şeker | 1 | 5 | altın |
+| 38 | 5×5 | ay (sade), şeker (sade), çam (kakaolu), yıldız (ebruli), çam (ebruli), kalp (ebruli) | 2 | 3 | altın |
+| 39 | 5×5 | 2 kurabiye adam, taç, kalp, şeker | 1 | 2 | altın |
+| 40 | 5×5 | kurabiye adam, yıldız, 2 çam, şeker | 2 | 2 | açık |
+| 41 | 5×5 | kurabiye adam, taç, yıldız, kalp (damlalı), şeker | 1 | 3 | altın |
+| 42 | 5×5 | yıldız (sade), havuç (sade), şeker (kakaolu), yıldız (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 5 | koyu |
+| 43 | 5×5 | kurabiye adam, taç, 2 çam, ay | 1 | 3 | altın |
+| 44 | 5×5 | kurabiye adam, yıldız, 2 çam, kalp | 2 | 2 | altın |
+| 45 | 5×5 | taç (damlalı), 2 taç, ay (damlalı), ay | 1 | 2 | altın |
+| 46 | 5×5 | 2 havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), taç (ebruli), şeker (ebruli) | 1 | 4 | açık |
+| 47 | 5×5 | 3 yıldız, taç, şeker | 1 | 3 | altın |
+| 48 | 5×5 | taç, 2 çam, kalp, havuç | 1 | 5 | koyu |
+| 49 | 6×5 | kalp (sade), kalp (kakaolu), havuç (kakaolu), yıldız (ebruli), çam (ebruli), ay (ebruli), şeker (ebruli) | 1 | 5 | altın |
+| 50 | 6×5 | kurabiye adam, 3 yıldız, 2 ay | 1 | 3 | altın |
+| 51 | 6×5 | taç, 2 yıldız, 2 çam, şeker (damlalı) | 1 | 5 | altın |
+| 52 | 6×5 | taç, 4 çam, kalp | 2 | 2 | açık |
+| 53 | 6×5 | kurabiye adam (sade), yıldız (sade), havuç (kakaolu), 2 şeker (kakaolu), kalp (ebruli), havuç (ebruli), ay (ebruli) | 1 | 2 | altın |
+| 54 | 6×5 | 2 kurabiye adam, 2 çam, 2 kalp | 1 | 2 | koyu |
+| 55 | 6×5 | taç (damlalı), 3 yıldız, ay, şeker (damlalı) | 1 | 5 | altın |
+| 56 | 6×5 | 4 yıldız, çam, kalp | 2 | 2 | altın |
+| 57 | 6×5 | havuç (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), taç (ebruli), kalp (ebruli), havuç (ebruli) | 2 | 4 | altın |
+| 58 | 6×5 | 2 yıldız, taç, çam, 2 ay | 1 | 2 | açık |
+| 59 | 6×5 | taç (damlalı), 3 yıldız, kalp, havuç | 1 | 3 | altın |
+| 60 | 6×5 | taç, 2 yıldız, 3 çam | 2 | 3 | koyu |
+| 61 | 6×5 | havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), çam (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 4 | altın |
+| 62 | 6×5 | 2 kurabiye adam, taç, 3 ay | 1 | 4 | altın |
 
 ## 12. Oyundaki yazılar
 
-Yazılar hep kısa: Başla · Hadi! · Yoğur · Bastır, çek, bırak! · Merdaneyi yukarı aşağı gezdir. · Kalıbı tut, hamurun üstüne bırak. · Kalıplar artık sığmıyor. Artan hamuru yoğur! · Her yoğurmada hamur 1 kare küçülür. · Önce çikolatalıları kes. Yoğurunca damlalar kaybolur. · Önce düz renkleri kes. Yoğurunca iki renk karışır. · Şimdi yoğur, iki renk karışıp ebruli olsun! · İbre yeşile gelince saate bas! · BEKLE · BAS! · ÇABUK! · Tam rengi! · Geç çıktı · ÇINNN! · Kabı fırına ver · Vitrine kondu · Hamur yetmedi
+Yazılar hep kısa: Başla · Hadi! · Yoğur · Bastır, çek, bırak! · Merdaneyi yukarı doğru çek. · Kalıbı tut, hamurun üstüne bırak. · Kalıplar artık sığmıyor. Artan hamuru yoğur! · Her yoğurmada hamur 1 kare küçülür. · Önce çikolatalıları kes. Yoğurunca damlalar kaybolur. · Önce düz renkleri kes. Yoğurunca iki renk karışır. · Şimdi yoğur, iki renk karışıp ebruli olsun! · İbre yeşile gelince saate bas! · BEKLE · BAS! · ÇABUK! · Tam rengi! · Geç çıktı · ÇINNN! · Kabı fırına ver · Vitrine kondu · Hamur yetmedi
 
 ## 13. Teknik sınırlar
 
@@ -273,7 +271,7 @@ Yazılar hep kısa: Başla · Hadi! · Yoğur · Bastır, çek, bırak! · Merda
 
 1. **Kararlar az.** Bölümlerin çoğu tek yoğurmayla bitiyor; 40. bölüm 15. bölümden çok farklı hissettirmiyor.
 2. **Yenilik erken bitiyor.** 18. bölümden sonra yeni hamur ya da yeni kural gelmiyor.
-3. **Vitrin 32. bölüm civarında doluyor.** Sonrası için büyük amaç yok.
+3. **Vitrin 40-60. bölümde doluyor.** Sonrası için büyük amaç yok.
 4. **Vitrin yalnız seyirlik.** Konan ekmek oyunu değiştirmiyor.
 5. **Müşterinin siparişle bağı zayıf.** Kim ne istedi belli değil.
 6. **Süslemede seçim yok.** Oyuncu artık kendi süslüyor ama rengi ya da şekeri seçmiyor.

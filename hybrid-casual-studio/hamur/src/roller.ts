@@ -1,6 +1,6 @@
 /** The rolling pin as plain numbers: where it is and which rows of dough it has flattened. No drawing here, so it can be tested at any frame rate. */
-/** how far the pressed zone reaches on each side of the pin, and how flat one full pass makes the dough */
-export const REACH = 0.5, PASS = 0.64;
+/** how far the pressed zone reaches on each side of the pin, and how flat one full pass makes the dough: one long pull from edge to edge is enough */
+export const REACH = 0.5, PASS = 1;
 export class Roller {
   z = 0; closing = false; want = 0; h = 1; time = 0; row: Float32Array; private at: (j: number) => number;
   constructor(n: number, at: (j: number) => number) { this.row = new Float32Array(n); this.at = at; }
@@ -17,7 +17,7 @@ export class Roller {
     const a = Math.min(z0, this.z), b = Math.max(z0, this.z), edge = this.h / 2, k = PASS / (2 * REACH); let s = 0, n = 0, low = 1;
     for (let j = 0; j < this.row.length; j++) { const z = this.at(j), o = Math.min(b, z + REACH) - Math.max(a, z - REACH); let r = this.row[j]!; if (o > 0) r += o * k; if (this.closing) r += dt * 5; r = this.row[j] = Math.min(1, r); if (r < low) low = r; if (Math.abs(z) < edge) { s += r; n++; } }
     // a few seconds of rolling is always enough; the last bumps then settle softly
-    if (this.time > 4 || s / n > 0.95) this.closing = true;
+    if (this.time > 4 || s / n > 0.92) this.closing = true;
     return low >= 1 ? 1 : Math.min(0.999, s / n);
   }
 }

@@ -1,6 +1,6 @@
 # Cookie Mood: ikinci danışma turunun sonucu
 
-22 Aralık 2026. `11_COOKIE_MOOD_DANISMA.md` iki yere soruldu. Aşağıdaki **A** ve **B** gelen iki rapordur (A: `11_..._CEVAP.md`, B: `12_..._DEGERLENDIRME.md`). Önerilen bölümler oyunun kendi kurallarıyla ve çözücüsüyle denendi. **Buradaki hiçbir şey henüz oyuna eklenmedi, kurucu onayı bekliyor.**
+22 Aralık 2026. `11_COOKIE_MOOD_DANISMA.md` iki yere soruldu. Aşağıdaki **A** ve **B** gelen iki rapordur (A: `11_..._CEVAP.md`, B: `12_..._DEGERLENDIRME.md`). Önerilen bölümler oyunun kendi kurallarıyla ve çözücüsüyle denendi. **Kurucu onayladı; 1, 2 ve 3. adım oyuna eklendi (22 Aralık).** Vitrin eşikleri: 5, 12, 20, 32, 48, 68, 92, 120 mühür.
 
 ## İkisinin de söylediği
 

@@ -11,10 +11,10 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 1. Tepsideki bakır kalıbı hamura sürükle, kes. Kurabiye tepsiye uçar.
 2. Kalıp sığmayınca artanı yoğur: parçalar birleşir, yeni ve daha küçük bir hamur açılır. **Her yoğurma tam 1 kare hamur yer**; tuşun üstünde yeni hamurun şekli önceden görünür.
 3. Çikolatalı siparişler damla olan yerden kesilir ve yoğurmadan önce çıkarılmalıdır.
-4. Tepsi dolunca fırına girer. Altın renkte çıkarmak +2 hamur kazandırır; erken ya da geç çıkarmak kaybettirmez.
+4. Tepsi dolunca fırına girer. İstenen renkte çıkarmak bir mühür kazandırır.
 5. Kakaolu bölümlerde hamurun bir yanı sade, bir yanı kakaoludur. Yoğurunca karışır ve **ebruli** olur. Sade ve kakaolu siparişler yoğurmadan önce, ebruliler sonra kesilir; düz renk bitmeden yoğurma tuşu açılmaz.
-6. Her bölümün görevleri başta gösterilir: kurabiye sayısı, pişirme rengi (açık, altın, koyu) ve bazen "en fazla # kez yoğur". Renk ve yoğurma görevleri +2 hamur kazandırır; tutmazsa ceza yoktur.
-7. Artan "son hamur" kaba birikir. Kap dolunca poğaçadan kurabiye eve 8 büyük hamur işi pişer ve vitrine konur. Az yoğuran, daha çok hamur artırır. Yıldız, can, altın yok.
+6. Her bölümde **3 mühür** vardır: siparişi bitir, en az yoğurmayla bitir (ek hamur alınca kaçar), istenen renkte pişir (yanık ya da çiğ tepsi yeniden pişerse kaçar). Kazanılan mühür hep kalır; eksik kalan bölüm sonundaki "Tekrar dene" ile tamamlanır. Geri alma ve aşçıya sorma bedavadır.
+7. Mühürler vitrindeki 8 ekmeği açar: 5, 12, 20, 32, 48, 68, 92, 120 (toplam mühür; bölüm başına 2 mühür vitrini son bölümde doldurur). Artan hamur ödül değildir. Can, altın yok.
 
 ## Eksikler listesi (önceki vitrine göre) ve durumu
 
@@ -23,7 +23,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 | Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Oyun kendisi yapmaz; uzun beklenirse eldiven gösterir |
 | Ses azdı | 21 ses, 42 kayıt; hepsi gerçek kayıt (freesound.org, CC0, liste `hamur/src/snd/CREDITS.md`). Yoğurma ve merdane sesi parmağın hızını izler |
 | 3 bölüm vardı | 62 bölüm (16'sı kakaolu, 6'sı sarı ve mavi); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`, `tools/colour.ts`). 62'den sonra 20 ve sonrası dönerek gelir |
-| Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
+| Amaç yoktu | Mühürler, vitrin ve bölüm görevleri |
 | Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; kadranda tek yeşil bölge ve saatin üstünde BEKLE / BAS! yazısı vardır. **Yalnız saate** basınca çalar ve tepsi çıkar; ilk pişirmede ibre yeşilde oyuncuyu bekler. Ekmek pişirme de aynı fırında |
 | Menü yoktu | Logo, dokununca yerinde çöküp geri esneyen hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
 
@@ -39,7 +39,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 
 Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş ortamda denendiği için gözden kaçmıştı. Hareketi artık `roller.ts` içinde ve 9-144 kare arasında testli.
 
-Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur. Sarı ve mavi hamurdan önceki sürümde 21'i geçmiş oyuncu da 22. bölümden sürer. Poğaçası olan oyuncunun Çay saati kutusu hemen hazırdır.
+Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur. Sarı ve mavi hamurdan önceki sürümde 21'i geçmiş oyuncu da 22. bölümden sürer. Mühürlerden önceki kayda bitmiş her bölüm için 2 mühür yazılır, açılmış ekmekler kalır. Çay saati kutusu üçüncü ekmekle (baget) gelir.
 
 Düzeltilen resimler (22 Aralık): bütün çam kurabiyelerinin gövdesindeki siyah delik kapatıldı (`bake.py` içinde `solid`); iki renkli bölümlerde kalıbın içindeki hamur artık resmin üstüne konmuyor, kalıpla birlikte çizili (`full_*`).
 
@@ -47,7 +47,9 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 
 **Tente ve tabela inişi (22 Aralık):** vitrinde önce tente yukarıdan iner (`.tente`, resim `awnshop`), sonra tabela ipleriyle düşüp hafif sallanır (`.board`, `tabela0` tek parça tahta, `tabela2` ışıklı). Bölüme girerken ve her yeni bölümde aynı sıra: tente, yuvarlak tuşlar, bölüm tabelası. Çay saati bitince eski tabela yukarı çekilir, ışıklısı iner. Tente artık `shop` resminin içinde değil, ayrı parça. "Hareketi azalt" açıksa hepsi yerinde durur.
 
-**İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
+**İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`, ilk üç pişirmede 1,35 saniye, en dar 0,90), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
+
+**Temeli oturtma (22 Aralık, kurucu onayladı, ayrıntı `12_COOKIE_MOOD_KARAR.md`):** ilk 10 bölüm yenilendi (`levels.json` ilk 8, `cocoa.json` ilk 2). Artan hamur ödülü kalktı, üç mühür geldi (`plan.ts` `NEED`, `sealsIn`; kayıtta `seals`, `boxSeals`). Merdane tek uzun çekişle açar (`roller.ts` `PASS`). Aşçı artık hamurun üstünde, görev haplarının yerindeki şeritten konuşur (`.tip`); müşteri yine tepsinin arkasından çıkar. Kalıp sığmayınca aşçı duruma göre "geri al" ya da "yoğur" der. Deneme kartında "Her şeyi sıfırla" var. Sırada: kurucu ve tanıdıkları ilk 10'u oynar, sonra 11-62 düzenlenir.
 
 **APK yalnız kurucu isteyince yapılır** (22 Aralık kararı).
 

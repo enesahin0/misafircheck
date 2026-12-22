@@ -13,8 +13,12 @@ export const BOXES = BOX as Level[];
 /** after the last level the later ones come round again */
 export const level = (i: number): Level => LEVELS[i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))]!;
 export type Bake = 'golden' | 'light' | 'dark';
-/** What a level asks for besides the cookies: a baking colour and, now and then, few kneads. Missing one costs nothing, reaching it brings extra dough. */
-export const goals = (i: number): { bake: Bake; few: boolean } => ({ bake: i < 3 ? 'golden' : i % 6 === 3 ? 'light' : i % 6 === 5 ? 'dark' : 'golden', few: i > 5 && (i % 5 === 1 || i % 5 === 3) });
+/** The colour a level is baked to. Every level gives up to three seals: the order, few kneads, the right colour. Missing one costs nothing. */
+export const goals = (i: number): { bake: Bake } => ({ bake: i < 3 ? 'golden' : i % 6 === 3 ? 'light' : i % 6 === 5 ? 'dark' : 'golden' });
+/** the three seals as bits, and how many of them there are in a list of levels */
+export const ORDER = 1, FEW = 2, COLOUR_OK = 4, sealsIn = (a: number[]) => a.reduce((n, m) => n + (m & 1) + ((m >> 1) & 1) + ((m >> 2) & 1), 0);
+/** how many seals open each bread of the window: two a level are enough to fill it with the last level */
+export const NEED = [5, 12, 20, 32, 48, 68, 92, 120];
 const GUESTS = ['nermin', 'can', 'elif', 'hasan', 'riza', 'defne', 'sevgi'];
 /** the neighbour who picks the cookies up at the end */
 export const guest = (i: number) => GUESTS[(i + Math.floor(i / 7) * 3) % 7]!;

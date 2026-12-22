@@ -9,8 +9,8 @@ type Lay = (x: number, y: number, w: number, h: number) => boolean;
 const LAY: Record<string, Lay> = { half: (x, _, w) => x >= w / 2, low: (_, y, __, h) => y >= h / 2, corner: (x, y, w, h) => x >= w - 3 && y >= h - 2, stairs: (x, y, w, h) => x / w + y / h >= 0.95, stripe: (x, _, w) => x >= Math.floor(w / 2) - 1 && x <= Math.floor(w / 2), frame: (x, y, w, h) => !(x > 0 && y > 0 && x < w - 1 && y < h - 1) && y !== 0 };
 const sheet = (w: number, h: number, f: Lay) => Array.from({ length: w * h }, (_, i) => (f(i % w, Math.floor(i / w), w, h) ? 3 : 1));
 const out: Level[] = [
-  { w: 4, h: 3, c: sheet(4, 3, LAY.half!), order: ['heart', 'heart'], tone: 'wc', par: 0, spare: 4 },
-  { w: 4, h: 3, c: sheet(4, 3, LAY.half!), order: ['heart', 'candy', 'heart'], tone: 'wcm', par: 1, spare: 2 },
+  { w: 4, h: 3, c: sheet(4, 3, LAY.half!), order: ['heart', 'candy', 'heart', 'candy'], tone: 'wwcc', par: 0, spare: 0 },
+  { w: 4, h: 4, c: sheet(4, 4, LAY.half!), order: ['heart', 'moon', 'heart', 'heart'], tone: 'wwcm', par: 1, spare: 1 },
 ];
 const E: Kind[] = ['heart', 'moon', 'candy', 'dot', 'tree'], M: Kind[] = ['heart', 'moon', 'tree', 'candy', 'carrot', 'star'], A: Kind[] = [...M, 'crown', 'man'];
 const spec: [number, number, string, Kind[], [number, number], number, [number, number]][] = [
