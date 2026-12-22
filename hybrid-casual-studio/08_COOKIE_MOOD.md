@@ -4,7 +4,7 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 
 Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı; marka kaydı **bakılmadı**.
 
-**Renkler (22 Aralık):** kurucu eski koyu ahşabı "iç karartıcı" buldu. Ana takım artık kiraz kırmızısı `#e8262b`, süt beyazı `#fff8ea`, açık akçaağaç masa, nane yeşili tepsi ve tezgâh önü, güneş sarısı. Koyu kahverengi zemin kullanılmaz; ışık beyaz gün ışığıdır.
+**Renkler (22 Aralık):** kurucu eski koyu ahşabı "iç karartıcı" buldu. Ana takım artık kiraz kırmızısı `#e8262b`, süt beyazı `#fff8ea`, açık akçaağaç masa, nane yeşili tepsi ve tezgâh önü, güneş sarısı. Fırının duvarı düz karo, şimdilik açık mavi (`oven.py` içinde `WALL`: mavi, nane, sari, pembe, lila; seçim kurucuda). Koyu kahverengi zemin kullanılmaz; ışık beyaz gün ışığıdır.
 
 ## Kural
 
@@ -24,7 +24,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 | Ses azdı | 19 ses, çoğu 2–5 farklı kayıtla; yoğurma ve merdane sesi parmağın hızını izler (`hamur/src/dsp.ts`) |
 | 3 bölüm vardı | 56 bölüm (16'sı kakaolu); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`). 56'dan sonra 20 ve sonrası dönerek gelir |
 | Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
-| Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; **yalnız saate** basınca çalar ve tepsi çıkar. Ekmek pişirme de aynı fırında |
+| Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; kadranda tek yeşil bölge ve saatin üstünde BEKLE / BAS! yazısı vardır. **Yalnız saate** basınca çalar ve tepsi çıkar; ilk pişirmede ibre yeşilde oyuncuyu bekler. Ekmek pişirme de aynı fırında |
 | Menü yoktu | Logo, oynanabilir hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
 
 ## Teknik

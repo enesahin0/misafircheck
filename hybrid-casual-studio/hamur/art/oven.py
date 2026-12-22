@@ -28,17 +28,14 @@ def ov_open():
     lump(cr,Polygon([(-1.98,y+.05),(1.98,y+.05),(2.24,y-.95),(-2.24,y-.95)]).buffer(.08),1.25,1.50,.08); lump(cu,Polygon([(-1.6,y-.10),(1.6,y-.10),(1.80,y-.74),(-1.80,y-.74)]).buffer(.05),1.45,1.55,.03)
     lump(cr,R(4.62,.30,.14,0,y-1.02),1.2,1.72,.12)
 def ov_eye(): sphere(mat('#23130e',.06,coat=1),(0,0,.2),(.30,.40,.22)); sphere(mat('#ffffff',.2,emit=.6),(.10,.15,.40),(.10,.11,.05)); sphere(mat('#ffffff',.2,emit=.5),(-.09,-.16,.40),(.05,.05,.03))
+WALLS=dict(mavi=('#a9dcf5','#9bd4f1','#b8e3f8','#eef9ff'),nane=('#aee6d3','#a0dfca','#bdecdc','#effcf7'),sari=('#ffe08f','#ffd97d','#ffe7a6','#fffaea'),pembe=('#ffc4cf','#ffb8c5','#ffd0d9','#fff3f5'),lila=('#d3c6f5','#c8b9f1','#ddd2f8','#f7f3ff'))
 def ov_wall():
-    """white tiles, one red and white chequered band, a light maple worktop"""
-    q=np.random.default_rng(2); T=[mat(c,.14,coat=1) for c in ('#ffffff','#fff6f2','#ffeae4')]; G=mat(RED,.18,coat=1); box(mat('#f0b9ab',.8),(0,0,-.05),(40,60,.1),0)
+    """plain glazed tiles in one soft colour (WALL=mavi|nane|sari|pembe|lila), a light maple worktop"""
+    q=np.random.default_rng(2); c=WALLS[os.environ.get('WALL','mavi')]; T=[mat(k,.16,coat=1) for k in c[:3]]; box(mat(c[3],.8),(0,0,-.05),(40,60,.1),0)
     for r in range(-9,14):
-        y=r*.98
-        if r in (5,6):
-            for c in range(-14,15): box(G if (c+r)%2 else T[0],(c*.98,y,.1),(.93,.93,.3),.07)
-        else:
-            for c in range(-7,8): box(T[q.integers(3)],(c*1.62+(r%2)*.81,y,.1),(1.55,.91,.3),.09,(math.radians(q.uniform(-1,1)),math.radians(q.uniform(-1,1)),0))
+        for k in range(-7,8): box(T[q.integers(3)],(k*1.62+(r%2)*.81,r*.98,.1),(1.55,.91,.3),.09,(math.radians(q.uniform(-1,1)),math.radians(q.uniform(-1,1)),0))
     for k in range(4): box(woodm('#f2bd80','#e3a262',.5,.4,'x',.35),(0,-2.95-k*2.35,.9),(24,2.33,1.9),.10)
-    box(mat(RED,.2,coat=1),(0,-1.55,.95),(24,.34,2.1),.12)
+    box(mat(WHITE,.25,coat=1),(0,-1.55,.95),(24,.34,2.1),.12)
 def timer():
     r=mat(RED,.16,coat=1); cu=mat('#f7bd6a',.16,1,coat=.5); cr=mat('#ffffff',.40,coat=.4); br=mat('#9a4a34',.4)
     for s in (-1,1):
@@ -62,7 +59,7 @@ if __name__=='__main__':
     for a in sys.argv[1:]:
         if a in O: sheet(a,O[a][0],OW,OH,unit=140,spp=26,shadow=O[a][1])
         elif a=='ov_eye': sheet(a,ov_eye,1.0,1.2,spp=60,shadow=False)
-        elif a=='ov_wall': s=reset(900,1800,26,False); light(); ov_wall(); cam(9.2,18.4); s.camera.data.ortho_scale=18.4; render(a+'.png')
+        elif a=='ov_wall': s=reset(int(900*Q),int(1800*Q),26 if Q==1 else 16,False); light(); ov_wall(); cam(9.2,18.4); s.camera.data.ortho_scale=18.4; render(a+'.png')
         elif a=='tm_body': flat(a,timer,5.4,6.0,unit=130)
         elif a=='tm_hand': flat(a,tm_hand,3.0,3.0,spp=50,shadow=False)
         elif a in('red','mint','cream'): sheet(a,lambda:candy(*{'red':(RED,'#9c1218'),'mint':('#34ad99','#1f7a6b'),'cream':('#ffffff','#f0a08c')}[a]),4.5,1.9)

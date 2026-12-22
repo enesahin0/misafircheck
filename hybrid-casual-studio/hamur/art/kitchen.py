@@ -29,13 +29,13 @@ def grainwood(c=('#f2bd80','#e3a262','#d99a68',.45)):
         mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=sc; l.new(ad.outputs[0],mp.inputs[0]); t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=d; t.inputs['Distortion'].default_value=dist; l.new(mp.outputs[0],t.inputs[0]); return t.outputs[0]
     def ramp(f,a,b,p,q): r=n.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=p; e[0].color=(*lin(b),1); e[1].position=q; e[1].color=(*lin(a),1); l.new(f,r.inputs[0]); return r.outputs[0]
     a=ramp(no((2.2,.10,1),4,.5),c[0],c[1],.35,.68); g=no((17,.22,1),5,.35); k=ramp(g,'#ffffff',c[2],.36,.50); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=c[3]; l.new(a,mx.inputs[6]); l.new(k,mx.inputs[7]); l.new(mx.outputs[2],B.inputs['Base Color']); bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.22; bp.inputs['Distance'].default_value=.02; l.new(g,bp.inputs['Height']); l.new(bp.outputs[0],B.inputs['Normal']); return m
-TABLES=dict(maple=('#f2bd80','#e3a262','#d99a68',.45),rose=('#f7b7a3','#ef9f8b','#e59a86',.35),aqua=('#9fdcd3','#84cbc2','#8cc9c0',.35))
+TABLES=dict(maple=('#ecb274','#d99a5a','#cf8d58',.45),rose=('#f7b7a3','#ef9f8b','#e59a86',.35),aqua=('#9fdcd3','#84cbc2','#8cc9c0',.35))
 def counter():
     # one wide oak worktop: long planks, soft edges
     wd=grainwood(TABLES[os.environ.get('TABLE','maple')])
     for i in range(-3,4): box(wd,(i*2.72+.15,0,-.15),(2.70,34,.3),.02)
     from numpy import linspace
-    nx=900; ny=1500; X,Y=np.meshgrid(linspace(-6,6,nx),linspace(-10,10,ny)); d=np.hypot(X/4.3,(Y-.6)/5.4); f=fnoise(X,Y,(62,24,9,3),5); A=np.clip((1.10-d)*.85+f*.80-.08,0,1)*.42; q=np.random.default_rng(8); from scipy.ndimage import gaussian_filter as gf; sp=gf(q.normal(size=A.shape),.9); A*=np.clip(.70+sp/sp.std()*.20,.1,1.2); A*=np.clip((1.5-d)*3,0,1); A=np.clip(A,0,.86)
+    nx=900; ny=1500; X,Y=np.meshgrid(linspace(-6,6,nx),linspace(-10,10,ny)); d=np.hypot(X/4.3,(Y-.6)/5.4); f=fnoise(X,Y,(62,24,9,3),5); A=np.clip((1.10-d)*.85+f*.80-.08,0,1)*.66; q=np.random.default_rng(8); from scipy.ndimage import gaussian_filter as gf; sp=gf(q.normal(size=A.shape),.9); A*=np.clip(.70+sp/sp.std()*.20,.1,1.2); A*=np.clip((1.5-d)*3,0,1); A=np.clip(A,0,.86)
     me=bpy.data.meshes.new('fl'); co=np.stack([X,Y,np.full_like(X,.004)],-1).reshape(-1,3); J,I=np.mgrid[0:ny-1,0:nx-1]; a=(J*nx+I).ravel(); F=np.stack([a,a+1,a+nx+1,a+nx],1); me.vertices.add(len(co)); me.vertices.foreach_set('co',co.ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index',F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start',np.arange(len(F))*4); me.update(calc_edges=True); c=np.ones((len(co),4)); c[:,:3]=A.reshape(-1,1); me.color_attributes.new('col','FLOAT_COLOR','POINT').data.foreach_set('color',c.ravel()); o=obj(me,flourmat()); o.visible_shadow=False
     for i in range(80): a=q.uniform(0,6.28); r=q.uniform(2.6,4.8); s=q.uniform(.012,.045); sphere(mat('#fff6e6',.9) if i%40==0 else FL,(math.cos(a)*r*.95,math.sin(a)*r*1.15,s*.4),(s,s*q.uniform(.7,1.2),s*.7),seg=10)
 def props():
