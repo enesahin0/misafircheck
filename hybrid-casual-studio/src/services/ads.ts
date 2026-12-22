@@ -92,6 +92,7 @@ class AdMobAds implements AdProvider {
         done(ok);
       };
       listen(on);
+      setTimeout(() => on.end(false), 180000); // a broken ad must never freeze the game
       Promise.all(handles).then(show).catch(() => on.end(false));
     });
   }

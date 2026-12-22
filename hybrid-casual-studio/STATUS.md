@@ -7,22 +7,36 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | Faz | Durum | Çıktı |
 |---|---|---|
 | 0 Ön kontrol | Bitti | Engel yok, soru sorulmadı |
-| 1 Pazar ve psikoloji araştırması | Bitti | `research/` (3 kaynaklı rapor) |
-| 2 Fikir seçimi | Karar verildi, belge yazılıyor | `02_FIKIR_MATRISI.md` |
-| 3 GDD ve ekonomi | Yazılıyor | `03_GDD_VE_EKONOMI.md` |
-| 4 Oyun kodu | Oynanabilir, testler geçiyor | `src/`, `tests/` |
-| 5 Android | Test APK'sı bu makinede derlendi | `android/`, `.github/workflows/` |
-| 6 ASO, özet, yayın | Yazılıyor | `05_`, `00_` |
+| 1 Pazar ve psikoloji | Bitti | `01_`, `research/` |
+| 2 Fikir seçimi | Bitti | `02_` |
+| 3 GDD ve ekonomi | Bitti | `03_`, `docs/bolum-dengesi.md` |
+| 4 Oyun kodu | Bitti (MVP) | `src/`, `tests/` |
+| 5 Android | Test APK'sı hazır | `android/`, `04_`, `.github/workflows/` |
+| 6 ASO ve özet | Bitti | `05_`, `store/`, `00_` |
 
 ## Alınan kararlar
 
-- Oyun: **Sortacular**, havai fişekli renk sıralama. Yenilik temada değil mekanikte: zincir fitili hamle geri kazandırır.
+- Oyun: **Sortacular**, havai fişekli renk sıralama. Yenilik mekanikte: zincir fitili hamle geri kazandırır. Yedek: Parcel Loop.
 - Teknoloji: Phaser 4 + TypeScript + Vite, Capacitor 9 ile Android/iOS.
 - Uygulama kimliği `com.sortacular.game`. İlk Play yüklemesinden sonra değiştirilemez.
 - Mağaza ve reklamlar "mock" modda. `npm run check:release` bu hâlde mağaza sürümünü engeller.
 
+## Doğrulananlar
+
+- 27 testin hepsi geçti; 120 bölüm güçlendiricisiz çözülebiliyor.
+- Test APK'sı ve R8 açık release paketi derlendi. İkisi de 16 KB zip hizasını geçti; release içindeki 64 bit kitaplıklar da hizalı.
+- GitHub Actions ilk çalışmada yeşil.
+
+## Doğrulanmayanlar
+
+- Gerçek telefonda çalışma, akıcılık, ses ve titreşim.
+- Canlı AdMob ve RevenueCat, imzalı AAB'nin Play'e yüklenmesi.
+- Analiz olayları henüz hiçbir yere gönderilmiyor (`setSink()` bağlanmadı).
+- iOS projesi oluşturulmadı. Çeviriler ve marka tescili kontrol edilmedi.
+
 ## Sıradaki adım
 
-1. 00–05 belgelerini yaz.
-2. Release (R8) derlemesini ve 16 KB hizasını kontrol et.
-3. GitHub Actions çalışmasını doğrula, oynanabilir web sürümünü yayımla.
+1. Kurucu APK'yı telefonda dener; bulunan hatalar düzeltilir.
+2. Analiz servisi bağlanır (Firebase veya GameAnalytics hesabı gerekir).
+3. Play, AdMob ve RevenueCat hesapları açılınca `04_` belgesindeki "Canlıya geçiş" adımları uygulanır.
+4. Kapalı test başlar.

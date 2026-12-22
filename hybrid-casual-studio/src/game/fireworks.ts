@@ -29,7 +29,7 @@ export class Fireworks {
   private flashes: Phaser.GameObjects.Image[] = [];
   /** softer flashes and no shake, for photosensitive players */
   calm = false;
-  constructor(private scene: Phaser.Scene, private layer: Phaser.GameObjects.Layer, private max = 900) {}
+  constructor(private scene: Phaser.Scene, private layer: Phaser.GameObjects.Layer, private max = 700) {}
 
   get count() { return this.live.length; }
 

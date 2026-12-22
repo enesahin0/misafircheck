@@ -180,6 +180,7 @@ export class App {
       if (this.state.chain > 0) audio.fuseTick(this.state.fuse);
       if (r.chainBroken) { audio.fizzle(); this.stage.setAura(false); this.stage.ambient = 'off'; }
       this.ui.chain(this.state);
+      if (this.def.id === 1 && !this.queued) this.tutorial('start'); // keep pointing until the first launch
     }
     this.check();
   }
@@ -250,7 +251,7 @@ export class App {
     this.mode = 'over'; this.failPending = true;
     this.stage.board.deselect(); this.selected = -1;
     audio.lose(); buzz('error');
-    track('level_fail', { level: this.def.id, show: this.isShow, why, left: this.state.total - this.state.launched, movesUsed: this.launches.length, attempt: save.lossesHere + 1 });
+    track('level_fail', { level: this.def.id, show: this.isShow, why, left: this.state.total - this.state.launched, rockets: this.state.launched, attempt: save.lossesHere + 1 });
     this.ui.fail(this, why);
   }
   /** Player continues the same board. */

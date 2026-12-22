@@ -1,6 +1,6 @@
 {
   "start": { "gems": 300, "undo": 2, "remix": 1, "tube": 1 },
-  "win": { "easy": 3, "normal": 3, "hard": 8, "finale": 15, "perStar": 1 },
+  "win": { "easy": 2, "normal": 2, "hard": 8, "finale": 15, "perStar": 1 },
   "boosterCost": { "undo": 50, "remix": 100, "tube": 150 },
   "boosterUnlock": { "undo": 3, "tube": 5, "remix": 7 },
   "continue": { "moves": 5, "cost": [100, 150] },
@@ -11,7 +11,7 @@
     { "gems": 10 }, { "undo": 1 }, { "gems": 15 }, { "gems": 20 }, { "undo": 1 }, { "gems": 25 }, { "shield": 1, "tube": 1 }
   ],
   "dailyShow": { "gems": 10 },
-  "cityChest": { "gems": 40, "remix": 1, "undo": 1 },
+  "cityChest": { "gems": 20, "remix": 1, "undo": 1 },
   "ads": {
     "firstInterstitialAfterLevel": 10,
     "interstitialEveryLevels": 6,
