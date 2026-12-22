@@ -14,3 +14,5 @@
 .dn .text{padding:8px;color:#a8542a;font-size:17px;text-decoration:underline}
 
 #frame.dn[data-on=heap] .tray{transform:translateY(38%)}
+.dn .soon{gap:0!important;padding-right:9px!important}.dn .soon b{font-size:16px;margin-right:9px}.dn .soon img{width:50px;height:50px;margin:0 -10px}
+.cks.many{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px 0}.cks.many b{display:none}.cks.many small{font-family:inherit;font-weight:800;font-size:15px}.cks.many .perfect small{color:#1f9d4d}.cks.many .good small{color:#e58a00}.cks.many .bad small{color:#d2281f}.cks.many .ck{height:56px}.cks.many .ck>*{width:96px!important;height:96px!important;margin:-48px}

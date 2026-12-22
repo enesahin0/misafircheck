@@ -38,7 +38,7 @@ export const rollWord = (n: number, ideal: number): Word => (n <= ideal ? 'perfe
 
 // ---------- rolling out ----------
 /** the pins, from the first small one to the big one: length in squares, how much one pull presses, and the pulls a careful player needs */
-export const PINS = [{ long: 2.4, heft: 0.5, ideal: 5 }, { long: 3.6, heft: 1, ideal: 2 }, { long: 6, heft: 1, ideal: 1 }] as const;
+export const PINS = [{ long: 2.3, heft: 0.5, ideal: 5 }, { long: 4, heft: 1, ideal: 2 }, { long: 6.8, heft: 1, ideal: 1 }] as const;
 const M = 61, BINS = 72, REACH = 0.42, DONE = 0.93;
 /** The lump on its way to the sheet. Every spot of the final sheet knows how flat it is; one pull presses it by `heft` at most, and a spot that is flat gains nothing from more pulls.
  *  The outline grows only in the directions where the dough under the pin was still thick. */
@@ -75,7 +75,7 @@ export class Spread {
 // ---------- what is left after cutting ----------
 /** the outline a little rounder, as soft dough is, and without threads thinner than a finger could hold: only for the picture */
 export function round(D: Float32Array, times = 2) {
-  const o = D.slice(), t = new Float32Array(N * N), c = (v: number) => clamp(v, 0, N - 1), K = 3, m = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = -9; for (let k = -K; k <= K; k++) v = Math.max(v, D[j * N + c(i + k)]!); t[j * N + i] = v; } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = -9; for (let k = -K; k <= K; k++) v = Math.max(v, t[c(j + k) * N + i]!); m[j * N + i] = v; } for (let q = 0; q < N * N; q++) if (m[q]! < 0.1) o[q] = Math.min(o[q]!, m[q]! - 0.1);
+  const o = D.slice(), t = new Float32Array(N * N), c = (v: number) => clamp(v, 0, N - 1), K = 3, m = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = -9; for (let k = -K; k <= K; k++) v = Math.max(v, D[j * N + c(i + k)]!); t[j * N + i] = v; } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = -9; for (let k = -K; k <= K; k++) v = Math.max(v, t[c(j + k) * N + i]!); m[j * N + i] = v; } for (let q = 0; q < N * N; q++) if (m[q]! < 0.12) o[q] = Math.min(o[q]!, m[q]! - 0.18);
   for (let p = 0; p < times; p++) { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0; for (let k = -2; k <= 2; k++) v += o[j * N + c(i + k)]!; t[j * N + i] = v / 5; } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { let v = 0; for (let k = -2; k <= 2; k++) v += t[c(j + k) * N + i]!; o[j * N + i] = v / 5; } } return o; }
 /** one loose piece: its own small grid of distances, where it lies and how much of it is still there (1 = all, 0 = in the lump) */
 export type Piece = { i0: number; j0: number; w: number; h: number; D: Float32Array; x: number; y: number; dx: number; dy: number; s: number; area: number; held: boolean; eaten: boolean; hx: number; hy: number };
@@ -98,25 +98,37 @@ export function pieces(D: Float32Array): Piece[] {
 }
 /** distance to the edge of a loose piece at x,y on the table */
 export function pieceAt(p: Piece, x: number, y: number) { const s = Math.max(p.s, 0.05), u = ((x - p.x - p.dx) / s + p.x) / STEP + (N - 1) / 2 - p.i0, v = ((y - p.y - p.dy) / s + p.y) / STEP + (N - 1) / 2 - p.j0, i = Math.floor(u), j = Math.floor(v); if (i < 0 || j < 0 || i >= p.w - 1 || j >= p.h - 1) { const a = Math.max(-u, u - p.w + 1, 0), b = Math.max(-v, v - p.h + 1, 0); return -(Math.hypot(a, b) + 6) * STEP * s; } const q = j * p.w + i, fx = u - i, fy = v - j, A = p.D; return lerp(lerp(A[q]!, A[q + 1]!, fx), lerp(A[q + p.w]!, A[q + p.w + 1]!, fx), fy) * s; }
-/** The rest of the dough is brought together by hand: whatever the finger touches sticks to it and comes along, and in the middle it becomes one lump. */
+/** The rest of the dough is brought together by hand. What the finger touches sticks to it, curls up into a small ball while it is dragged, and is pressed into the lump in the middle.
+ *  No dough appears or vanishes on the way: `vol` moves from the piece into whatever it is pressed into. */
+export type Bit = Piece & { vol: number; c: number; vx: number; vy: number; into: Bit | null; turn: number };
 export class Heap {
-  P: Piece[]; f = 0; to = 0; t = 0; finger: { x: number; y: number } | null = null; private total: number;
+  P: Bit[]; vol = 0; t = 0; finger: { x: number; y: number } | null = null; total: number;
+  /** the lump: where it is, how it is squashed and in which direction */
+  x = 0; y = 0; vx = 0; vy = 0; sq = 0; sv = 0; dir = 0;
   /** `R` = how big the lump is when everything is in it */
-  constructor(public from: Float32Array, public R: number) { this.P = pieces(from); this.total = this.P.reduce((a, p) => a + p.area, 0) || 1; const m = [...this.P].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))[0]; if (m) this.eat(m); }
-  get r() { return this.R * Math.cbrt(Math.max(0, this.f)); }
-  get done() { return !this.P.length && this.f > 0.98; }
-  private eat(p: Piece) { p.eaten = true; p.held = false; this.to += p.area / this.total; }
-  private take(p: Piece, x: number, y: number) { p.held = true; p.hx = p.x + p.dx - x; p.hy = p.y + p.dy - y; }
-  touch(x: number, y: number) { this.finger = { x, y }; let n = 0; for (const p of this.P) if (!p.held && !p.eaten && pieceAt(p, x, y) > -0.32) { this.take(p, x, y); n++; } return n; }
+  constructor(public from: Float32Array, public R: number) { this.P = pieces(from).map((p, i) => ({ ...p, vol: p.area, c: 0, vx: 0, vy: 0, into: null, turn: i * 1.7 })); this.total = this.P.reduce((a, p) => a + p.area, 0) || 1; const m = [...this.P].sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))[0]; if (m) m.eaten = true; }
+  rad(v: number) { return this.R * Math.cbrt(Math.max(0, v) / this.total); }
+  get r() { return this.rad(this.vol); }
+  get done() { return !this.P.length; }
+  private take(p: Bit, x: number, y: number) { p.held = true; p.hx = p.x + p.dx - x; p.hy = p.y + p.dy - y; }
+  /** a ball already in the hand is as big as it looks; a flat piece is touched where its dough is */
+  private over(p: Bit, x: number, y: number) { return p.c > 0.5 ? this.rad(p.vol) - Math.hypot(x - p.x - p.dx, y - p.y - p.dy) : pieceAt(p, x, y); }
+  touch(x: number, y: number) { this.finger = { x, y }; let n = 0; for (const p of this.P) if (!p.held && !p.eaten && !p.into && this.over(p, x, y) > -0.32) { this.take(p, x, y); n++; } return n; }
   up() { this.finger = null; for (const p of this.P) p.held = false; }
-  /** returns how many pieces have just gone into the lump */
+  /** returns how many pieces have just been pressed into the lump */
   step(dt: number) {
-    this.t += dt; let n = 0; this.f += (this.to - this.f) * (1 - Math.exp(-10 * dt)); const F = this.finger, k = 1 - Math.exp(-20 * dt), e = 1 - Math.exp(-12 * dt);
+    this.t += dt; let hits = 0; const F = this.finger, k = 1 - Math.exp(-17 * dt);
     for (const p of this.P) {
-      if (p.eaten) { p.dx += (-p.x - p.dx) * e; p.dy += (-p.y - p.dy) * e; p.s += (0 - p.s) * e; continue; }
-      if (p.held && F) { p.hx *= 1 - Math.min(1, dt * 2.5); p.hy *= 1 - Math.min(1, dt * 2.5); p.dx += (F.x + p.hx - p.x - p.dx) * k; p.dy += (F.y + p.hy - p.y - p.dy) * k; const x = p.x + p.dx, y = p.y + p.dy; for (const o of this.P) if (!o.held && !o.eaten && pieceAt(o, x, y) > 0.02) this.take(o, F.x, F.y); }
-      if (Math.hypot(p.x + p.dx, p.y + p.dy) < this.r + 0.42 && (p.held || p.dx || p.dy)) { this.eat(p); n++; }
+      const x0 = p.dx, y0 = p.dy, goal = p.into ?? (p.eaten ? this : null);
+      if (goal) { const gx = p.into ? p.into.x + p.into.dx : this.x, gy = p.into ? p.into.y + p.into.dy : this.y, dx = gx - p.x - p.dx, dy = gy - p.y - p.dy, l = Math.hypot(dx, dy), g = goal.vol, near = this.rad(g) + this.rad(p.vol) * 0.4, sp = 1 - Math.exp(-(l > near ? 9 : 3.4) * dt); p.dx += dx * sp; p.dy += dy * sp; if (l < near + 0.25) { const v = Math.min(p.vol, (p.area + 0.4) * dt * 1.9); p.vol -= v; goal.vol += v; } if (p.into && p.into.vol <= 0.002) { p.into = null; p.eaten = true; } }
+      else if (p.held && F) { const e = Math.min(1, dt * 3); p.hx -= p.hx * e; p.hy -= p.hy * e; p.dx += (F.x + p.hx - p.x - p.dx) * k; p.dy += (F.y + p.hy - p.y - p.dy) * k; }
+      if (p.held || goal) p.c = Math.min(1, p.c + dt * (p.eaten && !p.held ? 3.4 : 2.6)); const e = 1 - Math.exp(-14 * dt); p.vx += ((p.dx - x0) / dt - p.vx) * e; p.vy += ((p.dy - y0) / dt - p.vy) * e; p.turn += Math.hypot(p.vx, p.vy) * dt * 0.8;
+      if (goal || !(p.held || p.dx || p.dy)) continue; const x = p.x + p.dx, y = p.y + p.dy, r = this.rad(p.vol);
+      if (p.held) for (const o of this.P) { if (o === p || o.eaten || o.into) continue; const l = Math.hypot(o.x + o.dx - x, o.y + o.dy - y); if (o.held) { if (o.vol >= p.vol && l < (r + this.rad(o.vol)) * 0.75 && p.c > 0.7) { p.into = o; p.held = false; break; } } else if (F && this.over(o, x, y) > -r * 0.35) this.take(o, F.x, F.y); }
+      const l = Math.hypot(x - this.x, y - this.y); if (!p.into && l < this.r + r * 0.7) { p.eaten = true; p.held = false; hits++; const s = Math.min(7, 2.4 + Math.hypot(p.vx, p.vy) * 0.5) * Math.min(1, 0.35 + p.vol / 3), ux = (this.x - x) / (l || 1), uy = (this.y - y) / (l || 1); this.vx += ux * s * 0.5; this.vy += uy * s * 0.5; this.sv += s * 1.1; this.dir = Math.atan2(uy, ux); }
     }
-    if (this.to > 0.95) for (const p of this.P) if (!p.eaten) { this.eat(p); n++; } this.P = this.P.filter((p) => p.s > 0.07); return n;
+    const left = this.P.reduce((a, p) => a + (p.eaten ? 0 : p.vol), 0); if (left && left < this.total * 0.05) for (const p of this.P) if (!p.eaten && !p.into) { p.eaten = true; p.held = false; hits++; }
+    for (let i = 0; i < 2; i++) { const h = dt / 2; this.vx += (-this.x * 150 - this.vx * 11) * h; this.vy += (-this.y * 150 - this.vy * 11) * h; this.x += this.vx * h; this.y += this.vy * h; this.sv += (-this.sq * 170 - this.sv * 9) * h; this.sq = clamp(this.sq + this.sv * h, -0.22, 0.3); }
+    this.P = this.P.filter((p) => p.vol > 0.004); return hits;
   }
 }
