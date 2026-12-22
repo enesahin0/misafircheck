@@ -2,7 +2,7 @@
 import { Roller } from './roller.ts';
 import * as THREE from 'three';
 import { type Sheet, mixed } from './rules.ts';
-import { type Spread, N, SPAN, sample } from './free.ts';
+import { type Heap, type Spread, N, SPAN, pieceAt, round, sample } from './free.ts';
 const ELEV = (65 * Math.PI) / 180, SIN = Math.sin(ELEV), COS = Math.cos(ELEV), FLOOR = -0.12, STEP = SPAN / (N - 1);
 export const TILT = SIN;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a: number, b: number, t: number) => a + (b - a) * t, smooth = (t: number) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -36,7 +36,7 @@ export class Dough {
   /** distance to the outline at every point, and the shoulder of each row: the points near the outline are moved onto it, so the edge is a clean line */
   D = new Float32Array(N * N).fill(-9); rw = new Float32Array(N).fill(1); rh = new Float32Array(N).fill(1);
   w = 1; hh = 1; unit = 60; cx = 0; cy = 0;
-  mode: 'sheet' | 'gather' | 'ball' | 'roll' | 'spread' | 'none' = 'none'; sheet: Sheet | null = null; from: Float32Array | null = null; to: Float32Array | null = null; next: Sheet | null = null; t = 0; R = 1;
+  mode: 'sheet' | 'gather' | 'ball' | 'roll' | 'spread' | 'heap' | 'none' = 'none'; sheet: Sheet | null = null; from: Float32Array | null = null; to: Float32Array | null = null; next: Sheet | null = null; t = 0; R = 1;
   /** 0 = craggy scraps, 1 = silky */ silk = 1; soft = 0; roller = new Roller(N, at); get row() { return this.roller.row; } grab: { x: number; y: number } | null = null; pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; spot = { x: 0, y: 0 }; c = { x: 0, y: 0, vx: 0, vy: 0 }; press = 0; pressV = 0; fold = { x: 0, y: 0 }; quiver = 0; awake = 1; rise = 0;
   tint: THREE.DataTexture; tdata = new Uint8Array(64 * 4); U: Record<string, { value: unknown }>; chips: THREE.InstancedMesh; dust: Dust; raw = 0;
   /** two doughs: which squares are cocoa, how much they have blended (0..1), and how fine the swirl is (0 = two halves, 1 = thin marbling) */
@@ -83,8 +83,10 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   startRoll(next: Sheet) { this.mode = 'roll'; this.next = next; this.swirlTo = 1; if (next.c.includes(7)) this.meltTo = 1; if (!next.c.includes(4) && !next.c.includes(7)) { this.paint(next); this.U.dim!.value = new THREE.Vector2(next.w, next.h); } this.to = edge(next); this.grab = null; }
   /** dough without squares (the trial with cutting by hand): `D` = distance to its outline, `open` = the lump being rolled out */
   open: Spread | null = null; mixT = 1;
-  setFree(D: Float32Array, one: Sheet) { this.mode = 'sheet'; this.sheet = null; this.paint(one); this.settle(one); this.spread = 1; this.to = D; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, o = dome(D[k]!, 0.30, FLAT); this.base[k] = o + (o > 0.05 ? 0.045 * lump(at(i) * 0.6, at(j) * 0.6) : 0); } this.U.line!.value = 0; this.silk = 1; this.m.visible = true; this.awake = 1; }
-  gatherFree(D: Float32Array, area: number, one: Sheet, k: number) { this.gather(one, area); this.from = D; this.R = this.radius(area) * k; }
+  setFree(D: Float32Array, one: Sheet) { this.free = true; this.mode = 'sheet'; this.sheet = null; this.paint(one); this.settle(one); this.spread = 1; this.to = round(D); D = this.to; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, o = dome(D[k]!, 0.30, FLAT); this.base[k] = o + (o > 0.05 ? 0.045 * lump(at(i) * 0.6, at(j) * 0.6) : 0); } this.U.line!.value = 0; this.silk = 1; this.m.visible = true; this.awake = 1; }
+  /** loose pieces on the table that are brought together by hand */
+  heap: Heap | null = null; free = false;
+  startHeap(o: Heap) { this.heap = o; this.mode = 'heap'; this.silk = 0; this.chips.count = 0; this.fold = { x: Math.random() * 9, y: Math.random() * 9 }; this.rest(); this.awake = 1; }
   startSpread(o: Spread) { this.open = o; this.mode = 'spread'; this.mixT = 0; this.grab = null; this.awake = 1; }
   /** the metal of a cutter presses a groove along its outline, which springs back */
   groove(at_: (x: number, y: number) => number, x: number, y: number, p: number) { for (let j = 0; j < N; j++) { const b = at(j) - y; if (Math.abs(b) > 2) continue; for (let i = 0; i < N; i++) { const a = at(i) - x; if (Math.abs(a) > 2) continue; const q = at_(a, b); if (Math.abs(q) < 0.3) this.v[j * N + i]! -= p * Math.exp(-((q / 0.09) ** 2)); } } this.awake = 1; }
@@ -104,7 +106,7 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   finishRoll() { const n = this.next!; this.setSheet(n); this.bump(0, 0, 0.35, 2.4); }
   poof(px: number, py: number, n: number, p = 1) { const q = this.toWorld(px, py, 0); for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = (0.5 + Math.random() * 2) * p; this.dust.add(q.x + Math.cos(a) * 0.4, 0.2, q.y + Math.sin(a) * 0.4, Math.cos(a) * s, 0.5 + Math.random() * 1.6 * p, Math.sin(a) * s, 0.7 + Math.random() * 0.9, 0.07 + Math.random() * 0.2); } this.awake = 1; }
   step(dt: number) {
-    dt = Math.min(dt, 0.033); const live = this.dust.step(dt); this.awake -= dt * 0.6; if (this.awake <= 0 && !live && !this.grab && this.mode !== 'gather' && this.mode !== 'roll' && this.mode !== 'spread') return false;
+    dt = Math.min(dt, 0.033); const live = this.dust.step(dt); this.awake -= dt * 0.6; if (this.awake <= 0 && !live && !this.grab && this.mode !== 'gather' && this.mode !== 'roll' && this.mode !== 'spread' && this.mode !== 'heap') return false;
     const { d, v, h, pull: P, c } = this, sub = 2, q = dt / sub;
     if (this.mode !== 'none') {
       for (let s = 0; s < sub; s++) {
@@ -125,6 +127,7 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
     const { d, R, mode, pull: P, c, spot: S, fold: F } = this, silk = this.silk, amp = 0.05 + 0.27 * (1 - silk), r2 = 2 * (R * 0.52) ** 2, gx = S.x + P.x, gy = S.y + P.y, len = Math.hypot(P.x, P.y), press = this.press, wide = 1 + press * (this.gentle ? 0.15 : 0.10), H0 = R * 0.92 * (1 - press * (this.gentle ? 0.24 : 0.16) + this.rise), Hp = this.t, far2 = mode === 'ball' ? (R * 1.25 + len + 0.3) ** 2 : 0, pr = 2 * (R * 0.36) ** 2;
     const DD = this.D; if (mode === 'sheet') { DD.set(this.to!); this.rw.fill(0.30); this.rh.fill(FLAT); const b = this.base; for (let k = 0; k < h.length; k++) { const o = b[k]!; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o; } return; }
     if (mode === 'spread') { this.mixT = Math.min(1, this.mixT + 0.03); this.shapeSpread(h, H0); return; }
+    if (mode === 'heap') { this.shapeHeap(h); return; }
     const ballD = (x: number, y: number) => { const w = Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / r2), u = (x - c.x - (P.x - c.x) * w) / wide, z = (y - c.y - (P.y - c.y) * w) / wide, a = Math.atan2(z, u); return R * (1 + (1 - silk) * (0.07 * Math.sin(a * 5 + F.x) + 0.05 * Math.sin(a * 9 + F.y)) + 0.012 * Math.sin(a * 3 + 1)) - Math.hypot(u, z); };
     const wr = (x: number, y: number, e: number) => { const a = lump(x + F.x, y + F.y), b = lump(x * 0.7 - F.y, y * 0.7 + F.x); return amp * e * (a * 0.8 - 0.55 * Math.exp(-((b * 9) ** 2)) * (1 - silk * 0.8)); };
     for (let j = 0; j < N; j++) {
@@ -139,9 +142,19 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
       }
     }
   }
+  /** loose pieces and a lump in the middle; where they come near each other they run together */
+  private shapeHeap(h: Float32Array) {
+    const O = this.heap!, DD = this.D, d = this.d, F = this.fold, r = O.r, K = 0.34, t = smooth(O.t / 0.35), run = (a: number, b: number, k: number) => { const e = Math.max(0, k - Math.abs(a - b)) / k; return Math.max(a, b) + e * e * k * 0.25; }; DD.fill(-9); this.rw.fill(0.30); this.rh.fill(FLAT);
+    for (const p of O.P) { const x = p.x + p.dx, y = p.y + p.dy, g = (v: number) => clamp(Math.round(v / STEP + (N - 1) / 2), 0, N - 1), X = (k: number) => (at(p.i0 + k) - p.x) * p.s + x, Y = (k: number) => (at(p.j0 + k) - p.y) * p.s + y, a = g(X(0)), b = g(X(p.w - 1)), c = g(Y(0)), e = g(Y(p.h - 1)); for (let j = c; j <= e; j++) for (let i = a; i <= b; i++) { const k = j * N + i, v = pieceAt(p, at(i), at(j)); DD[k] = run(DD[k]!, v, K); } }
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const x = at(i), y = at(j), k = j * N + i, l = Math.hypot(x, y); let D = DD[k]!; if (t < 1) D = lerp(O.from[k]!, D, t); let o = D < -0.6 ? FLOOR : dome(D, 0.30, FLAT + 0.06 * t); if (D > 0) o += 0.05 * lump(x * 0.8, y * 0.8) * Math.min(1, D * 3);
+      if (l < r * 1.2 + 0.4 && r > 0.05) { const a = Math.atan2(y, x), L = r * (1 + 0.07 * Math.sin(a * 5 + F.x) + 0.05 * Math.sin(a * 9 + F.y) + 0.012 * Math.sin(a * 3 + 1)) - l; if (L > 0) { const q = lump(x + F.x, y + F.y), w = lump(x * 0.7 - F.y, y * 0.7 + F.x), u = dome(L, r, r * 0.92) + 0.32 * Math.min(1, L * 3) * (q * 0.8 - 0.55 * Math.exp(-((w * 9) ** 2))); o = o > 0 ? run(o, u, 0.25) : u; } D = run(D, L, K); if (D > 0 && o <= 0) o = dome(D, 0.30, FLAT); }
+      DD[k] = D; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o;
+    }
+  }
   /** half lump, half sheet: flat and spread where the pin has been, still thick and round where it has not */
   private shapeSpread(h: Float32Array, H0: number) {
-    const O = this.open!, DD = this.D, d = this.d, t = smooth(Math.max(this.mixT * 0.6, O.done * 3)); this.rw.fill(lerp(this.R, 0.30, smooth(O.done))); this.rh.fill(lerp(H0, FLAT, Math.sqrt(O.done)));
+    const O = this.open!, DD = this.D, d = this.d; O.smooth(); const t = smooth(Math.max(this.mixT * 0.6, O.done * 3)); this.rw.fill(lerp(this.R, 0.30, smooth(O.done))); this.rh.fill(lerp(H0, FLAT, Math.sqrt(O.done)));
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = at(i), y = at(j), k = j * N + i, s = O.scale(x, y), u = x / s, v = y / s; let D = Math.abs(u) > O.size + 0.3 || Math.abs(v) > O.size + 0.3 ? -2 : sample(O.D, u, v) * s; if (D <= -0.6) { DD[k] = D; h[k] = FLOOR; continue; } D = lerp(this.R - Math.hypot(x, y), D, t); const f = D > 0 ? O.flatAt(u, v) : 0, g = smooth(f); let o = dome(D, lerp(Math.min(this.R, 1.1), 0.30, g), lerp(H0 * (1 - 0.35 * O.done), FLAT, g)); if (D > 0) o += 0.05 * lump(x * 0.8, y * 0.8) * Math.min(1, D * 3); DD[k] = D; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o; }
   }
   upload() {
@@ -152,7 +165,7 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
       if (d0 > -1.6 * STEP && d0 < 5 * STEP) {
         const gx = (D[r]! - D[L]!) * k, gz = (D[w]! - D[u]!) * k, g = Math.hypot(gx, gz);
         if (g > 0.25) {
-          const f = 1 - smooth((d0 / STEP - 2) / 3), d1 = d0 + (Math.round(d0 / STEP) * STEP - d0) * f, m = clamp((d1 - d0) / Math.max(g, 0.6), -0.8 * STEP, 0.8 * STEP) / g, W = this.rw[j]!, H = this.rh[j]!; x += gx * m; z += gz * m;
+          /* on a ridge or in a fold there is no clear way to the outline: the points stay where they are */ const f = (1 - smooth((d0 / STEP - 2) / 3)) * (this.free && d0 > 0.8 * STEP ? smooth((g - 0.55) / 0.35) : 1), d1 = d0 + (Math.round(d0 / STEP) * STEP - d0) * f, m = clamp((d1 - d0) / Math.max(g, 0.6), -0.8 * STEP, 0.8 * STEP) / g, W = this.rw[j]!, H = this.rh[j]!; x += gx * m; z += gz * m;
           /* outside, the height is the mirror image: where a triangle steps over the outline it is cut exactly on it */ y = d1 < 0 ? -dome(-d1, W, H) : dome(d1, W, H) + (d0 > 0 && d1 > 0 ? (y - dome(d0, W, H)) * Math.min(1, d1 / d0) : 0);
           const e = Math.max(d1, STEP * 0.35), s = ((dome(e + 0.004, W, H) - dome(e - 0.004, W, H)) / 0.008) * f * 0.85; a = a * (1 - f * 0.85) - (gx / g) * s; b = b * (1 - f * 0.85) - (gz / g) * s;
         }

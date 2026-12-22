@@ -52,7 +52,9 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 **Elle kesme denemesi (22 Aralık, kurucu istedi; asıl oyuna henüz girmedi):** ayrı sayfa, `npm run hamur:deneme` → `hamur/dist-deneme/deneme.html`. Kurucunun derdi: "oyunda hata yapma şansım yok".
 - Hamurda kare yok (`src/free.ts`): kalıp nereye konursa oradan keser, taşan yer kurabiyede eksik kalır. Doluluk %96,5 ve üstü Mükemmel, %86 ve üstü İyi, altı Kötü. Kötü kesim bölümü bitirmez. Geri al yok.
 - Merdane hamurun üstünde gezdirilir (`Spread`): yalnız geçtiği yer açılır, aynı yerden geçmek bir şey kazandırmaz, hamur kesik çizgili en büyük alana kadar büyür. Küçük merdane en iyi 5, orta 2, büyük 1 çekiş (`tools/pins.ts` ölçer). En iyi sayı Mükemmel, 1-2 fazlası İyi.
-- Yoğurunca hamurun %6'sı gider.
+- Merdane hiç dönmez, hep yatay durur ve parmağı izler; yalnız yukarı aşağı gidiş açar. Her geçiş bir çekiştir, parmak kalkmasa da yön dönünce yenisi sayılır.
+- Kalıplar hamura göre yaklaşık %18 küçük (hamur 19-21 kare): dikkatli dizen hepsini tam çıkarır, plansız kesen son bölümde genelde 3'te kalır.
+- Yoğur'a basınca kalan hamur 3-6 parçaya ayrılır (`Heap`), oyuncu parçaları parmağıyla ortada toplar, sonra yoğurur, sonra yeniden açar. Hamurun %6'sı gider, yeni hamur kalan kadar küçüktür.
 - Kurucu beğenirse sıra: elle süsleme (kurabiye başına 2-3 saniye, aynı üç söz), sonra merdane geliştirme ve özellikli merdaneler (mühürle), sonra 62 bölümün hamur miktarını yeniden ayarlama. Üç mühür kesme, pişirme, süsleme olur.
 
 **İki tepsi, canlı logo, yanan kurabiye (22 Aralık, kurucu istedi):**
