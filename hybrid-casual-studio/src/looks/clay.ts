@@ -1,5 +1,5 @@
 /** Look "Kil Kasabası": a hand-made clay town at dusk. Everything is matt, soft and opaque; the board is a slab with pressed-in slots. */
-import { BoxGeometry, CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path, PlaneGeometry, Shape, ShapeGeometry, SphereGeometry, Vector2, Vector3, type BufferGeometry, ShaderMaterial, CatmullRomCurve3, TubeGeometry } from 'three';
+import { BoxGeometry, CapsuleGeometry, Color, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path, PlaneGeometry, Shape, ShapeGeometry, SphereGeometry, Vector2, Vector3, type BufferGeometry, ShaderMaterial, CatmullRomCurve3, TubeGeometry } from 'three';
 import { makeRng } from '../core/rng';
 import { cityAt } from '../game/city';
 import { PAINTS, TUBE_H, TUBE_W, symbolPath } from '../game/textures';
@@ -77,8 +77,6 @@ if(vK.r>1.5){gl_FragColor=vec4(mix(vec3(.16,.13,.22),vec3(1.05,.62,.22),smoothst
 float key=clamp(dot(N,normalize(vec3(-.55,.62,.56)))*.62+.38,0.,1.),up=.5+.5*N.y;vec3 col=vK*(vec3(1.,.80,.66)*key*.92+vec3(.34,.33,.62)*up*.42)*(.94+.12*h);
 col+=vK*vec3(1.,.5,.2)*lit*.12*max(0.,-N.y+.4);vec2 v=vC.xy/vC.w*.5+.5;for(int i=0;i<4;i++){vec2 d=fp[i].xy-v;d.x*=asp;float r=length(d);col+=vK*fc[i]*(.25+.75*max(0.,dot(normalize(vec3(d,.3)),N)))*exp(-r*2.1)*.9;}
 gl_FragColor=vec4(col,1.);}` });
-const HOUSE = ['#c9826a', '#d3b58e', '#8d9cc4', '#c99a5c', '#b98aa6', '#94ad95'], ROOF = ['#7f4a58', '#5f5a8a', '#8f5545', '#4f6f7f'];
-const MARK: Record<string, string> = { cappadocia: '#e0b48c', newyork: '#d9b98a', london: '#d8a765', paris: '#c98a5a', sanfrancisco: '#d9694f', rome: '#dcb98c', istanbul: '#cfc4d6', berlin: '#c9c6d2', barcelona: '#d8a66a', tokyo: '#dd6a52', rio: '#8fae86', sydney: '#e8e0d6', dubai: '#c4b6d4' };
 
 return {
   id: 'clay', shells, bead: beadM,
@@ -101,19 +99,8 @@ vec3 col=mix(c,b,smoothstep(.02,.45,yy));col=mix(col,a,smoothstep(.36,.95,yy));c
     for (let x = -half; x < half; x += 95 + rng() * 40) hill(x, 95 + rng() * 45, 78 + rng() * 26, -190, rng() < 0.5 ? '#7c6fa0' : '#8a769f');
     const tops: [number, number, number][] = [];
     for (let x = -half; x < half; x += 70 + rng() * 25) { const h = 52 + rng() * 14; hill(x, 84 + rng() * 24, h, -70, ['#6f9a80', '#7aa27a', '#64907f'][Math.floor(rng() * 3)], 90); tops.push([x, h, -70]); }
-    hill(0, 175, 60, -30, '#83a878', 130);
-    const house = (x: number, y: number, z: number, m: number) => {
-      const w = (18 + rng() * 7) * m, h = (22 + rng() * 14) * m, col = HOUSE[Math.floor(rng() * 6)], roof = ROOF[Math.floor(rng() * 4)];
-      put(pillow(0.5, 7, 6, x).scale(w, h, w * 0.9), col, x, y + h / 2 - 2, z);
-      if (rng() < 0.7) put(lump(new ConeGeometry(w * 0.82, w * 0.75, 18, 3), 0.03, 0.3, x), roof, x, y + h + w * 0.3, z); else put(new SphereGeometry(w * 0.6, 18, 10).scale(1, 0.8, 1), roof, x, y + h - 2, z);
-      const win = new Color(2, 2, 2); for (const q of h > 24 * m ? [0.36, 0.72] : [0.52]) for (const e of [-1, 1]) if (rng() < 0.85) put(pillow(0.5, 4, 3, 1).scale(3.6 * m, 4.6 * m, 2), win, x + e * w * 0.22, y + h * q, z + w * 0.45);
-    };
-    tops.forEach(([x, h]) => { for (let q = 0; q < 2 + Math.floor(rng() * 2); q++) { const px = x + (q - 0.8) * (26 + rng() * 6); if (Math.abs(px) > 62) house(px, h - 4 - Math.abs(px - x) * 0.18, -44 + q * 5, 1); } });
+    hill(0, 330, 60, -30, '#83a878', 130);
     for (let x = -half; x < half; x += 34 + rng() * 40) if (Math.abs(x) > 58) { const y = 44 + rng() * 6; put(new CylinderGeometry(1.8, 2.4, 14, 8), '#7a5548', x, y + 5, -18); put(lump(new SphereGeometry(8 + rng() * 3, 16, 12), 0.08, 0.5, x).scale(1, 1.15, 1), rng() < 0.6 ? '#5d8f74' : '#c98a72', x, y + 17, -18); }
-    // the landmark, kneaded from the same drawing the game already has
-    const t = new Trace(); t.fillStyle = t.strokeStyle = 'stone'; city.landmark(t as unknown as CanvasRenderingContext2D, 'lit'); t.parts.forEach((p) => { if (!p.fill) p.width = Math.max(3.4, p.width * 1.6); });
-    const main = new Color(MARK[city.id] ?? '#d9b98a'), S = 0.94;
-    t.solids((w, st) => (st === 'lit' ? 24 : Math.max(5, Math.min(22, w * 0.7))), 1.5).forEach((p, i) => put(p.g.rotateY(-0.28).scale(S, S, S), p.style === 'lit' ? new Color(2, 2, 2) : main.clone().offsetHSL(0, 0, (i % 3 - 1) * 0.035), 0, 52, 4));
     // clouds and moon
     const puff = (x: number, y: number, m: number, col: string) => { for (const [dx, dy, r] of [[-15, -1, 9], [-4, 4, 13], [10, 2, 10.5], [20, -2, 7]]) put(lump(new SphereGeometry(r * m, 18, 12), 0.05, 0.4, dx).scale(1.12, 0.86, 0.7), col, x + dx * m, y + dy * m, -260); };
     const sideX = Math.min(half - 70, 175); puff(-sideX * 1.3, 176, 1.2, '#c79bb4'); puff(sideX * 1.35, 238, 1.05, '#b08db8');

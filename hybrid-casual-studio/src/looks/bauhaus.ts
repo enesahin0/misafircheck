@@ -1,14 +1,13 @@
 /** Berlin as a Bauhaus poster: circles, squares, triangles, three colours and black on warm white, everything on one grid. */
 import { Color, Group, Mesh, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, Shape } from 'three';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS } from '../game/textures';
 import { merge, paint } from '../gfx/trace';
-import { dropGeo, flatInk, flatShape, hang, hideCity, layer, mark, polygon, sheet, soak, solid, type Ctx } from './flat';
+import { dropGeo, flatInk, flatShape, hang, hideCity, mark, polygon, sheet, soak, solid, type Ctx } from './flat';
 import type { Look } from './look';
 import './bauhaus.css';
 
-const CUT = 0.66, BLACK = '#17171c', WARM = '#efe5cf', RED = '#d8392b', YEL = '#efb01e', BLU = '#2350b0';
+const CUT = 0.66, BLACK = '#17171c', RED = '#d8392b', YEL = '#efb01e', BLU = '#2350b0';
 export function bauhausLook(): Look {
   // ---------- shells: two-tone discs ----------
   const FACE = ['#f23a3c', '#ffc20f', '#17b368', '#1fb0f5', '#8750ee', '#ff62b8', '#ff7a10', '#ffffff', '#3563ff'], DARK = ['#bd1a2b', '#e09200', '#0b8a4f', '#0c84cb', '#6430c4', '#da3b95', '#d65400', '#c9cfdf', '#1c40cf'];
@@ -38,16 +37,8 @@ float o=.055+.125*g;vec4 c=vec4(tint,smoothstep(w,-w,d-o)*smoothstep(0.,.08,g));
       c.fillStyle = '#8c96c8'; for (let i = 0; i < 11; i++) { const x = (Math.floor(rng() * 10) + 0.5) * u, y = (Math.floor(rng() * 5) + 0.5) * u; if (Math.hypot(x - mx, y - my) < u * 2.2) continue; c.beginPath(); c.arc(x, y, 1.5 * k, 0, 7); c.fill(); }
       hang(back, s, CUT, -9, 0.55);
 
-      // town made of grid blocks, each block one simple figure
-      const f = sheet(q, CUT), z = f.c, P = ['#c33a2e', '#d9a021', '#2a4fa3', '#e0d5bd', '#3a3d55', '#101118', '#3a3d55', '#2a4fa3'];
-      const cell = (x: number, y: number) => {
-        const a = P[Math.floor(rng() * P.length)]; let b = P[Math.floor(rng() * P.length)]; if (a === b) b = a === '#101118' ? '#e0d5bd' : '#101118'; z.fillStyle = a; z.fillRect(x, y, u + 0.6, u + 0.6); z.fillStyle = b; z.beginPath(); const t = Math.floor(rng() * 7), n = Math.floor(rng() * 4), cx = x + (n % 2 ? u : 0), cy = y + (n > 1 ? u : 0);
-        if (t === 0) { z.moveTo(cx, cy); z.arc(cx, cy, u, [0, Math.PI / 2, -Math.PI / 2, Math.PI][n], [Math.PI / 2, Math.PI, 0, Math.PI * 1.5][n]); } else if (t === 1) z.arc(x + u / 2, y + u / 2, u * 0.3, 0, 7); else if (t === 2) { z.moveTo(x, y + u); z.lineTo(x + u, y + u); z.lineTo(n % 2 ? x : x + u, y); } else if (t === 3) z.arc(x + u / 2, y + u, u / 2, Math.PI, 0); else if (t === 4) for (let i = 0; i < 3; i++) z.rect(x, y + u * (0.08 + i * 0.33), u, u * 0.17);
-        else { z.fill(); for (let i = 0; i < 4; i++) { z.fillStyle = rng() < 0.35 + q.lit * 0.5 ? '#ffd873' : 'rgba(10,10,20,.38)'; z.fillRect(x + u * (0.17 + (i % 2) * 0.4), y + u * (0.17 + (i >> 1) * 0.4), u * 0.25, u * 0.25); } return; } z.fill();
-      };
-      const cols = Math.round(W / u), hts = Array.from({ length: cols }, (_, i) => { const d = Math.abs(i - (cols - 1) / 2); return d < 2.6 ? 0 : 1 + Math.floor(rng() * 2.3); }); hts.forEach((n, i) => { for (let j = 0; j < n; j++) cell(i * u, base - (j + 1) * u); if (n && rng() < 0.4) { z.fillStyle = P[Math.floor(rng() * 4)]; z.beginPath(); if (rng() < 0.5) z.arc((i + 0.5) * u, base - n * u + 1, u / 2, Math.PI, 0); else { z.moveTo(i * u, base - n * u + 1); z.lineTo((i + 1) * u, base - n * u + 1); z.lineTo((i + 0.5) * u, base - (n + 0.7) * u); } z.fill(); } });
-      const S = 1.28 * k, X = W / 2 - 22 * k, city = cityAt(q.index);
-      layer(f, (a) => { a.translate(X, base + k); a.scale(S, S); a.fillStyle = a.strokeStyle = WARM; city.landmark(a, WARM); }, BLACK, 1.6 * k, (a) => { a.fillStyle = RED; a.fillRect(X - 14 * S, base - 80 * S, 28 * S, 12 * S); a.fillStyle = YEL; a.fillRect(X + 30 * S, base - 41 * S, 66 * S, 9.4 * S); a.fillStyle = 'rgba(23,23,28,.24)'; a.fillRect(X, base - 130 * S, 14 * S, 130 * S); });
+      // big exact shapes on the horizon
+      const f = sheet(q, CUT), z = f.c, cols = Math.round(W / u); for (const [x, r, col] of [[0, 2.2, '#2a4fa3'], [2.6, 1, '#d9a021'], [cols, 2.6, '#c33a2e'], [cols - 3.1, 1.2, '#3a3d55'], [cols * 0.5, 0.8, '#e0d5bd']] as [number, number, string][]) { z.fillStyle = col; z.beginPath(); z.arc(x * u, base + 1, r * u, Math.PI, 0); z.fill(); }
       // floor: black line, then a big quiet composition for the menu
       z.fillStyle = BLACK; z.fillRect(0, base, W, H); z.fillStyle = '#e0d5bd'; z.fillRect(0, base, W, 4 * k); const y1 = base + 4 * k + u * 0.6, fig = (col: string, d: (a: Ctx) => void) => { z.fillStyle = col; z.beginPath(); d(z); z.fill(); };
       z.fillStyle = '#1e2030'; for (let i = 0; i <= cols; i++) z.fillRect(i * u - 0.5 * k, base + 4 * k, k, H); for (let y = base + 4 * k; y < H; y += u) z.fillRect(0, y, W, k);

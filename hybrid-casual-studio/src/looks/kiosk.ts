@@ -56,29 +56,21 @@ return {
   id: 'kiosk', shells, bead: brassy,
   light: { key: ['#fff1dc', 2.3], hemi: ['#dfeaf0', '#a06a48', 1.15], rim: ['#ffc79a', 0.4], env: 0.75, bloom: 0.16, flash: 0.3 },
   // Everything calm in the sky is read blurred; only what is brighter than its surroundings (fireworks) stays sharp.
-  ground: `float roofs(float x,float w,float s){float i=floor(x/w),f=fract(x/w);return mix(h21(vec2(i,s)),h21(vec2(i+1.,s)),smoothstep(.90,1.,f));}
-void main(){vec2 q=vec2(v.x,max(v.y,wl+.004));vec3 soft=(textureLod(bg,q+vec2(.0015,.001),1.1).rgb+textureLod(bg,q-vec2(.0015,.001),1.1).rgb)*.5,sharp=texture2D(bg,v).rgb;
+  ground: `void main(){vec2 q=vec2(v.x,max(v.y,wl+.004));vec3 soft=(textureLod(bg,q+vec2(.0015,.001),1.1).rgb+textureLod(bg,q-vec2(.0015,.001),1.1).rgb)*.5,sharp=texture2D(bg,v).rgb;
 vec3 c=soft+max(sharp-soft-.03,0.)*1.5;if(v.y<wl){float d=(wl-v.y)/wl,x=v.x*asp;vec3 town=vec3(.150,.100,.125);c=mix(mix(soft,town,smoothstep(0.,.05,d)),vec3(.060,.040,.070),smoothstep(.0,.55,d));
-for(int k=0;k<2;k++){float n=float(k),h=.05+n*.15+.09*roofs(x+n*3.3,.17-.04*n,4.+n),m=smoothstep(-.012,.012,d-h);c=mix(c,mix(vec3(.105,.070,.100),vec3(.055,.038,.068),n),m);
-vec2 g=vec2(x,d*.62)/.020,id=floor(g);c+=m*vec3(1.,.58,.24)*.24*step(h21(id+n*9.),.09)*smoothstep(.34,.10,length(fract(g)-.5))*smoothstep(.50,.25,d)*step(h+.03,(id.y+.1)*.020/.62);}
 c+=boom*.03*exp(-d*3.);}
 gl_FragColor=vec4(c,1.);}`,
   dress(back, i) {
     for (const o of [back.sky, back.far, back.near, back.haze, back.lamps, back.mark]) if (o) o.visible = false;
-    const f = (i.camZ + i.camZ * 1.55) / i.camZ, uni = { ...back.u, ...back.flash, seed: { value: i.index * 3.7 + 1 }, k: { value: Math.min(i.vw, i.vh * 0.62) / 390 }, vw: { value: i.vw }, vh: { value: i.vh } };
+    const uni = { ...back.u, ...back.flash, seed: { value: i.index * 3.7 + 1 }, k: { value: Math.min(i.vw, i.vh * 0.62) / 390 }, vw: { value: i.vw }, vh: { value: i.vh } };
     const sky = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: uni, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}${FLASH}varying vec2 v;uniform float t,lit,asp,hor,seed,k,vw,vh;uniform vec3 b,c;
-float row(float x,float w,float s){float i=floor(x/w),f=fract(x/w);float a=h21(vec2(i,s)),n=h21(vec2(i+1.,s));return mix(a,n,smoothstep(.86,1.,f));}
 void main(){float base=hor+.088,y=clamp((v.y-base)/(1.-base),0.,1.);vec3 lo=mix(vec3(.60,.25,.13),c*1.4+vec3(.35,.14,.06),.25),mid=mix(vec3(.235,.115,.150),b*1.4,.15),hi=mix(vec3(.012,.062,.098),b*.6,.12);
 vec3 col=mix(lo,mid,smoothstep(.04,.38,y));col=mix(col,hi,smoothstep(.26,.74,y));float cl=fbm(vec2(v.x*asp*2.2+t*.006,v.y*6.)+seed);col=mix(col,mix(lo,mid,.45),smoothstep(.45,.75,cl)*.28*smoothstep(1.,.35,y));
-float px=(v.x-.5)*vw/k,py=(v.y-base)*vh/k;float far=14.+50.*row(px+70.,27.,seed),near=6.+26.*row(px+200.,37.,seed+9.);near*=mix(.45,1.,smoothstep(50.,120.,abs(px)));
+float px=(v.x-.5)*vw/k,py=(v.y-base)*vh/k;float far=26.+11.*sin(px*.021+seed)+4.*sin(px*.053),near=10.+7.*sin(px*.03+seed*2.)+3.*sin(px*.071);
 col=mix(col,mix(lo,vec3(.20,.15,.22),.60),smoothstep(3.,-3.,py-far));col=mix(col,mix(lo,vec3(.075,.085,.14),.88),smoothstep(3.,-3.,py-near));
-vec2 g=vec2(px,py)/vec2(15.,13.),id=floor(g);float h=h21(id+seed),on=step(h,.05+.30*lit)*smoothstep(.0,-4.,py-near+4.);col+=vec3(1.,.62,.26)*on*smoothstep(.36,.05,length(fract(g)-.5))*(.28+.30*lit)*smoothstep(.45,.8,k);
+for(int q=0;q<2;q++){float n=float(q),x=px+n*60.-30.,Y=44.+n*20.+.00085*x*x,cx=(floor(x/25.)+.5)*25.,yy=44.+n*20.+.00085*cx*cx;col=mix(col,vec3(.05,.03,.05),.7*smoothstep(1.3,.5,abs(py-Y)));float r=length(vec2(x-cx,py-yy+4.));col+=vec3(1.,.55,.20)*.30*exp(-r*.16);col=mix(col,vec3(1.9,1.35,.72),smoothstep(3.6,2.4,r));}
 vec3 fl=vec3(0.);for(int q=0;q<4;q++){vec2 d=(v-fp[q].xy)*vec2(asp,1.);float r=length(d);fl+=fc[q]*(exp(-r*7.)*.42+exp(-r*3.)*.10);}col+=fl/(1.+1.6*max(fl.r,max(fl.g,fl.b)));gl_FragColor=vec4(col,1.);}` }));
     sky.frustumCulled = false; sky.renderOrder = -9; back.extra.add(sky);
-    if (back.mark) { // the landmark as one soft warm shape
-      const m = new Mesh(back.mark.geometry.clone(), new ShaderMaterial({ uniforms: uni, vertexShader: 'varying float y;varying float n;void main(){y=position.y;n=normal.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float y;varying float n;uniform float lit;void main(){vec3 c=mix(vec3(.15,.075,.10),vec3(.095,.055,.09),step(n,.5));c=mix(c,vec3(.95,.55,.24),(.16+.50*lit)*(.45+.55*smoothstep(110.,0.,y))*(.55+.45*step(.5,n)));gl_FragColor=vec4(c,1.);}' }));
-      m.position.copy(back.mark.position); m.rotation.copy(back.mark.rotation); m.scale.copy(back.mark.scale).multiplyScalar(1.12); m.position.y += (0.088 * i.vh - 14 * Math.min(i.vw, i.vh * 0.62) / 390) * f; back.extra.add(m);
-    }
   },
   tube(wet) {
     const group = new Group(), rimM = matt({ color: rest, vertexColors: true, roughness: 0.75 }), fillM = new MeshBasicMaterial({ color: inside }), glowM = new MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });

@@ -4,6 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import economy from '../config/economy.json';
 import release from '../config/release.json';
+import { signPicture } from '../looks/sign';
 import { CITIES, cityAt, cityOf } from '../game/city';
 import { shellDataUrl } from '../game/textures';
 import type { App } from '../game/app';
@@ -352,6 +353,7 @@ export class UI {
     this.closeAll(); this.clearTip(); document.querySelector('.travel')?.remove();
     const c = cityAt(stop), el = document.createElement('div'); el.className = 'travel';
     el.innerHTML = `<div><img src="${postcard(c.id)}" alt=""><p>${t('nextStop')}</p><h2>${t(`city_${c.id}` as Key)}</h2></div>`; document.body.append(el);
+    void signPicture(c.id, t(`city_${c.id}` as Key)).then((sign) => { sign.setAttribute('aria-hidden', 'true'); el.querySelector('img')?.after(sign); });
     const picture = el.querySelector('img')!, shown = Promise.race([picture.decode().catch(() => {}), new Promise((r) => setTimeout(r, 500))]);
     void shown.then(() => setTimeout(() => { arrive(); setTimeout(() => { el.classList.add('gone'); setTimeout(() => el.remove(), 420); }, 900); }, 420));
   }
@@ -371,7 +373,7 @@ export class UI {
     m.addEventListener('change', (e) => {
       const el = e.target as HTMLInputElement;
       if (el.dataset.s) { (s as any)[el.dataset.s] = el.checked; this.app.stage.fx.calm = s.calm; audio.unlock(); audio.refresh(); }
-      else { s.lang = el.value; document.documentElement.lang = s.lang; this.closeAll(); if (inLevel) { this.level(this.app, 0); } else this.home(); this.settings(); }
+      else { s.lang = el.value; document.documentElement.lang = s.lang; this.app.stage.nameSign(); this.closeAll(); if (inLevel) { this.level(this.app, 0); } else this.home(); this.settings(); }
       persist();
     });
   }

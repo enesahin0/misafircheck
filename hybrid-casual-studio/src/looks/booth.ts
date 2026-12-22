@@ -1,10 +1,9 @@
 /** London: a red cast-iron telephone box in a foggy blue evening. One painted door, deep blue windows, cream trim, a small gold crown. */
 import { Color, CylinderGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path, PlaneGeometry, Shape, SphereGeometry, type MeshStandardMaterialParameters } from 'three';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS } from '../game/textures';
 import { merge, paint } from '../gfx/trace';
-import { dropGeo, flatInk, hang, hideCity, layer, mark, plate, polygon, round, sheet, soak, solid, type Ctx } from './flat';
+import { dropGeo, flatInk, hang, hideCity, mark, plate, polygon, round, sheet, soak, solid, type Ctx } from './flat';
 import type { Look } from './look';
 import './booth.css';
 
@@ -39,29 +38,13 @@ export function boothLook(): Look {
       hang(back, s, CUT, -9, 0.5);
 
       const f = sheet(q, CUT), z = f.c;
-      // three rows of terraces with chimney pots, paler the further away they are
-      const terrace = (y: number, lo: number, hi: number, col: string, side: string, win: number) => {
-        for (let x = -10 * k; x < W;) {
-          const w = (25 + rng() * 15) * k, mid = Math.abs(x + w / 2 - W / 2) < 90 * k, h = (lo + rng() * (hi - lo)) * k * (win && mid ? 0.55 : 1), t = y - h; z.fillStyle = col; z.fillRect(x, t, w + 1, H);
-          z.beginPath(); z.moveTo(x, t); z.lineTo(x + w * 0.2, t - 9 * k); z.lineTo(x + w * 0.8, t - 9 * k); z.lineTo(x + w, t); z.fill(); z.fillStyle = side; z.fillRect(x + w * 0.62, t - 19 * k, 7 * k, 13 * k); for (const d of [0, 4]) z.fillRect(x + w * 0.62 + (d + 0.4) * k, t - 23 * k, 2.4 * k, 5 * k); z.fillRect(x, t, w, 1.6 * k);
-          if (win) for (let yy = t + 6 * k; yy < y - 6 * k; yy += 12 * k) for (let xx = x + 4.5 * k; xx < x + w - 6 * k; xx += 8.6 * k) { const on = rng() < 0.2 + q.lit * 0.45; z.fillStyle = on ? '#ffd083' : side; z.fillRect(xx, yy, 4.6 * k, 7.4 * k); z.fillStyle = col; z.fillRect(xx + 2 * k, yy, 0.8 * k, 7.4 * k); z.fillRect(xx, yy + 3.3 * k, 4.6 * k, 0.8 * k); }
-          x += w;
-        }
-      };
-      terrace(base, 40, 70, '#5a7299', '#4c648c', 0); for (let i = 0; i < 5; i++) soft(z, W * (i / 4), base - 28 * k, 90 * k, 20 * k, '#a9bcd6', 0.4);
-      const S = 1.2 * k, X = W / 2 - 4 * k, Y = base + 2 * k, city = cityAt(q.index);
-      layer(f, (a) => { a.translate(X, Y); a.scale(S, S); a.fillStyle = a.strokeStyle = '#d9b071'; city.landmark(a, '#fff'); }, '#22345f', 1.3 * k, (a) => {
-        const u = a.createLinearGradient(0, Y - 110 * S, 0, Y); u.addColorStop(0, 'rgba(40,58,104,.72)'); u.addColorStop(0.55, 'rgba(70,70,110,.30)'); u.addColorStop(1, 'rgba(255,190,96,.28)'); a.fillStyle = u; a.fillRect(0, 0, W, H);
-        a.fillStyle = 'rgba(52,44,70,.42)'; for (const x of [-37.5, -33.5, -29.5]) a.fillRect(X + x * S, Y - 60 * S, 1.6 * S, 60 * S); for (let i = 0; i < 11; i++) a.fillRect(X + (-22 + i * 5.4) * S, Y - 21 * S, 2 * S, 15 * S); a.fillRect(X - 41 * S, Y - 62 * S, 17 * S, 2 * S); a.fillRect(X - 41 * S, Y - 80 * S, 17 * S, 2 * S);
-      });
-      soft(z, X - 32.5 * S, Y - 70 * S, 26 * k, 26 * k, '#ffe0a0', 0.55); z.fillStyle = '#fff3d0'; z.beginPath(); z.arc(X - 32.5 * S, Y - 70 * S, 6.4 * S, 0, 7); z.fill(); z.strokeStyle = '#3a3350'; z.lineWidth = 1.3 * k; z.beginPath(); z.arc(X - 32.5 * S, Y - 70 * S, 6.4 * S, 0, 7); z.moveTo(X - 32.5 * S, Y - 70 * S); z.lineTo(X - 32.5 * S, Y - 74.6 * S); z.moveTo(X - 32.5 * S, Y - 70 * S); z.lineTo(X - 29.6 * S, Y - 68.4 * S); z.stroke();
-      terrace(base + 4 * k, 18, 44, '#25365f', '#1a274a', 1); for (let i = 0; i < 6; i++) soft(z, W * (i / 5), base - 2 * k, 80 * k, 15 * k, '#9fb2cf', 0.38);
+      for (const [y, a, l, o, col] of [[30, 11, 70, 0.4, '#4c648c'], [13, 8, 50, 2.6, '#25365f']] as [number, number, number, number, string][]) { z.fillStyle = col; z.beginPath(); z.moveTo(-9, H); for (let x = -9; x <= W + 9; x += 4) z.lineTo(x, base - (y + a * Math.sin(x / (l * k) + o)) * k); z.lineTo(W + 9, H); z.fill(); for (let i = 0; i < 6; i++) soft(z, W * (i / 5), base - (y - 12) * k, 84 * k, 17 * k, '#a9bcd6', 0.36); }
       // pavement and cobbles; the box stands on them, the menu shows them
       const y0 = base + 8 * k; z.fillStyle = '#3b4c74'; z.fillRect(0, y0, W, 7 * k); z.fillStyle = '#17213f'; z.fillRect(0, y0 + 7 * k, W, H);
       for (let y = y0 + 9 * k, j = 0; y < H; j++) { const h = (7 + j * 0.8) * k, w = h * 1.85; for (let x = -w * (j % 2 ? 0.5 : 0); x < W; x += w) { const v = 0.9 + rng() * 0.35; z.fillStyle = `rgb(${34 * v | 0},${47 * v | 0},${84 * v | 0})`; z.beginPath(); z.roundRect(x + 1 * k, y + 1 * k, w - 2 * k, h - 2 * k, h * 0.35); z.fill(); z.fillStyle = `rgba(150,176,226,${0.1 * v})`; z.beginPath(); z.roundRect(x + 3 * k, y + 1.6 * k, w - 6 * k, h * 0.24, h * 0.1); z.fill(); } y += h; }
       soft(z, W * 0.5, y0 + 60 * k, 210 * k, 46 * k, '#ffbf6a', 0.16);
       // a double-decker rolls past on the menu
-      z.save(); z.translate(W * 0.31, y0 + 96 * k); z.scale(k * 0.96, k * 0.96); soft(z, 0, 6, 86, 12, '#060b1c', 0.75); z.fillStyle = '#c3202d'; z.beginPath(); z.roundRect(-70, -84, 140, 84, 10); z.fill(); z.fillStyle = '#8d1420'; z.fillRect(-70, -13, 140, 9); z.fillStyle = '#f1e0ba'; z.fillRect(-70, -44, 140, 4); z.fillRect(-64, -86, 128, 3.5);
+      z.save(); z.translate(W * 0.5, y0 + 152 * k); z.scale(k * 0.96, k * 0.96); soft(z, 0, 6, 86, 12, '#060b1c', 0.75); z.fillStyle = '#c3202d'; z.beginPath(); z.roundRect(-70, -84, 140, 84, 10); z.fill(); z.fillStyle = '#8d1420'; z.fillRect(-70, -13, 140, 9); z.fillStyle = '#f1e0ba'; z.fillRect(-70, -44, 140, 4); z.fillRect(-64, -86, 128, 3.5);
       z.fillStyle = '#ffdf9d'; for (let i = 0; i < 6; i++) { z.beginPath(); z.roundRect(-64 + i * 21.6, -77, 18, 22, 3); z.fill(); if (i < 5) { z.beginPath(); z.roundRect(-64 + i * 21.6, -38, 18, 19, 3); z.fill(); } } z.fillStyle = '#22315c'; z.fillRect(45, -38, 17, 31); z.fillStyle = '#10162c'; for (const x of [-42, 32]) { z.beginPath(); z.arc(x, 0, 11.5, 0, 7); z.fill(); } z.fillStyle = '#d5dbe8'; for (const x of [-42, 32]) { z.beginPath(); z.arc(x, 0, 5, 0, 7); z.fill(); } z.restore();
       // gas lamps
       for (const x of [W * 0.085, W * 0.915]) {

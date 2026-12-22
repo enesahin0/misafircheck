@@ -1,7 +1,6 @@
 /** Look "Karnaval" (Rio): a sunny board with the wave pavement as its frame, jungle leaves and flowers growing around it, green hills at dusk. */
 import { BufferGeometry, SphereGeometry, Vector2 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { cityAt } from '../game/city';
 import { paint, merge } from '../gfx/trace';
 import type { Look } from './look';
 import { PICTURE, colored, cut, gradient, hibiscus, hideCity, leaf, matt, mix, painting, rounded, sheetOf, shellsOf, slots, solid, strokes, type C2 } from './fiesta';
@@ -54,7 +53,7 @@ vec3 sand=vec3(.83,.52,.215)*(.95+.10*fbm(vP.xy*1.3))*(1.+.05*sin(vP.y*1.4+sin(v
     light: { key: ['#fff0d6', 2.15], hemi: ['#fff4e6', '#9fd0b0', 1.25], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {
-      hideCity(back); const city = cityAt(q.index), lit = q.lit;
+      hideCity(back); 
       painting(back, q, -9, 0.6, (c, W, H, k, rng) => {
         const base = H * 0.375; c.fillStyle = gradient(c, 0, base, [[0, '#1c1149'], [0.32, '#4a1767'], [0.62, '#9a2471'], [0.84, '#d14a62'], [1, '#ee8a4e']]); c.fillRect(0, 0, W, H);
         strokes(c, rng, 90, -60, base * 0.2, W, base * 0.98, 120 * k, 9 * k, '#ff9d73', 0.09); strokes(c, rng, 60, -60, 0, W, base * 0.55, 140 * k, 12 * k, '#7a2a96', 0.16);
@@ -68,15 +67,6 @@ vec3 sand=vec3(.83,.52,.215)*(.95+.10*fbm(vP.xy*1.3))*(1.+.05*sin(vP.y*1.4+sin(v
         ridge(base - 16 * k, 66, 34, '#6d2f7c', '#8a3a74', 2.4); // far mountains in the evening haze
         // the bay
         c.fillStyle = gradient(c, base - 22 * k, base + 30 * k, [[0, '#f0955c'], [0.4, '#a9486e'], [1, '#43306e']]); c.fillRect(0, base - 20 * k, W, 60 * k); strokes(c, rng, 46, -20, base - 17 * k, W, base, 30 * k, 1.6 * k, '#ffd8a0', 0.5);
-        // statue hill and sugar loaf: green below, pale stone for the statue
-        c.save(); c.translate(mid, base + 5 * k); c.scale(k * 1.3, k * 1.3); const stone = mix('#cdb4c8', '#fff0cf', 0.35 + 0.65 * lit); const g = c.createLinearGradient(0, 0, 0, -104); g.addColorStop(0, '#17654a'); g.addColorStop(0.44, '#2c8a55'); g.addColorStop(0.655, '#6fb35c'); g.addColorStop(0.656, stone); g.addColorStop(1, stone); c.fillStyle = c.strokeStyle = g; city.landmark(c, '#fff');
-        c.globalAlpha = 0.5; c.fillStyle = '#12573f'; for (const [x, y, r] of [[-34, -10, 9], [-20, -22, 8], [-12, -40, 6], [18, -14, 11], [30, -8, 9], [8, -30, 8], [4, -52, 5], [92, -20, 7], [86, -36, 5], [-2, -12, 12]]) { c.beginPath(); c.arc(x, y, r * 0.55, 0, 7); c.arc(x + r * 0.6, y + 2, r * 0.45, 0, 7); c.fill(); } c.globalAlpha = 1;
-        // a robe with wide sleeves over the plain cross of the drawing
-        const cloth = c.createLinearGradient(-9, 0, 10, 0); cloth.addColorStop(0, mix(stone, '#ffffff', 0.35)); cloth.addColorStop(1, mix(stone, '#7a4a78', 0.45)); c.fillStyle = cloth; c.beginPath(); c.moveTo(-7.5, -62); c.lineTo(-4.2, -84); c.lineTo(-15, -84.5); c.lineTo(-15, -92.4); c.quadraticCurveTo(-6, -94.5, 0, -94.6); c.quadraticCurveTo(6, -94.5, 15, -92.4); c.lineTo(15, -84.5); c.lineTo(4.2, -84); c.lineTo(7.5, -62); c.closePath(); c.fill(); c.fillStyle = stone; c.fillRect(-19, -91.4, 4.4, 3.6); c.fillRect(14.6, -91.4, 4.4, 3.6); c.beginPath(); c.ellipse(0, -98.4, 3.3, 4.2, 0, 0, 7); c.fill(); c.fillStyle = mix(stone, '#7a4a78', 0.35); c.fillRect(-9.5, -64, 19, 5); c.strokeStyle = mix(stone, '#7a4a78', 0.5); c.lineWidth = 0.7; for (const x of [-2.6, 0.4, 3]) { c.beginPath(); c.moveTo(x * 0.6, -83); c.lineTo(x * 1.5, -64); c.stroke(); }
-        c.restore();
-        // painted houses climbing the slopes
-        const cols = ['#f2b13c', '#e85d6a', '#3aa6b5', '#f4e2c0', '#ef7f3a', '#7fb95a', '#c95a9a'];
-        for (let row = 0; row < 4; row++) for (let i = -9; i <= 9; i++) { const x = mid + (i * 24 + (row % 2) * 11 + (rng() - 0.5) * 6) * k, away = Math.abs(x - mid) / k; if (away < 88) continue; const up = Math.min(1, (away - 80) / 70), y = base + 14 * k - (3 - row) * 13 * k * up, w1 = (17 + rng() * 7) * k, h1 = (13 + rng() * 7) * k, col = cols[Math.floor(rng() * 7)]; c.fillStyle = mix(col, '#5a2a6a', 0.3 - row * 0.05); c.fillRect(x, y - h1, w1, h1 + 20 * k); c.fillStyle = mix(col, '#5a2a6a', 0.55); c.fillRect(x + w1 * 0.74, y - h1, w1 * 0.26, h1 + 20 * k); c.fillStyle = '#7a3245'; c.fillRect(x - k, y - h1 - 2 * k, w1 + 2 * k, 2.6 * k); for (const e of [0.18, 0.46]) { c.fillStyle = rng() < 0.3 + lit * 0.6 ? '#ffdf8f' : '#4b2a5c'; c.fillRect(x + w1 * e, y - h1 * 0.68, 3.2 * k, 4.4 * k); } }
         // palms on both sides
         const palm = (x: number, y: number, z: number, lean: number) => { c.strokeStyle = '#5a3148'; c.lineWidth = 4.4 * z; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + lean * 6 * z, y - 34 * z, x + lean * 18 * z, y - 62 * z); c.stroke(); for (const a of [-3.0, -2.45, -1.9, -1.25, -0.7, -0.15, 0.35, 2.8]) leaf(c, x + lean * 18 * z, y - 62 * z, a, 34 * z, 9 * z, '#2f8a57', '#17604a', 'palm'); };
         palm(W * 0.055, base + 10 * k, 1.12 * k, 1); palm(W * 0.955, base + 12 * k, 0.92 * k, -1);

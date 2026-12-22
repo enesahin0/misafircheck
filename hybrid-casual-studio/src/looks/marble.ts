@@ -1,8 +1,8 @@
 /** Look "Mermer Revak" (Rome): a two-storey travertine arcade under a tiled roof. Every tube is an arched niche. */
-import { CapsuleGeometry, Color, ConeGeometry, CylinderGeometry, Shape, SphereGeometry, TorusGeometry, BoxGeometry, type BufferGeometry } from 'three';
+import { CapsuleGeometry, Color, CylinderGeometry, Shape, SphereGeometry, TorusGeometry, BoxGeometry, type BufferGeometry } from 'three';
 import { PAINTS, TUBE_H, TUBE_W } from '../game/textures';
 import { merge, paint } from '../gfx/trace';
-import { Scenery, WINDOW, extrude, mound, question, shellSet, slotSkin, stuff, symbolSolid } from './diorama';
+import { Scenery, extrude, mound, question, shellSet, slotSkin, stuff, symbolSolid } from './diorama';
 import type { Look } from './look';
 import './marble.css';
 
@@ -46,17 +46,7 @@ bool k=row<.5||row>5.5||(per<1.&&row<5.)||(row>3.5&&row<4.5&&per<7.)||(per>5.5&&
       put(mound(170, B + 1, 34), '#a29a62', 0, 0, -40);
       const pine = (x: number, y: number, z: number, m: number) => { put(new CylinderGeometry(1.5 * m, 2.4 * m, 34 * m, 9).rotateZ(0.05 * Math.sin(x)), '#6d4636', x, y + 17 * m, z); for (const e of [-1, 1]) put(new CylinderGeometry(0.8 * m, 1.2 * m, 15 * m, 7).rotateZ(e * -0.75), '#6d4636', x + e * 5 * m, y + 31 * m, z); for (const [dx, dy, r] of [[-11, 0, 9], [0, 3, 13], [12, 0.5, 9.5], [4, -1.5, 10]]) put(new SphereGeometry(r * m, 22, 14).scale(1.12, 0.52, 0.9), dy > 2 ? '#5f8052' : '#527348', x + dx * m, y + (38 + dy) * m, z); };
       const cypress = (x: number, y: number, z: number, m: number) => put(new CapsuleGeometry(4.2 * m, 25 * m, 8, 16).scale(1, 1, 0.9), '#456247', x, y + 16 * m, z);
-      const house = (x: number, y: number, z: number, m: number) => { const w = (17 + rng() * 9) * m, h = (13 + rng() * 12) * m, col = ['#d9a878', '#cf8f6c', '#e0bd8e', '#c98a74'][Math.floor(rng() * 4)]; put(new BoxGeometry(w, h, w * 0.8), col, x, y + h / 2, z); put(new CylinderGeometry(w * 0.42, w * 0.78, 5 * m, 4).rotateY(Math.PI / 4).scale(1, 1, 0.8), '#b3603f', x, y + h + 2.4 * m, z); for (const e of [-0.24, 0.24]) put(new BoxGeometry(2.6 * m, 4.4 * m, 1), WINDOW, x + e * w, y + h * 0.55, z + w * 0.4); };
-      const basilica = (x: number, y: number, z: number, m: number) => { put(new BoxGeometry(46 * m, 17 * m, 20), '#d8bd9a', x, y + 8 * m, z); put(new CylinderGeometry(12 * m, 12 * m, 10 * m, 26), '#dfc6a4', x, y + 21 * m, z); put(new SphereGeometry(12.4 * m, 28, 16).scale(1, 1.12, 1), '#94a59b', x, y + 26 * m, z); put(new CylinderGeometry(2.2 * m, 2.6 * m, 7 * m, 10), '#e6cfae', x, y + 42 * m, z); put(new ConeGeometry(2.6 * m, 5 * m, 10), '#94a59b', x, y + 48 * m, z); };
-      basilica(-side * 0.74, B + 2, -110, 0.95);
-      for (let x = 92; x < half; x += 25 + rng() * 7) for (const e of [-1, 1]) if (rng() < 0.8) house(e * x, B - 9, -36, 0.85 + rng() * 0.25);
       for (let x = 78; x < half; x += 62 + rng() * 18) for (const e of [-1, 1]) { if (rng() < 0.75) pine(e * (x + rng() * 12), B - 9, -14, 0.95 + rng() * 0.35); cypress(e * (x + 30 + rng() * 8), B - 10, -12, 0.8 + rng() * 0.4); }
-      // the Colosseum: three curved storeys, the left half still wears its attic
-      const R = 76, sy = 0.36; const ring = (r: number, h: number, y: number, a0: number, a1: number, col: string) => put(new CylinderGeometry(r, r, h, 72, 1, true, a0, a1 - a0).scale(1, 1, sy), col, 0, B + y, 0);
-      put(new CylinderGeometry(R - 2, R - 2, 40, 64).scale(1, 1, sy), '#8d6a54', 0, B + 20, -4);
-      const L = -1.6, Rr = 1.62; [[0, 20, L, Rr], [20, 20, L, 1.42], [40, 18, L, 0.62]].forEach(([y, h, a, b], n) => {
-        ring(R, h, y + h / 2, a, b, ['#e2c49c', '#dcbc93', '#e2c49c'][n]); put(new TorusGeometry(R + 0.8, 1.5, 6, 72, b - a).rotateX(Math.PI / 2).rotateY(a - Math.PI / 2 + 0).scale(1, 1, sy), '#f0d9b6', 0, B + y + h, 0);
-        for (let q = a + 0.1; q < b - 0.06; q += 0.182) { const x = Math.sin(q) * (R + 0.6), z = Math.cos(q) * (R + 0.6) * sy, f = Math.max(0.35, Math.cos(q)); if (n < 2) { const s = arch(8.2 * f, 13); put(extrude(s, 0.8, 0), q > 1.2 || n === 1 && q > 1.1 ? '#6d4a3d' : WINDOW, x, B + y + 7.6, z + 0.6); } else put(new BoxGeometry(4 * f, 5, 1), '#7d5945', x, B + y + 9, z + 0.6); const x2 = Math.sin(q + 0.091) * (R + 1), z2 = Math.cos(q + 0.091) * (R + 1) * sy; put(new CylinderGeometry(1.1, 1.3, h - 1, 7), '#efd8b4', x2, B + y + h / 2, z2 + 0.8); } });
       const rows = S.foreground(B, ['#a39a5e', '#8d8a52', '#737645']); rows.forEach((row, r) => row.forEach(([x, h, z], n) => { if ((n + r) % 2) { cypress(x + 30, h - 6, z + 4, 0.75 + r * 0.12); cypress(x + 42, h - 9, z + 6, 0.55 + r * 0.12); } else if (r === 1) pine(x + 8, h - 5, z + 4, 0.8); else if (r < 2 || (n + (r >> 1)) % 3 === 0) { for (const [dx, k] of [[-14, 20], [-2, 25], [10, 13]]) { put(new CylinderGeometry(2.6, 3, k, 14), '#e8cfa8', x + dx, h + k / 2 - 5, z + 8); if (k > 15) put(new BoxGeometry(8, 2.6, 8), '#f2dcb8', x + dx, h + k - 4, z + 8); } put(new BoxGeometry(21, 3.6, 8), '#e2c69c', x - 8, h + 18.2, z + 8); } }));
       const puff = (x: number, y: number, m: number, col: string) => { for (const [dx, r] of [[-26, 6], [-13, 10], [3, 13], [18, 9], [30, 5]]) put(new SphereGeometry(r * m, 18, 12).scale(1.35, 0.62, 0.5), col, x + dx * m, y + r * 0.35 * m, -260); }; puff(-side * 1.05, 236, 1.05, '#b8707a'); puff(side * 1.2, 206, 1.1, '#cf8672');
       S.build(`float w=vn(vec2(v.x*asp*2.4,v.y*10.));y+=(w-.5)*.05;vec3 c=mix(vec3(.60,.225,.070),vec3(.25,.070,.095),smoothstep(.04,.34,y));c=mix(c,vec3(.070,.028,.095),smoothstep(.28,.72,y));c=mix(c,vec3(.022,.014,.060),smoothstep(.62,1.,y));vec2 d=(v-vec2(.5,hor+.10))*vec2(asp,1.);c+=vec3(.42,.17,.03)*exp(-length(d)*6.);return c;`,

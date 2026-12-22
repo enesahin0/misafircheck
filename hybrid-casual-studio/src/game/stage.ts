@@ -7,11 +7,14 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { FUSE_MOVES } from '../core/rules';
 import { Backdrop } from '../gfx/backdrop';
 import { Clock } from '../gfx/clock';
+import { CitySign, SIGN } from '../looks/sign';
 import { buildLook, lookIdOf } from '../looks';
 import type { Look } from '../looks/look';
 import { NOISE } from '../gfx/glsl';
 import { knobGeometry, brass, ropeMaterial } from '../gfx/props';
+import { t, type Key } from '../services/i18n';
 import { save } from '../services/save';
+import { cityAt } from './city';
 import { Board, type Area } from './board';
 import { Fireworks } from './fireworks';
 
@@ -32,6 +35,7 @@ export class Stage {
   private scene = new Scene(); private cam = new PerspectiveCamera(); private back = new Backdrop();
   private comp!: EffectComposer; private bloom!: UnrealBloomPass;
   private key = new DirectionalLight(); private rim = new DirectionalLight(); private hemi = new HemisphereLight();
+  readonly sign = new CitySign(); private signY = { y: 0, px: 0 };
   look: Look; private quad!: Mesh; private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
   private water!: ShaderMaterial; private rope: Mesh; private ropeU: ShaderMaterial; private beads: Mesh[] = [];
   private fuse = { on: false, value: 0, shown: 0 }; private ropeKey = '';
@@ -42,7 +46,7 @@ export class Stage {
     const canvas = document.createElement('canvas'); parent.append(canvas);
     const r = this.r = new WebGLRenderer({ canvas, powerPreference: 'high-performance', antialias: false, alpha: false }); r.toneMapping = NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
     this.water = this.groundOf(this.look);
-    const quad = this.quad = new Mesh(new PlaneGeometry(2, 2), this.water); quad.frustumCulled = false; quad.renderOrder = -100; this.scene.add(quad);
+    const quad = this.quad = new Mesh(new PlaneGeometry(2, 2), this.water); quad.frustumCulled = false; quad.renderOrder = -100; this.scene.add(quad, this.sign.mesh);
     this.key.castShadow = true; this.key.shadow.mapSize.set(1024, 1024); this.key.shadow.radius = 4; this.key.shadow.bias = -0.0008; this.key.shadow.normalBias = 1.2;
     const rim = this.rim; rim.position.set(300, 260, -400); this.scene.add(this.key, this.key.target, rim, this.hemi, this.flash, this.fuseLight);
     this.scene.environment = this.studio();
@@ -100,9 +104,16 @@ export class Stage {
   }
   /** Space for the tubes: below the skyline, above the booster bar. */
   area(): Area { const w = Math.min(this.vw - 14, 620), top = this.vh * HORIZON - this.vh * 0.035, bottom = this.vh - 104; return { x: (this.vw - w) / 2, y: top, w, h: bottom - top }; }
-  skySpot() { const top = 138 + this.safeTop, bottom = Math.max(top + 30, this.vh * HORIZON * 0.72); return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) }; }
+  skySpot() { const top = 138 + this.safeTop, bottom = Math.max(top + 24, this.vh * HORIZON * 0.58); return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) }; }
+  /** Writes the city's name on the sign again, for example in another language. */
+  nameSign(): void { const c = cityAt(this.city[0]); this.sign.set(c.id, t(`city_${c.id}` as Key)); }
+  /** The sign stands on the horizon of the home screen and right above the board during a level. */
+  private placeSign(dt: number): void {
+    const on = this.board.tubes.length > 0, q = this.signY, hud = this.safeTop + (on ? 106 : this.vh * 0.245), foot = on ? this.board.rope.y - 5 : this.vh * 0.418, room = Math.max(40, foot - hud), px = Math.min((this.vw * 0.82) / SIGN.inner, 380 / SIGN.inner, (room * 0.86) / (SIGN.foot - SIGN.top)), y = this.vh * HORIZON - foot;
+    const k = q.px ? 1 - Math.exp(-7 * dt) : 1; q.y += (y - q.y) * k; q.px += (px - q.px) * k; this.sign.place(0, q.y, q.px); this.sign.update(dt, this.now, this.back.u.lit.value, this.board.boom);
+  }
   setCity(index: number, lit: number): void {
-    this.city = [index, lit]; if (this.changes(index)) { this.swap(index); return; }
+    this.city = [index, lit]; if (this.changes(index)) { this.swap(index); return; } this.nameSign();
     const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.back.undress(); this.look.dress?.(this.back, { index, lit, vw: this.vw, vh: this.vh, camZ: this.camZ, eye: this.eye }); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
   shake(power: number): void { if (!save.settings.calm) this.shakeV = 1.6 + power * 0.9; }
   setFuse(moves: number): void { this.fuse.on = moves > 0; this.fuse.value = moves / FUSE_MOVES; if (moves === FUSE_MOVES) this.fuse.shown = Math.max(this.fuse.shown, 0.02); }
@@ -122,7 +133,7 @@ export class Stage {
     this.now += dt; const steps = dt > 0.05 ? 2 : 1; for (let i = 0; i < steps; i++) { this.time.step((dt * 1000) / steps); this.fx.update(dt / steps); }
     if (this.ambient !== 'off' && this.now > this.nextAmbient) { const f = this.ambient === 'finale', p = this.skySpot(); this.nextAmbient = this.now + (f ? 0.42 : 1.5) + Math.random() * (f ? 0.3 : 1.4); this.fx.burst(p.x, p.y, Math.floor(Math.random() * 9), f ? 0.55 : 0.6 + Math.random() * 0.3); }
     this.flash.intensity *= Math.exp(-4.2 * dt); this.board.boom.multiplyScalar(Math.exp(-4.2 * dt)); this.board.party = this.aura.a; this.water.uniforms.aura.value = this.aura.a; this.water.uniforms.t.value = this.now; (this.water.uniforms.boom.value as Color).copy(this.board.boom);
-    this.board.sync(dt); this.drawRope(dt);
+    this.board.sync(dt); this.drawRope(dt); this.placeSign(dt);
     this.shakeV *= Math.exp(-9 * dt); const s = this.shakeV; this.cam.position.x = Math.sin(this.now * 71) * s; this.cam.position.y = Math.sin(this.now * 83 + 1) * s; this.cam.updateMatrixWorld();
     this.back.render(this.r, this.cam, dt, this.now); this.comp.render(dt);
     this.adapt(raw);

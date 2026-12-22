@@ -2,7 +2,7 @@
 import { BoxGeometry, Shape, type BufferGeometry } from 'three';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
-import { BoardPaint, carved, cut, dropGeo, face, landmark, matt, mix, niche, polygon, reverse, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
+import { BoardPaint, carved, cut, dropGeo, face, matt, mix, niche, polygon, reverse, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
 import './lattice.css';
 
 export function latticeLook(): Look {
@@ -28,11 +28,7 @@ const camel = (c: Ctx, x: number, y: number, k: number, col: string, cloth: stri
   c.lineWidth = 3; c.beginPath(); c.moveTo(-8, -12); c.quadraticCurveTo(-13.5, -10, -13, -19.5); c.stroke(); c.beginPath(); c.ellipse(-15.2, -20.4, 3.9, 2, -0.16, 0, 7); c.fill(); c.lineWidth = 0.9; c.beginPath(); c.moveTo(9.4, -13.5); c.quadraticCurveTo(12, -11, 11, -8); c.stroke();
   c.fillStyle = cloth; c.beginPath(); c.moveTo(-1.8, -18.6); c.quadraticCurveTo(1.2, -25.4, 4.2, -18.2); c.lineTo(4.8, -11.4); c.lineTo(-2.6, -11.4); c.closePath(); c.fill(); c.restore(); };
 const land = (c: Ctx, s: Scenery) => {
-  const { W, H, k, base, lit, rng } = s;
-  for (let i = 0; i < 17; i++) { const x = (i / 16) * W + (rng() - 0.5) * 12 * k, d = Math.abs(x - W / 2) / k, w = (9 + rng() * 10) * k, h = (d < 74 ? 16 : 34 + rng() * 52) * k, t = rng(); const g = c.createLinearGradient(0, base - h, 0, base); g.addColorStop(0, '#5a3a78'); g.addColorStop(1, '#a8627c'); c.fillStyle = g; c.beginPath(); c.moveTo(x - w / 2, base + 8 * k); if (t < 0.35) { c.lineTo(x - w / 2, base - h); c.lineTo(x + w / 2, base - h - w * 0.8); } else if (t < 0.6) { c.lineTo(x - w * 0.42, base - h); c.quadraticCurveTo(x, base - h - w * 1.3, x + w * 0.42, base - h); } else { c.lineTo(x - w / 2, base - h); c.lineTo(x - w * 0.12, base - h); c.lineTo(x - w * 0.12, base - h - 7 * k); c.lineTo(x + w * 0.12, base - h - 7 * k); c.lineTo(x + w * 0.12, base - h); c.lineTo(x + w / 2, base - h); } c.lineTo(x + w / 2, base + 8 * k); c.fill();
-    c.fillStyle = '#ffd9a6'; for (let y = base - h + 7 * k; y < base - 8 * k; y += 8 * k) if (rng() < 0.12 + lit * 0.4) { c.globalAlpha = 0.75; c.fillRect(x - w * 0.28, y, w * 0.56, 1.7 * k); } c.globalAlpha = 1; }
-  landmark(c, s, W / 2 - 6 * k, base + 1 * k, 1.12 * k, '#38225a', 1.4 * k, (m) => { const g = m.createLinearGradient(-16, 0, 90, 0); g.addColorStop(0, '#f9ebe2'); g.addColorStop(0.16, '#e9c5b8'); g.addColorStop(0.17, '#b98298'); g.addColorStop(0.5, '#b98298'); g.addColorStop(0.66, '#fbf0e8'); g.addColorStop(1, '#dcb0ae'); m.fillStyle = g; m.fillRect(-170, -160, 340, 170);
-    m.strokeStyle = mix('#a7748c', '#ffdf9e', lit); m.lineWidth = 0.9; for (let y = -132; y < 0; y += 6.2) { m.beginPath(); m.moveTo(-17, y); m.lineTo(17, y); m.stroke(); } m.strokeStyle = '#8f5f80'; m.lineWidth = 0.8; for (const y of [-34, -50, -62, -78, -88, -112]) { m.beginPath(); m.moveTo(-18, y); m.lineTo(18, y); m.stroke(); } for (let i = 1; i < 6; i++) { m.beginPath(); m.moveTo(52, -i * 12); m.quadraticCurveTo(74, -i * 12 - 7, 92, -i * 9 + 6); m.stroke(); } m.lineWidth = 1.5; m.strokeStyle = ROSE; m.beginPath(); m.moveTo(60, 0); m.quadraticCurveTo(66, -40, 52, -74); m.stroke(); });
+  const { W, H, k, base } = s;
   // dunes: a lit side and a shaded side meet along one sharp crest
   const dune = (y: number, px: number, h: number, a: string, b: string, o: number) => { const p = W * px, pt = (x: number) => y - h * k * Math.exp(-(((x - p) / (W * 0.33)) ** 2)) + Math.sin(x / (46 * k) + o) * 2.6 * k; c.beginPath(); c.moveTo(-5, H); for (let x = -5; x <= W + 5; x += 5) c.lineTo(x, pt(x)); c.lineTo(W + 5, H); c.closePath(); const g = c.createLinearGradient(0, y - h * k, 0, y + 70 * k); g.addColorStop(0, a); g.addColorStop(1, mix(a, b, 0.7)); c.fillStyle = g; c.fill();
     c.beginPath(); c.moveTo(p, pt(p)); for (let x = p; x <= W + 5; x += 5) c.lineTo(x, pt(x)); c.lineTo(W + 5, H); c.lineTo(p - W * 0.2, H); c.bezierCurveTo(p + W * 0.12, y + 60 * k, p - W * 0.1, y + 22 * k, p, pt(p)); c.fillStyle = b; c.globalAlpha = 0.75; c.fill(); c.globalAlpha = 1; };

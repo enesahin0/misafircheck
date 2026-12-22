@@ -1,10 +1,9 @@
 /** New York as a pop-art comic: ink lines, printed dots, flat colours. The board is a page, every container a panel. */
 import { Color, Group, Mesh, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, SphereGeometry } from 'three';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS } from '../game/textures';
 import { merge, paint } from '../gfx/trace';
-import { dots, dropGeo, flatInk, flatShape, hang, hideCity, layer, lined, mark, plate, polygon, round, sheet, soak, solid, type Ctx } from './flat';
+import { dots, dropGeo, flatInk, flatShape, hang, hideCity, layer, mark, plate, polygon, round, sheet, soak, solid } from './flat';
 import type { Look } from './look';
 import './comic.css';
 
@@ -41,7 +40,7 @@ c=mix(c,vec4(f,1.),smoothstep(w,-w,d+.085));if(c.a<.01)discard;gl_FragColor=c;}`
     ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=boom*.02;gl_FragColor=vec4(c,1.);}',
     dress(back, q) {
       hideCity(back); const s = sheet(q, CUT), { c, W, H, k, R } = s, rng = makeRng(q.index * 91 + 7), base = q.vh * 0.378 * R;
-      // sky: flat blue, printed dots melt into violet and pink towards the roofs
+      // sky: flat blue, printed dots melt into violet and pink towards the horizon
       c.fillStyle = '#141b63'; c.fillRect(0, 0, W, H);
       c.save(); c.translate(W / 2, base - 40 * k); c.fillStyle = '#1b2478'; for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a) * 900 * k, Math.sin(a) * 900 * k); c.lineTo(Math.cos(a + 0.175) * 900 * k, Math.sin(a + 0.175) * 900 * k); c.fill(); } c.restore();
       dots(c, W, base + 20 * k, 9.5 * k, '#3d2f9e', (_, y) => (y / base - 0.42) * 1.9); dots(c, W, base + 20 * k, 9.5 * k, '#7a3aa8', (_, y) => (y / base - 0.68) * 2.6);
@@ -52,26 +51,14 @@ c=mix(c,vec4(f,1.),smoothstep(w,-w,d+.085));if(c.a<.01)discard;gl_FragColor=c;}`
       cloud(W * 0.87, base * 0.5, 1.05 * k); cloud(W * 0.04, base * 0.77, 0.9 * k);
       hang(back, s, CUT, -9, 0.6);
 
-      // roofs in front of the fireworks
-      const f = sheet(q, CUT), tower = (a: Ctx, x: number, y: number, z: number) => { a.fillStyle = '#b4533f'; a.fillRect(x - 9 * z, y - 30 * z, 18 * z, 17 * z); a.beginPath(); a.moveTo(x - 11 * z, y - 30 * z); a.lineTo(x, y - 41 * z); a.lineTo(x + 11 * z, y - 30 * z); a.fill(); a.lineWidth = 2 * z; a.strokeStyle = INK; for (const d of [-7, 0, 7]) { a.beginPath(); a.moveTo(x + d * z, y - 13 * z); a.lineTo(x + d * z, y); a.stroke(); } a.beginPath(); a.moveTo(x - 9 * z, y - 24 * z); a.lineTo(x + 9 * z, y - 24 * z); a.moveTo(x - 9 * z, y - 18 * z); a.lineTo(x + 9 * z, y - 18 * z); a.lineWidth = z; a.stroke(); };
-      const row = (lo: number, hi: number, cols: string[], win: boolean) => {
-        for (let x = -12 * k; x < W;) {
-          const w = (24 + rng() * 22) * k, mid = Math.abs(x + w / 2 - W / 2) < 74 * k, h = (lo + rng() * (hi - lo)) * k * (win && mid ? 0.4 : 1), y = base - h, col = cols[Math.floor(rng() * cols.length)], t = rng(), X = x;
-          layer(f, (a) => { if (win && t < 0.4 && !mid) tower(a, X + w * 0.45, y, 0.85 * k); a.fillStyle = col; a.fillRect(X, y, w, base - y + 60 * k); if (t > 0.72) a.fillRect(X + w * 0.25, y - 8 * k, w * 0.5, 9 * k); }, INK, 1.7 * k, (a) => {
-            a.fillStyle = 'rgba(14,14,60,.42)'; a.fillRect(X + w * 0.74, y, w, h + 60 * k); if (!win) return;
-            for (let yy = y + 7 * k; yy < base - 4 * k; yy += 11 * k) for (let xx = X + 5 * k; xx < X + w * 0.74 - 6 * k; xx += 8.5 * k) { a.fillStyle = rng() < 0.22 + q.lit * 0.4 ? '#ffd42a' : 'rgba(14,14,60,.5)'; a.fillRect(xx, yy, 4.6 * k, 6.4 * k); }
-          }, [X - 12 * k, y - 44 * k, w + 24 * k, H]); x += w;
-        }
-      };
-      row(44, 96, ['#4a3aa6', '#5a3fae', '#40389a'], false);
-      const city = cityAt(q.index), S = 1.18 * k;
-      layer(f, (a) => { a.translate(W / 2, base + 3 * k); a.scale(S, S); a.fillStyle = a.strokeStyle = q.lit > 0.95 ? '#ffd42a' : '#ffb32e'; lined(a, INK, 1.7, (z) => city.landmark(z, '#fff')); }, INK, 2.6 * k, (a) => { dots(a, W, base + 10 * k, 5.6 * k, '#f0592b', (x, y) => ((y - base) / (110 * k) + 1) * 0.55 + (((x - W / 2) / (24 * k)) % 2) * 0.1 - 0.08); a.fillStyle = 'rgba(17,18,43,.8)'; for (let y = base - 8 * k; y > base - 98 * k; y -= 9 * k) for (let x = W / 2 - 66 * k; x < W / 2 + 70 * k; x += 7 * k) a.fillRect(x, y, 2.4 * k, 4.4 * k); });
-      row(16, 54, ['#2a5fd0', '#3a4cc4', '#7b3fb8', '#c23b7c'], true);
+      // round bushes in front of the fireworks
+      const f = sheet(q, CUT);
+      layer(f, (a) => { a.fillStyle = '#4a3aa6'; a.beginPath(); for (let i = -1; i < 9; i++) a.arc((i * 58 + 20) * k, base + 4 * k, (32 + (i * 37 % 5) * 4) * k, Math.PI, 0); a.fill(); }, INK, 2 * k, (a) => { dots(a, W, base + 10 * k, 5.6 * k, '#6a4ccc', (_, y) => (y - base + 40 * k) / (60 * k)); });
       // the street, seen on the menu: kerb, road and a cab
       const z = f.c, y0 = base + 6 * k; z.fillStyle = INK; z.fillRect(0, y0, W, 3 * k); z.fillStyle = '#5a62b8'; z.fillRect(0, y0 + 3 * k, W, 15 * k); z.fillStyle = INK; z.fillRect(0, y0 + 18 * k, W, 3 * k); z.fillStyle = '#262a6e'; z.fillRect(0, y0 + 21 * k, W, H);
       dots(z, W, H, 9.5 * k, '#1c1f58', (_, y) => (y < y0 + 26 * k ? 0 : (y - y0 - 40 * k) / (150 * k))); z.fillStyle = '#ffd42a'; for (let i = 0; i < 7; i++) { z.save(); z.translate((i * 58 + 26) * k, y0 + 84 * k); z.transform(1, 0, -0.5, 1, 0, 0); z.fillRect(0, 0, 32 * k, 6 * k); z.restore(); }
       layer(f, (a) => {
-        a.translate(W * 0.3, y0 + 62 * k); a.scale(k * 1.12, k * 1.12); a.fillStyle = '#ffd21f'; a.beginPath(); a.moveTo(-58, 0); a.lineTo(-58, -17); a.quadraticCurveTo(-56, -23, -40, -24); a.lineTo(-27, -40); a.quadraticCurveTo(-24, -43, -18, -43); a.lineTo(14, -43); a.quadraticCurveTo(21, -43, 25, -38); a.lineTo(36, -24); a.quadraticCurveTo(57, -22, 59, -14); a.lineTo(59, 0); a.closePath(); a.fill(); a.fillStyle = '#fff'; a.fillRect(-12, -51, 20, 8);
+        a.translate(W * 0.5, y0 + 104 * k); a.scale(k * 1.12, k * 1.12); a.fillStyle = '#ffd21f'; a.beginPath(); a.moveTo(-58, 0); a.lineTo(-58, -17); a.quadraticCurveTo(-56, -23, -40, -24); a.lineTo(-27, -40); a.quadraticCurveTo(-24, -43, -18, -43); a.lineTo(14, -43); a.quadraticCurveTo(21, -43, 25, -38); a.lineTo(36, -24); a.quadraticCurveTo(57, -22, 59, -14); a.lineTo(59, 0); a.closePath(); a.fill(); a.fillStyle = '#fff'; a.fillRect(-12, -51, 20, 8);
         a.fillStyle = INK; for (const x of [-34, 34]) { a.beginPath(); a.arc(x, 0, 12, 0, 7); a.fill(); } a.fillStyle = '#e8ecff'; for (const x of [-34, 34]) { a.beginPath(); a.arc(x, 0, 5.5, 0, 7); a.fill(); }
         a.fillStyle = '#9fe0ff'; a.strokeStyle = INK; a.lineWidth = 2; for (const p of [[-30, -25, -20, -38, -4, -38, -4, -25], [1, -25, 1, -38, 15, -38, 25, -25]]) { a.beginPath(); for (let i = 0; i < 8; i += 2) a.lineTo(p[i], p[i + 1]); a.closePath(); a.fill(); a.stroke(); }
         a.fillStyle = INK; for (let i = 0; i < 15; i++) a.fillRect(-52 + i * 7, i % 2 ? -17 : -14, 3.5, 3); a.fillStyle = '#ff5a3c'; a.fillRect(-58, -14, 5, 6); a.fillStyle = '#fff'; a.fillRect(53, -14, 6, 6);

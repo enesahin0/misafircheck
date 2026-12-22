@@ -3,7 +3,7 @@ import { CylinderGeometry, LatheGeometry, Shape, SphereGeometry, Vector2, type B
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
-import { BoardPaint, carved, dropGeo, face, landmark, matt, mix, niche, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
+import { BoardPaint, carved, dropGeo, face, matt, mix, niche, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
 import './cini.css';
 
 export function ciniLook(): Look {
@@ -62,24 +62,13 @@ const sky = (c: Ctx, s: Scenery) => {
   cloud(c, W * 0.13, base * 0.44, 0.84 * k, 1, 0.75); cloud(c, W * 0.88, base * 0.56, 0.98 * k, -1, 0.75); cloud(c, W * 0.16, base * 0.76, 0.62 * k, -1, 0.5);
 };
 const land = (c: Ctx, s: Scenery) => {
-  const { W, H, k, base, lit, rng } = s, gold = '#ffcf7a';
-  // far shore: houses, small domes and slim towers as one glazed layer
-  const row = (y: number, lo: number, hi: number, col: string, line: string, win: number, gap: number) => { for (let x = -10 * k; x < W + 10;) { const w = (15 + rng() * 17) * k, mid = Math.abs(x + w / 2 - W / 2) < gap * k, h = (lo + rng() * (hi - lo)) * k * (mid ? 0.4 : 1), t = rng(); c.beginPath(); c.moveTo(x, y + 6 * k); c.lineTo(x, y - h);
-      if (t < 0.28) c.ellipse(x + w / 2, y - h, w * 0.46, w * 0.42, 0, Math.PI, 0); else if (t < 0.72) c.lineTo(x + w / 2, y - h - 8 * k); c.lineTo(x + w, y - h); c.lineTo(x + w, y + 6 * k); ink(c, col, line, 1.3 * k);
-      if (t > 0.9 && !mid) { c.beginPath(); c.rect(x + w * 0.35, y - h - 22 * k, 5 * k, 24 * k); ink(c, col, line, 1.1 * k); c.beginPath(); c.moveTo(x + w * 0.35 - 1.5 * k, y - h - 22 * k); c.lineTo(x + w * 0.35 + 2.5 * k, y - h - 34 * k); c.lineTo(x + w * 0.35 + 6.5 * k, y - h - 22 * k); ink(c, TURQ, line, 1.1 * k); }
-      for (let yy = y - h + 6 * k; yy < y - 6 * k; yy += 10 * k) for (let xx = x + 4 * k; xx < x + w - 5 * k; xx += 7.5 * k) if (rng() < win) { c.fillStyle = gold; c.beginPath(); c.arc(xx + 1.6 * k, yy, 1.6 * k, Math.PI, 0); c.rect(xx, yy, 3.2 * k, 3.6 * k); c.fill(); } x += w; } };
-  row(base - 6 * k, 22, 50, '#4a4b96', '#8c86c4', 0.1 + lit * 0.25, 66); 
-  // the big domes, white glaze with cobalt lines
-  const M = 1.13 * k; landmark(c, s, W / 2, base - 2 * k, M, DEEP, 1.7 * k, (m) => {
-    const g = m.createLinearGradient(0, -100, 0, 0); g.addColorStop(0, '#dfe9ee'); g.addColorStop(1, '#b8cbe0'); m.fillStyle = g; m.fillRect(-170, -150, 340, 160);
-    m.fillStyle = '#3f77b8'; m.beginPath(); m.ellipse(0, -36, 28, 26, 0, Math.PI, 0); m.fill(); for (const q of [-30, 30]) { m.beginPath(); m.ellipse(q, -26, 14, 13, 0, Math.PI, 0); m.fill(); } m.strokeStyle = '#a9cbe6'; m.lineWidth = 1.1; for (let i = -3; i <= 3; i++) { m.beginPath(); m.moveTo(i * 1, -61); m.quadraticCurveTo(i * 8.4, -52, i * 8.6, -36); m.stroke(); }
-    m.fillStyle = TURQ; for (const x of [-62, -48, 48, 62]) { m.fillRect(x - 5, -104, 10, 20); m.fillRect(x - 5, -63, 10, 5); } m.fillStyle = COBALT; m.fillRect(-60, -37, 120, 3); m.fillRect(-60, -27, 120, 2.2);
-    m.fillStyle = mix('#53619c', gold, 0.25 + 0.75 * lit); for (let i = -4; i <= 4; i++) { m.beginPath(); m.arc(i * 8.6, -13, 2.7, Math.PI, 0); m.rect(i * 8.6 - 2.7, -13, 5.4, 10); m.fill(); } for (let i = -3; i <= 3; i++) { m.beginPath(); m.arc(i * 6.6, -31, 1.5, 0, 7); m.fill(); }
-  });
+  const { W, H, k, base } = s;
+  // far shore: two low hills, only colour
+  for (const [y, a, l, o, col] of [[17, 7, 60, 0.6, '#5b4f97'], [7, 5, 44, 2.4, '#3f4590']] as [number, number, number, number, string][]) { c.fillStyle = col; c.beginPath(); c.moveTo(-9, H); for (let x = -9; x <= W + 9; x += 4) c.lineTo(x, base - (y + a * Math.sin(x / (l * k) + o) + a * 0.4 * Math.sin(x / (l * 0.43 * k) + o * 2)) * k); c.lineTo(W + 9, H); c.fill(); }
   for (const [x, h] of [[0.07, 40], [0.115, 30], [0.245, 34], [0.755, 34], [0.89, 42], [0.94, 30]]) cypress(c, W * x, base + 5 * k, h * k, '#1f6f63', DEEP, '#7cc2ae');
   // the strait: one flat matt band with painted wave scales, no reflections
   const y = base + 2 * k; c.fillStyle = '#1f7f9c'; c.fillRect(0, y, W, H - y); c.strokeStyle = '#58adbd'; c.lineWidth = 1.2 * k; for (let r = 0; r < 5; r++) for (let x = -12 * k + (r % 2) * 9 * k; x < W + 20; x += 18 * k) { c.globalAlpha = 0.55; c.beginPath(); c.arc(x, y + (11 + r * 8) * k, 7.5 * k, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); } c.globalAlpha = 1; c.fillStyle = WHITE; c.fillRect(0, y - 1.2 * k, W, 2 * k);
-  at(c, W * 0.2, y + 46 * k, 0.95 * k, 0, () => { c.beginPath(); c.moveTo(-26, -5); c.quadraticCurveTo(0, 2, 27, -7); c.quadraticCurveTo(20, 5, 6, 5); c.lineTo(-10, 5); c.quadraticCurveTo(-20, 4, -26, -5); ink(c, CORAL, DEEP, 1.3); c.beginPath(); c.moveTo(-3, -4); c.lineTo(-3, -34); c.quadraticCurveTo(20, -20, 17, -7); c.closePath(); ink(c, WHITE, DEEP, 1.3); });
+  at(c, W * 0.075, y + 50 * k, 0.6 * k, 0, () => { c.beginPath(); c.moveTo(-26, -5); c.quadraticCurveTo(0, 2, 27, -7); c.quadraticCurveTo(20, 5, 6, 5); c.lineTo(-10, 5); c.quadraticCurveTo(-20, 4, -26, -5); ink(c, CORAL, DEEP, 1.3); c.beginPath(); c.moveTo(-3, -4); c.lineTo(-3, -34); c.quadraticCurveTo(20, -20, 17, -7); c.closePath(); ink(c, WHITE, DEEP, 1.3); });
   gull(c, W * 0.235, base * 0.6, 0.78 * k, -0.15); gull(c, W * 0.49, base * 0.5, 0.6 * k, 0.1); gull(c, W * 0.79, base * 0.72, 0.62 * k, 0.12);
 };
 

@@ -1,5 +1,5 @@
 /** Look "Kadife Kutu": the board is an open lacquer box lined with emerald velvet; shells lie in it like bonbons. */
-import { BufferGeometry, Color, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path, PlaneGeometry, Points, ShaderMaterial, Shape, ShapeGeometry, TubeGeometry, CatmullRomCurve3, Vector2, Vector3, AdditiveBlending } from 'three';
+import { BufferGeometry, Color, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, Path, PlaneGeometry, ShaderMaterial, Shape, ShapeGeometry, TubeGeometry, CatmullRomCurve3, Vector2, Vector3 } from 'three';
 import { TUBE_H, TUBE_W } from '../game/textures';
 import { dropGeometry, dropMaterial, shells } from '../gfx/props';
 import type { Look } from './look';
@@ -43,7 +43,6 @@ const gold = new MeshStandardMaterial({ color: '#ecc463', metalness: 0.6, roughn
 const lacquer = new MeshStandardMaterial({ color: '#07130f', roughness: 0.34, envMapIntensity: 0.35 });
 const lining = velvet('#0c4134', 'quilt');
 const rollRest = new Color('#14604c'), pipeRest = new Color('#8a6a30');
-const lampMat = new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { px: { value: 3 } }, vertexShader: 'uniform float px;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=px;}', fragmentShader: 'void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.72,.36)*1.1*smoothstep(1.,.2,d),1.);}' });
 
 /** little turned finial that holds the fuse */
 const POST = [[0.001, 0], [0.15, 0], [0.15, 0.06], [0.09, 0.1], [0.055, 0.2], [0.05, 0.42], [0.09, 0.47], [0.05, 0.5], [0.13, 0.6], [0.15, 0.69], [0.12, 0.78], [0.05, 0.85], [0.001, 0.87]].map(([x, y]) => new Vector2(x, y));
@@ -59,8 +58,7 @@ c*=mix(.42,1.,smoothstep(wl-.01,wl+.15,v.y));c*=1.-.55*smoothstep(.34,.5,abs(v.x
   dress(back) {
     const { u } = back, tint = u.c.value.clone();
     u.a.value.set('#02040c'); u.b.value.set('#061022'); u.c.value.set('#0c2030').lerp(tint, 0.3);
-    back.near.visible = back.lamps.visible = false; lampMat.uniforms.px.value = Math.max(2, back.target.height / 420);
-    const dots = new Points(back.lamps.geometry, lampMat); dots.frustumCulled = false; back.extra.add(dots);
+    back.near.visible = back.far.visible = back.lamps.visible = false; if (back.mark) back.mark.visible = false;
   },
   tube(wet) {
     const group = new Group(), rollM = velvet('#fff', 'roll'), pipeM = gold.clone(), fillM = velvet('#0a3029', 'groove');

@@ -1,7 +1,6 @@
 /** Look "Papel Picado" (Mexico City): a cobalt courtyard wall with stepped shoulders, arched niches with stitched borders, paper bunting and marigolds. */
 import { BufferGeometry, CanvasTexture, CylinderGeometry, PlaneGeometry, SRGBColorSpace, Shape } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { cityAt } from '../game/city';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
 import { PICTURE, band, colored, cut, gradient, hideCity, leaf, marigold, matt, mix, painting, sheetOf, shellsOf, sideRoom, slots, solid, strokes, type C2 } from './fiesta';
@@ -55,7 +54,7 @@ export function papelLook(): Look {
     light: { key: ['#fff0da', 2.2], hemi: ['#fff2ea', '#c99adf', 1.2], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {
-      hideCity(back); const city = cityAt(q.index), lit = q.lit;
+      hideCity(back); 
       painting(back, q, -9, 0.6, (c, W, H, k, rng) => {
         const base = H * 0.372; c.fillStyle = gradient(c, 0, base, [[0, '#1a1147'], [0.36, '#3c1c68'], [0.62, '#7a2a6c'], [0.82, '#cf5247'], [1, '#f59a3c']]); c.fillRect(0, 0, W, H);
         // rows of chalk strokes, brighter towards the sun
@@ -63,18 +62,11 @@ export function papelLook(): Look {
         c.fillStyle = '#ffe3ae'; for (let i = 0; i < 30; i++) { const x = rng() * W, y = rng() * base * 0.5, r = (0.7 + rng() * 1.1) * k; c.globalAlpha = 0.4 + rng() * 0.5; c.beginPath(); for (let j = 0; j < 8; j++) { const a = (j / 8) * 6.2832, d = j % 2 ? r * 0.5 : r * 1.7; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } c.fill(); } c.globalAlpha = 1;
       }, false);
       painting(back, q, 6, 0.4, (c, W, H, k, rng) => {
-        const base = H * 0.372, mid = W / 2;
+        const base = H * 0.372;
         // the snow-topped volcano
         const vx = W * 0.2, vy = base - 88 * k; c.fillStyle = gradient(c, vy, base, [[0, '#6a3a7c'], [1, '#a34a68']]); c.beginPath(); c.moveTo(vx - 150 * k, base + 9); c.quadraticCurveTo(vx - 50 * k, base - 20 * k, vx - 13 * k, vy); c.lineTo(vx + 13 * k, vy); c.quadraticCurveTo(vx + 50 * k, base - 20 * k, vx + 160 * k, base + 9); c.fill();
         c.fillStyle = '#f4d6d2'; c.beginPath(); c.moveTo(vx - 13 * k, vy); c.lineTo(vx + 13 * k, vy); c.lineTo(vx + 27 * k, vy + 25 * k); c.lineTo(vx + 17 * k, vy + 20 * k); c.lineTo(vx + 10 * k, vy + 31 * k); c.lineTo(vx, vy + 18 * k); c.lineTo(vx - 9 * k, vy + 29 * k); c.lineTo(vx - 16 * k, vy + 19 * k); c.lineTo(vx - 27 * k, vy + 25 * k); c.closePath(); c.fill();
         c.fillStyle = '#8a3f63'; c.beginPath(); c.moveTo(-9, base + 9); for (let x = -9; x <= W + 9; x += 5) c.lineTo(x, base - (17 + 8 * Math.sin((x / k) / 41 + 2) + 4 * Math.sin((x / k) / 15)) * k); c.lineTo(W + 9, base + 9); c.fill();
-        // step pyramid and column
-        c.save(); c.translate(mid, base + 3 * k); c.scale(k * 1.16, k * 1.16); const stone = mix('#b8604a', '#f0a04e', 0.35 + 0.65 * lit); c.fillStyle = gradient(c, -90, 0, [[0, mix(stone, '#ffe0a0', 0.35)], [1, mix(stone, '#8a2f4c', 0.35)]]); city.landmark(c, '#ffe7a0');
-        for (let i = 0; i < 5; i++) { c.fillStyle = 'rgba(90,24,60,.42)'; c.fillRect(-66 + i * 11, -(i + 1) * 13 + 9.6, 132 - i * 22, 3.4); c.fillStyle = 'rgba(255,226,160,.4)'; c.fillRect(-66 + i * 11, -(i + 1) * 13, 132 - i * 22, 1.6); if (i < 4) for (let x = -58 + i * 11; x < 60 - i * 11; x += 11) if (Math.abs(x + 2) > 15) { c.fillStyle = 'rgba(120,36,66,.45)'; c.fillRect(x, -(i + 1) * 13 + 3.4, 4.4, 4.4); } }
-        c.fillStyle = mix(stone, '#7a2a50', 0.35); c.fillRect(-15, -65, 4, 65); c.fillRect(11, -65, 4, 65); c.fillStyle = mix('#c98a4a', '#ffd25e', 0.3 + 0.7 * lit); c.beginPath(); c.moveTo(100, -90); c.lineTo(104, -104); c.lineTo(114, -108); c.lineTo(106, -98); c.lineTo(103, -90); c.moveTo(100, -90); c.lineTo(96, -104); c.lineTo(86, -108); c.lineTo(94, -98); c.lineTo(97, -90); c.fill(); c.beginPath(); c.arc(100, -107, 3, 0, 7); c.fill(); c.restore();
-        // painted houses with flat roofs
-        const cols = ['#e2447a', '#2f9f98', '#f0a02c', '#3f66c4', '#e8653a', '#8a55b8'];
-        for (let i = -9; i <= 9; i++) { const x = mid + (i * 27 + rng() * 8) * k, away = Math.abs(x + 11 * k - mid) / k; if (away < 92) continue; const w1 = 25 * k, h1 = (17 + rng() * 17) * k, col = mix(cols[Math.floor(rng() * 6)], '#4a1a5a', 0.28); c.fillStyle = col; c.fillRect(x, base - h1, w1, h1 + 20 * k); c.fillStyle = mix(col, '#ffe9c0', 0.55); c.fillRect(x - 1 * k, base - h1 - 2.6 * k, w1 + 2 * k, 3 * k); for (const e of [0.16, 0.6]) { c.fillStyle = rng() < 0.35 + lit * 0.6 ? '#ffe08a' : '#3f1c56'; c.beginPath(); c.arc(x + w1 * (e + 0.12), base - h1 * 0.55, 3 * k, Math.PI, 0); c.rect(x + w1 * (e + 0.12) - 3 * k, base - h1 * 0.55, 6 * k, 6 * k); c.fill(); } }
         // cactus and agave
         const cactus = (x: number, y: number, z: number) => { c.strokeStyle = '#1f6d56'; c.lineWidth = 9 * z; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 46 * z); c.stroke(); c.lineWidth = 6.4 * z; c.beginPath(); c.moveTo(x, y - 18 * z); c.quadraticCurveTo(x - 16 * z, y - 17 * z, x - 15 * z, y - 34 * z); c.moveTo(x, y - 12 * z); c.quadraticCurveTo(x + 15 * z, y - 11 * z, x + 15 * z, y - 28 * z); c.stroke(); c.fillStyle = '#ff5c98'; c.beginPath(); c.arc(x, y - 51 * z, 3.4 * z, 0, 7); c.arc(x - 15 * z, y - 38 * z, 2.7 * z, 0, 7); c.fill(); };
         cactus(W * 0.045, base + 6 * k, 1.05 * k); cactus(W * 0.955, base + 8 * k, 0.85 * k);

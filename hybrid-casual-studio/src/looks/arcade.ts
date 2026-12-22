@@ -1,7 +1,6 @@
 /** Look "Tokyo": pixel art. A white candy cabinet with a matt screen, voxel shells, and a chunky pixel city that even the fireworks obey. */
 import { BoxGeometry, BufferGeometry, Color, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, Shape, Vector2 } from 'three';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS, TUBE_H, TUBE_W } from '../game/textures';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
@@ -58,7 +57,7 @@ export function arcadeLook(): Look {
 
   const city = (back: Parameters<NonNullable<Look['dress']>>[0], q: Parameters<NonNullable<Look['dress']>>[1]): void => {
     hideCity(back);
-    const { vw, vh, lit } = q, P = Math.max(2, vh / 281), W = Math.round(vw / P), H = Math.round(vh / P), k = Math.min(vw, vh * 0.62) / 390 / P, base = Math.round(H * 0.352), rng = makeRng(q.index * 977 + 5), I = Math.round;
+    const { vw, vh } = q, P = Math.max(2, vh / 281), W = Math.round(vw / P), H = Math.round(vh / P), k = Math.min(vw, vh * 0.62) / 390 / P, base = Math.round(H * 0.352), rng = makeRng(q.index * 977 + 5), I = Math.round;
     grid.cell.value.set(W, H);
     const s = canvas(W, H), px = (c: Ctx, x: number, y: number, w: number, h: number, col: string) => { c.fillStyle = col; c.fillRect(I(x), I(y), Math.max(1, I(w)), Math.max(1, I(h))); };
     // sky: seven flat colours, dithered where they meet
@@ -76,13 +75,8 @@ export function arcadeLook(): Look {
 
     // city in front of the bursts
     const c = canvas(W, H);
-    const row = (lo: number, hi: number, body: string[], win: string[], dens: number, dip: boolean) => { for (let x = -3; x < W;) { const w = 9 + Math.floor(rng() * 4) * 2, mid = Math.abs(x + w / 2 - W / 2) < 23 * k * 3 / 3 * 1.1, h = I((lo + rng() * (hi - lo)) * k * (dip && mid ? 0.5 : 1)), b = body[Math.floor(rng() * body.length)]; px(c, x, base - h, w, h + 8, b); px(c, x, base - h, 1, h, '#5a4aa0'); if (rng() < 0.35) px(c, x + 3, base - h - 3, 3, 3, b); if (rng() < 0.25) px(c, x + w - 4, base - h - 6, 1, 6, b); if (dens) for (let yy = base - h + 3; yy < base - 2; yy += 4) for (let xx = x + 2; xx < x + w - 2; xx += 3) if (rng() < dens) px(c, xx, yy, 2, 2, win[Math.floor(rng() * win.length)]); x += w; } };
-    row(26, 58, ['#2b2168', '#33267a'], ['#8a5fae'], 0.14, true); row(12, 36, ['#1c1650', '#211a5c', '#181244'], ['#ffd36b', '#ffb454', '#ff8fa0'], 0.2 + lit * 0.35, true);
-    // tower: the game's own landmark, squeezed through the pixel grid
-    const t = canvas(W, H); t.save(); t.translate(I(W / 2) + 0.5, base + 1); t.scale(k * 1.28, k * 1.28); if (cityAt(q.index).id === 'tokyo') { t.beginPath(); t.rect(-40, -140, 80, 142); t.clip(); } t.fillStyle = t.strokeStyle = '#fff'; cityAt(q.index).landmark(t, '#ffdf8a'); t.restore();
-    const ti = t.getImageData(0, 0, W, H), top = base - I(154 * k), red = [255, 92, 74], dark = [190, 48, 66], white = [255, 236, 222];
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = (y * W + x) * 4; if (ti.data[o + 3] < 105) { ti.data[o + 3] = 0; continue; } const band = Math.floor((y - top) / Math.max(4, 11 * k * 1.4)) % 2, col = band ? white : x > W / 2 ? dark : red; const hole = y > top + 60 * k && (x + y) % 4 === 0 && (x - y + 400) % 4 === 0; for (let j = 0; j < 3; j++) ti.data[o + j] = hole ? dark[j] : band && x > W / 2 ? col[j] * 0.82 : col[j]; ti.data[o + 3] = 255; }
-    t.putImageData(ti, 0, 0); c.drawImage(t.canvas, 0, 0); px(c, W / 2, top - 2, 1, 3, '#fff3b0');
+    // stepped hills, far and near
+    for (const [lo, amp, len, col, o] of [[15, 6, 21, '#33267a', 1], [8, 4, 14, '#211a5c', 3]] as [number, number, number, string, number][]) for (let x = 0; x < W; x += 3) { const h = 2 * I((lo + amp * Math.sin(x / len + o) + amp * 0.5 * Math.sin(x / len * 2.7 + o)) / 2); px(c, x, base - h, 3, h, col); }
     // garden wall, blossom trees and lanterns at the foot of the picture
     px(c, 0, base, W, H - base, '#17123f'); px(c, 0, base, W, 1, '#3d2f86'); for (let y = base + 5; y < H; y += 6) for (let x = (y % 12 ? 0 : 6) - 2; x < W; x += 12) px(c, x, y, 10, 1, '#1d1750');
     const tree = (x: number, m: number) => { px(c, x - 1, base - 11 * m, 2, 12 * m, '#5a2f4e'); for (const [dx, dy, w, h, q2] of [[-9, -20, 18, 8, 0], [-6, -24, 13, 5, 1], [-11, -16, 9, 5, 1], [3, -15, 9, 5, 0]]) px(c, x + dx * m, base + dy * m, w * m, h * m, q2 ? '#ff9ccb' : '#f27db5'); for (let i = 0; i < 9; i++) px(c, x + (rng() * 18 - 9) * m, base - (13 + rng() * 10) * m, 1, 1, '#ffd3e8'); };

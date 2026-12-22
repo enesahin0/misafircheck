@@ -2,7 +2,6 @@
 import { BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial, NearestFilter, Shape, SphereGeometry, TorusGeometry, Vector2, type CanvasTexture } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS, TUBE_H, TUBE_W, symbolPath } from '../game/textures';
 import { NOISE } from '../gfx/glsl';
 import { Trace, merge, paint, ringSolid } from '../gfx/trace';
@@ -52,7 +51,7 @@ export function knitLook(): Look {
   const grid = { cell: { value: new Vector2(95, 240) } };
   const night: NonNullable<Look['dress']> = (back, q) => {
     hideCity(back);
-    const { vw, vh, lit } = q, cw = Math.max(3.4, vw / 98), ch = cw * 0.84, W = Math.round(vw), H = Math.round(vh), k = Math.min(vw, vh * 0.62) / 390, base = H * 0.33, rng = makeRng(q.index * 977 + 5); grid.cell.value.set(vw / cw, vh / ch);
+    const { vw, vh } = q, cw = Math.max(3.4, vw / 98), ch = cw * 0.84, W = Math.round(vw), H = Math.round(vh), k = Math.min(vw, vh * 0.62) / 390, base = H * 0.33, rng = makeRng(q.index * 977 + 5); grid.cell.value.set(vw / cw, vh / ch);
     const s = canvas(W, H), g = s.createLinearGradient(0, 0, 0, base); g.addColorStop(0, '#0a1a3a'); g.addColorStop(0.5, '#123257'); g.addColorStop(0.82, '#2a5a7c'); g.addColorStop(1, '#5f93a6'); s.fillStyle = g; s.fillRect(0, 0, W, H);
     // aurora: two calm ribbons, only near the top
     for (const [y0, amp, len, tall, col, al, o] of [[0.36, 0.05, 150, 0.32, '43,190,150', 0.4, 0.4], [0.5, 0.045, 118, 0.22, '70,205,190', 0.26, 2.4]] as const) for (let x = 0; x < W; x += 2) { const y = base * (y0 + amp * Math.sin(x / (len * k) + o) + amp * 0.5 * Math.sin(x / (len * 0.4 * k) + o * 2)), h = base * tall, e = 0.65 + 0.35 * Math.sin(x / (47 * k) + o), a = s.createLinearGradient(0, y - h, 0, y + h * 0.16); a.addColorStop(0, `rgba(${col},0)`); a.addColorStop(0.82, `rgba(${col},${al * e})`); a.addColorStop(1, `rgba(${col},0)`); s.fillStyle = a; s.fillRect(x, y - h, 2, h * 1.16); }
@@ -61,17 +60,10 @@ export function knitLook(): Look {
     ridge(base - 46 * k, 26, 74, '#3f6d8f', s, 0.5, true); ridge(base - 34 * k, 22, 58, '#6f9cb4', s, 1.9, true);
     sheet(back, s, -9, 0.5);
 
-    const c = canvas(W, H), HILL = '#a9c8d8', px = (x: number, y: number, w: number, h: number, col: string) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+    const c = canvas(W, H), HILL = '#a9c8d8';
     ridge(base - 17 * k, 7, 62, HILL, c, 2.2);
     const tree = (x: number, y: number, m: number) => { c.fillStyle = '#1f5a55'; for (let j = 0; j < 3; j++) { c.beginPath(); c.moveTo(x, y - (34 - j * 8) * m); c.lineTo(x + (6 + j * 3.5) * m, y - (18 - j * 9) * m); c.lineTo(x - (6 + j * 3.5) * m, y - (18 - j * 9) * m); c.fill(); } c.fillStyle = '#e4f0f5'; c.beginPath(); c.moveTo(x, y - 36 * m); c.lineTo(x + 5 * m, y - 24 * m); c.lineTo(x - 5 * m, y - 24 * m); c.fill(); };
-    const HOUSE = ['#c8443f', '#d99a2b', '#2f7f86', '#e9e2d2', '#7a4f8c', '#3f69a8'];
-    let n = Math.floor(rng() * 6);
-    const house = (x: number, y: number, m: number) => { const w = 25 * m, h = 21 * m, col = HOUSE[n++ % 6]; px(x, y - h, w, h + 14 * k, col); c.fillStyle = '#eef6f9'; c.beginPath(); c.moveTo(x - 3 * m, y - h + 1); c.lineTo(x + w / 2, y - h - 15 * m); c.lineTo(x + w + 3 * m, y - h + 1); c.fill(); for (const e of [5, 15]) px(x + e * m, y - h + 6 * m, 5.5 * m, 7 * m, rng() < 0.35 + lit * 0.65 ? '#ffd672' : '#24405f'); };
-    for (const [a, y] of [[0.0, 10], [0.105, 15], [0.21, 11], [0.31, 15], [0.63, 15], [0.735, 10], [0.845, 14], [0.95, 9]]) house(W * a - 4 * k, base - y * k + 6 * k, 1.12 * k);
     for (const [a, m] of [[0.085, 0.8], [0.29, 0.9], [0.4, 0.7], [0.6, 0.72], [0.715, 0.9], [0.93, 0.85]]) tree(W * a, base - 2 * k, m * k);
-    // the church, in pale wool with lit windows
-    c.save(); c.translate(W / 2, base + 3 * k); c.scale(k * 1.2, k * Math.min(1.2, (base - 88) / (118 * k))); c.fillStyle = c.strokeStyle = '#e9e1cf'; const L = canvas(W, H); L.setTransform(c.getTransform()); L.fillStyle = L.strokeStyle = '#fff'; cityAt(q.index).landmark(L, '#fff'); cityAt(q.index).landmark(c, lit > 0.3 ? '#ffc95c' : '#46597c'); c.restore();
-    L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-in'; const sh = L.createLinearGradient(W / 2 - 60 * k, 0, W / 2 + 60 * k, 0); sh.addColorStop(0, 'rgba(60,70,110,0)'); sh.addColorStop(0.52, 'rgba(60,70,110,.04)'); sh.addColorStop(0.53, 'rgba(60,70,110,.42)'); sh.addColorStop(1, 'rgba(60,70,110,.5)'); L.fillStyle = sh; L.fillRect(0, 0, W, H); c.drawImage(L.canvas, 0, 0);
     // snow below the town: a wide Nordic scarf pattern, seen behind the menus
     const sn = c.createLinearGradient(0, base, 0, H); sn.addColorStop(0, '#a9c8d8'); sn.addColorStop(0.06, '#6d97b3'); sn.addColorStop(0.5, '#3f6787'); sn.addColorStop(1, '#294868'); c.fillStyle = sn; c.fillRect(0, base + 2 * k, W, H);
     const cols = Math.ceil(vw / cw), motif = (row0: number, rows: string[], col: string) => { c.fillStyle = col; rows.forEach((r, j) => { for (let i = 0; i < cols; i++) if (r[i % r.length] === '#') c.fillRect(i * cw, H - (row0 - j + 1) * ch, cw + 0.4, ch + 0.4); }); };

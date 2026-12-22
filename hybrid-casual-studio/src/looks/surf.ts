@@ -1,7 +1,6 @@
 /** Look "Sahil Kulübesi" (Sydney): a wall of sun-bleached boards on the beach, surfboards as containers, sails and a bridge at sunset. */
 import { BufferGeometry, Mesh, Shape, TorusGeometry, CatmullRomCurve3, TubeGeometry, Vector3 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { cityAt } from '../game/city';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
 import { PICTURE, band, cut, gradient, hideCity, matt, mix, painting, sheetOf, sideRoom, shellsOf, slots, solid, strokes, type C2 } from './fiesta';
@@ -36,7 +35,7 @@ export function surfLook(): Look {
     light: { key: ['#fff2dc', 2.25], hemi: ['#f3fbff', '#d8b48e', 1.2], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {
-      hideCity(back); const city = cityAt(q.index), lit = q.lit;
+      hideCity(back); 
       painting(back, q, -9, 0.6, (c, W, H, k, rng) => {
         const base = H * 0.372; c.fillStyle = gradient(c, 0, base, [[0, '#0b3350'], [0.34, '#155a6c'], [0.6, '#4d7d7e'], [0.8, '#d1856c'], [1, '#f3a071']]); c.fillRect(0, 0, W, H);
         // wide flat bands of colour, like a screen-printed poster
@@ -51,13 +50,8 @@ export function surfLook(): Look {
         const base = H * 0.372, mid = W / 2, sea = base - 13 * k;
         const hill = (y: number, amp: number, len: number, col: string, o: number) => { c.fillStyle = col; c.beginPath(); c.moveTo(-9, base + 9 * k); for (let x = -9; x <= W + 9; x += 4) { const u = (x - mid) / k / len; c.lineTo(x, y - amp * k * (0.5 + 0.5 * Math.sin(u + o)) * (0.7 + 0.3 * Math.sin(u * 2.7 + o))); } c.lineTo(W + 9, base + 9 * k); c.fill(); };
         hill(sea, 24, 40, '#7a6f82', 0.5);
-        for (let i = -11; i <= 11; i++) { const x = mid + (i * 19 + rng() * 9) * k, away = Math.abs(x - mid) / k, h1 = (12 + rng() * 34) * k, w1 = (11 + rng() * 6) * k; if (away < 74 || (x > mid && away < 175)) continue; c.fillStyle = mix('#56647d', '#7a6f82', rng() * 0.6); c.fillRect(x, sea - h1, w1, h1 + 4 * k); for (let yy = 0; yy * 7 * k < h1 - 8 * k; yy++) for (const e of [0.22, 0.6]) if (rng() < 0.2 + lit * 0.5) { c.fillStyle = '#ffd898'; c.fillRect(x + w1 * e, sea - h1 + (4 + yy * 7) * k, 2.4 * k, 3 * k); } }
         // flat bay in three matt stripes
         c.fillStyle = '#2f7f88'; c.fillRect(0, sea, W, H); c.fillStyle = '#276e7b'; c.fillRect(0, sea + 9 * k, W, H); c.fillStyle = '#1f5e6e'; c.fillRect(0, sea + 21 * k, W, H); strokes(c, rng, 30, 0, sea + 3 * k, W, sea + 34 * k, 26 * k, 1.7 * k, '#a8d4c8', 0.5);
-        // sails and bridge
-        c.save(); c.translate(mid - 12 * k, sea + 6 * k); c.scale(k * 1.32, k * 1.32); const shade = mix('#c9b4b4', '#fff3da', 0.3 + 0.7 * lit); c.fillStyle = gradient(c, -66, 0, [[0, shade], [0.72, mix(shade, '#c98f7c', 0.32)], [0.83, '#b5806c'], [1, '#8f5d58']]); c.strokeStyle = '#4b5a70'; city.landmark(c, '#fff');
-        c.strokeStyle = 'rgba(140,90,95,.55)'; c.lineWidth = 0.9; for (const [x, w1, h1] of [[-48, 24, 36], [-32, 34, 54], [-10, 38, 66], [18, 22, 38]]) for (const t of [0.35, 0.65]) { c.beginPath(); c.moveTo(x + w1 * t, -11); c.quadraticCurveTo(x + w1 * (0.35 + t * 0.4), -h1 * 0.62, x + w1, -h1); c.stroke(); }
-        c.lineWidth = 1; c.strokeStyle = '#4b5a70'; for (let i = -4; i <= 4; i++) { const x = 108 + i * 10, y = -14 - 44 * Math.sqrt(Math.max(0, 1 - ((x - 108) / 46) ** 2)); c.beginPath(); c.moveTo(x, -16); c.lineTo(x, y); c.stroke(); } c.fillStyle = '#b5806c'; for (const x of [58, 150]) { c.fillRect(x, -32, 9, 32); } c.restore();
         // little sailing boats
         const boat = (x: number, y: number, z: number, col: string) => { c.fillStyle = '#fff3dc'; c.beginPath(); c.moveTo(x, y - 20 * z); c.lineTo(x + 11 * z, y - 3 * z); c.lineTo(x, y - 3 * z); c.fill(); c.fillStyle = col; c.beginPath(); c.moveTo(x - 1.6 * z, y - 17 * z); c.lineTo(x - 9 * z, y - 3 * z); c.lineTo(x - 1.6 * z, y - 3 * z); c.fill(); c.fillStyle = '#8a4f45'; c.beginPath(); c.moveTo(x - 11 * z, y - 1.6 * z); c.lineTo(x + 13 * z, y - 1.6 * z); c.lineTo(x + 9 * z, y + 3 * z); c.lineTo(x - 7 * z, y + 3 * z); c.fill(); };
         boat(W * 0.11, sea + 9 * k, 1.0 * k, '#f0764f'); boat(W * 0.245, sea + 1 * k, 0.62 * k, '#e8b04a');

@@ -1,7 +1,6 @@
 /** Look "San Francisco": the seventies. Supergraphic stripes run around a chocolate board, round plastic pucks, daisies, and a red bridge in flat bands of fog. */
 import { BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, Shape, SphereGeometry, TorusGeometry, Vector2 } from 'three';
 import { makeRng } from '../core/rng';
-import { cityAt } from '../game/city';
 import { PAINTS, TUBE_H, TUBE_W, symbolPath } from '../game/textures';
 import { Trace, merge, paint, ringSolid } from '../gfx/trace';
 import type { Look } from './look';
@@ -27,7 +26,7 @@ export function groovyLook(): Look {
   // ---------- sunset poster ----------
   const poster: NonNullable<Look['dress']> = (back, q) => {
     hideCity(back);
-    const { vw, vh, lit } = q, R = Math.min(2, Math.max(1, 1300 / vh)), W = Math.round(vw * R), H = Math.round(vh * R), k = (Math.min(vw, vh * 0.62) / 390) * R, base = H * 0.338, rng = makeRng(q.index * 977 + 5);
+    const { vw, vh } = q, R = Math.min(2, Math.max(1, 1300 / vh)), W = Math.round(vw * R), H = Math.round(vh * R), k = (Math.min(vw, vh * 0.62) / 390) * R, base = H * 0.338, rng = makeRng(q.index * 977 + 5);
     const s = canvas(W, H), g = s.createLinearGradient(0, 0, 0, base); g.addColorStop(0, '#1d0f33'); g.addColorStop(0.45, '#341640'); g.addColorStop(0.8, '#5a1f3c'); g.addColorStop(1, '#7d2f36'); s.fillStyle = g; s.fillRect(0, 0, W, H);
     // sun with its rainbow, darker towards the outside so that bursts stay the brightest thing
     const sx = W / 2, sy = base - 14 * k; [[142, '#23434f'], [125, '#3f2338'], [108, '#74292f'], [91, '#a63d2b'], [74, '#cf6229'], [57, '#e08f33'], [40, '#f0c064']].forEach(([r, c]) => { s.fillStyle = c as string; s.beginPath(); s.arc(sx, sy, (r as number) * k, 0, 7); s.fill(); });
@@ -40,14 +39,6 @@ export function groovyLook(): Look {
     sheet(back, s, -9, 0.45);
 
     const c = canvas(W, H); ridge(c, base - 13 * k, 9, 48, '#3f1b3f', 2.6);
-    // rows of painted houses climbing the hills at both sides
-    const COL = ['#c9566b', '#d98a3a', '#3b8d8a', '#c7b08c', '#8b5a96', '#b8482f']; let n = Math.floor(rng() * 6);
-    const house = (x: number, y: number, m: number) => { const w = 19 * m, h = 33 * m; c.fillStyle = COL[n++ % 6]; c.fillRect(x, y - h, w, h + 40 * k); c.beginPath(); c.moveTo(x - 1.5 * m, y - h); c.lineTo(x + w / 2, y - h - 11 * m); c.lineTo(x + w + 1.5 * m, y - h); c.fill(); c.fillStyle = 'rgba(40,14,40,.3)'; c.fillRect(x + w - 4 * m, y - h, 4 * m, h + 40 * k); c.fillStyle = '#f6e6c4'; c.fillRect(x - 1.5 * m, y - h - 1, w + 3 * m, 2.4 * m); for (const yy of [7, 20]) for (const xx of [3, 9.5]) { c.fillStyle = rng() < 0.3 + lit * 0.7 ? '#ffd77e' : '#4a2348'; c.beginPath(); c.roundRect(x + xx * m, y - h + yy * m, 4.2 * m, 8 * m, [2.1 * m, 2.1 * m, 0, 0]); c.fill(); } };
-    for (let i = 0; i < 4; i++) { house(i * 19.5 * k - 6 * k, base - (10 - i * 4) * k, k); house(W - (i + 1) * 19.5 * k + 6 * k, base - (12 - i * 4) * k, k); }
-    // the bridge
-    const L = canvas(W, H); L.save(); L.translate(W / 2, base + 2 * k); L.scale(k * 1.12, k * 1.12); L.fillStyle = L.strokeStyle = '#ee5a2c'; L.lineCap = 'round'; cityAt(q.index).landmark(L, '#ffd77e'); L.restore();
-    c.save(); c.globalAlpha = 1; c.drawImage(L.canvas, 0, 0); L.globalCompositeOperation = 'source-in'; L.fillStyle = '#a8321f'; L.fillRect(0, 0, W, H); c.globalCompositeOperation = 'destination-over'; c.restore(); c.save(); c.globalCompositeOperation = 'source-over'; c.drawImage(L.canvas, 0, 0); c.restore(); L.globalCompositeOperation = 'source-atop'; L.fillStyle = '#ee5a2c'; L.fillRect(0, 0, W, H); c.drawImage(L.canvas, -1.7 * k, -0.4 * k);
-    if (lit > 0.25) for (let i = -10; i <= 10; i++) { c.fillStyle = '#ffe3a0'; c.beginPath(); c.arc(W / 2 + i * 14 * k, base - 33 * k, 1.5 * k, 0, 7); c.fill(); }
     // fog: flat rounded bands, one colour each
     pill(c, W * 0.03, base - 24 * k, 118 * k, 14 * k, '#b98390'); pill(c, W * 0.2, base - 12 * k, 128 * k, 14 * k, '#d3a49c'); pill(c, W * 0.56, base - 20 * k, 132 * k, 14 * k, '#c08d93'); pill(c, W * 0.42, base - 8 * k, 124 * k, 13 * k, '#d3a49c'); pill(c, W * 0.8, base - 9 * k, 100 * k, 13 * k, '#b98390'); pill(c, -20 * k, base - 8 * k, 84 * k, 13 * k, '#a87285');
     // wall painting below the town, seen behind the menus: one broad stripe that swings from left to right

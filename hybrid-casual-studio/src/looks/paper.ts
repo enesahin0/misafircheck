@@ -56,7 +56,7 @@ const flashQuad = (map: Texture, back: Backdrop, order: number, answer: number) 
 function paperNight(back: Backdrop, q: CityInfo): void {
   textures.forEach((t) => t.dispose()); textures = [];
   for (const o of [back.sky, back.far, back.near, back.haze, back.lamps, back.mark]) if (o) o.visible = false;
-  const { vw, vh, lit } = q, R = Math.min(2, Math.max(1, 1500 / vh)), W = Math.round(vw * R), H = Math.round(vh * R), card = vh < 260, k = (card ? vh / 235 : Math.min(vw, vh * 0.62) / 390) * R, city = cityAt(q.index), rng = makeRng(q.index * 977 + 5);
+  const { vw, vh } = q, R = Math.min(2, Math.max(1, 1500 / vh)), W = Math.round(vw * R), H = Math.round(vh * R), card = vh < 260, k = (card ? vh / 235 : Math.min(vw, vh * 0.62) / 390) * R, city = cityAt(q.index), rng = makeRng(q.index * 977 + 5);
   const make = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')!] as const; };
   const lift = (c: CanvasRenderingContext2D, blur: number, dy: number, a: number) => { c.shadowColor = `rgba(8,4,38,${a})`; c.shadowBlur = blur * k; c.shadowOffsetY = dy * k; };
   const flat = (c: CanvasRenderingContext2D) => { c.shadowColor = 'transparent'; };
@@ -76,16 +76,7 @@ function paperNight(back: Backdrop, q: CityInfo): void {
 
   // city: silhouettes in front of the fireworks, so bursts happen inside the box
   const [cc, c] = make();
-  const row = (lo: number, hi: number, col: string, win: number) => {
-    const holes: [number, number, number, number][] = []; lift(c, 12, 3, 0.55); c.fillStyle = col; c.beginPath();
-    for (let x = -14 * k; x < W + 10;) { const w = (20 + rng() * 22) * k, mid = Math.abs(x + w / 2 - W / 2) < 78 * k, h = (lo + rng() * (hi - lo)) * k * (win && mid ? 0.42 : 1), y = base - h, roof = rng(); c.moveTo(x, base + 60 * k); c.lineTo(x, y); if (roof < 0.22) c.lineTo(x + w / 2, y - 11 * k); else if (roof < 0.36) { c.lineTo(x + w * 0.42, y); c.lineTo(x + w * 0.42, y - 9 * k); c.lineTo(x + w * 0.58, y - 9 * k); c.lineTo(x + w * 0.58, y); } c.lineTo(x + w, y); c.lineTo(x + w, base + 60 * k);
-      if (win) for (let yy = y + 8 * k; yy < base - 8 * k; yy += 13 * k) for (let xx = x + 6 * k; xx < x + w - 9 * k; xx += 10.5 * k) if (rng() < 0.12 + lit * 0.34) holes.push([xx, yy, 5 * k, 7 * k]); x += w; }
-    c.fill(); flat(c); for (const [x, y, w, h] of holes) { c.fillStyle = 'rgba(8,4,38,.55)'; c.fillRect(x - 0.8 * k, y - 1.4 * k, w + 1.6 * k, h + 1.4 * k); c.fillStyle = rng() < 0.75 ? '#ffd27c' : '#ffb765'; c.fillRect(x, y, w, h); }
-  };
-  row(48, 100, mixHex(mixHex(dusk, night, 0.35), warm, 0.16), 0); row(24, 62, mixHex(night, '#1c1a58', 0.5), 1);
-  c.save(); c.translate(W / 2, base + 2 * k); c.scale(k * 1.12, k * 1.12); lift(c, 13, 3, 0.6); const paperGold = mixHex('#8f7cc9', '#ffd98a', 0.25 + 0.75 * lit); c.fillStyle = c.strokeStyle = paperGold; c.lineJoin = 'round';
-  // draw once with shadow per part, then again flat, so parts of one landmark do not shade each other
-  city.landmark(c, 'rgba(30,20,80,.75)'); flat(c); c.fillStyle = c.strokeStyle = paperGold; city.landmark(c, '#4b3a86'); c.restore();
+  for (const [y, a, l, o, col] of [[34, 13, 74, rng() * 6, mixHex(mixHex(dusk, night, 0.35), warm, 0.16)], [13, 9, 52, rng() * 6, mixHex(night, '#1c1a58', 0.5)]] as [number, number, number, number, string][]) { lift(c, 12, 3, 0.55); c.fillStyle = col; c.beginPath(); c.moveTo(-20, H); for (let x = -20; x <= W + 20; x += 5) c.lineTo(x, base - (y + a * Math.sin(x / (l * k) + o)) * k); c.lineTo(W + 20, H); c.fill(); flat(c); }
   // front sheet: the hill the card stands on
   const o = rng() * 6; lift(c, 16, -4, 0.6); c.fillStyle = '#23245f'; c.beginPath(); c.moveTo(-20, H + 20); c.lineTo(-20, base); for (let x = -20; x <= W + 20; x += 8) c.lineTo(x, base + 4 * k + Math.sin(x / (70 * k) + o) * 6 * k); c.lineTo(W + 20, H + 20); c.fill(); flat(c);
   // quiet garden sheets further down; the card covers them while playing, menus show them, postcards have no room for them

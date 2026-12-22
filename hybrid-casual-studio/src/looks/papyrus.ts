@@ -2,7 +2,7 @@
 import { BoxGeometry, CylinderGeometry, LatheGeometry, Shape, Vector2, type BufferGeometry } from 'three';
 import { merge, paint } from '../gfx/trace';
 import type { Look } from './look';
-import { BoardPaint, carved, dropGeo, face, landmark, matt, mix, niche, polygon, reverse, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
+import { BoardPaint, carved, dropGeo, face, matt, niche, polygon, reverse, scenery, sheet, solid, texture, washShape, type Ctx, type Scenery } from './tilework';
 import './papyrus.css';
 
 export function papyrusLook(): Look {
@@ -38,16 +38,13 @@ const sky = (c: Ctx, s: Scenery) => {
 const palm = (c: Ctx, x: number, y: number, h: number, lean: number) => { const k = h / 60, tx = x + lean * k, ty = y - 60 * k; c.lineCap = 'round'; for (const [w, col] of [[6.4, INK], [4, '#9a5a34']] as const) { c.strokeStyle = col; c.lineWidth = w * k; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x, y - 34 * k, tx, ty); c.stroke(); }
   for (const a of [-2.95, -2.35, -1.75, -1.2, -0.65, -0.1, 0.35, -3.5]) at(c, tx, ty, k, () => { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(13, -11, 29, 3); c.quadraticCurveTo(14, -2, 0, 0); ink(c, a > -1.5 ? '#3f8a5c' : '#2f7a5a', 1.3); }, a + 0.35); for (const q of [-3, 3]) { c.beginPath(); c.arc(tx + q * k, ty + 4 * k, 2.7 * k, 0, 7); ink(c, RED, k); } };
 const land = (c: Ctx, s: Scenery) => {
-  const { W, H, k, base, lit } = s;
+  const { W, H, k, base } = s;
   c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W; x += 6) c.lineTo(x, base - 9 * k - Math.sin(x / (60 * k) + 1) * 5 * k); c.lineTo(W, H); ink(c, '#a8603f', 1.3 * k);
-  landmark(c, s, W * 0.47, base + 2 * k, 1.16 * k, INK, 1.6 * k, (m) => { m.fillStyle = '#edbf6e'; m.fillRect(-170, -150, 340, 170); m.fillStyle = '#b06c40'; polygonFill(m, [0, -88, 64, 0, 20, 0]); polygonFill(m, [82, -58, 128, 0, 98, 0]); m.strokeStyle = 'rgba(94,46,28,.55)'; m.lineWidth = 0.9; for (let y = -82; y < 0; y += 7) { m.beginPath(); m.moveTo(-64, y); m.lineTo(128, y); m.stroke(); } m.fillStyle = mix('#c98a4e', '#ffe9a8', lit); polygonFill(m, [0, -89, -9, -76, 3.4, -76]); m.fillStyle = '#8f4f33'; polygonFill(m, [0, -89, 9.5, -76, 3.4, -76]);
-    m.fillStyle = '#e0a95c'; m.fillRect(-124, -50, 54, 50); m.strokeStyle = LAPIS; m.lineWidth = 2; for (let i = 0; i < 4; i++) { m.beginPath(); m.moveTo(-105, -39 + i * 5); m.lineTo(-81, -39 + i * 5); m.stroke(); } m.fillStyle = '#edbf6e'; m.fillRect(-98, -42, 11, 15); });
   palm(c, W * 0.93, base + 9 * k, 62 * k, -9); palm(c, W * 0.86, base + 11 * k, 44 * k, 7); palm(c, W * 0.045, base + 10 * k, 54 * k, 8);
   const y = base + 8 * k; c.fillStyle = LAPIS; c.fillRect(0, y, W, H - y); c.fillStyle = INK; c.fillRect(0, y - k, W, 2 * k); c.strokeStyle = '#4f77c4'; c.lineWidth = 1.5 * k; for (let r = 0; r < 7; r++) { c.globalAlpha = 0.6; c.beginPath(); for (let i = 0, x = 0; x <= W + 8; x += 7 * k, i++) c.lineTo(x, y + (9 + r * 11 + (i % 2 ? -2.4 : 2.4)) * k); c.stroke(); } c.globalAlpha = 1;
   at(c, W * 0.3, y + 42 * k, 1.1 * k, () => { c.beginPath(); c.moveTo(-30, -12); c.quadraticCurveTo(-24, 5, 0, 5); c.quadraticCurveTo(24, 5, 30, -12); c.quadraticCurveTo(18, -2, 0, -2); c.quadraticCurveTo(-18, -2, -30, -12); ink(c, GOLD, 1.3); c.beginPath(); c.moveTo(0, -2); c.lineTo(0, -40); c.strokeStyle = INK; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(-15, -37); c.lineTo(15, -37); c.quadraticCurveTo(11, -22, 15, -9); c.lineTo(-15, -9); c.quadraticCurveTo(-11, -22, -15, -37); ink(c, '#f3e3bd', 1.3); c.fillStyle = RED; c.fillRect(-13, -26, 26, 4); });
   for (const [x0, n] of [[0.0, 5], [0.8, 6]]) for (let i = 0; i < n; i++) { const x = W * x0 + (6 + i * 14) * k, yy = H - 14 * k; c.strokeStyle = '#2f7a5a'; c.lineWidth = 2.2 * k; c.beginPath(); c.moveTo(x, H); c.lineTo(x, yy - (14 + (i % 3) * 9) * k); c.stroke(); if (i % 2) bud(c, x, yy - (12 + (i % 3) * 9) * k, 0.62 * k); else lotus(c, x, yy - (12 + (i % 3) * 9) * k, 0.6 * k, '#e9d3a2', TURQ); }
 };
-const polygonFill = (c: Ctx, p: number[]) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.closePath(); c.fill(); };
 
 // ---------- the roll ----------
 const board = new BoardPaint(0.08), back = matt({ color: '#a9793f' }), wood = matt({ color: '#7d4527', roughness: 0.6, envMapIntensity: 0.4 }, 0.05), gilt = matt({ vertexColors: true, roughness: 0.5, envMapIntensity: 0.5 }, 0.1), knob = matt({ color: GOLD, roughness: 0.45, metalness: 0.25, envMapIntensity: 0.6 }, 0.05);
