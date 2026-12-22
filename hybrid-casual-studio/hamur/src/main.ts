@@ -54,8 +54,9 @@ function sayIt(s: string) { if (say.textContent === s) return; say.textContent =
 const show = (c: string) => { F.dataset.on = c; };
 
 // ---------- menu: the dough itself ----------
+function stopRoll() { rolls = false; rolledOut = null; touch = null; snd.loop('rolling', 0); F.classList.remove('rolling'); }
 function home() {
-  run++; mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; sayIt(''); lvN = save.lv; L = LEVELS[lvN % LEVELS.length]!; dough.setBall(Math.max(9, left(start(L)))); dough.mark([]);
+  run++; stopRoll(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; sayIt(''); lvN = save.lv; L = LEVELS[lvN % LEVELS.length]!; dough.setBall(Math.max(9, left(start(L)))); dough.mark([]);
   const n: Partial<Record<Kind, number>> = {}; L.order.forEach((k) => (n[k] = (n[k] ?? 0) + 1)); card.innerHTML = ''; el('b', '', card, `${t.order} ${lvN + 1}`); const row = el('div', 'row', card); for (const [k, c] of Object.entries(n) as [Kind, number][]) { const i = el('span', 'it', row); pic('done_' + k, '', i); el('i', '', i, '×' + c); } el('small', '', card, t.start); bowlUI(); layout();
 }
 card.onclick = () => begin(); pin.onclick = () => { if (mode === 'menu') begin(); };
@@ -115,7 +116,7 @@ async function hint(teach = false) {
 }
 
 // ---------- kneading: press, pull, let go ----------
-let kn = 0, hand = 0, touch: number | null = null, lastP = { x: 0, y: 0, t: 0 }, speed = 0, kneaded: (() => void) | null = null;
+let kn = 0, hand = 0, touch: number | null = null, lastP = { x: 0, y: 0, t: 0 }, speed = 0, pinY = 0, kneaded: (() => void) | null = null;
 const auto = { t: 0, on: false, a: 0 };
 async function doKnead() {
   if (mode !== 'play' || busy || drag || !canKnead(S, L, open)) return; const my = run, nx = knead(S)!; hist.push({ S, open: open.slice(), chips: { ...chips } }); mode = 'knead'; show('knead'); ghost.stop(); dough.mark([]); kneadB.classList.remove('call'); sayIt(t.kneadGo); dough.gather(S, left(S) - 1); close(); snd.play('peel', { v: 0.8, rate: 0.85 }); snd.play('paper', { v: 0.5, at: 0.1 }); await wait(calm ? 200 : 600); if (my !== run) return;
@@ -126,16 +127,16 @@ const work = (d: number) => { if (mode !== 'knead' || !kneaded) return; kn = Mat
 function press(x: number, y: number) { const w = dough.toWorld(x, y, dough.R * 0.7); if (Math.hypot(w.x, w.y) > dough.R * 1.45) return false; dough.down(w.x, w.y); lastP = { x, y, t: performance.now() }; snd.play('squish', { v: 0.95, vary: 0.22 }); buzz(12); if (Math.random() < 0.6) dough.poof(x, y, 5, 0.6); hand++; work(0.13); return true; }
 function drags(x: number, y: number) { const w = dough.toWorld(x, y, dough.R * 0.7), n = performance.now(), d = Math.hypot(x - lastP.x, y - lastP.y), dt = Math.max(4, n - lastP.t); dough.move(w.x, w.y); speed = speed * 0.7 + 0.3 * (d / dt); lastP = { x, y, t: n }; work((d / dough.unit) * 0.045); }
 function release() { const l = Math.hypot(dough.pull.x, dough.pull.y); dough.up(); if (l > 0.35) { snd.play('peel', { v: Math.min(1, 0.35 + l * 0.35), vary: 0.2 }); buzz(10); } work(0.05); }
-F.addEventListener('pointerdown', (e) => { snd.wake(); if ((e.target as Element).closest('button,.card,.modal.on,.shop.on,.tray')) return; const [x, y] = pt(e); if ((mode === 'menu' || mode === 'knead') && touch === null) { if (auto.on) { auto.on = false; dough.up(); } auto.t = 0; if (press(x, y)) touch = e.pointerId; } else if (mode === 'roll' && touch === null) { touch = e.pointerId; rl.y = y; rl.idle = 0; } else if (mode === 'bake') takeOut?.(); });
-addEventListener('pointermove', (e) => { if (e.pointerId !== touch) return; const [x, y] = pt(e); if (mode === 'roll') { rl.want += (y - rl.y) / (dough.unit * TILT); rl.y = y; rl.idle = 0; } else drags(x, y); });
+F.addEventListener('pointerdown', (e) => { snd.wake(); if ((e.target as Element).closest('button,.card,.modal.on,.shop.on,.tray')) return; const [x, y] = pt(e); if ((mode === 'menu' || mode === 'knead') && touch === null) { if (auto.on) { auto.on = false; dough.up(); } auto.t = 0; if (press(x, y)) touch = e.pointerId; } else if (mode === 'roll' && touch === null) { touch = e.pointerId; pinY = y; rl.idle = 0; } else if (mode === 'bake') takeOut?.(); });
+addEventListener('pointermove', (e) => { if (e.pointerId !== touch) return; const [x, y] = pt(e); if (mode === 'roll') { rl.drag((y - pinY) / (dough.unit * TILT)); pinY = y; } else drags(x, y); });
 const lift = (e: PointerEvent) => { if (e.pointerId !== touch) return; touch = null; if (mode === 'menu' || mode === 'knead') { release(); work(0); } }; addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 
 // ---------- rolling out ----------
-const rl = { z: 0, want: 0, y: 0, idle: 0, go: false, lim: 2, auto: false, dir: -1, done: null as (() => void) | null };
-function rollOut(nx: Sheet, self: boolean) { return new Promise<void>((r) => { mode = self ? 'still' : 'roll'; rl.lim = nx.h / 2 + 0.55; rl.z = rl.want = rl.lim + 1.4; rl.idle = self ? 9 : 0; rl.auto = self; rl.dir = -1; rl.done = r; rl.go = true; dough.startRoll(nx); F.classList.add('rolling'); }); }
+const rl = dough.roller; let rolls = false, rolledOut: (() => void) | null = null;
+function rollOut(nx: Sheet, self: boolean) { return new Promise<void>((r) => { mode = self ? 'still' : 'roll'; rl.start(nx.h, self); rolledOut = r; rolls = true; dough.startRoll(nx); F.classList.add('rolling'); }); }
 function rolling(dt: number) {
-  if (!rl.go) return; if (touch === null) rl.idle += dt; const v0 = rl.z; if (rl.idle > (rl.auto ? 0 : 0.75)) { rl.want += rl.dir * dt * (rl.auto ? 8.5 : 6.5); if (rl.want < -rl.lim) rl.dir = 1; if (rl.want > rl.lim) rl.dir = -1; } rl.want = Math.max(-rl.lim - 0.3, Math.min(rl.lim + 1.4, rl.want)); rl.z += (rl.want - rl.z) * (1 - Math.exp(-16 * dt)); const dz = Math.abs(rl.z - v0), g = dz > 0.001 ? dough.rollTo(v0, rl.z) : 0; setPin(dough.cy + (rl.z * TILT - 0.42 * 0.42) * dough.unit, ((dough.next!.w + 0.9) * dough.unit * 7.8) / 4.3); const sp = dz / Math.max(dt, 0.004); snd.loop('rolling', Math.min(0.9, sp * 0.13), 0.75 + Math.min(0.6, sp * 0.05)); if (dz > 0.05 && Math.random() < 0.12) dough.poof(W / 2 + (Math.random() - 0.5) * W * 0.6, dough.cy + rl.z * TILT * dough.unit, 2, 0.5);
-  if (g > 0.965) { rl.go = false; touch = null; snd.loop('rolling', 0); dough.finishRoll(); buzz(14); snd.play('wood', { v: 0.5, rate: 0.8 }); F.classList.remove('rolling'); setPin(-120, pin.offsetWidth); const f = rl.done!; rl.done = null; setTimeout(f, 120); }
+  if (!rolls) return; const v0 = rl.z, g = rl.step(dt, touch !== null), dz = Math.abs(rl.z - v0); if (dz > 0.001) dough.awake = 1; setPin(dough.cy + (rl.z * TILT - 0.42 * 0.42) * dough.unit, ((dough.next!.w + 0.9) * dough.unit * 7.8) / 4.3); const sp = dz / Math.max(dt, 0.004); snd.loop('rolling', Math.min(0.9, sp * 0.13), 0.75 + Math.min(0.6, sp * 0.05)); if (dz > 0.05 && Math.random() < 0.12) dough.poof(W / 2 + (Math.random() - 0.5) * W * 0.6, dough.cy + rl.z * TILT * dough.unit, 2, 0.5);
+  if (g >= 1) { rolls = false; touch = null; snd.loop('rolling', 0); dough.finishRoll(); buzz(14); snd.play('wood', { v: 0.5, rate: 0.8 }); F.classList.remove('rolling'); setPin(-120, pin.offsetWidth); const f = rolledOut!; rolledOut = null; setTimeout(f, 120); }
 }
 
 // ---------- the oven ----------

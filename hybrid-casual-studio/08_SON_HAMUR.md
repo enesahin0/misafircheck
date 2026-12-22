@@ -29,4 +29,6 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 
 ## Sırada
 
+Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş ortamda denendiği için gözden kaçmıştı. Hareketi artık `roller.ts` içinde ve 9-144 kare arasında testli.
+
 Gerçek telefonda akıcılık ve ses denemesi, 40'tan sonraki bölümler, isim ve marka kontrolü (kontrol edilmedi), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava), Android paketi.

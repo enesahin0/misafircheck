@@ -1,4 +1,5 @@
 // The living dough: one height field that is a sheet, a ball you can press and pull, or anything in between.
+import { Roller } from './roller.ts';
 import * as THREE from 'three';
 import type { Sheet } from './rules.ts';
 const N = 184, SPAN = 9.4, ELEV = (65 * Math.PI) / 180, SIN = Math.sin(ELEV), COS = Math.cos(ELEV), FLOOR = -0.12, STEP = SPAN / (N - 1);
@@ -33,7 +34,7 @@ export class Dough {
   r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam = new THREE.OrthographicCamera(); g: THREE.PlaneGeometry; m: THREE.Mesh; h = new Float32Array(N * N); d = new Float32Array(N * N); v = new Float32Array(N * N); base = new Float32Array(N * N);
   w = 1; hh = 1; unit = 60; cx = 0; cy = 0;
   mode: 'sheet' | 'gather' | 'ball' | 'roll' | 'none' = 'none'; sheet: Sheet | null = null; from: Float32Array | null = null; to: Float32Array | null = null; next: Sheet | null = null; t = 0; R = 1;
-  /** 0 = craggy scraps, 1 = silky */ silk = 1; soft = 0; row = new Float32Array(N); grab: { x: number; y: number } | null = null; pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; spot = { x: 0, y: 0 }; c = { x: 0, y: 0, vx: 0, vy: 0 }; press = 0; pressV = 0; fold = { x: 0, y: 0 }; quiver = 0; awake = 1; rise = 0;
+  /** 0 = craggy scraps, 1 = silky */ silk = 1; soft = 0; roller = new Roller(N, at); get row() { return this.roller.row; } grab: { x: number; y: number } | null = null; pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; spot = { x: 0, y: 0 }; c = { x: 0, y: 0, vx: 0, vy: 0 }; press = 0; pressV = 0; fold = { x: 0, y: 0 }; quiver = 0; awake = 1; rise = 0;
   tint: THREE.DataTexture; tdata = new Uint8Array(64 * 4); U: Record<string, { value: unknown }>; chips: THREE.InstancedMesh; dust: Dust; raw = 0;
   constructor(canvas: HTMLCanvasElement) {
     const r = (this.r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping;
@@ -63,7 +64,7 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   flat(s: Sheet) { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, D = this.to![k]!; let o = dome(D, 0.30, FLAT); if (D > 0.05) { const x = at(i), y = at(j), u = x + s.w / 2, v = y + s.h / 2, fu = u - Math.round(u), fv = v - Math.round(v); o -= 0.048 * Math.max(Math.exp(-fu * fu * 420), Math.exp(-fv * fv * 420)) * Math.min(1, D * 5) - 0.02 * lump(x * 0.6, y * 0.6); } this.base[k] = o; } }
   setBall(n: number, silk = 1) { this.mode = 'ball'; this.sheet = null; this.R = this.radius(n); this.silk = silk; this.U.line!.value = 0; this.chips.count = 0; this.rest(); this.awake = 1; }
   gather(s: Sheet, n: number) { this.from = edge(s); this.R = this.radius(n); this.mode = 'gather'; this.t = 0; this.silk = 0; this.U.line!.value = 0; this.chips.count = 0; this.fold = { x: Math.random() * 9, y: Math.random() * 9 }; this.rest(); }
-  startRoll(next: Sheet) { this.mode = 'roll'; this.next = next; this.to = edge(next); this.row.fill(0); this.grab = null; }
+  startRoll(next: Sheet) { this.mode = 'roll'; this.next = next; this.to = edge(next); this.grab = null; }
   hide() { this.mode = 'none'; this.m.visible = false; this.chips.count = 0; this.awake = 2; }
   rest() { this.m.visible = true; Object.assign(this.pull, { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }); Object.assign(this.c, { x: 0, y: 0, vx: 0, vy: 0 }); this.grab = null; this.press = this.pressV = 0; }
   putChips() { const s = this.sheet!, M = new THREE.Matrix4(); let n = 0; s.c.forEach((v, i) => { if (v !== 2) return; const x = (i % s.w) - s.w / 2 + 0.5, z = ((i / s.w) | 0) - s.h / 2 + 0.5; for (let k = 0; k < 3; k++) { const a = k * 2.1 + i; M.makeRotationFromEuler(new THREE.Euler(Math.sin(i + k) * 0.25, 0, Math.cos(i * 3 + k) * 0.25)); M.setPosition(x + Math.cos(a) * 0.23, FLAT - 0.015, z + Math.sin(a) * 0.23); this.chips.setMatrixAt(n++, M); } }); this.chips.count = n; this.chips.instanceMatrix.needsUpdate = true; }
@@ -75,7 +76,6 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   move(x: number, y: number) { if (!this.grab) return; let dx = x - this.grab.x, dy = y - this.grab.y; const l = Math.hypot(dx, dy), m = this.R * 1.55, k = l > 0 ? (m * (1 - Math.exp(-l / m))) / l : 1; this.pull.tx = dx * k; this.pull.ty = dy * k; this.awake = 1; }
   up() { if (!this.grab) return; this.grab = null; this.pull.tx = this.pull.ty = 0; this.awake = 1; }
   /** the pin runs from z0 to z1; returns how much of the sheet is open (0..1) */
-  rollTo(z0: number, z1: number) { const a = Math.min(z0, z1) - 0.25, b = Math.max(z0, z1) + 0.25; let s = 0, n = 0; const lim = this.next!.h / 2 + 0.7; for (let j = 0; j < N; j++) { const z = at(j); if (z > a && z < b) this.row[j] = Math.min(1, this.row[j]! + (Math.abs(z1 - z0) / (0.5 + Math.abs(z1 - z0))) * 0.55 * (0.5 + Math.abs(z1 - z0)) / 0.5); if (Math.abs(z) < lim) { s += this.row[j]!; n++; } } this.awake = 1; return s / n; }
   finishRoll() { const n = this.next!; this.setSheet(n); this.bump(0, 0, 0.35, 2.4); }
   poof(px: number, py: number, n: number, p = 1) { const q = this.toWorld(px, py, 0); for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, s = (0.5 + Math.random() * 2) * p; this.dust.add(q.x + Math.cos(a) * 0.4, 0.2, q.y + Math.sin(a) * 0.4, Math.cos(a) * s, 0.5 + Math.random() * 1.6 * p, Math.sin(a) * s, 0.7 + Math.random() * 0.9, 0.07 + Math.random() * 0.2); } this.awake = 1; }
   step(dt: number) {
