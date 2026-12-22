@@ -112,7 +112,7 @@ const palmette = (k: number): BufferGeometry[] => { const o = (q: number) => { c
 const POST = [[0.001, 0], [0.17, 0], [0.17, 0.06], [0.1, 0.1], [0.06, 0.2], [0.06, 0.5], [0.12, 0.55], [0.07, 0.6], [0.15, 0.74], [0.16, 0.86], [0.1, 1.0], [0.03, 1.1], [0.001, 1.22]].map(([x, y]) => new Vector2(x, y));
 
 return {
-  id: 'cini', burst: { shape: 'leaf', wide: 1.05, line: 0.55, ink: '#f4f8ff', light: 0.15, inner: '#25c2c0', tips: ['#ffffff', '#e8432e', '#2f6fe0'] }, skin: true, bead: copper,
+  id: 'cini', skin: true, bead: copper,
   shells: carved((a, b) => [paint(new RoundedBoxGeometry(0.93, 0.9, 0.8, 4, 0.2), a), paint(new CylinderGeometry(0.385, 0.4, 0.05, 40).rotateX(Math.PI / 2).translate(0, 0, 0.405), b), paint(new CylinderGeometry(0.355, 0.36, 0.05, 40).rotateX(Math.PI / 2).translate(0, 0, 0.42), a)], 0.45, '#ffffff', '#33437f', '#1b2657', '#ffd98a', 0.32),
   light: { key: ['#fff6ea', 1.85], hemi: ['#eef4ff', '#b9c4da', 1.05], rim: ['#ffffff', 0.2], env: 0.5, bloom: 0.16, flash: 0.22 },
   uniforms: { pat: { value: floor } },

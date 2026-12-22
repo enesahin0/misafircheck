@@ -1,122 +1,59 @@
-/** One firework as one picture: petals that open from the middle, thin out and fall, with the symbol of the launched shell in the centre. */
-import { CanvasTexture, Color, CustomBlending, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector4 } from 'three';
-import { PAINTS, symbolPath } from '../game/textures';
-import { NOISE } from './glsl';
+/** Fireworks made of light: a globe of thin burning threads that slow down, sink and die out as embers. The GPU moves every thread. */
+import { BufferAttribute, BufferGeometry, Color, CustomBlending, DoubleSide, OneFactor, OneMinusSrcAlphaFactor, ShaderMaterial, Vector2 } from 'three';
+import { PAINTS } from '../game/textures';
 
-/** What the fireworks of a city are made of. */
-export interface BurstStyle {
-  /** smooth, square pixels, knitted stitches or broken tile */
-  grain?: 'pixel' | 'knit' | 'chip';
-  /** drop: round tip, leaf: pointed at both ends, ray: thin line, spike: comic wedge, bar: rounded stick */
-  shape?: 'drop' | 'leaf' | 'ray' | 'spike' | 'bar';
-  /** more or fewer petals than usual, and how wide they are */
-  many?: number; wide?: number;
-  /** outline colour and strength 0..1 */
-  ink?: string; line?: number;
-  /** 0 flat .. 1 rounded like clay */
-  puff?: number;
-  /** 0 solid like paper .. 1 pure light */
-  light?: number;
-  /** colours of the inner ring and of the pieces at the tips; the outer ring always has the colour of the shell */
-  inner?: string; tips?: string[];
+interface Kind { /** threads */ n: number; /** seconds of light behind each head */ trail: number; life: number; drag: number; fall: number; /** thickness of the head */ wide: number; /** second colour of the inner globe */ core?: string; coreN?: number; gold?: number; shape: 'globe' | 'palm' | 'ring' | 'split' }
+/** Every shell colour opens in its own way, like the shells of a real show. */
+const KINDS: Record<string, Kind> = {
+  heart: { n: 128, trail: 0.68, life: 2.3, drag: 2.3, fall: 78, wide: 1.6, core: '#ffd9a0', coreN: 34, gold: 0.05, shape: 'globe' },
+  star: { n: 112, trail: 1.1, life: 2.8, drag: 2.1, fall: 120, wide: 1.35, gold: 1, shape: 'globe' },
+  triangle: { n: 34, trail: 0.95, life: 2.5, drag: 2.0, fall: 125, wide: 2.6, gold: 0.25, core: '#eaffd0', coreN: 26, shape: 'palm' },
+  diamond: { n: 140, trail: 0.62, life: 2.2, drag: 2.4, fall: 70, wide: 1.5, core: '#ffffff', coreN: 38, shape: 'globe' },
+  moon: { n: 58, trail: 0.24, life: 2.2, drag: 2.3, fall: 72, wide: 2.1, core: '#ffc4f2', coreN: 74, shape: 'ring' },
+  flower: { n: 134, trail: 0.72, life: 2.3, drag: 2.3, fall: 82, wide: 1.5, core: '#fff0b8', coreN: 44, shape: 'globe' },
+  bolt: { n: 100, trail: 1.3, life: 3.0, drag: 1.95, fall: 150, wide: 1.3, gold: 0.75, shape: 'globe' },
+  ring: { n: 128, trail: 0.75, life: 2.4, drag: 2.3, fall: 85, wide: 1.45, core: '#9ec2ff', coreN: 44, gold: 0.15, shape: 'globe' },
+  square: { n: 20, trail: 0.6, life: 2.3, drag: 2.2, fall: 78, wide: 1.9, core: '#bfe4ff', coreN: 34, shape: 'split' },
+};
+const kindOf = (color: number): Kind => KINDS[PAINTS[color].symbol] ?? KINDS.heart;
+export const burstLife = (color: number): number => kindOf(color).life;
+/** steps along a thread */
+const SEG = 16;
+
+/** One thread: where it flies, when it splits, and how it differs from its neighbours. */
+function threads(kind: Kind): { v: [number, number, number]; w: [number, number, number]; core: number }[] {
+  const out: { v: [number, number, number]; w: [number, number, number]; core: number }[] = [], r = Math.random, golden = Math.PI * (3 - Math.sqrt(5));
+  const globe = (n: number, q: number, core: number, spread: number) => { const spin = r() * 6.28; for (let i = 0; i < n; i++) { const y = 1 - (2 * (i + 0.5)) / n, s = Math.sqrt(1 - y * y), a = i * golden + spin, k = q * (1 - spread * r()); out.push({ v: [Math.cos(a) * s * k, y * k, Math.sin(a) * s * k], w: [0, 0, 0], core }); } };
+  if (kind.shape === 'globe') globe(kind.n, 1, 0, 0.16);
+  if (kind.shape === 'palm') for (let i = 0; i < kind.n; i++) { const a = (i / kind.n) * 6.283 + r() * 0.2, up = 0.15 + r() * 0.95, s = Math.sqrt(Math.max(0.1, 1.15 - up * up)); out.push({ v: [Math.cos(a) * s, up, Math.sin(a) * s], w: [0, 0, 0], core: 0 }); }
+  if (kind.shape === 'ring') { const t = 0.35 + r() * 0.35; for (let i = 0; i < kind.n; i++) { const a = (i / kind.n) * 6.283, x = Math.cos(a), z = Math.sin(a), k = 1.08 + r() * 0.05; out.push({ v: [x * k, z * Math.sin(t) * k + x * 0.22, z * Math.cos(t) * k], w: [0, 0, 0], core: 0 }); } }
+  if (kind.shape === 'split') for (let i = 0; i < kind.n; i++) { const y = 1 - (2 * (i + 0.5)) / kind.n, s = Math.sqrt(1 - y * y), a = i * golden, v: [number, number, number] = [Math.cos(a) * s, y, Math.sin(a) * s]; for (let j = 0; j < 5; j++) { const b = (j / 5) * 6.283 + r() * 0.6, q = 0.52; out.push({ v, w: [Math.cos(b) * q, Math.sin(b) * q, (r() - 0.5) * q], core: 0 }); } }
+  if (kind.coreN) globe(kind.coreN, 0.46, 1, 0.3);
+  return out;
 }
-const SHAPES = { drop: 0, leaf: 1, ray: 2, spike: 3, bar: 4 }, GRAINS = { smooth: 0, pixel: 1, knit: 2, chip: 3 };
-/** petals per symbol, so that every colour also opens differently */
-const COUNT: Record<string, number> = { heart: 12, star: 10, triangle: 9, diamond: 8, moon: 13, flower: 10, bolt: 14, ring: 18, square: 8 };
-
-let atlas: CanvasTexture | null = null;
-function symbols(): CanvasTexture {
-  if (atlas) return atlas;
-  const s = 128, cv = document.createElement('canvas'); cv.width = s * 9; cv.height = s; const c = cv.getContext('2d')!; c.fillStyle = '#000'; c.fillRect(0, 0, s * 9, s);
-  // red: the symbol, green: the symbol with a wide rim around it
-  c.globalCompositeOperation = 'lighter'; c.lineJoin = 'round';
-  PAINTS.forEach((p, i) => { c.save(); c.beginPath(); c.rect(i * s, 0, s, s); c.clip(); c.translate(i * s + s / 2, s / 2); symbolPath(c, p.symbol, 42); c.fillStyle = '#f00'; c.fill('evenodd'); c.restore(); });
-  const rim = document.createElement('canvas'); rim.width = cv.width; rim.height = s; const r = rim.getContext('2d')!; r.lineJoin = 'round';
-  PAINTS.forEach((p, i) => { r.save(); r.translate(i * s + s / 2, s / 2); symbolPath(r, p.symbol, 42); r.fillStyle = r.strokeStyle = '#0f0'; r.fill('evenodd'); r.lineWidth = 22; r.stroke(); r.restore(); });
-  c.drawImage(rim, 0, 0); atlas = new CanvasTexture(cv); return atlas;
+const shapes = new Map<number, BufferGeometry>();
+export function burstGeometry(color: number): BufferGeometry {
+  const had = shapes.get(color); if (had) return had;
+  const list = threads(kindOf(color)), n = list.length * (SEG + 1) * 2, v = new Float32Array(n * 3), w = new Float32Array(n * 3), q = new Float32Array(n * 4), idx: number[] = [];
+  list.forEach((s, i) => { const seed = Math.random(); for (let k = 0; k <= SEG; k++) for (let e = 0; e < 2; e++) { const o = (i * (SEG + 1) + k) * 2 + e; v.set(s.v, o * 3); w.set(s.w, o * 3); q.set([(k / SEG) ** 1.35, e ? 1 : -1, seed, s.core], o * 4); if (k < SEG && !e) idx.push(o, o + 1, o + 2, o + 1, o + 3, o + 2); } });
+  const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(v, 3)); g.setAttribute('w', new BufferAttribute(w, 3)); g.setAttribute('q', new BufferAttribute(q, 4)); g.setIndex(idx); shapes.set(color, g); return g;
 }
 
-/** half the side of the picture, measured in burst radii */
-export const REACH = 1.5;
-export const burstGeometry = new PlaneGeometry(REACH * 2, REACH * 2);
-export const BURST_LIFE = 1.75;
-
-export function burstMaterial(color: number, style: BurstStyle): ShaderMaterial {
-  const p = PAINTS[color], main = new Color(p.symbol === 'ring' ? '#cfe0ff' : p.css), tips = (style.tips ?? [p.light, '#ffe9b0', p.css]).map((c) => new Color(c)), n = Math.max(5, Math.round((COUNT[p.symbol] ?? 12) * (style.many ?? 1)));
+const vert = `attribute vec3 w;attribute vec4 q;uniform float t,R,drag,fall,life,trail,wide,split,gold;uniform vec2 view;uniform vec3 col,core;varying vec3 c;varying float s,a;
+vec3 at(float x){float e=(1.-exp(-drag*x))/drag;vec3 p=position*e*drag;float z=max(0.,x-split);p+=w*(1.-exp(-drag*1.2*z));p*=R;p.y-=fall*(x-e)/drag*(R/120.);return p;}
+void main(){float k=q.x,seed=q.z,old=t/(life*(.80+.32*seed)),len=trail*(.8+.4*seed)*(1.-.35*q.w),x=max(0.,t-k*len),d=max(.004,len*.06);
+vec4 p=projectionMatrix*modelViewMatrix*vec4(at(x),1.),n=projectionMatrix*modelViewMatrix*vec4(at(x+d),1.);vec2 dir=(n.xy/n.w-p.xy/p.w)*view;float l=length(dir);dir=l>1e-4?dir/l:vec2(0.,1.);
+float head=1.-k,near=.80+.28*(position.z+w.z),thick=wide*near*(.30+.70*head*head)*(1.-.45*old)+.35;p.xy+=vec2(-dir.y,dir.x)*q.y*thick/view*p.w;gl_Position=p;
+vec3 hot=vec3(1.,.93,.80),ember=vec3(1.,.50,.16),own=q.w>.5?core:mix(col,vec3(1.,.70,.28),gold);
+c=mix(own,hot,max(smoothstep(.16,0.,t),smoothstep(.10,0.,k)*.65*(1.-smoothstep(.35,.8,old))));c=mix(c,ember,smoothstep(.25,1.,k)*(.25+.45*gold)+smoothstep(.62,1.,old)*.45);
+float twinkle=mix(1.,.35+1.1*step(.45,fract(sin(seed*91.7+floor(t*22.)*3.1)*437.5)),smoothstep(.55,.78,old));
+float light=(.30+2.3*pow(head,1.9)+1.8*smoothstep(.07,0.,k))*(1.-smoothstep(.68,1.,old))*near*twinkle*(1.+1.6*exp(-t*7.));
+a=light*step(k*len,t+.0001);s=q.y;}`;
+const frag = 'varying vec3 c;varying float s,a;void main(){float f=1.-s*s;f*=f;vec3 l=c*a*f;if(max(l.r,max(l.g,l.b))<.004)discard;gl_FragColor=vec4(l,min(.55,a*f*.45));}';
+export function burstMaterial(color: number): ShaderMaterial {
+  const k = kindOf(color), p = PAINTS[color], col = new Color(p.symbol === 'ring' ? '#dfe9ff' : p.css); col.offsetHSL(0, 0.1, 0);
   return new ShaderMaterial({
-    transparent: true, depthWrite: false, depthTest: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor,
-    defines: { SHAPE: SHAPES[style.shape ?? 'drop'], GRAIN: GRAINS[style.grain ?? 'smooth'] },
-    uniforms: {
-      t: { value: 0 }, aa: { value: 0.01 }, seed: { value: Math.random() * 90 }, n: { value: n }, which: { value: color }, sym: { value: symbols() }, soft: { value: 1 },
-      k: { value: new Vector4(style.wide ?? 1, style.line ?? 0, style.puff ?? 0, style.light ?? 0.55) },
-      body: { value: main }, dark: { value: new Color(p.dark) }, pale: { value: new Color(p.light).lerp(new Color('#fff'), 0.45) }, inner: { value: new Color(style.inner ?? p.light) }, ink: { value: new Color(style.ink ?? '#0c0a26') },
-      tip: { value: [0, 1, 2].map((i) => tips[i % tips.length]) }, face: { value: new Color(p.symbol === 'ring' ? '#4d66b8' : '#ffffff') },
-    },
-    vertexShader: 'varying vec2 p0;void main(){p0=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `${NOISE}
-varying vec2 p0;uniform float t,aa,seed,n,which,soft;uniform vec4 k;uniform vec3 body,dark,pale,inner,ink,face,tip[3];uniform sampler2D sym;
-const float TAU=6.2831853;vec4 acc;float hold;
-void lay(vec3 c,float a,float glow){a*=hold;acc=vec4(c*a+acc.rgb*(1.-a),mix(a,a*.35,glow)+acc.a*(1.-a));}
-float cover(float d){return smoothstep(aa,-aa,d);}
-// distance to the nearest petal of a ring; u runs from the tail to the tip
-float petal(vec2 p,float N,float turn,float R,float s,float wide,out float u,out float id,out float side){
-  float a=atan(p.x,p.y)/TAU*N+turn;id=mod(floor(a),N);float f=(fract(a)-.5)*TAU/N,r=length(p),h=h21(vec2(id+seed,N+turn));
-  float L=R*(.80+.26*h),head=L*(1.-exp(-5.6*s)),tail=min(head-.02,L*(1.-exp(-3.1*max(0.,s-.20-.10*h)))),len=head-tail;
-  float y=r*cos(f),x=r*sin(f);u=clamp((y-tail)/len,0.,1.);float w;
-#if SHAPE==0
-  w=pow(u,.85)*sqrt(max(0.,1.-pow(u,7.)))*.105;
-#elif SHAPE==1
-  w=pow(u,.9)*pow(1.-u,.62)*.235;
-#elif SHAPE==2
-  w=(.25+.75*u)*.021;
-#elif SHAPE==3
-  w=(1.-u)*.13+.004;
-#else
-  w=.052;
-#endif
-  w*=wide*k.x*sqrt(12./N)*smoothstep(0.,.14,s)*(1.-.55*smoothstep(.75,1.5,s));side=x/max(w,.001);
-#if SHAPE==4
-  float q=clamp(y,tail+w,max(tail+w,head-w));return length(vec2(x,y-q))-w;
-#else
-  return max(abs(x)-w,max(tail-y,y-head)-.0)*.9;
-#endif
-}
-void main(){
-  vec2 p=p0;float gap=1.,shade=1.;hold=1.;acc=vec4(0.);
-#if GRAIN==1
-  const float C=.050;p=(floor(p0/C)+.5)*C;
-#elif GRAIN==2
-  const vec2 C=vec2(.082,.070);vec2 g=p0/C;float sd=abs(fract(g.x)-.5);g.y+=sd*1.1;p=(floor(g)+.5)*C;vec2 e=fract(g)-.5;float leg=length(vec2((abs(e.x)-.24)*1.9,e.y*.92));gap=smoothstep(.52,.40,leg);shade=.72+.42*smoothstep(.45,.0,leg);
-#elif GRAIN==3
-  const float C=.105;vec2 g=p0/C,b=floor(g),fr=fract(g),best=vec2(0.);float m1=9.,m2=9.,hh=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 q=vec2(float(i),float(j)),o=q+.15+.7*vec2(h21(b+q+seed),h21(b+q+31.7+seed))-fr;float d=dot(o,o);if(d<m1){m2=m1;m1=d;best=g+o;hh=h21(b+q+3.3);}else if(d<m2)m2=d;}p=best*C;gap=smoothstep(.05,.13,sqrt(m2)-sqrt(m1));shade=.82+.36*hh;
-#endif
-  float fall=.17*t*t;vec2 q=p+vec2(0.,fall);float u,id,side,d;
-  // light behind everything
-  float halo=exp(-length(q)*3.4)*k.w*exp(-t*3.2)*soft;
-  // small pieces thrown past the tips
-  {float s=max(0.,t-.12);vec2 z=p+vec2(0.,.36*s*s);float N=n,a=atan(z.x,z.y)/TAU*N+.5;id=mod(floor(a),N);float h=h21(vec2(id,seed)),R=(.92+.30*h)*(1.-exp(-4.6*s)),dir=(floor(a)+.5+(h-.5)*.5-.5)/N*TAU;vec2 c=z-vec2(sin(dir),cos(dir))*R;float sz=(.030+.022*h)*(1.-smoothstep(.7,1.5,t))*smoothstep(.0,.2,s);
-#if SHAPE==1||SHAPE==3
-    float w=t*3.+h*6.;c=mat2(cos(w),-sin(w),sin(w),cos(w))*c;d=(abs(c.x)*1.5+abs(c.y)*.8)-sz*1.25;
-#elif SHAPE==2
-    float w=min(abs(c.x),abs(c.y));d=w*3.2+max(abs(c.x),abs(c.y))-sz*1.8;
-#else
-    d=length(c)-sz;
-#endif
-    vec3 col=h<.34?tip[0]:h<.67?tip[1]:tip[2];if(k.y>0.)lay(ink,cover(d-.028*k.y),0.);lay(col*shade,cover(d)*step(.001,sz),k.w*.5);}
-  // two rings of petals
-  for(int i=0;i<2;i++){bool out_=i==0;float s=max(0.,t-(out_?.0:.07));d=petal(q,n,out_?0.:.5,out_?1.:.62,s,out_?1.:.86,u,id,side);float on=step(.012,s)*(1.-smoothstep(1.15,1.6,t));
-    vec3 col=out_?body:inner;col=mix(col,out_?dark:body,(1.-smoothstep(.0,.55,u))*.55);col=mix(col,pale,smoothstep(.62,1.,u)*.55*(1.-k.y*.6));col=mix(col,vec3(1.,.97,.88),smoothstep(.28,.0,s)*.8);
-    col*=1.-k.z*.42*smoothstep(-.25,1.,side);col+=k.z*.34*smoothstep(.35,.0,length(vec2(side+.35,(u-.72)*3.)));
-#if SHAPE==1
-    col=mix(col,pale,smoothstep(.14,.05,abs(side))*.55*(1.-k.z));
-#endif
-    if(k.y>0.)lay(ink,cover(d-.034*k.y)*on,0.);lay(col*shade*(1.+k.w*.9*exp(-s*2.2)),cover(d)*on,k.w*.6);
-    halo+=exp(-max(0.,d)*22.)*k.w*.20*on*(1.-smoothstep(.2,1.3,t))*soft;}
-  // the first flash
-  float fl=.24*smoothstep(0.,.05,t)*(1.-smoothstep(.05,.26,t));lay(vec3(1.35,1.25,1.05)*(.6+.4*soft),cover(length(p)-fl)*step(.004,fl),0.);
-  // the symbol of the shell
-  float pop=t<.05?0.:1.+1.25*exp(-(t-.05)*9.)*sin((t-.05)*17.-1.35),sz=.40*clamp(pop,0.,1.4)*(1.-smoothstep(.95,1.35,t));
-  if(sz>.01){vec2 z=(p+vec2(0.,fall*.5))/sz;z.y=-z.y;if(max(abs(z.x),abs(z.y))<1.){vec4 m=texture2D(sym,vec2((which+.5+z.x*.5)/9.,1.-(.5+z.y*.5)));lay(k.y>0.&&dot(ink,vec3(1.))<1.?ink:dark,smoothstep(.35,.65,m.g),0.);lay(face*shade*mix(1.15,1.,k.y),smoothstep(.35,.65,m.r),0.);}}
-  acc*=gap;vec3 hc=mix(body,pale,.3)*halo;gl_FragColor=vec4(acc.rgb+hc*(1.-acc.a),acc.a);if(acc.a<.003&&halo<.003)discard;
-}` });
+    transparent: true, depthWrite: false, depthTest: false, side: DoubleSide, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, vertexShader: vert, fragmentShader: frag,
+    uniforms: { t: { value: 0 }, R: { value: 120 }, drag: { value: k.drag }, fall: { value: k.fall }, life: { value: k.life }, trail: { value: k.trail }, wide: { value: k.wide }, split: { value: k.shape === 'split' ? 0.34 : 9 }, gold: { value: k.gold ?? 0 }, view: { value: new Vector2(390, 844) }, col: { value: col }, core: { value: new Color(k.core ?? p.light) } },
+  });
 }

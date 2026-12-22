@@ -36,7 +36,7 @@ export function pastryLook(): Look {
   const cherryGeo = () => merge([paint(new SphereGeometry(0.17, 20, 14).scale(1.05, 0.95, 1), '#c9213f'), paint(new TubeGeometry(new CatmullRomCurve3([new Vector3(0, 0.13, 0), new Vector3(0.04, 0.3, 0), new Vector3(0.15, 0.42, 0.02)]), 10, 0.018, 6), '#5b7a3c')]);
 
   return {
-    id: 'pastry', burst: { shape: 'bar', wide: 1.25, many: 1.25, puff: 0.7, light: 0.12, inner: '#fff1e4', tips: ['#ffb3cf', '#a8e6cf', '#fff3b8'] }, skin: true, shells, bead,
+    id: 'pastry', skin: true, shells, bead,
     light: { key: ['#fff0e4', 2.15], hemi: ['#ead9ff', '#a5687a', 1.0], rim: ['#ffb9d6', 0.5], env: 0.5, bloom: 0.15, flash: 0.28 },
     ground: `void main(){vec3 c;if(v.y>wl)c=texture2D(bg,v).rgb;else{float d=(wl-v.y)/wl;vec2 p=vec2((v.x-.5)*asp,v.y)*9.;vec2 q=fract(vec2(p.x+p.y,p.x-p.y))-.5;c=mix(vec3(.180,.060,.120),vec3(.085,.026,.066),smoothstep(0.,.9,d));c*=1.+.16*smoothstep(.16,.13,length(q));c+=boom*.03*exp(-d*3.);c=mix(texture2D(bg,v).rgb,c,smoothstep(.06,.46,d));}gl_FragColor=vec4(c,1.);}`,
     dress(back, i) {

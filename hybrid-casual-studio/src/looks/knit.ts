@@ -89,7 +89,7 @@ export function knitLook(): Look {
   const rest = new Color('#f3ead8'), inner = new Color('#22365c'), sea = new Color('#5cb6ee'), amber = new Color('#ff9c1a'), slate = new Color('#4d66b0');
 
   return {
-    id: 'knit', burst: { grain: 'knit', wide: 1.75, light: 0.05, inner: '#fbf3e2', tips: ['#fbf3e2', '#e25a4a', '#8fc7e8'] }, skin: true, shells, bead: knob, uniforms: grid,
+    id: 'knit', skin: true, shells, bead: knob, uniforms: grid,
     light: { key: ['#fff3e2', 2.4], hemi: ['#f0f4ff', '#a08c94', 1.75], rim: ['#ffffff', 0], env: 0, bloom: 0.12, flash: 0.22 },
     ground: `uniform vec2 cell;${STITCH}void main(){vec3 s=stitch(v*cell);vec2 i=s.xy+.5;vec3 c=vec3(0.),m=vec3(0.);for(int k=0;k<4;k++){vec2 o=vec2(k==1||k==3?.24:-.24,(k>1?.24:-.24)+.3);vec3 q=textureLod(bg,(i+o)/cell,0.).rgb;c+=q*.25;m=max(m,q);}vec3 raw=textureLod(bg,v,0.).rgb;c=mix(c,m,.45);c=mix(c,raw,.18)*mix(1.,s.z*1.08,.62);c+=vec3(1.,.5,.2)*aura*.05*smoothstep(wl,0.,v.y);gl_FragColor=vec4(c,1.);}`,
     dress: night,

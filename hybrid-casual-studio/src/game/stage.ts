@@ -69,7 +69,6 @@ export class Stage {
     return new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bg: { value: null }, wl: { value: 0.58 }, t: { value: 0 }, asp: { value: 0.5 }, aura: { value: 0 }, boom: { value: new Color(0) }, ...look.uniforms }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}varying vec2 v;uniform sampler2D bg;uniform float wl,t,asp,aura;uniform vec3 boom;\n${look.ground}` });
   }
   private applyLook(): void {
-    this.fx.style = this.look.burst;
     const { key, hemi, rim, env } = this.look.light; this.key.color.set(key[0]); this.key.intensity = key[1]; this.hemi.color.set(hemi[0]); this.hemi.groundColor.set(hemi[1]); this.hemi.intensity = hemi[2]; this.rim.color.set(rim[0]); this.rim.intensity = rim[1]; this.scene.environmentIntensity = env;
     this.beads.forEach((b) => { b.material = this.look.bead; }); const root = document.documentElement; root.dataset.look = this.look.id; root.classList.toggle('skin', !!this.look.skin); this.look.enter?.(this.scene);
   }
@@ -94,7 +93,7 @@ export class Stage {
     const { vw, vh, cam } = this, pr = Math.min(window.devicePixelRatio || 1, QUALITY[this.quality].pr); this.r.setPixelRatio(pr); this.r.setSize(vw, vh); this.comp.setPixelRatio(pr); this.comp.setSize(vw, vh); this.bloom.setSize(vw * pr * 0.5, vh * pr * 0.5);
     // Eye level sits on the horizon line; the picture is a window cut out of a taller one, so the rack stays upright.
     const hor = vh * HORIZON, full = 2 * Math.max(hor, vh - hor), D = (this.camZ = vh * 1.55); this.eye = 0.075 * vh; cam.fov = (2 * Math.atan(full / 2 / D) * 180) / Math.PI; cam.aspect = vw / full; cam.near = D * 0.2; cam.far = D * 6; cam.position.set(0, 0, D); cam.setViewOffset(vw, full, 0, full / 2 - hor, vw, vh); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    this.back.size(vw * pr, vh * pr, vw / vh, 1 - HORIZON, QUALITY[this.quality].aa); this.water.uniforms.bg.value = this.back.target.texture; this.water.uniforms.asp.value = vw / vh; this.fx.px = pr; this.fx.scale = D * pr;
+    this.back.size(vw * pr, vh * pr, vw / vh, 1 - HORIZON, QUALITY[this.quality].aa); this.water.uniforms.bg.value = this.back.target.texture; this.water.uniforms.asp.value = vw / vh; this.fx.px = pr; this.fx.size = [vw * pr, vh * pr]; this.fx.scale = D * pr;
     const L = this.key, a = this.area(), cy = hor - (a.y + a.h / 2), span = Math.max(a.w, a.h) * 0.62; L.target.position.set(0, cy, 0); L.position.set(-vw * 0.55, cy + vh * 0.75, vh * 0.85); Object.assign(L.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 10, far: vh * 2.6 }); L.shadow.camera.updateProjectionMatrix();
     this.setCity(...this.city); this.ropeKey = '';
     if (this.board.tubes.length) this.board.layout(false);

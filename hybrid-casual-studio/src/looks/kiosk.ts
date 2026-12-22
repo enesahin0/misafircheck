@@ -53,7 +53,7 @@ const castGeo = new PlaneGeometry(1.95, 5.1), cast = new MeshBasicMaterial({ map
 const bulbCols = ['#ffd08a', '#ffe3ad'].map((c) => new Color(c));
 
 return {
-  id: 'kiosk', burst: { shape: 'drop', wide: 1.0, many: 1.2, light: 0.6, inner: '#ffe0a0', tips: ['#ffe9b8', '#ffb35a', '#ffffff'] }, shells, bead: brassy,
+  id: 'kiosk', shells, bead: brassy,
   light: { key: ['#fff1dc', 2.3], hemi: ['#dfeaf0', '#a06a48', 1.15], rim: ['#ffc79a', 0.4], env: 0.75, bloom: 0.16, flash: 0.3 },
   // Everything calm in the sky is read blurred; only what is brighter than its surroundings (fireworks) stays sharp.
   ground: `float roofs(float x,float w,float s){float i=floor(x/w),f=fract(x/w);return mix(h21(vec2(i,s)),h21(vec2(i+1.,s)),smoothstep(.90,1.,f));}

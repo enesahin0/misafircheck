@@ -1,7 +1,6 @@
 /** A look decides what the board is made of and what lies behind it. Rules, sizes and animations stay the same. */
 import type { BufferGeometry, Color, Group, IUniform, Material, Mesh, Scene } from 'three';
 import type { Backdrop } from '../gfx/backdrop';
-import type { BurstStyle } from '../gfx/burst';
 
 /** What one container shows this frame. `glow` 0..1.7 marks selection, hints and launch; `wet` fades 1 -> 0 when it dries. */
 export interface TubeFrame { time: number; glow: number; tint: Color; boom: Color; wet: number; index: number }
@@ -35,8 +34,6 @@ export interface Look {
   tube(wet: boolean): TubeSkin;
   rack(c: RackCtx): RackParts;
   light: { key: [string, number]; hemi: [string, string, number]; rim: [string, number]; env: number; bloom: number; /** strength of the coloured light a burst throws on the rack */ flash: number };
-  /** what the fireworks of this city are made of */
-  burst: BurstStyle;
   /** material of the fuse rope beads; the rope itself keeps its burning shader */
   bead: Material;
   /** extra setup of the front scene, called once when the look is chosen */

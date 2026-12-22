@@ -32,7 +32,7 @@ export function surfLook(): Look {
   const ring = merge(Array.from({ length: 8 }, (_, i) => paint(new TorusGeometry(0.46, 0.17, 12, 9, Math.PI / 4).rotateZ((i * Math.PI) / 4), i % 2 ? '#fff6e6' : '#e85a4a'))), ringM = matt({ vertexColors: true }, '', 0.14);
 
   return {
-    id: 'surf', burst: { shape: 'drop', wide: 1.25, light: 0.15, puff: 0.25, inner: '#eafcff', tips: ['#eafcff', '#5fd6d8', '#ffd98a'] }, skin: true, shells, bead: cork,
+    id: 'surf', skin: true, shells, bead: cork,
     light: { key: ['#fff2dc', 2.25], hemi: ['#f3fbff', '#d8b48e', 1.2], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {

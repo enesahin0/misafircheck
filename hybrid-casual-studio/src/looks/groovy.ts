@@ -69,7 +69,7 @@ export function groovyLook(): Look {
   const rest = new Color('#e6c08a'), inner = new Color('#1c0d10'), sea = new Color('#4aa9e6'), amber = new Color('#ffcf2e');
 
   return {
-    id: 'groovy', burst: { shape: 'drop', many: 0.8, wide: 1.75, light: 0, inner: '#ffb23a', tips: ['#ff7a2e', '#ffd77a', '#3fb8a8'] }, skin: true, shells, bead: rust,
+    id: 'groovy', skin: true, shells, bead: rust,
     light: { key: ['#fff1dc', 2.3], hemi: ['#fff4e6', '#a5786a', 1.6], rim: ['#ffffff', 0], env: 0.35, bloom: 0.14, flash: 0.22 },
     ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=vec3(1.,.55,.2)*aura*.05*smoothstep(wl,0.,v.y);gl_FragColor=vec4(c,1.);}',
     dress: poster,

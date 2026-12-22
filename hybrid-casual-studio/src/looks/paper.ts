@@ -107,7 +107,7 @@ const paperM = card({ vertexColors: true }, 0.03);
 const rest = new Color('#ffffff'), inner = new Color('#a9aed2'), wetRim = new Color('#5fb0ea'), gold = new Color('#ff9d00'), ink = new Color('#5f74b8');
 
 return {
-  id: 'paper', burst: { shape: 'leaf', many: 0.9, wide: 1.25, light: 0, line: 0.5, ink: '#fff8ea', inner: '#ffe7b0', tips: ['#fff8ea', '#ffd98a', '#c9b8ff'] }, shells: shellSet, bead: pinM,
+  id: 'paper', shells: shellSet, bead: pinM,
   light: { key: ['#fff6ea', 2.2], hemi: ['#ffffff', '#d8cdea', 1.4], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.22 },
   ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=vec3(1.,.55,.2)*aura*.05*smoothstep(wl,0.,v.y);gl_FragColor=vec4(c,1.);}',
   dress: paperNight,

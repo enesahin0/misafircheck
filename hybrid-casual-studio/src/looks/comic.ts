@@ -36,7 +36,7 @@ float a=atan(p.x,p.y+.2)*2.5465+t*.12,st=abs(fract(a)-.5),sw=2.6*fwidth(p.x)/max
 c=mix(c,vec4(f,1.),smoothstep(w,-w,d+.085));if(c.a<.01)discard;gl_FragColor=c;}` });
 
   return {
-    id: 'comic', burst: { shape: 'spike', wide: 1.5, line: 1, ink: '#11122b', light: 0, inner: '#ffd21f', tips: ['#ffffff', '#ff3b4a', '#1eb6ff'] }, skin: true, shells, bead: red,
+    id: 'comic', skin: true, shells, bead: red,
     light: { key: ['#fff6ea', 2.2], hemi: ['#ffffff', '#9aa6ff', 1.4], rim: ['#ffffff', 0], env: 0.2, bloom: 0.14, flash: 0.2 },
     ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=boom*.02;gl_FragColor=vec4(c,1.);}',
     dress(back, q) {

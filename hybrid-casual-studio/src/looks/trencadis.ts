@@ -31,7 +31,7 @@ export function trencadisLook(): Look {
   const border = shards('t-border', 0.25, 0.92), small = shards('t-small', 0.15, 1.05), wall = sand('t-wall', '#e0cfac'), cap = sand('t-cap', '#f0dcb8'), bead = stuff('t-bead', { color: '#f3b64c', roughness: 0.4, clearcoat: 0.5, glow: 0.12 });
 
   return {
-    id: 'trencadis', burst: { grain: 'chip', shape: 'leaf', wide: 1.7, light: 0.05, inner: '#fff4dc', tips: ['#ffd05a', '#3fbfc8', '#ff8a5a'] }, skin: true, shells, bead,
+    id: 'trencadis', skin: true, shells, bead,
     light: { key: ['#fff0d2', 2.25], hemi: ['#cfe0f5', '#a8784e', 1.0], rim: ['#8fd0e0', 0.5], env: 0.55, bloom: 0.15, flash: 0.28 },
     ground: `void main(){vec3 c;if(v.y>wl)c=texture2D(bg,v).rgb;else{float d=(wl-v.y)/wl;vec2 p=vec2((v.x-.5)*asp,v.y)*7.;float w=sin(p.x*1.3+sin(p.y*1.1)*1.2+p.y*1.9);c=mix(vec3(.030,.105,.140),vec3(.012,.040,.070),smoothstep(0.,.9,d));c*=1.+.10*smoothstep(-.2,.2,w);c+=boom*.03*exp(-d*3.);c=mix(texture2D(bg,v).rgb,c,smoothstep(.06,.46,d));}gl_FragColor=vec4(c,1.);}`,
     dress(back, i) {

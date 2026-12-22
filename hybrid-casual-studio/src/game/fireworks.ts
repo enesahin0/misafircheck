@@ -1,7 +1,7 @@
-/** Firework shows: rockets, bursts in the material of the city (gfx/burst.ts) and small sparks. */
+/** Firework shows: rockets, bursts (gfx/burst.ts) and small sparks. */
 import { Color, Mesh, MeshStandardMaterial, type Scene, type ShaderMaterial } from 'three';
 import type { Backdrop } from '../gfx/backdrop';
-import { BURST_LIFE, burstGeometry, burstMaterial, type BurstStyle } from '../gfx/burst';
+import { burstGeometry, burstLife, burstMaterial } from '../gfx/burst';
 import type { Clock } from '../gfx/clock';
 import { ease } from '../gfx/clock';
 import { Dust } from '../gfx/dust';
@@ -9,15 +9,13 @@ import { rocketGeometry } from '../gfx/props';
 import { PAINTS } from './textures';
 
 /** radius of a burst of size 1 in CSS px */
-const RADIUS = 122;
-interface Burst { o: Mesh; m: ShaderMaterial; t: number }
+const RADIUS = 150;
+interface Burst { o: Mesh; m: ShaderMaterial; t: number; life: number }
 
 export class Fireworks {
   private live: Burst[] = [];
   private glow: Dust; private smoke: Dust;
   private rockets = new Set<Mesh>();
-  /** what this city makes its fireworks of */
-  style: BurstStyle = {};
   /** softer flashes and no shake, for photosensitive players */
   calm = false;
   /** device pixels per CSS pixel in the sky picture */
@@ -34,12 +32,15 @@ export class Fireworks {
 
   burst(x: number, y: number, color: number, scale = 1): void {
     if (this.live.length > 7) this.drop(this.live.shift()!);
-    const col = PAINTS[color].symbol === 'ring' ? new Color('#a9c4ff') : new Color(PAINTS[color].hex), m = burstMaterial(color, this.style), R = RADIUS * scale;
-    m.uniforms.aa.value = 1.1 / (R * this.px); m.uniforms.soft.value = this.calm ? 0.35 : 1;
-    const o = new Mesh(burstGeometry, m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, 0); o.scale.setScalar(R); o.rotation.z = (Math.random() - 0.5) * 0.24; o.frustumCulled = false; o.renderOrder = 5;
-    this.back.scene.add(o); this.live.push({ o, m, t: 0 });
+    const col = PAINTS[color].symbol === 'ring' ? new Color('#a9c4ff') : new Color(PAINTS[color].hex), m = burstMaterial(color);
+    m.uniforms.R.value = RADIUS * scale; m.uniforms.wide.value *= this.px * (0.8 + 0.2 * scale); this.view(m);
+    const o = new Mesh(burstGeometry(color), m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, 0); o.rotation.set((Math.random() - 0.5) * 0.7, Math.random() * 6.28, 0); o.rotation.order = 'XYZ'; o.frustumCulled = false; o.renderOrder = 5;
+    this.back.scene.add(o); this.live.push({ o, m, t: 0, life: burstLife(color) });
     const [u, v] = this.toUv(x, y), power = (this.calm ? 0.3 : 1) * scale; this.back.light(u, v, col.clone().lerp(new Color('#fff'), 0.18), power); this.onLight(x, y, col, power);
   }
+  /** size of the sky picture in pixels */
+  size: [number, number] = [390, 844];
+  private view(m: ShaderMaterial): void { m.uniforms.view.value.set(this.size[0] / 2, this.size[1] / 2); }
   /** small sparks: landing dust, tap feedback, fuse */
   sparks(x: number, y: number, tint: number, n = 8, speed = 90, size = 0.14, up = false): void {
     const c = new Color(tint), [wx, wy] = this.toWorld(x, y);
@@ -61,7 +62,7 @@ export class Fireworks {
   }
   private drop(b: Burst): void { this.back.scene.remove(b.o); b.m.dispose(); }
   update(dt: number): void {
-    this.live = this.live.filter((b) => { b.t += dt; b.m.uniforms.t.value = b.t; if (b.t < BURST_LIFE) return true; this.drop(b); return false; });
+    this.live = this.live.filter((b) => { b.t += dt; b.m.uniforms.t.value = b.t; if (b.t < b.life * 1.12) return true; this.drop(b); return false; });
     this.glow.step(dt); this.smoke.step(dt);
   }
   clear(): void { this.live.forEach((b) => this.drop(b)); this.live = []; this.glow.clear(); this.smoke.clear(); }

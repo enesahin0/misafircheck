@@ -49,7 +49,7 @@ const lampMat = new ShaderMaterial({ transparent: true, depthWrite: false, blend
 const POST = [[0.001, 0], [0.15, 0], [0.15, 0.06], [0.09, 0.1], [0.055, 0.2], [0.05, 0.42], [0.09, 0.47], [0.05, 0.5], [0.13, 0.6], [0.15, 0.69], [0.12, 0.78], [0.05, 0.85], [0.001, 0.87]].map(([x, y]) => new Vector2(x, y));
 
 return {
-  id: 'velvet', burst: { shape: 'ray', many: 2.4, wide: 1.15, light: 0.7, inner: '#ffd98a', tips: ['#ffe9b0', '#ffd070', '#fff6dc'] }, shells, bead: gold,
+  id: 'velvet', shells, bead: gold,
   light: { key: ['#fff1dc', 2.4], hemi: ['#d5e6ff', '#3a3020', 0.75], rim: ['#ffe2b0', 0.5], env: 1, bloom: 0.2, flash: 0.3 },
   // below the shore: a quiet art-deco paper of fans, almost the colour of the ground itself
   ground: `vec3 fan(vec2 p){float w=.115,h=w*.5,row=floor(p.y/h),best=0.;for(int k=0;k<3;k++){float r=row+1.-float(k);vec2 c=vec2((floor(p.x/w+.5*mod(r,2.))+.5-.5*mod(r,2.))*w,r*h+h);float d=length(vec2(p.x-c.x,p.y-c.y))/(w*.5);if(d<1.&&p.y<=c.y){best=max(smoothstep(.93,.97,d),.55*smoothstep(.90,.97,cos(d*21.)));}if(d<1.&&p.y<=c.y)break;}return vec3(.75,.55,.24)*best*.035+vec3(1.,.72,.34)*.35*smoothstep(.0022,.0008,abs(p.y-.004));}

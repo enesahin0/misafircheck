@@ -100,7 +100,7 @@ export function arcadeLook(): Look {
   const dropM = new MeshBasicMaterial({ vertexColors: true }), rest = new Color('#6a62ad'), inside = new Color('#110e2c'), sea = new Color('#3fa6f0'), amber = new Color('#ffc02e');
 
   return {
-    id: 'arcade', burst: { grain: 'pixel', wide: 1.5, light: 0.45, inner: '#ffffff', tips: ['#ff5fc0', '#5fe8ff', '#ffe45f'] }, skin: true, shells, bead: sun, uniforms: grid,
+    id: 'arcade', skin: true, shells, bead: sun, uniforms: grid,
     light: { key: ['#fff6f0', 2.35], hemi: ['#f3efff', '#8a80c0', 1.85], rim: ['#ffffff', 0], env: 0, bloom: 0.14, flash: 0.22 },
     // the whole picture, bursts included, is read through one coarse grid
     ground: 'uniform vec2 cell;void main(){vec2 i=floor(v*cell);vec3 c=vec3(0.),m=vec3(0.);for(int k=0;k<4;k++){vec2 o=vec2(k==1||k==3?.72:.28,k>1?.72:.28);vec3 q=textureLod(bg,(i+o)/cell,0.).rgb;c+=q*.25;m=max(m,q);}c=mix(c,m,.55);c+=vec3(1.,.45,.2)*aura*.05*smoothstep(wl,0.,v.y);gl_FragColor=vec4(c,1.);}',

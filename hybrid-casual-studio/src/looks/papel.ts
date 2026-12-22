@@ -51,7 +51,7 @@ export function papelLook(): Look {
   const deer = cut(2.4, 2.6, (c) => { c.fillStyle = '#ff5c98'; c.beginPath(); c.moveTo(-0.75, 1.15); c.lineTo(-0.62, 0.3); c.quadraticCurveTo(-0.95, 0.0, -0.72, -0.18); c.quadraticCurveTo(-0.2, -0.42, 0.36, -0.2); c.lineTo(0.5, -0.78); c.quadraticCurveTo(0.62, -1.0, 0.86, -0.8); c.lineTo(1.1, -0.62); c.quadraticCurveTo(1.05, -0.45, 0.8, -0.5); c.quadraticCurveTo(0.86, 0.05, 0.62, 0.3); c.lineTo(0.72, 1.15); c.lineTo(0.5, 1.15); c.lineTo(0.38, 0.42); c.lineTo(-0.32, 0.42); c.lineTo(-0.5, 1.15); c.closePath(); c.fill(); fancy(c, '#fff', '#ffd23f'); c.fillStyle = '#22b8a6'; for (const x of [-0.42, -0.02, 0.36]) { c.beginPath(); c.arc(x, 0.02, 0.12, 0, 7); c.fill(); } c.fillStyle = '#fff3dc'; for (const x of [-0.42, -0.02, 0.36]) { c.beginPath(); c.arc(x, 0.02, 0.05, 0, 7); c.fill(); } c.beginPath(); c.arc(0.72, -0.72, 0.05, 0, 7); c.fill(); c.strokeStyle = '#ffb01f'; c.lineWidth = 0.085; c.beginPath(); c.moveTo(0.6, -0.92); c.quadraticCurveTo(0.5, -1.2, 0.2, -1.12); c.moveTo(0.5, -1.1); c.lineTo(0.48, -1.24); c.moveTo(0.66, -0.92); c.quadraticCurveTo(0.72, -1.2, 1.0, -1.16); c.stroke(); }, 0.12);
 
   return {
-    id: 'papel', burst: { shape: 'leaf', many: 1, wide: 1.35, light: 0, inner: '#ffb02e', tips: ['#ff3f8e', '#22c0a8', '#ffb02e'] }, skin: true, shells, bead: knob,
+    id: 'papel', skin: true, shells, bead: knob,
     light: { key: ['#fff0da', 2.2], hemi: ['#fff2ea', '#c99adf', 1.2], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {
