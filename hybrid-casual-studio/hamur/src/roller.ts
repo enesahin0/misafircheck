@@ -6,7 +6,7 @@ export class Roller {
   constructor(n: number, at: (j: number) => number) { this.row = new Float32Array(n); this.at = at; }
   /** the pin turns back here; past the edge of the sheet */
   get lim() { return this.h / 2 + 0.55; }
-  start(h: number, auto: boolean) { this.h = h; this.auto = auto; this.z = this.want = this.lim + 1.4; this.idle = auto ? 9 : 0; this.dir = -1; this.time = 0; this.closing = false; this.row.fill(0); }
+  start(h: number, auto: boolean) { this.h = h; this.auto = auto; this.z = this.lim + 1.4; this.want = auto ? this.z : this.lim + 0.1; this.idle = auto ? 9 : 0.3; this.dir = -1; this.time = 0; this.closing = false; this.row.fill(0); }
   drag(d: number) { this.want += d; this.idle = 0; }
   /** moves the pin and returns how much of the sheet is flat, 0 to 1; 1 means finished */
   step(dt: number, held: boolean) {

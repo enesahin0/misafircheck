@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import LV from '../hamur/src/levels.json';
 import CO from '../hamur/src/cocoa.json';
 import { COCOA_AT, LEVELS, goals, guest, level } from '../hamur/src/plan.ts';
-import { SOUND } from '../hamur/src/dsp.ts';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { LOOPS, snd, tidy } from '../hamur/src/sound.ts';
 import { type Level, KINDS, alive, area, canKnead, cut, fits, handful, knead, left, mixed, roll, solve, spotsFor, start, toneOf } from '../hamur/src/rules.ts';
 import { Roller } from '../hamur/src/roller.ts';
 const levels = LV as Level[], cocoa = CO as Level[];
@@ -21,7 +22,18 @@ describe('Cookie Mood', () => {
     expect(worst).toBeLessThan(9);
   });
   it('knows when the dough is not enough', () => { const l: Level = { w: 2, h: 2, order: ['star'], par: 0, spare: 0 }; expect(alive(l, start(l), [0])).toBe(false); });
-  it('makes clean sounds', () => { for (const f of Object.values(SOUND) as ((s: number) => Float32Array)[]) { const b = f(11); let p = 0; for (const v of b) { if (!Number.isFinite(v)) p = 99; p = Math.max(p, Math.abs(v)); } expect(p).toBeGreaterThan(0.1); expect(p).toBeLessThan(1); expect(Math.abs(b[b.length - 1]!)).toBeLessThan(0.7); } });
+  it('has a recording for every sound the game plays, and says where each one is from', () => {
+    const dir = 'hamur/src/snd/', main = readFileSync('hamur/src/main.ts', 'utf8'), names = new Set([...main.matchAll(/snd\.(?:play|loop)\((?:k % 2 \? )?'([a-z]+)'(?: : '([a-z]+)')?/g)].flatMap((m) => [m[1]!, m[2]].filter(Boolean) as string[]).concat('note', 'tick', 'tock')), files = readdirSync(dir).filter((f) => f.endsWith('.mp3')), credits = readFileSync(dir + 'CREDITS.md', 'utf8');
+    expect(names.size).toBeGreaterThan(15); for (const n of names) expect(files.some((f) => f.replace(/\d*\.mp3$/, '') === n), n).toBe(true); for (const f of files) { const n = f.replace(/\d*\.mp3$/, ''); expect(names.has(n), n + ' is never played').toBe(true); expect(credits).toContain(n); } expect(existsSync('hamur/art/sounds.py')).toBe(true);
+  });
+  it('cuts the silence before a hit and joins a loop without a jump', () => {
+    const sr = 44100, hit = new Float32Array(4000); for (let i = 1500; i < 4000; i++) hit[i] = Math.sin(i); expect(tidy(hit, sr, false).findIndex((v) => Math.abs(v) > 0.1)).toBeLessThan(60);
+    const q = tidy(Float32Array.from({ length: sr * 2 }, (_, i) => Math.sin(i * 0.02)), sr, true); expect(Math.abs(q[0]! - q[q.length - 1]!)).toBeLessThan(0.05);
+  });
+  it('a loop that is told to be quiet really stops, so nothing hums on', () => {
+    const stopped: number[] = [], par = () => ({ value: 0, setTargetAtTime() {}, cancelScheduledValues() {} }), node = () => ({ connect() {}, gain: par() }); snd.ac = { currentTime: 1, createGain: node, createBufferSource: () => ({ ...node(), playbackRate: par(), start() {}, stop: (t: number) => stopped.push(t) }) } as unknown as AudioContext; for (const k of LOOPS) snd.bank.set(k, [{ duration: 2 } as AudioBuffer]);
+    for (const k of LOOPS) snd.loop(k, 0.5); expect(snd.loops.size).toBe(3); snd.loop('stretch', 0); expect(snd.loops.size).toBe(2); snd.hush(); expect(snd.loops.size).toBe(0); expect(stopped).toEqual([1.5, 1.5, 1.5]); snd.ac = null;
+  });
   it('the rolling pin always finishes, at every frame rate and sheet size, alone or by hand', () => {
     const N = 184, at = (i: number) => (i / (N - 1) - 0.5) * 9.4;
     for (const fps of [9, 24, 30, 60, 90, 120, 144]) for (let h = 1; h <= 6; h++) for (const how of ['auto', 'idle', 'drag', 'tiny']) {

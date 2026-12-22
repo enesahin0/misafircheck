@@ -21,7 +21,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 | Eksik | Yapılan |
 |---|---|
 | Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Dokunulmazsa oyun kendisi yapar |
-| Ses azdı | 19 ses, çoğu 2–5 farklı kayıtla; yoğurma ve merdane sesi parmağın hızını izler (`hamur/src/dsp.ts`) |
+| Ses azdı | 21 ses, 42 kayıt; hepsi gerçek kayıt (freesound.org, CC0, liste `hamur/src/snd/CREDITS.md`). Yoğurma ve merdane sesi parmağın hızını izler |
 | 3 bölüm vardı | 56 bölüm (16'sı kakaolu); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`). 56'dan sonra 20 ve sonrası dönerek gelir |
 | Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
 | Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; kadranda tek yeşil bölge ve saatin üstünde BEKLE / BAS! yazısı vardır. **Yalnız saate** basınca çalar ve tepsi çıkar; ilk pişirmede ibre yeşilde oyuncuyu bekler. Ekmek pişirme de aynı fırında |
@@ -29,7 +29,7 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 
 ## Teknik
 
-- `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` + `dsp.ts` sesler, `main.ts` akış, `text.ts` Türkçe ve İngilizce, `plan.ts` bölüm sırası, görevler ve gelen müşteri.
+- `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` sesler (kayıtları `art/sounds.py` keser), `main.ts` akış, `text.ts` Türkçe ve İngilizce, `plan.ts` bölüm sırası, görevler ve gelen müşteri.
 - Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `oven.py` fırın, duvar, saat ve düz tuşlar, `logo.py` logo ve menü tuşları, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
 - Çalıştırma: `npm run hamur`, tek dosya: `npm run hamur:single`. Testler: `tests/hamur.test.ts`.
 
@@ -58,3 +58,11 @@ Durum: 2 ve kakaolu hamur **yapıldı**. Sırada 1 (fırını yenilemek), sonra 
 - Müşteri yalnız bölüm sonunda tepsinin arkasından çıkar ve teşekkür eder. 7 mahalleli sırayla gelir.
 - Öğreten kişi **aşçıdır**. Tepsinin arkasından çıkıp kısa bir cümle söyler; yeni bir şey ilk birkaç kez anlatılır, sonra yalnız sorulunca (sağ alttaki aşçı tuşu) ya da yoğurma kilitliyken basılınca.
 - Kişi resimleri hep bir şeyin arkasından çıkar; kesik büst olarak ortada durmaz.
+
+### iPhone kaydından çıkanlar (22 Aralık)
+
+- Kurucu bilgisayarda üretilen sesleri beğenmedi; sesler artık gerçek kayıt. Yeni ses yalnız CC0 olabilir ve listeye yazılır.
+- Süren sesler (yoğurma, merdane, fırın) her ekran değişiminde kapanır (`snd.hush`).
+- Merdane kenar resmi (`border-image`) ile çizilince iPhone'da görünmedi; şimdi üç ayrı resim. iPhone'da yeniden denenmesi gerekir.
+- Tepsi fırına oranı bozulmadan, açık kapağın üstünden girer; ağzın üst kenarı onu örter.
+- Saate erken basmak pişirmeyi bitirmez, "DAHA DEĞİL" der.
