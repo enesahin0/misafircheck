@@ -40,7 +40,7 @@ Dikkat: 14. bölümdeki kesin kararlara uymayan fikir verme. Oyunda zaten olan �
 | Tek cümle | Hamurdan kurabiye kes, artan parçaları yoğurup yeniden aç, hamur bitmeden siparişi tamamla |
 | Kalbi | Hamurun canlı hareketi, elle yoğurma ve sesleri |
 | Yer | Sıcak, aydınlık bir mahalle fırını |
-| Durum | 56 bölüm oynanıyor. Türkçe ve İngilizce |
+| Durum | 62 bölüm ve bir özel sipariş (Çay saati) oynanıyor. Türkçe ve İngilizce |
 | Şu an yok | Reklam, satın alma, can, süre baskısı, kaybetme cezası |
 | Hedef | iPhone ve Android |
 
@@ -48,7 +48,7 @@ Dikkat: 14. bölümdeki kesin kararlara uymayan fikir verme. Oyunda zaten olan �
 
 ## 2. Bir bölüm baştan sona
 
-1. **Ana menü:** Logo, ortada dokununca esneyen canlı bir hamur topu, Başla, Ayarlar ve Vitrin.
+1. **Ana menü:** Logo, ortada dokununca yerinde çöküp geri esneyen canlı bir hamur topu, Başla, Ayarlar ve Vitrin.
 2. **Görevler:** Başla'ya basınca hamur ekranda kalır, bölümün görev kartı gelir: kaç kurabiye, hangileri, hangi renkte pişecek, bazen en fazla kaç yoğurma.
 3. **Açılış:** Merdane hamuru kendiliğinden açar, kare çizgileri belirir.
 4. **Kesme:** Alttaki yeşil tepside bakır kalıplar durur. Oyuncu kalıbı sürükler, kalıp uygun yere oturur, altındaki kareler ışıklanır. Bırakınca kurabiye kesilir ve tepsideki yerine uçar.
@@ -115,8 +115,12 @@ Süslenmiş hâlleri: kırmızı şekerli kalp, mor puantiyeli ay, yeşil çam, 
 | Çikolata damlalı kareler | "Damlalı" siparişte kalıbın altında en az bir damla olmalı. Yoğurunca damlalar kaybolur, o yüzden önce bunlar kesilir |
 | İki renkli (sade + kakaolu) | Hamurun bir yanı sade, bir yanı kakaolu başlar. "Sade" sipariş yalnız sade yerden, "kakaolu" yalnız kakaolu yerden kesilir |
 | Ebruli | İki renkli hamur **yoğurunca** ortaya çıkar. "Ebruli" siparişler ancak bundan sonra kesilir |
+| Sarı + mavi | Yan yana iki renk başlar. Sarı sipariş yalnız sarıdan, mavi yalnız maviden kesilir |
+| Yeşil | Sarı ile mavi **yoğurunca** karışır, hamur tek renk yeşil olur. İkisinden biri kalmadıysa yeşil çıkmaz; aşçı bunu söyler ve geri almayı önerir |
 
-Sade, kakaolu ya da damlalı siparişler bitmeden Yoğur tuşu kilitlidir; yoksa bölüm bitirilemez hâle gelirdi. 8. bölümde ilk iki renkli hamur, 18. bölümde ilk damlalı hamur gelir. 56 bölümün 16'sı iki renklidir.
+**Serbest renkli kurabiye:** Renkli bölümlerde bir kalıbın rengi sürekli değişir. Oyuncu onu istediği renkten keser ama yanlış renkten keserse yeşile yetecek hamur kalmaz. Her bölümde en az bir renk yanlış seçimdir.
+
+Sade, kakaolu ya da damlalı siparişler bitmeden Yoğur tuşu kilitlidir; yoksa bölüm bitirilemez hâle gelirdi. 8. bölümde ilk iki renkli hamur, 18. bölümde ilk damlalı hamur gelir. 22. bölümde ilk sarı ve mavi hamur gelir. 62 bölümün 16'sı sade ve kakaolu, 6'sı sarı ve mavidir.
 
 ## 6. Görevler ve fırın
 
@@ -149,7 +153,11 @@ Kazanılan hamur = tepsiden sonra artan kareler + görev ödülleri. Kaba dolar.
 
 Toplam 153 hamur gerekir. Hesaba göre bütün görevleri tutturan biri vitrini **32. bölüm civarında bitirir**; sonrasında hamurun bir işi kalmaz. Bu bilinen bir eksiktir.
 
-56. bölümden sonra 21 ile 56 arasındaki bölümler karışık sırayla yeniden gelir.
+62. bölümden sonra 21 ile 62 arasındaki bölümler karışık sırayla yeniden gelir.
+
+### Sipariş kutusu ve tabela
+
+Poğaça pişince vitrinde bir **Çay saati** kutusu belirir. Dokununca özel bir bölüm açılır: iki yerde yan yana iki kalıp vardır, **"ya bu ya şu"**. Oyuncu birini keser, öbürü kaybolur. Dört ihtimalin dördü de bitirilebilir ama yalnız biri hiç yoğurma istemez. Kutu bitince vitrindeki eski tahta tabela düşer, yerine ışıklı **"Fırınım"** tabelası asılır ve oyundaki bölüm tabelası altın kenarlı olur. Şimdilik bir kutu var; sıradaki ürünlere de kutu eklenebilir.
 
 ## 8. Kişiler
 
@@ -195,41 +203,47 @@ Toplam 153 hamur gerekir. Hesaba göre bütün görevleri tutturan biri vitrini 
 | 19 | 5×4 | yıldız, çam, 2 ay, şeker (damlalı) | 1 | 3 | altın | en fazla 1 yoğurma |
 | 20 | 5×4 | yıldız (sade), havuç (sade), şeker (sade), havuç (kakaolu), şeker (kakaolu), ay (ebruli) | 1 | 2 | altın |  |
 | 21 | 5×4 | kalp (damlalı), kalp, ay, havuç (damlalı), şeker | 0 | 4 | altın |  |
-| 22 | 5×5 | 2 kurabiye adam, çam, kalp | 1 | 5 | açık | en fazla 1 yoğurma |
-| 23 | 5×4 | 2 ay (sade), havuç (kakaolu), şeker (kakaolu), yıldız (ebruli) | 1 | 4 | altın |  |
-| 24 | 5×5 | kurabiye adam, 2 yıldız, taç | 1 | 4 | koyu | en fazla 1 yoğurma |
-| 25 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | altın |  |
-| 26 | 5×5 | kalp (sade), taç (kakaolu), yıldız (ebruli), havuç (ebruli), 2 şeker (ebruli) | 1 | 4 | altın |  |
-| 27 | 5×5 | kurabiye adam, yıldız, çam, kalp, havuç | 1 | 3 | altın | en fazla 1 yoğurma |
-| 28 | 5×5 | 2 taç, 2 havuç, 2 şeker | 0 | 5 | açık |  |
-| 29 | 5×5 | yıldız (sade), çam (kakaolu), kalp (ebruli), çam (ebruli), ay (ebruli) | 1 | 5 | altın | en fazla 1 yoğurma |
-| 30 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | koyu |  |
-| 31 | 5×5 | kurabiye adam, çam, 2 çam (damlalı), şeker | 1 | 5 | altın |  |
-| 32 | 5×5 | ay (sade), şeker (sade), çam (kakaolu), yıldız (ebruli), çam (ebruli), kalp (ebruli) | 2 | 3 | altın | en fazla 2 yoğurma |
-| 33 | 5×5 | 2 kurabiye adam, taç, kalp, şeker | 1 | 2 | altın |  |
-| 34 | 5×5 | kurabiye adam, yıldız, 2 çam, şeker | 2 | 2 | açık | en fazla 2 yoğurma |
-| 35 | 5×5 | kurabiye adam, taç, yıldız, kalp (damlalı), şeker | 1 | 3 | altın |  |
-| 36 | 5×5 | yıldız (sade), havuç (sade), şeker (kakaolu), yıldız (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 5 | koyu |  |
-| 37 | 5×5 | kurabiye adam, taç, 2 çam, ay | 1 | 3 | altın | en fazla 1 yoğurma |
-| 38 | 5×5 | kurabiye adam, yıldız, 2 çam, kalp | 2 | 2 | altın |  |
-| 39 | 5×5 | taç (damlalı), 2 taç, ay (damlalı), ay | 1 | 2 | altın | en fazla 1 yoğurma |
-| 40 | 5×5 | 2 havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), taç (ebruli), şeker (ebruli) | 1 | 4 | açık |  |
-| 41 | 5×5 | 3 yıldız, taç, şeker | 1 | 3 | altın |  |
-| 42 | 5×5 | taç, 2 çam, kalp, havuç | 1 | 5 | koyu | en fazla 1 yoğurma |
-| 43 | 6×5 | kalp (sade), kalp (kakaolu), havuç (kakaolu), yıldız (ebruli), çam (ebruli), ay (ebruli), şeker (ebruli) | 1 | 5 | altın |  |
-| 44 | 6×5 | kurabiye adam, 3 yıldız, 2 ay | 1 | 3 | altın | en fazla 1 yoğurma |
-| 45 | 6×5 | taç, 2 yıldız, 2 çam, şeker (damlalı) | 1 | 5 | altın |  |
-| 46 | 6×5 | taç, 4 çam, kalp | 2 | 2 | açık |  |
-| 47 | 6×5 | kurabiye adam (sade), yıldız (sade), havuç (kakaolu), 2 şeker (kakaolu), kalp (ebruli), havuç (ebruli), ay (ebruli) | 1 | 2 | altın | en fazla 1 yoğurma |
-| 48 | 6×5 | 2 kurabiye adam, 2 çam, 2 kalp | 1 | 2 | koyu |  |
-| 49 | 6×5 | taç (damlalı), 3 yıldız, ay, şeker (damlalı) | 1 | 5 | altın | en fazla 1 yoğurma |
-| 50 | 6×5 | 4 yıldız, çam, kalp | 2 | 2 | altın |  |
-| 51 | 6×5 | havuç (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), taç (ebruli), kalp (ebruli), havuç (ebruli) | 2 | 4 | altın |  |
-| 52 | 6×5 | 2 yıldız, taç, çam, 2 ay | 1 | 2 | açık | en fazla 1 yoğurma |
-| 53 | 6×5 | taç (damlalı), 3 yıldız, kalp, havuç | 1 | 3 | altın |  |
-| 54 | 6×5 | taç, 2 yıldız, 3 çam | 2 | 3 | koyu | en fazla 2 yoğurma |
-| 55 | 6×5 | havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), çam (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 4 | altın |  |
-| 56 | 6×5 | 2 kurabiye adam, taç, 3 ay | 1 | 4 | altın |  |
+| 22 | 4×3 | şeker (sarı), şeker (mavi), kalp (yeşil) | 1 | 4 | açık | en fazla 1 yoğurma |
+| 23 | 4×4 | kalp (sarı), kalp (serbest renk), yıldız (yeşil), nokta (yeşil) | 1 | 2 | altın |  |
+| 24 | 5×5 | 2 kurabiye adam, çam, kalp | 1 | 5 | koyu | en fazla 1 yoğurma |
+| 25 | 4×4 | çam (sarı), şeker (sarı), şeker (mavi), ay (serbest renk), kalp (yeşil) | 1 | 1 | altın |  |
+| 26 | 5×4 | 2 ay (sade), havuç (kakaolu), şeker (kakaolu), yıldız (ebruli) | 1 | 4 | altın |  |
+| 27 | 5×5 | kurabiye adam, 2 yıldız, taç | 1 | 4 | altın | en fazla 1 yoğurma |
+| 28 | 5×4 | kalp (sarı), ay (sarı), ay (mavi), ay (serbest renk), kalp (yeşil) | 1 | 3 | açık |  |
+| 29 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | altın | en fazla 1 yoğurma |
+| 30 | 5×5 | kalp (sade), taç (kakaolu), yıldız (ebruli), havuç (ebruli), 2 şeker (ebruli) | 1 | 4 | koyu |  |
+| 31 | 5×4 | yıldız (sarı), ay (sarı), nokta (mavi), çam (serbest renk), ay (yeşil), şeker (yeşil) | 1 | 2 | altın |  |
+| 32 | 5×5 | kurabiye adam, yıldız, çam, kalp, havuç | 1 | 3 | altın | en fazla 1 yoğurma |
+| 33 | 5×5 | 2 taç, 2 havuç, 2 şeker | 0 | 5 | altın |  |
+| 34 | 5×5 | çam (sarı), şeker (sarı), ay (mavi), çam (serbest renk), yıldız (yeşil), ay (yeşil), şeker (yeşil) | 1 | 2 | açık | en fazla 1 yoğurma |
+| 35 | 5×5 | yıldız (sade), çam (kakaolu), kalp (ebruli), çam (ebruli), ay (ebruli) | 1 | 5 | altın |  |
+| 36 | 5×5 | 2 kurabiye adam, taç, şeker | 1 | 3 | koyu |  |
+| 37 | 5×5 | kurabiye adam, çam, 2 çam (damlalı), şeker | 1 | 5 | altın | en fazla 1 yoğurma |
+| 38 | 5×5 | ay (sade), şeker (sade), çam (kakaolu), yıldız (ebruli), çam (ebruli), kalp (ebruli) | 2 | 3 | altın |  |
+| 39 | 5×5 | 2 kurabiye adam, taç, kalp, şeker | 1 | 2 | altın | en fazla 1 yoğurma |
+| 40 | 5×5 | kurabiye adam, yıldız, 2 çam, şeker | 2 | 2 | açık |  |
+| 41 | 5×5 | kurabiye adam, taç, yıldız, kalp (damlalı), şeker | 1 | 3 | altın |  |
+| 42 | 5×5 | yıldız (sade), havuç (sade), şeker (kakaolu), yıldız (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 5 | koyu | en fazla 1 yoğurma |
+| 43 | 5×5 | kurabiye adam, taç, 2 çam, ay | 1 | 3 | altın |  |
+| 44 | 5×5 | kurabiye adam, yıldız, 2 çam, kalp | 2 | 2 | altın | en fazla 2 yoğurma |
+| 45 | 5×5 | taç (damlalı), 2 taç, ay (damlalı), ay | 1 | 2 | altın |  |
+| 46 | 5×5 | 2 havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), taç (ebruli), şeker (ebruli) | 1 | 4 | açık |  |
+| 47 | 5×5 | 3 yıldız, taç, şeker | 1 | 3 | altın | en fazla 1 yoğurma |
+| 48 | 5×5 | taç, 2 çam, kalp, havuç | 1 | 5 | koyu |  |
+| 49 | 6×5 | kalp (sade), kalp (kakaolu), havuç (kakaolu), yıldız (ebruli), çam (ebruli), ay (ebruli), şeker (ebruli) | 1 | 5 | altın | en fazla 1 yoğurma |
+| 50 | 6×5 | kurabiye adam, 3 yıldız, 2 ay | 1 | 3 | altın |  |
+| 51 | 6×5 | taç, 2 yıldız, 2 çam, şeker (damlalı) | 1 | 5 | altın |  |
+| 52 | 6×5 | taç, 4 çam, kalp | 2 | 2 | açık | en fazla 2 yoğurma |
+| 53 | 6×5 | kurabiye adam (sade), yıldız (sade), havuç (kakaolu), 2 şeker (kakaolu), kalp (ebruli), havuç (ebruli), ay (ebruli) | 1 | 2 | altın |  |
+| 54 | 6×5 | 2 kurabiye adam, 2 çam, 2 kalp | 1 | 2 | koyu | en fazla 1 yoğurma |
+| 55 | 6×5 | taç (damlalı), 3 yıldız, ay, şeker (damlalı) | 1 | 5 | altın |  |
+| 56 | 6×5 | 4 yıldız, çam, kalp | 2 | 2 | altın |  |
+| 57 | 6×5 | havuç (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), taç (ebruli), kalp (ebruli), havuç (ebruli) | 2 | 4 | altın | en fazla 2 yoğurma |
+| 58 | 6×5 | 2 yıldız, taç, çam, 2 ay | 1 | 2 | açık |  |
+| 59 | 6×5 | taç (damlalı), 3 yıldız, kalp, havuç | 1 | 3 | altın | en fazla 1 yoğurma |
+| 60 | 6×5 | taç, 2 yıldız, 3 çam | 2 | 3 | koyu |  |
+| 61 | 6×5 | havuç (sade), ay (sade), ay (kakaolu), şeker (kakaolu), kurabiye adam (ebruli), çam (ebruli), havuç (ebruli), şeker (ebruli) | 1 | 4 | altın |  |
+| 62 | 6×5 | 2 kurabiye adam, taç, 3 ay | 1 | 4 | altın | en fazla 1 yoğurma |
 
 ## 12. Oyundaki yazılar
 

@@ -32,24 +32,31 @@ const FLAT = 0.34;
 
 export class Dough {
   r: THREE.WebGLRenderer; scene = new THREE.Scene(); cam = new THREE.OrthographicCamera(); g: THREE.PlaneGeometry; m: THREE.Mesh; h = new Float32Array(N * N); d = new Float32Array(N * N); v = new Float32Array(N * N); base = new Float32Array(N * N);
+  /** distance to the outline at every point, and the shoulder of each row: the points near the outline are moved onto it, so the edge is a clean line */
+  D = new Float32Array(N * N).fill(-9); rw = new Float32Array(N).fill(1); rh = new Float32Array(N).fill(1);
   w = 1; hh = 1; unit = 60; cx = 0; cy = 0;
   mode: 'sheet' | 'gather' | 'ball' | 'roll' | 'none' = 'none'; sheet: Sheet | null = null; from: Float32Array | null = null; to: Float32Array | null = null; next: Sheet | null = null; t = 0; R = 1;
   /** 0 = craggy scraps, 1 = silky */ silk = 1; soft = 0; roller = new Roller(N, at); get row() { return this.roller.row; } grab: { x: number; y: number } | null = null; pull = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }; spot = { x: 0, y: 0 }; c = { x: 0, y: 0, vx: 0, vy: 0 }; press = 0; pressV = 0; fold = { x: 0, y: 0 }; quiver = 0; awake = 1; rise = 0;
   tint: THREE.DataTexture; tdata = new Uint8Array(64 * 4); U: Record<string, { value: unknown }>; chips: THREE.InstancedMesh; dust: Dust; raw = 0;
   /** two doughs: which squares are cocoa, how much they have blended (0..1), and how fine the swirl is (0 = two halves, 1 = thin marbling) */
+  /** yellow and blue: how far the two have become one green (0..1), and whether they are being kneaded together right now */
+  melt = 0; meltTo = 0; mixing = false;
   tones: THREE.DataTexture; tone = new Uint8Array(64 * 4); blend = 0; blendTo = 0; swirl = 1; swirlTo = 1; spread = 1; ballSpread = 1;
   constructor(canvas: HTMLCanvasElement) {
     const r = (this.r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping;
     const sun = new THREE.DirectionalLight('#ffe4b8', 2.75); sun.position.set(-9, 13, -7); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 6.5, bottom: -6.5, near: 4, far: 34 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05; sun.shadow.radius = 4; this.scene.add(sun, new THREE.HemisphereLight('#fff0d8', '#a8683a', 1.2));
     const front = new THREE.DirectionalLight('#ffe6d2', 0.45); front.position.set(6, 8, 9); this.scene.add(front);
-    this.tint = new THREE.DataTexture(this.tdata, 8, 8); this.tint.needsUpdate = true; this.tones = new THREE.DataTexture(this.tone, 8, 8); this.tones.magFilter = this.tones.minFilter = THREE.LinearFilter; this.tones.needsUpdate = true; this.U = { tones: { value: this.tones }, blend: { value: 0 }, swirl: { value: 1 }, spread: { value: 1 }, share: { value: 0.5 }, cells: { value: this.tint }, dim: { value: new THREE.Vector2(1, 1) }, silk: { value: 1 }, line: { value: 1 }, off: { value: new THREE.Vector2() }, bake: { value: 0 } };
+    this.tint = new THREE.DataTexture(this.tdata, 8, 8); this.tint.needsUpdate = true; this.tones = new THREE.DataTexture(this.tone, 8, 8); this.tones.magFilter = this.tones.minFilter = THREE.LinearFilter; this.tones.needsUpdate = true; this.U = { pal: { value: 0 }, melt: { value: 0 }, tones: { value: this.tones }, blend: { value: 0 }, swirl: { value: 1 }, spread: { value: 1 }, share: { value: 0.5 }, cells: { value: this.tint }, dim: { value: new THREE.Vector2(1, 1) }, silk: { value: 1 }, line: { value: 1 }, off: { value: new THREE.Vector2() }, bake: { value: 0 } };
     const g = (this.g = new THREE.PlaneGeometry(SPAN, SPAN, N - 1, N - 1)); g.rotateX(-Math.PI / 2); const mat = new THREE.MeshStandardMaterial({ roughness: 0.78 });
     mat.onBeforeCompile = (s) => { Object.assign(s.uniforms, this.U); s.vertexShader = 'varying vec3 vP;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvP=position;');
-      s.fragmentShader = NOISE + 'varying vec3 vP;uniform sampler2D cells;uniform vec2 dim,off;uniform sampler2D tones;uniform float silk,line,bake,blend,swirl,spread,share;\n' + s.fragmentShader.replace('#include <color_fragment>', `if(vP.y<-.004)discard;vec3 q=vec3(vP.x-off.x,vP.y*.6,vP.z-off.y);float n=fbm(q*2.6),e=smoothstep(-.02,.20,vP.y);
+      s.fragmentShader = NOISE + 'varying vec3 vP;uniform sampler2D cells;uniform vec2 dim,off;uniform sampler2D tones;uniform float pal,melt,silk,line,bake,blend,swirl,spread,share;\n' + s.fragmentShader.replace('#include <color_fragment>', `if(vP.y<-.0006)discard;vec3 q=vec3(vP.x-off.x,vP.y*.6,vP.z-off.y);float n=fbm(q*2.6),e=smoothstep(-.02,.20,vP.y);
 vec3 c=mix(vec3(.78,.46,.17),mix(vec3(.86,.60,.33),vec3(.92,.70,.44),smoothstep(.35,.62,n)),e);float fl=smoothstep(.50,.80,fbm(q*5.1+7.)+.10*(1.-silk));c=mix(c,vec3(.96,.86,.73),fl*.60*e);
 vec2 tk=clamp(vP.xz*spread+dim*.5+(vec2(fbm(q*2.3+3.),fbm(q*2.3+19.))-.48)*.34,vec2(.5),dim-.5);float co=smoothstep(.44,.56,texture2D(tones,tk/8.).r);
 if(blend>.001){vec2 b=vP.xz-off;float tw=swirl*3.4*exp(-dot(b,b)*.30),cs=cos(tw+.6),sn=sin(tw+.6);b=mat2(cs,-sn,sn,cs)*b;vec2 w2=vec2(vn(vec3(b*.85,2.)),vn(vec3(b*.85+7.,5.)))-.5;b+=w2*(.35+2.1*swirl);float st=sin(b.x*mix(1.1,6.6,swirl)+vn(vec3(b*2.2,9.))*2.2*swirl);co=mix(co,smoothstep(-.13,.13,st-cos(3.1416*share)),blend);}
-vec3 cc=mix(vec3(.075,.026,.010),mix(vec3(.155,.054,.021),vec3(.225,.082,.034),smoothstep(.35,.62,n)),e);cc=mix(cc,vec3(.62,.42,.30),fl*.20*e);c=mix(c,cc,co);c*=.955+.09*vn(q*42.);
+vec3 cc=mix(vec3(.075,.026,.010),mix(vec3(.155,.054,.021),vec3(.225,.082,.034),smoothstep(.35,.62,n)),e);cc=mix(cc,vec3(.62,.42,.30),fl*.20*e);c=mix(c,cc,co);
+if(pal>.5){float g=smoothstep(.35,.62,n);vec3 y=mix(vec3(.78,.40,.015),mix(vec3(.90,.57,.018),vec3(.97,.69,.045),g),e),u=mix(vec3(.07,.13,.50),mix(vec3(.10,.23,.88),vec3(.17,.33,.97),g),e),v=mix(vec3(.08,.30,.03),mix(vec3(.25,.68,.06),vec3(.36,.80,.12),g),e);
+y=mix(y,vec3(.86,.24,.012),smoothstep(.70,.86,vn(q*21.))*.5);u=mix(u,vec3(.05,.07,.36),smoothstep(.70,.86,vn(q*14.))*.45);v=mix(v,vec3(.93,.84,.22),smoothstep(.70,.86,vn(q*17.))*.45);c=mix(mix(y,u,co),v,melt);c=mix(c,vec3(.96,.90,.80),fl*.22*e);}
+c*=.955+.09*vn(q*42.);
 vec2 k=vP.xz+dim*.5;vec4 z=texture2D(cells,(floor(k)+.5)/8.);vec2 f=abs(fract(k)-.5);float inset=smoothstep(.49,.40,max(f.x,f.y));if(k.x>0.&&k.y>0.&&k.x<dim.x&&k.y<dim.y){c=mix(c,z.rgb*z.rgb,z.a*(.35+.65*inset)*line);}
 diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.10,.075,.05);'); };
     this.m = new THREE.Mesh(g, mat); this.m.castShadow = this.m.receiveShadow = true; this.m.frustumCulled = false; this.scene.add(this.m);
@@ -65,14 +72,14 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   toScreen(x: number, z: number, y = 0) { return [this.cx + x * this.unit, this.cy + (z * SIN - y * COS) * this.unit] as const; }
   radius(n: number) { return Math.cbrt(n * 0.31) * 1.02; }
   /** colours the squares; a square that was cut out keeps its old colour, so its neighbours do not change */
-  paint(s: Sheet) { const same = this.sheet && this.sheet.w === s.w && this.sheet.h === s.h, plain = s.c.find((v) => v) === 3 ? 255 : 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const v = x < s.w && y < s.h ? s.c[y * s.w + x]! : 0, i = (y * 8 + x) * 4; if (v) this.tone[i] = v === 3 ? 255 : 0; else if (!same) this.tone[i] = plain; } this.tones.needsUpdate = true; const a = s.c.filter((v) => v === 3).length, b = s.c.filter((v) => v === 1 || v === 2).length; if (a && b) this.U.share!.value = a / (a + b); else if (!s.c.includes(4)) this.U.share!.value = 0.5; }
-  settle(s: Sheet) { this.blend = this.blendTo = s.c.includes(4) ? 1 : 0; this.swirl = this.swirlTo = 1; }
+  paint(s: Sheet) { const same = this.sheet && this.sheet.w === s.w && this.sheet.h === s.h, dark = (v: number) => v === 3 || v === 6, plain = dark(s.c.find((v) => v) ?? 0) ? 255 : 0; this.U.pal!.value = s.c.some((v) => v > 4) ? 1 : 0; for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const v = x < s.w && y < s.h ? s.c[y * s.w + x]! : 0, i = (y * 8 + x) * 4; if (v) this.tone[i] = dark(v) ? 255 : 0; else if (!same) this.tone[i] = plain; } this.tones.needsUpdate = true; const a = s.c.filter(dark).length, b = s.c.filter((v) => v === 1 || v === 2 || v === 5).length; if (a && b) this.U.share!.value = a / (a + b); else if (!s.c.includes(4) && !s.c.includes(7)) this.U.share!.value = 0.5; }
+  settle(s: Sheet) { this.mixing = false; this.melt = this.meltTo = s.c.includes(7) ? 1 : 0; this.blend = this.blendTo = s.c.includes(4) ? 1 : 0; this.swirl = this.swirlTo = 1; }
   setSheet(s: Sheet) { this.mode = 'sheet'; this.paint(s); this.settle(s); this.spread = 1; this.sheet = s; this.to = edge(s); this.t = 1; this.flat(s); this.U.dim!.value = new THREE.Vector2(s.w, s.h); this.U.line!.value = 1; this.silk = 1; this.rest(); this.putChips(); this.awake = 1; }
   /** the resting shape of a sheet, with lightly scored squares */
   flat(s: Sheet) { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, D = this.to![k]!; let o = dome(D, 0.30, FLAT); if (D > 0.05) { const x = at(i), y = at(j), u = x + s.w / 2, v = y + s.h / 2, fu = u - Math.round(u), fv = v - Math.round(v); o -= 0.048 * Math.max(Math.exp(-fu * fu * 420), Math.exp(-fv * fv * 420)) * Math.min(1, D * 5) - 0.02 * lump(x * 0.6, y * 0.6); } this.base[k] = o; } }
   setBall(n: number, silk = 1, s?: Sheet) { this.mode = 'ball'; this.sheet = null; this.R = this.radius(n); if (s) { this.paint(s); this.settle(s); this.U.dim!.value = new THREE.Vector2(s.w, s.h); this.spread = this.ballSpread = (Math.max(s.w, s.h) * 0.46) / this.R; } this.silk = silk; this.U.line!.value = 0; this.chips.count = 0; this.rest(); this.awake = 1; }
-  gather(s: Sheet, n: number) { this.paint(s); this.settle(s); if (!s.c.includes(4)) { this.blendTo = mixed(s) === 4 ? 1 : 0; this.swirl = this.swirlTo = this.blendTo ? 0 : 1; } this.ballSpread = 1; this.from = edge(s); this.R = this.radius(n); this.mode = 'gather'; this.t = 0; this.silk = 0; this.U.line!.value = 0; this.chips.count = 0; this.fold = { x: Math.random() * 9, y: Math.random() * 9 }; this.rest(); }
-  startRoll(next: Sheet) { this.mode = 'roll'; this.next = next; this.swirlTo = 1; if (!next.c.includes(4)) { this.paint(next); this.U.dim!.value = new THREE.Vector2(next.w, next.h); } this.to = edge(next); this.grab = null; }
+  gather(s: Sheet, n: number) { this.gentle = false; this.paint(s); this.settle(s); if (!s.c.includes(4) && !s.c.includes(7)) { const two = mixed(s); this.mixing = two === 7; this.blendTo = two === 4 || two === 7 ? 1 : 0; this.swirl = this.swirlTo = this.blendTo ? 0 : 1; } this.ballSpread = 1; this.from = edge(s); this.R = this.radius(n); this.mode = 'gather'; this.t = 0; this.silk = 0; this.U.line!.value = 0; this.chips.count = 0; this.fold = { x: Math.random() * 9, y: Math.random() * 9 }; this.rest(); }
+  startRoll(next: Sheet) { this.mode = 'roll'; this.next = next; this.swirlTo = 1; if (next.c.includes(7)) this.meltTo = 1; if (!next.c.includes(4) && !next.c.includes(7)) { this.paint(next); this.U.dim!.value = new THREE.Vector2(next.w, next.h); } this.to = edge(next); this.grab = null; }
   hide() { this.mode = 'none'; this.m.visible = false; this.chips.count = 0; this.awake = 2; }
   rest() { this.m.visible = true; Object.assign(this.pull, { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }); Object.assign(this.c, { x: 0, y: 0, vx: 0, vy: 0 }); this.grab = null; this.press = this.pressV = 0; }
   putChips() { const s = this.sheet!, M = new THREE.Matrix4(); let n = 0; s.c.forEach((v, i) => { if (v !== 2) return; const x = (i % s.w) - s.w / 2 + 0.5, z = ((i / s.w) | 0) - s.h / 2 + 0.5; for (let k = 0; k < 3; k++) { const a = k * 2.1 + i; M.makeRotationFromEuler(new THREE.Euler(Math.sin(i + k) * 0.25, 0, Math.cos(i * 3 + k) * 0.25)); M.setPosition(x + Math.cos(a) * 0.23, FLAT - 0.015, z + Math.sin(a) * 0.23); this.chips.setMatrixAt(n++, M); } }); this.chips.count = n; this.chips.instanceMatrix.needsUpdate = true; }
@@ -80,8 +87,10 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
   mark(cells: [number, number, string, number][]) { this.tdata.fill(0); for (const [x, y, c, a] of cells) { const i = (y * 8 + x) * 4, v = parseInt(c.slice(1), 16); this.tdata.set([v >> 16, (v >> 8) & 255, v & 255, a * 255], i); } this.tint.needsUpdate = true; this.awake = Math.max(this.awake, 0.1); }
   /** a push that runs through the dough as a wave */
   bump(x: number, y: number, p: number, r = 0.8) { for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = ((at(i) - x) ** 2 + (at(j) - y) ** 2) / (r * r); if (q < 6) this.v[j * N + i]! -= p * Math.exp(-q) * (1 - q * 0.6); } this.awake = 1; }
-  down(x: number, y: number) { if (this.mode !== 'ball') return; const l = Math.hypot(x, y), k = l > this.R * 0.95 ? (this.R * 0.95) / l : 1; this.grab = { x: x * k, y: y * k }; this.spot = { ...this.grab }; this.pull.tx = this.pull.ty = 0; this.pressV += 3.2; this.bump(this.grab.x, this.grab.y, 1.6, 0.7); this.fold.x += 1.7 + Math.random(); this.fold.y += 1.1; this.awake = 1; }
-  move(x: number, y: number) { if (!this.grab) return; let dx = x - this.grab.x, dy = y - this.grab.y; const l = Math.hypot(dx, dy), m = this.R * 1.55, k = l > 0 ? (m * (1 - Math.exp(-l / m))) / l : 1; this.pull.tx = dx * k; this.pull.ty = dy * k; this.awake = 1; }
+  /** in the menu the ball is only squeezed: it stays where it is, sinks under the finger and springs back */
+  gentle = false;
+  down(x: number, y: number) { if (this.mode !== 'ball') return; const l = Math.hypot(x, y), k = l > this.R * 0.95 ? (this.R * 0.95) / l : 1; this.grab = { x: x * k, y: y * k }; this.spot = { ...this.grab }; this.pull.tx = this.pull.ty = 0; if (this.gentle) { this.pressV += 2; this.bump(this.grab.x, this.grab.y, 0.7, 0.8); this.awake = 1; return; } this.pressV += 3.2; this.bump(this.grab.x, this.grab.y, 1.6, 0.7); this.fold.x += 1.7 + Math.random(); this.fold.y += 1.1; this.awake = 1; }
+  move(x: number, y: number) { if (!this.grab) return; if (this.gentle) { const l = Math.hypot(x, y), k = l > this.R * 0.6 ? (this.R * 0.6) / l : 1; this.pull.tx = (x * k - this.grab.x) * 0.1; this.pull.ty = (y * k - this.grab.y) * 0.1; this.spot.x += (x * k - this.spot.x) * 0.35; this.spot.y += (y * k - this.spot.y) * 0.35; this.awake = 1; return; } let dx = x - this.grab.x, dy = y - this.grab.y; const l = Math.hypot(dx, dy), m = this.R * 1.55, k = l > 0 ? (m * (1 - Math.exp(-l / m))) / l : 1; this.pull.tx = dx * k; this.pull.ty = dy * k; this.awake = 1; }
   up() { if (!this.grab) return; this.grab = null; this.pull.tx = this.pull.ty = 0; this.awake = 1; }
   /** the pin runs from z0 to z1; returns how much of the sheet is open (0..1) */
   finishRoll() { const n = this.next!; this.setSheet(n); this.bump(0, 0, 0.35, 2.4); }
@@ -94,34 +103,50 @@ diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveR
         let e = 0; for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const k = j * N + i, lap = d[k - 1]! + d[k + 1]! + d[k - N]! + d[k + N]! - 4 * d[k]!; v[k]! += q * (lap * 900 - d[k]! * 150 - v[k]! * 9); e += Math.abs(v[k]!); } for (let k = 0; k < d.length; k++) d[k] = clamp(d[k]! + v[k]! * q, -0.5, 0.35); if (e > 60) this.awake = Math.max(this.awake, 0.2);
         const K = this.grab ? 190 : 130, D = this.grab ? 20 : 8.5; P.vx += q * ((P.tx - P.x) * K - P.vx * D); P.vy += q * ((P.ty - P.y) * K - P.vy * D); P.x += P.vx * q; P.y += P.vy * q;
         c.vx += q * ((P.x * 0.16 - c.x) * 90 - c.vx * 8); c.vy += q * ((P.y * 0.16 - c.y) * 90 - c.vy * 8); c.x += c.vx * q; c.y += c.vy * q;
-        this.pressV += q * (((this.grab ? 0.55 : 0) - this.press) * 210 - this.pressV * 11); this.press += this.pressV * q;
+        this.pressV += q * (((this.grab ? (this.gentle ? 0.62 : 0.55) : 0) - this.press) * 210 - this.pressV * (this.gentle && !this.grab ? 7 : 11)); this.press += this.pressV * q;
       }
       if (Math.abs(P.vx) + Math.abs(P.vy) + Math.abs(this.pressV) + Math.abs(P.x) + Math.abs(P.y) > 0.02) this.awake = Math.max(this.awake, 0.15);
       if (this.mode === 'gather') { this.t = Math.min(1, this.t + dt / 0.62); }
-      const z = 1 - Math.exp(-5 * dt); this.blend += (this.blendTo - this.blend) * z; this.swirl += (this.swirlTo - this.swirl) * z; if (Math.abs(this.swirlTo - this.swirl) + Math.abs(this.blendTo - this.blend) > 0.01) this.awake = Math.max(this.awake, 0.2);
+      const z = 1 - Math.exp(-5 * dt); this.blend += (this.blendTo - this.blend) * z; this.swirl += (this.swirlTo - this.swirl) * z; this.melt += (this.meltTo - this.melt) * z; this.U.melt!.value = this.melt; if (Math.abs(this.swirlTo - this.swirl) + Math.abs(this.blendTo - this.blend) + Math.abs(this.meltTo - this.melt) > 0.01) this.awake = Math.max(this.awake, 0.2);
       if (this.mode === 'roll') { let a = 0; for (const r of this.row) a += r; this.spread = lerp(this.ballSpread, 1, smooth(a / N)); } this.U.blend!.value = this.blend; this.U.swirl!.value = this.swirl; this.U.spread!.value = this.spread;
       this.shape(h); this.upload();
     }
     this.r.render(this.scene, this.cam); return true;
   }
   shape(h: Float32Array) {
-    const { d, R, mode, pull: P, c, spot: S, fold: F } = this, silk = this.silk, amp = 0.05 + 0.27 * (1 - silk), r2 = 2 * (R * 0.52) ** 2, gx = S.x + P.x, gy = S.y + P.y, len = Math.hypot(P.x, P.y), press = this.press, wide = 1 + press * 0.10, H0 = R * 0.92 * (1 - press * 0.16 + this.rise), Hp = this.t, far2 = mode === 'ball' ? (R * 1.25 + len + 0.3) ** 2 : 0, pr = 2 * (R * 0.36) ** 2;
-    if (mode === 'sheet') { const b = this.base; for (let k = 0; k < h.length; k++) { const o = b[k]!; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o; } return; }
+    const { d, R, mode, pull: P, c, spot: S, fold: F } = this, silk = this.silk, amp = 0.05 + 0.27 * (1 - silk), r2 = 2 * (R * 0.52) ** 2, gx = S.x + P.x, gy = S.y + P.y, len = Math.hypot(P.x, P.y), press = this.press, wide = 1 + press * (this.gentle ? 0.15 : 0.10), H0 = R * 0.92 * (1 - press * (this.gentle ? 0.24 : 0.16) + this.rise), Hp = this.t, far2 = mode === 'ball' ? (R * 1.25 + len + 0.3) ** 2 : 0, pr = 2 * (R * 0.36) ** 2;
+    const DD = this.D; if (mode === 'sheet') { DD.set(this.to!); this.rw.fill(0.30); this.rh.fill(FLAT); const b = this.base; for (let k = 0; k < h.length; k++) { const o = b[k]!; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o; } return; }
     const ballD = (x: number, y: number) => { const w = Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / r2), u = (x - c.x - (P.x - c.x) * w) / wide, z = (y - c.y - (P.y - c.y) * w) / wide, a = Math.atan2(z, u); return R * (1 + (1 - silk) * (0.07 * Math.sin(a * 5 + F.x) + 0.05 * Math.sin(a * 9 + F.y)) + 0.012 * Math.sin(a * 3 + 1)) - Math.hypot(u, z); };
     const wr = (x: number, y: number, e: number) => { const a = lump(x + F.x, y + F.y), b = lump(x * 0.7 - F.y, y * 0.7 + F.x); return amp * e * (a * 0.8 - 0.55 * Math.exp(-((b * 9) ** 2)) * (1 - silk * 0.8)); };
     for (let j = 0; j < N; j++) {
-      const y = at(j), kr = mode === 'roll' ? smooth(this.row[j]!) : 0;
+      const y = at(j), kr = mode === 'roll' ? smooth(this.row[j]!) : 0, tg = mode === 'gather' ? smooth(Hp) : 1; this.rw[j] = mode === 'roll' ? lerp(R, 0.30, kr) : lerp(0.30, R, tg); this.rh[j] = mode === 'roll' ? lerp(H0, FLAT, Math.sqrt(kr)) : lerp(FLAT, H0, tg);
       for (let i = 0; i < N; i++) {
-        const x = at(i), k = j * N + i; let o: number;
+        const x = at(i), k = j * N + i; let o: number, D = -9;
         if (far2 > 0 && (x - c.x) ** 2 + (y - c.y) ** 2 > far2) o = FLOOR;
-        else if (mode === 'ball') { const D = ballD(x, y); o = D < -0.6 ? FLOOR : dome(D, R, H0); if (D > 0) { const e = Math.min(1, D * 3); o += wr(x - c.x, y - c.y, e); if (press > 0.01) o -= press * R * 0.62 * Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / pr) * e; o -= Math.min(0.25, len * 0.10) * (1 - Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / r2)) * e; } }
-        else if (mode === 'gather') { const t = smooth(Hp), s = 1 / (1 - 0.35 * Math.sin(Math.min(1, Hp * 1.4) * 1.57)), X = Math.round((x * s) / STEP + (N - 1) / 2), Y = Math.round((y * s) / STEP + (N - 1) / 2), Da = X >= 0 && Y >= 0 && X < N && Y < N ? this.from![Y * N + X]! / s : -2, D = lerp(Da, ballD(x, y), t); o = dome(D, lerp(0.30, R, t), lerp(FLAT, H0, t)); if (D > 0) o += wr(x, y, Math.min(1, D * 3)) * Math.sin(Math.min(1, t * 1.3) * 1.57); }
-        else { const D = lerp(R - Math.hypot(x, y * 1.02), this.to![k]!, kr); o = dome(D, lerp(R, 0.30, kr), lerp(H0, FLAT, Math.sqrt(kr))); if (D > 0) o += wr(x, y, Math.min(1, D * 3)) * (1 - kr); }
-        h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o;
+        else if (mode === 'ball') { D = ballD(x, y); o = D < -0.6 ? FLOOR : dome(D, R, H0); if (D > 0) { const e = Math.min(1, D * 3); o += wr(x - c.x, y - c.y, e); if (press > 0.01) o -= press * R * 0.62 * Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / pr) * e; o -= Math.min(0.25, len * 0.10) * (1 - Math.exp(-((x - gx) ** 2 + (y - gy) ** 2) / r2)) * e; } }
+        else if (mode === 'gather') { const t = smooth(Hp), s = 1 / (1 - 0.35 * Math.sin(Math.min(1, Hp * 1.4) * 1.57)), gx_ = (x * s) / STEP + (N - 1) / 2, gy_ = (y * s) / STEP + (N - 1) / 2, X = Math.floor(gx_), Y = Math.floor(gy_), A = this.from!, q = Y * N + X, fx = gx_ - X, fy = gy_ - Y, Da = X >= 0 && Y >= 0 && X < N - 1 && Y < N - 1 ? lerp(lerp(A[q]!, A[q + 1]!, fx), lerp(A[q + N]!, A[q + N + 1]!, fx), fy) / s : -2; D = lerp(Da, ballD(x, y), t); o = dome(D, lerp(0.30, R, t), lerp(FLAT, H0, t)); if (D > 0) o += wr(x, y, Math.min(1, D * 3)) * Math.sin(Math.min(1, t * 1.3) * 1.57); }
+        else { D = lerp(R - Math.hypot(x, y * 1.02), this.to![k]!, kr); o = dome(D, lerp(R, 0.30, kr), lerp(H0, FLAT, Math.sqrt(kr))); if (D > 0) o += wr(x, y, Math.min(1, D * 3)) * (1 - kr); }
+        DD[k] = D; h[k] = o > 0 ? o + d[k]! * Math.min(1, o * 3) : o;
       }
     }
   }
-  upload() { const { h } = this, p = this.g.attributes.position!.array as Float32Array, n = this.g.attributes.normal!.array as Float32Array, k = 1 / (2 * STEP); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = j * N + i, a = (h[j * N + (i ? i - 1 : 0)]! - h[j * N + (i < N - 1 ? i + 1 : i)]!) * k, b = (h[(j ? j - 1 : 0) * N + i]! - h[(j < N - 1 ? j + 1 : j) * N + i]!) * k, l = 1 / Math.sqrt(a * a + b * b + 1); p[q * 3 + 1] = h[q]!; n[q * 3] = a * l; n[q * 3 + 1] = l; n[q * 3 + 2] = b * l; } this.g.attributes.position!.needsUpdate = this.g.attributes.normal!.needsUpdate = true; this.U.silk!.value = this.silk; (this.U.off!.value as THREE.Vector2).set(this.c.x + this.pull.x * 0.3, this.c.y + this.pull.y * 0.3); }
+  upload() {
+    const { h, D } = this, p = this.g.attributes.position!.array as Float32Array, n = this.g.attributes.normal!.array as Float32Array, k = 1 / (2 * STEP);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const q = j * N + i, L = i ? q - 1 : q, r = i < N - 1 ? q + 1 : q, u = j ? q - N : q, w = j < N - 1 ? q + N : q; let a = (h[L]! - h[r]!) * k, b = (h[u]! - h[w]!) * k, x = at(i), z = at(j), y = h[q]!; const d0 = D[q]!;
+      // the points near the outline slide onto lines that run along it: outline, one step in, two steps in ... fading out further inside
+      if (d0 > -1.6 * STEP && d0 < 5 * STEP) {
+        const gx = (D[r]! - D[L]!) * k, gz = (D[w]! - D[u]!) * k, g = Math.hypot(gx, gz);
+        if (g > 0.25) {
+          const f = 1 - smooth((d0 / STEP - 2) / 3), d1 = d0 + (Math.round(d0 / STEP) * STEP - d0) * f, m = clamp((d1 - d0) / Math.max(g, 0.6), -0.8 * STEP, 0.8 * STEP) / g, W = this.rw[j]!, H = this.rh[j]!; x += gx * m; z += gz * m;
+          /* outside, the height is the mirror image: where a triangle steps over the outline it is cut exactly on it */ y = d1 < 0 ? -dome(-d1, W, H) : dome(d1, W, H) + (d0 > 0 && d1 > 0 ? (y - dome(d0, W, H)) * Math.min(1, d1 / d0) : 0);
+          const e = Math.max(d1, STEP * 0.35), s = ((dome(e + 0.004, W, H) - dome(e - 0.004, W, H)) / 0.008) * f * 0.85; a = a * (1 - f * 0.85) - (gx / g) * s; b = b * (1 - f * 0.85) - (gz / g) * s;
+        }
+      }
+      const l = 1 / Math.sqrt(a * a + b * b + 1); p[q * 3] = x; p[q * 3 + 1] = y; p[q * 3 + 2] = z; n[q * 3] = a * l; n[q * 3 + 1] = l; n[q * 3 + 2] = b * l;
+    }
+    this.g.attributes.position!.needsUpdate = this.g.attributes.normal!.needsUpdate = true; this.U.silk!.value = this.silk; (this.U.off!.value as THREE.Vector2).set(this.c.x + this.pull.x * 0.3, this.c.y + this.pull.y * 0.3);
+  }
 }
 class Dust {
   p: number[][]; i = 0; g = new THREE.BufferGeometry(); u = { value: 100 }; on = 0;

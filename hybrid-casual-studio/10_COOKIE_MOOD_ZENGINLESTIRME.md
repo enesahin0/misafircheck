@@ -1,6 +1,6 @@
 # Cookie Mood: iki rapordan sonra karar taslağı
 
-22 Aralık 2026. ChatGPT ve Antigravity raporları, oyunun gerçek kalıp ve açma kurallarıyla yazılmış geçici bir deneme çözücüsünde sınandı. **Kurucu onayı bekliyor, oyuna henüz bir şey eklenmedi.**
+22 Aralık 2026. ChatGPT ve Antigravity raporları, oyunun gerçek kalıp ve açma kurallarıyla yazılmış geçici bir deneme çözücüsünde sınandı. **Kurucu onayladı, 4. bölümdeki ilk deneme oyuna eklendi** (sonuçlar sonda).
 
 ## 1. Bölüm örneklerinin sonucu
 
@@ -62,3 +62,18 @@ ChatGPT'nin Fırınım planından **çıkardıklarımız:** normal bölümlerdek
 **Kabul ölçütü:** her bölüm çözücüyle kanıtlı; her renkli bölümde serbest kurabiyenin en az bir rengi yanlış seçim; düşünmeden bitirme oranı %60'ın altında (ilk öğretici bölüm hariç); kurucu yazı okumadan anlıyor.
 
 **Açık kalan:** Sekiz kutu da bitince hamurun ne işe yarayacağı. Aday: günlük sipariş.
+
+## 5. İlk deneme yapıldı (22 Aralık)
+
+| Bölüm | Serbest kurabiye için doğru renk | Düşünmeden bitirme |
+|---|---|---|
+| 22 (öğretici) | yok | %100 |
+| 23 | mavi | %45 |
+| 25 | mavi | %45 |
+| 28 | mavi, yeşil | %37 |
+| 31 | mavi | %10 |
+| 34 | sarı | %12 |
+
+Çay saati: 4×4, iki kalp ile "kalp ya da çam" ve "ay ya da havuç". Dört ihtimal de bitiyor, yalnız kalp + ay hiç yoğurmadan bitiyor. Düşünmeden, hiç yoğurmadan bitirme oranı %7.
+
+Henüz bilinmeyen: yazı okumadan anlaşılıyor mu. Bunu ancak ilk kez oynayan biri gösterir.

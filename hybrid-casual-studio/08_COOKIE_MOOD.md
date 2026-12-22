@@ -22,22 +22,30 @@ Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı
 |---|---|
 | Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Dokunulmazsa oyun kendisi yapar |
 | Ses azdı | 21 ses, 42 kayıt; hepsi gerçek kayıt (freesound.org, CC0, liste `hamur/src/snd/CREDITS.md`). Yoğurma ve merdane sesi parmağın hızını izler |
-| 3 bölüm vardı | 56 bölüm (16'sı kakaolu); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`). 56'dan sonra 20 ve sonrası dönerek gelir |
+| 3 bölüm vardı | 62 bölüm (16'sı kakaolu, 6'sı sarı ve mavi); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`, `tools/colour.ts`). 62'den sonra 20 ve sonrası dönerek gelir |
 | Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
 | Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; kadranda tek yeşil bölge ve saatin üstünde BEKLE / BAS! yazısı vardır. **Yalnız saate** basınca çalar ve tepsi çıkar; ilk pişirmede ibre yeşilde oyuncuyu bekler. Ekmek pişirme de aynı fırında |
-| Menü yoktu | Logo, oynanabilir hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
+| Menü yoktu | Logo, dokununca yerinde çöküp geri esneyen hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
 
 ## Teknik
 
 - `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` sesler (kayıtları `art/sounds.py` keser), `main.ts` akış, `text.ts` Türkçe ve İngilizce, `plan.ts` bölüm sırası, görevler ve gelen müşteri.
-- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `oven.py` fırın, duvar, saat ve düz tuşlar, `logo.py` logo ve menü tuşları, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
-- Çalıştırma: `npm run hamur`, tek dosya: `npm run hamur:single`. Testler: `tests/hamur.test.ts`.
+- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `oven.py` fırın, duvar, saat ve düz tuşlar, `logo.py` logo ve menü tuşları, `order.py` sipariş kutusu ve tabelalar, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
+- Çalıştırma: `npm run hamur`, tek dosya: `npm run hamur:single`. Testler: `tests/hamur.test.ts`, `tests/hamur-colour.test.ts`.
+- Renkli hamur: kare değerleri 5 sarı, 6 mavi, 7 yeşil; `tone` içinde `-` = serbest renk. Seçmeli kalıplar: `Level.either` çiftleri. Kutular `src/boxes.json`, kayıtta `boxes`.
+- **Deneme kısayolu:** menüde "Bölüm N" yazısına yarım saniye basılı tutunca bölüm seçme kartı açılır (`main.ts` içinde `TRIAL`). **Mağaza sürümünde `false` yapılacak.**
 
 ## Sırada
 
 Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş ortamda denendiği için gözden kaçmıştı. Hareketi artık `roller.ts` içinde ve 9-144 kare arasında testli.
 
-Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur.
+Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur. Sarı ve mavi hamurdan önceki sürümde 21'i geçmiş oyuncu da 22. bölümden sürer. Poğaçası olan oyuncunun Çay saati kutusu hemen hazırdır.
+
+Düzeltilen resimler (22 Aralık): bütün çam kurabiyelerinin gövdesindeki siyah delik kapatıldı (`bake.py` içinde `solid`); iki renkli bölümlerde kalıbın içindeki hamur artık resmin üstüne konmuyor, kalıpla birlikte çizili (`full_*`).
+
+Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırtıklıydı (`dough.ts` `upload`: kenardaki noktalar dış çizgiye oturtulur), aşçı tepsiye değmiyordu, konuşma balonunun ucu kırıktı, BAŞLA'daki harflerin içi doluydu, COOKIE'deki E belirsizdi, MOOD'daki kurabiyeler aşağıdaydı, dil ağız çizgisinin içinden geçiyordu. Uygulama simgesi artık ısırılmış, göz kırpan kurabiye; damlaları dağınık, logodakiler eskisi gibi. Yarım bırakılan bölümden menüye dönüp küçük bir bölüme başlayınca oyunun takılması da düzeltildi.
+
+**APK yalnız kurucu isteyince yapılır** (22 Aralık kararı).
 
 Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava). **Android paketi hazır** (`com.cookiemood.game`, Android 8+): `npm run hamur:apk` → `hamur/android/app/build/outputs/apk/debug/app-debug.apk`. Deneme imzalıdır, mağazaya konmaz. Simge: `art/appicon.py` → `tools/icons.ts`. Gerçek telefonda henüz denenmedi.
 
@@ -50,7 +58,7 @@ Kurucu: "bu amaç tam yeterli değil gibi." Bakılan oyunlar: Good Pizza Great P
 3. **Yeni hamurlar, her 10 bölümde bir:** iki renkli kakaolu hamur (yoğurunca ebruli olur; düz renkler önce, ebruli sonra), mayalı hamur (bekledikçe kare kazanır), soğuk tereyağı parçaları (yoğurmadan kesilmez), fındık (üstünden kesilmez).
 4. **Mod:** günlük sipariş ve sonsuz gece vardiyası.
 
-Durum: 2 ve kakaolu hamur **yapıldı**. Sırada 1 (fırını yenilemek), sonra mayalı, tereyağlı ve fındıklı hamur, sonra modlar.
+Durum: 2, kakaolu hamur, sarı ve mavi hamur, ilk sipariş kutusu ile yeni tabela **yapıldı**. Kurucu oynayıp karar verince sırada: öbür ürünlerin kutuları (1'in devamı), soğuk tereyağı, yönlü merdane. Gerekçeler `10_COOKIE_MOOD_ZENGINLESTIRME.md`.
 
 ### Kişiler (kurucunun kararı, 22 Aralık)
 

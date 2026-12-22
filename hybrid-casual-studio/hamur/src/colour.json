@@ -1,0 +1,8 @@
+[
+{"w":4,"h":3,"c":[5,5,6,6,5,5,6,6,5,5,6,6],"order":["candy","candy","heart"],"tone":"ybg","par":1,"spare":4},
+{"w":4,"h":4,"c":[5,5,6,6,5,5,6,6,5,5,6,6,5,5,6,6],"order":["heart","heart","star","dot"],"tone":"y-gg","par":1,"spare":2},
+{"w":4,"h":4,"c":[5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6],"order":["tree","candy","candy","moon","heart"],"tone":"yyb-g","par":1,"spare":1},
+{"w":5,"h":4,"c":[5,6,6,5,5,5,6,6,5,5,5,6,6,5,5,5,6,6,5,5],"order":["heart","moon","moon","moon","heart"],"tone":"yyb-g","par":1,"spare":3},
+{"w":5,"h":4,"c":[5,5,5,5,5,5,5,5,5,6,5,5,5,6,6,5,6,6,6,6],"order":["star","moon","dot","tree","moon","candy"],"tone":"yyb-gg","par":1,"spare":2},
+{"w":5,"h":5,"c":[5,5,5,6,6,5,5,5,6,6,5,5,5,6,6,5,5,5,6,6,5,5,5,6,6],"order":["tree","candy","moon","tree","star","moon","candy"],"tone":"yyb-ggg","par":1,"spare":2}
+]

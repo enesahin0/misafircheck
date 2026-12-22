@@ -1,11 +1,17 @@
-// The order of the levels: the one-dough levels with the two-dough ones woven in from the eighth.
+// The order of the levels: the one-dough levels with the two-dough ones woven in from the eighth, and yellow and blue dough from the 22nd.
 import type { Level } from './rules.ts';
 import PLAIN from './levels.json' with { type: 'json' };
 import COCOA from './cocoa.json' with { type: 'json' };
-export const COCOA_AT = [8, 9, 11, 14, 17, 20, 23, 26, 29, 32, 36, 40, 43, 47, 51, 55];
-export const LEVELS: Level[] = (() => { const a = (PLAIN as Level[]).slice(), b = (COCOA as Level[]).slice(), o: Level[] = []; while (a.length || b.length) o.push(b.length && (COCOA_AT.includes(o.length + 1) || !a.length) ? b.shift()! : a.shift()!); return o; })();
+import COLOUR from './colour.json' with { type: 'json' };
+import BOX from './boxes.json' with { type: 'json' };
+const WEAVE = [8, 9, 11, 14, 17, 20, 23, 26, 29, 32, 36, 40, 43, 47, 51, 55];
+export const COLOUR_AT = [22, 23, 25, 28, 31, 34];
+export const LEVELS: Level[] = (() => { const a = (PLAIN as Level[]).slice(), b = (COCOA as Level[]).slice(), o: Level[] = []; while (a.length || b.length) o.push(b.length && (WEAVE.includes(o.length + 1) || !a.length) ? b.shift()! : a.shift()!); (COLOUR as Level[]).forEach((l, i) => o.splice(COLOUR_AT[i]! - 1, 0, l)); return o; })();
+export const COCOA_AT = LEVELS.flatMap((l, i) => (/[cm]/.test(l.tone ?? '') ? [i + 1] : []));
+/** the orders that wait behind a bread in the shop window: some cutters come as a pair, and only one of the two is baked */
+export const BOXES = BOX as Level[];
 /** after the last level the later ones come round again */
-export const level = (i: number): Level => LEVELS[i < LEVELS.length ? i : 20 + ((i * 7) % (LEVELS.length - 20))]!;
+export const level = (i: number): Level => LEVELS[i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))]!;
 export type Bake = 'golden' | 'light' | 'dark';
 /** What a level asks for besides the cookies: a baking colour and, now and then, few kneads. Missing one costs nothing, reaching it brings extra dough. */
 export const goals = (i: number): { bake: Bake; few: boolean } => ({ bake: i < 3 ? 'golden' : i % 6 === 3 ? 'light' : i % 6 === 5 ? 'dark' : 'golden', few: i > 5 && (i % 5 === 1 || i % 5 === 3) });
