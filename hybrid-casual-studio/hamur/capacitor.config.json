@@ -1,0 +1,7 @@
+{
+  "appId": "com.cookiemood.game",
+  "appName": "Cookie Mood",
+  "webDir": "dist",
+  "backgroundColor": "#f3c994",
+  "android": { "allowMixedContent": false }
+}

@@ -39,7 +39,7 @@ Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş
 
 Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur.
 
-Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava), Android paketi.
+Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava). **Android paketi hazır** (`com.cookiemood.game`, Android 8+): `npm run hamur:apk` → `hamur/android/app/build/outputs/apk/debug/app-debug.apk`. Deneme imzalıdır, mağazaya konmaz. Simge: `art/appicon.py` → `tools/icons.ts`. Gerçek telefonda henüz denenmedi.
 
 ## Genişletme planı (kurucu onayladı)
 

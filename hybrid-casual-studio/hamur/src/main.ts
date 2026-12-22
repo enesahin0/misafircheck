@@ -254,5 +254,13 @@ function frame(n: number) {
   dough.step(dt);
 }
 addEventListener('resize', () => layout()); document.addEventListener('visibilitychange', () => { if (document.hidden) void snd.ac?.suspend(); else if (snd.ac) void snd.ac.resume(); }); addEventListener('contextmenu', (e) => e.preventDefault());
-void snd.load(); Object.assign(window, { __h: { dough, snd, save, begin, home, shop, onward, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits } });
+/** the back button of an Android phone: closes a card, then goes to the menu; false = already there, leave the game */
+function back() {
+  if (shopEl.classList.contains('on')) { shopEl.className = 'shop'; home(); return true; }
+  if (modal.classList.contains('on') && ['menu', 'play', 'knead', 'roll'].includes(mode)) { modal.className = 'modal'; return true; }
+  if (mode === 'menu') return false;
+  if (F.dataset.on === 'bake' || (F.dataset.on === 'serve' && !nextB.classList.contains('in'))) return true; // the tray is in the oven or on its way out: nothing to go back to
+  home(); return true;
+}
+void snd.load(); Object.assign(window, { __back: back, __h: { dough, snd, save, begin, home, shop, onward, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits } });
 words(); home(); requestAnimationFrame(frame);
