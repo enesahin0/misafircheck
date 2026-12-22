@@ -13,6 +13,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 4 Oyun kodu | Bitti (MVP) | `src/`, `tests/` |
 | 5 Android | Test APK'sı hazır | `android/`, `04_`, `.github/workflows/` |
 | 6 ASO ve özet | Bitti | `05_`, `store/`, `00_` |
+| 7 Yeni fikirler (kurucu istedi) | Denemeler hazır, seçim bekleniyor | `06_`, `prototypes/` |
 
 ## Alınan kararlar
 
@@ -36,6 +37,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 
 ## Sıradaki adım
 
+0. Kurucu beş denemeyi oynar ve birini seçer (veya Sortacular'la devam eder). Bölümleri yeniden üretmek: `cd prototypes && node build-levels.js`.
 1. Kurucu APK'yı telefonda dener; bulunan hatalar düzeltilir.
 2. Analiz servisi bağlanır (Firebase veya GameAnalytics hesabı gerekir).
 3. Play, AdMob ve RevenueCat hesapları açılınca `04_` belgesindeki "Canlıya geçiş" adımları uygulanır.

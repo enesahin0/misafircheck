@@ -1,0 +1,25 @@
+{
+  const $ = (s) => document.querySelector(s), cv = $('#cv'), c = cv.getContext('2d'); let g = null, cur = null, lv = 0, sc = 1, last = 0, gen = 0;
+  let done = {}; try { done = JSON.parse(localStorage.getItem('bes-deneme') || '{}') || {}; } catch { /* no storage */ }
+  const mute = (f) => { const o = Sound.on, p = Bits.a; Sound.on = false; f(); Sound.on = o; Bits.a = p; };
+  $('#cards').innerHTML = GAMES.map((q, i) => `<button class="card${q.dark ? ' dark' : ''}" style="background:${q.bg}" data-i="${i}"><canvas width="780" height="500"></canvas><div><b>${q.name}</b><span>${q.say}</span><small>${q.near}</small></div></button>`).join('');
+  const posters = () => document.querySelectorAll('.card').forEach((b, i) => { const q = GAMES[i], p = b.querySelector('canvas').getContext('2d'), nul = { win() {}, lose() {}, goal() {}, button() {} }; p.setTransform(1, 0, 0, 1, 0, 0); p.fillStyle = q.bg; p.fillRect(0, 0, 780, 500); mute(() => { const a = q.make(LEVELS[q.key][q.lv], nul); q.poster(a); const z = 500 / q.view[2]; p.setTransform(z, 0, 0, z, 390 - 195 * z, -z * q.view[1]); a.draw(p); }); });
+  $('#cards').onclick = (e) => { const b = e.target.closest('.card'); if (b) location.hash = GAMES[b.dataset.i].id; };
+  const button = () => { const a = g && g.act && g.act(), b = $('#act'); b.style.display = a ? '' : 'none'; if (a) { b.textContent = a.t; b.disabled = !a.on; } };
+  const levels = () => { $('#lv').innerHTML = LEVELS[cur.key].map((_, i) => `<button data-l="${i}" class="${done[cur.id + i] ? 'ok' : ''}" aria-current="${i === lv}" aria-label="Bölüm ${i + 1}">${i + 1}</button>`).join(''); };
+  function load(i) {
+    lv = i; const my = ++gen, live = (f) => (...a) => { if (my === gen) f(...a); }; Bits.a = []; $('#end').className = '';
+    const show = (ok) => (msg) => { const max = LEVELS[cur.key].length - 1; $('#et').textContent = ok ? 'Başardın!' : 'Olmadı'; $('#ep').textContent = msg; if (ok) { Sound.win(); done[cur.id + lv] = 1; try { localStorage.setItem('bes-deneme', JSON.stringify(done)); } catch { /* no storage */ } levels(); } else Sound.bad(); const go = $('#go'), re = $('#re'); go.textContent = ok ? (lv < max ? 'Sıradaki bölüm' : 'Diğer oyunlara bak') : 'Tekrar dene'; go.onclick = () => { if (!ok) { if (g.again) { $('#end').className = ''; g.again(); } else load(lv); } else if (lv < max) load(lv + 1); else location.hash = ''; }; re.style.display = ok || g.again ? '' : 'none'; re.onclick = () => load(lv); $('#end').className = 'on'; };
+    g = cur.make(LEVELS[cur.key][i], { win: live(show(true)), lose: live(show(false)), goal: live((t) => { $('#goal').textContent = t; }), button: live(button) }); window.__g = g; $('#goal').textContent = g.goal; levels(); button();
+  }
+  const size = () => { if (!cur) return; const r = $('#wrap').getBoundingClientRect(); sc = Math.max(0.2, Math.min(r.width / W, r.height / H)); const d = Math.min(devicePixelRatio || 1, 2.5); cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px'; cv.width = r.width * d; cv.height = r.height * d; cv._d = d; cv._x = (r.width - W * sc) / 2; cv._y = (r.height - H * sc) / 2; };
+  const pt = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left - cv._x) / sc, (e.clientY - r.top - cv._y) / sc]; };
+  cv.onpointerdown = (e) => { try { cv.setPointerCapture(e.pointerId); } catch { /* synthetic */ } g.down(...pt(e)); }; cv.onpointermove = (e) => g && g.move(...pt(e)); cv.onpointerup = cv.onpointercancel = () => g && g.up();
+  $('#act').onclick = () => { const a = g.act(); if (a.on) a.f(); }; $('#rs').onclick = () => load(lv); $('#sol').onclick = () => { load(lv); g.solve(); }; $('#back').onclick = () => { location.hash = ''; };
+  $('#lv').onclick = (e) => { const b = e.target.closest('button'); if (b) load(+b.dataset.l); }; $('#snd').onclick = () => { Sound.on = !Sound.on; $('#snd').textContent = Sound.on ? 'Ses açık' : 'Ses kapalı'; $('#snd').setAttribute('aria-pressed', Sound.on); };
+  addEventListener('keydown', (e) => { if (cur && cur.id === 'kopya' && e.code === 'Space' && !$('#end').className) { e.preventDefault(); if (!e.repeat) g.down(0, 0); } });
+  function route() { cur = GAMES.find((q) => '#' + q.id === location.hash) || null; $('#menu').style.display = cur ? 'none' : ''; $('#game').className = cur ? 'on' + (cur.dark ? ' dark' : '') : ''; document.body.style.background = ''; gen++; if (!cur) { g = null; scrollTo(0, 0); return; } $('#game').style.background = cur.bg; $('#name').textContent = cur.name; const f = LEVELS[cur.key].findIndex((_, i) => !done[cur.id + i]); load(f < 0 ? 0 : f); size(); }
+  addEventListener('hashchange', route); new ResizeObserver(size).observe($('#wrap'));
+  const tick = (n) => { requestAnimationFrame(tick); const dt = Math.min(0.05, (n - last) / 1000); last = n; if (!g) return; g.step(dt); Bits.step(dt); const d = cv._d || 1; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(d * sc, 0, 0, d * sc, d * cv._x, d * cv._y); g.draw(c); Bits.draw(c); };
+  route(); requestAnimationFrame(tick); posters(); document.fonts.load('700 20px "Baloo 2"', 'Balıkçı').then(posters, () => {});
+}
