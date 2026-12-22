@@ -1,7 +1,7 @@
 /**
  * Stress test: taps like an impatient player and checks after every pause that what is on
  * screen matches the rules. Needs Playwright and a running `npm run preview`.
- *   node tools/monkey.mjs <level> <seconds> [look]
+ *   node tools/monkey.mjs <level> <seconds> [cityId]
  */
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -10,7 +10,7 @@ const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-un
 const p = await (await b.newContext({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true })).newPage();
 const errors = [];
 p.on('pageerror', (e) => errors.push(String(e)));
-await p.addInitScript((k) => k && localStorage.setItem('sortacular-look', k), process.argv[4]);
+await p.addInitScript((k) => k && localStorage.setItem('sortacular-pin', k), process.argv[4]);
 await p.addInitScript((l) => localStorage.setItem('sortacular-save-v1', JSON.stringify({ level: l, gems: 9000, undo: 50, tube: 9, remix: 9, seen: ['t3', 'chain', 'mystery', 'wet'] })), level);
 await p.goto(url); await p.waitForFunction(() => window.__app); await p.waitForTimeout(500);
 // Software drawing is far slower than any phone; this test is about positions, so skip the picture itself.

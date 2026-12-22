@@ -1,0 +1,12 @@
+/* Carnival poster: warm cream, jungle green, hibiscus red, the black and white wave pavement along the top of every card. */
+html[data-look=carnival]{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath fill='%23fff6dd' d='M0 0h48v16H0z'/%3E%3Cpath fill='%23231f2e' d='M0 8C6 1 14 1 24 8s18 7 24 0v5c-6 5-14 4-24-1S6 6 0 13z'/%3E%3C/svg%3E");
+--panel:#fff3d4;--panel-sh:inset 0 0 0 2px #fffaf0,0 0 0 2.5px #1f7a4d,0 4px 0 2px #0d4a35,0 9px 14px rgba(20,4,40,.35);--ink:#123f31;--icon:#e0325c;--card:#fff3d4;--card-sh:0 0 0 5px #1f7a4d,0 0 0 9px #ffc93d,0 24px 50px rgba(10,2,30,.6);--card-ink:#123f31;--soft:#4c6350;--head:#c41f52;--well:#fbe3ad;--well-sh:inset 0 0 0 2px #f2cd80;--line:#efd08c;
+--boost:linear-gradient(#2c9a5d,#157047);--boost-sh:inset 0 0 0 2.5px #ffd45e,0 5px 0 #0a4230,0 10px 14px rgba(5,20,20,.45);--boost-ink:#fffbe8;--boost-icon:#ffd75e;
+--go:linear-gradient(#ff6a8a,#e52a5c 60%,#c91a50);--go-ink:#fff;--go-sh:inset 0 0 0 2.5px #ffd45e,0 5px 0 #7f0e38,0 12px 18px rgba(20,4,40,.4);--alt:linear-gradient(#24a3b3,#117487);--alt-sh:inset 0 0 0 2.5px #ffd45e,0 5px 0 #0a4b59;--buy:linear-gradient(#2fa863,#157a48);--buy-sh:inset 0 0 0 2.5px #ffd45e,0 5px 0 #0a4a2d;--ad:#2d62c9;--ad-sh:0 4px 0 #1a3d86;
+--good:#178a4e;--hero:linear-gradient(90deg,#d62a5e,#ec6a2c);--warn:#b03a10;--star:#ffb40f;--star-off:#ecd49a;--fill:linear-gradient(90deg,#e52a5c,#ffb12e);--track:#efd495;--sky-ink:#fff6dc;--sky-hot:#ffd75e;--pop-sh:0 4px 0 #b41c55,0 10px 14px rgba(20,0,40,.6);--logo1:#fff6dc;--logo1-sh:0 5px 0 #17764a,0 12px 16px rgba(10,0,40,.55);--logo2:#ffc93d;--logo2-sh:0 5px 0 #d12457,0 13px 16px rgba(10,0,40,.55);--tag:#d62a5e;--note:#fff3d4;--note-ink:#123f31;--veil:18 6 40;--gain:#0f8246}
+html[data-look=carnival] .card{padding-top:36px;background:var(--wave) 50% 6px/48px 16px repeat-x local,var(--card)}
+html[data-look=carnival] .x{top:30px;background:#e52a5c;color:#fff}
+html[data-look=carnival] .cta{text-shadow:0 2px 0 rgba(90,0,40,.45)}
+html[data-look=carnival] .cta.alt,html[data-look=carnival] .gemcta{text-shadow:0 1px 1px rgba(0,40,30,.6)}
+html[data-look=carnival] .offer{box-shadow:inset 0 0 0 2px #ffd45e,0 4px 0 #7f0e38}
+html[data-look=carnival] .moves{color:#c41f52}

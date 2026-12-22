@@ -82,7 +82,7 @@ export class Stage {
     this.pipeline(); this.fit(this.vw, this.vh); if (!state) this.back.snap();
   }
   private pipeline(): void {
-    const q = QUALITY[this.quality]; this.comp?.dispose(); this.comp = new EffectComposer(this.r, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: q.aa }));
+    const q = QUALITY[this.quality]; this.comp?.passes.forEach((p) => p.dispose()); this.comp?.dispose(); this.comp = new EffectComposer(this.r, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: q.aa }));
     this.comp.addPass(new RenderPass(this.scene, this.cam)); this.bloom = new UnrealBloomPass(new Vector2(4, 4), this.look.light.bloom, 0.42, 1.0); this.bloom.enabled = q.bloom; this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.key.castShadow = q.shadow;
   }
   setQuality(q: number, auto = false): void { this.quality = q; this.autoQuality = auto; this.pipeline(); this.resized(); }

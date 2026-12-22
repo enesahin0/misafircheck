@@ -53,7 +53,7 @@ em{font-style:normal}.offer em,.row em,.gemcard em{padding:7px 11px;border-radiu
 @keyframes rise{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
 .tag{width:max-content;margin:6px auto 0;padding:4px 14px;border-radius:12px;background:#ff4d5e;font-size:14px}
 .finale .tag{background:linear-gradient(90deg,#ff7a1a,#ff4d9d)}.normal .tag,.easy .tag{background:#6a4fe0}
-.chain{position:absolute;left:0;right:0;top:calc(35.5vh - 58px);text-align:center;line-height:1.05;opacity:0;transition:opacity .2s;text-shadow:0 2px 8px #0a0b2e,0 0 3px #0a0b2e}
+.chain{position:absolute;left:50%;translate:-50%;width:max-content;padding:5px 16px 7px;border-radius:16px;background:rgba(14,10,40,.66);top:calc(35.5vh - 66px);text-align:center;line-height:1.05;opacity:0;transition:opacity .2s;text-shadow:0 2px 8px #0a0b2e,0 0 3px #0a0b2e}
 .chain.on{opacity:1}.chain b{display:block;font-size:21px;color:#ffe08a}.chain small{font-size:13px}
 .chain.hot b{color:#ffb347;font-size:25px}
 .tip{position:absolute;left:50%;bottom:calc(98px + var(--sab));transform:translateX(-50%);width:max-content;max-width:min(88vw,420px);padding:11px 18px;border-radius:18px;background:#fff;color:#24286a;font-size:17px;line-height:1.25;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}

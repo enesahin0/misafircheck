@@ -22,11 +22,12 @@ export function hang(back: Backdrop, s: Sheet, cut: number, order: number, answe
   m.frustumCulled = false; m.renderOrder = order; back.extra.add(m);
 }
 /** Draws something on its own layer first; `after` may paint only inside it. Then it is copied with an outline. */
-export function layer(s: Sheet, draw: (c: Ctx) => void, line: string, width: number, after?: (c: Ctx) => void): void {
-  const mk = () => { const a = document.createElement('canvas'); a.width = s.W; a.height = s.H; return a.getContext('2d')!; }, a = mk(); a.lineJoin = 'round'; a.save(); draw(a); a.restore();
+export function layer(s: Sheet, draw: (c: Ctx) => void, line: string, width: number, after?: (c: Ctx) => void, box: [number, number, number, number] = [0, 0, s.W, s.H]): void {
+  const x = Math.max(0, Math.floor(box[0])), y = Math.max(0, Math.floor(box[1])), w = Math.min(s.W, Math.ceil(box[0] + box[2])) - x, h = Math.min(s.H, Math.ceil(box[1] + box[3])) - y; if (w < 1 || h < 1) return;
+  const mk = () => { const q = document.createElement('canvas'); q.width = w; q.height = h; return q.getContext('2d')!; }, a = mk(); a.translate(-x, -y); a.lineJoin = 'round'; a.save(); draw(a); a.restore();
   if (after) { a.save(); a.globalCompositeOperation = 'source-atop'; after(a); a.restore(); }
-  if (width > 0) { const b = mk(); b.drawImage(a.canvas, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = line; b.fillRect(0, 0, s.W, s.H); const n = 14; for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; s.c.drawImage(b.canvas, Math.cos(t) * width, Math.sin(t) * width); } }
-  s.c.drawImage(a.canvas, 0, 0);
+  if (width > 0) { const b = mk(); b.drawImage(a.canvas, 0, 0); b.globalCompositeOperation = 'source-in'; b.fillStyle = line; b.fillRect(0, 0, w, h); const n = 12; for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; s.c.drawImage(b.canvas, x + Math.cos(t) * width, y + Math.sin(t) * width); } }
+  s.c.drawImage(a.canvas, x, y);
 }
 /** Rows of dots; size(x, y) 0..1. */
 export function dots(c: Ctx, W: number, H: number, step: number, col: string, size: (x: number, y: number) => number): void {

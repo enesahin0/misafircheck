@@ -47,8 +47,8 @@ c=mix(c,vec4(f,1.),smoothstep(w,-w,d+.085));if(c.a<.01)discard;gl_FragColor=c;}`
       dots(c, W, base + 20 * k, 9.5 * k, '#3d2f9e', (_, y) => (y / base - 0.42) * 1.9); dots(c, W, base + 20 * k, 9.5 * k, '#7a3aa8', (_, y) => (y / base - 0.68) * 2.6);
       c.fillStyle = '#fff6d8'; for (let i = 0; i < 15; i++) { const x = rng() * W, y = rng() * base * 0.55, r = (2 + rng() * 3.4) * k; c.beginPath(); for (let j = 0; j < 8; j++) { const a = (j / 8) * Math.PI * 2, d = j % 2 ? r * 0.34 : r; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } c.fill(); }
       const mx = W * 0.15, my = base * 0.52, mr = 27 * k;
-      layer(s, (a) => { a.fillStyle = '#ffd42a'; a.beginPath(); a.arc(mx, my, mr, 0, 7); a.fill(); }, INK, 2.4 * k, (a) => { dots(a, W, base, 6 * k, '#ff9a1f', (x, y) => ((x - mx) * 0.7 + (y - my)) / mr * 0.75 - 0.02); });
-      const cloud = (x: number, y: number, z: number) => layer(s, (a) => { a.fillStyle = '#5d6be0'; a.beginPath(); a.arc(x - 24 * z, y - 8 * z, 12 * z, 0, 7); a.arc(x - 4 * z, y - 16 * z, 17 * z, 0, 7); a.arc(x + 19 * z, y - 9 * z, 13 * z, 0, 7); a.rect(x - 24 * z, y - 10 * z, 43 * z, 14 * z); a.fill(); }, INK, 2.2 * k, (a) => dots(a, W, base, 6 * k, '#3a45b8', (_, yy) => (yy - y + 14 * z) / (22 * z)));
+      layer(s, (a) => { a.fillStyle = '#ffd42a'; a.beginPath(); a.arc(mx, my, mr, 0, 7); a.fill(); }, INK, 2.4 * k, (a) => { dots(a, W, base, 6 * k, '#ff9a1f', (x, y) => ((x - mx) * 0.7 + (y - my)) / mr * 0.75 - 0.02); }, [mx - mr * 1.3, my - mr * 1.3, mr * 2.6, mr * 2.6]);
+      const cloud = (x: number, y: number, z: number) => layer(s, (a) => { a.fillStyle = '#5d6be0'; a.beginPath(); a.arc(x - 24 * z, y - 8 * z, 12 * z, 0, 7); a.arc(x - 4 * z, y - 16 * z, 17 * z, 0, 7); a.arc(x + 19 * z, y - 9 * z, 13 * z, 0, 7); a.rect(x - 24 * z, y - 10 * z, 43 * z, 14 * z); a.fill(); }, INK, 2.2 * k, (a) => dots(a, W, base, 6 * k, '#3a45b8', (_, yy) => (yy - y + 14 * z) / (22 * z)), [x - 44 * z, y - 40 * z, 88 * z, 56 * z]);
       cloud(W * 0.87, base * 0.5, 1.05 * k); cloud(W * 0.04, base * 0.77, 0.9 * k);
       hang(back, s, CUT, -9, 0.6);
 
@@ -60,7 +60,7 @@ c=mix(c,vec4(f,1.),smoothstep(w,-w,d+.085));if(c.a<.01)discard;gl_FragColor=c;}`
           layer(f, (a) => { if (win && t < 0.4 && !mid) tower(a, X + w * 0.45, y, 0.85 * k); a.fillStyle = col; a.fillRect(X, y, w, base - y + 60 * k); if (t > 0.72) a.fillRect(X + w * 0.25, y - 8 * k, w * 0.5, 9 * k); }, INK, 1.7 * k, (a) => {
             a.fillStyle = 'rgba(14,14,60,.42)'; a.fillRect(X + w * 0.74, y, w, h + 60 * k); if (!win) return;
             for (let yy = y + 7 * k; yy < base - 4 * k; yy += 11 * k) for (let xx = X + 5 * k; xx < X + w * 0.74 - 6 * k; xx += 8.5 * k) { a.fillStyle = rng() < 0.22 + q.lit * 0.4 ? '#ffd42a' : 'rgba(14,14,60,.5)'; a.fillRect(xx, yy, 4.6 * k, 6.4 * k); }
-          }); x += w;
+          }, [X - 12 * k, y - 44 * k, w + 24 * k, H]); x += w;
         }
       };
       row(44, 96, ['#4a3aa6', '#5a3fae', '#40389a'], false);
