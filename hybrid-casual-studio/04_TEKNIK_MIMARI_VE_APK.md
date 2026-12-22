@@ -2,16 +2,16 @@
 
 ## Teknoloji seçimi
 
-**Seçilen: Phaser 4 + TypeScript + Capacitor 9.**
+**Seçilen: Three.js + TypeScript + Capacitor 9.** İlk sürüm Phaser 4 ile iki boyutluydu. 22 Aralık'ta görüntü üç boyuta taşındı; kurallar, bölümler ve menü akışı aynı kaldı.
 
 | Seçenek | Artısı | Neden seçilmedi / seçildi |
 |---|---|---|
-| **Phaser + Capacitor** | Her şey metin dosyası; tarayıcıda anında denenir; aynı kod Android ve iOS | **Seçildi.** Lisans, editör veya Unity hesabı istemez. Yapay zekâ kodun tamamını yazıp test edebilir |
+| **Three.js + Capacitor** | Her şey metin dosyası; tarayıcıda anında denenir; aynı kod Android ve iOS | **Seçildi.** Lisans, editör veya Unity hesabı istemez. Yapay zekâ kodun tamamını yazıp test edebilir |
 | Unity | Reklam ve analiz SDK'larında en olgun | Sahne dosyaları editör ister, bulut derlemesi lisanslı ve ağır |
 | Flutter / Flame | Hızlı arayüz | Parçacık ve oyun ekosistemi daha dar |
-| Three.js | 3B | Oyun 2B, gereksiz yük |
+| Phaser | 2B için hazır araçlar | İlk sürümde kullanıldı; cam, su, ışık ve yansıma için yetmedi |
 
-**Kabul ettiğimiz risk:** Oyun telefonun WebView'ında çalışır. Eski telefonlarda parçacık efektleri yerel motordan yavaş olabilir. Parçacık sayısı bu yüzden 700 ile sınırlı.
+**Kabul ettiğimiz risk:** Oyun telefonun WebView'ında çalışır. Eski telefonlar üç boyutlu sahnede zorlanabilir. Oyun kare süresini ölçer ve dört kalite kademesi arasında kendiliğinden iner (`src/game/stage.ts`, `QUALITY`). Gerçek telefonda henüz ölçülmedi.
 
 ## Kod haritası
 
@@ -21,9 +21,10 @@
 | `src/config/` | Ekonomi, ürünler ve canlı/deneme ayarları (JSON) |
 | `src/data/levels.json` | Hazır 120 bölüm |
 | `src/services/` | Kayıt, satın alma, reklam, analiz, ses, titreşim, dil |
-| `src/game/`, `src/ui/` | Oyun sahnesi, efektler, menüler |
+| `src/game/`, `src/ui/` | Oyun akışı, raf ve tüpler, havai fişekler, menüler |
+| `src/gfx/` | Üç boyutlu şehir, su, modeller, parçacıklar, oyun saati |
 | `src/i18n/` | İngilizce, Türkçe, Almanca, Fransızca, İspanyolca |
-| `tools/`, `tests/` | Bölüm üretme, simge üretme, yayın denetimi, testler |
+| `tools/`, `tests/` | Bölüm üretme, simge ve mağaza görselleri, yayın denetimi, testler |
 | `android/` | Hazır Android projesi |
 
 ## Neler gerçek, neler deneme modunda?

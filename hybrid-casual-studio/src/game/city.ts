@@ -1,5 +1,4 @@
-/** World tour: night skylines drawn in code. The more shows you finish, the more windows light up. */
-import { makeRng } from '../core/rng';
+/** World tour: sky colours and landmark drawings. gfx/backdrop.ts turns them into the 3D city. */
 
 type C = CanvasRenderingContext2D;
 export interface City { id: string; sky: [string, string, string]; landmark: (c: C, lit: string) => void }
@@ -27,52 +26,3 @@ export const CITIES: City[] = [
 
 export const cityOf = (level: number) => Math.floor((level - 1) / 10);
 export const cityAt = (index: number) => CITIES[index % CITIES.length];
-
-/** Paints sky, stars, skyline and water. `lit` 0..1 controls how many windows glow. */
-export function paintCity(c: C, w: number, h: number, index: number, lit: number, horizon = 0.4, scale = Math.min(w, h * 0.62) / 390): void {
-  const city = cityAt(index), rng = makeRng(index * 977 + 5), base = h * horizon, k = scale;
-  const g = c.createLinearGradient(0, 0, 0, base);
-  g.addColorStop(0, city.sky[0]); g.addColorStop(0.62, city.sky[1]); g.addColorStop(1, city.sky[2]);
-  c.fillStyle = g; c.fillRect(0, 0, w, base + 2);
-  for (let i = 0; i < 90; i++) {
-    c.globalAlpha = 0.25 + rng() * 0.65; c.fillStyle = '#fff';
-    const r = (rng() < 0.12 ? 1.5 : 0.8) * k;
-    c.beginPath(); c.arc(rng() * w, rng() * base * 0.8, r, 0, 7); c.fill();
-  }
-  c.globalAlpha = 1;
-  const glow = c.createRadialGradient(w / 2, base, 0, w / 2, base, w * 0.75);
-  glow.addColorStop(0, `rgba(255,190,130,${0.18 + lit * 0.34})`); glow.addColorStop(1, 'rgba(255,190,130,0)');
-  c.fillStyle = glow; c.fillRect(0, 0, w, base);
-
-  const layer = (color: string, minH: number, maxH: number, windows: boolean) => {
-    for (let x = -10; x < w;) {
-      const bw = (16 + rng() * 24) * k, near = Math.abs(x + bw / 2 - w / 2) < 74 * k;
-      const bh = (minH + rng() * (maxH - minH)) * k * (near && windows ? 0.42 : 1);
-      c.fillStyle = color; c.fillRect(x, base - bh, bw + 0.6, bh);
-      if (windows) for (let yy = base - bh + 5 * k; yy < base - 4 * k; yy += 6.5 * k) for (let xx = x + 3 * k; xx < x + bw - 4 * k; xx += 6 * k) {
-        const roll = rng(), on = roll < 0.1 + lit * 0.62;
-        c.fillStyle = on ? (roll < 0.05 ? '#9fe4ff' : '#ffd98a') : 'rgba(255,255,255,.05)';
-        c.globalAlpha = on ? 0.55 + rng() * 0.45 : 1; c.fillRect(xx, yy, 2.7 * k, 3.3 * k); c.globalAlpha = 1;
-      }
-      x += bw + (rng() < 0.2 ? 4 * k : 0);
-    }
-  };
-  c.globalAlpha = 0.5; layer(city.sky[1], 34, 84, false); c.globalAlpha = 1;
-  layer('#0d1030', 18, 62, true);
-  c.save(); c.translate(w / 2, base); c.scale(k * 1.12, k * 1.12);
-  c.shadowColor = `rgba(255,214,140,${0.25 + lit * 0.75})`; c.shadowBlur = (6 + lit * 22) * k;
-  const lm = lit >= 1 ? '#ffcf7d' : '#1b1f4d';
-  c.fillStyle = lm; c.strokeStyle = lm;
-  city.landmark(c, lit > 0.3 ? '#ffe2a0' : '#0a0d2a');
-  c.restore();
-
-  const water = c.createLinearGradient(0, base, 0, h);
-  water.addColorStop(0, '#2b2560'); water.addColorStop(0.16, '#171a4a'); water.addColorStop(1, '#090b28');
-  c.fillStyle = water; c.fillRect(0, base, w, h - base);
-  for (let i = 0; i < 70; i++) {
-    const y = base + rng() ** 2 * (h - base) * 0.55, l = (8 + rng() * 34) * k;
-    c.globalAlpha = (0.05 + lit * 0.16) * rng() + 0.03; c.fillStyle = rng() < 0.5 ? '#ffc98a' : city.sky[2];
-    c.fillRect(rng() * w - l / 2, y, l, 1.4 * k);
-  }
-  c.globalAlpha = 1;
-}

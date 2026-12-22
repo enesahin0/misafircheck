@@ -4,12 +4,12 @@ Bu belge kodda çalışan oyunu anlatır. Sayıların hepsi `src/config/` içind
 
 ## Oyun bir cümlede
 
-Aynı renkten dört mermiyi bir tüpte topla, roketi fırlat, fitil sönmeden bir daha fırlat.
+Aynı renkten dört fişeği bir tüpte topla, roketi fırlat, fitil sönmeden bir daha fırlat.
 
 ## Kurallar
 
-1. Tüpe dokun: üstteki aynı renkli mermiler kalkar. Hedef tüpe dokun: oraya geçerler.
-2. Mermi yalnızca boş tüpe veya aynı rengin üstüne konur. Tüp dört mermi alır.
+1. Tüpe dokun: üstteki aynı renkli fişekler kalkar. Hedef tüpe dokun: oraya geçerler.
+2. Fişek yalnızca boş tüpe veya aynı rengin üstüne konur. Tüp dört fişek alır.
 3. Dört aynı renk → **fırlatma**. Tüp boşalır ve tekrar kullanılır.
 4. Her döküş bir hamledir. Bütün tüpler boşalınca bölüm biter.
 5. Hamle biterse veya yapılacak döküş kalmazsa bölüm kaybedilir.
@@ -33,7 +33,7 @@ Zor bölümlerin hamle hakkı bilerek dardır: zincir kurmadan bitirmek zorlaş�
 
 | Engel | İlk bölüm | Kural |
 |---|--:|---|
-| Gizli mermi (?) | 6 | En üste çıkınca rengini gösterir |
+| Gizli fişek (?) | 6 | En üste çıkınca rengini gösterir |
 | Islak tüp | 11 | Kullanılamaz; hemen yanından roket fırlatınca kurur |
 
 ## Güçlendiriciler
@@ -103,9 +103,9 @@ Zor bölümlerin hamle hakkı bilerek dardır: zincir kurmadan bitirmek zorlaş�
 
 | An | Görüntü | Ses | Titreşim |
 |---|---|---|---|
-| Tüp seçme | Mermiler yaylanarak kalkar, uygun hedefler parlar | Kısa nota | Hafif |
-| Mermi inişi | Ezilip toparlanma, küçük kıvılcım | Her mermide bir basamak tiz (pentatonik) | Tık |
-| Fırlatma | Tüp sıkışır, mermiler rokete dönüşür | Islık | Hafif |
+| Tüp seçme | Fişekler yaylanarak kalkar, uygun hedefler parlar | Kısa nota | Hafif |
+| Fişek inişi | Ezilip toparlanma, küçük kıvılcım | Her fişekte bir basamak tiz (pentatonik) | Tık |
+| Fırlatma | Tüp sıkışır, fişekler rokete dönüşür | Islık | Hafif |
 | Patlama | Renge özel şekil: kalp, yıldız, çiçek, hilal... | Bas + çıtırtı + akor; zincirle tizleşir | Orta, zincir 3+ güçlü |
 | Büyük final | Sürekli patlama, altın ışık | Yükselen fanfar | Güçlü |
 | Fitil azalması | İp kısalır, kıvılcım saçar | Tik; son hamlede tizleşir | — |
@@ -113,7 +113,7 @@ Zor bölümlerin hamle hakkı bilerek dardır: zincir kurmadan bitirmek zorlaş�
 
 **Renk körlüğü:** Her rengin kendi simgesi ve kendi patlama şekli var. **Işığa duyarlılık:** Ayarlardaki "Yumuşak ışık" parlamayı azaltır, sarsıntıyı kapatır.
 
-**Görsel dil:** Gece mavisi zemin, ılık ufuk, parlak mermiler. Yazı tipi Fredoka. Düğmeler en az 44 px ve başparmak bölgesinde.
+**Görsel dil:** Gece mavisi zemin, ılık ufuk, parlak fişekler. Yazı tipi Fredoka. Düğmeler en az 44 px ve başparmak bölgesinde.
 
 ## Gelir modeli
 

@@ -9,14 +9,14 @@ import sharp from 'sharp';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const url = process.env.URL ?? 'http://127.0.0.1:4173/', only = process.argv[2];
 mkdirSync('store', { recursive: true });
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const font = readFileSync('node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2').toString('base64');
 const face = `<style>@font-face{font-family:F;src:url(data:font/woff2;base64,${font})}*{margin:0;box-sizing:border-box}body{font-family:F;color:#fff}</style>`;
 
 async function game(save) {
   const p = await (await b.newContext({ viewport: { width: 405, height: 720 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'en-US' })).newPage();
-  await p.addInitScript((s) => localStorage.setItem('sortacular-save-v1', JSON.stringify(s)), { gems: 340, seen: ['t3', 'chain', 'mystery', 'wet'], ...save });
-  await p.goto(url); await p.waitForFunction(() => window.__app); await p.waitForTimeout(700);
+  await p.addInitScript((s) => { localStorage.setItem('sortacular-quality', '3'); localStorage.setItem('sortacular-save-v1', JSON.stringify(s)); }, { gems: 340, seen: ['t3', 'chain', 'mystery', 'wet'], ...save });
+  await p.goto(url); await p.waitForFunction(() => window.__app); await p.evaluate(() => { window.__app.stage.autoQuality = false; }); await p.waitForTimeout(2500);
   return p;
 }
 async function until(p, chain) {
@@ -25,9 +25,9 @@ async function until(p, chain) {
     if (!m) return;
     const before = await p.evaluate(() => window.__app.state.launched);
     for (const q of m) { await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(40); }
-    await p.waitForTimeout(chain ? 600 : 420);
+    await p.waitForTimeout(chain ? 1100 : 900);
     const s = await p.evaluate(() => window.__app.state);
-    if (chain && s.chain >= chain && s.launched > before) { await p.waitForTimeout(430); return; }
+    if (chain && s.chain >= chain && s.launched > before) { await p.waitForFunction(() => window.__app.stage.fx.live.some((q) => q.t > 0.45 && q.t < 1), null, { timeout: 20000, polling: 40 }); return; }
   }
 }
 async function frame(name, title, shot) {
@@ -39,13 +39,13 @@ async function frame(name, title, shot) {
   await sharp(await p.screenshot()).removeAlpha().png({ compressionLevel: 9 }).toFile(`store/${name}.png`);
 }
 const jobs = {
-  board: async () => { const p = await game({ level: 28 }); await p.click('[data-a=play]'); await p.waitForTimeout(900); await frame('screenshot-2-board', 'Sort four of a kind', await p.screenshot()); },
-  chain: async () => { const p = await game({ level: 35 }); await p.click('[data-a=play]'); await p.waitForTimeout(700); await until(p, 5); await frame('screenshot-1-chain', 'Chain rockets, win moves back', await p.screenshot()); },
-  mystery: async () => { const p = await game({ level: 40 }); await p.click('[data-a=play]'); await p.waitForTimeout(900); await frame('screenshot-3-mystery', 'Mystery shells, soaked tubes', await p.screenshot()); },
-  win: async () => { const p = await game({ level: 50 }); await p.click('[data-a=play]'); await p.waitForTimeout(700); await until(p, 0); await p.waitForSelector('.modal.win', { timeout: 15000 }); await p.waitForTimeout(1300); await frame('screenshot-4-city', 'Light up cities worldwide', await p.screenshot()); },
-  tour: async () => { const p = await game({ level: 44, stars: Array(43).fill(3) }); await p.click('[data-a=album]'); await p.waitForTimeout(600); await frame('screenshot-5-tour', 'Your world firework tour', await p.screenshot()); },
+  board: async () => { const p = await game({ level: 28 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-2-board', 'Sort four of a kind', await p.screenshot()); },
+  chain: async () => { const p = await game({ level: 35 }); await p.click('[data-a=play]'); await p.waitForTimeout(4000); await until(p, 5); await frame('screenshot-1-chain', 'Chain rockets, win moves back', await p.screenshot()); },
+  mystery: async () => { const p = await game({ level: 40 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-3-mystery', 'Mystery shells, soaked tubes', await p.screenshot()); },
+  win: async () => { const p = await game({ level: 50 }); await p.click('[data-a=play]'); await p.waitForTimeout(4000); await p.evaluate(() => window.__app.stage.setQuality(0)); await until(p, 0); await p.waitForSelector('.modal.win', { timeout: 40000 }); await p.evaluate(() => window.__app.stage.setQuality(3)); await p.waitForTimeout(4000); await frame('screenshot-4-city', 'Light up cities worldwide', await p.screenshot()); },
+  tour: async () => { const p = await game({ level: 44, stars: Array(43).fill(3) }); await p.click('[data-a=album]'); await p.waitForTimeout(2500); await frame('screenshot-5-tour', 'Your world firework tour', await p.screenshot()); },
   feature: async () => {
-    const g = await game({ level: 35 }); await g.click('[data-a=play]'); await g.waitForTimeout(700); await until(g, 4);
+    const g = await game({ level: 35 }); await g.click('[data-a=play]'); await g.waitForTimeout(4000); await g.evaluate(() => window.__app.stage.setQuality(0)); await until(g, 3); await g.evaluate(() => window.__app.stage.setQuality(3)); await until(g, 4); await g.addStyleTag({ content: '.hud header,.hud .tag,.points{visibility:hidden}' });
     const shot = (await g.screenshot({ clip: { x: 0, y: 60, width: 405, height: 330 } })).toString('base64');
     const icon = readFileSync('store/icon-512.png').toString('base64');
     const p = await (await b.newContext({ viewport: { width: 1024, height: 500 } })).newPage();

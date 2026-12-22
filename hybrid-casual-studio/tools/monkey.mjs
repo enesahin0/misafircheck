@@ -12,6 +12,8 @@ const errors = [];
 p.on('pageerror', (e) => errors.push(String(e)));
 await p.addInitScript((l) => localStorage.setItem('sortacular-save-v1', JSON.stringify({ level: l, gems: 9000, undo: 50, tube: 9, remix: 9, seen: ['t3', 'chain', 'mystery', 'wet'] })), level);
 await p.goto(url); await p.waitForFunction(() => window.__app); await p.waitForTimeout(500);
+// Software drawing is far slower than any phone; this test is about positions, so skip the picture itself.
+await p.evaluate(() => { const s = window.__app.stage; s.autoQuality = false; s.comp.render = s.back.render = () => {}; });
 await p.click('[data-a=play]'); await p.waitForTimeout(700);
 const end = Date.now() + seconds * 1000; let checks = 0, taps = 0, wins = 0, fails = 0;
 while (Date.now() < end) {
@@ -29,7 +31,7 @@ while (Date.now() < end) {
     if (total !== (s.total - s.launched) * 4) bad.push('shell count');
     s.tubes.forEach((t, i) => {
       if (v[i].shells.length !== t.length) bad.push(`tube ${i} shows ${v[i].shells.length}, rules say ${t.length}`);
-      else t.forEach((c, j) => { const f = v[i].shells[j].frame.name; if (f !== (c & 16 ? 'hidden' : `s${c & 15}`)) bad.push(`tube ${i}/${j} ${f} vs ${c}`); if (Math.abs(v[i].shells[j].x - v[i].x) > 3) bad.push(`tube ${i}/${j} off centre`); });
+      else t.forEach((c, j) => { const f = v[i].shells[j].kind; if (f !== (c & 16 ? 'hidden' : `s${c & 15}`)) bad.push(`tube ${i}/${j} ${f} vs ${c}`); if (Math.abs(v[i].shells[j].x - v[i].x) > 3) bad.push(`tube ${i}/${j} off centre`); });
       if (v[i].busy) bad.push(`tube ${i} stuck busy`);
     });
     if (s.moves < 0) bad.push('negative moves');

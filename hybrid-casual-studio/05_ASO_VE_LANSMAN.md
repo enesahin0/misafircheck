@@ -65,7 +65,7 @@ Works offline. The game contains ads and optional in-app purchases.
 **Uzun açıklama (Türkçe):**
 
 ```full-tr
-Dört aynı renk mermiyi bir tüpte topla, havai fişek olup fırlasın. Fitil sönmeden bir tane daha fırlatırsan zincir uzar ve hamle geri kazanırsın.
+Dört aynı renk fişeği bir tüpte topla, havai fişek olup fırlasın. Fitil sönmeden bir tane daha fırlatırsan zincir uzar ve hamle geri kazanırsın.
 
 Sortacular, renk sıralamaya kıvılcım katan bir bulmaca. Tüpü doldurmak işin yarısı. Hangi sırayla doldurduğun, küçük bir patlama mı yoksa Büyük Final mi göreceğini belirler.
 
@@ -78,7 +78,7 @@ NASIL OYNANIR
 OYUNDA NELER VAR
 • 120 hazır bölüm, sonrasında sonsuz yeni bölüm
 • Dünya turu: New York, Londra, Paris, İstanbul ve daha fazlası
-• Planını değiştiren gizli mermiler ve ıslak tüpler
+• Planını değiştiren gizli fişekler ve ıslak tüpler
 • Her gün herkese aynı bulmaca ve paylaşılabilir sonuç
 • Her rengin kendi simgesi var
 • Hassas gözler için yumuşak ışık ayarı
@@ -109,11 +109,11 @@ Bu kelimelerin arama hacmini ölçemedim; ücretli ASO aracı gerekir. Play Cons
 
 | Dosya | Mesaj |
 |---|---|
-| `icon-512.png` | Tüpten fırlayan üç mermi |
+| `icon-512.png` | Tüpten fırlayan yıldızlı fişek ve arkasında patlama (oyunun kendi sahnesinden) |
 | `feature-1024x500.png` | Logo + Grand Finale anı |
 | `screenshot-1-chain.png` | Zincir kur, hamle kazan (**fark yaratan özellik ilk sırada**) |
 | `screenshot-2-board.png` | Dört aynı rengi sırala |
-| `screenshot-3-mystery.png` | Gizli mermi ve ıslak tüp |
+| `screenshot-3-mystery.png` | Gizli fişek ve ıslak tüp |
 | `screenshot-4-city.png` | Şehri aydınlat |
 | `screenshot-5-tour.png` | Dünya turu |
 

@@ -4,7 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import economy from '../config/economy.json';
 import release from '../config/release.json';
-import { CITIES, cityOf, paintCity } from '../game/city';
+import { CITIES, cityOf } from '../game/city';
 import { shellDataUrl } from '../game/textures';
 import type { App } from '../game/app';
 import { streakAfterLoss, streakMoves } from '../game/app';
@@ -342,7 +342,7 @@ export class UI {
       const st = save.stars.slice(i * 10, i * 10 + 10).reduce((a, b) => a + (b || 0), 0);
       return `<figure class="${lit < 0 ? 'off' : ''}"><canvas width="320" height="220" data-i="${i}" data-l="${Math.max(0, lit)}"></canvas><figcaption><b>${t(`city_${c.id}` as Key)}</b><small>${lit < 0 ? t('locked', { n: i * 10 + 1 }) : `${st}/30 ★`}</small></figcaption></figure>`;
     }).join('')}</div>`, {});
-    m.querySelectorAll('canvas').forEach((c) => paintCity(c.getContext('2d')!, c.width, c.height, +c.dataset.i!, +c.dataset.l!, 0.86, 1.05));
+    this.app.stage.postcards([...m.querySelectorAll('canvas')].map((canvas) => ({ canvas, index: +canvas.dataset.i!, lit: +canvas.dataset.l! })));
   }
   settings(): void {
     const s = save.settings, inLevel = this.app.mode === 'play';

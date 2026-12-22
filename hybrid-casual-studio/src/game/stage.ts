@@ -1,155 +1,139 @@
-/** The single Phaser scene: city background, tubes, fuse rope and fireworks. */
-import Phaser from 'phaser';
+/** The 3D stage: launch rack in front, mirrored water and a lit city behind, one off-axis camera for both. */
+import { Color, DirectionalLight, HalfFloatType, HemisphereLight, Mesh, MeshBasicMaterial, NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShaderMaterial, SphereGeometry, BackSide, TubeGeometry, CatmullRomCurve3, Vector2, Vector3, WebGLRenderTarget, WebGLRenderer } from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { FUSE_MOVES } from '../core/rules';
+import { Backdrop } from '../gfx/backdrop';
+import { Clock } from '../gfx/clock';
+import { NOISE } from '../gfx/glsl';
+import { knobGeometry, brass, ropeMaterial } from '../gfx/props';
 import { save } from '../services/save';
 import { Board, type Area } from './board';
-import { paintCity } from './city';
 import { Fireworks } from './fireworks';
-import { buildAtlas } from './textures';
 
 export const HORIZON = 0.4;
+/** Quality steps: the game lowers them by itself on phones that cannot keep up. */
+const QUALITY = [{ pr: 1, bloom: false, aa: 0, shadow: false }, { pr: 1.2, bloom: true, aa: 0, shadow: false }, { pr: 1.6, bloom: true, aa: 4, shadow: true }, { pr: 2, bloom: true, aa: 4, shadow: true }];
+const QKEY = 'sortacular-quality';
 
-export class Stage extends Phaser.Scene {
-  board!: Board;
-  fx!: Fireworks;
-  dpr = 1; vw = 390; vh = 844;
+export class Stage {
+  time = new Clock();
+  board: Board; fx: Fireworks;
+  vw = 390; vh = 844;
   onTap: (x: number, y: number) => void = () => {};
-  onReady: () => void = () => {};
   /** ambient fireworks on menus and during the finale */
   ambient: 'off' | 'slow' | 'finale' = 'off';
-  private nextAmbient = 0;
-  private bg!: Phaser.GameObjects.Image;
-  private bgKey = '';
-  private cityState: [number, number] = [0, 0];
-  private aura!: Phaser.GameObjects.Image;
-  private rope!: Phaser.GameObjects.Graphics;
-  private fuse = { on: false, value: 0, shown: 0 };
-  private safeTop = 0;
+  quality = 3; autoQuality = true;
+  readonly r: WebGLRenderer;
+  private scene = new Scene(); private cam = new PerspectiveCamera(); private back = new Backdrop();
+  private comp!: EffectComposer; private bloom!: UnrealBloomPass;
+  private key = new DirectionalLight('#fff0dc', 2.0); private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
+  private water: ShaderMaterial; private rope: Mesh; private ropeU: ShaderMaterial; private beads: Mesh[] = [];
+  private fuse = { on: false, value: 0, shown: 0 }; private ropeKey = '';
+  private aura = { a: 0 }; private shakeV = 0; private now = 0; private nextAmbient = 0; private slow = 0; private frames = 0; private before: { q: number; slow: number } | null = null; private safeTop = 0; private camZ = 1; private eye = 60; private city: [number, number] = [0, 0];
 
-  constructor() { super('stage'); }
-
-  create(): void {
-    buildAtlas(this);
-    this.readSize();
-    this.cameras.main.setOrigin(0, 0).setZoom(this.dpr);
-    this.bg = this.add.image(0, 0, 'a', 'px').setOrigin(0, 0);
-    this.aura = this.add.image(0, 0, 'a', 'glow').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0);
-    const sky = this.add.layer(), back = this.add.layer(), mid = this.add.layer(), front = this.add.layer();
-    this.rope = this.add.graphics();
-    const fxLayer = this.add.layer();
-    void sky;
-    this.fx = new Fireworks(this, fxLayer);
-    this.fx.calm = save.settings.calm;
-    this.board = new Board(this, back, mid, front, this.fx, () => this.area(), () => this.skySpot());
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(p.x / this.dpr, p.y / this.dpr));
-    this.scale.on('resize', () => this.resized());
-    this.onReady();
+  constructor(parent: HTMLElement) {
+    const canvas = document.createElement('canvas'); parent.append(canvas);
+    const r = this.r = new WebGLRenderer({ canvas, powerPreference: 'high-performance', antialias: false, alpha: false }); r.toneMapping = NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
+    this.water = new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bg: { value: null }, wl: { value: 0.58 }, t: { value: 0 }, asp: { value: 0.5 }, aura: { value: 0 }, deep: { value: new Color('#0a1238') } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}varying vec2 v;uniform sampler2D bg;uniform float wl,t,asp,aura;uniform vec3 deep;
+void main(){if(v.y>wl){gl_FragColor=vec4(texture2D(bg,v).rgb,1.);return;}float d=(wl-v.y)/wl,z=1./(d+.09);vec2 p=vec2((v.x-.5)*asp*z*5.,z*4.2);float n1=vn(p+vec2(t*.35,t*.8))-.5,n2=vn(p*2.1+vec2(-t*.5,t*1.1))-.5,n=n1+n2*.6;
+vec3 c=vec3(0.);float amp=.006+d*.055;for(int i=0;i<4;i++){float f=(float(i)-1.5)/1.5;vec2 q=vec2(v.x+n*amp*(.8+.5*f),wl+(wl-v.y)*.60+n*amp*2.4+f*d*.045);q.y=clamp(q.y,wl+.001,.999);c+=textureLod(bg,q,1.2+1.6*d).rgb;}c*=.25;
+float fr=mix(.92,.34,smoothstep(0.,.75,d));c=c*fr*vec3(.86,.93,1.08)+deep*(.16+.55*d);c+=vec3(1.,.72,.42)*smoothstep(.40,.62,n)*(1.-d)*.16;c*=1.-.42*smoothstep(.35,1.,d);c+=vec3(1.,.45,.12)*aura*exp(-pow((v.x-.5)*2.4,2.))*smoothstep(0.,.5,d)*.30;gl_FragColor=vec4(c,1.);}` });
+    const quad = new Mesh(new PlaneGeometry(2, 2), this.water); quad.frustumCulled = false; quad.renderOrder = -100; this.scene.add(quad);
+    this.key.castShadow = true; this.key.shadow.mapSize.set(1024, 1024); this.key.shadow.radius = 4; this.key.shadow.bias = -0.0008; this.key.shadow.normalBias = 1.2;
+    const rim = new DirectionalLight('#7f9bff', 1.1); rim.position.set(300, 260, -400); this.scene.add(this.key, this.key.target, rim, new HemisphereLight('#a9b8ff', '#7a4a3a', 0.7), this.flash, this.fuseLight);
+    this.scene.environment = this.studio();
+    this.ropeU = ropeMaterial(); this.rope = new Mesh(new SphereGeometry(1, 4, 4), this.ropeU); this.rope.visible = false; this.scene.add(this.rope);
+    for (let i = 1; i < FUSE_MOVES; i++) { const b = new Mesh(knobGeometry, brass); b.visible = false; this.beads.push(b); this.scene.add(b); }
+    const world = (x: number, y: number): [number, number] => [x - this.vw / 2, this.vh * HORIZON - y];
+    this.fx = new Fireworks(this.scene, this.back, this.time); this.fx.calm = save.settings.calm; this.fx.toWorld = world; this.fx.toUv = (x, y) => [x / this.vw, 1 - y / this.vh];
+    this.fx.onLight = (x, y, c, p) => { const [wx, wy] = world(x, y); this.flash.position.set(wx, wy, 260); this.flash.color.copy(c); this.flash.intensity = Math.max(this.flash.intensity, 3.4 * p); this.board.boom.copy(c).multiplyScalar(0.8 * p); };
+    this.board = new Board(this.scene, this.time, this.fx, () => this.area(), () => this.skySpot(), world);
+    const memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8; this.quality = memory <= 2 ? 1 : memory <= 4 ? 2 : 3;
+    try { const q = parseInt(localStorage.getItem(QKEY) ?? '', 10); if (q >= 0 && q < 4) this.quality = q; } catch { /* private mode */ }
+    this.pipeline(); this.resized();
+    canvas.addEventListener('pointerdown', (e) => { if (!e.isPrimary) return; const b = canvas.getBoundingClientRect(); this.onTap(e.clientX - b.left, e.clientY - b.top); });
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault()); canvas.addEventListener('webglcontextrestored', () => location.reload()); // the board is saved after every move
+    let last = performance.now(); const loop = (n: number) => { requestAnimationFrame(loop); const raw = (n - last) / 1000; last = n; this.frame(Math.min(raw, 0.1), raw); }; requestAnimationFrame(loop);
   }
-
-  private readSize(): void {
-    this.dpr = window.devicePixelRatio ? Math.min(window.devicePixelRatio, 2.5) : 1;
-    this.vw = window.innerWidth; this.vh = window.innerHeight;
-    this.safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+  /** A small room with glowing panels, only used for reflections on brass, glass and shells. */
+  private studio() {
+    const s = new Scene(), pm = new PMREMGenerator(this.r); s.add(new Mesh(new SphereGeometry(20, 24, 12), new ShaderMaterial({ side: BackSide, vertexShader: 'varying float y;void main(){y=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float y;void main(){vec3 c=mix(vec3(.55,.30,.42),vec3(.10,.12,.34),smoothstep(0.,.7,y));c=mix(c,vec3(.10,.06,.08),smoothstep(0.,.5,-y));gl_FragColor=vec4(c,1.);}' })));
+    for (const [x, y, z, w, h, c, p] of [[-7, 8, 6, 6, 5, '#ffe6c4', 8], [8, 3, 6, 2.2, 9, '#ffc58a', 4], [0, -6, 8, 12, 1.6, '#ffb060', 3], [6, 8, -6, 6, 4, '#8aa8ff', 5]] as const) { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(p), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }
+    return pm.fromScene(s, 0.03).texture;
   }
-  resized(): void {
-    this.readSize();
-    this.cameras.main.setZoom(this.dpr);
-    this.setCity(...this.cityState);
+  private pipeline(): void {
+    const q = QUALITY[this.quality]; this.comp?.dispose(); this.comp = new EffectComposer(this.r, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: q.aa }));
+    this.comp.addPass(new RenderPass(this.scene, this.cam)); this.bloom = new UnrealBloomPass(new Vector2(4, 4), 0.28, 0.42, 1.0); this.bloom.enabled = q.bloom; this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.key.castShadow = q.shadow;
+  }
+  setQuality(q: number, auto = false): void { this.quality = q; this.autoQuality = auto; this.pipeline(); this.resized(); }
+
+  /** Draws small night pictures of the world-tour cities into 2D canvases (album). */
+  postcards(list: { canvas: HTMLCanvasElement; index: number; lit: number }[]): void {
+    if (!list.length || this.board.tubes.length) return;
+    const now: [number, number] = [...this.city], { width, height } = list[0].canvas;
+    this.fx.clear(); this.fit(width, height, 1);
+    for (const { canvas, index, lit } of list) { this.setCity(index, lit); this.back.snap(); for (const c of this.back.flash.fc.value) c.set(0); this.back.render(this.r, this.cam, 0, this.now); this.comp.render(0); canvas.getContext('2d')!.drawImage(this.r.domElement, 0, 0, canvas.width, canvas.height); }
+    this.city = now; this.resized(); this.back.snap(); this.frame(0.001, 1);
+  }
+  resized(): void { this.fit(Math.max(2, window.innerWidth), Math.max(2, window.innerHeight)); }
+  private fit(w: number, h: number, ratio?: number): void {
+    this.vw = w; this.vh = h; this.safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+    const { vw, vh, cam } = this, pr = ratio ?? Math.min(window.devicePixelRatio || 1, QUALITY[this.quality].pr); this.r.setPixelRatio(pr); this.r.setSize(vw, vh); this.comp.setPixelRatio(pr); this.comp.setSize(vw, vh); this.bloom.setSize(vw * pr * 0.5, vh * pr * 0.5);
+    // Eye level sits on the horizon line; the picture is a window cut out of a taller one, so the rack stays upright.
+    const hor = vh * HORIZON, full = 2 * Math.max(hor, vh - hor), D = (this.camZ = vh * 1.55); this.eye = 0.075 * vh; cam.fov = (2 * Math.atan(full / 2 / D) * 180) / Math.PI; cam.aspect = vw / full; cam.near = D * 0.2; cam.far = D * 6; cam.position.set(0, 0, D); cam.setViewOffset(vw, full, 0, full / 2 - hor, vw, vh); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    this.back.size(vw * pr, vh * pr, vw / vh, 1 - HORIZON, QUALITY[this.quality].aa); this.water.uniforms.bg.value = this.back.target.texture; this.water.uniforms.asp.value = vw / vh; this.fx.px = pr; this.fx.scale = D * pr;
+    const L = this.key, a = this.area(), cy = hor - (a.y + a.h / 2), span = Math.max(a.w, a.h) * 0.62; L.target.position.set(0, cy, 0); L.position.set(-vw * 0.55, cy + vh * 0.75, vh * 0.85); Object.assign(L.shadow.camera, { left: -span, right: span, top: span, bottom: -span, near: 10, far: vh * 2.6 }); L.shadow.camera.updateProjectionMatrix();
+    this.setCity(...this.city); this.ropeKey = '';
     if (this.board.tubes.length) this.board.layout(false);
   }
-
   /** Space for the tubes: below the skyline, above the booster bar. */
-  area(): Area {
-    const w = Math.min(this.vw - 16, 620), top = this.vh * HORIZON - this.vh * 0.045, bottom = this.vh - 104;
-    return { x: (this.vw - w) / 2, y: top, w, h: bottom - top };
-  }
-  skySpot() {
-    const top = 138 + this.safeTop, bottom = Math.max(top + 30, this.vh * HORIZON * 0.72);
-    return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) };
-  }
+  area(): Area { const w = Math.min(this.vw - 14, 620), top = this.vh * HORIZON - this.vh * 0.035, bottom = this.vh - 104; return { x: (this.vw - w) / 2, y: top, w, h: bottom - top }; }
+  skySpot() { const top = 138 + this.safeTop, bottom = Math.max(top + 30, this.vh * HORIZON * 0.72); return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) }; }
+  setCity(index: number, lit: number): void { this.city = [index, lit]; const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
+  shake(power: number): void { if (!save.settings.calm) this.shakeV = 1.6 + power * 0.9; }
+  setFuse(moves: number): void { this.fuse.on = moves > 0; this.fuse.value = moves / FUSE_MOVES; if (moves === FUSE_MOVES) this.fuse.shown = Math.max(this.fuse.shown, 0.02); }
+  setAura(on: boolean): void { this.time.kill(this.aura); this.time.to(this.aura, { a: on ? 1 : 0 }, { ms: 500 }); }
 
-  setCity(index: number, lit: number): void {
-    this.cityState = [index, lit];
-    const k = Math.min(this.dpr, 2), w = Math.ceil(this.vw * k), h = Math.ceil(this.vh * k);
-    const key = `city-${index}-${lit.toFixed(2)}-${w}x${h}`;
-    if (key !== this.bgKey) {
-      const tex = this.textures.createCanvas(key, w, h)!;
-      paintCity(tex.getContext(), w, h, index, lit, HORIZON);
-      tex.refresh();
-      const old = this.bgKey;
-      this.bg.setTexture(key).setCrop();
-      this.bgKey = key;
-      if (old) this.textures.remove(old);
-    }
-    this.bg.setDisplaySize(this.vw, this.vh).setPosition(0, 0);
-    this.aura.setPosition(this.vw / 2, this.vh * 0.7).setScale(this.vw / 110, this.vh / 200);
+  private drawRope(dt: number): void {
+    const b = this.board, f = this.fuse, q = b.rope, k = `${q.x0}|${q.x1}|${q.y}`, on = b.tubes.length > 0;
+    f.shown += (f.value * (f.on ? 1 : 0) - f.shown) * (1 - Math.exp(-10 * dt)); this.rope.visible = on; this.beads.forEach((m) => { m.visible = on; }); if (!on) { this.fuseLight.intensity = 0; return; }
+    const at = (t: number) => { const x = q.x0 + (q.x1 - q.x0) * t; return new Vector3(x - this.vw / 2, this.vh * HORIZON - q.y - Math.sin(t * Math.PI) * 11, -18); };
+    if (k !== this.ropeKey) { this.ropeKey = k; this.rope.geometry.dispose(); this.rope.geometry = new TubeGeometry(new CatmullRomCurve3(Array.from({ length: 12 }, (_, i) => at(i / 11))), 60, 3.1, 8); this.beads.forEach((m, i) => { m.position.copy(at((i + 1) / FUSE_MOVES)); m.scale.setScalar(26); }); }
+    const lit = f.shown > 0.015; this.ropeU.uniforms.shown.value = lit ? f.shown : 0; this.ropeU.uniforms.lit.value = lit ? 1 : 0; this.fuseLight.intensity = 0; if (!lit) return;
+    const tip = at(f.shown); this.fuseLight.position.set(tip.x, tip.y, 40); this.fuseLight.intensity = 260 * (0.8 + Math.random() * 0.4); const sx = tip.x + this.vw / 2, sy = this.vh * HORIZON - tip.y;
+    if (Math.random() < dt * 55) this.fx.sparks(sx, sy, Math.random() < 0.6 ? 0xffb347 : 0xfff2c0, 2, 130, 0.13);
   }
-
-  shake(power: number): void { if (!save.settings.calm) this.cameras.main.shake(90 + power * 40, 0.0015 + power * 0.0011); }
-
-  setFuse(moves: number): void {
-    this.fuse.on = moves > 0; this.fuse.value = moves / FUSE_MOVES;
-    if (moves === FUSE_MOVES) this.fuse.shown = Math.max(this.fuse.shown, 0.02);
+  private frame(dt: number, raw: number): void {
+    if (document.hidden) return;
+    this.now += dt; const steps = dt > 0.05 ? 2 : 1; for (let i = 0; i < steps; i++) { this.time.step((dt * 1000) / steps); this.fx.update(dt / steps); }
+    if (this.ambient !== 'off' && this.now > this.nextAmbient) { const f = this.ambient === 'finale', p = this.skySpot(); this.nextAmbient = this.now + (f ? 0.42 : 1.5) + Math.random() * (f ? 0.3 : 1.4); this.fx.burst(p.x, p.y, Math.floor(Math.random() * 9), f ? 0.55 : 0.6 + Math.random() * 0.3); }
+    this.flash.intensity *= Math.exp(-4.2 * dt); this.board.boom.multiplyScalar(Math.exp(-4.2 * dt)); this.board.party = this.aura.a; this.water.uniforms.aura.value = this.aura.a; this.water.uniforms.t.value = this.now;
+    this.board.sync(dt); this.drawRope(dt);
+    this.shakeV *= Math.exp(-9 * dt); const s = this.shakeV; this.cam.position.x = Math.sin(this.now * 71) * s; this.cam.position.y = Math.sin(this.now * 83 + 1) * s; this.cam.updateMatrixWorld();
+    this.back.render(this.r, this.cam, dt, this.now); this.comp.render(dt);
+    this.adapt(raw);
   }
-  setAura(on: boolean): void { this.aura.setTint(0xffb347); this.tweens.add({ targets: this.aura, alpha: on ? 0.42 : 0, duration: 500 }); }
-
-  private drawRope(time: number): void {
-    const g = this.rope; g.clear();
-    this.fuse.shown += (this.fuse.value * (this.fuse.on ? 1 : 0) - this.fuse.shown) * 0.16;
-    if (this.fuse.shown < 0.015) return;
-    const a = this.area(), w = Math.min(a.w * 0.8, 330), x0 = (this.vw - w) / 2, y0 = a.y - 5, n = 30;
-    const at = (t: number) => ({ x: x0 + w * t, y: y0 + Math.sin(t * 9 + 0.6) * 3.2 });
-    const path = (to: number, width: number, color: number, alpha: number) => {
-      g.lineStyle(width, color, alpha); g.beginPath();
-      const m = Math.max(1, Math.round(n * to));
-      for (let i = 0; i <= m; i++) { const p = at((i / m) * to); if (i) g.lineTo(p.x, p.y); else g.moveTo(p.x, p.y); }
-      g.strokePath();
-    };
-    path(1, 5, 0x1a1d4e, 0.75);
-    path(this.fuse.shown, 6, 0x6b4a1f, 1);
-    path(this.fuse.shown, 3, 0xffd79a, 1);
-    for (let i = 1; i < FUSE_MOVES; i++) { const p = at(i / FUSE_MOVES); g.fillStyle(0xffffff, 0.8); g.fillCircle(p.x, p.y, 2.6); }
-    const tip = at(this.fuse.shown);
-    g.fillStyle(0xfff2c0, 1); g.fillCircle(tip.x, tip.y, 4.5 + Math.sin(time / 40) * 1.3);
-    if (Math.random() < 0.6) this.fx.sparks(tip.x, tip.y, Math.random() < 0.5 ? 0xffc04d : 0xffffff, 1, 95, 0.12);
-  }
-
-  update(time: number, delta: number): void {
-    this.fx.update(Math.min(delta, 50) / 1000);
-    this.drawRope(time);
-    if (this.ambient !== 'off' && time > this.nextAmbient) {
-      const f = this.ambient === 'finale', p = this.skySpot();
-      this.nextAmbient = time + (f ? 420 : 1500) + Math.random() * (f ? 300 : 1400);
-      this.fx.burst(p.x, p.y, Math.floor(Math.random() * 9), f ? 0.5 : 0.55 + Math.random() * 0.25);
-    }
+  /** Lowers the picture quality step by step on phones that cannot hold about 45 frames a second. */
+  private adapt(raw: number): void {
+    if (!this.autoQuality || raw > 0.5) return;
+    if (++this.frames < 40) { this.slow = 0.0167; return; }
+    this.slow += (raw - this.slow) * 0.03;
+    if (this.frames < 130 || this.slow < 0.0235) return;
+    this.before ??= { q: this.quality, slow: this.slow };
+    if (this.quality > 0) this.quality--;
+    // A lighter picture changed nothing: the phone itself caps the frame rate (battery saver), so bring the good picture back.
+    else { this.autoQuality = false; if (this.slow > this.before.slow * 0.88) this.quality = this.before.q; }
+    this.frames = 0; this.pipeline(); this.resized();
+    try { localStorage.setItem(QKEY, String(this.quality)); } catch { /* private mode */ }
   }
 }
 
-export function createGame(parent: HTMLElement): Promise<Stage> {
-  return new Promise((ready) => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    const stage = new Stage();
-    stage.onReady = () => ready(stage);
-    const game = new Phaser.Game({
-      type: Phaser.WEBGL, parent, backgroundColor: '#0a0b2e', scene: stage, banner: false,
-      audio: { noAudio: true }, // sound comes from services/audio.ts
-      scale: { mode: Phaser.Scale.NONE, width: Math.ceil(window.innerWidth * dpr), height: Math.ceil(window.innerHeight * dpr), zoom: 1 / dpr },
-      render: { antialias: true, powerPreference: 'high-performance' },
-      input: { activePointers: 1 },
-    });
-    // Phaser skips the CSS size when zoom is 1 (100 % desktop screens), which stretched the board after a
-    // window resize. So the canvas CSS size is always set here.
-    const fit = () => {
-      const w = window.innerWidth, h = window.innerHeight;
-      if (w < 2 || h < 2) return; // hidden window: keep the last good size
-      const d = Math.min(window.devicePixelRatio || 1, 2.5);
-      game.scale.setZoom(1 / d);
-      game.scale.resize(Math.ceil(w * d), Math.ceil(h * d));
-      game.canvas.style.width = `${w}px`; game.canvas.style.height = `${h}px`;
-      game.scale.refresh(); // re-reads the canvas position so taps land on the right tube
-      game.canvas.style.width = `${w}px`; game.canvas.style.height = `${h}px`;
-    };
-    let timer = 0;
-    window.addEventListener('resize', () => { clearTimeout(timer); timer = window.setTimeout(fit, 60); });
-  });
+export async function createGame(parent: HTMLElement): Promise<Stage> {
+  const stage = new Stage(parent); let timer = 0;
+  // A hidden window has no size: keep the last good picture until it is shown again.
+  window.addEventListener('resize', () => { clearTimeout(timer); timer = window.setTimeout(() => { if (window.innerWidth > 1 && window.innerHeight > 1) stage.resized(); }, 60); });
+  return stage;
 }
