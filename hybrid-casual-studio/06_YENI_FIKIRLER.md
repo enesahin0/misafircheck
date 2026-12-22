@@ -26,3 +26,16 @@ Puanlar benim değerlendirmem, oyuncu verisi değil. Benzer oyun taraması App S
 ## Karar için
 
 Beşini de 3–5 kişiye açıklama yapmadan ver. Bakılacak iki şey: kuralı sormadan anladı mı, bitince "bir daha" dedi mi? En çok geri dönülen fikir tam oyuna çevrilir. Kayıt, mağaza, reklam ve menü altyapısı Sortacular'dan alınabilir.
+
+## Kurucunun seçimi ve üç boyutlu vitrinler
+
+Kurucu ilk denemeleri görsel olarak basit buldu. **Son Hamur** ve **Balık Hikâyesi** kaldı; yanlarına iki yeni sahne eklendi. Dördü `showcase/` klasöründe, her biri 3 bölüm. Three.js 0.187.0 kullanıyorlar.
+
+| Sahne | Görsel dünya | Kural | Final |
+|---|---|---|---|
+| Tatlı Tezgâhı | Koyu mermer, saydam jöle, gerçek kesit | İstenen gramajı gözle kes | Porselen tabakta titreyen dilim |
+| Balık Hikâyesi | Güneşli iskele, kilden balıkçılar | Hikâye her kulakta büyür, patron duymaz | Balık denizden gerçekten fırlar |
+| Son Hamur | Sabah ışığında mutfak, un, bakır kalıplar | Artan hamur yoğrulup yeniden açılır | Kurabiyeler pişer, şekerle kaplanır |
+| Minyatür Şehir | Akşam maketi, sığ odak | Işık yüksek binadan alçak komşuya akar, kat ekleyerek yol açılır | Bütün şehir yanar, tramvay ve havai fişek |
+
+Denetlenen: 12 bölümün hepsi hem dokunma girdisiyle hem Çözüm düğmesiyle kazanıldı; Tatlı, Balık ve Hamur'da kaybetme yolu da denendi. Denetlenmeyen: gerçek telefonda akıcılık ve ses. Tatlı Tezgâhı ve Minyatür Şehir için benzer oyun taraması yapılmadı.

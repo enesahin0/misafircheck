@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dört oyun vitrini</title>
+<meta name="claude:search" content="Four short playable 3D game showcases in Turkish: cutting realistic jelly and cake into slices of an exact weight, cutting cookies from dough and kneading the scraps, a clay-style harbour where a fish story grows from ear to ear, and a tilt-shift miniature city lit up building by building. Each has three levels and a button that plays the solution.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Playfair+Display:ital,wght@1,700&family=Righteous&family=Grandstander:wght@800&family=Caveat+Brush&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0d0b12;color:#fff;font:500 16px/1.4 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:700 16px "Baloo 2",system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:100dvh}
+#menu h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.p{position:relative;overflow:hidden;text-align:left;min-height:min(100dvh,900px);padding:0;isolation:isolate;border-radius:0}
+.p img{object-position:50% 0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.p:hover img,.p:focus-visible img{transform:scale(1.05)}
+.p::after{content:"";position:absolute;inset:45% 0 0;z-index:-1;background:linear-gradient(#0000,#000000d9)}
+.p div{position:absolute;inset:auto 0 0;padding:20px 20px 28px}.p b{display:block;font-size:clamp(34px,3.4vw,50px);line-height:1;font-weight:400;text-shadow:0 2px 14px #0008}.p span{display:block;margin-top:10px;max-width:30ch;font-size:17px;line-height:1.3}
+@media(max-width:900px){#menu{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.p{min-height:58dvh}}
+@media(max-width:560px){#menu{grid-template-columns:minmax(0,1fr)}.p{min-height:62dvh}.p b{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.p img{transition:none}}
+#game{position:fixed;inset:0;display:none;overflow:hidden;user-select:none;-webkit-user-select:none}#game.on{display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#top{position:absolute;inset:0 0 auto;padding:8px 10px 40px;pointer-events:none;background:linear-gradient(#0009,#0000)}#top button,#foot button,#end button{pointer-events:auto}
+#bar{display:flex;align-items:center;gap:8px;max-width:620px;margin:auto}#name{flex:1;text-align:center;font-size:27px;line-height:1;text-shadow:0 2px 10px #0009}
+.c{background:#0006;border-radius:99px;padding:0 16px;font-size:15px}
+#lv{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}#lv button{width:44px;border-radius:50%;background:#0006}#lv button[aria-current=true]{background:#fff;color:#1b1420}
+#goal{text-align:center;font-weight:700;font-size:18px;line-height:1.25;max-width:32ch;margin:4px auto 0;text-shadow:0 1px 3px #000c,0 2px 14px #000a}
+#foot{position:absolute;inset:auto 0 0;display:flex;gap:10px;justify-content:center;padding:44px 14px 16px;pointer-events:none;background:linear-gradient(#0000,#0008)}
+#foot button{white-space:nowrap;min-width:0;border-radius:99px;background:#0007;min-height:50px;padding:0 20px}#foot #act{background:#fff;color:#1b1420;font-size:18px;padding:0 24px}#foot button:disabled{opacity:.5;cursor:default}
+#end{position:absolute;inset:auto 0 84px;display:grid;place-items:center;padding:0 16px;pointer-events:none;opacity:0;transform:translateY(24px);transition:.45s cubic-bezier(.2,.8,.2,1);visibility:hidden}#end.on{opacity:1;transform:none;visibility:visible}
+#end>div{background:#fff;color:#1b1420;border-radius:26px;padding:16px 20px 18px;text-align:center;width:min(360px,100%);box-shadow:0 18px 60px #0008}#end h2{margin:0;font-size:32px;line-height:1.1;font-weight:400}#end p{margin:4px 0 12px;line-height:1.3}#go{width:100%;border-radius:99px;background:#1b1420;color:#fff;min-height:50px;font-size:18px}
+#wait{position:absolute;inset:0;display:none;place-items:center;background:#0d0b12;font-size:22px}#wait.on{display:grid}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="menu"><h1>Dört oyun vitrini</h1></main>
+<section id="game" aria-label="Oyun"><canvas id="cv"></canvas>
+  <div id="top"><div id="bar"><button class="c" id="back" aria-label="Listeye dön">‹ Liste</button><div id="name"></div><button class="c" id="snd" aria-pressed="true">Ses açık</button></div><div id="lv"></div><div id="goal" aria-live="polite"></div></div>
+  <div id="foot"><button id="rs">Baştan</button><button id="act"></button><button id="sol">Çözüm</button></div>
+  <div id="end"><div><h2 id="et"></h2><p id="ep"></p><button id="go"></button></div></div>
+  <div id="wait">Sahne hazırlanıyor…</div>
+</section>
+<script src="logic.js"></script><script src="levels.js"></script><script type="module" src="shell.js"></script>
+</body>
+</html>
