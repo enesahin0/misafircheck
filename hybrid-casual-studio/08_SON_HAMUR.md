@@ -32,3 +32,14 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş ortamda denendiği için gözden kaçmıştı. Hareketi artık `roller.ts` içinde ve 9-144 kare arasında testli.
 
 Gerçek telefonda akıcılık ve ses denemesi, 40'tan sonraki bölümler, isim ve marka kontrolü (kontrol edilmedi), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava), Android paketi.
+
+## Genişletme önerisi (kurucu onayı bekliyor)
+
+Kurucu: "bu amaç tam yeterli değil gibi." Bakılan oyunlar: Good Pizza Great Pizza (hikâyeli müşteriler, gün gün ilerleme), Color Block Jam (buz, sandık, zincir, ip gibi engeller), Jamcutter (yanık kabuk, kuru üzüm, kâğıt, ekşi maya tek tek gelir; günlük tahta, sonsuz mod), Gossip Harbor (sipariş yaparak yanmış lokantayı onarma).
+
+1. **Amaç:** kapanmak üzere olan mahalle fırınını ayağa kaldırmak. Kazanç fırın, tezgâh, tabela, vitrin onarır.
+2. **Müşteriler:** her siparişin sahibi, kısa sözü ve bazen özel isteği var ("en fazla 1 kere yoğur", "yarısı kakaolu").
+3. **Yeni hamurlar, her 10 bölümde bir:** iki renkli kakaolu hamur (yoğurunca ebruli olur; düz renkler önce, ebruli sonra), mayalı hamur (bekledikçe kare kazanır), soğuk tereyağı parçaları (yoğurmadan kesilmez), fındık (üstünden kesilmez).
+4. **Mod:** günlük sipariş ve sonsuz gece vardiyası.
+
+Önerilen sıra: 2 + iki renkli hamur, sonra 1, sonra kalanlar.

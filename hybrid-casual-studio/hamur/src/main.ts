@@ -21,7 +21,7 @@ const disc = (ic: string, c: string, label: string, f: () => void, parent: Eleme
 pic('counter', 'bg', F);
 pic(lang === 'tr' ? 'title_tr' : 'title_en', 'title', F); const cv = el('canvas', 'dough', F), dough = new Dough(cv);
 const tray = el('div', 'tray', F); pic('tray', 'pan', tray); const slotsEl = el('div', 'slots', tray);
-const pin = el('button', 'pin', F); pin.type = 'button'; pin.setAttribute('aria-label', t.start); pic('pin', '', pin);
+const pin = el('button', 'pin', F); pin.type = 'button'; pin.setAttribute('aria-label', t.start); pin.style.border = '0 solid transparent'; pin.style.borderImage = `url("${art('pin')}") 0 230 fill / 0 1px stretch`;
 const top = el('div', 'top', F); disc('back', 'c', t.back, () => home(), top); const tag = el('div', 'tag', top), sndB = disc(save.mute ? 'mute' : 'sound', 'c', t.sound, () => { save.mute = !save.mute; snd.mute(save.mute); keep(); (sndB.querySelector('.ic') as HTMLImageElement).src = art(save.mute ? 'ic_mute' : 'ic_sound'); }, top);
 const say = el('div', 'say', F); say.setAttribute('aria-live', 'polite');
 const foot = el('div', 'foot', F), undoB = disc('undo', 'c', t.undo, () => undo(), foot), kneadB = btn('big red', '', () => void doKnead(), foot); disc('hat', 'r', t.hint, () => void hint(), foot);
@@ -42,13 +42,14 @@ function layout() {
 /** where the dough should be on screen; the picture glides there */
 const eye = { u: 60, y: 300 }, look = (u: number, y: number, jump = false) => { eye.u = u; eye.y = y; if (jump) dough.view(u, W / 2, y); };
 function place() {
-  if (mode === 'menu') { cy = H * 0.465; look(Math.min(W / 6.4, H / 12.5), cy, true); setPin(H * 0.795, W * 0.74); return; }
+  if (mode === 'menu') { cy = H * 0.465; look(Math.min(W / 6.4, H / 12.5), cy, true); setPin(H * 0.79, W * 0.42, (W * 0.74) / 900); return; }
   const y0 = Math.max(104, H * 0.135), y1 = box.ty + 4; unit = Math.min((W * 0.94) / (L.w + 0.25), (y1 - y0) / ((L.h + 0.35) * TILT), 92); cy = (y0 + y1) / 2 - 2; if (mode === 'knead') close(); else look(unit, cy, mode !== 'still');
   const n = slots.length, cols = n > 4 ? 4 : Math.max(n, 2), rows = n > 4 ? 2 : 1, pw = box.tw * 0.83, ph = box.th * 0.74, first = n > 4 ? Math.ceil(n / 2) : n; let mw = 1, mh = 1; for (const s of slots) { const [a, b] = dims(s.k); mw = Math.max(mw, a); mh = Math.max(mh, b); } q = Math.min(pw / cols / (mw + 0.25), ph / rows / (mh * TILT + 0.6), unit * 0.9);
   slots.forEach((s, i) => { const r = i < first ? 0 : 1, line = r ? slots.slice(first) : slots.slice(0, first), wd = line.map((z) => dims(z.k)[0] * q), gap = (pw - wd.reduce((a, b) => a + b, 0)) / (line.length + 1), j = r ? i - first : i; s.x = box.tw * 0.482 - pw / 2 + gap * (j + 1) + wd.slice(0, j).reduce((a, b) => a + b, 0) + wd[j]! / 2; s.y = box.th * 0.470 + (r - (rows - 1) / 2) * (ph / rows); Object.assign(s.box.style, { left: s.x + 'px', top: s.y + 'px', width: q * 4.2 + 'px', height: q * 4.2 + 'px' }); });
 }
 const close = () => look(Math.min(W / (dough.R * 2 + 2.3), unit * 1.5, (H * 0.36) / dough.R), H * 0.42);
-const setPin = (y: number, w: number) => { pin.style.width = w + 'px'; pin.style.transform = `translate(${W / 2 - w / 2}px,${y - w * 0.141}px)`; };
+/** the pin is drawn in three parts, so the barrel can be as long as the dough while the handles keep their shape; `s` = size of one picture pixel */
+const setPin = (y: number, barrel: number, s: number) => { const e = Math.round(230 * s) + 'px', w = 2 * Math.round((barrel + 404 * s) / 2); pin.style.width = w + 'px'; pin.style.height = 254 * s + 'px'; pin.style.borderImageWidth = `0 ${e}`; pin.style.transform = `translate(${Math.round(W / 2) - w / 2}px,${y - 107 * s}px)`; };
 function cookie(k: Kind, st: 'raw' | 'plain' | 'done', choc: boolean, ch: number[][] = []) { const e = el('div', 'ck'); pic(st === 'done' && choc ? 'choc_' + k : `${st}_${k}`, '', e); if (choc && st !== 'done') { const [w, h] = dims(k); for (const [a, b] of ch) { const c = pic('chip', 'chip', e); c.style.left = 50 + ((a! + 0.5 - w / 2) / 4.2) * 100 + '%'; c.style.top = 50 + (((b! + 0.5 - h / 2) * TILT - 0.30 * 0.42) / 4.2) * 100 + '%'; } } return e; }
 function sayIt(s: string) { if (say.textContent === s) return; say.textContent = s; say.classList.remove('in'); void say.offsetWidth; say.classList.toggle('in', !!s); }
 const show = (c: string) => { F.dataset.on = c; };
@@ -62,7 +63,7 @@ function home() {
 card.onclick = () => begin(); pin.onclick = () => { if (mode === 'menu') begin(); };
 function bowlUI() { const full = save.breads >= BREADS.length, c = COST[save.breads] ?? 1, f = Math.min(1, save.bowl / c); bowlI.src = art('bowl' + (save.bowl ? Math.max(1, Math.round(f * 4)) : 0)); bowlN.textContent = full ? '✓' : `${Math.min(save.bowl, c)}/${c}`; }
 async function begin(i = save.lv) {
-  if (mode !== 'menu' && mode !== 'still') return; snd.wake(); const my = ++run; lvN = i; L = LEVELS[i % LEVELS.length]!; mode = 'still'; build(); show('play'); S = start(L); const n = left(S); dough.setBall(n); layout(); look(unit, cy); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);
+  if (mode !== 'menu' && mode !== 'still') return; snd.wake(); const my = ++run; lvN = i; L = LEVELS[i % LEVELS.length]!; mode = 'still'; build(); kneadB.innerHTML = `<span>${t.knead}</span>`; kneadB.disabled = true; undoB.setAttribute('disabled', ''); show('play'); S = start(L); const n = left(S); dough.setBall(n); layout(); look(unit, cy); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);
   await wait(calm ? 60 : 260); if (my !== run) return; await rollOut({ w: S.w, h: S.h, c: S.c.map((v) => (v ? 1 : 0)) }, true); if (my !== run) return; dough.setSheet(S); if (L.choc) { snd.play('tray', { rate: 1.6, v: 0.5 }); dough.bump(0, 0, 0.6, 2); } mode = 'play'; status(); if (lvN < 2) void hint(true);
 }
 function build() {
@@ -135,8 +136,8 @@ const lift = (e: PointerEvent) => { if (e.pointerId !== touch) return; touch = n
 const rl = dough.roller; let rolls = false, rolledOut: (() => void) | null = null;
 function rollOut(nx: Sheet, self: boolean) { return new Promise<void>((r) => { mode = self ? 'still' : 'roll'; rl.start(nx.h, self); rolledOut = r; rolls = true; dough.startRoll(nx); F.classList.add('rolling'); }); }
 function rolling(dt: number) {
-  if (!rolls) return; const v0 = rl.z, g = rl.step(dt, touch !== null), dz = Math.abs(rl.z - v0); if (dz > 0.001) dough.awake = 1; setPin(dough.cy + (rl.z * TILT - 0.42 * 0.42) * dough.unit, ((dough.next!.w + 0.9) * dough.unit * 7.8) / 4.3); const sp = dz / Math.max(dt, 0.004); snd.loop('rolling', Math.min(0.9, sp * 0.13), 0.75 + Math.min(0.6, sp * 0.05)); if (dz > 0.05 && Math.random() < 0.12) dough.poof(W / 2 + (Math.random() - 0.5) * W * 0.6, dough.cy + rl.z * TILT * dough.unit, 2, 0.5);
-  if (g >= 1) { rolls = false; touch = null; snd.loop('rolling', 0); dough.finishRoll(); buzz(14); snd.play('wood', { v: 0.5, rate: 0.8 }); F.classList.remove('rolling'); setPin(-120, pin.offsetWidth); const f = rolledOut!; rolledOut = null; setTimeout(f, 120); }
+  if (!rolls) return; const v0 = rl.z, g = rl.step(dt, touch !== null), dz = Math.abs(rl.z - v0); if (dz > 0.001) dough.awake = 1; setPin(dough.cy + (rl.z * TILT - 0.42 * 0.42) * dough.unit, Math.min(W - 52, (dough.next!.w + 0.7) * dough.unit), (0.86 * dough.unit) / 92); const sp = dz / Math.max(dt, 0.004); snd.loop('rolling', Math.min(0.9, sp * 0.13), 0.75 + Math.min(0.6, sp * 0.05)); if (dz > 0.05 && Math.random() < 0.12) dough.poof(W / 2 + (Math.random() - 0.5) * W * 0.6, dough.cy + rl.z * TILT * dough.unit, 2, 0.5);
+  if (g >= 1) { rolls = false; touch = null; snd.loop('rolling', 0); dough.finishRoll(); buzz(14); snd.play('wood', { v: 0.5, rate: 0.8 }); F.classList.remove('rolling');  const f = rolledOut!; rolledOut = null; setTimeout(f, 120); }
 }
 
 // ---------- the oven ----------
