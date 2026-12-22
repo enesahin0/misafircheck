@@ -1,0 +1,20 @@
+"""Turns the renders into the game's small files. python pack.py <game>/src/art  (run in the folder with the renders)"""
+import sys,os,glob
+import numpy as np
+from PIL import Image
+out=sys.argv[1]; os.makedirs(out,exist_ok=True); L=Image.LANCZOS
+def put(im,n,q=86): im.save(f'{out}/{n}.webp',quality=q,method=6,alpha_quality=90)
+def fade(im,k=.05):
+    a=np.asarray(im).astype(float); h,w=a.shape[:2]; y,x=np.mgrid[0:h,0:w]; f=np.clip(np.minimum(np.minimum(x,w-1-x)/(w*k),np.minimum(y,h-1-y)/(h*k)),0,1); a[...,3]*=f; a[...,3][a[...,3]<5]=0; return Image.fromarray(a.astype('uint8'))
+for f in sorted(glob.glob('*.png')):
+    n={'chip_x':'chip'}.get(f[:-4],f[:-4])
+    if n in ('v','spec'): continue
+    im=Image.open(f)
+    if n in ('counter','shop'): im=im.convert('RGB').resize((900,round(900*im.height/im.width)),L); put(im,n,84); continue
+    if n=='cavity': put(im.convert('RGB').resize((600,608),L),n,82); continue
+    im=im.convert('RGBA'); W={'cut':560,'raw':560,'plain':560,'done':560,'choc':560,'tray':1100,'pin':900,'oven':1000,'knob':240,'br':360,'title':1000,'bowl':300,'slip':760,'plank':600,'red':600,'disc':200,'ic':150,'chip':130}.get(n.split('_')[0].rstrip('0123456789'),600)
+    if n not in ('oven',): im=fade(im,.04)
+    if n.startswith('title'): b=im.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox(); im=im.crop((max(0,b[0]-10),max(0,b[1]-10),min(im.width,b[2]+10),min(im.height,b[3]+14)))
+    if im.width>W: im=im.resize((W,round(W*im.height/im.width)),L)
+    put(im,n)
+print(sum(os.path.getsize(p) for p in glob.glob(out+'/*'))//1024,'KB',len(glob.glob(out+'/*')))

@@ -14,10 +14,13 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 5 Android | Test APK'sı hazır | `android/`, `04_`, `.github/workflows/` |
 | 6 ASO ve özet | Bitti | `05_`, `store/`, `00_` |
 | 7 Yeni fikirler (kurucu istedi) | Bitti: Son Hamur ve Balık Hikâyesi seçildi | `06_`, `prototypes/` |
-| 8 Üç boyutlu vitrinler | Son Hamur geliştirilmek üzere ayrıldı; Balık Hikâyesi'nin kil stili saklandı | `showcase/`, `07_` |
+| 8 Üç boyutlu vitrinler | Son Hamur geliştirildi; Balık Hikâyesi'nin kil stili saklandı | `showcase/`, `07_` |
 | 9 Sortacular'ın üç boyutlu yenilenmesi (kurucu istedi) | Bitti: sahne, arayüz, simge, mağaza görselleri, APK | `src/gfx/`, `src/game/`, `store/` |
 | 10 Yirmi şehir, yirmi görünüm | Bırakıldı: kurucu "çok yapay zeka duruyor" dedi. Kod silindi, git geçmişinde duruyor | – |
 | 11 Tek çizim tarzı (Blender) | **Oyunda çalışıyor**: İstanbul terası, 5 kedi, tek arayüz takımı, Popati logosu | `tools/art/`, `src/assets/kit/`, `src/game/kit.ts` |
+| 12 Son Hamur (ayrı oyun) | İlk oynanır sürüm: 40 bölüm, elle yoğurma, fırın, vitrin | `hamur/`, `08_` |
+
+> **Son Hamur ayrı bir oyundur.** Kedi ve Popati parçası içermez. Kuralı, durumu ve sıradaki işleri `08_SON_HAMUR.md` dosyasında. Aşağıdaki bölümler Popati içindir.
 
 ## Alınan kararlar
 
@@ -54,7 +57,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 ## Sıradaki adım
 
 0. Kurucu yeni sürümü oynar: tarz, "Popati" adı ve havai fişekler için karar verir.
-1. Onaydan sonra: uygulama kimliği yeni ada göre değişir, öbür şehirlerin sahneleri tek tek çizilir, mağaza görselleri yenilenir. Son Hamur ve kil stili kenarda bekliyor.
+1. Onaydan sonra: uygulama kimliği yeni ada göre değişir, öbür şehirlerin sahneleri tek tek çizilir, mağaza görselleri yenilenir. Kil stili kenarda bekliyor.
 2. Analiz servisi bağlanır (Firebase veya GameAnalytics hesabı gerekir).
 3. Play, AdMob ve RevenueCat hesapları açılınca `04_` belgesindeki "Canlıya geçiş" adımları uygulanır.
 4. Kapalı test başlar.
