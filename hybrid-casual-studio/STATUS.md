@@ -16,7 +16,8 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 7 Yeni fikirler (kurucu istedi) | Bitti: Son Hamur ve Balık Hikâyesi seçildi | `06_`, `prototypes/` |
 | 8 Üç boyutlu vitrinler | Son Hamur geliştirilmek üzere ayrıldı; Balık Hikâyesi'nin kil stili saklandı | `showcase/`, `07_` |
 | 9 Sortacular'ın üç boyutlu yenilenmesi (kurucu istedi) | Bitti: sahne, arayüz, simge, mağaza görselleri, APK | `src/gfx/`, `src/game/`, `store/` |
-| 10 Beş yeni görünüm (kurucu cam ve su yansımalarını karışık buldu) | Beşi oynanır halde hazır, **kurucunun seçimi bekleniyor** | `src/looks/`, `looks-page/` |
+| 10 Yirmi şehir, yirmi görünüm | Oyunda çalışıyor, ama kurucu "çok yapay zeka duruyor" dedi: **yaygınlaştırma durdu** | `src/looks/` |
+| 11 Tek çizim tarzı (Blender) | İstanbul ana ekranı ve bölüm ekranı resim olarak hazır, **kurucunun onayı bekleniyor** | `tools/art/` |
 
 ## Alınan kararlar
 
@@ -25,13 +26,14 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 - Uygulama kimliği `com.sortacular.game`. İlk Play yüklemesinden sonra değiştirilemez.
 - Mağaza ve reklamlar "mock" modda. `npm run check:release` bu hâlde mağaza sürümünü engeller.
 
-## Görünüm seçimi (açık)
+## Çizim tarzı (açık)
 
-- Karşılaştırma sayfası: https://claude.ai/artifact/XLXWT2x5Nn7jrWBCcWFA5c (özel). Görünümler: `quay` Sakin Rıhtım, `clay` Kil Kasabası, `paper` Kâğıt Gece, `velvet` Kadife Kutu, `kiosk` Fişekçi Dükkânı, `glass` eski hali.
-- Ortak kural: tahtanın arkası sakin ve mat, kaplar saydam değil, yalnız seçim ve fırlatma parlar.
-- Varsayılan hâlâ `glass`. Seçimden sonra: kazananı varsayılan yap, diğerlerini sil, simge, mağaza görselleri, APK ve oyun sayfasını yenile.
-- Bilinen küçük eksikler: ıslak tüpte turuncu fişek morumsu görünüyor; kaybetme kartındaki fişek resimleri her görünümde eski parlak stilde; kadifede yeşil fişek zemine yakın.
-- `looks-page/oyun.html` depoda yok; `npm run build:single` çıktısının kopyasıdır.
+- Kurucunun geri bildirimi: tuşlar, çizimler ve genel tasarım yapay zeka işi gibi; önce tek ekranda çizim tarzı seçilmeli. Şehir silüetlerini ve noktalı/taç yapraklı havai fişekleri de beğenmedi.
+- Ders: tutan oyunlarda **tek** arayüz takımı var, yalnız arkadaki sahne değişiyor; ikonlar ve tuşlar üç boyutlu render, düz çizgi ikon yok; ana ekranda az öğe var.
+- Yeni yön: her parça Blender'da modellenir (`tools/art/`: `kit` malzeme ve şekiller, `cat` maskot, `icons`, `ui` tuş/logo/tabela, `board` tahta, `scene` İstanbul terası). Çalıştırma: `pip install bpy pillow scipy`, sonra `python scene.py home.png 0.85 34`. Havai fişekçi kedi maskot, her şehirde yerel bir eşyayla gezer.
+- Bunlar henüz oyunda değil. Onaydan sonra: önce İstanbul'u oyuna geçir, telefonda dene, sonra diğer şehirlerin sahneleri.
+- Kod tarafında hazır: şehir tabelaları oyuncunun dilinde (`src/looks/sign.ts`), silüetler kaldırıldı, ince ışıklı fişekler (`src/gfx/burst.ts`). Albüm resimlerinin yarısı yeni yarısı eski; mağaza görselleri, APK ve oyun sayfası eski sürümde.
+- Yazı tipleri: Lilita One, Berkshire Swash ve `src/assets/signs/` içindekiler, hepsi OFL-1.1.
 
 ## Doğrulananlar
 
@@ -49,7 +51,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 
 ## Sıradaki adım
 
-0. Kurucu karar verecek: önce Son Hamur mu geliştirilsin, yoksa kil stilinde yeni oyun fikri mi aransın. Bölümleri yeniden üretmek: `cd showcase && node build-levels.js`.
+0. Kurucu yeni çizim tarzını (İstanbul örneği) onaylar ya da değiştirtir; onaylanmadan başka şehre geçilmez. Son Hamur ve kil stili kenarda bekliyor.
 1. Kurucu yeni üç boyutlu APK'yı telefonda dener; bulunan hatalar düzeltilir.
 2. Analiz servisi bağlanır (Firebase veya GameAnalytics hesabı gerekir).
 3. Play, AdMob ve RevenueCat hesapları açılınca `04_` belgesindeki "Canlıya geçiş" adımları uygulanır.
