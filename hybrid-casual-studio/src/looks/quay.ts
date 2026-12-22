@@ -11,7 +11,7 @@ const wall = new MeshStandardMaterial({ color: '#2a2660', roughness: 0.95, envMa
 const rimGeo = slotRim(0.1, 0.5), fillGeo = slotFill(1.2, 4.58, 0.4), waterGeo = slotFill(1.08, 4.0, 0.34), padGeo = slotFill(1.46, 4.84, 0.52);
 const rest = new Color('#4b4592'), deep = new Color('#121036');
 return {
-  id: 'quay', shells, bead: trim,
+  id: 'quay', burst: { shape: 'ray', many: 1.5, wide: 2.1, light: 0.8, inner: '#bfe9ff', tips: ['#ffffff', '#9fd8ff', '#e0c8ff'] }, shells, bead: trim,
   light: { key: ['#fff3e2', 2.1], hemi: ['#c3c8ff', '#4a3a66', 1.0], rim: ['#7f9bff', 0.5], env: 0.8, bloom: 0.2, flash: 0.35 },
   // The city keeps the top of the picture; below the shore everything is one quiet colour.
   ground: `void main(){vec3 c=texture2D(bg,v).rgb;if(v.y<wl){float d=(wl-v.y)/wl;vec3 stone=mix(vec3(.030,.024,.095),vec3(.012,.010,.045),smoothstep(0.,.8,d));c=stone+vec3(1.,.55,.22)*.055*exp(-d*26.)+boom*.05*exp(-d*3.);}gl_FragColor=vec4(c,1.);}`,

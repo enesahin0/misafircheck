@@ -27,7 +27,7 @@ export function boothLook(): Look {
   const flat = flatInk(), goldTint = new Color('#ffc21a'), steel = new Color('#a9bdf5');
 
   return {
-    id: 'booth', skin: true, shells, bead: gold,
+    id: 'booth', burst: { shape: 'ray', many: 2, wide: 1.5, light: 0.75, inner: '#ffe3a8', tips: ['#ffe9b8', '#ffffff', '#ffc36b'] }, skin: true, shells, bead: gold,
     light: { key: ['#fff1de', 2.2], hemi: ['#cfdcff', '#7a4a52', 1.25], rim: ['#9db8ff', 0.5], env: 0.7, bloom: 0.16, flash: 0.22 },
     ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=boom*.03*smoothstep(0.,wl,v.y);gl_FragColor=vec4(c,1.);}',
     dress(back, q) {

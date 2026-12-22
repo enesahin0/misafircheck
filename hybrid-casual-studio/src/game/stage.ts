@@ -69,6 +69,7 @@ export class Stage {
     return new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bg: { value: null }, wl: { value: 0.58 }, t: { value: 0 }, asp: { value: 0.5 }, aura: { value: 0 }, boom: { value: new Color(0) }, ...look.uniforms }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}varying vec2 v;uniform sampler2D bg;uniform float wl,t,asp,aura;uniform vec3 boom;\n${look.ground}` });
   }
   private applyLook(): void {
+    this.fx.style = this.look.burst;
     const { key, hemi, rim, env } = this.look.light; this.key.color.set(key[0]); this.key.intensity = key[1]; this.hemi.color.set(hemi[0]); this.hemi.groundColor.set(hemi[1]); this.hemi.intensity = hemi[2]; this.rim.color.set(rim[0]); this.rim.intensity = rim[1]; this.scene.environmentIntensity = env;
     this.beads.forEach((b) => { b.material = this.look.bead; }); const root = document.documentElement; root.dataset.look = this.look.id; root.classList.toggle('skin', !!this.look.skin); this.look.enter?.(this.scene);
   }

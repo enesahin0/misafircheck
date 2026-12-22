@@ -82,7 +82,7 @@ const POST = [[0.001, 0], [0.14, 0], [0.14, 0.07], [0.07, 0.1], [0.06, 0.5], [0.
 const END = [[0.001, 0], [0.27, 0], [0.27, 0.07], [0.2, 0.1], [0.17, 0.16], [0.24, 0.24], [0.25, 0.32], [0.16, 0.4], [0.001, 0.42]].map(([x, y]) => new Vector2(x, y));
 
 return {
-  id: 'papyrus', skin: true, bead: knob,
+  id: 'papyrus', burst: { shape: 'leaf', many: 1.3, wide: 0.95, light: 0.1, line: 0.35, ink: '#3a1a10', inner: '#f0c35a', tips: ['#f0c35a', '#2fa39a', '#2d56b8'] }, skin: true, bead: knob,
   shells: carved((a, b) => [paint(solid(scallop(0.48, 0.045), 0.66, 0.07, 1), a), paint(new CylinderGeometry(0.385, 0.395, 0.04, 40).rotateX(Math.PI / 2).translate(0, 0, 0.345), b), paint(new CylinderGeometry(0.35, 0.36, 0.05, 40).rotateX(Math.PI / 2).translate(0, 0, 0.36), a)], 0.395, '#ffffff', '#5b4048', '#2c1a22', '#ffd98a', 0.36),
   light: { key: ['#fff6e8', 1.9], hemi: ['#fff4e2', '#c4a88a', 1.05], rim: ['#ffd9a0', 0.25], env: 0.5, bloom: 0.16, flash: 0.22 },
   uniforms: { pat: { value: floor } },

@@ -62,7 +62,7 @@ const pierced = (len: number, t: number): BufferGeometry => { const n = Math.max
 const tower = merge([paint(new BoxGeometry(0.44, 0.62, 0.4).translate(0, 0.31, 0), '#dcb08d'), paint(new BoxGeometry(0.52, 0.07, 0.48).translate(0, 0.62, 0), '#c9967a'), paint(new BoxGeometry(0.4, 0.42, 0.36).translate(0, 0.85, 0), '#e6bd9b'), ...[-0.1, 0.03, 0.16].map((x) => paint(new BoxGeometry(0.065, 0.3, 0.02).translate(x - 0.03, 0.85, 0.185), '#4a2c5a')), paint(new BoxGeometry(0.5, 0.08, 0.46).translate(0, 1.08, 0), '#c9967a'), ...[-0.17, 0, 0.17].map((x) => paint(new BoxGeometry(0.1, 0.1, 0.4).translate(x, 1.16, 0), '#e6bd9b'))]), clay = matt({ vertexColors: true }, 0.08);
 
 return {
-  id: 'lattice', skin: true, bead: rose,
+  id: 'lattice', burst: { shape: 'ray', many: 1.8, wide: 1.6, light: 0.5, inner: '#ffd8a0', tips: ['#ffe2b0', '#ffc6d8', '#fff3dc'] }, skin: true, bead: rose,
   shells: carved((a, b) => [paint(solid(polygon(new Shape(), cut(0.94, 0.91, 0.235)), 0.74, 0.06, 2), a), paint(solid(polygon(new Shape(), cut(0.79, 0.77, 0.2)), 0.04, 0.008, 2).translate(0, 0, 0.375), b), paint(solid(polygon(new Shape(), cut(0.72, 0.7, 0.18)), 0.04, 0.008, 2).translate(0, 0, 0.395), a)], 0.42, '#ffffff', '#4a3f7c', '#251c4c', '#ffd9a6', 0.42),
   light: { key: ['#fff8f2', 1.85], hemi: ['#f3ecff', '#bdb6cc', 1.05], rim: ['#ffd2c0', 0.25], env: 0.5, bloom: 0.16, flash: 0.22 },
   uniforms: { pat: { value: floor } },

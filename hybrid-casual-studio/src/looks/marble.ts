@@ -36,7 +36,7 @@ bool k=row<.5||row>5.5||(per<1.&&row<5.)||(row>3.5&&row<4.5&&per<7.)||(per>5.5&&
   const bronze = stuff('m-bronze', { color: '#dba24d', roughness: 0.42, metalness: 0.25, clearcoat: 0.3, glow: 0.08, envMapIntensity: 0.6 }), leaf = stuff('m-leaf', { color: '#7f9560', roughness: 0.85, glow: 0.05 });
 
   return {
-    id: 'marble', skin: true, shells, bead: bronze,
+    id: 'marble', burst: { shape: 'leaf', many: 1.1, wide: 0.95, puff: 0.6, light: 0.1, inner: '#e9d9b6', tips: ['#8fb35a', '#d8c07a', '#f6ead0'] }, skin: true, shells, bead: bronze,
     light: { key: ['#ffe9c8', 2.35], hemi: ['#d9cdf0', '#9a6248', 0.95], rim: ['#ffc58a', 0.5], env: 0.55, bloom: 0.15, flash: 0.28 },
     ground: `void main(){vec3 c;if(v.y>wl)c=texture2D(bg,v).rgb;else{float d=(wl-v.y)/wl;vec2 p=vec2((v.x-.5)*asp,v.y)*13.;p=mat2(.707,-.707,.707,.707)*p;vec2 q=p;bool h=mod(floor(q.x)+floor(q.y),2.)<.5;vec2 f=fract(h?q:q.yx);float j=max(smoothstep(.44,.5,abs(f.x-.5)),smoothstep(.44,.5,abs(fract(f.y*2.)-.5)*1.));c=mix(vec3(.150,.066,.058),vec3(.060,.026,.036),smoothstep(0.,.9,d))*(1.-.22*j)*(.92+.16*h21(floor(q)));c+=boom*.03*exp(-d*3.);c=mix(texture2D(bg,v).rgb,c,smoothstep(.06,.46,d));}gl_FragColor=vec4(c,1.);}`,
     dress(back, i) {

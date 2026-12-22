@@ -50,7 +50,7 @@ vec3 sand=vec3(.83,.52,.215)*(.95+.10*fbm(vP.xy*1.3))*(1.+.05*sin(vP.y*1.4+sin(v
   }, 0.24);
 
   return {
-    id: 'carnival', skin: true, shells, bead: beadM,
+    id: 'carnival', burst: { shape: 'leaf', many: 1.5, wide: 1.1, light: 0.25, inner: '#ffd43a', tips: ['#2fe08a', '#ff4fa3', '#3fd0ff'] }, skin: true, shells, bead: beadM,
     light: { key: ['#fff0d6', 2.15], hemi: ['#fff4e6', '#9fd0b0', 1.25], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.24 },
     ground: PICTURE, tube,
     dress(back, q) {

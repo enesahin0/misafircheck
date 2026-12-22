@@ -39,13 +39,13 @@ async function frame(name, title, shot) {
   await sharp(await p.screenshot()).removeAlpha().png({ compressionLevel: 9 }).toFile(`store/${name}.png`);
 }
 const jobs = {
-  board: async () => { const p = await game({ level: 28 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-2-board', 'Sort four of a kind', await p.screenshot()); },
+  board: async () => { const p = await game({ level: 18 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-2-board', 'Sort four of a kind', await p.screenshot()); },
   chain: async () => { const p = await game({ level: 35 }); await p.click('[data-a=play]'); await p.waitForTimeout(4000); await until(p, 5); await frame('screenshot-1-chain', 'Chain rockets, win moves back', await p.screenshot()); },
-  mystery: async () => { const p = await game({ level: 40 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-3-mystery', 'Mystery shells, soaked tubes', await p.screenshot()); },
-  win: async () => { const p = await game({ level: 50 }); await p.click('[data-a=play]'); await p.waitForTimeout(4000); await p.evaluate(() => window.__app.stage.setQuality(0)); await until(p, 0); await p.waitForSelector('.modal.win', { timeout: 40000 }); await p.evaluate(() => window.__app.stage.setQuality(3)); await p.waitForTimeout(4000); await frame('screenshot-4-city', 'Light up cities worldwide', await p.screenshot()); },
-  tour: async () => { const p = await game({ level: 44, stars: Array(43).fill(3) }); await p.click('[data-a=album]'); await p.waitForTimeout(2500); await frame('screenshot-5-tour', 'Your world firework tour', await p.screenshot()); },
+  mystery: async () => { const p = await game({ level: 118 }); await p.click('[data-a=play]'); await p.waitForTimeout(4500); await frame('screenshot-3-mystery', 'Mystery shells, soaked tubes', await p.screenshot()); },
+  win: async () => { const p = await game({ level: 90 }); await p.click('[data-a=play]'); await p.waitForTimeout(4000); await p.evaluate(() => window.__app.stage.setQuality(0)); await until(p, 0); await p.waitForSelector('.modal.win', { timeout: 40000 }); await p.evaluate(() => window.__app.stage.setQuality(3)); await p.waitForTimeout(4000); await frame('screenshot-4-city', 'Every city is a new world', await p.screenshot()); },
+  tour: async () => { const p = await game({ level: 64, stars: Array(63).fill(3) }); await p.click('[data-a=album]'); await p.waitForTimeout(2500); await frame('screenshot-5-tour', 'Your world firework tour', await p.screenshot()); },
   feature: async () => {
-    const g = await game({ level: 35 }); await g.click('[data-a=play]'); await g.waitForTimeout(4000); await g.evaluate(() => window.__app.stage.setQuality(0)); await until(g, 3); await g.evaluate(() => window.__app.stage.setQuality(3)); await until(g, 4); await g.addStyleTag({ content: '.hud header,.hud .tag,.points{visibility:hidden}' });
+    const g = await game({ level: 105 }); await g.click('[data-a=play]'); await g.waitForTimeout(4000); await g.evaluate(() => window.__app.stage.setQuality(0)); await until(g, 3); await g.evaluate(() => window.__app.stage.setQuality(3)); await until(g, 4); await g.addStyleTag({ content: '.hud header,.hud .tag,.points{visibility:hidden}' });
     const shot = (await g.screenshot({ clip: { x: 0, y: 60, width: 405, height: 330 } })).toString('base64');
     const icon = readFileSync('store/icon-512.png').toString('base64');
     const p = await (await b.newContext({ viewport: { width: 1024, height: 500 } })).newPage();

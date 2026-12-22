@@ -25,7 +25,7 @@ export function bauhausLook(): Look {
 float o=.055+.125*g;vec4 c=vec4(tint,smoothstep(w,-w,d-o)*smoothstep(0.,.08,g));vec3 f=mix(k,tint,g*.30);float m=step(p.x,0.)*.35;f+=vec3(.010,.010,.013)*m;c=mix(c,vec4(f,1.),smoothstep(w,-w,d));c=mix(c,vec4(k,1.),smoothstep(w,-w,abs(d-.02)-.028)*g);if(c.a<.01)discard;gl_FragColor=c;}` });
 
   return {
-    id: 'bauhaus', skin: true, shells, bead: red,
+    id: 'bauhaus', burst: { shape: 'bar', many: 0.85, wide: 1.5, light: 0, inner: '#f1e6cf', tips: ['#e23b2e', '#f2b41f', '#2a62d0'] }, skin: true, shells, bead: red,
     light: { key: ['#fff6ea', 2.2], hemi: ['#ffffff', '#cfcfe0', 1.4], rim: ['#ffffff', 0], env: 0.2, bloom: 0.14, flash: 0.15 },
     ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=boom*.015;gl_FragColor=vec4(c,1.);}',
     dress(back, q) {
