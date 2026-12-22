@@ -1,0 +1,49 @@
+"""The bakery front that frames the game: awning, counter base, signs, panels, new icons. python ui.py <name> ..."""
+from kitchen import *
+RED,CREAM,MINT='#d9402f','#fff1d6','#3f9d86'
+def awn():
+    """a striped awning, seen from the front; hangs over the top of the screen"""
+    n=9; w=1.06; c=[mat(RED,.6,coat=.12,bump=('n',60,.06)),mat(CREAM,.65,coat=.1,bump=('n',60,.06))]
+    for i in range(n):
+        x=(i-(n-1)/2)*w; g=unary_union([sbox(-w/2+.004,-.62,w/2-.004,2.6),affinity.scale(Point(0,-.62).buffer(w/2-.004,40),1,.92)]); m=c[i%2]
+        slab(m,affinity.translate(g,x,0),.10,.40,.13)
+        for y,z,r in ((1.35,.33,1.5),(-.62,.33,.36)): sphere(m,(x,y,z),(w*.40,r,.13))
+    tube(mat('#e8854a',.2,1,coat=.4),[(-5,-.28,.50),(5,-.28,.50)],.055)
+def base():
+    """the front of the counter, under the tray"""
+    m=mat(MINT,.35,coat=.6); d=mat('#358873',.4,coat=.5)
+    for i in range(-10,11): box(m if i%2 else d,(i*.52,-1.2,.10),(.505,3.4,.22),.07)
+    box(mat(CREAM,.35,coat=.6),(0,.62,.24),(11,.42,.44),.13); tube(mat('#e8854a',.2,1,coat=.4),[(-5.4,.36,.36),(5.4,.36,.36)],.05)
+def panel(w,h,r=.55,rim=RED,face=CREAM):
+    g=Polygon(rr_(w,h,r)); slab(mat(rim,.25,coat=1),g,0,.34,.13); slab(mat(face,.55,coat=.2,bump=('n',9,.05)),g.buffer(-.20),.20,.37,.05); wall(mat('#e8854a',.2,1,coat=.4),g.buffer(-.20),.345,.004,.030)
+def sign(): panel(3.6,1.05,.36,'#a5582a'); 
+def pill(): panel(2.6,.96,.47,'#e8c48a','#fff8e6')
+def icon2(k):
+    w=mat('#fffaf0',.3,coat=.8,sss=.05); br=mat('#8a4420',.3,coat=.8); z=.2
+    if k=='play': shape2d(w,ring(rnd(Polygon([(-.42,.62),(.66,0),(-.42,-.62)]).buffer(.08),.05).exterior.coords),.10,.10,(0,0,z),(0,0,0))
+    if k=='home':
+        g=rnd(unary_union([Polygon([(-.92,.0),(0,.84),(.92,.0),(.60,.0),(.60,-.70),(-.60,-.70),(-.60,.0)])]),.07); slab(br,g,0,.3,.07); slab(w,Polygon(rr_(.38,.62,.10)).buffer(0).union(sbox(-.19,-.31,.19,0)),.2,.34,.03); bpy.data.objects[-1].location.y=-.38
+    if k=='gear':
+        g=Point(0,0).buffer(.60,40)
+        for i in range(8): g=g.union(affinity.rotate(Polygon([(-.20,.4),(.20,.4),(.13,.86),(-.13,.86)]),i*45,origin=(0,0)))
+        slab(br,rnd(g,.05),0,.3,.07); slab(w,Point(0,0).buffer(.25,30),.2,.34,.03)
+    if k=='check': slab(mat('#3fae6a',.25,coat=1),rnd(__import__('shapely').geometry.LineString([(-.60,.02),(-.18,-.42),(.62,.52)]).buffer(.19),.04),0,.34,.10)
+    if k=='cookie':
+        slab(bakedm(),Point(0,0).buffer(.80,48),0,.36,.15); q=mat('#4a2414',.25,coat=.7)
+        for x,y,r in ((-.36,.30,.16),(.24,.42,.14),(.02,-.04,.15),(.46,-.10,.13),(-.42,-.28,.13),(.10,-.50,.15)): sphere(q,(x,y,.36),(r,r,.10))
+    if k=='knead':
+        blob([((0,-.02,.30),(.46,.42,.32)),((.16,.10,.30),(.30,.28,.26))],rawm(),.03,12); a=mat(RED,.3,coat=.9)
+        for s in (0,math.pi):
+            P=[(math.cos(t)*.80,math.sin(t)*.80,.14) for t in np.linspace(s+.35,s+2.35,16)]; tube(a,P,.085); x,y,_=P[-1]; shape2d(a,[(-.24,0),(.10,.25),(.10,-.25)],.05,.04,(x,y,.14),(0,0,s+2.35-math.pi/2))
+    if k=='flame':
+        f=lambda K,c,z0: slab(mat(c,.3,coat=.6),rnd(Polygon(bez((0,-.80),((.55,-.80),(.80,-.35),(.56,.10)),((.46,.28),(.34,.22),(.30,.08)),((.34,.45),(.10,.80),(-.16,.92)),((-.06,.55),(-.30,.40),(-.48,.10)),((-.76,-.40),(-.50,-.80),(0,-.80)))),.05) if K==1 else affinity.translate(affinity.scale(Polygon(bez((0,-.80),((.50,-.80),(.60,-.35),(.36,.0)),((.2,.2),(.1,.4),(0,.6)),((-.1,.4),(-.2,.2),(-.36,.0)),((-.60,-.35),(-.50,-.80),(0,-.80)))),K,K,origin=(0,-.80)),0,.08),z0,z0+.22,.08)
+        f(1,'#f0572a',0); f(.62,'#ffc23a',.16)
+    if k=='buzz':
+        slab(br,Polygon(rr_(.78,1.3,.16)),0,.3,.08); slab(w,Polygon(rr_(.52,.86,.05)),.2,.33,.03)
+        for s in (-1,1): tube(br,[(s*.62,.32,.2),(s*.74,.11,.2),(s*.62,-.11,.2),(s*.74,-.32,.2)],.065)
+    if k=='star': pass
+W2=dict(awn=(awn,9.4,3.1,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#f3dfb8'),4.5,1.9,30,True))
+if __name__=='__main__':
+    for a in sys.argv[1:]:
+        if a[:3]=='ic_': sheet(a,lambda:icon2(a[3:]),2.3,2.1,120,shadow=False)
+        else: f,w,h,spp,sh=W2[a]; sheet(a,f,w,h,spp=spp,shadow=sh)

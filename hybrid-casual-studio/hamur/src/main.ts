@@ -1,53 +1,56 @@
 import '@fontsource/grandstander/latin-800.css'; import '@fontsource/grandstander/latin-ext-800.css'; import '@fontsource/patrick-hand/latin-400.css'; import '@fontsource/patrick-hand/latin-ext-400.css';
 import './style.css';
-import { LEVELS, COCOA_AT } from './plan.ts';
-import { type Wish, visitor } from './people.ts';
+import { LEVELS, COCOA_AT, type Bake, goals, guest, level } from './plan.ts';
 import { Dough, TILT } from './dough.ts';
-import { snd, buzz } from './sound.ts';
-import { t, lang } from './text.ts';
-import { type Kind, type Level, type Sheet, type Tone, CELLS, alive, canKnead, cut, dims, fits, knead, left, handful, lost, mixed, solve, spotsFor, start, toneOf } from './rules.ts';
+import { snd, buzz, feel } from './sound.ts';
+import { type Lang, lang, speak, t } from './text.ts';
+import { type Kind, type Sheet, type Tone, CELLS, alive, canKnead, cut, dims, fits, knead, left, handful, lost, mixed, solve, spotsFor, start, toneOf } from './rules.ts';
 const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => ART[`./art/${n}.webp`] ?? '';
 const BREADS = ['pogaca', 'simit', 'baget', 'kruvasan', 'corek', 'pide', 'ekmek', 'ev'], COST = [5, 9, 13, 17, 21, 25, 29, 34], KEY = 'sonhamur-v1';
-const save = { v: 2, lv: 0, bowl: 0, breads: 0, mute: false, seen: 0 }; try { const o = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { v?: number; lv?: number }; if (!o.v) o.lv = Math.min(o.lv ?? 0, COCOA_AT[0]! - 1); /* older saves meet the new dough from its first level */ Object.assign(save, o, { v: 2 }); } catch { /* private window */ }
-/** after the last level the later ones come round again */
-const level = (i: number): Level => LEVELS[i < LEVELS.length ? i : 20 + ((i * 7) % (LEVELS.length - 20))]!;
+const save = { v: 2, lv: 0, bowl: 0, breads: 0, mute: false, still: false, lang: '' as Lang | '', seen: 0 }; try { const o = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { v?: number; lv?: number }; if (!o.v) o.lv = Math.min(o.lv ?? 0, COCOA_AT[0]! - 1); /* older saves meet the new dough from its first level */ Object.assign(save, o, { v: 2 }); } catch { /* private window */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private window */ } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', parent?: Element, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; parent?.append(e); return e; };
 const pic = (n: string, cls = '', parent?: Element) => { const e = el('img', cls, parent); e.src = art(n); e.alt = ''; e.draggable = false; return e; };
-const F = document.querySelector<HTMLElement>('#frame')!; document.documentElement.lang = lang; document.title = t.name.join(' ').toLocaleLowerCase(lang).replace(/(^|\s)\S/g, (c) => c.toLocaleUpperCase(lang));
-for (const n of ['slip', 'red', 'plank', 'green']) F.style.setProperty('--' + n, `url("${art(n)}")`);
+const F = document.querySelector<HTMLElement>('#frame')!; feel.on = !save.still; if (save.lang) speak(save.lang);
+for (const n of ['board', 'red', 'mint', 'cream', 'sign', 'pill', 'awn', 'base']) F.style.setProperty('--' + n, `url("${art(n)}")`);
 const btn = (cls: string, label: string, f: () => void, parent: Element) => { const b = el('button', cls, parent, label); b.type = 'button'; b.onclick = () => { snd.wake(); snd.play('wood', { v: 0.7 }); buzz(8); f(); }; return b; };
 const disc = (ic: string, c: string, label: string, f: () => void, parent: Element) => { const b = btn('disc', '', f, parent); pic('disc_' + c, 'base', b); pic('ic_' + ic, 'ic', b); b.setAttribute('aria-label', label); return b; };
 
 // ---------- the counter ----------
 pic('counter', 'bg', F);
-pic(lang === 'tr' ? 'title_tr' : 'title_en', 'title', F); const cv = el('canvas', 'dough', F), dough = new Dough(cv);
-const tray = el('div', 'tray', F); pic('tray', 'pan', tray); const slotsEl = el('div', 'slots', tray);
-const pin = el('button', 'pin', F); pin.type = 'button'; pin.setAttribute('aria-label', t.start); pin.style.border = '0 solid transparent'; pin.style.borderImage = `url("${art('pin')}") 0 230 fill / 0 1px stretch`;
-const top = el('div', 'top', F); disc('back', 'c', t.back, () => home(), top); const tag = el('div', 'tag', top), sndB = disc(save.mute ? 'mute' : 'sound', 'c', t.sound, () => { save.mute = !save.mute; snd.mute(save.mute); keep(); (sndB.querySelector('.ic') as HTMLImageElement).src = art(save.mute ? 'ic_mute' : 'ic_sound'); }, top);
-const say = el('div', 'say', F); say.setAttribute('aria-live', 'polite');
-const foot = el('div', 'foot', F), undoB = disc('undo', 'c', t.undo, () => undo(), foot), kneadB = btn('big red', '', () => void doKnead(), foot); disc('hat', 'r', t.hint, () => void hint(), foot);
-const card = el('div', 'card', F), bowlB = btn('bowl', '', () => shop(), F); const bowlI = pic('bowl0', '', bowlB), bowlN = el('span', '', bowlB); bowlB.setAttribute('aria-label', t.shop);
-const oven = el('div', 'oven', F), shopEl = el('div', 'shop', F), modal = el('div', 'modal', F), fly = el('div', 'fly', F);
+const title = pic('title_tr', 'title', F), cv = el('canvas', 'dough', F), dough = new Dough(cv);
+const pin = el('div', 'pin', F); pin.style.border = '0 solid transparent'; pin.style.borderImage = `url("${art('pin')}") 0 230 fill / 0 1px stretch`;
+// the bakery front: awning with the level sign on top, the counter base with the buttons below
+el('div', 'cab', F); el('div', 'awn', F); const tray = el('div', 'tray', F), pal = el('div', 'pal', tray); pic('tray', 'pan', tray); const slotsEl = el('div', 'slots', tray);
+const hud = el('div', 'hud', F), homeB = disc('home', 'c', '', () => home(), hud), sign = el('div', 'sign', hud); const gearB = disc('gear', 'c', '', () => settings(), hud), chipsEl = el('div', 'todo', F), kbar = el('div', 'kbar', F, '<i></i>');
+const foot = el('div', 'foot', F), undoB = disc('undo', 'c', '', () => undo(), foot), kneadB = btn('big red', '', () => tryKnead(), foot), askB = disc('hat', 'c', '', () => void ask(), foot); askB.querySelector('.ic')!.remove(); const face = el('span', 'face', askB); pic('who_chef', '', face);
+const menu = el('div', 'menu', F), playB = btn('big red play', '', () => void start_(), menu), mrow = el('div', 'mrow', menu), setB = btn('small', '', () => settings(), mrow), shopB = btn('small', '', () => shop(), mrow);
+const bowlB = el('div', 'bowl', F), bowlI = pic('bowl0', '', bowlB), bowlN = el('span', '', bowlB), nextB = btn('big red nextb', '', () => onNext(), F); let onNext = () => {};
+const oven = el('div', 'oven', F), modal = el('div', 'modal', F), shopEl = el('div', 'shop', F), fly = el('div', 'fly', F);
+/** every word that stays on screen; called again when the language changes */
+function words() {
+  document.documentElement.lang = lang; document.title = t.name.join(' ').toLocaleLowerCase(lang).replace(/(^|\s)\S/g, (c) => c.toLocaleUpperCase(lang)); title.src = art('title_' + lang);
+  for (const [b, w] of [[homeB, t.toMenu], [gearB, t.settings], [undoB, t.undo], [askB, t.hint]] as const) b.setAttribute('aria-label', w); setB.innerHTML = ''; pic('ic_gear', '', setB); el('span', '', setB, t.settings); shopB.innerHTML = ''; pic('ic_shop', '', shopB); el('span', '', shopB, t.shop);
+}
 snd.on = !save.mute;
 
 // ---------- state ----------
-let mode: 'menu' | 'play' | 'knead' | 'roll' | 'bake' | 'still' = 'still', lvN = 0, L = level(0), G = visitor(0), S: Sheet = start(L), open: number[] = [], kneads = 0, hist: { S: Sheet; open: number[]; chips: Record<number, number[][]>; kneads: number }[] = [], chips: Record<number, number[][]> = {}, W = 390, H = 844, unit = 60, q = 26, cy = 300, run = 0;
+let mode: 'menu' | 'goals' | 'play' | 'knead' | 'roll' | 'bake' | 'still' = 'still', lvN = 0, L = level(0), G = goals(0), S: Sheet = start(L), open: number[] = [], kneads = 0, hist: { S: Sheet; open: number[]; chips: Record<number, number[][]>; kneads: number }[] = [], chips: Record<number, number[][]> = {}, W = 390, H = 844, unit = 60, q = 26, cy = 300, run = 0;
 type Slot = { k: Kind; choc: boolean; tone: Tone; box: HTMLElement; cutter: HTMLElement; x: number; y: number };
 let slots: Slot[] = [];
 const box = { tw: 0, th: 0, tx: 0, ty: 0 };
-function layout() {
+function layout(now = true) {
   const r = F.getBoundingClientRect(); W = r.width; H = r.height; F.style.setProperty('--w', W + 'px'); F.style.setProperty('--h', H + 'px'); dough.size(W, H);
   box.tw = Math.min(W * 1.02, 560, (H * 0.30) / 0.595); box.th = box.tw * 0.595; box.tx = (W - box.tw) / 2 + box.tw * 0.012; box.ty = H - Math.max(92, H * 0.118) - box.th; Object.assign(tray.style, { width: box.tw + 'px', height: box.th + 'px', left: box.tx + 'px', top: box.ty + 'px' });
-  place();
+  F.style.setProperty('--ty', box.ty + 'px'); place(now);
 }
 /** where the dough should be on screen; the picture glides there */
 const eye = { u: 60, y: 300 }, look = (u: number, y: number, jump = false) => { eye.u = u; eye.y = y; if (jump) dough.view(u, W / 2, y); };
-function place() {
-  if (mode === 'menu') { cy = H * 0.385; look(Math.min(W / 6.4, H / 12.5), cy, true); setPin(H * 0.815, W * 0.42, (W * 0.74) / 900); return; }
-  const y0 = Math.max(104, H * 0.135), y1 = box.ty + 4; unit = Math.min((W * 0.94) / (L.w + 0.25), (y1 - y0) / ((L.h + 0.35) * TILT), 92); cy = (y0 + y1) / 2 - 2; if (mode === 'knead') close(); else look(unit, cy, mode !== 'still');
-  const n = slots.length, cols = n > 4 ? 4 : Math.max(n, 2), rows = n > 4 ? 2 : 1, pw = box.tw * 0.83, ph = box.th * 0.74, first = n > 4 ? Math.ceil(n / 2) : n; let mw = 1, mh = 1; for (const s of slots) { const [a, b] = dims(s.k); mw = Math.max(mw, a); mh = Math.max(mh, b); } q = Math.min(pw / cols / (mw + 0.25), ph / rows / (mh * TILT + 0.6), unit * 0.9);
+function place(now = true) {
+  if (mode === 'menu' || mode === 'goals') { cy = H * (mode === 'menu' ? 0.475 : 0.345); look(Math.min(W / 5.9, H / 12) * (mode === 'menu' ? 1 : 0.86), cy, now); return; }
+  const y0 = W * 0.255 + 46, y1 = box.ty - 6, dh = (L.h + 0.35) * TILT; unit = Math.min((W * 0.92) / (L.w + 0.25), (y1 - y0) / dh, 92); cy = y0 + (unit * dh) / 2 + Math.min(26, (y1 - y0 - unit * dh) / 2); if (mode === 'knead') close(); else look(unit, cy, mode !== 'still');
+  const n = slots.length, cols = n > 4 ? 4 : Math.max(n, 2), rows = n > 4 ? 2 : 1, pw = box.tw * 0.83, ph = box.th * 0.74, first = n > 4 ? Math.ceil(n / 2) : n; let mw = 1, mh = 1; for (const s of slots) { const [a, b] = dims(s.k); mw = Math.max(mw, a); mh = Math.max(mh, b); } q = Math.min(pw / cols / (mw + 0.25), ph / rows / (mh * TILT + (rows > 1 ? 0.6 : 0.95)), unit * 0.9);
   slots.forEach((s, i) => { const r = i < first ? 0 : 1, line = r ? slots.slice(first) : slots.slice(0, first), wd = line.map((z) => dims(z.k)[0] * q), gap = (pw - wd.reduce((a, b) => a + b, 0)) / (line.length + 1), j = r ? i - first : i; s.x = box.tw * 0.482 - pw / 2 + gap * (j + 1) + wd.slice(0, j).reduce((a, b) => a + b, 0) + wd[j]! / 2; s.y = box.th * 0.470 + (r - (rows - 1) / 2) * (ph / rows); Object.assign(s.box.style, { left: s.x + 'px', top: s.y + 'px', width: q * 4.2 + 'px', height: q * 4.2 + 'px' }); });
 }
 const close = () => look(Math.min(W / (dough.R * 2 + 2.3), unit * 1.5, (H * 0.36) / dough.R), H * 0.42);
@@ -55,34 +58,49 @@ const close = () => look(Math.min(W / (dough.R * 2 + 2.3), unit * 1.5, (H * 0.36
 const setPin = (y: number, barrel: number, s: number) => { const e = Math.round(230 * s) + 'px', w = 2 * Math.round((barrel + 404 * s) / 2); pin.style.width = w + 'px'; pin.style.height = 254 * s + 'px'; pin.style.borderImageWidth = `0 ${e}`; pin.style.transform = `translate(${Math.round(W / 2) - w / 2}px,${y - 107 * s}px)`; };
 const dress = (k: Kind, st: 'raw' | 'plain' | 'done', choc: boolean, tone: Tone) => (st === 'done' && choc ? 'choc_' + k : `${tone === 'c' || tone === 'm' ? tone : ''}${st}_${k}`);
 function cookie(k: Kind, st: 'raw' | 'plain' | 'done', choc: boolean, tone: Tone, ch: number[][] = []) { const e = el('div', 'ck'); pic(dress(k, st, choc, tone), '', e); if (choc && st !== 'done') { const [w, h] = dims(k); for (const [a, b] of ch) { const c = pic('chip', 'chip', e); c.style.left = 50 + ((a! + 0.5 - w / 2) / 4.2) * 100 + '%'; c.style.top = 50 + (((b! + 0.5 - h / 2) * TILT - 0.30 * 0.42) / 4.2) * 100 + '%'; } } return e; }
-function sayIt(s: string) { if (say.textContent === s) return; say.textContent = s; say.classList.remove('in'); void say.offsetWidth; say.classList.toggle('in', !!s); }
+/** someone comes up from behind the tray and speaks: the chef teaches, a neighbour says thank you */
+let palN = 0; function pop(who: string, words_: string, ms = 0, cls = '') { const my = ++palN; if (!words_) { pal.classList.remove('in'); return; } if (pal.dataset.k !== who + words_ || !pal.classList.contains('in')) { pal.className = 'pal ' + cls; pal.dataset.k = who + words_; pal.innerHTML = ''; pic(who, 'who', pal); el('p', '', pal, words_); void pal.offsetWidth; pal.classList.add('in'); snd.play('paper', { v: 0.35, rate: 1.3 }); } if (ms) setTimeout(() => { if (my === palN) pal.classList.remove('in'); }, ms); }
+const sayIt = (s: string, ms = 0) => pop('who_chef', s, ms);
 const show = (c: string) => { F.dataset.on = c; };
 
 // ---------- menu: the dough itself ----------
 function stopRoll() { rolls = false; rolledOut = null; touch = null; snd.loop('rolling', 0); F.classList.remove('rolling'); }
 function home() {
-  run++; stopRoll(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; sayIt(''); lvN = save.lv; L = level(lvN); G = visitor(lvN); dough.setBall(Math.max(9, left(start(L))), 1, start(L)); dough.mark([]);
-  const n = new Map<string, number>(); L.order.forEach((k, i) => { const d = dress(k, 'done', !!L.choc?.includes(i), toneOf(L, i)); n.set(d, (n.get(d) ?? 0) + 1); });
-  card.innerHTML = ''; pic('who_' + G.id, 'who', card); const c = el('div', 'note', card); el('i', 'n', c, String(lvN + 1)); el('b', '', c, G.name); el('p', '', c, G.ask); const row = el('div', 'row', c); for (const [d, k] of n) { const i = el('span', 'it', row); pic(d, '', i); if (k > 1) el('i', '', i, '×' + k); } if (n.size > 4) row.classList.add('lots'); if (G.wish !== 'golden') el('em', '', c, wishText()); el('small', '', card, t.start); bowlUI(); layout();
+  run++; stopRoll(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; tray.className = 'tray'; nextB.classList.remove('in'); sayIt(''); lvN = save.lv; L = level(lvN); G = goals(lvN); slots = []; dough.setBall(Math.max(12, left(start(L))), 1, start(L)); dough.mark([]);
+  playB.innerHTML = `<span>${t.play}<small>${t.level} ${lvN + 1}</small></span>`; pic('ic_play', '', playB); bowlUI(); layout();
 }
-/** the special request in a few words */
-const wishText = () => (G.wish === 'few' ? (L.par ? t.few.replace('#', String(L.par)) : t.none) : G.wish === 'golden' ? '' : t[G.wish]);
-card.onclick = () => begin(); pin.onclick = () => { if (mode === 'menu') begin(); };
+/** Play: the buttons go, the name flies up, the dough stays; then the goals of the level come */
+async function start_() { if (mode !== 'menu') return; mode = 'goals'; const my = ++run; show('goals'); snd.play('slap', { v: 0.6 }); dough.bump(0, 0, 2.4, 1.3); layout(false); await wait(calm ? 60 : 420); if (my === run) brief(); }
+/** the next level without going through the menu: a new ball of dough lands on the counter */
+async function onward() { modal.className = 'modal'; if (save.lv >= LEVELS.length && !save.seen) { save.seen = 1; keep(); const m = sheet(t.done); btn('big red', t.shop, () => { modal.className = 'modal'; shop(); }, m); return; } mode = 'goals'; const my = ++run; lvN = save.lv; L = level(lvN); G = goals(lvN); tray.className = 'tray'; sayIt(''); fly.innerHTML = ''; show('goals'); dough.setBall(left(start(L)), 1, start(L)); layout(); dough.bump(0, 0, 4.2, 1.4); dough.poof(W / 2, dough.cy, 30, 1.2); snd.play('slap'); buzz(18); await wait(calm ? 60 : 380); if (my === run) brief(); }
+const goalText = () => (L.par ? t.gFew.replace('#', String(L.par)) : t.gNone);
+function brief() {
+  signUI(); const m = sheet(`${t.level} ${lvN + 1}`); m.classList.add('low'); const row = (ic: string, s: string, plus = 0) => { const d = el('div', 'goalrow', m); pic(ic, '', d); el('span', '', d, s); if (plus) { const b = el('b', '', d, '+' + plus); pic('ic_lump', '', b); } return d; };
+  row('ic_cookie', t.gCut.replace('#', String(L.order.length))); const n = new Map<string, number>(); L.order.forEach((k, i) => { const d = dress(k, 'done', !!L.choc?.includes(i), toneOf(L, i)); n.set(d, (n.get(d) ?? 0) + 1); }); const list = el('div', 'list', m); for (const [d, k] of n) { const i = el('span', 'it', list); pic(d, '', i); if (k > 1) el('i', '', i, '×' + k); }
+  row('ic_flame', t[G.bake], 2).querySelector('span')!.after(el('em', 'sw ' + G.bake)); if (G.few) row('ic_knead', goalText(), 2); btn('big red', t.go, () => void begin(lvN), m);
+}
 function bowlUI() { const full = save.breads >= BREADS.length, c = COST[save.breads] ?? 1, f = Math.min(1, save.bowl / c); bowlI.src = art('bowl' + (save.bowl ? Math.max(1, Math.round(f * 4)) : 0)); bowlN.textContent = full ? '✓' : `${Math.min(save.bowl, c)}/${c}`; }
 async function begin(i = save.lv) {
-  if (mode !== 'menu' && mode !== 'still') return; snd.wake(); const my = ++run; lvN = i; L = level(i); G = visitor(i); mode = 'still'; build(); kneadB.innerHTML = `<span>${t.knead}</span>`; kneadB.disabled = true; undoB.setAttribute('disabled', ''); show('play'); S = start(L); const n = left(S); dough.setBall(n, 1, S); layout(); look(unit, cy); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);
+  if (mode !== 'menu' && mode !== 'still' && mode !== 'goals') return; snd.wake(); modal.className = 'modal'; const my = ++run; lvN = i; L = level(i); G = goals(i); mode = 'still'; build(); kneadB.innerHTML = `<span>${t.knead}</span>`; kneadB.className = 'big cream'; undoB.setAttribute('disabled', ''); show('play'); S = start(L); const n = left(S); dough.setBall(n, 1, S); layout(false); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);
   await wait(calm ? 60 : 260); if (my !== run) return; await rollOut({ w: S.w, h: S.h, c: S.c.map((v) => (v === 2 ? 1 : v)) }, true); if (my !== run) return; dough.setSheet(S); if (L.choc) { snd.play('tray', { rate: 1.6, v: 0.5 }); dough.bump(0, 0, 0.6, 2); } mode = 'play'; status(); if (lvN < 2 || lvN === COCOA_AT[0]! - 1) void hint(true);
 }
 function build() {
-  open = L.order.map((_, i) => i); hist = []; kneads = 0; chips = {}; slotsEl.innerHTML = ''; tray.className = 'tray'; tagUI();
+  open = L.order.map((_, i) => i); hist = []; kneads = 0; chips = {}; slotsEl.innerHTML = ''; tray.className = 'tray'; signUI();
   slots = L.order.map((k, i) => { const b = el('div', 'slot', slotsEl), c = el('div', 'cut', b); pic('cut_' + k, '', c); const choc = !!L.choc?.includes(i), tone = toneOf(L, i); if (tone) pic(dress(k, 'raw', false, tone), 'want', c); if (choc) pic('chip', 'mark', c); return { k, choc, tone, box: b, cutter: c, x: 0, y: 0 }; });
 }
-function tagUI() { tag.innerHTML = ''; pic('who_' + G.id, 'who', tag); const d = el('div', '', tag); el('b', '', d, `${t.order} ${lvN + 1}`); if (G.wish === 'few') el('small', kneads > L.par ? 'over' : '', d, `${t.kneads}: ${kneads}/${L.par}`); else if (G.wish !== 'golden') el('small', '', d, t[G.wish]); }
+/** the sign in the middle and the little plates with what is still to do */
+function signUI() {
+  sign.textContent = `${t.level} ${lvN + 1}`; chipsEl.innerHTML = ''; const n = L.order.length, k = n - open.length, chip = (ic: string, s: string, cls = '') => { const c = el('span', cls, chipsEl); pic(ic, '', c); if (s) el('b', '', c, s); return c; };
+  chip('ic_cookie', `${k}/${n}`); if (G.few) chip('ic_knead', `${kneads}/${L.par}`, kneads > L.par ? 'over' : ''); chip('ic_flame', '').append(el('em', 'sw ' + G.bake));
+}
+/** which lesson the chef may still give: he explains a thing the first few times and then only when asked */
+const fresh = (n: number) => lvN < n, why = () => { const lo = lost(S, L, open); return lo.some((i) => slots[i]!.choc) ? t.chocFirst : lo.length ? t.pure : t.whole; };
 function status() {
-  tagUI();
-  const stuck = !open.some((i) => spotsFor(S, L, i).length), can = canKnead(S, L, open) && !!knead(S), nx = can ? knead(S) : null; undoB.toggleAttribute('disabled', !hist.length); kneadB.disabled = !can; kneadB.classList.toggle('call', stuck && can);
+  signUI();
+  const stuck = !open.some((i) => spotsFor(S, L, i).length), can = canKnead(S, L, open) && !!knead(S), nx = can ? knead(S) : null; undoB.toggleAttribute('disabled', !hist.length); kneadB.className = `big ${can ? 'red' : 'cream'}${stuck && can ? ' call' : ''}`;
   kneadB.innerHTML = `<span>${t.knead}</span>${nx ? mini(nx) : ''}`; if (!open.length) return; if (!alive(L, S, open)) { fail(); return; }
-  const lock = open.some((i) => slots[i]!.choc), pure = lost(S, L, open).length > 0 && S.c.includes(3); sayIt(stuck ? (mixed(S) === 4 && !S.c.includes(4) ? t.marble : t.stuck) : lock ? t.chocFirst : pure ? t.pure : hist.length < 1 ? (lvN < 3 ? t.drag : '') : hist.length === 1 && lvN > 1 && lvN < 5 ? t.costs : '');
+  const first = lvN === COCOA_AT[0]! - 1 || lvN === COCOA_AT[1]! - 1, choc1 = LEVELS.findIndex((l) => l.choc), chocT = open.some((i) => slots[i]!.choc) && lvN >= choc1 && lvN < choc1 + 3;
+  if (stuck) sayIt(mixed(S) === 4 && !S.c.includes(4) ? (lvN < COCOA_AT[2]! ? t.marble : '') : fresh(8) ? t.stuck : ''); else if (chocT) sayIt(t.chocFirst); else if (first && S.c.includes(3) && lost(S, L, open).length) sayIt(t.pure); else if (!hist.length && fresh(3)) sayIt(t.drag); else if (hist.length === 1 && lvN > 1 && lvN < 5) sayIt(t.costs, 3200); else sayIt('');
 }
 /** a small drawing of the sheet you get after kneading */
 const mini = (s: Sheet) => `<svg viewBox="-.2 -.2 ${s.w + 0.4} ${s.h + 0.4}" aria-hidden="true">${s.c.map((v, i) => (v ? `<rect x="${(i % s.w) + 0.05}" y="${((i / s.w) | 0) + 0.05}" width=".9" height=".9" rx=".2"${v === 3 || (v === 4 && ((i % s.w) + ((i / s.w) | 0)) % 2) ? ' fill="#7a4022"' : ''}/>` : '')).join('')}</svg>`;
@@ -119,6 +137,8 @@ function undo() { const h = hist.pop(); if (!h || busy || drag || (mode !== 'pla
 
 // ---------- a hint: the cutter shows the move by itself ----------
 const ghost = { n: 0, stop() { this.n++; fly.querySelectorAll('.ghost').forEach((e) => e.remove()); } };
+function ask() { if (mode === 'play' && !busy) { pop('glad_chef', open.some((i) => spotsFor(S, L, i).length) ? t.drag : t.stuck, 2600); void hint(); } }
+function tryKnead() { if (mode !== 'play' || busy) return; if (canKnead(S, L, open)) void doKnead(); else { snd.play('no', { v: 0.6 }); kneadB.animate([{ translate: 0 }, { translate: '-6px' }, { translate: '6px' }, { translate: 0 }], { duration: 220 }); sayIt(why(), 3400); } }
 async function hint(teach = false) {
   if (mode !== 'play' || busy) return; const r = solve(L, S, open, teach ? 4000 : 90000), st = r?.steps[0]; ghost.stop(); const my = ghost.n, rn = run; if (!st) { if (hist.length) undoB.animate([{ scale: 1 }, { scale: 1.25 }, { scale: 1 }], { duration: 400, iterations: 3 }); return; } if (st === 'knead') { kneadB.classList.add('call'); return; }
   const s = slots[st.k]!, [w, h] = dims(s.k), a = slotXY(s), b = dough.toScreen(st.x + w / 2 - S.w / 2, st.y + h / 2 - S.h / 2, 0.1), g = el('div', 'drag ghost', fly); pic('cut_' + s.k, '', g); g.style.width = g.style.height = unit * 4.2 + 'px'; const P = (p: readonly [number, number], z: number) => `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%) scale(${z})`;
@@ -129,15 +149,15 @@ async function hint(teach = false) {
 let kn = 0, hand = 0, touch: number | null = null, lastP = { x: 0, y: 0, t: 0 }, speed = 0, pinY = 0, kneaded: (() => void) | null = null;
 const auto = { t: 0, on: false, a: 0 };
 async function doKnead() {
-  if (mode !== 'play' || busy || drag || !canKnead(S, L, open)) return; const my = run, nx = knead(S)!; hist.push({ S, open: open.slice(), chips: { ...chips }, kneads }); kneads++; mode = 'knead'; show('knead'); ghost.stop(); dough.mark([]); kneadB.classList.remove('call'); sayIt(t.kneadGo); dough.gather(S, left(S) - 1); close(); snd.play('peel', { v: 0.8, rate: 0.85 }); snd.play('paper', { v: 0.5, at: 0.1 }); await wait(calm ? 200 : 600); if (my !== run) return;
+  if (mode !== 'play' || busy || drag || !canKnead(S, L, open)) return; const my = run, nx = knead(S)!; hist.push({ S, open: open.slice(), chips: { ...chips }, kneads }); kneads++; mode = 'knead'; show('knead'); ghost.stop(); dough.mark([]); kneadB.classList.remove('call'); sayIt(fresh(5) ? t.kneadGo : ''); kbar.style.setProperty('--k', '0'); dough.gather(S, left(S) - 1); close(); snd.play('peel', { v: 0.8, rate: 0.85 }); snd.play('paper', { v: 0.5, at: 0.1 }); await wait(calm ? 200 : 600); if (my !== run) return;
   const ps = dough.silk; dough.setBall(left(S) - 1, ps); snd.play('slap'); buzz(25); dough.bump(0, 0, 4, 1.1); dough.poof(W / 2, dough.cy, 30, 1.2); kn = 0; hand = 0; auto.t = 0; auto.on = false;
-  await new Promise<void>((r) => (kneaded = r)); if (my !== run) return; snd.loop('stretch', 0); await wait(200); if (my !== run) return; snd.play('slap', { v: 0.9, rate: 0.92 }); buzz(30); dough.bump(0, 0, 5, 1.2); dough.poof(W / 2, dough.cy, 34, 1.3); await wait(180); if (my !== run) return; sayIt(t.roll); look(unit, cy); await rollOut(nx, false); if (my !== run) return; S = nx; mode = 'play'; show('play'); status();
+  await new Promise<void>((r) => (kneaded = r)); if (my !== run) return; snd.loop('stretch', 0); await wait(200); if (my !== run) return; snd.play('slap', { v: 0.9, rate: 0.92 }); buzz(30); dough.bump(0, 0, 5, 1.2); dough.poof(W / 2, dough.cy, 34, 1.3); await wait(180); if (my !== run) return; sayIt(fresh(5) ? t.roll : ''); look(unit, cy); await rollOut(nx, false); if (my !== run) return; S = nx; mode = 'play'; show('play'); status();
 }
-const work = (d: number) => { if (mode !== 'knead' || !kneaded) return; kn = Math.min(1, kn + d); dough.silk = Math.max(dough.silk, kn); dough.swirlTo = Math.max(dough.swirlTo, kn * 0.8); say.style.setProperty('--k', String(kn)); if (kn >= 1 && touch === null && !auto.on) { const f = kneaded; kneaded = null; f(); } };
+const work = (d: number) => { if (mode !== 'knead' || !kneaded) return; kn = Math.min(1, kn + d); dough.silk = Math.max(dough.silk, kn); dough.swirlTo = Math.max(dough.swirlTo, kn * 0.8); kbar.style.setProperty('--k', String(kn)); if (kn >= 1 && touch === null && !auto.on) { const f = kneaded; kneaded = null; f(); } };
 function press(x: number, y: number) { const w = dough.toWorld(x, y, dough.R * 0.7); if (Math.hypot(w.x, w.y) > dough.R * 1.45) return false; dough.down(w.x, w.y); lastP = { x, y, t: performance.now() }; snd.play('squish', { v: 0.95, vary: 0.22 }); buzz(12); if (Math.random() < 0.6) dough.poof(x, y, 5, 0.6); hand++; work(0.13); return true; }
 function drags(x: number, y: number) { const w = dough.toWorld(x, y, dough.R * 0.7), n = performance.now(), d = Math.hypot(x - lastP.x, y - lastP.y), dt = Math.max(4, n - lastP.t); dough.move(w.x, w.y); speed = speed * 0.7 + 0.3 * (d / dt); lastP = { x, y, t: n }; work((d / dough.unit) * 0.045); }
 function release() { const l = Math.hypot(dough.pull.x, dough.pull.y); dough.up(); if (l > 0.35) { snd.play('peel', { v: Math.min(1, 0.35 + l * 0.35), vary: 0.2 }); buzz(10); } work(0.05); }
-F.addEventListener('pointerdown', (e) => { snd.wake(); if ((e.target as Element).closest('button,.card,.modal.on,.shop.on,.tray')) return; const [x, y] = pt(e); if ((mode === 'menu' || mode === 'knead') && touch === null) { if (auto.on) { auto.on = false; dough.up(); } auto.t = 0; if (press(x, y)) touch = e.pointerId; } else if (mode === 'roll' && touch === null) { touch = e.pointerId; pinY = y; rl.idle = 0; } else if (mode === 'bake') takeOut?.(); });
+F.addEventListener('pointerdown', (e) => { snd.wake(); if ((e.target as Element).closest('button,.modal.on,.shop.on,.tray')) return; const [x, y] = pt(e); if ((mode === 'menu' || mode === 'knead') && touch === null) { if (auto.on) { auto.on = false; dough.up(); } auto.t = 0; if (press(x, y)) touch = e.pointerId; } else if (mode === 'roll' && touch === null) { touch = e.pointerId; pinY = y; rl.idle = 0; } else if (mode === 'bake') takeOut?.(); });
 addEventListener('pointermove', (e) => { if (e.pointerId !== touch) return; const [x, y] = pt(e); if (mode === 'roll') { rl.drag((y - pinY) / (dough.unit * TILT)); pinY = y; } else drags(x, y); });
 const lift = (e: PointerEvent) => { if (e.pointerId !== touch) return; touch = null; if (mode === 'menu' || mode === 'knead') { release(); work(0); } }; addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
 
@@ -151,18 +171,18 @@ function rolling(dt: number) {
 
 // ---------- the oven ----------
 let takeOut: (() => void) | null = null; const GOLD = [3.1, 4.5] as const, BURN = 6.4;
-/** when each guest wants them out */
-const OUT: Record<Wish, readonly [number, number]> = { golden: GOLD, few: GOLD, soft: [1.75, 3.05], crisp: [4.55, 5.85] };
+/** when to take them out for each colour */
+const OUT: Record<Bake, readonly [number, number]> = { golden: GOLD, light: [1.75, 3.05], dark: [4.55, 5.85] };
 async function bake() {
-  const my = run, Z = OUT[G.wish]; mode = 'still'; show('bake'); sayIt(''); snd.play('paper'); oven.innerHTML = ''; const win = el('div', 'win', oven); pic('cavity', 'cav', win); const tr = el('div', 'tr', win), g = Math.min(1, 0.80); tr.innerHTML = tray.innerHTML; tr.style.width = box.tw + 'px'; tr.style.height = box.th + 'px'; el('div', 'heat', win); el('div', 'glass', win); pic('oven', 'front', oven); const cap = el('div', 'cap', oven, G.wish === 'soft' ? t.ovenSoft : G.wish === 'crisp' ? t.ovenCrisp : t.oven), dial = el('div', 'dial', oven); const a = (s: number) => (s / BURN) * 300 - 150, arc = (s0: number, s1: number, c: string) => { const P = (s: number) => { const r = ((a(s) - 90) * Math.PI) / 180; return `${50 + 43 * Math.cos(r)} ${50 + 43 * Math.sin(r)}`; }; return `<path d="M${P(s0)}A43 43 0 ${a(s1) - a(s0) > 180 ? 1 : 0} 1 ${P(s1)}" stroke="${c}"/>`; }; dial.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${arc(0, Z[0], '#f6e6c6')}${arc(Z[0], Z[1], '#ffb31f')}${arc(Z[1], BURN, '#6b3114')}</svg>`; const kn_ = el('div', 'knob', dial); pic('knob', '', kn_); el('i', '', kn_); kn_.style.transform = 'rotate(-150deg)'; const go = btn('big red take', t.take, () => takeOut?.(), oven);
+  const my = run, Z = OUT[G.bake]; mode = 'still'; show('bake'); sayIt(''); snd.play('paper'); oven.innerHTML = ''; const win = el('div', 'win', oven); pic('cavity', 'cav', win); const tr = el('div', 'tr', win), g = Math.min(1, 0.80); tr.innerHTML = tray.innerHTML; tr.querySelector('.pal')?.remove(); tr.style.width = box.tw + 'px'; tr.style.height = box.th + 'px'; el('div', 'heat', win); el('div', 'glass', win); pic('oven', 'front', oven); const cap = el('div', 'cap', oven, G.bake === 'light' ? t.oLight : G.bake === 'dark' ? t.oDark : t.oGolden), dial = el('div', 'dial', oven); const a = (s: number) => (s / BURN) * 300 - 150, arc = (s0: number, s1: number, c: string) => { const P = (s: number) => { const r = ((a(s) - 90) * Math.PI) / 180; return `${50 + 43 * Math.cos(r)} ${50 + 43 * Math.sin(r)}`; }; return `<path d="M${P(s0)}A43 43 0 ${a(s1) - a(s0) > 180 ? 1 : 0} 1 ${P(s1)}" stroke="${c}"/>`; }; dial.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${arc(0, Z[0], '#f6e6c6')}${arc(Z[0], Z[1], '#ffb31f')}${arc(Z[1], BURN, '#6b3114')}</svg>`; const kn_ = el('div', 'knob', dial); pic('knob', '', kn_); el('i', '', kn_); kn_.style.transform = 'rotate(-150deg)'; const go = btn('big red take', t.take, () => takeOut?.(), oven);
   const scale = Math.min(0.9, (Math.max(W, H / 1.7544) * 0.80) / box.tw); tr.style.setProperty('--s', String(scale * g + 0.1)); const cks = [...tr.querySelectorAll<HTMLElement>('.ck')], over = cks.map((c, i) => { const p = cookie(slots[i]!.k, 'plain', slots[i]!.choc, slots[i]!.tone, chips[i]); p.style.opacity = '0'; c.after(p); return p; });
   oven.className = 'oven on'; await wait(420); if (my !== run) return; tr.classList.add('in'); snd.play('tray', { v: 0.8, rate: 0.7, at: 0.25 }); await wait(520); if (my !== run) return; snd.play('door'); buzz(30); oven.classList.add('hot'); mode = 'bake'; snd.loop('oven', 0.55);
   const t0 = performance.now(); let tk = 0, out = -1; await new Promise<void>((r) => { const f = () => { if (my !== run) { r(); return; } const s = (performance.now() - t0) / 1000; const b = Math.min(1, s / (GOLD[0] + 0.25)), burn = Math.max(0, (s - GOLD[1]) / (BURN - GOLD[1])); over.forEach((p, i) => { p.style.opacity = String(Math.min(1, b * b * 1.05)); p.style.filter = burn ? `brightness(${1 - burn * 0.5}) saturate(${1 + burn * 0.2})` : ''; const z = 1 + 0.07 * b + 0.008 * Math.sin(s * 5 + i); p.style.scale = String(z); cks[i]!.style.scale = String(z); }); kn_.style.transform = `rotate(${a(Math.min(s, BURN))}deg)`; const k = Math.floor(s * 2.5); if (k !== tk) { tk = k; snd.play(k % 2 ? 'tick' : 'tock', { v: 0.9, vary: 0 }); } go.classList.toggle('call', s > Z[0] && s < Z[1]); if (out < 0 && s >= BURN) out = s; if (out >= 0) { r(); return; } requestAnimationFrame(f); }; takeOut = () => { const s = (performance.now() - t0) / 1000; if (s > 0.6) out = s; }; f(); });
-  takeOut = null; mode = 'still'; snd.loop('oven', 0); if (my !== run) return; const gold = out >= Z[0] - 0.05 && out <= Z[1] + 0.05, tone = gold ? 'perfect' : out < Z[0] ? 'pale' : 'dark'; snd.play('ding'); buzz(gold ? 40 : 15); cap.textContent = gold && G.wish === 'soft' ? t.isSoft : gold && G.wish === 'crisp' ? t.isCrisp : tone === 'pale' && G.wish === 'crisp' ? t.notYet : tone === 'dark' && G.wish === 'soft' ? t.tooLong : t[tone]; cap.classList.add('pop', tone); if (gold) snd.tune([0, 4, 7, 12], 0.07, 0.45); go.remove(); await wait(750); if (my !== run) return;
-  const dark = out > BURN - 0.5 ? 'brightness(.72)' : out > GOLD[1] + 0.05 ? 'brightness(.86)' : out < GOLD[0] - 0.05 ? 'brightness(1.08) saturate(.8)' : ''; slots.forEach((s, i) => { s.box.innerHTML = ''; const p = cookie(s.k, 'plain', s.choc, s.tone, chips[i]); p.style.filter = dark; s.box.append(p); }); show('serve'); tray.classList.add('big'); snd.play('door', { v: 0.6, rate: 1.15 }); oven.className = 'oven'; await wait(520); if (my !== run) return; await serve(gold, my);
+  takeOut = null; mode = 'still'; snd.loop('oven', 0); if (my !== run) return; const gold = out >= Z[0] - 0.05 && out <= Z[1] + 0.05, tone = gold ? 'perfect' : out < Z[0] ? 'pale' : 'dark'; snd.play('ding'); buzz(gold ? 40 : 15); cap.textContent = gold ? t.hit : tone === 'pale' ? t.early : t.late; cap.classList.add('pop', tone); if (gold) snd.tune([0, 4, 7, 12], 0.07, 0.45); go.remove(); await wait(750); if (my !== run) return;
+  const dark = out > BURN - 0.5 ? 'brightness(.72)' : out > GOLD[1] + 0.05 ? 'brightness(.86)' : out < GOLD[0] - 0.05 ? 'brightness(1.08) saturate(.8)' : ''; slots.forEach((s, i) => { s.box.innerHTML = ''; const p = cookie(s.k, 'plain', s.choc, s.tone, chips[i]); p.style.filter = dark; s.box.append(p); }); show('serve'); tray.classList.add('served'); snd.play('door', { v: 0.6, rate: 1.15 }); oven.className = 'oven'; await wait(520); if (my !== run) return; await serve(gold, my);
 }
 async function serve(gold: boolean, my: number) {
-  const few = G.wish === 'few' && kneads <= L.par, bonus = (gold ? 2 : 0) + (few ? 2 : 0);
+  const few = G.few && kneads <= L.par, bonus = (gold ? 2 : 0) + (few ? 2 : 0);
   for (const [i, s] of slots.entries()) { const d = cookie(s.k, 'done', s.choc, s.tone); d.classList.add('ice'); s.box.append(d); snd.play('icing', { rate: 2 ** ([0, 2, 4, 7, 9, 12, 14, 16][i % 8]! / 12), vary: 0 }); buzz(8); s.box.animate([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 320 }); await wait(Math.max(110, 230 - i * 14)); if (my !== run) return; }
   await wait(420); if (my !== run) return; snd.tune([0, 4, 7, 12, 16], 0.085, 0.55); const n = left(S);
   // the last dough goes into the bowl
@@ -170,15 +190,22 @@ async function serve(gold: boolean, my: number) {
   if (my !== run) return; save.lv = Math.max(save.lv, lvN + 1); keep(); await wait(260); if (my !== run) return; result(n, gold, few);
 }
 function result(n: number, gold: boolean, few: boolean) {
-  F.classList.remove('pour'); const c = COST[save.breads], full = c !== undefined && save.bowl >= c, glad = G.wish === 'few' ? few : gold, m = sheet(''); m.classList.add('guest'); m.querySelector('h2')!.remove(); const w = el('div', 'face', m); pic((glad ? 'glad_' : 'who_') + G.id, 'who' + (glad ? ' hop' : ''), w); const b = el('div', 'bub', w); el('b', '', b, G.name); el('p', '', b, glad || G.wish === 'golden' || G.wish === 'few' ? G.thanks : t[G.wish === 'soft' ? 'wasHard' : 'wasSoft']); if (glad) snd.tune([12, 16], 0.09, 0.35);
-  el('p', 'line', m, `${t.left} <b>+${n}</b>`); if (gold) el('p', 'line', m, `${G.wish === 'soft' || G.wish === 'crisp' ? t.wish : t.bonus} <b>+2</b>`); if (few) el('p', 'line', m, `${t.wish} <b>+2</b>`);
-  if (c !== undefined) { const p = el('div', 'goal', m); el('small', '', p, t.bowl); pic('br_' + BREADS[save.breads], full ? '' : 'dim', p); el('div', 'bar', p, `<i style="width:${Math.min(100, (save.bowl / c) * 100)}%"></i><b>${Math.min(save.bowl, c)}/${c}</b>`); } if (full) btn('big red call', t.bakeIt, () => void bread(), m); else btn('big red', t.next, () => next(), m);
+  F.classList.remove('pour'); const c = COST[save.breads], full = c !== undefined && save.bowl >= c, m = sheet(t.tamam.replace('#', String(lvN + 1))); m.classList.add('top'); const row = (ic: string, s: string, ok: boolean, plus: number) => { const d = el('div', 'goalrow' + (ok ? ' ok' : ''), m); pic(ok ? 'ic_check' : ic, '', d); el('span', '', d, s); if (plus) { const b = el('b', '', d, '+' + plus); pic('ic_lump', '', b); } };
+  row('ic_cookie', t.gCut.replace('#', String(L.order.length)), true, 0); row('ic_flame', t[G.bake], gold, gold ? 2 : 0); if (G.few) row('ic_knead', goalText(), few, few ? 2 : 0); row('ic_lump', t.left, true, n);
+  if (c !== undefined) { const p = el('div', 'goal', m); pic('br_' + BREADS[save.breads], full ? '' : 'dim', p); const d = el('div', '', p); el('small', '', d, t.bowl); el('div', 'bar', d, `<i style="width:${Math.min(100, (save.bowl / c) * 100)}%"></i><b>${Math.min(save.bowl, c)}/${c}</b>`); }
+  pop('glad_' + guest(lvN), t.thanks[lvN % 2]!, 0, 'guest'); snd.tune([12, 16, 19], 0.09, 0.35); nextB.textContent = full ? t.bakeIt : t.next; nextB.classList.add('in'); onNext = () => { nextB.classList.remove('in'); if (full) void bread(); else void onward(); };
 }
-function next() { modal.className = 'modal'; if (save.lv >= LEVELS.length && !save.seen) { save.seen = 1; keep(); const m = sheet(t.done); btn('big red', t.shop, () => { modal.className = 'modal'; shop(); }, m); return; } home(); snd.play('ding', { v: 0.35, rate: 1.5 }); }
-function sheet(h: string) { modal.innerHTML = ''; const m = el('div', 'slip', modal); el('h2', '', m, h); modal.className = 'modal on'; snd.play('paper'); return m; }
-function fail() { mode = 'still'; const my = run; setTimeout(() => { if (my !== run) return; snd.play('no', { rate: 0.8 }); const m = sheet(t.out); el('p', '', m, t.outBody); btn('big red', t.undo, () => undo(), m); btn('big plank', t.more, () => { modal.className = 'modal'; hist = []; S = handful(S, L, open); dough.setSheet(S); dough.bump(0, 0, 3, 1.5); snd.play('slap'); mode = 'play'; status(); }, m); btn('text', t.again, () => { modal.className = 'modal'; mode = 'still'; run++; void begin(lvN); }, m); }, 420); }
+/** sound, vibration, language; inside a level also the ways out */
+function settings() {
+  const inGame = mode === 'play', m = sheet(t.settings), row = (s: string, v: () => string, f: () => void) => { const d = el('div', 'setrow', m); el('span', '', d, s); const b = btn('sw2', v(), () => { f(); b.textContent = v(); b.classList.toggle('off', b.textContent === t.off); }, d); b.classList.toggle('off', v() === t.off); };
+  row(t.soundL, () => (save.mute ? t.off : t.on), () => { save.mute = !save.mute; snd.mute(save.mute); keep(); }); row(t.buzzL, () => (save.still ? t.off : t.on), () => { save.still = !save.still; feel.on = !save.still; keep(); buzz(30); });
+  row(t.langL, () => (lang === 'tr' ? 'Türkçe' : 'English'), () => { save.lang = lang === 'tr' ? 'en' : 'tr'; speak(save.lang); keep(); words(); if (mode === 'menu') home(); else status(); settings(); });
+  if (inGame) btn('big cream', t.again, () => { run++; mode = 'still'; void begin(lvN); }, m); btn('big red', t.ok, () => { modal.className = 'modal'; }, m);
+}
+function sheet(h: string) { modal.innerHTML = ''; const m = el('div', 'panel', modal); el('h2', '', m, h); modal.className = 'modal on'; snd.play('paper'); return m; }
+function fail() { mode = 'still'; const my = run; setTimeout(() => { if (my !== run) return; snd.play('no', { rate: 0.8 }); sayIt(''); const m = sheet(t.out); el('p', '', m, t.outBody); btn('big red', t.undo, () => undo(), m); btn('big mint', t.more, () => { modal.className = 'modal'; hist = []; S = handful(S, L, open); dough.setSheet(S); dough.bump(0, 0, 3, 1.5); snd.play('slap'); mode = 'play'; status(); }, m); btn('text', t.again, () => { modal.className = 'modal'; mode = 'still'; run++; void begin(lvN); }, m); }, 420); }
 async function bread() {
-  const my = run, i = save.breads; save.bowl -= COST[i]!; save.breads++; keep(); modal.className = 'modal'; oven.innerHTML = ''; const win = el('div', 'win', oven); pic('cavity', 'cav', win); const b = pic('br_' + BREADS[i], 'loaf', win); el('div', 'heat', win); el('div', 'glass', win); pic('oven', 'front', oven); oven.className = 'oven on'; await wait(450); snd.play('door'); oven.classList.add('hot'); snd.loop('oven', 0.6); b.classList.add('rise'); for (let k = 0; k < 6; k++) { snd.play(k % 2 ? 'tick' : 'tock'); await wait(320); } snd.loop('oven', 0); snd.play('ding'); buzz(40); await wait(350); if (my !== run) return; oven.className = 'oven'; bowlUI(); const m = sheet(t.breads[i]!); m.classList.add('new'); pic('br_' + BREADS[i], 'hero', m); el('p', '', m, `${t.newBread} · ${t.placed}`); snd.tune([0, 4, 7, 12, 7, 12, 16], 0.1, 0.55); btn('big red', t.next, () => next(), m); btn('text', t.shop, () => { modal.className = 'modal'; shop(); }, m);
+  const my = run, i = save.breads; save.bowl -= COST[i]!; save.breads++; keep(); modal.className = 'modal'; oven.innerHTML = ''; const win = el('div', 'win', oven); pic('cavity', 'cav', win); const b = pic('br_' + BREADS[i], 'loaf', win); el('div', 'heat', win); el('div', 'glass', win); pic('oven', 'front', oven); oven.className = 'oven on'; await wait(450); snd.play('door'); oven.classList.add('hot'); snd.loop('oven', 0.6); b.classList.add('rise'); for (let k = 0; k < 6; k++) { snd.play(k % 2 ? 'tick' : 'tock'); await wait(320); } snd.loop('oven', 0); snd.play('ding'); buzz(40); await wait(350); if (my !== run) return; oven.className = 'oven'; bowlUI(); const m = sheet(t.breads[i]!); m.classList.add('new'); pic('br_' + BREADS[i], 'hero', m); el('p', '', m, `${t.newBread} · ${t.placed}`); snd.tune([0, 4, 7, 12, 7, 12, 16], 0.1, 0.55); btn('big red', t.next, () => void onward(), m); btn('text', t.shop, () => { modal.className = 'modal'; shop(); }, m);
 }
 // ---------- the shop window ----------
 function shop() { ghost.stop(); shopEl.innerHTML = ''; pic('shop', 'bg', shopEl); el('h2', '', shopEl, t.shop); const g = el('div', 'grid', shopEl); BREADS.forEach((b, i) => { const c = el('div', 'br' + (i < save.breads ? ' has' : i === save.breads ? ' now' : ''), g); pic('br_' + b, '', c); el('span', '', c, i < save.breads ? t.breads[i]! : i === save.breads ? `${Math.min(save.bowl, COST[i]!)}/${COST[i]}` : String(COST[i])); }); el('p', '', shopEl, save.breads >= BREADS.length ? t.full : t.shopBody); btn('big red', t.back, () => { shopEl.className = 'shop'; home(); }, shopEl); shopEl.className = 'shop on'; snd.play('paper'); }
@@ -192,6 +219,6 @@ function frame(n: number) {
   if (Math.abs(eye.u - dough.unit) > 0.2 || Math.abs(eye.y - dough.cy) > 0.3) { const k = 1 - Math.exp(-9 * dt); dough.view(dough.unit + (eye.u - dough.unit) * k, W / 2, dough.cy + (eye.y - dough.cy) * k); }
   dough.step(dt);
 }
-addEventListener('resize', layout); document.addEventListener('visibilitychange', () => { if (document.hidden) void snd.ac?.suspend(); else if (snd.ac) void snd.ac.resume(); }); addEventListener('contextmenu', (e) => e.preventDefault());
-Object.assign(window, { __h: { dough, save, begin, home, shop, get s() { return { mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits } });
-home(); requestAnimationFrame(frame);
+addEventListener('resize', () => layout()); document.addEventListener('visibilitychange', () => { if (document.hidden) void snd.ac?.suspend(); else if (snd.ac) void snd.ac.resume(); }); addEventListener('contextmenu', (e) => e.preventDefault());
+Object.assign(window, { __h: { dough, save, begin, home, shop, onward, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits } });
+words(); home(); requestAnimationFrame(frame);

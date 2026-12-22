@@ -4,3 +4,11 @@ import PLAIN from './levels.json' with { type: 'json' };
 import COCOA from './cocoa.json' with { type: 'json' };
 export const COCOA_AT = [8, 9, 11, 14, 17, 20, 23, 26, 29, 32, 36, 40, 43, 47, 51, 55];
 export const LEVELS: Level[] = (() => { const a = (PLAIN as Level[]).slice(), b = (COCOA as Level[]).slice(), o: Level[] = []; while (a.length || b.length) o.push(b.length && (COCOA_AT.includes(o.length + 1) || !a.length) ? b.shift()! : a.shift()!); return o; })();
+/** after the last level the later ones come round again */
+export const level = (i: number): Level => LEVELS[i < LEVELS.length ? i : 20 + ((i * 7) % (LEVELS.length - 20))]!;
+export type Bake = 'golden' | 'light' | 'dark';
+/** What a level asks for besides the cookies: a baking colour and, now and then, few kneads. Missing one costs nothing, reaching it brings extra dough. */
+export const goals = (i: number): { bake: Bake; few: boolean } => ({ bake: i < 3 ? 'golden' : i % 6 === 3 ? 'light' : i % 6 === 5 ? 'dark' : 'golden', few: i > 5 && (i % 5 === 1 || i % 5 === 3) });
+const GUESTS = ['nermin', 'can', 'elif', 'hasan', 'riza', 'defne', 'sevgi'];
+/** the neighbour who picks the cookies up at the end */
+export const guest = (i: number) => GUESTS[(i + Math.floor(i / 7) * 3) % 7]!;

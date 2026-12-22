@@ -69,8 +69,19 @@ def person(n,glad=False):
         B([((0,.20,.26),(1.09,.90,.88)),((-.98,.05,-.30),(.26,.42,.56)),((.98,.05,-.30),(.26,.42,.56)),((-.92,-.1,-.70),(.30,.34,.24)),((.92,-.1,-.70),(.30,.34,.24)),((-.55,-.62,.54),(.42,.26,.24),(0,-.45,0)),((-.12,-.74,.62),(.42,.22,.22),(0,-.1,0)),((.42,-.68,.58),(.42,.24,.22),(0,.35,0)),((.78,-.44,.36),(.24,.28,.26),(0,.6,0))],sm=12)
         q=empty((0,.0,.18),(math.radians(-14),0,0),1,H); tube(mat('#2f9c8c',.35,coat=.6),[(1.13*math.cos(a),0,1.02*math.sin(a)) for a in np.linspace(.12,math.pi-.12,15)],.075,parent=q); blob([((s_*(.10+.22*t),-.02,.0),(.08,.07,.07+.10*t)) for s_ in (-1,1) for t in np.linspace(0,1,6)],mat('#2f9c8c',.35,coat=.6),.018,6,None,q,(.55,-.08,.93),(0,.55,0))
         [sphere(mat('#ffe9c8',.5),(s*.17,-.50,.30),(.20,.08,.13),(0,s*.5,0)) for s in(-1,1)]; tube(mat('#ffd23f',.4),[(.55,-.52,-.32),(.62,-.60,-.05),(.60,-.58,.18)],.045)
+def chef(glad=False):
+    """the old master, who teaches: one arm up, a finger in the air (glad: thumb up)"""
+    person('kemal',glad); w=mat('#fbf6ec',.65); sk=mat('#e8ac84',.5,sss=.12); cuff=mat('#d9483f',.5)
+    tube(w,[(.72,.0,-.30),(1.20,-.18,-.62),(1.52,-.42,-.42),(1.58,-.56,.02)],.27,taper=[1,1,.92,.84]); torus(cuff,(1.585,-.57,.06),.21,.06,(math.radians(-14),0,0))
+    h=empty((1.60,-.62,.42),(0,math.radians(8),0)); sphere(sk,(0,0,0),(.27,.21,.25),parent=h)
+    for i in range(3): sphere(sk,(-.02+.13*i-.10,-.17,.06-.035*i),(.095,.11,.12),parent=h)
+    if glad: tube(sk,[(-.16,-.05,.12),(-.18,-.04,.32),(-.15,-.03,.50)],.095,parent=h); sphere(sk,(-.15,-.03,.50),.10,parent=h)
+    else: tube(sk,[(-.10,-.02,.12),(-.10,-.02,.36),(-.09,-.03,.62)],.088,parent=h); sphere(sk,(-.09,-.03,.62),.09,parent=h); tube(sk,[(-.22,-.08,-.02),(-.12,-.22,.03),(.02,-.24,.02)],.08,parent=h)
+    P=mat('#d9483f',.6); blob([((0,-.50,-.95),(.62,.18,.5))],P,.04,10)
 def shot(n,glad):
     s=reset(480,480,int(__import__('os').environ.get('SPP','40'))); world('#fff3df','#c79a72',.6); area((-6,-8,8),(0,0,1.2),1500,3,'#ffe3b4'); area((7,-7,3),(0,0,1.2),420,6,'#ffe0d2'); area((2,6,7),(0,0,1.5),900,3,'#ffd9a0')
-    person(n,glad); camera((0,-14,2.3),(0,0,1.24),ortho=4.15); s.view_settings.look='None'; render(('glad_' if glad else 'who_')+n.strip('_')+'.png')
+    if n=='chef': chef(glad); camera((.35,-14,2.3),(.35,0,1.24),ortho=4.55)
+    else: person(n,glad); camera((0,-14,2.3),(0,0,1.24),ortho=4.15)
+    s.view_settings.look='None'; render(('glad_' if glad else 'who_')+n.strip('_')+'.png')
 if __name__=='__main__':
     for a in sys.argv[1:]: shot(a.strip('+'),a.endswith('+'))

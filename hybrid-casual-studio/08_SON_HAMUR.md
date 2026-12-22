@@ -9,7 +9,7 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 3. Çikolatalı siparişler damla olan yerden kesilir ve yoğurmadan önce çıkarılmalıdır.
 4. Tepsi dolunca fırına girer. Altın renkte çıkarmak +2 hamur kazandırır; erken ya da geç çıkarmak kaybettirmez.
 5. Kakaolu bölümlerde hamurun bir yanı sade, bir yanı kakaoludur. Yoğurunca karışır ve **ebruli** olur. Sade ve kakaolu siparişler yoğurmadan önce, ebruliler sonra kesilir; düz renk bitmeden yoğurma tuşu açılmaz.
-6. Siparişi bir mahalleli verir. Kimisi yumuşak ister (erken çıkar), kimisi çıtır (geç çıkar), kimisi az yoğurma ister. İsteği yerine gelirse sevinir ve +2 hamur gelir; gelmezse ceza yoktur.
+6. Her bölümün görevleri başta gösterilir: kurabiye sayısı, pişirme rengi (açık, altın, koyu) ve bazen "en fazla # kez yoğur". Renk ve yoğurma görevleri +2 hamur kazandırır; tutmazsa ceza yoktur.
 7. Artan "son hamur" kaba birikir. Kap dolunca poğaçadan kurabiye eve 8 büyük hamur işi pişer ve vitrine konur. Az yoğuran, daha çok hamur artırır. Yıldız, can, altın yok.
 
 ## Eksikler listesi (önceki vitrine göre) ve durumu
@@ -19,14 +19,14 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 | Yoğurma kendi kendine oluyordu | Parmakla bastırılır, çekilir, bırakılır; hamur esner ve titrer. Merdaneyi oyuncu gezdirir. Dokunulmazsa oyun kendisi yapar |
 | Ses azdı | 19 ses, çoğu 2–5 farklı kayıtla; yoğurma ve merdane sesi parmağın hızını izler (`hamur/src/dsp.ts`) |
 | 3 bölüm vardı | 56 bölüm (16'sı kakaolu); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`). 56'dan sonra 20 ve sonrası dönerek gelir |
-| Amaç yoktu | Hamur kabı, vitrin ve sırayla ilerleyen 8 mahalleli hikâyesi |
+| Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
 | Fırın yalnız geçişti | Kıvam göstergesi ve çıkarma anı |
-| Menü yoktu | Menü tezgâhın kendisi; ortadaki hamurla oynanır, merdaneyle başlanır |
+| Menü yoktu | Logo, oynanabilir hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
 
 ## Teknik
 
-- `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` + `dsp.ts` sesler, `main.ts` akış, `text.ts` Türkçe ve İngilizce, `people.ts` mahalleli ve sözleri, `plan.ts` bölüm sırası.
-- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` mahalleli, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
+- `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` + `dsp.ts` sesler, `main.ts` akış, `text.ts` Türkçe ve İngilizce, `plan.ts` bölüm sırası, görevler ve gelen müşteri.
+- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
 - Çalıştırma: `npm run hamur`, tek dosya: `npm run hamur:single`. Testler: `tests/hamur.test.ts`.
 
 ## Sırada
@@ -48,6 +48,9 @@ Kurucu: "bu amaç tam yeterli değil gibi." Bakılan oyunlar: Good Pizza Great P
 
 Durum: 2 ve kakaolu hamur **yapıldı**. Sırada 1 (fırını yenilemek), sonra mayalı, tereyağlı ve fındıklı hamur, sonra modlar.
 
-### Mahalleli
+### Kişiler (kurucunun kararı, 22 Aralık)
 
-Sekiz kişi, her birinin yedi sözü ve ilerleyen küçük bir hikâyesi var: Nermin Teyze (torun), Can (ağaç ev ve roket), Postacı Elif (ilk fırıncının mektubu), Hasan Dede ile Rıza Kaptan (satranç; yumuşak ve çıtır sever), Çiçekçi Defne, Kemal Usta (eski usta; az yoğurma ister), Sevgi Öğretmen (sınıf). Elif'in mektubu ve Kemal Usta'nın önlüğü, fırını yenileme amacının hikâye temelidir. Kişiler hayalîdir.
+- Müşteri siparişinde **kişisel yorum yok** ("dişlerim gitti" gibi). Sipariş notu da yok: kalıplar zaten ne kesileceğini söylüyor. Bölüm görevleri kısa ve nesnel yazılır.
+- Müşteri yalnız bölüm sonunda tepsinin arkasından çıkar ve teşekkür eder. 7 mahalleli sırayla gelir.
+- Öğreten kişi **aşçıdır**. Tepsinin arkasından çıkıp kısa bir cümle söyler; yeni bir şey ilk birkaç kez anlatılır, sonra yalnız sorulunca (sağ alttaki aşçı tuşu) ya da yoğurma kilitliyken basılınca.
+- Kişi resimleri hep bir şeyin arkasından çıkar; kesik büst olarak ortada durmaz.

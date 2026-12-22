@@ -21,4 +21,5 @@ class Kitchen {
   mute(m: boolean) { this.on = !m; if (this.ac) this.out.gain.setTargetAtTime(m ? 0 : 1, this.ac.currentTime, 0.02); }
 }
 export const snd = new Kitchen();
-export function buzz(ms: number) { try { navigator.vibrate?.(ms); } catch { /* not on this device */ } }
+export const feel = { on: true };
+export function buzz(ms: number) { if (!feel.on) return; try { navigator.vibrate?.(ms); } catch { /* not on this device */ } }
