@@ -10,8 +10,9 @@ export interface Sheet { w: number; h: number; c: number[] }
 /** which dough a cookie must be cut from: plain, cocoa, marbled, yellow, blue, green; '' = any, as long as the whole cookie is one colour */
 export type Tone = 'w' | 'c' | 'm' | 'y' | 'b' | 'g' | '';
 /** `choc` marks the orders that need a chip, `tone` has one letter for each order; `par` is the fewest kneads possible.
- * `either`: pairs of orders of which only one is baked; cutting the one takes the other off the tray */
-export interface Level { w: number; h: number; c?: number[]; order: Kind[]; choc?: number[]; tone?: string; either?: number[][]; par: number; spare: number }
+ * `either`: pairs of orders of which only one is baked; cutting the one takes the other off the tray
+ * `first`: with more than four cookies there are two trays; the first `first` orders lie on the one that has to be filled first */
+export interface Level { w: number; h: number; c?: number[]; order: Kind[]; choc?: number[]; tone?: string; either?: number[][]; first?: number; par: number; spare: number }
 export type Step = { k: number; x: number; y: number } | 'knead';
 
 const TONE = ['', 'w', 'w', 'c', 'm', 'y', 'b', 'g'] as const;
@@ -19,6 +20,8 @@ const TONE = ['', 'w', 'w', 'c', 'm', 'y', 'b', 'g'] as const;
 export const toneAt = (s: Sheet, k: Kind, x: number, y: number) => TONE[s.c[(y + CELLS[k][0]![1]!) * s.w + x + CELLS[k][0]![0]!]!] as Tone;
 /** the orders left once `i` is cut */
 export const rest = (l: Level, open: number[], i: number) => { const g = l.either?.find((e) => e.includes(i)); return open.filter((j) => j !== i && !g?.includes(j)); };
+/** the open orders on the tray that is on the counter now */
+export const turn = (l: Level, open: number[]) => { const a = l.first ? open.filter((i) => i < l.first!) : open; return a.length ? a : open; };
 /** squares the open orders need at least, and how many cookies that is */
 export const needs = (l: Level, open: number[]) => { const g = (l.either ?? []).map((e) => e.filter((i) => open.includes(i))).filter((e) => e.length > 1), x = new Set(g.flat()); return { area: open.reduce((a, i) => a + (x.has(i) ? 0 : area(l.order[i]!)), 0) + g.reduce((a, e) => a + Math.min(...e.map((i) => area(l.order[i]!))), 0), n: open.length - x.size + g.length }; };
 export const toneOf = (l: Level, i: number) => (l.tone?.[i] ?? '').replace(/[- ]/, '') as Tone;
@@ -48,12 +51,12 @@ export const spotsFor = (s: Sheet, l: Level, i: number) => spots(s, l.order[i]!,
 /** Fewest kneads that still finish the order from here, with the moves; null if it cannot be done. `budget` caps the search. */
 export function solve(l: Level, sheet: Sheet, open: number[], budget = 60000): { kneads: number; steps: Step[] } | null {
   let work = budget; const seen = new Map<string, Step[] | null>();
-  const key = (s: Sheet, o: number[]) => s.w + ':' + s.c.join('') + '|' + o.map((i) => l.order[i]! + (l.choc?.includes(i) ? '*' : '') + toneOf(l, i) + (l.either ? l.either.findIndex((e) => e.includes(i)) : '')).sort().join();
+  const key = (s: Sheet, o: number[]) => s.w + ':' + s.c.join('') + '|' + o.map((i) => l.order[i]! + (l.choc?.includes(i) ? '*' : '') + toneOf(l, i) + (l.either ? l.either.findIndex((e) => e.includes(i)) : '') + (l.first && i < l.first ? '1' : '')).sort().join();
   function go(s: Sheet, o: number[], k: number): Step[] | null {
     if (!o.length) return []; if (work-- < 0) return null;
     if (left(s) - k < needs(l, o).area) return null;
     const id = k + '/' + key(s, o); const hit = seen.get(id); if (hit !== undefined) return hit; seen.set(id, null);
-    const kinds = new Set<string>(); const list = o.slice().sort((a, b) => area(l.order[b]!) - area(l.order[a]!));
+    const kinds = new Set<string>(); const list = turn(l, o).slice().sort((a, b) => area(l.order[b]!) - area(l.order[a]!));
     let res: Step[] | null = null;
     for (const i of list) {
       const kd = l.order[i]!, tag = kd + !!l.choc?.includes(i) + toneOf(l, i) + (l.either ? l.either.findIndex((e) => e.includes(i)) : ''); if (kinds.has(tag)) continue; kinds.add(tag);
@@ -68,8 +71,8 @@ export function solve(l: Level, sheet: Sheet, open: number[], budget = 60000): {
 }
 /** Is there any cookie that can still be cut, now or after kneading? */
 export function alive(l: Level, s: Sheet, open: number[]) {
-  if (open.some((i) => spotsFor(s, l, i).length)) return true;
-  for (let n = canKnead(s, l, open) ? knead(s) : null; n; n = canKnead(n, l, open) || left(n) > 1 ? knead(n) : null) if (open.some((i) => spots(n!, l.order[i]!, false, toneOf(l, i)).length)) return true;
+  const now = turn(l, open); if (now.some((i) => spotsFor(s, l, i).length)) return true;
+  for (let n = canKnead(s, l, open) ? knead(s) : null; n; n = canKnead(n, l, open) || left(n) > 1 ? knead(n) : null) if (now.some((i) => spots(n!, l.order[i]!, false, toneOf(l, i)).length)) return true;
   return false;
 }
 /** A handful more dough when it did not work out: enough of each colour for the cookies that are still open. */

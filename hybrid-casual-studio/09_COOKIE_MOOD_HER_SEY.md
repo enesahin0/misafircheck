@@ -51,10 +51,10 @@ Dikkat: 14. bölümdeki kesin kararlara uymayan fikir verme. Oyunda zaten olan �
 1. **Ana menü:** Logo, ortada dokununca yerinde çöküp geri esneyen canlı bir hamur topu, Başla, Ayarlar ve Vitrin.
 2. **Görevler:** Başla'ya basınca hamur ekranda kalır, bölümün görev kartı gelir: kaç kurabiye, hangileri, en fazla kaç yoğurma, hangi renkte pişecek. Her görevin yanında bir mühür yeri vardır.
 3. **Açılış:** Oyuncu merdaneyi bir kez boydan boya çekip hamuru açar, kare çizgileri belirir.
-4. **Kesme:** Alttaki yeşil tepside bakır kalıplar durur. Oyuncu kalıbı sürükler, kalıp uygun yere oturur, altındaki kareler ışıklanır. Bırakınca kurabiye kesilir ve tepsideki yerine uçar.
-5. **Yoğurma:** Kalıplar sığmayınca Yoğur tuşuna basılır. Tuşun üstünde yeni hamurun şekli küçük bir resimle önceden görünür. Parçalar toplanır, oyuncu hamuru parmağıyla bastırır, çeker, bırakır. Çubuk dolunca hamur pürüzsüz olur.
+4. **Kesme:** Alttaki yeşil tepside bakır kalıplar durur. Oyuncu kalıbı sürükler, kalıp uygun yere oturur, altındaki kareler ışıklanır. Bırakınca kurabiye kesilir ve tepsideki yerine uçar. Bir tepsiye en fazla 4 kurabiye sığar; daha büyük siparişte dolan tepsi kayıp gider, ikincisi gelir.
+5. **Yoğurma:** Kalıplar sığmayınca Yoğur tuşuna basılır. Parçalar toplanır, oyuncu hamuru parmağıyla bastırır, çeker, bırakır. Çubuk dolunca hamur pürüzsüz olur.
 6. **Merdane:** Oyuncu merdaneyi yine bir kez çeker, hamur yeniden açılır. Oyun hiçbir işi kendi yapmaz; uzun süre dokunulmazsa küçük bir eldiven hareketi gösterir.
-7. **Fırın:** Bütün kurabiyeler kesilince "Fırına ver" tuşu çıkar. Basınca tepsi fırına girer, kapak kapanır, zilli saat çıkar. İbre yeşildeyken saate basılır, çınn, tepsi çıkar. Erken basınca çiğ kalır, çok beklenirse yanar; ikisinde de tepsi yeniden pişirilir.
+7. **Fırın:** Bütün kurabiyeler kesilince "Fırına ver" tuşu çıkar. Basınca tepsi fırına girer, kapak kapanır, zilli saat çıkar. İbre yeşildeyken saate basılır, çınn, tepsi çıkar. Erken basınca çiğ kalır, çok beklenirse yanar; çiğ tepsi fırına geri girer; yanan tepsi için yeni hamur yoğrulur, sonra yeniden pişirilir.
 8. **Süsleme:** Oyuncu parmağını kurabiyelerin üstünde gezdirir, dokunduğu kurabiye şekerlenir ve sırayla bir nota çalar.
 9. **Bölüm sonu:** Bir mahalleli çıkıp teşekkür eder. Kazanılan mühürler karta tek tek basılır. Yeterince mühür biriktiyse büyük bir hamur işi pişer ve vitrine konur. Eksik mühür varsa "Tekrar dene" tuşu çıkar.
 

@@ -49,6 +49,13 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 
 **İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`, ilk üç pişirmede 1,35 saniye, en dar 0,90), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
 
+**İki tepsi, canlı logo, yanan kurabiye (22 Aralık, kurucu istedi):**
+- Bir tepside en fazla 4 kurabiye durur. 5 ve üstü siparişler iki tepsiye bölünür (`Level.first`, bölmeyi `tools/trays.ts` yapar; yoğurma sayısı değişmez, dikkatsiz oynayışın kazanma oranı eskisine yakın tutulur). İlk tepsi dolunca sağa kayıp gider, ikincisi gelir (`main.ts` `swap`). "Sırada" etiketi ikinci tepsinin kalıplarını önceden gösterir. Tek pişirme: iki tepsi arka arkaya fırına girer. `tools/levels.ts`, `cocoa.ts` ya da `colour.ts` yeniden çalıştırılırsa ardından `trays.ts` de çalıştırılmalı.
+- Kurabiyeler tepside gerçek enlerine göre ortalanır (`WIDE`).
+- Yanan tepsi çöpe gider: oyuncu yeni hamuru yoğurur, hamur kalıplara dolar, sonra yeniden pişer (`afresh`). Kesme bulmacası tekrarlanmaz. Çiğ kalan tepsi eskisi gibi fırına geri girer.
+- Yoğur tuşunda küçük hamur resmi yok, yalnız yazı.
+- Logodaki iki kurabiye canlı (`mood.ts`): göz kırpar, bakışır, güler, dokununca kıkırdar. Parçaları `art/logo.py faces bodies title`.
+
 **Temeli oturtma (22 Aralık, kurucu onayladı, ayrıntı `12_COOKIE_MOOD_KARAR.md`):** ilk 10 bölüm yenilendi (`levels.json` ilk 8, `cocoa.json` ilk 2). Artan hamur ödülü kalktı, üç mühür geldi (`plan.ts` `NEED`, `sealsIn`; kayıtta `seals`, `boxSeals`). Merdane tek uzun çekişle açar (`roller.ts` `PASS`). Aşçı artık hamurun üstünde, görev haplarının yerindeki şeritten konuşur (`.tip`); müşteri yine tepsinin arkasından çıkar. Kalıp sığmayınca aşçı duruma göre "geri al" ya da "yoğur" der. Deneme kartında "Her şeyi sıfırla" var. Sırada: kurucu ve tanıdıkları ilk 10'u oynar, sonra 11-62 düzenlenir.
 
 **APK yalnız kurucu isteyince yapılır** (22 Aralık kararı).
