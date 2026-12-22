@@ -1,13 +1,13 @@
 """The bakery front that frames the game: awning, counter base, signs, panels, new icons. python ui.py <name> ..."""
 from kitchen import *
 RED,CREAM,MINT='#e8262b','#fff8ea','#4fbdab'   # cherry, milk, mint
-def awn():
+def awn(top=2.6):
     """a striped awning, seen from the front; hangs over the top of the screen"""
     n=9; w=1.06; c=[mat(RED,.6,coat=.12,bump=('n',60,.06)),mat(CREAM,.65,coat=.1,bump=('n',60,.06))]
     for i in range(n):
-        x=(i-(n-1)/2)*w; g=unary_union([sbox(-w/2+.004,-.62,w/2-.004,2.6),affinity.scale(Point(0,-.62).buffer(w/2-.004,40),1,.92)]); m=c[i%2]
+        x=(i-(n-1)/2)*w; g=unary_union([sbox(-w/2+.004,-.62,w/2-.004,top),affinity.scale(Point(0,-.62).buffer(w/2-.004,40),1,.92)]); m=c[i%2]
         slab(m,affinity.translate(g,x,0),.10,.40,.13)
-        for y,z,r in ((1.35,.33,1.5),(-.62,.33,.36)): sphere(m,(x,y,z),(w*.40,r,.13))
+        for y,z,r in ((1.35,.33,1.5),(-.62,.33,.36))[top>3:]: sphere(m,(x,y,z),(w*.40,r,.13))
     tube(mat('#e8854a',.2,1,coat=.4),[(-5,-.28,.50),(5,-.28,.50)],.055)
 def base():
     """the front of the counter, under the tray"""
@@ -42,7 +42,10 @@ def icon2(k):
         slab(br,Polygon(rr_(.78,1.3,.16)),0,.3,.08); slab(w,Polygon(rr_(.52,.86,.05)),.2,.33,.03)
         for s in (-1,1): tube(br,[(s*.62,.32,.2),(s*.74,.11,.2),(s*.62,-.11,.2),(s*.74,-.32,.2)],.065)
     if k=='star': pass
-W2=dict(awn=(awn,9.4,3.1,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),signg=(lambda:panel(3.6,1.05,.36,'#f0ab2a'),4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#fff0d2'),4.5,1.9,30,True))
+def tall():
+    """the same awning with long stripes for the shop window; it also reaches far above the screen, so it can swing in from there"""
+    awn(9); [setattr(o,'location',o.location-V((0,1.45,0))) for o in bpy.data.objects if o.type in ('MESH','CURVE') and o.parent is None]
+W2=dict(awn=(awn,9.4,3.1,22,True),awnshop=(tall,9.4,6.0,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),signg=(lambda:panel(3.6,1.05,.36,'#f0ab2a'),4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#fff0d2'),4.5,1.9,30,True))
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a[:3]=='ic_': sheet(a,lambda:icon2(a[3:]),2.3,2.1,120,shadow=False)

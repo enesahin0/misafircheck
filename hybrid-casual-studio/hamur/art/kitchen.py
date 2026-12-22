@@ -153,10 +153,7 @@ def shopf():
     for s in (-1,1): box(t,(s*5.75,.2,0),(.7,2.6,40),.08)
     for i in range(4): z=(7.92-3.96*(i+1)+.62)*k; box(t,(0,.25,z-.16),(10.9,2.5,.32),.07); box(w,(0,-.92,z-.42),(10.9,.12,.36),.04)
     box(t,(0,0,-8.35*k),(12.6,3.0,.5),.08); box(b,(0,-.6,-11.5*k),(12.6,1.2,6.4),.1)
-    r=mat('#e8262b',.45,coat=.3); c=mat('#fffdf8',.45,coat=.3)
-    for i in range(10): 
-        m=r if i%2==0 else c; x=-5.85+i*1.30; e=empty((x,-1.0,11.2*k),(math.radians(-52),0,0)); box(m,(0,0,0),(1.29,.10,5.2),.03,parent=e); lathe(m,[(0,-.09),(.62,-.09),(.645,0),(.62,.09),(0,.09)],(x,-3.05,9.62*k),(math.pi/2,0,0))
-    for x in (-3,3): cyl(mat('#e8854a',.2,1),(x,-.8,8.55*k),.05,1.0,.01); sphere(mat('#fff0c8',.4,emit=9,ecol='#ffd890'),(x,-.8,8.0*k),(.26,.26,.30)); point((x,-1.3,7.4*k),420,.4,'#ffcf8a')
+    for x in (-3,3): point((x,-1.3,7.4*k),420,.4,'#ffcf8a')   # warm light from above; the awning is a picture of its own (ui.py awnshop)
 def sheet(name,f,w,h,unit=UNIT,spp=30,shadow=True): 
     s=reset(int(w*unit*Q),int(h*unit*Q),spp if Q==1 else 14); light(); f()
     if shadow: g=box(mat('#e2a873',.7),(0,0,-.05),(60,60,.1),0); g.is_shadow_catcher=True

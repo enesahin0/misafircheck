@@ -45,6 +45,8 @@ Düzeltilen resimler (22 Aralık): bütün çam kurabiyelerinin gövdesindeki si
 
 Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırtıklıydı (`dough.ts` `upload`: kenardaki noktalar dış çizgiye oturtulur), aşçı tepsiye değmiyordu, konuşma balonunun ucu kırıktı, BAŞLA'daki harflerin içi doluydu, COOKIE'deki E belirsizdi, MOOD'daki kurabiyeler aşağıdaydı, dil ağız çizgisinin içinden geçiyordu. Uygulama simgesi artık ısırılmış, göz kırpan kurabiye; damlaları dağınık, logodakiler eskisi gibi. Yarım bırakılan bölümden menüye dönüp küçük bir bölüme başlayınca oyunun takılması da düzeltildi.
 
+**Tente ve tabela inişi (22 Aralık):** vitrinde önce tente yukarıdan iner (`.tente`, resim `awnshop`), sonra tabela ipleriyle düşüp hafif sallanır (`.board`, `tabela0` tek parça tahta, `tabela2` ışıklı). Bölüme girerken ve her yeni bölümde aynı sıra: tente, yuvarlak tuşlar, bölüm tabelası. Çay saati bitince eski tabela yukarı çekilir, ışıklısı iner. Tente artık `shop` resminin içinde değil, ayrı parça. "Hareketi azalt" açıksa hepsi yerinde durur.
+
 **APK yalnız kurucu isteyince yapılır** (22 Aralık kararı).
 
 Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava). **Android paketi hazır** (`com.cookiemood.game`, Android 8+): `npm run hamur:apk` → `hamur/android/app/build/outputs/apk/debug/app-debug.apk`. Deneme imzalıdır, mağazaya konmaz. Simge: `art/appicon.py` → `tools/icons.ts`. Gerçek telefonda henüz denenmedi.
