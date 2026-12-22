@@ -113,7 +113,7 @@ pre{margin:0 0 6px;padding:12px;border-radius:14px;background:rgba(10,11,46,.5);
 .days div:last-child{grid-column:span 2}.days span{display:inline-flex;gap:3px;align-items:center}
 .days small{opacity:.7}.days .done{opacity:.4}.days .now{background:#6a4fe0;box-shadow:0 0 0 3px var(--gold)}
 .cities{display:grid;grid-template-columns:1fr 1fr;gap:10px}figure{margin:0;border-radius:16px;overflow:hidden;background:rgba(10,11,46,.5)}
-figure canvas{display:block;width:100%}figure.off canvas{filter:grayscale(1) brightness(.45)}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}figure.off img{filter:grayscale(1) brightness(.4)}figure.here{box-shadow:0 0 0 3px var(--gold)}
 figcaption{padding:7px 8px 9px;font-size:15px;line-height:1.15}figcaption small{display:block;font-size:12.500px;color:#ffd98a}
 .sw{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 6px;font-size:18px;border-bottom:1px solid #fff2}
 .sw input{position:absolute;opacity:0}.sw i{width:54px;height:32px;border-radius:16px;background:#0a0b2e88;position:relative;transition:.15s}
@@ -128,3 +128,11 @@ figcaption{padding:7px 8px 9px;font-size:15px;line-height:1.15}figcaption small{
 .mock-buy button{width:100%;min-height:48px;margin-top:8px;border-radius:12px;background:#1a73e8;color:#fff}.mock-buy button+button{background:#eee;color:#333}
 @media (max-height:640px){.chain{top:calc(35.5vh - 52px)}.logo{margin-top:6px;font-size:44px}.tour{margin-bottom:9px}.home>.cta{min-height:62px}.stars .i{width:50px;height:50px}.boost{height:58px}.pop{top:17vh}}
 @media (prefers-reduced-motion:reduce){.card,.modal,.stars .on{animation:none}}
+/* between two stops of the tour */
+.travel{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#14102f;color:#fff;font-family:var(--font);text-align:center;animation:fade .2s;transition:opacity .4s}
+.travel.gone{opacity:0;pointer-events:none}
+.travel>div{width:min(66vw,34vh,300px);padding:10px 10px 18px;border-radius:14px;background:#fffaf0;color:#2b2347;box-shadow:0 24px 60px rgba(0,0,0,.5);transform:rotate(-3deg);animation:trip .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes trip{from{transform:translateX(60vw) rotate(9deg)}}
+.travel img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:7px;background:#d8d0e6}
+.travel p{margin:13px 0 0;font-size:15px;font-weight:600;color:#7b6f98}.travel h2{margin:0;font-size:30px;line-height:1.1;font-weight:700}
+@media (prefers-reduced-motion:reduce){.travel>div{animation:none}}

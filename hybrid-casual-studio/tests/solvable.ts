@@ -4,11 +4,11 @@ import { applyMove, canPour, createState, isPointless, isWon, type LevelDef } fr
 import { needOf } from '../src/core/generator';
 import { solve } from '../src/core/solver';
 
-/** The 120 levels are checked in four files so the test runner can use every CPU core. */
+/** The 200 levels are checked in four files so the test runner can use every CPU core. */
 export function checkLevels(part: number): void {
   const mine = (levels as unknown as LevelDef[]).filter((l) => l.id % 4 === part);
-  it(`levels with id % 4 = ${part} can be finished inside the move budget, without boosters`, { timeout: 60000 }, () => {
-    expect(mine.length).toBe(30);
+  it(`levels with id % 4 = ${part} can be finished inside the move budget, without boosters`, { timeout: 90000 }, () => {
+    expect(mine.length).toBe(50);
     for (const l of mine) {
       const s = createState(l), sol = solve(s, 200);
       expect(sol, `level ${l.id}`).not.toBeNull();

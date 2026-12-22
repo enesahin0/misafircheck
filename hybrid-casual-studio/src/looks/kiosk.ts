@@ -8,6 +8,7 @@ import type { Look } from './look';
 import { slotFill, slotRim } from './parts';
 import './kiosk.css';
 
+export function kiosk(): Look {
 /** Hand-painted boards: long soft strokes and thin gaps, never high contrast. */
 function boards(base: string, dark: string, light: string, gaps: number, seed: number): CanvasTexture {
   const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d')!; x.fillStyle = base; x.fillRect(0, 0, 512, 512);
@@ -51,7 +52,7 @@ const softTex = (() => { const c = document.createElement('canvas'); c.width = 6
 const castGeo = new PlaneGeometry(1.95, 5.1), cast = new MeshBasicMaterial({ map: softTex, color: '#08191b', transparent: true, depthWrite: false });
 const bulbCols = ['#ffd08a', '#ffe3ad'].map((c) => new Color(c));
 
-export const kiosk: Look = {
+return {
   id: 'kiosk', shells, bead: brassy,
   light: { key: ['#fff1dc', 2.3], hemi: ['#dfeaf0', '#a06a48', 1.15], rim: ['#ffc79a', 0.4], env: 0.75, bloom: 0.16, flash: 0.3 },
   // Everything calm in the sky is read blurred; only what is brighter than its surroundings (fireworks) stays sharp.
@@ -113,4 +114,4 @@ vec3 fl=vec3(0.);for(int q=0;q<4;q++){vec2 d=(v-fp[q].xy)*vec2(asp,1.);float r=l
       update(time, party) { for (let i = 0; i < n; i++) bulbs.setColorAt(i, col.copy(bulbCols[i % 2]).multiplyScalar(1.05 + party * (0.7 + 0.9 * Math.sin(time * 8 - i * 1.1)))); bulbs.instanceColor!.needsUpdate = true; } };
   },
 };
-
+}

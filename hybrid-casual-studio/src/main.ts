@@ -3,7 +3,9 @@ import '@fontsource/fredoka/latin-ext-600.css';
 import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/fredoka/latin-ext-700.css';
 import './ui/styles.css';
+import './ui/skin.css';
 import { App } from './game/app';
+import { stopOf } from './game/city';
 import { createGame } from './game/stage';
 import { initAds } from './services/ads';
 import { track } from './services/analytics';
@@ -23,7 +25,7 @@ const visible = () => new Promise<void>((ready) => {
 async function boot(): Promise<void> {
   await visible();
   await Promise.race([document.fonts.load('700 40px Fredoka'), new Promise((r) => setTimeout(r, 1200))]).catch(() => {});
-  const stage = await createGame(document.getElementById('game')!);
+  const stage = await createGame(document.getElementById('game')!, stopOf(save.level));
   const ui = new UI();
   const app = new App(stage, ui);
   ui.app = app;

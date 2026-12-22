@@ -16,7 +16,7 @@ import { buzz } from '../services/haptics';
 import { setMovesHandler } from '../services/iap';
 import { persist, save, today, type Booster } from '../services/save';
 import type { UI } from '../ui/ui';
-import { cityOf } from './city';
+import { cityOf, stopOf } from './city';
 import { PAINTS } from './textures';
 import type { Stage } from './stage';
 
@@ -67,9 +67,8 @@ export class App {
   goHome(): void {
     this.mode = 'home';
     this.stage.board.clear(); this.stage.setFuse(0); this.stage.setAura(false);
-    this.stage.setCity(cityOf(save.level), ((save.level - 1) % 10) / 10);
-    this.stage.ambient = 'slow';
-    this.ui.home();
+    const stop = stopOf(save.level), arrive = () => { this.stage.setCity(stop, ((save.level - 1) % 10) / 10); this.stage.ambient = 'slow'; this.ui.home(); };
+    if (this.stage.changes(stop)) this.ui.travel(stop, arrive); else arrive();
   }
   play(): void {
     if (save.run.level === save.level && save.run.json) {
@@ -85,6 +84,8 @@ export class App {
   playShow(): void { this.begin(buildShow(showNumber(today())), true); }
 
   private begin(def: LevelDef, isShow: boolean, resume?: State): void {
+    const stop = stopOf(isShow ? save.level : def.id);
+    if (this.stage.changes(stop)) { this.mode = 'home'; this.stage.board.clear(); this.stage.setFuse(0); this.stage.setAura(false); this.stage.ambient = 'off'; this.ui.travel(stop, () => { this.stage.setCity(stop, 0); this.begin(def, isShow, resume); }); return; }
     this.def = def; this.isShow = isShow;
     this.state = resume ?? createState(def);
     this.history = []; this.launches = []; this.selected = -1; this.flying = 0; this.queued = null;
@@ -95,7 +96,7 @@ export class App {
     this.mode = 'play';
     this.stage.ambient = 'off'; this.stage.fx.clear(); this.stage.setAura(false); this.stage.setFuse(this.state.fuse);
     const lvl = isShow ? save.level : def.id;
-    this.stage.setCity(cityOf(lvl), ((lvl - 1) % 10) / 10);
+    this.stage.setCity(stop, ((lvl - 1) % 10) / 10);
     this.stage.board.show(this.state, true);
     this.ui.level(this, bonus);
     this.snapshot();
@@ -223,7 +224,7 @@ export class App {
     if (gems) track('gems_earn', { n: gems, source: isShow ? 'show' : 'level' });
 
     this.stage.setFuse(0); this.ui.chain({ ...s, chain: 0 });
-    if (!isShow) this.stage.setCity(cityOf(level), (((level - 1) % 10) + 1) / 10);
+    if (!isShow) this.stage.setCity(stopOf(level), (((level - 1) % 10) + 1) / 10);
     audio.win(); buzz('success');
     await this.salute(left);
     if (!isShow) await maybeInterstitial(level); // natural break, before the result card; never at level start

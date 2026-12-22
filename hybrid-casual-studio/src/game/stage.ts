@@ -7,7 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { FUSE_MOVES } from '../core/rules';
 import { Backdrop } from '../gfx/backdrop';
 import { Clock } from '../gfx/clock';
-import { LOOK_KEY, lookById, storedLook } from '../looks';
+import { buildLook, lookIdOf } from '../looks';
 import type { Look } from '../looks/look';
 import { NOISE } from '../gfx/glsl';
 import { knobGeometry, brass, ropeMaterial } from '../gfx/props';
@@ -32,12 +32,13 @@ export class Stage {
   private scene = new Scene(); private cam = new PerspectiveCamera(); private back = new Backdrop();
   private comp!: EffectComposer; private bloom!: UnrealBloomPass;
   private key = new DirectionalLight(); private rim = new DirectionalLight(); private hemi = new HemisphereLight();
-  look: Look = lookById(storedLook()); private quad!: Mesh; private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
+  look: Look; private quad!: Mesh; private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
   private water!: ShaderMaterial; private rope: Mesh; private ropeU: ShaderMaterial; private beads: Mesh[] = [];
   private fuse = { on: false, value: 0, shown: 0 }; private ropeKey = '';
-  private aura = { a: 0 }; private shakeV = 0; private now = 0; private nextAmbient = 0; private slow = 0; private frames = 0; private before: { q: number; slow: number } | null = null; private safeTop = 0; private camZ = 1; private eye = 60; private city: [number, number] = [0, 0];
+  private aura = { a: 0 }; private shakeV = 0; private now = 0; private nextAmbient = 0; private slow = 0; private frames = 0; private before: { q: number; slow: number } | null = null; private safeTop = 0; private camZ = 1; private eye = 60; private city: [number, number];
 
-  constructor(parent: HTMLElement) {
+  constructor(parent: HTMLElement, city = 0) {
+    this.city = [city, 0]; this.look = buildLook(lookIdOf(city));
     const canvas = document.createElement('canvas'); parent.append(canvas);
     const r = this.r = new WebGLRenderer({ canvas, powerPreference: 'high-performance', antialias: false, alpha: false }); r.toneMapping = NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
     this.water = this.groundOf(this.look);
@@ -69,12 +70,16 @@ export class Stage {
   }
   private applyLook(): void {
     const { key, hemi, rim, env } = this.look.light; this.key.color.set(key[0]); this.key.intensity = key[1]; this.hemi.color.set(hemi[0]); this.hemi.groundColor.set(hemi[1]); this.hemi.intensity = hemi[2]; this.rim.color.set(rim[0]); this.rim.intensity = rim[1]; this.scene.environmentIntensity = env;
-    this.beads.forEach((b) => { b.material = this.look.bead; }); document.documentElement.dataset.look = this.look.id; this.look.enter?.(this.scene);
+    this.beads.forEach((b) => { b.material = this.look.bead; }); const root = document.documentElement; root.dataset.look = this.look.id; root.classList.toggle('skin', !!this.look.skin); this.look.enter?.(this.scene);
   }
-  /** Changes the whole look while the game is running. */
-  setLook(id: string): void {
-    this.look = lookById(id); try { localStorage.setItem(LOOK_KEY, id); } catch { /* private mode */ }
-    this.water.dispose(); this.water = this.quad.material = this.groundOf(this.look); this.applyLook(); this.board.setLook(this.look); this.back.reset(); this.pipeline(); this.resized();
+  /** True when this stop looks different from the current one, so the change needs a cover. */
+  changes(city: number): boolean { return lookIdOf(city) !== this.look.id; }
+  /** Builds the look of another stop and gives the old one's graphics memory back. */
+  private swap(city: number): void {
+    const old = this.look, state = this.board.tubes.length > 0; this.look = buildLook(lookIdOf(city));
+    this.water.dispose(); this.water = this.quad.material = this.groundOf(this.look); this.applyLook(); this.board.setLook(this.look); this.back.undress(); this.back.reset();
+    for (const g of [...old.shells.colors, old.shells.hidden, old.shells.mat, old.shells.hot, old.bead, ...this.board.used]) g.dispose(); this.board.used.clear();
+    this.pipeline(); this.fit(this.vw, this.vh); if (!state) this.back.snap();
   }
   private pipeline(): void {
     const q = QUALITY[this.quality]; this.comp?.dispose(); this.comp = new EffectComposer(this.r, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: q.aa }));
@@ -82,18 +87,10 @@ export class Stage {
   }
   setQuality(q: number, auto = false): void { this.quality = q; this.autoQuality = auto; this.pipeline(); this.resized(); }
 
-  /** Draws small night pictures of the world-tour cities into 2D canvases (album). */
-  postcards(list: { canvas: HTMLCanvasElement; index: number; lit: number }[]): void {
-    if (!list.length || this.board.tubes.length) return;
-    const now: [number, number] = [...this.city], { width, height } = list[0].canvas;
-    this.fx.clear(); this.fit(width, height, 1);
-    for (const { canvas, index, lit } of list) { this.setCity(index, lit); this.back.snap(); for (const c of this.back.flash.fc.value) c.set(0); this.back.render(this.r, this.cam, 0, this.now); this.comp.render(0); canvas.getContext('2d')!.drawImage(this.r.domElement, 0, 0, canvas.width, canvas.height); }
-    this.city = now; this.resized(); this.back.snap(); this.frame(0.001, 1);
-  }
   resized(): void { this.fit(Math.max(2, window.innerWidth), Math.max(2, window.innerHeight)); }
-  private fit(w: number, h: number, ratio?: number): void {
+  private fit(w: number, h: number): void {
     this.vw = w; this.vh = h; this.safeTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
-    const { vw, vh, cam } = this, pr = ratio ?? Math.min(window.devicePixelRatio || 1, QUALITY[this.quality].pr); this.r.setPixelRatio(pr); this.r.setSize(vw, vh); this.comp.setPixelRatio(pr); this.comp.setSize(vw, vh); this.bloom.setSize(vw * pr * 0.5, vh * pr * 0.5);
+    const { vw, vh, cam } = this, pr = Math.min(window.devicePixelRatio || 1, QUALITY[this.quality].pr); this.r.setPixelRatio(pr); this.r.setSize(vw, vh); this.comp.setPixelRatio(pr); this.comp.setSize(vw, vh); this.bloom.setSize(vw * pr * 0.5, vh * pr * 0.5);
     // Eye level sits on the horizon line; the picture is a window cut out of a taller one, so the rack stays upright.
     const hor = vh * HORIZON, full = 2 * Math.max(hor, vh - hor), D = (this.camZ = vh * 1.55); this.eye = 0.075 * vh; cam.fov = (2 * Math.atan(full / 2 / D) * 180) / Math.PI; cam.aspect = vw / full; cam.near = D * 0.2; cam.far = D * 6; cam.position.set(0, 0, D); cam.setViewOffset(vw, full, 0, full / 2 - hor, vw, vh); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     this.back.size(vw * pr, vh * pr, vw / vh, 1 - HORIZON, QUALITY[this.quality].aa); this.water.uniforms.bg.value = this.back.target.texture; this.water.uniforms.asp.value = vw / vh; this.fx.px = pr; this.fx.scale = D * pr;
@@ -104,7 +101,9 @@ export class Stage {
   /** Space for the tubes: below the skyline, above the booster bar. */
   area(): Area { const w = Math.min(this.vw - 14, 620), top = this.vh * HORIZON - this.vh * 0.035, bottom = this.vh - 104; return { x: (this.vw - w) / 2, y: top, w, h: bottom - top }; }
   skySpot() { const top = 138 + this.safeTop, bottom = Math.max(top + 30, this.vh * HORIZON * 0.72); return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) }; }
-  setCity(index: number, lit: number): void { this.city = [index, lit]; const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.back.undress(); this.look.dress?.(this.back, { index, lit, vw: this.vw, vh: this.vh, camZ: this.camZ, eye: this.eye }); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
+  setCity(index: number, lit: number): void {
+    this.city = [index, lit]; if (this.changes(index)) { this.swap(index); return; }
+    const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.back.undress(); this.look.dress?.(this.back, { index, lit, vw: this.vw, vh: this.vh, camZ: this.camZ, eye: this.eye }); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
   shake(power: number): void { if (!save.settings.calm) this.shakeV = 1.6 + power * 0.9; }
   setFuse(moves: number): void { this.fuse.on = moves > 0; this.fuse.value = moves / FUSE_MOVES; if (moves === FUSE_MOVES) this.fuse.shown = Math.max(this.fuse.shown, 0.02); }
   setAura(on: boolean): void { this.time.kill(this.aura); this.time.to(this.aura, { a: on ? 1 : 0 }, { ms: 500 }); }
@@ -143,8 +142,8 @@ export class Stage {
   }
 }
 
-export async function createGame(parent: HTMLElement): Promise<Stage> {
-  const stage = new Stage(parent); let timer = 0;
+export async function createGame(parent: HTMLElement, city: number): Promise<Stage> {
+  const stage = new Stage(parent, city); let timer = 0;
   // A hidden window has no size: keep the last good picture until it is shown again.
   window.addEventListener('resize', () => { clearTimeout(timer); timer = window.setTimeout(() => { if (window.innerWidth > 1 && window.innerHeight > 1) stage.resized(); }, 60); });
   return stage;

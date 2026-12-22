@@ -2,6 +2,7 @@
 import { Color, Group, Mesh, type Object3D, type Scene, type ShaderMaterial } from 'three';
 import { CAP, canPour, colorOf, isHidden, topGroup, type MoveResult, type State } from '../core/rules';
 import { ease, type Clock } from '../gfx/clock';
+import { resources, type Freeable } from '../gfx/free';
 import type { Look, RackParts, TubeSkin } from '../looks/look';
 import { audio } from '../services/audio';
 import { buzz } from '../services/haptics';
@@ -26,6 +27,8 @@ export class Board {
   rope = { x0: 0, x1: 0, y: 0 };
   /** 0..1 party mode of the string lights */
   party = 0;
+  /** graphics memory of everything shown since the look was chosen */
+  readonly used = new Set<Freeable>();
   boom = new Color(0);
   constructor(private scene: Scene, private clock: Clock, private fx: Fireworks, private area: () => Area, private skySpot: () => { x: number; y: number }, private toWorld: (x: number, y: number) => [number, number], private screen: () => { w: number; h: number }, private look: Look) { scene.add(this.rack); }
 
@@ -43,6 +46,7 @@ export class Board {
   }
   clear(): void {
     this.hint?.stop(); this.hint = null;
+    if (this.tubes.length) { resources(this.rack, this.used); for (const t of this.tubes) { resources(t.body, this.used); t.shells.forEach((o) => resources(o.mesh, this.used)); } }
     for (const t of this.tubes) { this.clock.kill(t); this.clock.kill(t.glow); t.shells.forEach((o) => this.drop(o)); this.scene.remove(t.body); t.body.traverse((o) => { const m = (o as Mesh).material as ShaderMaterial | undefined; if (m?.isShaderMaterial) m.dispose(); }); }
     this.tubes = []; this.selected = -1; this.clearRack();
   }

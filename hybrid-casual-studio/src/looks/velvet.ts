@@ -5,6 +5,7 @@ import { dropGeometry, dropMaterial, shells } from '../gfx/props';
 import type { Look } from './look';
 import './velvet.css';
 
+export function velvetBox(): Look {
 /** Rectangle with art-deco stepped corners. */
 function deco<T extends Path>(p: T, w: number, h: number, k: number): T {
   const x = w / 2, y = h / 2, c: [number, number][] = [[-x + 2 * k, y], [x - 2 * k, y], [x - 2 * k, y - k], [x - k, y - k], [x - k, y - 2 * k], [x, y - 2 * k], [x, -y + 2 * k], [x - k, -y + 2 * k], [x - k, -y + k], [x - 2 * k, -y + k], [x - 2 * k, -y], [-x + 2 * k, -y], [-x + 2 * k, -y + k], [-x + k, -y + k], [-x + k, -y + 2 * k], [-x, -y + 2 * k], [-x, y - 2 * k], [-x + k, y - 2 * k], [-x + k, y - k], [-x + 2 * k, y - k]];
@@ -47,7 +48,7 @@ const lampMat = new ShaderMaterial({ transparent: true, depthWrite: false, blend
 /** little turned finial that holds the fuse */
 const POST = [[0.001, 0], [0.15, 0], [0.15, 0.06], [0.09, 0.1], [0.055, 0.2], [0.05, 0.42], [0.09, 0.47], [0.05, 0.5], [0.13, 0.6], [0.15, 0.69], [0.12, 0.78], [0.05, 0.85], [0.001, 0.87]].map(([x, y]) => new Vector2(x, y));
 
-export const velvetBox: Look = {
+return {
   id: 'velvet', shells, bead: gold,
   light: { key: ['#fff1dc', 2.4], hemi: ['#d5e6ff', '#3a3020', 0.75], rim: ['#ffe2b0', 0.5], env: 1, bloom: 0.2, flash: 0.3 },
   // below the shore: a quiet art-deco paper of fans, almost the colour of the ground itself
@@ -86,3 +87,4 @@ c*=mix(.42,1.,smoothstep(wl-.01,wl+.15,v.y));c*=1.-.55*smoothstep(.34,.5,abs(v.x
     return { rope: { x0: cx - px, x1: cx + px, y } };
   },
 };
+}

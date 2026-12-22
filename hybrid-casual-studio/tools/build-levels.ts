@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { generateLevel } from '../src/core/generator';
 import { paramsFor } from '../src/core/curve';
 
-const COUNT = 120;
+const COUNT = 200;
 const RUNS = 120;
 
 function row(level: number) {
@@ -50,7 +50,7 @@ if (shard) {
   writeFileSync('docs/bolum-dengesi.md',
     `# Bölüm dengesi (otomatik üretilir: \`npm run levels\`)\n\nHer bölüm ${RUNS} kez "ortalama oyuncu" botuna oynatıldı. Bu bir ayar aletidir, gerçek oyuncu verisi değildir.\n\n` +
     `Botun kaybettiği turların ${pct(N / L)} kadarı en fazla 2 roket kala bitti.\n\n` +
-    `| Bölüm | Tür | Renk | Roket | Tüp | Gizli mermi | Islak tüp | Çözücü yolu | Hamle hakkı | Hedef kazanma | Bot kazanma | Tıkanma | Ort. en uzun zincir |\n|--:|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n` +
+    `| Bölüm | Tür | Renk | Roket | Tüp | Gizli fişek | Islak tüp | Çözücü yolu | Hamle hakkı | Hedef kazanma | Bot kazanma | Tıkanma | Ort. en uzun zincir |\n|--:|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n` +
     rows.map(({ stat: s }) => `| ${s.level} | ${s.tag} | ${s.colors} | ${s.sets} | ${s.tubes} | ${s.hidden} | ${s.soaked} | ${s.par} | ${s.moves} | ${pct(s.target)} | ${pct(s.win)} | ${pct(s.stuck)} | ${s.chain.toFixed(1)} |`).join('\n') + '\n');
   console.log(`${rows.length} levels, near-miss share ${pct(N / L)}, worst dead-end rate ${pct(Math.max(...rows.map((r) => r.stat.stuck)))}`);
 }

@@ -19,6 +19,8 @@ export interface ShellSet { colors: BufferGeometry[]; hidden: BufferGeometry; ma
 export interface CityInfo { index: number; lit: number; vw: number; vh: number; camZ: number; eye: number }
 export interface Look {
   id: string;
+  /** true: the menus take their colours from the variables in ui/skin.css, set under html[data-look=<id>] */
+  skin?: boolean;
   shells: ShellSet;
   /**
    * Full-screen picture behind the rack, as a GLSL fragment shader. It may read:

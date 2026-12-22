@@ -68,7 +68,7 @@ describe('rules', () => {
 });
 
 describe('shipped levels', () => {
-  it('has 120 levels with correct ids', () => expect(all.map((l) => l.id)).toEqual(Array.from({ length: 120 }, (_, i) => i + 1)));
+  it('has 200 levels with correct ids', () => expect(all.map((l) => l.id)).toEqual(Array.from({ length: 200 }, (_, i) => i + 1)));
   it('every colour appears in complete sets of four and nothing starts finished', () => {
     for (const l of all) {
       const n = new Map<number, number>();
@@ -81,8 +81,8 @@ describe('shipped levels', () => {
 });
 
 describe('endless and daily', () => {
-  it('generates levels beyond 120 that can be won', () => {
-    for (const n of [121, 160, 500]) {
+  it('generates levels beyond 200 that can be won', () => {
+    for (const n of [201, 260, 500]) {
       const { def: d } = generateLevel(n, { runs: 24, width: 80, tries: 4 });
       const s = createState(d), sol = solve(s, 200)!;
       expect(needOf(s, sol.moves)).toBeLessThanOrEqual(d.moves);

@@ -8,6 +8,7 @@ import { Trace, merge, paint, ringSolid } from '../gfx/trace';
 import type { Look } from './look';
 import './clay.css';
 
+export function clayTown(): Look {
 /* ---------- material: matt clay with thumb dents, made in the shader so no texture is needed ---------- */
 function clay(color: string, o: { vertex?: boolean; scale?: number; bump?: number; light?: number } = {}): MeshStandardMaterial {
   const m = new MeshStandardMaterial({ color, vertexColors: !!o.vertex, roughness: 0.88, envMapIntensity: 0.35 }), f = (n: number) => n.toFixed(3);
@@ -77,9 +78,9 @@ float key=clamp(dot(N,normalize(vec3(-.55,.62,.56)))*.62+.38,0.,1.),up=.5+.5*N.y
 col+=vK*vec3(1.,.5,.2)*lit*.12*max(0.,-N.y+.4);vec2 v=vC.xy/vC.w*.5+.5;for(int i=0;i<4;i++){vec2 d=fp[i].xy-v;d.x*=asp;float r=length(d);col+=vK*fc[i]*(.25+.75*max(0.,dot(normalize(vec3(d,.3)),N)))*exp(-r*2.1)*.9;}
 gl_FragColor=vec4(col,1.);}` });
 const HOUSE = ['#c9826a', '#d3b58e', '#8d9cc4', '#c99a5c', '#b98aa6', '#94ad95'], ROOF = ['#7f4a58', '#5f5a8a', '#8f5545', '#4f6f7f'];
-const MARK: Record<string, string> = { newyork: '#d9b98a', london: '#d8a765', paris: '#c98a5a', sanfrancisco: '#d9694f', rome: '#dcb98c', istanbul: '#cfc4d6', berlin: '#c9c6d2', barcelona: '#d8a66a', tokyo: '#dd6a52', rio: '#8fae86', sydney: '#e8e0d6', dubai: '#c4b6d4' };
+const MARK: Record<string, string> = { cappadocia: '#e0b48c', newyork: '#d9b98a', london: '#d8a765', paris: '#c98a5a', sanfrancisco: '#d9694f', rome: '#dcb98c', istanbul: '#cfc4d6', berlin: '#c9c6d2', barcelona: '#d8a66a', tokyo: '#dd6a52', rio: '#8fae86', sydney: '#e8e0d6', dubai: '#c4b6d4' };
 
-export const clayTown: Look = {
+return {
   id: 'clay', shells, bead: beadM,
   light: { key: ['#ffe9cf', 2.15], hemi: ['#d5cdf5', '#8a5c5a', 1.05], rim: ['#b9a6ff', 0.5], env: 0.45, bloom: 0.16, flash: 0.3 },
   ground: `void main(){vec3 c;if(v.y>wl){c=texture2D(bg,v).rgb;}else{float d=(wl-v.y)/wl;vec2 p=vec2(v.x*asp*7.,v.y*7.);float h=vn(p)*.6+vn(p*2.6+3.)*.4,h2=vn(p+vec2(.05,-.07))*.6+vn(p*2.6+3.+vec2(.13,-.18))*.4;vec3 g=mix(vec3(.115,.190,.165),vec3(.050,.085,.105),smoothstep(0.,.95,d));c=g*(1.+(h-h2)*1.7)+boom*.035*exp(-d*3.);float e=smoothstep(.36,.0,d+(h-.5)*.10);c=mix(c,texture2D(bg,v).rgb*mix(.6,1.,e),e);}gl_FragColor=vec4(c,1.);}`,
@@ -146,3 +147,4 @@ vec3 col=mix(c,b,smoothstep(.02,.45,yy));col=mix(col,a,smoothstep(.36,.95,yy));c
     return { rope: { x0, x1, y: y0 - 0.5 * s } };
   },
 };
+}

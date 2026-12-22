@@ -1,12 +1,12 @@
+/** Every stop of the world tour has its own look. They are built only when the player gets there. */
+import { cityAt } from '../game/city';
 import { clayTown } from './clay';
-import { glass } from './glass';
 import { kiosk } from './kiosk';
 import { paper } from './paper';
 import { quay } from './quay';
 import { velvetBox } from './velvet';
 import type { Look } from './look';
 
-export const LOOKS: Look[] = [glass, quay, clayTown, paper, velvetBox, kiosk];
-export const LOOK_KEY = 'sortacular-look';
-export const lookById = (id: string | null): Look => LOOKS.find((l) => l.id === id) ?? LOOKS[0];
-export const storedLook = (): string | null => { try { return localStorage.getItem(LOOK_KEY); } catch { return null; } };
+const LOOKS: Record<string, () => Look> = { quay, clay: clayTown, paper, velvet: velvetBox, kiosk };
+export const lookIdOf = (city: number): string => { const id = cityAt(city).look; return LOOKS[id] ? id : 'quay'; };
+export const buildLook = (id: string): Look => LOOKS[id]();

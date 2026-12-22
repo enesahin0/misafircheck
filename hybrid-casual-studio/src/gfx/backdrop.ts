@@ -2,6 +2,7 @@
 import { AdditiveBlending, BoxGeometry, Color, DoubleSide, Group, HalfFloatType, InstancedBufferAttribute, InstancedMesh, LinearMipmapLinearFilter, Matrix4, Mesh, PerspectiveCamera, PlaneGeometry, Points, Quaternion, Scene, ShaderMaterial, Vector3, Vector4, WebGLRenderTarget, BufferGeometry, BufferAttribute, type WebGLRenderer } from 'three';
 import { makeRng } from '../core/rng';
 import { cityAt } from '../game/city';
+import { resources } from './free';
 import { FLASH, NOISE } from './glsl';
 import { Trace, merge, paint } from './trace';
 
@@ -50,7 +51,7 @@ gl_FragColor=vec4(col,1.);}` });
   /** next setCity builds everything again */
   reset(): void { this.key = ''; }
   undress(): void {
-    this.extra.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); [m.material].flat().forEach((q) => q.dispose()); } }); this.extra.clear(); this.scene.add(this.extra);
+    resources(this.extra).forEach((q) => q.dispose()); this.extra.clear(); this.scene.add(this.extra);
     for (const o of [this.sky, this.far, this.near, this.haze, this.lamps, this.mark]) if (o) o.visible = true;
     const c = cityAt(this.index); this.u.a.value.set(c.sky[0]).multiplyScalar(0.8); this.u.b.value.set(c.sky[1]).multiplyScalar(0.95); this.u.c.value.set(c.sky[2]).multiplyScalar(0.6);
   }

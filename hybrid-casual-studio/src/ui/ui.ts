@@ -4,7 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import economy from '../config/economy.json';
 import release from '../config/release.json';
-import { CITIES, cityOf } from '../game/city';
+import { CITIES, cityAt, cityOf } from '../game/city';
 import { shellDataUrl } from '../game/textures';
 import type { App } from '../game/app';
 import { streakAfterLoss, streakMoves } from '../game/app';
@@ -39,6 +39,9 @@ const I = {
 };
 type Html = string;
 const fmt = (n: number) => n.toLocaleString(currentLang());
+
+const cards = import.meta.glob<string>('../assets/cities/*.webp', { eager: true, query: '?url', import: 'default' });
+const postcard = (id: string): string => cards[`../assets/cities/${id}.webp`] ?? '';
 
 export class UI {
   app!: App;
@@ -336,13 +339,21 @@ export class UI {
     } catch { /* player closed the share sheet */ }
   }
   album(): void {
-    const now = cityOf(save.level);
-    const m = this.modal('album', `<h2>${t('album')}</h2><div class="cities">${CITIES.map((c, i) => {
-      const lit = i < now ? 1 : i === now ? ((save.level - 1) % 10) / 10 : -1;
+    const now = cityOf(save.level), lap = Math.floor(now / CITIES.length) * CITIES.length;
+    this.modal('album', `<h2>${t('album')}</h2><div class="cities">${CITIES.map((c, k) => {
+      const i = lap && k > now - lap ? lap - CITIES.length + k : lap + k, open = i <= now; // after a full lap every card stays open
       const st = save.stars.slice(i * 10, i * 10 + 10).reduce((a, b) => a + (b || 0), 0);
-      return `<figure class="${lit < 0 ? 'off' : ''}"><canvas width="320" height="220" data-i="${i}" data-l="${Math.max(0, lit)}"></canvas><figcaption><b>${t(`city_${c.id}` as Key)}</b><small>${lit < 0 ? t('locked', { n: i * 10 + 1 }) : `${st}/30 ★`}</small></figcaption></figure>`;
+      return `<figure class="${open ? '' : 'off'}${i === now ? ' here' : ''}"><img src="${postcard(c.id)}" alt="" loading="lazy"><figcaption><b>${t(`city_${c.id}` as Key)}</b><small>${open ? `${st}/30 ★` : t('locked', { n: i * 10 + 1 })}</small></figcaption></figure>`;
     }).join('')}</div>`, {});
-    this.app.stage.postcards([...m.querySelectorAll('canvas')].map((canvas) => ({ canvas, index: +canvas.dataset.i!, lit: +canvas.dataset.l! })));
+    this.$('.album .here')?.scrollIntoView({ block: 'center' });
+  }
+  /** Covers the screen with the next stop's postcard while its look is being built. */
+  travel(stop: number, arrive: () => void): void {
+    this.closeAll(); this.clearTip(); document.querySelector('.travel')?.remove();
+    const c = cityAt(stop), el = document.createElement('div'); el.className = 'travel';
+    el.innerHTML = `<div><img src="${postcard(c.id)}" alt=""><p>${t('nextStop')}</p><h2>${t(`city_${c.id}` as Key)}</h2></div>`; document.body.append(el);
+    const picture = el.querySelector('img')!, shown = Promise.race([picture.decode().catch(() => {}), new Promise((r) => setTimeout(r, 500))]);
+    void shown.then(() => setTimeout(() => { arrive(); setTimeout(() => { el.classList.add('gone'); setTimeout(() => el.remove(), 420); }, 900); }, 420));
   }
   settings(): void {
     const s = save.settings, inLevel = this.app.mode === 'play';

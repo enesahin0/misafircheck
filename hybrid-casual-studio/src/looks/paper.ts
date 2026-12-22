@@ -10,6 +10,7 @@ import type { CityInfo, Look } from './look';
 import { slotFill, slotRim } from './parts';
 import './paper.css';
 
+export function paper(): Look {
 /** Matt card with a little fibre in it. No reflections at all. */
 function card(o: MeshStandardMaterialParameters, fibre = 0.05, freq = 9): MeshStandardMaterial {
   const m = new MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0, ...o });
@@ -105,7 +106,7 @@ const dropGeo = merge([paint(new ExtrudeGeometry(dropShape(1.28), { depth: 0.06,
 const paperM = card({ vertexColors: true }, 0.03);
 const rest = new Color('#ffffff'), inner = new Color('#a9aed2'), wetRim = new Color('#5fb0ea'), gold = new Color('#ff9d00'), ink = new Color('#5f74b8');
 
-export const paper: Look = {
+return {
   id: 'paper', shells: shellSet, bead: pinM,
   light: { key: ['#fff6ea', 2.2], hemi: ['#ffffff', '#d8cdea', 1.4], rim: ['#ffffff', 0], env: 0, bloom: 0.16, flash: 0.22 },
   ground: 'void main(){vec3 c=texture2D(bg,v).rgb;c+=vec3(1.,.55,.2)*aura*.05*smoothstep(wl,0.,v.y);gl_FragColor=vec4(c,1.);}',
@@ -134,3 +135,4 @@ export const paper: Look = {
     return { rope: { x0: cx - rx, x1: cx + rx, y: ry } };
   },
 };
+}

@@ -96,5 +96,14 @@
  "city_tokyo": "Tokyo",
  "city_rio": "Rio",
  "city_sydney": "Sydney",
- "city_dubai": "Dubaï"
+ "city_dubai": "Dubaï",
+ "nextStop": "Prochaine étape",
+ "city_cappadocia": "Cappadoce",
+ "city_reykjavik": "Reykjavik",
+ "city_prague": "Prague",
+ "city_vienna": "Vienne",
+ "city_copenhagen": "Copenhague",
+ "city_cairo": "Le Caire",
+ "city_mexico": "Mexico",
+ "city_singapore": "Singapour"
 }

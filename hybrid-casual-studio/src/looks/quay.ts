@@ -6,10 +6,11 @@ import type { Look } from './look';
 import { slotFill, slotRim } from './parts';
 import './quay.css';
 
+export function quay(): Look {
 const wall = new MeshStandardMaterial({ color: '#2a2660', roughness: 0.95, envMapIntensity: 0.15 }), trim = new MeshStandardMaterial({ color: '#d79a4e', roughness: 0.55, metalness: 0.35, envMapIntensity: 0.6 });
 const rimGeo = slotRim(0.1, 0.5), fillGeo = slotFill(1.2, 4.58, 0.4), waterGeo = slotFill(1.08, 4.0, 0.34), padGeo = slotFill(1.46, 4.84, 0.52);
 const rest = new Color('#4b4592'), deep = new Color('#121036');
-export const quay: Look = {
+return {
   id: 'quay', shells, bead: trim,
   light: { key: ['#fff3e2', 2.1], hemi: ['#c3c8ff', '#4a3a66', 1.0], rim: ['#7f9bff', 0.5], env: 0.8, bloom: 0.2, flash: 0.35 },
   // The city keeps the top of the picture; below the shore everything is one quiet colour.
@@ -30,3 +31,4 @@ export const quay: Look = {
     return { rope: { x0: cx - w / 2 + 0.2 * s, x1: cx + w / 2 - 0.2 * s, y: y0 - 0.5 * s } };
   },
 };
+}
