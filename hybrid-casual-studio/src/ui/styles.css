@@ -66,7 +66,7 @@ em{font-style:normal}.offer em,.row em,.gemcard em{padding:7px 11px;border-radiu
 .pop{position:absolute;left:0;right:0;top:20vh;text-align:center;font-weight:700;font-size:44px;color:#fff;text-shadow:0 3px 0 #5a2fc0,0 0 26px rgba(154,104,255,.9);animation:pop 1.150s cubic-bezier(.2,1.500,.4,1) forwards}
 .pop.h2{font-size:50px;color:#8ff0ff}.pop.h3{font-size:56px;color:#ff9fd8}
 .pop.finale{font-size:clamp(44px,13vw,70px);line-height:.95;color:var(--gold);text-shadow:0 4px 0 #b8500a,0 0 34px rgba(255,150,40,.95);animation-duration:1.700s}
-.pop.info{font-size:22px;color:#ffe08a;top:34vh;text-shadow:0 2px 8px #0a0b2e}
+.pop.info{font-size:22px;color:#ffe08a;top:24vh;text-shadow:0 2px 8px #0a0b2e}
 @keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-5deg)}22%{opacity:1;transform:scale(1.080)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.100) translateY(-18px)}}
 .points{position:absolute;transform:translate(-50%,-50%);font-size:24px;font-weight:700;text-shadow:0 2px 6px #0a0b2e;animation:pts 1s ease-out forwards}
 @keyframes pts{from{opacity:1;margin-top:0}60%{opacity:1}to{opacity:0;margin-top:-46px}}

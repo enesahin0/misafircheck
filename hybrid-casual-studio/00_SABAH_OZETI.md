@@ -4,7 +4,7 @@
 
 **Sortacular: Firework Sort.** Tüplerdeki renkleri sıralarsın. Dört aynı renk havai fişek olup fırlar. Üç hamle içinde bir daha fırlatırsan zincir uzar ve **hamle geri kazanırsın**; dörtlü zincirde büyük final başlar.
 
-Oyun oynanabilir durumda: 120 bölüm ve ardından sonsuz üretim, 3 güçlendirici, 12 şehirlik dünya turu, günün bulmacası, 5 dil. Android test APK'sı derlendi.
+Oyun oynanabilir durumda: 200 bölüm ve ardından sonsuz üretim, 3 güçlendirici, her durağı ayrı görünümde 20 şehirlik dünya turu, günün bulmacası, 5 dil. Android test APK'sı derlendi.
 
 ## Neden bu oyun?
 

@@ -19,10 +19,11 @@
 |---|---|
 | `src/core/` | Kurallar, çözücü, bot, bölüm üretici, günün gösterisi. Ekrandan bağımsız, testli |
 | `src/config/` | Ekonomi, ürünler ve canlı/deneme ayarları (JSON) |
-| `src/data/levels.json` | Hazır 120 bölüm |
+| `src/data/levels.json` | Hazır 200 bölüm |
 | `src/services/` | Kayıt, satın alma, reklam, analiz, ses, titreşim, dil |
 | `src/game/`, `src/ui/` | Oyun akışı, raf ve tüpler, havai fişekler, menüler |
-| `src/gfx/` | Üç boyutlu şehir, su, modeller, parçacıklar, oyun saati |
+| `src/gfx/` | Üç boyutlu şehir, modeller, parçacıklar, oyun saati |
+| `src/looks/` | 20 şehrin görünümü: tahta, fişekler, gökyüzü, menü renkleri. Şehre varınca kurulur, ayrılınca belleği boşaltılır |
 | `src/i18n/` | İngilizce, Türkçe, Almanca, Fransızca, İspanyolca |
 | `tools/`, `tests/` | Bölüm üretme, simge ve mağaza görselleri, yayın denetimi, testler |
 | `android/` | Hazır Android projesi |

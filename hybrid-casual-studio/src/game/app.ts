@@ -16,7 +16,7 @@ import { buzz } from '../services/haptics';
 import { setMovesHandler } from '../services/iap';
 import { persist, save, today, type Booster } from '../services/save';
 import type { UI } from '../ui/ui';
-import { cityOf, stopOf } from './city';
+import { cityOf, setPin, stopOf } from './city';
 import { PAINTS } from './textures';
 import type { Stage } from './stage';
 
@@ -64,6 +64,8 @@ export class App {
   }
 
   // ---------- navigation ----------
+  /** Keeps the tour on one stop (gallery page and screenshots). */
+  pin(id: string | null): void { setPin(id); }
   goHome(): void {
     this.mode = 'home';
     this.stage.board.clear(); this.stage.setFuse(0); this.stage.setAura(false);

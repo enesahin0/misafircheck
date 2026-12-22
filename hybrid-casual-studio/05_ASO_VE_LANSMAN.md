@@ -46,15 +46,15 @@ HOW TO PLAY
 • Reach a chain of four for a Grand Finale and double points.
 
 WHAT YOU WILL FIND
-• 120 boards, each checked to be solvable, then endless new ones
-• A world tour: light up New York, London, Paris, Istanbul and more
+• 200 boards, each checked to be solvable, then endless new ones
+• A world tour of 20 cities, and every city is a new world: comic-book New York, patisserie Paris, painted-tile Istanbul, knitted Reykjavik and more
 • Mystery shells and soaked tubes that change how you plan
 • One Daily Show, the same puzzle for every player, with a result you can share
 • Fireworks shaped like the symbol on each shell, so you never rely on color alone
 • A softer flashes setting for sensitive eyes
 
 FAIR BY DESIGN
-• Every one of the 120 tour boards can be solved without boosters.
+• Every one of the 200 tour boards can be solved without boosters.
 • No lives and no waiting. Play as long as you like.
 • No forced ads in your first ten levels. Videos for rewards are always your choice.
 • Lose a level and your streak drops one step, not back to zero.
@@ -76,15 +76,15 @@ NASIL OYNANIR
 • Dörtlü zincirde Büyük Final başlar, puan ikiye katlanır.
 
 OYUNDA NELER VAR
-• 120 hazır bölüm, sonrasında sonsuz yeni bölüm
-• Dünya turu: New York, Londra, Paris, İstanbul ve daha fazlası
+• 200 hazır bölüm, sonrasında sonsuz yeni bölüm
+• 20 şehirlik dünya turu ve her şehirde başka bir dünya: çizgi roman New York, pastane Paris, çinili İstanbul, örgü Reykjavik ve daha fazlası
 • Planını değiştiren gizli fişekler ve ıslak tüpler
 • Her gün herkese aynı bulmaca ve paylaşılabilir sonuç
 • Her rengin kendi simgesi var
 • Hassas gözler için yumuşak ışık ayarı
 
 ADİL OYUN
-• 120 tur bölümünün hepsi güçlendiricisiz çözülebilir.
+• 200 tur bölümünün hepsi güçlendiricisiz çözülebilir.
 • Can yok, bekleme yok.
 • İlk on bölümde zorunlu reklam yok.
 • Kaybedince serin sıfırlanmaz, bir basamak düşer.

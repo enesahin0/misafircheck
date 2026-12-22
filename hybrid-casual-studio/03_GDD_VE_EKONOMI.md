@@ -46,7 +46,7 @@ Zor bölümlerin hamle hakkı bilerek dardır: zincir kurmadan bitirmek zorlaş�
 
 ## Uzun vadeli katman
 
-- **Dünya turu:** Her 10 bölüm bir şehir (12 şehir). Bölüm geçtikçe pencereler yanar, 10. bölümde simge yapı aydınlanır ve hediye gelir.
+- **Dünya turu:** Her 10 bölüm bir şehir (20 şehir). Her şehrin kendi tahtası, fişekleri, gökyüzü ve menü renkleri vardır (`src/looks`). Bölüm geçtikçe pencereler yanar, 10. bölümde simge yapı aydınlanır ve hediye gelir.
 - **Galibiyet serisi:** 2, 4 ve 5. galibiyette sonraki bölüme +1, +2, +3 hamle. Kayıp seriyi bir basamak düşürür.
 - **Günün gösterisi:** Herkese aynı tek bölüm. Sonuç, çözümü ele vermeyen emoji satırı olarak paylaşılır.
 - **Günlük hediye:** 7 günlük tur. Gün kaçırmak ilerlemeyi silmez.
@@ -97,7 +97,7 @@ Zor bölümlerin hamle hakkı bilerek dardır: zincir kurmadan bitirmek zorlaş�
 3. Bot aynı dizilimi çok kez oynar. Hamle hakkı, hedef orana denk gelecek şekilde seçilir.
 4. Tıkanma oranı yüksek dizilimler elenir, çünkü tıkanmak haksız hissettirir.
 
-İlk 120 bölüm hazır JSON'dur (`src/data/levels.json`). 121'den sonrası telefonda aynı yöntemle sonsuza kadar üretilir. `npm run levels` hepsini yeniden kurar.
+İlk 200 bölüm hazır JSON'dur (`src/data/levels.json`). 201'den sonrası telefonda aynı yöntemle sonsuza kadar üretilir. `npm run levels` hepsini yeniden kurar.
 
 ## Oyun hissi (juice) listesi
 
@@ -153,4 +153,4 @@ Fiyatların gerekçesi ve kaynakları [ekonomi raporunda](research/psikoloji_eko
 
 Günde 15 bölüm oynayan biri kabaca 120 elmas kazanır (hesabım, bölüm başına 2 yıldız varsayımıyla). Bu, günde bir devam hakkına yeter. Rakamlar başlangıç tahminidir: ödemeyenlerin 14. gündeki medyan bakiyesi 50'nin altındaysa kazancı artır, 600'ün üstündeyse harcama ekle.
 
-Her bölüm elmassız ve güçlendiricisiz bitirilebilir. Testler bunu 120 bölümün tamamı için doğruluyor.
+Her bölüm elmassız ve güçlendiricisiz bitirilebilir. Testler bunu 200 bölümün tamamı için doğruluyor.
