@@ -158,7 +158,7 @@ export class UI {
     m.textContent = String(Math.max(0, n));
     m.classList.toggle('low', n <= 3);
     if (gained) {
-      m.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)', color: '#7dffb0' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+      m.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)', color: 'var(--gain)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' });
       const f = document.createElement('i'); f.className = 'gain'; f.textContent = `+${gained}`; m.parentElement!.append(f); setTimeout(() => f.remove(), 900);
     }
   }

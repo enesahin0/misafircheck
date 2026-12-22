@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortacular: beş görünüm</title>
+<meta name="claude:search" content="Side-by-side comparison of five playable art directions for the firework color sort puzzle game Sortacular: quiet night quay, clay village, layered paper, velvet jewel box and wooden fireworks stall. Tall game pictures in a row; tapping one opens the real game in that look, with buttons to switch looks on the same board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--ink:light-dark(#17181c,#f3f2ee);--soft:light-dark(#5b5e68,#a9acb6);--line:light-dark(#d9dbe1,#33363f);--hot:#e8432e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1500px;margin:auto;padding:28px 20px 48px}
+h1{margin:0 0 8px;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:700;text-wrap:balance}
+.lead{margin:0 0 24px;max-width:62ch;color:var(--soft)}
+#row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.look{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.look img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:22px;background:var(--line);transition:transform .18s}
+.look:hover img{transform:translateY(-4px)}
+.look b{margin-top:12px;font-size:21px;font-weight:600;line-height:1.2}
+.look p{margin:4px 0 12px;font-size:15.5px;line-height:1.4;color:var(--soft);flex:1}
+.look i{align-self:flex-start;font-style:normal;font-weight:600;font-size:16px;min-height:44px;padding:9px 20px;border-radius:22px;background:var(--hot);color:#fff}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+footer{display:flex;align-items:center;gap:18px;margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}
+footer p{margin:0;max-width:60ch;color:var(--soft);font-size:15.5px}
+footer button,#bar button{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:#101114;color:#f3f2ee;z-index:5}
+#play[hidden]{display:none}
+#bar{display:flex;align-items:center;gap:8px;padding:6px 8px}
+#bar button{border-color:#444853;padding:0 14px}
+#name{flex:1;text-align:center;font-weight:600;font-size:17px;line-height:1.15}
+#name small{display:block;font-weight:400;font-size:13px;color:#a9acb6}
+iframe{flex:1;width:100%;border:0;background:#101114}
+@media(max-width:900px){main{padding:22px 0 40px}h1,.lead,footer{margin-inline:16px}#row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 16px 10px;scroll-padding-inline:16px}.look{flex:none;width:min(70vw,290px);scroll-snap-align:start}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.look img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Hangisi Sortacular olsun?</h1>
+<p class="lead">Beşinde de tahtanın arkası sakin, kaplar saydam değil. Sadece seçtiğin tüp ve patlayan fişek parlıyor. Birine dokun, oyunu o görünümle oyna. İçerideyken oklarla diğerlerine geçebilirsin, bölüm kaldığı yerden devam eder.</p>
+<div id="row"></div>
+<footer><button data-go="glass">Eski hali</button><p>Şikâyet ettiğin sürüm de burada. Farkı aynı bölümde görmek için aç, sonra oklarla yenilere geç.</p></footer>
+</main>
+<div id="play" hidden>
+<div id="bar"><button id="back">Hepsi</button><button id="prev" aria-label="Önceki görünüm">←</button><div id="name" aria-live="polite"></div><button id="next" aria-label="Sonraki görünüm">→</button></div>
+</div>
+<script>
+{
+const L=[
+ ['quay','Sakin Rıhtım','Bugünkü şehir ve gece aynen duruyor. Deniz gitti, tahta koyu mat bir duvarda.'],
+ ['clay','Kil Kasabası','Balık Hikâyesi’nin kil dünyası. Akşamüstü renkleri, parmak izli yumuşak parçalar.'],
+ ['paper','Kâğıt Gece','Kat kat kesilmiş kâğıttan bir şehir. Beşi içinde tahtası açık renk olan tek görünüm.'],
+ ['velvet','Kadife Kutu','Fişekler çikolata kutusundaki bonbonlar gibi. Kadife zemin, altın kenar.'],
+ ['kiosk','Fişekçi Dükkânı','Çizgili tentesi ve ahşap raflarıyla sıcak bir şenlik tezgâhı.']];
+const ALL=[...L,['glass','Eski hali','Cam tüpler ve deniz yansıması']];
+const $=i=>document.getElementById(i),play=$('play');let at=0,frame=null;
+$('row').innerHTML=L.map(([id,n,d])=>`<button class="look" data-go="${id}"><img src="poster-${id}.jpg" alt="${n} görünümünde oyun ekranı"><b>${n}</b><p>${d}</p><i>Oyna</i></button>`).join('');
+const seed=()=>{try{if(!localStorage.getItem('sortacular-save-v1'))localStorage.setItem('sortacular-save-v1',JSON.stringify({level:28,gems:900,undo:9,tube:5,remix:5,seen:['t3','chain','mystery','wet']}));localStorage.setItem('sortacular-look',ALL[at][0])}catch{}};
+const show=()=>{const [id,n]=ALL[at];$('name').innerHTML=`${n}<small>${at<5?at+1+' / 5':'karşılaştırma için'}</small>`;
+ if(!frame){seed();frame=document.createElement('iframe');frame.src='oyun.html';frame.title='Sortacular';play.append(frame);let n=0;const w=setInterval(()=>{const a=frame.contentWindow&&frame.contentWindow.__app;if(a){clearInterval(w);a.stage.setLook(ALL[at][0]);if(a.mode!=='play')a.play()}else if(++n>300)clearInterval(w)},100)}
+ else{const a=frame.contentWindow.__app;if(a)a.stage.setLook(id)}};
+const open=id=>{at=ALL.findIndex(l=>l[0]===id);play.hidden=false;show()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
+$('back').onclick=()=>{play.hidden=true;document.querySelector(`[data-go=${ALL[at][0]}]`).focus()};
+const step=d=>{at=(at+d+ALL.length)%ALL.length;show()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+}
+</script>
+</body>
+</html>

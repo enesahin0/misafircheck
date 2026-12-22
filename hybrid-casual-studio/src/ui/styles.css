@@ -1,4 +1,4 @@
-:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--ink:#fff;--card:#171246;--card2:#3a2a7c;--glass:linear-gradient(rgba(58,44,120,.88),rgba(18,14,58,.92));--rim:inset 0 0 0 1.5px rgba(255,205,125,.42),inset 0 2px 0 rgba(255,255,255,.16),0 5px 14px rgba(5,2,30,.45);--gold:#ffc94d;--cta1:#ffb52e;--cta2:#ff7a1a;--font:'Fredoka',system-ui,sans-serif}
+:root{--gain:#7dffb0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--ink:#fff;--card:#171246;--card2:#3a2a7c;--glass:linear-gradient(rgba(58,44,120,.88),rgba(18,14,58,.92));--rim:inset 0 0 0 1.5px rgba(255,205,125,.42),inset 0 2px 0 rgba(255,255,255,.16),0 5px 14px rgba(5,2,30,.45);--gold:#ffc94d;--cta1:#ffb52e;--cta2:#ff7a1a;--font:'Fredoka',system-ui,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
 body{font-family:var(--font);font-weight:600;color:var(--ink);overscroll-behavior:none;touch-action:none}
 #game,#game canvas{position:fixed;inset:0;display:block}
@@ -49,7 +49,7 @@ em{font-style:normal}.offer em,.row em,.gemcard em{padding:7px 11px;border-radiu
 .mid small{font-size:13px;opacity:.85}
 .moves{font-size:38px;font-weight:700;display:inline-block}
 .moves.low{color:#ff8d8d}
-.gain{position:absolute;right:4px;top:22px;color:#7dffb0;font-style:normal;font-size:22px;animation:rise .9s ease-out forwards}
+.gain{position:absolute;right:4px;top:22px;color:var(--gain);font-style:normal;font-size:22px;animation:rise .9s ease-out forwards}
 @keyframes rise{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-26px)}}
 .tag{width:max-content;margin:6px auto 0;padding:4px 14px;border-radius:12px;background:#ff4d5e;font-size:14px}
 .finale .tag{background:linear-gradient(90deg,#ff7a1a,#ff4d9d)}.normal .tag,.easy .tag{background:#6a4fe0}
