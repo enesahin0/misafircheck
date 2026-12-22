@@ -18,7 +18,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 9 Sortacular'ın üç boyutlu yenilenmesi (kurucu istedi) | Bitti: sahne, arayüz, simge, mağaza görselleri, APK | `src/gfx/`, `src/game/`, `store/` |
 | 10 Yirmi şehir, yirmi görünüm | Bırakıldı: kurucu "çok yapay zeka duruyor" dedi. Kod silindi, git geçmişinde duruyor | – |
 | 11 Tek çizim tarzı (Blender) | **Oyunda çalışıyor**: İstanbul terası, 5 kedi, tek arayüz takımı, Popati logosu | `tools/art/`, `src/assets/kit/`, `src/game/kit.ts` |
-| 12 Son Hamur (ayrı oyun) | İlk oynanır sürüm: 40 bölüm, elle yoğurma, fırın, vitrin | `hamur/`, `08_` |
+| 12 Son Hamur (ayrı oyun) | Oynanır: 56 bölüm, elle yoğurma, kakaolu/ebruli hamur, istekli 8 müşteri, fırın, vitrin. Sırada: fırını yenileme amacı. İsim seçimi kurucuda | `hamur/`, `08_` |
 
 > **Son Hamur ayrı bir oyundur.** Kedi ve Popati parçası içermez. Kuralı, durumu ve sıradaki işleri `08_SON_HAMUR.md` dosyasında. Aşağıdaki bölümler Popati içindir.
 

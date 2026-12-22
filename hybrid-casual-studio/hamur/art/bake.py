@@ -43,7 +43,7 @@ def wall(m,g,z,h,t,parent=None):
         c=bpy.data.curves.new('w','CURVE'); c.dimensions='3D'; c.fill_mode='FULL'; c.extrude=h/2; c.bevel_depth=t; c.bevel_resolution=5; R=ring(p.exterior.coords,.03); s=c.splines.new('POLY'); s.points.add(len(R)-1); s.use_cyclic_u=True; s.use_smooth=True
         for q,(x,y) in zip(s.points,R): q.co=(x,y,0,1)
         o=obj(c,None,(0,0,z),parent=parent,smooth=False); c.materials.append(m)
-def nmat(a,b,scale=3.2,lo=.42,hi=.62,rough=.8,bump=.25,sss=.0,coat=0,bs=16,spots=None,edge=None):
+def nmat(a,b,scale=3.2,lo=.42,hi=.62,rough=.8,bump=.25,sss=.0,coat=0,bs=16,spots=None,edge=None,swirl=None):
     """two colours mixed by soft noise, with a fine grain"""
     m=mat(a,rough,coat=coat,sss=sss); n=m.node_tree.nodes; l=m.node_tree.links; B=next(x for x in n if x.type=='BSDF_PRINCIPLED'); tc=n.new('ShaderNodeTexCoord'); 
     def noise(s,d=4): t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=s; t.inputs['Detail'].default_value=d; l.new(tc.outputs['Object'],t.inputs['Vector']); return t.outputs[0]
@@ -55,10 +55,13 @@ def nmat(a,b,scale=3.2,lo=.42,hi=.62,rough=.8,bump=.25,sss=.0,coat=0,bs=16,spots
         return k.outputs[2]
     c=mixc(noise(scale),a,b,lo,hi)
     if spots: c=mixc(noise(spots[1],2),c,spots[0],spots[2],spots[2]+.08)
+    if swirl:
+        w=n.new('ShaderNodeTexWave'); w.inputs['Scale'].default_value=.62; w.inputs['Distortion'].default_value=9; w.inputs['Detail'].default_value=2.2; w.inputs['Detail Scale'].default_value=1.1; mp=n.new('ShaderNodeMapping'); mp.inputs['Rotation'].default_value=(0,0,.7); mp.inputs['Location'].default_value=(1.7,.4,0); l.new(tc.outputs['Object'],mp.inputs['Vector']); l.new(mp.outputs['Vector'],w.inputs['Vector']); c=mixc(w.outputs['Fac'],c,swirl,.50,.62)
     if edge: g=n.new('ShaderNodeNewGeometry'); sp=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'],sp.inputs[0]); c=mixc(sp.outputs[2],edge,c,.15,.98)
     l.new(c,B.inputs['Base Color']); bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=bump; bp.inputs['Distance'].default_value=.05; l.new(noise(bs,5),bp.inputs['Height']); l.new(bp.outputs['Normal'],B.inputs['Normal']); return m
-rawm=lambda: nmat('#f3cf95','#fae3b8',3,.35,.65,.75,.18,.15,edge='#e2ac66')
-bakedm=lambda: nmat('#d98a3a','#eaa755',3,.35,.65,.62,.35,.1,edge='#a9581c',spots=('#b5641f',9,.66))
+TONE=''   # '' plain dough, 'c' cocoa, 'm' marbled
+rawm=lambda: nmat('#74452a','#855234',3,.35,.65,.75,.18,.10,edge='#55301a') if TONE=='c' else nmat('#f3cf95','#fae3b8',3,.35,.65,.75,.18,.15,edge='#c99058' if TONE else '#e2ac66',swirl='#7a4629' if TONE else None)
+bakedm=lambda: nmat('#6a3a1e','#7d4828',3,.35,.65,.62,.35,.06,edge='#47230f',spots=('#4f2912',9,.66)) if TONE=='c' else nmat('#d98a3a','#eaa755',3,.35,.65,.62,.35,.1,edge='#8f4a1a' if TONE else '#a9581c',spots=('#b5641f',9,.66),swirl='#6a3517' if TONE else None)
 ginger=lambda: nmat('#a9581f','#bd6b2b',3,.35,.65,.6,.35,.1,edge='#7a3a12')
 ice=lambda c: mat(c,.16,coat=1,sss=.18)
 SPR=['#ff5d8f','#ffd23f','#3fc3f0','#6fdc7c','#ffffff']
@@ -109,6 +112,16 @@ def baked(k,plain=False,parent=None,choc=False):
     if k=='crown':
         pipe(W,[at(.50,1.55),at(1.5,1.62),at(2.50,1.55)],z,.030)
         for x,y,c in ((.40,.62,'#ffd23f'),(2.60,.62,'#ffd23f'),(1.5,.92,'#ffd23f'),(1.5,1.32,'#ee3f5f'),(.92,1.36,'#3fc3f0'),(2.08,1.36,'#3fc3f0')): sphere(mat(c,.12,coat=1),(*at(x,y),z+.01),(.085,.085,.06))
+def drizzle(k):
+    """a marbled cookie keeps its swirls: only thin lines of icing and a few sprinkles"""
+    from shapely.geometry import LineString
+    baked(k,True); g=centre(k,outline(k)); I=g.buffer(-.13); x0,y0,x1,y1=g.bounds; n=max(3,int((x1-x0+y1-y0)/.62)); P=[]
+    for i in range(n+1): t=i/n; c=(x0+(x1-x0)*t,y0+(y1-y0)*t); s=1 if i%2 else -1; P.append((c[0]+s*1.5*(y1-y0)/2,c[1]-s*1.5*(x1-x0)/2))
+    for col,off in (('#fffaf2',0),):
+        m=mat(col,.25,coat=1,sss=.1); q=affinity.translate(LineString(P),off,off).intersection(I)
+        for l in ([q] if q.geom_type=='LineString' else [z for z in getattr(q,'geoms',[]) if z.geom_type=='LineString']):
+            if l.length>.12: tube(m,[(*l.interpolate(u,normalized=True).coords[0],.375) for u in np.linspace(0,1,max(2,int(l.length/.12)))],.034)
+    sprinkles(g.buffer(-.08),.40,int(g.area*3.4),3,.24)
 def chips():
     m=mat('#4a2212',.28,coat=.5)
     for i in range(3): a=i*2.1; lathe(m,[(0,-.04),(.09,-.03),(.12,0),(.115,.03),(.06,.09),(.03,.15),(0,.17)],(math.cos(a)*.23,-math.sin(a)*.23,.0),(math.sin(i)*.25,math.cos(i*3)*.25,0))
@@ -123,7 +136,8 @@ def sprite(f,name,W=4.2,Hh=4.2,spp=30,shadow=True):
     cam(W,Hh); render(name)
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        t,k=a.split('_')
+        t,k=a.split('_'); TONE=''
+        if t[0] in 'cm' and t[1:] in ('raw','plain','done'): TONE,t=t[0],t[1:]
         if a=='chip_x': SHAPES['x']=0; W,Hh=.9,.9
         else: W,Hh=4.2,4.2
-        sprite(dict(cut=lambda:cutter(k),raw=lambda:raw(k),done=lambda:baked(k),plain=lambda:baked(k,True),choc=lambda:baked(k,choc=True),chip=lambda:chips())[t],a+'.png',W,Hh)
+        sprite(dict(cut=lambda:cutter(k),raw=lambda:raw(k),done=lambda:drizzle(k) if TONE=='m' else baked(k),plain=lambda:baked(k,True),choc=lambda:baked(k,choc=True),chip=lambda:chips())[t],a+'.png',W,Hh)

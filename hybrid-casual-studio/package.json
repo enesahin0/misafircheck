@@ -12,7 +12,7 @@
     "hamur": "vite --host --config hamur/vite.config.ts",
     "hamur:build": "tsc -p hamur/tsconfig.json && vite build --config hamur/vite.config.ts",
     "hamur:single": "vite build --config hamur/vite.config.ts --mode single",
-    "hamur:levels": "tsx hamur/tools/levels.ts",
+    "hamur:levels": "tsx hamur/tools/levels.ts && tsx hamur/tools/cocoa.ts",
     "test": "vitest run",
     "levels": "tsx tools/build-levels.ts",
     "icons": "tsx tools/make-icons.ts",

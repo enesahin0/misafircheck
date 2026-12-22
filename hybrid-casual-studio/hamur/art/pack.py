@@ -12,8 +12,8 @@ for f in sorted(glob.glob('*.png')):
     im=Image.open(f)
     if n in ('counter','shop'): im=im.convert('RGB').resize((900,round(900*im.height/im.width)),L); put(im,n,84); continue
     if n=='cavity': put(im.convert('RGB').resize((600,608),L),n,82); continue
-    im=im.convert('RGBA'); W={'cut':560,'raw':560,'plain':560,'done':560,'choc':560,'tray':1100,'pin':900,'oven':1000,'knob':240,'br':360,'title':1000,'bowl':300,'slip':760,'plank':600,'red':600,'disc':200,'ic':150,'chip':130}.get(n.split('_')[0].rstrip('0123456789'),600)
-    if n not in ('oven',): im=fade(im,.04)
+    im=im.convert('RGBA'); W={'cut':560,'raw':560,'plain':560,'done':560,'choc':560,'craw':480,'mraw':480,'cplain':480,'mplain':480,'cdone':480,'mdone':480,'who':360,'glad':360,'tray':1100,'pin':900,'oven':1000,'knob':240,'br':360,'title':1000,'bowl':300,'slip':760,'plank':600,'red':600,'disc':200,'ic':150,'chip':130}.get(n.split('_')[0].rstrip('0123456789'),600)
+    if n!='oven' and n[:4] not in ('who_','glad'): im=fade(im,.04)
     if n.startswith('title'): b=im.getchannel('A').point(lambda v:255 if v>40 else 0).getbbox(); im=im.crop((max(0,b[0]-10),max(0,b[1]-10),min(im.width,b[2]+10),min(im.height,b[3]+14)))
     if im.width>W: im=im.resize((W,round(W*im.height/im.width)),L)
     put(im,n)
