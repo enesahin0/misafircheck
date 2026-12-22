@@ -137,14 +137,19 @@ export function createGame(parent: HTMLElement): Promise<Stage> {
       render: { antialias: true, powerPreference: 'high-performance' },
       input: { activePointers: 1 },
     });
+    // Phaser skips the CSS size when zoom is 1 (100 % desktop screens), which stretched the board after a
+    // window resize. So the canvas CSS size is always set here.
+    const fit = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      if (w < 2 || h < 2) return; // hidden window: keep the last good size
+      const d = Math.min(window.devicePixelRatio || 1, 2.5);
+      game.scale.setZoom(1 / d);
+      game.scale.resize(Math.ceil(w * d), Math.ceil(h * d));
+      game.canvas.style.width = `${w}px`; game.canvas.style.height = `${h}px`;
+      game.scale.refresh(); // re-reads the canvas position so taps land on the right tube
+      game.canvas.style.width = `${w}px`; game.canvas.style.height = `${h}px`;
+    };
     let timer = 0;
-    window.addEventListener('resize', () => {
-      clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const d = Math.min(window.devicePixelRatio || 1, 2.5);
-        game.scale.setZoom(1 / d);
-        game.scale.resize(Math.ceil(window.innerWidth * d), Math.ceil(window.innerHeight * d));
-      }, 60);
-    });
+    window.addEventListener('resize', () => { clearTimeout(timer); timer = window.setTimeout(fit, 60); });
   });
 }

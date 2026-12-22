@@ -14,7 +14,14 @@ import { UI } from './ui/ui';
 window.addEventListener('error', (e) => track('error', { where: 'window', msg: e.message }));
 window.addEventListener('unhandledrejection', (e) => track('error', { where: 'promise', msg: String(e.reason) }));
 
+/** A hidden or collapsed window has no size, and WebGL textures cannot be 0 px. Wait until it is shown. */
+const visible = () => new Promise<void>((ready) => {
+  const look = () => { if (window.innerWidth > 1 && window.innerHeight > 1) { window.removeEventListener('resize', look); ready(); } };
+  window.addEventListener('resize', look); look();
+});
+
 async function boot(): Promise<void> {
+  await visible();
   await Promise.race([document.fonts.load('700 40px Fredoka'), new Promise((r) => setTimeout(r, 1200))]).catch(() => {});
   const stage = await createGame(document.getElementById('game')!);
   const ui = new UI();
@@ -27,4 +34,4 @@ async function boot(): Promise<void> {
   void initIap().then(() => ui.wallet());
   void initAds();
 }
-boot().catch((e) => { document.getElementById('boot')!.textContent = `Could not start: ${e?.message ?? e}`; });
+boot().catch((e) => { const b = document.getElementById('boot'); if (b) b.textContent = `Could not start: ${e?.message ?? e}`; });
