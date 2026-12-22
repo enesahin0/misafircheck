@@ -36,6 +36,8 @@ export const SOUND = {
   tick: () => { const o = make(0.05), r = rnd(5); mix(o, svf(noise(o.length, r), 1, () => 3100, 5), (t) => 2 * Math.exp(-t * 230)); tone(o, 0, 0.02, 2300, 1900, 0.5); return finish(o, 0.22); },
   tock: () => { const o = make(0.05), r = rnd(6); mix(o, svf(noise(o.length, r), 1, () => 2200, 5), (t) => 2 * Math.exp(-t * 200)); tone(o, 0, 0.02, 1600, 1300, 0.5); return finish(o, 0.2); },
   /** the bell of the oven timer */
+  /** the two bells of the kitchen timer: a fast hammer, then they ring out */
+  ring: () => { const o = make(2.1); for (let i = 0; i < 9; i++) { const last = i === 8, t0 = i * 0.062, f = i % 2 ? 2093 : 1976; [[1, last ? 1.5 : 0.22, 0.34], [2.01, last ? 1.0 : 0.16, 0.16], [2.76, last ? 0.7 : 0.1, 0.12], [4.2, last ? 0.35 : 0.06, 0.06]].forEach(([k, d, g]) => tone(o, t0, d!, f * k!, f * k!, g!, 0.0008, 3.2)); } return finish(o, 0.62); },
   ding: () => { const o = make(1.9); [[1568, 1.8, 0.5], [3136.8, 1.3, 0.2], [4327, 0.9, 0.16], [6680, 0.5, 0.08], [1576, 1.7, 0.3]].forEach(([f, d, g]) => tone(o, 0, d!, f!, f!, g!, 0.0008, 3.2)); return finish(o, 0.6); },
   door: (s: number) => { const r = rnd(s), o = make(0.6); mix(o, svf(noise(o.length, r), 0, (t) => 900 * Math.exp(-t * 14) + 120, 1), (t) => 1.3 * Math.exp(-t * 18)); tone(o, 0, 0.32, 92, 48, 1.1); [[318, 0.3, 0.32], [505, 0.24, 0.2], [893, 0.15, 0.13]].forEach(([f, d, g]) => tone(o, 0.012, d!, f!, f! * 0.99, g!)); return finish(o, 0.85); },
   /** the oven breathes; loops */
