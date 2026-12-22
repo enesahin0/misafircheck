@@ -42,17 +42,18 @@ def goggles(H):
         sphere(mat('#1fa0c9',.05,coat=1,metal=.3),(0,-.10,0),(.195,.07,.195),(0,0,0),g); sphere(mat('#ffffff',.3,emit=1.5),(-.07,-.165,.08),(.045,.008,.028),(0,.7,0),g)
     cyl(brass,(0,-.89,.10),.032,.16,.012,(0,math.radians(90),0),G)
 def eyes(H,cols,S):
-    W=mat('#ffffff',.08,coat=1,vcol=True); K=A('#0a0709'); WH=A('#fffaf2'); rim=mat('#2a1512',.45,coat=.3)
+    W=mat('#ffffff',.08,coat=1,vcol=True); K=A('#0a0709'); WH=A('#fffaf2'); rim=mat('#2a1512',.6)
     for s,ic in zip((-1,1),cols):
-        I=A(ic); Lt=np.clip(I*1.9+.10,0,1); Dk=I*.22; q=empty((s*.405,-.70,-.045),(math.radians(2),math.radians(-s*5),s*.30),1,H); sphere(rim,(0,.03,.004),(.277,.2,.306),(0,0,0),q,64); e=sphere(W,(0,0,0),(.262,.205,.292),(0,0,0),q,220)
+        I=A(ic); Lt=np.clip(I*1.25+.03,0,1); Dk=I*.10; I=I*.55; q=empty((s*.385,-.700,-.075),(math.radians(2),math.radians(-s*4),s*.30),.84,H); sphere(rim,(0,.03,.004),(.277,.2,.306),(0,0,0),q,64); e=sphere(W,(0,0,0),(.262,.205,.292),(0,0,0),q,220)
         def ce(p):
             x,y,z=p.T; x=x+s*.035; d=np.hypot(x,(z+.01)*1.03); a=np.arctan2(z,x); c=np.tile(WH*.95,(len(p),1)); fib=.5+.5*np.sin(a*46+np.sin(a*17)*2); g=mix(mix(np.tile(Dk*1.6+I*.35,(len(p),1)),np.tile(I,(len(p),1)),sm(.45,-.05,z)),np.tile(Lt,(len(p),1)),sm(.0,-.72,z)*.85); g=g*(1-.16*fib*sm(.5,.8,d))[:,None]
-            g=mix(g,np.tile(Dk*.5,(len(p),1)),sm(.80,.92,d)); c=mix(c,g,sm(.955,.935,d)); return mix(c,np.tile(K,(len(p),1)),sm(.665,.62,np.hypot(x*1.04,z)))
+            g=mix(g,np.tile(Dk*.5,(len(p),1)),sm(.74,1.0,d)); c=mix(c,g,sm(1.2,1.1,d)); return mix(c,np.tile(K,(len(p),1)),sm(.90,.56,np.hypot(x*1.02,z-.10)))
         paint(e,ce)
-        lid=sphere(mat('#ffffff',.8,vcol=True),(0,.004,.004),(.282,.216,.312),(math.radians(-4),0,0),q,96); bm=bmesh.new(); bm.from_mesh(lid.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,S.get('lidz',.90)),plane_no=(s*.05,-.16,1),clear_inner=True); bm.to_mesh(lid.data); bm.free(); lid.data.update()
-        paint(lid,lambda p:S['head'](np.array([[s*.405,-.70,.30]]*len(p)))); fur(lid,5200,lambda p,n:np.full(len(p),.045),lambda p,n:np.c_[p[:,0]*.5,0*p[:,0]-.15,np.ones(len(p))],.35,71+s,clump=.2,grav=0)
+        for z0,no,sd in ((S.get('lidz',.955),(-s*.04,-.05,1),71),(-.80,(-s*.12,.10,-1),81)):
+            lid=sphere(mat('#ffffff',.8,vcol=True),(0,.002,.002),(.284,.220,.314),(math.radians(-4),0,0),q,96); bm=bmesh.new(); bm.from_mesh(lid.data); bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],plane_co=(0,0,z0),plane_no=no,clear_inner=True); bm.to_mesh(lid.data); bm.free(); lid.data.update(); up=1 if z0>0 else -1
+            paint(lid,lambda p:S['head'](np.array([[s*.385,-.70,.24 if up>0 else -.34]]*len(p)))); fur(lid,4200,lambda p,n:np.full(len(p),.05),lambda p,n:np.c_[p[:,0]*.6,0*p[:,0]-.1,up*np.ones(len(p))],.32,sd+s,clump=.2,grav=0)
         hl=mat('#ffffff',.3,emit=2.6)
-        w=-.03; sphere(hl,(w-.075,-.178,.115),(.068,.02,.078),(math.radians(-28),0,0),q); sphere(hl,(w+.10,-.186,-.085),(.032,.012,.036),(0,0,0),q); sphere(hl,(w+.055,-.197,.03),(.014,.008,.015),(0,0,0),q)
+        w=-.03; sphere(hl,(w-.055,-.180,.105),(.080,.02,.088),(math.radians(-28),0,0),q); sphere(hl,(w+.095,-.184,-.10),(.034,.012,.036),(0,0,0),q)
 def cat(k,parent=None,loc=(0,0,0),rot=(0,0,0),scale=1,tilt=5):
     global HM; HM=hairmat(); S=CATS[k]; R=empty(loc,rot,scale,parent); H=empty((0,-.10,1.88),(math.radians(-3),math.radians(tilt),math.radians(3)),1,R); sk=mat('#ffffff',.8,vcol=True); ln=S['len']; PK=A(S.get('pink','#f39a97')); neckL=S.get('neck',1)
     # body
@@ -84,19 +85,19 @@ def cat(k,parent=None,loc=(0,0,0),rot=(0,0,0),scale=1,tilt=5):
     fur(T,42000,lambda p,n:ln*(.10+S.get('plume',.10)*np.sin(np.clip(tr.query(p)[1]/43*1.1,0,1)*math.pi*.8)),lambda p,n:TT[tr.query(p)[1]],.62,21,clump=S['clump'],grav=.05)
     # head
     fold=S.get('fold',False)
-    if fold: ear=lambda s:[((s*(.52+.09*t),-.02-.44*t,.70+.13*math.sin(t*2.9)-.10*t),(.27*(1-t)+.05,.10,.075*(1-t)+.045),(0,s*.40,0)) for t in np.linspace(0,1,9)]
+    if fold: ear=lambda s:[((s*(.54+.12*t),-.02-.42*t,.80+.12*math.sin(t*2.9)-.10*t),(.27*(1-t)+.05,.10,.075*(1-t)+.05),(0,s*.45,0)) for t in np.linspace(0,1,9)]
     else: ear=lambda s:[((s*(.53+.13*t),.02,.54+.55*t),(.31*(1-t)**.85+.075,.13*(1-t)+.05,.12),(0,s*.25,0)) for t in np.linspace(0,1,12)]
     ei=lambda x,z:np.sqrt(((np.abs(x)-.615)/.155)**2+((z-.83)/.23)**2)
     def hc(p):
         c=S['head'](p); x,y,z=p.T
         if not fold: c=mix(c,np.tile(PK,(len(p),1)),sm(1.1,.8,ei(x,z))*sm(.02,-.05,y))
         return c
-    hd=blob([((0,0,.05),(.93,.84,.93)),((-.44,-.16,-.22),(.48,.52,.42)),((.44,-.16,-.22),(.48,.52,.42)),((-.115,-.80,-.345),(.17,.15,.135)),((.115,-.80,-.345),(.17,.15,.135)),((0,-.68,-.53),(.21,.18,.12)),((0,-.76,-.20),(.13,.16,.14))]+ear(-1)+ear(1),sk,.028,10,hc,H)
+    hd=blob([((0,0,.04),(.91,.84,.92)),((0,.05,.30),(.70,.66,.70)),((-.44,-.16,-.22),(.48,.52,.42)),((.44,-.16,-.22),(.48,.52,.42)),((-.115,-.80,-.345),(.17,.15,.135)),((.115,-.80,-.345),(.17,.15,.135)),((0,-.68,-.53),(.21,.18,.12)),((0,-.76,-.20),(.13,.16,.14))]+ear(-1)+ear(1),sk,.028,10,hc,H)
     if not fold:
         n=len(hd.data.vertices); v=np.empty(n*3); hd.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); v[:,1]+=.075*sm(1.15,.5,ei(v[:,0],v[:,2]))*sm(.02,-.05,v[:,1]); hd.data.vertices.foreach_set('co',v.ravel()); hd.data.update()
     def hl(p,n):
         x,y,z=p.T; ax=np.abs(x); f=sm(-.05,-.45,y); mz=np.sqrt((x/.40)**2+((z+.33)/.28)**2); L=.105+.0*x; L=L+(.13+S.get('ruff',0))*sm(.60,.95,ax)*sm(.15,-.2,z)*sm(-.75,-.35,y)+.03*sm(.2,.6,z)
-        ey=np.sqrt(((ax-.405)/.29)**2+((z+.04)/.325)**2); L=L*(1-f*.80*sm(1.55,.95,ey)); L=np.where((ey<.96)&(y<-.3),0,L); L=L*(1-f*.72*sm(1.25,.75,mz)); L=np.where((np.hypot(x/.10,(z+.215)/.07)<1)&(y<-.7),0,L)
+        ey=np.sqrt(((ax-.385)/.243)**2+((z+.07)/.262)**2); L=L*(1-f*.80*sm(1.55,.95,ey)); L=np.where((ey<.96)&(y<-.3),0,L); L=L*(1-f*.72*sm(1.25,.75,mz)); L=np.where((np.hypot(x/.10,(z+.215)/.07)<1)&(y<-.7),0,L)
         e=ei(x,z); er=sm(.50,.62,z)*sm(.30,.40,ax); L=L*(1-.42*er)
         if not fold: L=np.where((e<1)&(y<.12)&(n[:,1]<0),.03,L)
         L=ln*L
@@ -149,7 +150,7 @@ CATS=[dict(tabby('#f08a2c','#b9500f','#fff1dc'),eyes=('#3aa655','#3aa655'),len=1
  dict(van('#fffdf8','#e8944a'),eyes=('#2f8fe0','#e39a1e'),len=1.45,clump=.6,ruff=.05,plume=.16,hold='rocket',dress=lambda R,H:nazar(R)),
  dict(plain('#8d9ab2','#c3cbd8'),eyes=('#e58a12','#e58a12'),len=.78,clump=.3,fold=True,hold='rocket',pads='#8d7f93',nose='#6d6478',mouth='smile',dress=lambda R,H:scarf(red('#f2b21c'),R)),
  dict(point('#f6e6cf','#7a4e38'),eyes=('#3f97ea','#3f97ea'),len=1.35,clump=.55,ruff=.05,plume=.17,hold='spark',nose='#b8696a',tuft='#fff3e2',dress=lambda R,H:bow(red('#8a4fd8'),R,(0,-.70,1.13),1.0)),
- dict(tux('#33313f','#fffaf2'),eyes=('#d9b51c','#d9b51c'),len=.95,clump=.45,hold='rocket',tuft='#c9c3d6',pink='#d98a92',dress=lambda R,H:(tophat(H),bow(red(),R,(0,-.70,1.13),1.0)))]
+ dict(tux('#33313f','#fffaf2'),eyes=('#c48a1c','#c48a1c'),len=.95,clump=.45,hold='rocket',tuft='#c9c3d6',pink='#d98a92',dress=lambda R,H:(tophat(H),bow(red(),R,(0,-.70,1.13),1.0)))]
 BG=['#7f8fe0','#5fb0c4','#e58f9c','#a9d8c4','#f0b45c']
 if __name__=='__main__':
     from cat import rocket,sparkler

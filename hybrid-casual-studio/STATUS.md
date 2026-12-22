@@ -31,6 +31,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 - Kurucunun geri bildirimi: tuşlar, çizimler ve genel tasarım yapay zeka işi gibi; önce tek ekranda çizim tarzı seçilmeli. Şehir silüetlerini ve noktalı/taç yapraklı havai fişekleri de beğenmedi.
 - Ders: tutan oyunlarda **tek** arayüz takımı var, yalnız arkadaki sahne değişiyor; ikonlar ve tuşlar üç boyutlu render, düz çizgi ikon yok; ana ekranda az öğe var.
 - Yeni yön: her parça Blender'da modellenir (`tools/art/`: `kit` malzeme ve şekiller, `cat` maskot, `icons`, `ui` tuş/logo/tabela, `board` tahta, `scene` İstanbul terası). Çalıştırma: `pip install bpy pillow scipy`, sonra `python scene.py home.png 0.85 34`. Havai fişekçi kedi maskot, her şehirde yerel bir eşyayla gezer.
+- Kurucu ilk kediyi köşeli buldu. `tools/art/kitty.py` gerçek tüylü 5 maskot adayı üretir (`python kitty.py 0..4 cikti.png 0.8 22 0.9`): turuncu tekir, Van kedisi, kıvrık kulak, mavi gözlü pofuduk, smokinli. İlk gözleri korkutucu buldu; küçültüldü, koyulaştırıldı. **Kurucunun kedi seçimi bekleniyor.**
 - Bunlar henüz oyunda değil. Onaydan sonra: önce İstanbul'u oyuna geçir, telefonda dene, sonra diğer şehirlerin sahneleri.
 - Kod tarafında hazır: şehir tabelaları oyuncunun dilinde (`src/looks/sign.ts`), silüetler kaldırıldı, ince ışıklı fişekler (`src/gfx/burst.ts`). Albüm resimlerinin yarısı yeni yarısı eski; mağaza görselleri, APK ve oyun sayfası eski sürümde.
 - Yazı tipleri: Lilita One, Berkshire Swash ve `src/assets/signs/` içindekiler, hepsi OFL-1.1.
