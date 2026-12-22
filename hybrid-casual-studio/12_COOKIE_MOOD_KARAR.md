@@ -17,7 +17,7 @@
 
 | Konu | A | B | Önerimiz |
 |---|---|---|---|
-| Mühürler | sipariş / az yoğurma ve ek hamursuz / doğru renk | sipariş / ek hamursuz / yoğurma hedefi | **A.** B'nin 10 bölümünün 5'inde fazla hamur, gereken yoğurmaya eşit; ikinci ve üçüncü mühür hep birlikte gelir. A'nınki bugünkü görev kartıyla aynı |
+| Mühürler | sipariş / az yoğurma ve ek hamursuz / doğru renk | sipariş / ek hamursuz / yoğurma hedefi | **A.** B'nin 10 bölümünün 4'ünde (1, 3, 4, 10) fazla hamur, gereken yoğurmaya eşit; ikinci ve üçüncü mühür hep birlikte gelir. A'nınki bugünkü görev kartıyla aynı |
 | Aşçıya sormak | mühür götürsün | bedava, üç kademeli | **B.** Yardım istemek cezalandırılmasın |
 | Yeşil alan | 0,9-1,1 sn | 1,35'ten 0,90'a | **B.** Çiğ ve yanık kalır |
 | İlk 10 bölüm | daha sert | daha yumuşak | **Karışım**, aşağıda |
