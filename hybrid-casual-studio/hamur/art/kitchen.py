@@ -1,6 +1,10 @@
-"""Son Hamur: counter, tray, pin, bowl, oven, breads, title, paper and wood parts. python kitchen.py <name> ..."""
+"""Cookie Mood: counter, tray, pin, bowl, oven, breads, paper and wood parts. python kitchen.py <name> ..."""
 from bake import *
-import sys
+import sys,os
+Q=float(os.environ.get('Q',1))   # Q=.4 gives quick small previews
+def light(k=1):
+    """a bright morning: white daylight, soft warm fill (the cookies keep the warmer light of bake.py)"""
+    world('#ffffff','#e9b9a4',.48*k); area((-9,7,13),(0,0,0),3700*k,3.0,'#fff0da'); area((8,-8,10),(0,0,0),800*k,8,'#fff4ee')
 WOOD=lambda a='#c98f57',b='#a86a38',sc=1,r=.5:woodm(a,b,sc,r)
 def woodm(a,b,sc=1,rough=.5,axis='y',coat=.12,seed=0):
     m=mat(a,rough,coat=coat); n=m.node_tree.nodes; l=m.node_tree.links; B=next(x for x in n if x.type=='BSDF_PRINCIPLED'); tc=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); k=(7*sc,.55*sc,7*sc) if axis=='y' else (.55*sc,7*sc,7*sc) if axis=='x' else (7*sc,7*sc,.55*sc); mp.inputs['Scale'].default_value=k; mp.inputs['Location'].default_value=(seed*3.1,seed*7.7,seed); oi=n.new('ShaderNodeObjectInfo'); ad=n.new('ShaderNodeVectorMath'); sc_=n.new('ShaderNodeVectorMath'); sc_.operation='SCALE'; sc_.inputs['Scale'].default_value=9; cb=n.new('ShaderNodeCombineXYZ'); l.new(oi.outputs['Random'],cb.inputs[0]); l.new(oi.outputs['Random'],cb.inputs[1]); l.new(cb.outputs[0],sc_.inputs[0]); l.new(tc.outputs['Object'],ad.inputs[0]); l.new(sc_.outputs[0],ad.inputs[1]); l.new(ad.outputs[0],mp.inputs[0])
@@ -19,15 +23,16 @@ def egg(loc,rot,c='#e9b98d',s=.62):
 def bowlshape(m,loc,R=1.5,h=.95,parent=None,band=None):
     P=[(0,0),(R*.42,0),(R*.46,.05),(R*.78,h*.42),(R*.95,h*.85),(R*1.0,h*.94),(R*1.03,h*.99),(R*1.0,h*1.03),(R*.94,h*.98),(R*.90,h*.85),(R*.72,h*.45),(R*.42,.16),(0,.13)]
     return lathe(m,P,loc,parent=parent,seg=128)
-def grainwood():
+def grainwood(c=('#f2bd80','#e3a262','#d99a68',.45)):
     m=mat('#b0642f',.52,coat=.12); n=m.node_tree.nodes; l=m.node_tree.links; B=next(x for x in n if x.type=='BSDF_PRINCIPLED'); tc=n.new('ShaderNodeTexCoord'); oi=n.new('ShaderNodeObjectInfo'); cb=n.new('ShaderNodeCombineXYZ'); mu=n.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=37; l.new(oi.outputs['Random'],mu.inputs[0]); l.new(mu.outputs[0],cb.inputs[0]); l.new(mu.outputs[0],cb.inputs[1]); ad=n.new('ShaderNodeVectorMath'); l.new(tc.outputs['Object'],ad.inputs[0]); l.new(cb.outputs[0],ad.inputs[1])
     def no(sc,d,dist):
         mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=sc; l.new(ad.outputs[0],mp.inputs[0]); t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1; t.inputs['Detail'].default_value=d; t.inputs['Distortion'].default_value=dist; l.new(mp.outputs[0],t.inputs[0]); return t.outputs[0]
     def ramp(f,a,b,p,q): r=n.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=p; e[0].color=(*lin(b),1); e[1].position=q; e[1].color=(*lin(a),1); l.new(f,r.inputs[0]); return r.outputs[0]
-    a=ramp(no((2.2,.10,1),4,.5),'#96502a','#743816',.35,.68); g=no((17,.22,1),5,.35); k=ramp(g,'#ffffff','#8a5a3c',.36,.50); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=.62; l.new(a,mx.inputs[6]); l.new(k,mx.inputs[7]); l.new(mx.outputs[2],B.inputs['Base Color']); bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.22; bp.inputs['Distance'].default_value=.02; l.new(g,bp.inputs['Height']); l.new(bp.outputs[0],B.inputs['Normal']); return m
+    a=ramp(no((2.2,.10,1),4,.5),c[0],c[1],.35,.68); g=no((17,.22,1),5,.35); k=ramp(g,'#ffffff',c[2],.36,.50); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=c[3]; l.new(a,mx.inputs[6]); l.new(k,mx.inputs[7]); l.new(mx.outputs[2],B.inputs['Base Color']); bp=n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.22; bp.inputs['Distance'].default_value=.02; l.new(g,bp.inputs['Height']); l.new(bp.outputs[0],B.inputs['Normal']); return m
+TABLES=dict(maple=('#f2bd80','#e3a262','#d99a68',.45),rose=('#f7b7a3','#ef9f8b','#e59a86',.35),aqua=('#9fdcd3','#84cbc2','#8cc9c0',.35))
 def counter():
     # one wide oak worktop: long planks, soft edges
-    wd=grainwood()
+    wd=grainwood(TABLES[os.environ.get('TABLE','maple')])
     for i in range(-3,4): box(wd,(i*2.72+.15,0,-.15),(2.70,34,.3),.02)
     from numpy import linspace
     nx=900; ny=1500; X,Y=np.meshgrid(linspace(-6,6,nx),linspace(-10,10,ny)); d=np.hypot(X/4.3,(Y-.6)/5.4); f=fnoise(X,Y,(62,24,9,3),5); A=np.clip((1.10-d)*.85+f*.80-.08,0,1)*.42; q=np.random.default_rng(8); from scipy.ndimage import gaussian_filter as gf; sp=gf(q.normal(size=A.shape),.9); A*=np.clip(.70+sp/sp.std()*.20,.1,1.2); A*=np.clip((1.5-d)*3,0,1); A=np.clip(A,0,.86)
@@ -51,7 +56,7 @@ def pin(parent=None,L=4.3,r=.40):
     lathe(w,prof,(0,0,r),(0,math.pi/2,0),1,parent,96); h=mat('#c8453c',.25,coat=1)
     for s in (-1,1): lathe(h,[(0,0),(.10,0),(.12,.05),(.12,.12),(.17,.25),(.205,.50),(.19,.78),(.13,.92),(0,.95)],(s*L/2,0,r),(0,s*math.pi/2,0),1,parent,64); lathe(mat('#e6a15a',.2,1),[(0,0),(.15,0),(.16,.02),(.16,.07),(.15,.09),(0,.09)],(s*L/2,0,r),(0,s*math.pi/2,0),1,parent,48)
 def tray(w=7.6,h=4.3):
-    g=lambda a,b,r:Polygon(rr_(a,b,r)); base=g(w,h,.22); m=mat('#1f6a4a',.38,coat=.6); slab(mat('#23704f',.5,coat=.35),base.buffer(-.10),0,.08,.03)
+    g=lambda a,b,r:Polygon(rr_(a,b,r)); base=g(w,h,.22); m=mat('#35ab98',.30,coat=.8); slab(mat('#41b7a4',.45,coat=.4),base.buffer(-.10),0,.08,.03)
     from shapely.geometry import LinearRing
     slab(m,base.difference(base.buffer(-.24)),0,.34,.05)
 def rr_(w,h,r,n=12):
@@ -84,17 +89,6 @@ def glyph(ch,size):
     R.sort(key=lambda g:-g.area); g=R[0]
     for h in R[1:]: g=g.difference(h) if g.contains(h.representative_point()) else g.union(h)
     k=size/f['OS/2'].sCapHeight; g=affinity.scale(g,k,k,origin=(0,0)); x0,y0,x1,y1=g.bounds; return affinity.translate(g,-(x0+x1)/2,-size/2)
-def title(a,b):
-    """each letter is its own iced cookie, laid by hand on the counter"""
-    for word,y,cols,S in ((a,1.30,('#ff6fa5','#fff3e0'),1.55),(b,-1.00,('#fff3e0','#ff6fa5'),1.85)):
-        G=[glyph(ch,S) for ch in word]; ws=[g.bounds[2]-g.bounds[0]+.42 for g in G]; x=-sum(ws)/2-.03*(len(G)-1)
-        for i,(g,w) in enumerate(zip(G,ws)):
-            e=empty((x+w/2,y+(.07,-.06,.05,-.04,.06)[i%5],0),(0,0,math.radians((-4,3,-2,5,-4)[i%5]))); x+=w+.06; c=cols[i%2]
-            slab(bakedm(),g.buffer(.20,24),0,.40,.14,e); top=g.buffer(.045,24).buffer(-.05).buffer(.05); slab(ice(c),top,.33,.48,.055,e)
-            q=np.random.default_rng(i+len(word)); ms=[mat(cc,.3,coat=.8) for cc in SPR if cc!=c]; n=0; x0,y0,x1,y1=top.bounds; I=top.buffer(-.09); P=[]
-            for _ in range(900):
-                p=(q.uniform(x0,x1),q.uniform(y0,y1))
-                if n<11 and I.contains(Point(p)) and all(math.dist(p,o)>.2 for o in P): P.append(p); a_=q.uniform(0,3.14); d=np.array([math.cos(a_),math.sin(a_),0])*.052; v=np.array([*p,.49]); tube(ms[n%len(ms)],[tuple(v-d),tuple(v+d)],.031,parent=e); n+=1
 def loaf(parts,a='#d98a3a',b='#eaa755',e='#8f4614',vox=.03,sm_=8,**k): return blob(parts,nmat(a,b,2.6,.35,.65,.5,.35,.08,coat=.25,edge=e,spots=('#a8561a',5,.66)),vox,sm_,**k)
 def seeds(ev,n,m,R,s=(.05,.03,.018),seed=1):
     bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); e=ev.evaluated_get(dg); q=np.random.default_rng(seed); c=0
@@ -136,32 +130,6 @@ def bread(k):
         F=-.72; tube(W,[(-.27,F,0.02),(-.27,F,.55),(0,F,.80),(.27,F,.55),(.27,F,.02)],.05); shape2d(mat('#ee3f5f',.2,coat=1),[(-.20,.02),(.20,.02),(.20,.52),(0,.70),(-.20,.52)],.02,.02,(0,F-.01,0)); sphere(mat('#ffd23f',.2,coat=1),(.10,F-.06,.34),.04)
         for s in (-1,1): box(mat('#ffd98a',.3,emit=.6),(s*.62,F,.68),(.30,.04,.34),.02); [box(W,(s*.62,F-.03,.68),z,.015) for z in ((.05,.04,.38),(.36,.04,.05))]; tube(W,[(s*.62-.18,F,.49),(s*.62+.18,F,.49),(s*.62+.18,F,.87),(s*.62-.18,F,.87)],.035,cyclic=True)
         sphere(mat('#ee3f5f',.15,coat=1),(0,F,1.55),(.13,.07,.13)); tube(W,[(-.95,F,1.27),(-.5,F-.02,1.23),(0,F,1.27),(.5,F-.02,1.23),(.95,F,1.27)],.045); box(g,(.62,.25,2.25),(.30,.30,.62),.04); sphere(W,(.62,.25,2.58),(.21,.21,.10))
-def oven():
-    """enamel oven door seen from the front; the window stays open so the game can show the tray"""
-    e=mat('#f4ead6',.25,coat=1); c=mat('#e8854a',.2,1,coat=.4); dk=mat('#241a18',.5); W,H=7.6,13.2
-    win=Polygon(rr_(6.5,6.6,.7)); body=Polygon(rr_(W+3,H+8,.2)).difference(win)
-    for p in polys(body): shape2d(e,ring(p.exterior.coords,.1),.18,.05,(0,0,0),holes=[ring(i.coords,.04) for i in p.interiors])
-    door=Polygon(rr_(7.35,7.75,.95)).difference(Polygon(rr_(6.62,6.72,.75)))
-    for p in polys(door): shape2d(mat('#4f8f8a',.22,coat=1),ring(p.exterior.coords,.05),.16,.10,(0,-.28,0),holes=[ring(i.coords,.04) for i in p.interiors])
-    def rim(w,h,r,t,y,m): tube(m,[(x,y,z) for x,z in rr_(w,h,r,8)],t,cyclic=True)
-    rim(6.62,6.72,.75,.085,-.52,c); rim(7.42,7.82,.98,.055,-.42,c)
-    # handle under the window
-    tube(c,[(-2.5,-1.02,-4.45),(2.5,-1.02,-4.45)],.17); 
-    for s in (-1,1): cyl(c,(s*2.35,-.70,-4.45),.15,.7,.04,(math.pi/2,0,0)); sphere(c,(s*2.55,-1.02,-4.45),.22)
-def knob():
-    lathe(mat('#e8854a',.2,1,coat=.4),[(0,0),(.95,0),(1.0,.05),(1.0,.12),(.95,.16),(0,.16)],(0,0,0),(math.pi/2,0,0),seg=96); lathe(mat('#fff8ea',.2,coat=1),[(0,.1),(.86,.1),(.88,.14),(.86,.2),(.70,.26),(0,.26)],(0,0,0),(math.pi/2,0,0),seg=96)
-def cavity():
-    d=nmat('#5a3425','#7a4630',2,rough=.6); box(d,(0,3.4,0),(9,.2,9),0); box(d,(0,1.5,-3.7),(9,4,.2),0); box(d,(0,1.5,3.7),(9,4,.2),0)
-    for s in (-1,1): box(d,(s*3.6,1.5,0),(.2,4,9),0)
-    st=mat('#9b8b80',.3,1)
-    for x in np.linspace(-3.2,3.2,15): tube(st,[(x,-.5,-1.95),(x,3.3,-1.35)],.035)
-    hot=mat('#ff6a1c',.5,emit=2.6,ecol='#ff5410')
-    for z in (3.15,): tube(hot,[(-2.9,2.4,z),(2.9,2.4,z),(2.9,1.6,z),(-2.9,1.6,z),(-2.9,.8,z),(2.9,.8,z)],.075)
-    for s in (-1,1): point((s*2.4,.6,2.2),900,.4,'#ff8a35')
-    point((0,-.4,-2.8),900,.5,'#ff6a20')
-def paper(w,h):
-    # order slip: cream paper, zigzag tear at the foot, a blue top line
-    z=[( -w/2+.05,h/2-.05),(w/2-.05,h/2-.05)]; n=int(w/.22); z+=[(w/2-.05-(w-.1)*i/n,-h/2+(.05 if i%2 else .15)) for i in range(n+1)]; g=Polygon(z); slab(mat('#fff8e6',.85,bump=('n',6,.10)),g,.03,.055,.006)
 def plaque(w,h,c1,c2,tc=None):
     g=Polygon(rr_(w,h,min(h/2-.001,.42))); slab(woodm(c1,c2,.8,.42,'x',.4) if tc is None else mat(tc,.22,coat=1),g,0,.30,.11); 
     wall(mat('#fff1d8',.4,coat=.5) if tc else mat('#7a4522',.5),g.buffer(-.15),.293,.004,.018)
@@ -180,21 +148,18 @@ def icon(k):
     if k=='back': tube(w,[(.30,.55,.2),(-.30,0,.2),(.30,-.55,.2)],.16)
     if k=='lump': blob([((0,0,.38),(.72,.66,.44)),((.28,.1,.40),(.45,.45,.36)),((-.3,-.12,.36),(.42,.42,.36))],rawm(),.03,12)
 def shopf():
-    w=woodm('#9a5a30','#6e3a1a',.45,.5,'x'); b=woodm('#7c4522','#57300f',.4,.6,'z'); t=woodm('#b0703c','#7f4a22',.45,.42,'x',.3); k=1/math.cos(math.radians(20))
+    w=mat('#ffffff',.3,coat=.8); b=woodm('#ffd6c8','#fbc6b5',.4,.6,'z'); t=woodm('#f0b87c','#dfa062',.45,.42,'x',.3); k=1/math.cos(math.radians(20))
     for i in range(-4,5): box(b,(i*1.5,1.6,0),(1.48,.2,36),.03)
     for s in (-1,1): box(t,(s*5.75,.2,0),(.7,2.6,40),.08)
     for i in range(4): z=(7.92-3.96*(i+1)+.62)*k; box(t,(0,.25,z-.16),(10.9,2.5,.32),.07); box(w,(0,-.92,z-.42),(10.9,.12,.36),.04)
     box(t,(0,0,-8.35*k),(12.6,3.0,.5),.08); box(b,(0,-.6,-11.5*k),(12.6,1.2,6.4),.1)
-    r=mat('#d9483f',.45,coat=.3); c=mat('#fff3e0',.45,coat=.3)
+    r=mat('#e8262b',.45,coat=.3); c=mat('#fffdf8',.45,coat=.3)
     for i in range(10): 
         m=r if i%2==0 else c; x=-5.85+i*1.30; e=empty((x,-1.0,11.2*k),(math.radians(-52),0,0)); box(m,(0,0,0),(1.29,.10,5.2),.03,parent=e); lathe(m,[(0,-.09),(.62,-.09),(.645,0),(.62,.09),(0,.09)],(x,-3.05,9.62*k),(math.pi/2,0,0))
     for x in (-3,3): cyl(mat('#e8854a',.2,1),(x,-.8,8.55*k),.05,1.0,.01); sphere(mat('#fff0c8',.4,emit=9,ecol='#ffd890'),(x,-.8,8.0*k),(.26,.26,.30)); point((x,-1.3,7.4*k),420,.4,'#ffcf8a')
-def front(w,h,spp=40):
-    s=bpy.context.scene; s.view_settings.look='None'; camera((0,-20,0),(0,0,0),ortho=max(w,h))
-def flight(): world('#fff3df','#c79a72',.6); area((-6,-9,9),(0,0,0),1500,3,'#ffe9c4'); area((7,-9,0),(0,0,0),350,6,'#ffe2cf')
 def sheet(name,f,w,h,unit=UNIT,spp=30,shadow=True): 
-    s=reset(int(w*unit),int(h*unit),spp); light(); f()
-    if shadow: g=box(mat('#c98a55',.7),(0,0,-.05),(60,60,.1),0); g.is_shadow_catcher=True
+    s=reset(int(w*unit*Q),int(h*unit*Q),spp if Q==1 else 14); light(); f()
+    if shadow: g=box(mat('#e2a873',.7),(0,0,-.05),(60,60,.1),0); g.is_shadow_catcher=True
     cam(w,h); render(name+'.png')
 BR=('pogaca','simit','baget','kruvasan','corek','pide','ekmek','ev')
 if __name__=='__main__':
@@ -210,17 +175,7 @@ if __name__=='__main__':
         elif a=='pin': sheet('pin',pin,7.8,2.2)
         elif a=='tray': sheet('tray',tray,8.4,5.0)
         elif a[:4]=='bowl': sheet(a,lambda:bowl(int(a[4:])),4.8,4.4)
-        elif a=='title_tr': sheet(a,lambda:title('SON','HAMUR'),12.2,5.8,110)
-        elif a=='title_en': sheet(a,lambda:title('LAST','DOUGH'),12.2,5.8,110)
         elif a[:3]=='br_': s=reset(560,520,34); light(); bread(a[3:]); g=box(mat('#c98a55',.7),(0,0,-.05),(60,60,.1),0); g.is_shadow_catcher=True; cam(1,1); q=bpy.context.scene.camera; el=math.radians(42); q.location=(0,-30*math.cos(el),30*math.sin(el)+.55); q.rotation_euler=(V((0,0,.55))-q.location).to_track_quat('-Z','Y').to_euler(); q.data.ortho_scale=3.9; render(a+'.png')
-        elif a=='oven': s=reset(1140,2000,36); flight(); oven(); front(7.6,2000/150); render('oven.png')
-        elif a=='shop': s=reset(1170,2640,30,False); world('#fff3df','#7a4a2c',.45); area((-7,-14,12),(0,0,0),2600,4,'#ffe3b8'); area((8,-14,-4),(0,0,0),1100,8,'#ffd9b0'); shopf(); s.view_settings.look='None'; e_=math.radians(20); camera((0,-40*math.cos(e_),40*math.sin(e_)),(0,0,0),ortho=26.4); render('shop.png')
-        elif a=='knob': s=reset(330,330,36); flight(); knob(); front(2.2,2.2); render('knob.png')
-        elif a=='cavity': s=reset(760,770,40,False); world('#2a1510','#1a0d0a',.3); cavity(); camera((0,-16,1.2),(0,0,0),70); bpy.context.scene.camera.data.lens=78; render('cavity.png')
-        elif a=='slip': sheet('slip',lambda:paper(4.2,3.4),4.8,3.8)
-        elif a=='tag': sheet('tag',lambda:paper(2.2,1.5),2.6,1.8)
-        elif a=='plank': sheet('plank',lambda:plaque(4.0,1.35,'#e0b27a','#c08a4e'),4.5,1.9)
-        elif a=='red': sheet('red',lambda:plaque(4.0,1.35,0,0,'#d9483f'),4.5,1.9)
-        elif a=='green': sheet('green',lambda:plaque(4.0,1.35,0,0,'#4c9a7c'),4.5,1.9)
-        elif a[:4]=='disc': sheet(a,lambda:disc({'t':'#4c9a7c','r':'#d9483f','c':'#f0dcb6'}[a[5:]]),2.3,2.3)
+        elif a=='shop': s=reset(1170,2640,30,False); world('#ffffff','#e9b9a4',.5); area((-7,-14,12),(0,0,0),2600,4,'#fff0da'); area((8,-14,-4),(0,0,0),1100,8,'#ffd9b0'); shopf(); s.view_settings.look='None'; e_=math.radians(20); camera((0,-40*math.cos(e_),40*math.sin(e_)),(0,0,0),ortho=26.4); render('shop.png')
+        elif a[:4]=='disc': sheet(a,lambda:disc({'t':'#4c9a7c','r':'#d9483f','c':'#fff6e8'}[a[5:]]),2.3,2.3)
         elif a[:3]=='ic_': sheet(a,lambda:icon(a[3:]),2.3,2.1,120,shadow=False)

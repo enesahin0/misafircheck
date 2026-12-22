@@ -1,4 +1,4 @@
-// Son Hamur: cut cookies, knead the scraps into a new sheet, cut again. No drawing code here.
+// Cookie Mood: cut cookies, knead the scraps into a new sheet, cut again. No drawing code here.
 import S from './shapes.json' with { type: 'json' };
 export type Kind = keyof typeof S;
 export const KINDS = Object.keys(S) as Kind[];

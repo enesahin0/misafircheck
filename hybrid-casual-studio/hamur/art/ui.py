@@ -1,6 +1,6 @@
 """The bakery front that frames the game: awning, counter base, signs, panels, new icons. python ui.py <name> ..."""
 from kitchen import *
-RED,CREAM,MINT='#d9402f','#fff1d6','#3f9d86'
+RED,CREAM,MINT='#e8262b','#fff8ea','#4fbdab'   # cherry, milk, mint
 def awn():
     """a striped awning, seen from the front; hangs over the top of the screen"""
     n=9; w=1.06; c=[mat(RED,.6,coat=.12,bump=('n',60,.06)),mat(CREAM,.65,coat=.1,bump=('n',60,.06))]
@@ -11,15 +11,15 @@ def awn():
     tube(mat('#e8854a',.2,1,coat=.4),[(-5,-.28,.50),(5,-.28,.50)],.055)
 def base():
     """the front of the counter, under the tray"""
-    m=mat(MINT,.35,coat=.6); d=mat('#358873',.4,coat=.5)
+    m=mat(MINT,.35,coat=.6); d=mat('#43ae9d',.4,coat=.5)
     for i in range(-10,11): box(m if i%2 else d,(i*.52,-1.2,.10),(.505,3.4,.22),.07)
     box(mat(CREAM,.35,coat=.6),(0,.62,.24),(11,.42,.44),.13); tube(mat('#e8854a',.2,1,coat=.4),[(-5.4,.36,.36),(5.4,.36,.36)],.05)
 def panel(w,h,r=.55,rim=RED,face=CREAM):
     g=Polygon(rr_(w,h,r)); slab(mat(rim,.25,coat=1),g,0,.34,.13); slab(mat(face,.55,coat=.2,bump=('n',9,.05)),g.buffer(-.20),.20,.37,.05); wall(mat('#e8854a',.2,1,coat=.4),g.buffer(-.20),.345,.004,.030)
-def sign(): panel(3.6,1.05,.36,'#a5582a'); 
-def pill(): panel(2.6,.96,.47,'#e8c48a','#fff8e6')
+def sign(): panel(3.6,1.05,.36); 
+def pill(): panel(2.6,.96,.47,'#ffb9a6','#fffaf0')
 def icon2(k):
-    w=mat('#fffaf0',.3,coat=.8,sss=.05); br=mat('#8a4420',.3,coat=.8); z=.2
+    w=mat('#fffaf0',.3,coat=.8,sss=.05); br=mat('#c4483a',.3,coat=.8); z=.2
     if k=='play': shape2d(w,ring(rnd(Polygon([(-.42,.62),(.66,0),(-.42,-.62)]).buffer(.08),.05).exterior.coords),.10,.10,(0,0,z),(0,0,0))
     if k=='home':
         g=rnd(unary_union([Polygon([(-.92,.0),(0,.84),(.92,.0),(.60,.0),(.60,-.70),(-.60,-.70),(-.60,.0)])]),.07); slab(br,g,0,.3,.07); slab(w,Polygon(rr_(.38,.62,.10)).buffer(0).union(sbox(-.19,-.31,.19,0)),.2,.34,.03); bpy.data.objects[-1].location.y=-.38
@@ -42,7 +42,7 @@ def icon2(k):
         slab(br,Polygon(rr_(.78,1.3,.16)),0,.3,.08); slab(w,Polygon(rr_(.52,.86,.05)),.2,.33,.03)
         for s in (-1,1): tube(br,[(s*.62,.32,.2),(s*.74,.11,.2),(s*.62,-.11,.2),(s*.74,-.32,.2)],.065)
     if k=='star': pass
-W2=dict(awn=(awn,9.4,3.1,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#f3dfb8'),4.5,1.9,30,True))
+W2=dict(awn=(awn,9.4,3.1,22,True),base=(base,9.4,2.6,22,True),board=(lambda:panel(4.4,4.4),4.9,4.9,26,True),sign=(sign,4.1,1.6,30,True),pill=(pill,3.0,1.4,30,True),mint=(lambda:plaque(4.0,1.35,0,0,MINT),4.5,1.9,30,True),cream=(lambda:plaque(4.0,1.35,0,0,'#fff0d2'),4.5,1.9,30,True))
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a[:3]=='ic_': sheet(a,lambda:icon2(a[3:]),2.3,2.1,120,shadow=False)

@@ -1,4 +1,4 @@
-"""Son Hamur: every cutter, cookie and the kitchen itself. blender-python bake.py <what> ...  writes <what>.png in the current folder"""
+"""Cookie Mood: every cutter, cookie and the kitchen itself. blender-python bake.py <what> ...  writes <what>.png in the current folder"""
 import os,sys
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','..','tools','art'))
 from kit import *

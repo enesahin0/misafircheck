@@ -53,7 +53,7 @@ vec3 cc=mix(vec3(.075,.026,.010),mix(vec3(.155,.054,.021),vec3(.225,.082,.034),s
 vec2 k=vP.xz+dim*.5;vec4 z=texture2D(cells,(floor(k)+.5)/8.);vec2 f=abs(fract(k)-.5);float inset=smoothstep(.49,.40,max(f.x,f.y));if(k.x>0.&&k.y>0.&&k.x<dim.x&&k.y<dim.y){c=mix(c,z.rgb*z.rgb,z.a*(.35+.65*inset)*line);}
 diffuseColor.rgb=c;`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.10,.075,.05);'); };
     this.m = new THREE.Mesh(g, mat); this.m.castShadow = this.m.receiveShadow = true; this.m.frustumCulled = false; this.scene.add(this.m);
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#2a0f04', opacity: 0.5 })); sh.rotation.x = -Math.PI / 2; sh.position.y = -0.03; sh.receiveShadow = true; this.scene.add(sh);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: '#7a3412', opacity: 0.42 })); sh.rotation.x = -Math.PI / 2; sh.position.y = -0.03; sh.receiveShadow = true; this.scene.add(sh);
     const cg = new THREE.LatheGeometry([[0, 0.17], [0.03, 0.15], [0.06, 0.09], [0.115, 0.03], [0.12, 0], [0.09, -0.03], [0, -0.04]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 20); this.chips = new THREE.InstancedMesh(cg, new THREE.MeshStandardMaterial({ color: '#4a2212', roughness: 0.32 }), 36 * 3); this.chips.castShadow = true; this.chips.count = 0; this.chips.frustumCulled = false; this.scene.add(this.chips); this.dust = new Dust(this.scene, 420);
   }
   size(w: number, h: number) { this.w = w; this.hh = h; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h, false); this.view(this.unit, this.cx, this.cy); }

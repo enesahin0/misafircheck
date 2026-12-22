@@ -1,6 +1,10 @@
-# 08 — Son Hamur
+# 08 — Cookie Mood (eski adı Son Hamur)
 
-Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey geliştirme araçları. Kurucunun kararları: kedi yok, Popati parçası yok, oyunun kalbi hamurun hareketi ve sesi, masa vitrindeki gibi (sıcak ahşap, un, pencere gölgesi, yeşil tepsi).
+Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey geliştirme araçları. Kurucunun kararları: kedi yok, Popati parçası yok, oyunun kalbi hamurun hareketi ve sesi, masa vitrindeki gibi (ahşap, un, pencere gölgesi, yeşil tepsi).
+
+Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı; marka kaydı **bakılmadı**.
+
+**Renkler (22 Aralık):** kurucu eski koyu ahşabı "iç karartıcı" buldu. Ana takım artık kiraz kırmızısı `#e8262b`, süt beyazı `#fff8ea`, açık akçaağaç masa, nane yeşili tepsi ve tezgâh önü, güneş sarısı. Koyu kahverengi zemin kullanılmaz; ışık beyaz gün ışığıdır.
 
 ## Kural
 
@@ -20,13 +24,13 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 | Ses azdı | 19 ses, çoğu 2–5 farklı kayıtla; yoğurma ve merdane sesi parmağın hızını izler (`hamur/src/dsp.ts`) |
 | 3 bölüm vardı | 56 bölüm (16'sı kakaolu); en az yoğurma sayısı hesapla kanıtlı (`tools/levels.ts`, `tools/cocoa.ts`). 56'dan sonra 20 ve sonrası dönerek gelir |
 | Amaç yoktu | Hamur kabı, vitrin ve bölüm görevleri |
-| Fırın yalnız geçişti | Kıvam göstergesi ve çıkarma anı |
+| Fırın yalnız geçişti | İçi görünmeyen, yüzü olan kırmızı beyaz fırın: kapak açılır, tepsi girer, kapak kapanır. Zilli saat çıkar, tık tık işler; **yalnız saate** basınca çalar ve tepsi çıkar. Ekmek pişirme de aynı fırında |
 | Menü yoktu | Logo, oynanabilir hamur, Başla, Ayarlar, Vitrin. Başla'da tuşlar gider, logo yukarı uçar, hamur kalır, görevler gelir |
 
 ## Teknik
 
 - `rules.ts` kural ve çözücü, `dough.ts` canlı hamur (Three.js yükseklik alanı), `sound.ts` + `dsp.ts` sesler, `main.ts` akış, `text.ts` Türkçe ve İngilizce, `plan.ts` bölüm sırası, görevler ve gelen müşteri.
-- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
+- Çizimler Blender'dan: `hamur/art/` (`bake.py` kurabiye ve kalıplar, `people.py` aşçı ve mahalleli, `ui.py` tente, tezgâh önü, paneller ve simgeler, `oven.py` fırın, duvar, saat ve düz tuşlar, `logo.py` logo ve menü tuşları, `kitchen.py` mutfak, `pack.py` küçültme). `kit.py` için `tools/art/` klasörüne bakar.
 - Çalıştırma: `npm run hamur`, tek dosya: `npm run hamur:single`. Testler: `tests/hamur.test.ts`.
 
 ## Sırada
@@ -35,7 +39,7 @@ Düzeltilen hata (22 Aralık): merdane 60 karede hiç bitmiyordu; yalnız yavaş
 
 Kayıtlar: eski sürümde 8. bölümü geçmiş oyuncu, yeni hamuru baştan öğrensin diye 8. siparişten sürer; kap ve vitrin korunur.
 
-Gerçek telefonda akıcılık ve ses denemesi, isim ve marka kontrolü (kontrol edilmedi), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava), Android paketi.
+Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava), Android paketi.
 
 ## Genişletme planı (kurucu onayladı)
 

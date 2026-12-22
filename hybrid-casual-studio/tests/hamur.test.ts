@@ -6,7 +6,7 @@ import { SOUND } from '../hamur/src/dsp.ts';
 import { type Level, KINDS, alive, area, canKnead, cut, fits, handful, knead, left, mixed, roll, solve, spotsFor, start, toneOf } from '../hamur/src/rules.ts';
 import { Roller } from '../hamur/src/roller.ts';
 const levels = LV as Level[], cocoa = CO as Level[];
-describe('Son Hamur', () => {
+describe('Cookie Mood', () => {
   it('rolls n squares into a sheet of exactly n squares', () => { for (let n = 1; n <= 36; n++) { const s = roll(n)!; expect(left(s)).toBe(n); expect(s.w).toBeLessThanOrEqual(6); expect(s.h).toBeLessThanOrEqual(6); } });
   it('kneading costs one square and cutting costs the cookie', () => { for (const l of levels) { const s = start(l), n = left(s); expect(left(knead(s)!)).toBe(n - 1); for (const k of KINDS) if (fits(s, k, 0, 0)) expect(left(cut(s, k, 0, 0))).toBe(n - area(k)); } });
   it('has 40 levels and each can be finished with its par', () => { expect(levels).toHaveLength(40); for (const l of levels) { const r = solve(l, start(l), l.order.map((_, i) => i), 400000)!; expect(r.kneads).toBe(l.par); let s = start(l), open = l.order.map((_, i) => i); for (const q of r.steps) { if (q === 'knead') { expect(canKnead(s, l, open)).toBe(true); s = knead(s)!; } else { expect(fits(s, l.order[q.k]!, q.x, q.y, l.choc?.includes(q.k))).toBe(true); s = cut(s, l.order[q.k]!, q.x, q.y); open = open.filter((i) => i !== q.k); } } expect(open).toHaveLength(0); expect(left(s)).toBe(l.spare - l.par); } });
