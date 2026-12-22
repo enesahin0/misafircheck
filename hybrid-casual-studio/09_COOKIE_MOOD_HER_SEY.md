@@ -270,7 +270,7 @@ Yazılar hep kısa: Başla · Hadi! · Yoğur · Bastır, çek, bırak! · Merda
 ### A. Renkli hamurlar, yoğurunca karışır
 Doğal renkler: pancar (kırmızı), zerdeçal (sarı), yaban mersini (mavi), kakao (kahverengi). İki renk birlikte yoğrulunca yeni renk doğar: sarı + mavi = yeşil, kırmızı + sarı = turuncu, kırmızı + mavi = mor.
 
-Doğurduğu karar: "Önce sarı yıldızı mı keseyim, yoksa sarıyı yeşil için mi saklayayım?" Bugünkü ebruli kuralının doğal devamıdır.
+(Düzeltme: bu karar ancak rengi serbest bir kurabiye varsa oluşuyor, bkz. `10_COOKIE_MOOD_ZENGINLESTIRME.md`.) Doğurduğu karar: "Önce sarı yıldızı mı keseyim, yoksa sarıyı yeşil için mi saklayayım?" Bugünkü ebruli kuralının doğal devamıdır.
 
 Örnek (oyunun çözücüsüyle denendi, bitirilebiliyor): 4×4 hamur, sol yarısı sarı, sağ yarısı mavi. İstenen: sarı kalp, mavi ay, yeşil kalp, yeşil ay. Önce sarı kalp ve mavi ay kesilir, 9 kare kalır. Yoğurunca 8 yeşil kare olur, yeşil kalp ve yeşil ay çıkar, 1 kare artar.
 

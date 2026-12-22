@@ -18,7 +18,7 @@ Son güncelleme: 22 Aralık 2026. Yeni oturum önce bu dosyayı okur, "Sıradaki
 | 9 Sortacular'ın üç boyutlu yenilenmesi (kurucu istedi) | Bitti: sahne, arayüz, simge, mağaza görselleri, APK | `src/gfx/`, `src/game/`, `store/` |
 | 10 Yirmi şehir, yirmi görünüm | Bırakıldı: kurucu "çok yapay zeka duruyor" dedi. Kod silindi, git geçmişinde duruyor | – |
 | 11 Tek çizim tarzı (Blender) | **Oyunda çalışıyor**: İstanbul terası, 5 kedi, tek arayüz takımı, Popati logosu | `tools/art/`, `src/assets/kit/`, `src/game/kit.ts` |
-| 12 Cookie Mood (eski Son Hamur, ayrı oyun) | Oynanır: 56 bölüm, elle yoğurma, kakaolu/ebruli hamur, görevler, öğreten aşçı, müşteri, yeni arayüz (tente ve tezgâh), fırın, vitrin. Test APK'sı hazır (`npm run hamur:apk`). Sırada: renkli hamurlar (kurucu onayı bekliyor), fırını yenileme amacı. | `hamur/`, `08_` |
+| 12 Cookie Mood (eski Son Hamur, ayrı oyun) | Oynanır: 56 bölüm, elle yoğurma, kakaolu/ebruli hamur, görevler, öğreten aşçı, müşteri, yeni arayüz (tente ve tezgâh), fırın, vitrin. Test APK'sı hazır (`npm run hamur:apk`). Sırada (kurucu onayı bekliyor): renkli hamur + serbest renkli kurabiye, ilk fırın kutusu; gerekçe ve ölçümler `10_COOKIE_MOOD_ZENGINLESTIRME.md`. | `hamur/`, `08_` |
 
 > **Cookie Mood ayrı bir oyundur.** Kedi ve Popati parçası içermez. Kuralı, durumu ve sıradaki işleri `08_COOKIE_MOOD.md` dosyasında. Aşağıdaki bölümler Popati içindir.
 
