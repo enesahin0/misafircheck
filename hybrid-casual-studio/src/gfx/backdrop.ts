@@ -1,5 +1,5 @@
 /** Night sky, 3D world-tour city and the big fireworks. Rendered into a picture that the water then mirrors. */
-import { AdditiveBlending, BoxGeometry, Color, DoubleSide, HalfFloatType, InstancedBufferAttribute, InstancedMesh, LinearMipmapLinearFilter, Matrix4, Mesh, PerspectiveCamera, PlaneGeometry, Points, Quaternion, Scene, ShaderMaterial, Vector3, Vector4, WebGLRenderTarget, BufferGeometry, BufferAttribute, type WebGLRenderer } from 'three';
+import { AdditiveBlending, BoxGeometry, Color, DoubleSide, Group, HalfFloatType, InstancedBufferAttribute, InstancedMesh, LinearMipmapLinearFilter, Matrix4, Mesh, PerspectiveCamera, PlaneGeometry, Points, Quaternion, Scene, ShaderMaterial, Vector3, Vector4, WebGLRenderTarget, BufferGeometry, BufferAttribute, type WebGLRenderer } from 'three';
 import { makeRng } from '../core/rng';
 import { cityAt } from '../game/city';
 import { FLASH, NOISE } from './glsl';
@@ -11,8 +11,10 @@ export class Backdrop {
   target = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4, generateMipmaps: true, minFilter: LinearMipmapLinearFilter });
   /** shared by every material that reacts to fireworks */
   flash = { fp: { value: Array.from({ length: 4 }, () => new Vector4()) }, fc: { value: Array.from({ length: 4 }, () => new Color(0)) } };
-  private u = { t: { value: 0 }, lit: { value: 0 }, a: { value: new Color() }, b: { value: new Color() }, c: { value: new Color() }, lattice: { value: 0 }, asp: { value: 1 }, hor: { value: 0.6 } };
-  private sky: Mesh; private far: InstancedMesh; private near: InstancedMesh; private haze: Mesh; private lamps: Points; private mark: Mesh | null = null;
+  /** models added by the current look */
+  extra = new Group();
+  u = { t: { value: 0 }, lit: { value: 0 }, a: { value: new Color() }, b: { value: new Color() }, c: { value: new Color() }, lattice: { value: 0 }, asp: { value: 1 }, hor: { value: 0.6 } };
+  sky: Mesh; far: InstancedMesh; near: InstancedMesh; haze: Mesh; lamps: Points; mark: Mesh | null = null;
   private stone: ShaderMaterial;
   private index = -1; private key = '';
   wantLit = 0;
@@ -44,6 +46,13 @@ float bars=max(smoothstep(.62,.78,abs(fract((vP.x+vP.y)/9.)-.5)*2.),smoothstep(.
 if(vK.r>.9)col=vec3(1.,.66,.28)*(.25+1.7*lit);vec2 v=vC.xy/vC.w*.5+.5;for(int k=0;k<4;k++){vec2 d=fp[k].xy-v;d.x*=asp;float r=length(d);col+=fc[k]*(.12+.45*max(0.,dot(normalize(vec3(d,.25)),vN)))*exp(-r*2.);}
 gl_FragColor=vec4(col,1.);}` });
     this.lamps = new Points(new BufferGeometry(), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: { ...uni, px: { value: 6 } }, vertexShader: 'uniform float px;varying float s;void main(){s=fract(position.x*.137+position.y*.31);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=px;}', fragmentShader: 'varying float s;uniform float lit;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(mix(vec3(1.,.62,.24),vec3(1.,.42,.30),step(.82,s))*2.6*smoothstep(1.,.1,d)*(.45+.55*lit),1.);}' })); this.lamps.frustumCulled = false; this.scene.add(this.lamps);
+  }
+  /** next setCity builds everything again */
+  reset(): void { this.key = ''; }
+  undress(): void {
+    this.extra.traverse((o) => { const m = o as Mesh; if (m.isMesh) { m.geometry.dispose(); [m.material].flat().forEach((q) => q.dispose()); } }); this.extra.clear(); this.scene.add(this.extra);
+    for (const o of [this.sky, this.far, this.near, this.haze, this.lamps, this.mark]) if (o) o.visible = true;
+    const c = cityAt(this.index); this.u.a.value.set(c.sky[0]).multiplyScalar(0.8); this.u.b.value.set(c.sky[1]).multiplyScalar(0.95); this.u.c.value.set(c.sky[2]).multiplyScalar(0.6);
   }
   /** Builds the skyline for this screen. s: screen px per world px at the city's distance. */
   setCity(index: number, lit: number, vw: number, vh: number, camZ: number, eye: number): number {

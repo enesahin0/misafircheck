@@ -7,6 +7,8 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { FUSE_MOVES } from '../core/rules';
 import { Backdrop } from '../gfx/backdrop';
 import { Clock } from '../gfx/clock';
+import { LOOK_KEY, lookById, storedLook } from '../looks';
+import type { Look } from '../looks/look';
 import { NOISE } from '../gfx/glsl';
 import { knobGeometry, brass, ropeMaterial } from '../gfx/props';
 import { save } from '../services/save';
@@ -29,28 +31,26 @@ export class Stage {
   readonly r: WebGLRenderer;
   private scene = new Scene(); private cam = new PerspectiveCamera(); private back = new Backdrop();
   private comp!: EffectComposer; private bloom!: UnrealBloomPass;
-  private key = new DirectionalLight('#fff0dc', 2.0); private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
-  private water: ShaderMaterial; private rope: Mesh; private ropeU: ShaderMaterial; private beads: Mesh[] = [];
+  private key = new DirectionalLight(); private rim = new DirectionalLight(); private hemi = new HemisphereLight();
+  look: Look = lookById(storedLook()); private quad!: Mesh; private flash = new PointLight('#fff', 0, 0, 0); private fuseLight = new PointLight('#ff9a3c', 0, 260, 1.2);
+  private water!: ShaderMaterial; private rope: Mesh; private ropeU: ShaderMaterial; private beads: Mesh[] = [];
   private fuse = { on: false, value: 0, shown: 0 }; private ropeKey = '';
   private aura = { a: 0 }; private shakeV = 0; private now = 0; private nextAmbient = 0; private slow = 0; private frames = 0; private before: { q: number; slow: number } | null = null; private safeTop = 0; private camZ = 1; private eye = 60; private city: [number, number] = [0, 0];
 
   constructor(parent: HTMLElement) {
     const canvas = document.createElement('canvas'); parent.append(canvas);
     const r = this.r = new WebGLRenderer({ canvas, powerPreference: 'high-performance', antialias: false, alpha: false }); r.toneMapping = NeutralToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap;
-    this.water = new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bg: { value: null }, wl: { value: 0.58 }, t: { value: 0 }, asp: { value: 0.5 }, aura: { value: 0 }, deep: { value: new Color('#0a1238') } }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}varying vec2 v;uniform sampler2D bg;uniform float wl,t,asp,aura;uniform vec3 deep;
-void main(){if(v.y>wl){gl_FragColor=vec4(texture2D(bg,v).rgb,1.);return;}float d=(wl-v.y)/wl,z=1./(d+.09);vec2 p=vec2((v.x-.5)*asp*z*5.,z*4.2);float n1=vn(p+vec2(t*.35,t*.8))-.5,n2=vn(p*2.1+vec2(-t*.5,t*1.1))-.5,n=n1+n2*.6;
-vec3 c=vec3(0.);float amp=.006+d*.055;for(int i=0;i<4;i++){float f=(float(i)-1.5)/1.5;vec2 q=vec2(v.x+n*amp*(.8+.5*f),wl+(wl-v.y)*.60+n*amp*2.4+f*d*.045);q.y=clamp(q.y,wl+.001,.999);c+=textureLod(bg,q,1.2+1.6*d).rgb;}c*=.25;
-float fr=mix(.92,.34,smoothstep(0.,.75,d));c=c*fr*vec3(.86,.93,1.08)+deep*(.16+.55*d);c+=vec3(1.,.72,.42)*smoothstep(.40,.62,n)*(1.-d)*.16;c*=1.-.42*smoothstep(.35,1.,d);c+=vec3(1.,.45,.12)*aura*exp(-pow((v.x-.5)*2.4,2.))*smoothstep(0.,.5,d)*.30;gl_FragColor=vec4(c,1.);}` });
-    const quad = new Mesh(new PlaneGeometry(2, 2), this.water); quad.frustumCulled = false; quad.renderOrder = -100; this.scene.add(quad);
+    this.water = this.groundOf(this.look);
+    const quad = this.quad = new Mesh(new PlaneGeometry(2, 2), this.water); quad.frustumCulled = false; quad.renderOrder = -100; this.scene.add(quad);
     this.key.castShadow = true; this.key.shadow.mapSize.set(1024, 1024); this.key.shadow.radius = 4; this.key.shadow.bias = -0.0008; this.key.shadow.normalBias = 1.2;
-    const rim = new DirectionalLight('#7f9bff', 1.1); rim.position.set(300, 260, -400); this.scene.add(this.key, this.key.target, rim, new HemisphereLight('#a9b8ff', '#7a4a3a', 0.7), this.flash, this.fuseLight);
+    const rim = this.rim; rim.position.set(300, 260, -400); this.scene.add(this.key, this.key.target, rim, this.hemi, this.flash, this.fuseLight);
     this.scene.environment = this.studio();
     this.ropeU = ropeMaterial(); this.rope = new Mesh(new SphereGeometry(1, 4, 4), this.ropeU); this.rope.visible = false; this.scene.add(this.rope);
     for (let i = 1; i < FUSE_MOVES; i++) { const b = new Mesh(knobGeometry, brass); b.visible = false; this.beads.push(b); this.scene.add(b); }
     const world = (x: number, y: number): [number, number] => [x - this.vw / 2, this.vh * HORIZON - y];
     this.fx = new Fireworks(this.scene, this.back, this.time); this.fx.calm = save.settings.calm; this.fx.toWorld = world; this.fx.toUv = (x, y) => [x / this.vw, 1 - y / this.vh];
-    this.fx.onLight = (x, y, c, p) => { const [wx, wy] = world(x, y); this.flash.position.set(wx, wy, 260); this.flash.color.copy(c); this.flash.intensity = Math.max(this.flash.intensity, 3.4 * p); this.board.boom.copy(c).multiplyScalar(0.8 * p); };
-    this.board = new Board(this.scene, this.time, this.fx, () => this.area(), () => this.skySpot(), world);
+    this.fx.onLight = (x, y, c, p) => { const [wx, wy] = world(x, y); this.flash.position.set(wx, wy, 260); this.flash.color.copy(c); this.flash.intensity = Math.max(this.flash.intensity, 3.4 * p * this.look.light.flash); this.board.boom.copy(c).multiplyScalar(0.8 * p); };
+    this.board = new Board(this.scene, this.time, this.fx, () => this.area(), () => this.skySpot(), world, () => ({ w: this.vw, h: this.vh }), this.look); this.applyLook();
     const memory = (navigator as { deviceMemory?: number }).deviceMemory ?? 8; this.quality = memory <= 2 ? 1 : memory <= 4 ? 2 : 3;
     try { const q = parseInt(localStorage.getItem(QKEY) ?? '', 10); if (q >= 0 && q < 4) this.quality = q; } catch { /* private mode */ }
     this.pipeline(); this.resized();
@@ -64,9 +64,21 @@ float fr=mix(.92,.34,smoothstep(0.,.75,d));c=c*fr*vec3(.86,.93,1.08)+deep*(.16+.
     for (const [x, y, z, w, h, c, p] of [[-7, 8, 6, 6, 5, '#ffe6c4', 8], [8, 3, 6, 2.2, 9, '#ffc58a', 4], [0, -6, 8, 12, 1.6, '#ffb060', 3], [6, 8, -6, 6, 4, '#8aa8ff', 5]] as const) { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(p), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }
     return pm.fromScene(s, 0.03).texture;
   }
+  private groundOf(look: Look): ShaderMaterial {
+    return new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { bg: { value: null }, wl: { value: 0.58 }, t: { value: 0 }, asp: { value: 0.5 }, aura: { value: 0 }, boom: { value: new Color(0) }, ...look.uniforms }, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: `${NOISE}varying vec2 v;uniform sampler2D bg;uniform float wl,t,asp,aura;uniform vec3 boom;\n${look.ground}` });
+  }
+  private applyLook(): void {
+    const { key, hemi, rim, env } = this.look.light; this.key.color.set(key[0]); this.key.intensity = key[1]; this.hemi.color.set(hemi[0]); this.hemi.groundColor.set(hemi[1]); this.hemi.intensity = hemi[2]; this.rim.color.set(rim[0]); this.rim.intensity = rim[1]; this.scene.environmentIntensity = env;
+    this.beads.forEach((b) => { b.material = this.look.bead; }); document.documentElement.dataset.look = this.look.id; this.look.enter?.(this.scene);
+  }
+  /** Changes the whole look while the game is running. */
+  setLook(id: string): void {
+    this.look = lookById(id); try { localStorage.setItem(LOOK_KEY, id); } catch { /* private mode */ }
+    this.water.dispose(); this.water = this.quad.material = this.groundOf(this.look); this.applyLook(); this.board.setLook(this.look); this.back.reset(); this.pipeline(); this.resized();
+  }
   private pipeline(): void {
     const q = QUALITY[this.quality]; this.comp?.dispose(); this.comp = new EffectComposer(this.r, new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: q.aa }));
-    this.comp.addPass(new RenderPass(this.scene, this.cam)); this.bloom = new UnrealBloomPass(new Vector2(4, 4), 0.28, 0.42, 1.0); this.bloom.enabled = q.bloom; this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.key.castShadow = q.shadow;
+    this.comp.addPass(new RenderPass(this.scene, this.cam)); this.bloom = new UnrealBloomPass(new Vector2(4, 4), this.look.light.bloom, 0.42, 1.0); this.bloom.enabled = q.bloom; this.comp.addPass(this.bloom); this.comp.addPass(new OutputPass()); this.key.castShadow = q.shadow;
   }
   setQuality(q: number, auto = false): void { this.quality = q; this.autoQuality = auto; this.pipeline(); this.resized(); }
 
@@ -92,7 +104,7 @@ float fr=mix(.92,.34,smoothstep(0.,.75,d));c=c*fr*vec3(.86,.93,1.08)+deep*(.16+.
   /** Space for the tubes: below the skyline, above the booster bar. */
   area(): Area { const w = Math.min(this.vw - 14, 620), top = this.vh * HORIZON - this.vh * 0.035, bottom = this.vh - 104; return { x: (this.vw - w) / 2, y: top, w, h: bottom - top }; }
   skySpot() { const top = 138 + this.safeTop, bottom = Math.max(top + 30, this.vh * HORIZON * 0.72); return { x: this.vw * (0.2 + Math.random() * 0.6), y: top + Math.random() * (bottom - top) }; }
-  setCity(index: number, lit: number): void { this.city = [index, lit]; const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
+  setCity(index: number, lit: number): void { this.city = [index, lit]; const below = this.back.setCity(index, lit, this.vw, this.vh, this.camZ, this.eye); this.back.undress(); this.look.dress?.(this.back, { index, lit, vw: this.vw, vh: this.vh, camZ: this.camZ, eye: this.eye }); this.water.uniforms.wl.value = 1 - (this.vh * HORIZON + below) / this.vh; }
   shake(power: number): void { if (!save.settings.calm) this.shakeV = 1.6 + power * 0.9; }
   setFuse(moves: number): void { this.fuse.on = moves > 0; this.fuse.value = moves / FUSE_MOVES; if (moves === FUSE_MOVES) this.fuse.shown = Math.max(this.fuse.shown, 0.02); }
   setAura(on: boolean): void { this.time.kill(this.aura); this.time.to(this.aura, { a: on ? 1 : 0 }, { ms: 500 }); }
@@ -110,7 +122,7 @@ float fr=mix(.92,.34,smoothstep(0.,.75,d));c=c*fr*vec3(.86,.93,1.08)+deep*(.16+.
     if (document.hidden) return;
     this.now += dt; const steps = dt > 0.05 ? 2 : 1; for (let i = 0; i < steps; i++) { this.time.step((dt * 1000) / steps); this.fx.update(dt / steps); }
     if (this.ambient !== 'off' && this.now > this.nextAmbient) { const f = this.ambient === 'finale', p = this.skySpot(); this.nextAmbient = this.now + (f ? 0.42 : 1.5) + Math.random() * (f ? 0.3 : 1.4); this.fx.burst(p.x, p.y, Math.floor(Math.random() * 9), f ? 0.55 : 0.6 + Math.random() * 0.3); }
-    this.flash.intensity *= Math.exp(-4.2 * dt); this.board.boom.multiplyScalar(Math.exp(-4.2 * dt)); this.board.party = this.aura.a; this.water.uniforms.aura.value = this.aura.a; this.water.uniforms.t.value = this.now;
+    this.flash.intensity *= Math.exp(-4.2 * dt); this.board.boom.multiplyScalar(Math.exp(-4.2 * dt)); this.board.party = this.aura.a; this.water.uniforms.aura.value = this.aura.a; this.water.uniforms.t.value = this.now; (this.water.uniforms.boom.value as Color).copy(this.board.boom);
     this.board.sync(dt); this.drawRope(dt);
     this.shakeV *= Math.exp(-9 * dt); const s = this.shakeV; this.cam.position.x = Math.sin(this.now * 71) * s; this.cam.position.y = Math.sin(this.now * 83 + 1) * s; this.cam.updateMatrixWorld();
     this.back.render(this.r, this.cam, dt, this.now); this.comp.render(dt);

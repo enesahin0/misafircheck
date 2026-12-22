@@ -1,0 +1,2 @@
+html[data-look=quay]{--glass:#211c55;--rim:inset 0 0 0 1.5px rgba(215,154,78,.5),0 4px 10px rgba(5,2,30,.35)}
+html[data-look=quay] .boost{background:#3b3488;box-shadow:inset 0 0 0 1.5px rgba(215,154,78,.6),0 4px 0 #17133f}

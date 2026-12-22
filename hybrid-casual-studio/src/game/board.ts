@@ -1,8 +1,8 @@
 /** Draws the tubes and plays every move animation. Holds no rules: it only shows what rules.ts decided. */
-import { Color, Group, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, type Object3D, type Scene, type ShaderMaterial } from 'three';
+import { Color, Group, Mesh, type Object3D, type Scene, type ShaderMaterial } from 'three';
 import { CAP, canPour, colorOf, isHidden, topGroup, type MoveResult, type State } from '../core/rules';
 import { ease, type Clock } from '../gfx/clock';
-import { BULBS, HALO, brass, brassGeometry, bulbGeometry, dropGeometry, dropMaterial, glassGeometry, glassMaterial, haloMaterial, knobGeometry, plank, shells, socketGeometry, waterGeometry, waterMaterial, wood } from '../gfx/props';
+import type { Look, RackParts, TubeSkin } from '../looks/look';
 import { audio } from '../services/audio';
 import { buzz } from '../services/haptics';
 import { PAINTS, STEP, TUBE_H, TUBE_W } from './textures';
@@ -10,9 +10,8 @@ import type { Fireworks } from './fireworks';
 
 /** One shell. x and y are CSS pixels, like taps; `sync` moves the model there. */
 interface ShellView { kind: string; mesh: Mesh; x: number; y: number; z: number; sx: number; sy: number; roll: number; spin: number; lift: number }
-interface TubeView { x: number; y: number; dx: number; k: number; sq: number; body: Group; glass: ShaderMaterial; halo: ShaderMaterial; glow: { a: number; tint: Color }; water: Mesh; drop: Mesh; wet: number; shells: ShellView[]; busy: number }
+interface TubeView { x: number; y: number; dx: number; k: number; sq: number; body: Group; skin: TubeSkin; glow: { a: number; tint: Color }; wet: number; shells: ShellView[]; busy: number }
 export interface Area { x: number; y: number; w: number; h: number }
-const haloPlane = new PlaneGeometry(...HALO);
 
 export class Board {
   tubes: TubeView[] = [];
@@ -21,17 +20,16 @@ export class Board {
   private state!: State;
   private hint: { stop: () => void } | null = null;
   private rack = new Group();
-  private bulbs: InstancedMesh | null = null;
-  private sockets: InstancedMesh | null = null;
-  private wood = wood();
+  private parts: RackParts | null = null;
   private time = 0;
   /** where the fuse rope hangs: left end, right end, height */
   rope = { x0: 0, x1: 0, y: 0 };
   /** 0..1 party mode of the string lights */
   party = 0;
   boom = new Color(0);
-  constructor(private scene: Scene, private clock: Clock, private fx: Fireworks, private area: () => Area, private skySpot: () => { x: number; y: number }, private toWorld: (x: number, y: number) => [number, number]) { scene.add(this.rack); }
+  constructor(private scene: Scene, private clock: Clock, private fx: Fireworks, private area: () => Area, private skySpot: () => { x: number; y: number }, private toWorld: (x: number, y: number) => [number, number], private screen: () => { w: number; h: number }, private look: Look) { scene.add(this.rack); }
 
+  setLook(look: Look): void { const st = this.tubes.length ? this.state : null; this.clear(); this.look = look; if (st) this.show(st, false); }
   /** (Re)creates everything from the state. */
   show(state: State, intro: boolean): void {
     this.clear();
@@ -48,23 +46,17 @@ export class Board {
     for (const t of this.tubes) { this.clock.kill(t); this.clock.kill(t.glow); t.shells.forEach((o) => this.drop(o)); this.scene.remove(t.body); t.body.traverse((o) => { const m = (o as Mesh).material as ShaderMaterial | undefined; if (m?.isShaderMaterial) m.dispose(); }); }
     this.tubes = []; this.selected = -1; this.clearRack();
   }
-  private clearRack(): void { this.rack.traverse((o: Object3D) => { const m = o as Mesh; if (m.isMesh && m.userData.own) m.geometry.dispose(); }); this.rack.clear(); this.bulbs?.dispose(); this.sockets?.dispose(); this.bulbs = null; }
+  private clearRack(): void { this.rack.traverse((o: Object3D) => { const m = o as Mesh; if (m.isMesh && m.userData.own) m.geometry.dispose(); }); this.rack.clear(); this.parts?.dispose?.(); this.parts = null; }
   private drop(o: ShellView): void { this.clock.kill(o); this.scene.remove(o.mesh); }
 
   private makeShell(s: number): ShellView {
-    const kind = isHidden(s) ? 'hidden' : `s${colorOf(s)}`, mesh = new Mesh(isHidden(s) ? shells.hidden : shells.colors[colorOf(s)], shells.mat);
+    const kind = isHidden(s) ? 'hidden' : `s${colorOf(s)}`, mesh = new Mesh(isHidden(s) ? this.look.shells.hidden : this.look.shells.colors[colorOf(s)], this.look.shells.mat);
     mesh.castShadow = mesh.receiveShadow = true; this.scene.add(mesh);
     return { kind, mesh, x: 0, y: 0, z: 0, sx: 1, sy: 1, roll: 0, spin: 0, lift: 0 };
   }
   private makeTube(i: number): void {
-    const body = new Group(), glass = glassMaterial(), halo = haloMaterial(), wet = this.state.soaked[i];
-    const h = new Mesh(haloPlane, halo); h.position.z = -0.75; h.renderOrder = -1;
-    const back = new Mesh(glassGeometry, glass.clone()); (back.material as ShaderMaterial).side = 1; (back.material as ShaderMaterial).uniforms.glow = glass.uniforms.glow; back.renderOrder = 1;
-    const metal = new Mesh(brassGeometry, brass); metal.castShadow = metal.receiveShadow = true;
-    const water = new Mesh(waterGeometry, waterMaterial()), drop = new Mesh(dropGeometry, dropMaterial), front = new Mesh(glassGeometry, glass); water.renderOrder = 3; front.renderOrder = 4; drop.position.set(0, 0.15, 0.72); drop.renderOrder = 5;
-    water.visible = drop.visible = wet;
-    body.add(h, back, metal, water, drop, front); this.scene.add(body);
-    this.tubes[i] = { x: 0, y: 0, dx: 0, k: 1, sq: 0, busy: 0, body, glass, halo, glow: { a: 0, tint: new Color('#fff') }, water, drop, wet: wet ? 1 : 0, shells: this.state.tubes[i].map((s) => this.makeShell(s)) };
+    const wet = this.state.soaked[i], skin = this.look.tube(wet); this.scene.add(skin.group);
+    this.tubes[i] = { x: 0, y: 0, dx: 0, k: 1, sq: 0, busy: 0, body: skin.group, skin, glow: { a: 0, tint: new Color('#fff') }, wet: wet ? 1 : 0, shells: this.state.tubes[i].map((s) => this.makeShell(s)) };
   }
 
   /** Computes size and position of every tube for the current screen. */
@@ -86,21 +78,14 @@ export class Board {
     });
     this.buildRack(a, perRow, pitch, top, rowH, gapY * s);
   }
-  /** Wooden shelves with brass posts and a string of warm bulbs; the fuse rope hangs between the posts. */
   private buildRack(a: Area, perRow: number[], pitch: number, top: number, rowH: number, gap: number): void {
     this.clearRack();
-    const s = this.s, cx = a.x + a.w / 2, wide = Math.max(...perRow) * pitch + 0.22 * s, own = (g: any, m: any, x: number, y: number, z: number, k = s) => { const o = new Mesh(g, m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, z * s); o.scale.setScalar(k); o.castShadow = o.receiveShadow = true; o.userData.own = true; this.rack.add(o); return o; };
-    const spots: [number, number][] = [], th = 0.3;
-    perRow.forEach((n, r) => {
-      const y = top + r * (rowH + gap) + rowH, w = wide; own(plank(w / s, th, 1.7), this.wood, cx, y + (th / 2 + 0.01) * s, 0);
-      const c = Math.max(5, Math.round(w / s / 0.62)); for (let i = 0; i < c; i++) spots.push([cx - w / 2 + ((i + 0.5) / c) * w, y + (th + 0.1 + 0.05 * Math.sin((i / (c - 1)) * Math.PI * Math.max(2, n))) * s]);
+    const s = this.s, { w: vw, h: vh } = this.screen();
+    this.parts = this.look.rack({
+      s, cx: a.x + a.w / 2, wide: Math.max(...perRow) * pitch + 0.22 * s, top, rowH, gap, pitch, perRow, areaTop: a.y, vw, vh, world: this.toWorld, group: this.rack,
+      add: (g, m, x, y, z, k = s) => { const o = new Mesh(g, m), [wx, wy] = this.toWorld(x, y); o.position.set(wx, wy, z * s); o.scale.setScalar(k); o.castShadow = o.receiveShadow = true; o.userData.own = true; this.rack.add(o); return o; },
     });
-    const px = wide / 2 - 0.02 * s, yTop = Math.max(a.y - 6, top - 0.75 * s), yBot = top + perRow.length * (rowH + gap) + 3.2 * s;
-    for (const q of [-1, 1]) { const h = (yBot - yTop) / s; own(plank(0.24, h, 0.24, 0.05), this.wood, cx + q * px, (yTop + yBot) / 2, -0.82); const k = own(knobGeometry, brass, cx + q * px, yTop - 0.08 * s, -0.82); k.userData.own = false; }
-    this.rope = { x0: cx - px, x1: cx + px, y: yTop + 0.16 * s };
-    const m = new Matrix4(), n = spots.length; this.bulbs = new InstancedMesh(bulbGeometry, new MeshBasicMaterial(), n); const sockets = this.sockets = new InstancedMesh(socketGeometry, brass, n);
-    spots.forEach(([x, y], i) => { const [wx, wy] = this.toWorld(x, y); m.makeScale(s, s, s).setPosition(wx, wy, 0.86 * s); this.bulbs!.setMatrixAt(i, m); this.bulbs!.setColorAt(i, BULBS[i % 4]); m.setPosition(wx, wy + 0.1 * s, 0.86 * s); sockets.setMatrixAt(i, m); });
-    this.bulbs.frustumCulled = sockets.frustumCulled = false; this.rack.add(this.bulbs, sockets);
+    this.rope = this.parts.rope;
   }
   private spotAt(x: number, y: number, height: number) { return { x, y: y + (TUBE_H / 2 - 0.72 - height * STEP) * this.s }; }
   private spot(tube: number, height: number) { const t = this.tubes[tube]; return this.spotAt(t.x, t.y, height); }
@@ -183,7 +168,7 @@ export class Board {
       const top = a.shells.at(-1)!;
       this.clock.after(170, () => {
         audio.reveal();
-        const color = colorOf(this.state.tubes[from].at(-1) ?? 0), swap = () => { if (top.kind !== 'hidden') return; top.kind = `s${color}`; top.mesh.geometry = shells.colors[color]; };
+        const color = colorOf(this.state.tubes[from].at(-1) ?? 0), swap = () => { if (top.kind !== 'hidden') return; top.kind = `s${color}`; top.mesh.geometry = this.look.shells.colors[color]; };
         this.clock.to(top, { spin: Math.PI * 2 }, { ms: 340, ease: ease.outCubic, step: (t) => { if (t > 0.18) swap(); }, done: () => { swap(); top.spin = 0; } });
         this.fx.sparks(top.x, top.y, 0xffe2a0, 12, 110, 0.12);
       });
@@ -197,7 +182,7 @@ export class Board {
     this.clock.kill(t.glow); t.glow.tint.set(PAINTS[r.color].hex); t.glow.a = 1.7;
     this.clock.to(t, { sq: 0.13 }, { ms: 90, yoyo: true, ease: ease.outQuad });
     gone.forEach((o, h) => {
-      this.clock.kill(o); o.mesh.material = shells.hot; o.mesh.castShadow = false;
+      this.clock.kill(o); o.mesh.material = this.look.shells.hot; o.mesh.castShadow = false;
       this.clock.to(o, { y: rimY, sx: 0.4, sy: 0.7 }, { ms: 110, delay: 20 + (CAP - h) * 11, ease: ease.inCubic, done: () => this.drop(o) });
     });
     const rise = Math.max(250, 380 - r.chain * 18);
@@ -217,7 +202,7 @@ export class Board {
       this.clock.after(240, () => {
         audio.splash(); buzz('medium');
         this.fx.sparks(t.x, t.y, 0x7fd4ff, 34, 260, 0.2); this.fx.puff(t.x, t.y - this.s, 9, 0xd8efff);
-        this.clock.to(t, { wet: 0 }, { ms: 320, done: () => { t.water.visible = t.drop.visible = false; } });
+        this.clock.to(t, { wet: 0 }, { ms: 320, });
       });
     }
   }
@@ -243,15 +228,14 @@ export class Board {
 
   /** Moves the models to where the numbers above say they are. */
   sync(dt: number): void {
-    this.time += dt; const s = this.s, time = this.time, bulb = new Color();
+    this.time += dt; const s = this.s, time = this.time;
     this.tubes.forEach((t, i) => {
       const [x, y] = this.toWorld(t.x + t.dx, t.y), k = s * Math.max(0.001, t.k), foot = (t.sq * TUBE_H * k) / 2;
       t.body.position.set(x, y - foot, 0); t.body.scale.set(k * (1 + t.sq * 0.6), k * (1 - t.sq), k * (1 + t.sq * 0.6));
-      t.halo.uniforms.alpha.value = t.glow.a; (t.halo.uniforms.tint.value as Color).copy(t.glow.tint); (t.glass.uniforms.glow.value as Color).copy(t.glow.tint).multiplyScalar(t.glow.a * 0.55); (t.glass.uniforms.boom.value as Color).copy(this.boom);
-      if (t.water.visible) { const m = t.water.material as ShaderMaterial; m.uniforms.t.value = time + i; m.uniforms.alpha.value = t.wet; const g = 1 + (1 - t.wet) * 0.2; t.water.scale.set(g, 1, g); t.drop.scale.setScalar(Math.max(0.001, t.wet * (1 + Math.sin(time * 3 + i) * 0.05))); t.drop.rotation.y = time; }
+      t.skin.update({ time, glow: t.glow.a, tint: t.glow.tint, boom: this.boom, wet: t.wet, index: i });
       t.shells.forEach((o, j) => this.place(o, t.dx, i, j, y, t.k));
     });
-    if (this.bulbs) { for (let i = 0; i < this.bulbs.count; i++) { const wave = 0.5 + 0.5 * Math.sin(time * (this.party > 0.5 ? 9 : 1.6) - i * 0.9); this.bulbs.setColorAt(i, bulb.copy(BULBS[i % 4]).multiplyScalar(1.15 + wave * (0.45 + 2.2 * this.party))); } this.bulbs.instanceColor!.needsUpdate = true; }
+    this.parts?.update?.(time, this.party, this.boom);
   }
   private place(o: ShellView, dx: number, i: number, j: number, _ty: number, _k: number): void {
     const s = this.s, [x, y] = this.toWorld(o.x + dx, o.y - o.lift * s), up = o.lift * 2;
