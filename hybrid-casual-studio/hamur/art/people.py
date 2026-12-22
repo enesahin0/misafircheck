@@ -80,8 +80,9 @@ def chef(glad=False):
     P=mat('#d9483f',.6); blob([((0,-.50,-.95),(.62,.18,.5))],P,.04,10)
 def shot(n,glad):
     s=reset(480,480,int(__import__('os').environ.get('SPP','40'))); world('#fff3df','#c79a72',.6); area((-6,-8,8),(0,0,1.2),1500,3,'#ffe3b4'); area((7,-7,3),(0,0,1.2),420,6,'#ffe0d2'); area((2,6,7),(0,0,1.5),900,3,'#ffd9a0')
-    if n=='chef': chef(glad); camera((.35,-14,2.3),(.35,0,1.24),ortho=4.55)
+    if n=='face': person('kemal',glad); camera((0,-14,2.3),(0,0,1.62),ortho=3.62)   # the chef without his arm, for the round button and the speech strip
+    elif n=='chef': chef(glad); camera((.35,-14,2.3),(.35,0,1.24),ortho=4.55)
     else: person(n,glad); camera((0,-14,2.3),(0,0,1.24),ortho=4.15)
-    s.view_settings.look='None'; render(('glad_' if glad else 'who_')+n.strip('_')+'.png')
+    s.view_settings.look='None'; render('face_'+('glad' if glad else 'chef')+'.png' if n=='face' else ('glad_' if glad else 'who_')+n.strip('_')+'.png')
 if __name__=='__main__':
     for a in sys.argv[1:]: shot(a.strip('+'),a.endswith('+'))
