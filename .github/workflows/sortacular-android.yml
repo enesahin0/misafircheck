@@ -1,0 +1,78 @@
+# Builds the Android test APK on every push that touches the game.
+# When the four signing secrets exist, "Run workflow" can also build the signed store bundle (AAB).
+name: Sortacular Android
+
+on:
+  push:
+    paths: ['hybrid-casual-studio/**', '.github/workflows/sortacular-android.yml']
+  workflow_dispatch:
+    inputs:
+      store:
+        description: 'Also build the signed Play Store bundle (AAB)'
+        type: boolean
+        default: false
+      version:
+        description: 'Version shown to players'
+        default: '1.0.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sortacular-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: hybrid-casual-studio
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      VERSION_NAME: ${{ inputs.version || '1.0.0' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: hybrid-casual-studio/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm test
+      - run: npm run android:sync
+      - name: Build test APK
+        run: cd android && ./gradlew assembleDebug --console=plain
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sortacular-test-apk
+          path: hybrid-casual-studio/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Check store settings
+        if: ${{ inputs.store }}
+        run: npm run check:release
+      - name: Build signed store bundle
+        if: ${{ inputs.store }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "::error::Signing secrets are missing. See 04_TEKNIK_MIMARI_VE_APK.md"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          cd android && RELEASE_KEYSTORE="$RUNNER_TEMP/upload.jks" ./gradlew bundleRelease --console=plain
+      - uses: actions/upload-artifact@v7
+        if: ${{ inputs.store }}
+        with:
+          name: sortacular-play-store-aab
+          path: hybrid-casual-studio/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error

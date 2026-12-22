@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-single/
+*.log
+*.apk
+*.aab
+*.jks
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties

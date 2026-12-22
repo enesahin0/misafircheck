@@ -1,0 +1,7 @@
+{
+  "appId": "com.sortacular.game",
+  "appName": "Sortacular",
+  "webDir": "dist",
+  "backgroundColor": "#0a0b2e",
+  "android": { "allowMixedContent": false }
+}

@@ -1,0 +1,12 @@
+[
+  { "id": "remove_ads_forever", "kind": "permanent", "usd": 6.99, "grant": { "noAds": true, "gems": 500 } },
+  { "id": "starter_pack", "kind": "once", "usd": 1.99, "grant": { "gems": 300, "undo": 2, "tube": 1 } },
+  { "id": "gems_100", "kind": "consumable", "usd": 0.99, "grant": { "gems": 100 } },
+  { "id": "gems_550", "kind": "consumable", "usd": 4.99, "grant": { "gems": 550 } },
+  { "id": "gems_1200", "kind": "consumable", "usd": 9.99, "grant": { "gems": 1200 } },
+  { "id": "gems_2600", "kind": "consumable", "usd": 19.99, "grant": { "gems": 2600 } },
+  { "id": "gems_4050", "kind": "consumable", "usd": 29.99, "grant": { "gems": 4050 } },
+  { "id": "streak_shield_3", "kind": "consumable", "usd": 1.99, "grant": { "shield": 3 } },
+  { "id": "piggy_bank", "kind": "consumable", "usd": 4.99, "grant": { "piggy": true } },
+  { "id": "out_of_moves_offer", "kind": "consumable", "usd": 1.99, "grant": { "moves": 5, "tube": 1, "gems": 100 } }
+]
