@@ -4,7 +4,7 @@ Popati'den tamamen ayrı bir oyun. Kod `hamur/` klasöründe; ortak tek şey gel
 
 Adı kurucu seçti (22 Aralık). Mağaza aramasında aynı adlı oyun çıkmadı; marka kaydı **bakılmadı**.
 
-**Renkler (22 Aralık):** kurucu eski koyu ahşabı "iç karartıcı" buldu. Ana takım artık kiraz kırmızısı `#e8262b`, süt beyazı `#fff8ea`, açık akçaağaç masa, nane yeşili tepsi ve tezgâh önü, güneş sarısı. Fırının duvarı düz karo, şimdilik açık mavi (`oven.py` içinde `WALL`: mavi, nane, sari, pembe, lila; seçim kurucuda). Koyu kahverengi zemin kullanılmaz; ışık beyaz gün ışığıdır.
+**Renkler (22 Aralık):** kurucu eski koyu ahşabı "iç karartıcı" buldu. Ana takım artık kiraz kırmızısı `#e8262b`, süt beyazı `#fff8ea`, açık akçaağaç masa, nane yeşili tepsi ve tezgâh önü, güneş sarısı. Fırının duvarı düz karo, **açık mavi** (kurucu seçti; öteki denemeler `oven.py` içinde `WALL`). Koyu kahverengi zemin kullanılmaz; ışık beyaz gün ışığıdır.
 
 ## Kural
 
