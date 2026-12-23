@@ -15,8 +15,8 @@ export const canBuy = (own: readonly string[], coins: number) => { const p = tar
 /** One cookie is worth up to 10: the cutting 4, the baking 2, the icing 4. `gold` = the colour was right the first time. */
 export const worth = (cut: number, gold: boolean, ice: number) => Math.max(1, Math.round(4 * cut + (gold ? 2 : 1) + 4 * ice));
 export interface Bill { sale: number; tip: number; sum: number }
-/** The guests pay for every cookie and leave a tip: a little always, a quarter more when all three seals were won in this go, and one coin for every piece of the bakery. An order box pays double. */
-export function bill(cookies: readonly { cut: number; ice: number }[], gold: boolean, all: boolean, pieces: number, box = false): Bill { const k = box ? 2 : 1, sale = k * cookies.reduce((a, c) => a + worth(c.cut, gold, c.ice), 0), tip = cookies.length ? 3 + pieces + (all ? Math.round(sale / 4) : 0) : 0; return { sale, tip, sum: sale + tip }; }
+/** The guests pay for every cookie and leave a tip: a little always, a quarter more when all three seals were won in this go, and one coin for every piece of the bakery. An order box pays double. `more` = the extra share for a hard order (order.ts). */
+export function bill(cookies: readonly { cut: number; ice: number }[], gold: boolean, all: boolean, pieces: number, box = false, more = 0): Bill { const k = box ? 2 : 1, sale = k * cookies.reduce((a, c) => a + worth(c.cut, gold, c.ice), 0), tip = cookies.length ? 3 + pieces + (all ? Math.round(sale / 4) : 0) + Math.round(sale * more) : 0; return { sale, tip, sum: sale + tip }; }
 /** A level pays in full once. Played again it pays what is better than the best go so far, but always at least one coin for each cookie, so nobody works for nothing and nobody has to play the same level over and over. */
 export const pay = (sum: number, best: number | undefined, cookies: number) => (best === undefined ? sum : Math.max(sum - best, cookies));
 /** players who finished levels before there was money get it afterwards */

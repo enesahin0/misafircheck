@@ -28,8 +28,8 @@ def icon2(k):
         for i in range(8): g=g.union(affinity.rotate(Polygon([(-.20,.4),(.20,.4),(.13,.86),(-.13,.86)]),i*45,origin=(0,0)))
         slab(br,rnd(g,.05),0,.3,.07); slab(w,Point(0,0).buffer(.25,30),.2,.34,.03)
     if k in('heart','heart0','fast','ask'):   # lives, and what kind of order it is
-        P=[(16*math.sin(t)**3/19.,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/19.) for t in np.linspace(0,2*math.pi,90)[:-1]]; g=Polygon(P).buffer(-.24,24).buffer(.27,24).simplify(.004)
-        if k[:5]=='heart': slab(mat('#f0263a',.16,coat=1) if k=='heart' else mat('#ecc9b4',.6),g,0,.42,.20)
+        P=[(16*math.sin(t)**3/19.,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))/19.) for t in np.linspace(0,2*math.pi,90)[:-1]]; g=Polygon(P).buffer(-.30,32).buffer(.335,32).simplify(.002)
+        if k[:5]=='heart': slab(mat('#f0263a',.16,coat=1) if k=='heart' else mat('#ecc9b4',.6),g,0,.40,.15)
         else: slab(mat('#ffc52e' if k=='fast' else '#3fb7a2',.25,coat=1),Point(0,0).buffer(.86,48),0,.26,.10)
         if k=='fast': slab(w,Point(0,0).buffer(.62,40),.18,.32,.03); [tube(mat('#c4242a',.3,coat=.8),[(0,0,.38),b],.07) for b in ((0,.42,.38),(.30,-.17,.38))]
         if k=='ask': tube(w,[(-.27,.24,.34),(-.22,.42,.34),(0,.50,.34),(.23,.40,.34),(.25,.17,.34),(.05,-.02,.34),(0,-.22,.34)],.105); sphere(w,(0,-.50,.33),(.125,.125,.09))

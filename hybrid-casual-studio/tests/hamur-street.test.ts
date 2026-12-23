@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FLOORS, PIECES, PRICE, SET, STARS, WALLS, bill, canBuy, known, offer, pay, stars, target, worth } from '../hamur/src/street.ts';
+import { extra, order } from '../hamur/src/order.ts';
 import HL from '../hamur/src/hand.json' with { type: 'json' };
 const sizes = (HL as { t: unknown[] }[]).slice(0, -1).map((l) => l.t.length);
 /** plays all levels in order, buys the cheapest piece whenever there is money; gives the level after which each star came */
-function year(cut: number, ice: number, gold: (i: number) => boolean, all: (i: number) => boolean) { const own: string[] = [], at: number[] = [], buys: number[] = []; let coins = 0; sizes.forEach((n, i) => { coins += bill(Array(n).fill({ cut, ice }), gold(i), all(i), own.length).sum; let p = target(own); while (p && coins >= PRICE[p]) { coins -= PRICE[p]; own.push(p); buys.push(i + 1); if (stars(own) > at.length) at.push(i + 1); p = target(own); } }); return { at, buys, coins }; }
+function year(cut: number, ice: number, gold: (i: number) => boolean, all: (i: number) => boolean) { const own: string[] = [], at: number[] = [], buys: number[] = []; let coins = 0; sizes.forEach((n, i) => { coins += bill(Array(n).fill({ cut, ice }), gold(i), all(i), own.length, false, extra(order(i), !all(i), !all(i))).sum; let p = target(own); while (p && coins >= PRICE[p]) { coins -= PRICE[p]; own.push(p); buys.push(i + 1); if (stars(own) > at.length) at.push(i + 1); p = target(own); } }); return { at, buys, coins }; }
 describe('money and the bakery', () => {
   it('better cookies are worth more', () => { expect(worth(1, true, 1)).toBe(10); expect(worth(0, false, 0)).toBe(1); expect(worth(0.9, true, 0.9)).toBeGreaterThan(worth(0.6, true, 0.6)); expect(bill([{ cut: 1, ice: 1 }], true, true, 5)).toEqual({ sale: 10, tip: 11, sum: 21 }); expect(bill([], true, true, 5).sum).toBe(0); });
   it('the first piece can be bought after the first level, however badly it went', () => { const b = bill([{ cut: 0.55, ice: 0.3 }], false, false, 0); expect(canBuy([], b.sum)).toBe(true); });

@@ -28,7 +28,7 @@
 {"t":[["star","moon"],["tree","candy"]],"a":15.2,"k":1,"c":["yb","gg"],"d":{"ax":0,"at":0.74,"a":"y","b":"b"},"p":1,"n":2},
 {"t":[["crown","crown","candy"],["carrot","carrot","candy"]],"a":20,"p":1,"n":2,"k":1},
 {"t":[["star","moon","tree"],["heart","candy","candy"]],"a":21.8,"k":1,"c":["wwc","mmm"],"d":{"ax":0,"at":-0.03,"a":"w","b":"c"},"p":1,"n":2},
-{"t":[["man","man","crown","candy"]],"a":18,"p":1,"n":2,"k":1},
+{"t":[["man","man","crown","candy"]],"a":19.1,"p":1,"n":2,"k":1},
 {"t":[["candy","moon","heart"],["star","heart"]],"a":20.4,"k":1,"c":["yyb","gg"],"d":{"ax":0,"at":-0.13,"a":"b","b":"y"},"p":1,"n":2},
 {"t":[["man","tree","candy"],["tree","tree"]],"a":21.7,"p":2,"n":1,"k":1},
 {"t":[["tree","candy","heart","moon"],["star","heart"]],"a":24.2,"k":1,"c":["wwcc","mm"],"d":{"ax":0,"at":0.18,"a":"c","b":"w"},"p":2,"n":1},
