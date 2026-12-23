@@ -19,6 +19,7 @@ for f in sorted(glob.glob(B+'/m_*.npz')):
     if 'g_p' in z: H[n]['g']=mesh(z,'g_')
     a=np.asarray(Image.open(f'{B}/t_{n}.png').convert('RGB')).astype(float)
     for lim in (30,22,16): b=np.asarray(Image.fromarray(a.round().astype('uint8')).filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(.8))).astype(float); w=np.clip(1.5-np.abs(a-b).max(2,keepdims=True)/lim,0,1); a=a*(1-w)+b*w   # takes the grain out, leaves the edges
+    if n in('hali','kutu','kapak'): k=np.clip((70-a.max(2,keepdims=True))/40,0,1); a=a*(1-k)+np.array((205,188,165))*k   # sides that lie on the floor are black, but they are seen when it is rolled up or opened
     im=Image.fromarray(a.round().astype('uint8'))
     im.save(f'{S}/art/oda_{n}.webp',quality=84,method=6)
 for f in sorted(glob.glob(B+'/s_*.png')):

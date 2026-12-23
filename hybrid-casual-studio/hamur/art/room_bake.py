@@ -83,7 +83,13 @@ def make(name):
         if tint and c and tuple(round(v,3) for v in c[0].inputs['Base Color'].default_value[:3])==tuple(round(v,3) for v in lin(TINT)): m.name='TINT'
     if name[:5]=='zemin' or name[-1]=='B':   # the side walls go out of sight when the room turns, so they must not leave black edges
         for k,dx in (('L',-.45),('R',.45)): r.sides[k].location.x+=dx
-    if name[:5]=='zemin': O=[o for o in r.parts['floor']]
+    if name in LOOSE:
+        for o in r.parts['wall']: o.hide_render=True
+        e=grab(LOOSE[name],(0,0,2 if name=='rulo' else .02)); O=kids(e); bpy.context.view_layer.update()
+        for o in O:
+            for sl in o.material_slots:
+                if name=='rulo' and tuple(round(v,3) for v in next(x for x in sl.material.node_tree.nodes if x.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value[:3])==tuple(round(v,3) for v in lin(TINT)): sl.material.name='TINT'
+    elif name[:5]=='zemin': O=[o for o in r.parts['floor']]
     elif name[:5]=='duvar': O=kids(r.sides[name[-1]])
     else:
         if name[:2]=='ek': bake_all([BREADS[int(name[2:])]])
@@ -93,12 +99,16 @@ def make(name):
     O=[o for o in O if o.type in('MESH','CURVE')]; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); gl=[o for o in O if o.type=='MESH' and o.data.materials and alpha(o.data.materials[0])<1]; so=[o for o in O if o not in gl]; bb=np.concatenate([pts(o,dg) for o in O]); lo,hi=bb.min(0),bb.max(0)
     f=flat(so,dg,(2.2 if name=='hali' else 2.6) if name in('hali','levha') else 1.2 if name[:2]!='ek' else .3); G=flat(gl,dg) if gl else None
     for o in O: o.hide_render=True
-    n=cull(f,name[:5]=='zemin'); unwrap(f); f.data.calc_loop_triangles(); area_=sum(p.area for p in f.data.polygons); uv=np.empty(len(f.data.loops)*2,'f'); f.data.uv_layers[0].uv.foreach_get('vector',uv); dens=(82 if name[:5] not in('duvar',) else 60)*Q; px=math.sqrt(area_*dens**2/.5); px=int(min(1024,max(96,round(px/64)*64)))
+    if name=='hali':   # it is rolled out in the game, so it needs enough lines to bend along
+        b=bmesh.new(); b.from_mesh(f.data)
+        for y in np.arange(lo[1]+.1,hi[1],.1): bmesh.ops.bisect_plane(b,geom=b.verts[:]+b.edges[:]+b.faces[:],plane_co=(0,y,0),plane_no=(0,1,0))
+        b.to_mesh(f.data); b.free()
+    n=cull(f,name[:5]=='zemin') if name not in LOOSE else len(f.data.polygons); unwrap(f); f.data.calc_loop_triangles(); area_=sum(p.area for p in f.data.polygons); uv=np.empty(len(f.data.loops)*2,'f'); f.data.uv_layers[0].uv.foreach_get('vector',uv); dens=(82 if name[:5] not in('duvar',) else 60)*Q; px=math.sqrt(area_*dens**2/.5); px=int(min(1024,max(96,round(px/64)*64)))
     if G: G.hide_render=True
-    paint_light(f,name,px); A=arrays(f,tint); 
+    paint_light(f,name,px); A=arrays(f,tint or name=='rulo'); 
     if G: B=arrays(G,False); A.update({'g_'+k:v for k,v in B.items()})
     np.savez(f'm_{name}.npz',**A,lo=lo,hi=hi); print('BAKED',name,'tris',n,'px',px,round(time.time()-t0,1),'s',flush=True)
-    if name[:5] in('duvar','zemin') or name[:2]=='ek': return
+    if name[:5] in('duvar','zemin') or name[:2]=='ek' or name in LOOSE: return
     M=1.4; cl=lambda x0,y0,x1,y1,b:(max(b[0],x0),max(b[1],y0),min(b[2],x1),min(b[3],y1)); objs=[f]; q=AT[name]
     if q[1]=='L': return
     if q[2]=='W': shade(name,'back',cl(lo[0]-M,lo[2]-M,hi[0]+M,hi[2]+.5,(-4,0,4,4.3)),K,objs); return

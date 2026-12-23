@@ -225,6 +225,21 @@ def f_giant():
     k=mat('#2a1510',.08,coat=1); wh=mat('#ffffff',.2,emit=.6)
     for q in (-1,1): sphere(k,(q*.30,.09,.20),(.115,.15,.06),parent=e); sphere(wh,(q*.30+.035,.15,.255),(.04,.045,.025),parent=e); sphere(mat('#ff8f86',.6),(q*.52,-.12,.195),(.13,.085,.02),parent=e)
     tube(k,[(.25*math.sin(t),-.16-.15*math.cos(t),.21) for t in np.linspace(-1.25,1.25,14)],.036,parent=e)
+def f_gift():
+    """the box a new thing comes in, one unit big, open at the top; the game stretches it"""
+    m=mat('#fff4e0',.35,coat=.5); r=mat(RED,.3,coat=.8)
+    for a in range(4): grab(lambda:(box(m,(0,-.47,.45),(1.0 if a%2==0 else .88,.06,.90),.02 if a%2==0 else 0),box(r,(0,-.49,.45),(.20,.055,.905),.012)),(0,0,0),a*90)
+    box(m,(0,0,.03),(.94,.94,.06),.01)
+def f_lid():
+    m=mat(RED,.3,coat=.8); c=mat('#fff4e0',.35,coat=.5); box(m,(0,0,.07),(1.10,1.10,.16),.03); box(c,(0,0,.075),(.21,1.112,.165),.02); box(c,(0,0,.075),(1.112,.21,.165),.02)
+    for s in (-1,1): tube(c,[(s*.36*math.sin(t)*math.cos(t*.5)*1.1,0,.17+.30*math.sin(t*.5)**2+.05*math.sin(t)) for t in np.linspace(.05,math.pi*1.0,18)],.055); tube(c,[(s*.05,-.02,.18),(s*.20,-.16,.21),(s*.33,-.30,.175)],.045)
+    sphere(c,(0,-.01,.21),(.10,.09,.085))
+def f_roller():
+    """lies along x and paints upwards; the sleeve takes the colour of the paint"""
+    t=mat('#f4f4f4',.55,coat=.5,bump=('n',26,.08)); cyl(t,(0,0,0),.21,1.5,.07,(0,math.pi/2,0)); w=mat('#dfe5ea',.2,.9); k=mat('#3a2a26',.4)
+    for s in (-1,1): cyl(k,(s*.765,0,0),.13,.04,.01,(0,math.pi/2,0))
+    tube(w,[(.76,0,0),(.92,0,0),(.94,-.06,-.03),(.94,-.32,-.22),(.86,-.38,-.27),(.08,-.40,-.29),(0,-.44,-.34),(0,-.58,-.55)],.035); grab(lambda:cyl(mat(RED,.25,coat=1),(0,0,-.40),.095,.80,.05),(0,-.58,-.52),0); bpy.data.objects[-1].rotation_euler=(math.radians(-38),0,0)
+LOOSE={'kutu':f_gift,'kapak':f_lid,'rulo':f_roller}   # not part of the room: they only come to bring something new
 def w_sign(gold):
     """the name board; the letters are written by the game"""
     q=(math.pi/2,0,0); e=empty((0,-.02,.45),q); n0=set(bpy.data.objects)
