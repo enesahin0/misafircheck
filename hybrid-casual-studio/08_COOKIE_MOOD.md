@@ -126,3 +126,15 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - **Gölgeler:** çizimlerin gölgesi resmin kenarında kesildiği için köşeli duruyordu. `tools/shadows.py` gölgeyi şeklin kendisinden yeniden yapar. Yeni tuş ya da tabela çizilince bu araç da çalıştırılır.
 - **Devam ve Tekrar dene** birlikte ortalanır.
 - Pizza oyunu araştırması ve sıradaki fikirler: `13_IYI_PIZZA_FIKIRLERI.md` (karar bekliyor).
+
+### Kasa ve dükkân (23 Aralık, kurucu istedi: "oyunumuz amaçsız"; yalnız elle oynanan sürüm)
+
+**Amaç:** eski, dökülen bir fırın devraldın; kurabiye satıp onu beş yıldızlı yap.
+
+- **Para:** her kurabiye en çok 10 para (kesme 4, pişirme 2, süsleme 4). Bahşiş: 3 + alınmış parça sayısı + üç mühür birden gelirse satışın dörtte biri. Sipariş kutusu iki katı. Bölüm tam parayı bir kez verir; tekrar oynanınca yalnız en iyi kazancı geçen kısım (en az kurabiye başına 1). Eski kayıtlara bitirdikleri bölümlerin parası sonradan yazılır.
+- **Dükkân önü:** menüdeki "Dükkân" ile ya da bölüm sonunda alınabilecek bir şey varken "Dükkâna git" ile açılır; tente geçişi aynı. 15 parça, üçerli beş takım; her takım bir yıldız. Sıra: temiz cam, saksılar, duvar boyası | kara tahta, kapı, tente | ışıklar, cam çiçekleri, bank | sokak lambası, çatı, kahve masası | bisiklet, balonlar, dev kurabiye. Fiyatlar 6'dan 220'ye (`src/street.ts`).
+- **Renkler:** duvar ve tente dört renk, duvara ya da tenteye dokununca bedava değişir.
+- **Vitrin** artık dükkânın camından girilir. Mühürler ekmekleri, para dükkânı büyütür; işleri karışmaz. Açılan ekmekler camda da görünür.
+- **Denge (hesap, gerçek oyuncu verisi değil):** ilk parça ilk bölümden sonra alınır; dikkatli ve normal taklit oyuncu 58 bölüm içinde beş yıldıza ulaşır, yeni parça için en çok 6 bölüm beklenir (`tests/hamur-street.test.ts`).
+- **Kod:** `src/street.ts` kurallar, `src/front.ts` dükkân ekranı, `src/street.json` parçaların yeri (araç yazar). Çizim: `art/street.py`, kesme: `art/street_pack.py`. Sesler: `coin`, `till` (gerçek kayıt, CC0).
+- **Sıradaki:** beş yıldızdan sonra paranın işi yok. Aday: ikinci dükkân ya da sokağın öbür evleri, fırın adını oyuncunun yazması, bilmece sipariş (`13_`).

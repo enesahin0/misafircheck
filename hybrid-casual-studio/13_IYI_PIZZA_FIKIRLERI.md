@@ -1,6 +1,6 @@
 # İyi Pizza, Güzel Pizza'dan Cookie Mood'a ne alınır?
 
-23 Aralık. Kurucu istedi. Buradakiler **öneridir, hiçbiri oyuna eklenmedi.**
+23 Aralık. Kurucu istedi. Buradakiler öneridir. **1 numara (kasa ve dükkân) aynı gün yapıldı**, ayrıntısı `08_COOKIE_MOOD.md` içinde; diğerleri bekliyor.
 
 ## Kısa cevap
 
@@ -65,7 +65,7 @@ Pizza oyununu yürüten şey pizza yapmak değil, **pizzayı bir sebep için yap
 ## Karar bekleyen iki şey
 
 1. Müşteri bölümün **başında** da görünsün mü? Bugünkü kural "yalnız sonda". Bilmece fişi için başta bir an görünmesi iyi olur; istemezsen yalnız fiş gelir.
-2. Önce hangisi? Önerim 1 numara, çünkü öbürlerinin ödülünü o veriyor.
+2. Sıradaki hangisi? (1 numara yapıldı.) Önerim bilmece sipariş.
 
 ## Kaynaklar
 

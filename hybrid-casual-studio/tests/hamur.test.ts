@@ -30,7 +30,7 @@ describe('Cookie Mood', () => {
   });
   it('knows when the dough is not enough', () => { const l: Level = { w: 2, h: 2, order: ['star'], par: 0, spare: 0 }; expect(alive(l, start(l), [0])).toBe(false); });
   it('has a recording for every sound the game plays, and says where each one is from', () => {
-    const dir = 'hamur/src/snd/', main = readFileSync('hamur/src/main.ts', 'utf8'), names = new Set([...main.matchAll(/snd\.(?:play|loop)\((?:k % 2 \? )?'([a-z]+)'(?: : '([a-z]+)')?/g)].flatMap((m) => [m[1]!, m[2]].filter(Boolean) as string[]).concat('note', 'tick', 'tock')), files = readdirSync(dir).filter((f) => f.endsWith('.mp3')), credits = readFileSync(dir + 'CREDITS.md', 'utf8');
+    const dir = 'hamur/src/snd/', main = readFileSync('hamur/src/main.ts', 'utf8') + readFileSync('hamur/src/front.ts', 'utf8'), names = new Set([...main.matchAll(/snd\.(?:play|loop)\((?:k % 2 \? )?'([a-z]+)'(?: : '([a-z]+)')?/g)].flatMap((m) => [m[1]!, m[2]].filter(Boolean) as string[]).concat('note', 'tick', 'tock')), files = readdirSync(dir).filter((f) => f.endsWith('.mp3')), credits = readFileSync(dir + 'CREDITS.md', 'utf8');
     expect(names.size).toBeGreaterThan(15); for (const n of names) expect(files.some((f) => f.replace(/\d*\.mp3$/, '') === n), n).toBe(true); for (const f of files) { const n = f.replace(/\d*\.mp3$/, ''); expect(names.has(n), n + ' is never played').toBe(true); expect(credits).toContain(n); } expect(existsSync('hamur/art/sounds.py')).toBe(true);
   });
   it('cuts the silence before a hit and joins a loop without a jump', () => {

@@ -1,6 +1,6 @@
 // Plays the kitchen sounds: real recordings (src/snd, cut by art/sounds.py), a few takes of each so nothing repeats exactly, and loops that follow the finger.
 const FILES = import.meta.glob<string>('./snd/*.mp3', { eager: true, query: '?url', import: 'default' });
-export type Name = 'squish' | 'peel' | 'slap' | 'stretch' | 'rolling' | 'cutter' | 'pop' | 'tray' | 'slide' | 'no' | 'tick' | 'tock' | 'ring' | 'door' | 'shut' | 'oven' | 'icing' | 'plop' | 'paper' | 'wood' | 'note';
+export type Name = 'squish' | 'peel' | 'slap' | 'stretch' | 'rolling' | 'cutter' | 'pop' | 'tray' | 'slide' | 'no' | 'tick' | 'tock' | 'ring' | 'door' | 'shut' | 'oven' | 'icing' | 'plop' | 'paper' | 'wood' | 'note' | 'coin' | 'till';
 export const LOOPS = ['stretch', 'rolling', 'oven'] as const; type Loop = (typeof LOOPS)[number];
 const isLoop = (k: string): k is Loop => (LOOPS as readonly string[]).includes(k);
 /** in the one-page build the sounds are inside the page, so nothing is fetched */

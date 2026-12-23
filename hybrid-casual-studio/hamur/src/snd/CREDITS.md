@@ -1,6 +1,6 @@
 # Where the sounds come from
 
-Real recordings from freesound.org. Every one is **CC0 1.0** (free for any use, also in a sold game, no name needed); the licence was read on each sound's own page on 22 December 2026. The cutting is in `art/sounds.py`.
+Real recordings from freesound.org. Every one is **CC0 1.0** (free for any use, also in a sold game, no name needed); the licence was read on each sound's own page on 22 December 2026 (the two for the money on 23 December 2026). The cutting is in `art/sounds.py`.
 
 | Sound page | Name | By | Used for |
 |---|---|---|---|
@@ -26,3 +26,5 @@ Real recordings from freesound.org. Every one is **CC0 1.0** (free for any use, 
 | https://freesound.org/s/414384/ | Plop Sound made with my mouth | BlueSiren | plop |
 | https://freesound.org/s/553018/ | Large_Thin_Soft_02_Turn_13.wav | Joao_Janz | paper |
 | https://freesound.org/s/683952/ | Kalimba Notes | eqavox | note |
+| https://freesound.org/s/174629/ | Coins | altfuture | coin, till |
+| https://freesound.org/s/584168/ | old cash register open and close with a bing | clubmydia+ | till |

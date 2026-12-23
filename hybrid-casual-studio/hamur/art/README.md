@@ -6,6 +6,7 @@
 - `ui.py`: tente (`awn`), tezgâh önü (`base`), panel, tabela, levha, tuşlar ve yeni simgeler. Aşçı: `people.py chef chef+`.
 - `oven.py`: yüzlü fırın (gövde, kapak, açık kapak, göz), duvar, zilli saat, düz tuşlar (`red mint cream`). `logo.py`: `title`, `play_tr`, `play_en`, `rnd_gear`, `rnd_shop`.
 - `kitchen.py`: tezgâh, tepsi, merdane, kap, ekmekler, vitrin ve beyaz gün ışığı (`light`). `Q=.4` küçük ve hızlı deneme çizer.
+- `street.py` ve `street_pack.py`: dükkânın sokaktan görünüşü, parça parça; ikinci araç parçaları keser ve yerlerini `src/street.json` dosyasına yazar.
 - `pack.py <klasör>`: bulunduğu klasördeki PNG'leri oyunun küçük WebP dosyalarına çevirir.
 
 Blender 5 Python modülü, `shapely`, `scipy`, `pillow` ve `fonttools` gerekir. PNG'ler çalıştırılan klasöre yazılır, depoya konmaz.

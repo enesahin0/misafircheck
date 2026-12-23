@@ -20,7 +20,7 @@ def lay(*parts):
     for x, g, t in parts: s = int(t * R); o[s:s + len(x)] += x * g
     return o
 def fall(x, t): return x * np.exp(-np.arange(len(x)) / R / t)
-LOUD = dict(cutter=-17, door=-20, shut=-17, icing=-23, no=-23, paper=-23, peel=-21, plop=-17, pop=-17, slap=-16, slide=-18, squish=-17, tick=-20, tock=-20, tray=-20, wood=-20, ring=-15, note=-14, oven=-34, rolling=-19, stretch=-20)
+LOUD = dict(coin=-21, till=-20, cutter=-17, door=-20, shut=-17, icing=-23, no=-23, paper=-23, peel=-21, plop=-17, pop=-17, slap=-16, slide=-18, squish=-17, tick=-20, tock=-20, tray=-20, wood=-20, ring=-15, note=-14, oven=-34, rolling=-19, stretch=-20)
 def loudest(x):
     """how loud the loudest tenth of a second is for the ear (roughly), in dB"""
     y = band(np.concatenate([x, np.zeros(4410)]), 400, 9000); return 10 * np.log10(np.convolve(y * y, np.ones(4410) / 4410, 'valid').max() + 1e-12)
@@ -64,3 +64,6 @@ if __name__ == '__main__':
     save('wood', lay((cut(878238, 0, .2, 120, 6000, .92, .001, .1), .8, 0), (cut(704935, .835, .95, 80, 2500, 1.1, .001, .08), .4, 0)))
     t = cut(704935, .835, 1.0, 60, 1800, .55, .001, .12); save('no', lay((t, 1, 0), (cut(704935, .835, 1.0, 60, 1500, .46, .001, .14), .9, .13)))
     x = raw(683952)[int(3.75 * R):int(4.75 * R)]; f = np.abs(np.fft.rfft(x * np.hanning(len(x)), 8 * R)); h = np.fft.rfftfreq(8 * R, 1 / R); m = (h > 150) & (h < 2000); f0 = h[m][f[m].argmax()]; print('kalimba', f0); save('note', fall(cut(683952, 3.725, 4.93, 150, 8000, 523.25 / f0, .001, .35), .5))
+    # money: single coins, and an old till that opens
+    for i, (a, b) in enumerate(((.10, .42), (.86, 1.2), (1.66, 2.0))): save(f'coin{i}', fall(cut(174629, a, b, 400, 8000, .6, .001, .12), .16))
+    save('till', lay((cut(584168, 10.5, 11.7, 200, 6500, 1.0, .003, .35), .9, 0), (fall(cut(174629, 5.15, 5.7, 400, 8000, .6, .002, .2), .3), .5, .12)))

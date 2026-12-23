@@ -41,6 +41,13 @@ def icon2(k):
     if k=='buzz':
         slab(br,Polygon(rr_(.78,1.3,.16)),0,.3,.08); slab(w,Polygon(rr_(.52,.86,.05)),.2,.33,.03)
         for s in (-1,1): tube(br,[(s*.62,.32,.2),(s*.74,.11,.2),(s*.62,-.11,.2),(s*.74,-.32,.2)],.065)
+    if k in('coin','star','star0'):
+        gold,deep=('#ffc52e','#f09a12') if k!='star0' else ('#f6d9c4','#e6bda2')
+        if k=='coin':
+            slab(mat(deep,.22,coat=1),Point(0,0).buffer(.90,64),0,.30,.10); slab(mat(gold,.2,coat=1),Point(0,0).buffer(.88,64).difference(Point(0,0).buffer(.68,64)),.16,.44,.08); slab(mat('#ffd95e',.3,coat=.8),Point(0,0).buffer(.72,64),.2,.34,.03)
+            slab(mat(deep,.22,coat=1),rnd(Polygon(bez((0,-.44),((-.16,-.30),(-.46,-.10),(-.46,.13)),((-.46,.40),(-.10,.44),(0,.20)),((.10,.44),(.46,.40),(.46,.13)),((.46,-.10),(.16,-.30),(0,-.44)))),.03),.26,.46,.07)
+        else:
+            g=lambda q:rnd(Polygon([(q*math.cos(math.pi/2+i*math.pi/5)*(.50 if i%2 else 1),q*math.sin(math.pi/2+i*math.pi/5)*(.50 if i%2 else 1)-.04) for i in range(10)]),.15); slab(mat(deep,.25,coat=1),g(1.02),0,.32,.09); slab(mat(gold,.2,coat=1),g(.86),.14,.44,.09)
     if k=='seal':
         # red wax pressed with the stamp of the bakery: a golden heart
         P=[(math.cos(t)*(.90+.045*math.sin(5*t+.6)+.03*math.sin(3*t+2)),math.sin(t)*(.90+.045*math.sin(5*t+.6)+.03*math.sin(3*t+2))) for t in np.linspace(0,6.283,90)[:-1]]
