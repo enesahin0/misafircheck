@@ -22,14 +22,15 @@ const STEP = 0.07;
 export function track(d: Dist): Poly | null {
   const F = new Float32Array(G * G); let area = 0; for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const v = d(i * S - HALF, j * S - HALF); F[j * G + i] = v; if (v > 0) area += S * S; } if (area < 0.35) return null;
   let best: Poly | null = null, bs = 0; for (let lv = 0.23; lv > 0.09; lv -= 0.02) { const all = loops(F, lv).sort((a, b) => polyArea(b) - polyArea(a)), P = all[0]; if (!P) continue; const s = polyArea(P) / area, whole = all.reduce((a, p) => a + polyArea(p), 0); if (polyArea(P) > whole * 0.94 && s > 0.30) { best = P; break; } if (s > bs + 0.06) { bs = s; best = P; } } if (!best) return null;
-  let P = even(best, STEP); for (let r = 0; r < 3; r++) P = P.map((p, i) => { const a = P[(i + P.length - 1) % P.length]!, b = P[(i + 1) % P.length]!; return [(a[0]! + 2 * p[0]! + b[0]!) / 4, (a[1]! + 2 * p[1]! + b[1]!) / 4]; }); P = even(P, STEP); /* begin at the lower left, where a right hand does not cover the cookie */ let k = 0; P.forEach((p, i) => { if (p[1]! - p[0]! * 0.6 > P[k]![1]! - P[k]![0]! * 0.6) k = i; }); return [...P.slice(k), ...P.slice(0, k)];
+  let P = even(best, STEP); for (let r = 0; r < 3; r++) P = P.map((p, i) => { const a = P[(i + P.length - 1) % P.length]!, b = P[(i + 1) % P.length]!; return [(a[0]! + 2 * p[0]! + b[0]!) / 4, (a[1]! + 2 * p[1]! + b[1]!) / 4]; }); P = even(P, STEP); /* begin at the lower right, next to the place where the piping bag waits */ let k = 0; P.forEach((p, i) => { if (p[1]! + p[0]! * 0.6 > P[k]![1]! + P[k]![0]! * 0.6) k = i; }); return [...P.slice(k), ...P.slice(0, k)];
 }
 /** how icing is called; a finger is never as exact as a cutter */
 export const iceWord = (f: number): Word => (f >= 0.92 ? 'perfect' : f >= 0.75 ? 'good' : 'bad');
 
 /** near enough to a dot to count it as done */ const REACH = 0.42;
+/** the bag gives icing only this close to the dots; a line that runs already may stray a little more */ const BAND = [0.25, 0.31] as const;
 export class Piping {
-  /** where the icing lies: x, y, thickness */ bead: [number, number, number][] = []; near: Float32Array; who: Int32Array; /** dots the nozzle has gone past, not only come close to */ private past: Uint8Array; len = 0; off = 0; /** the dot the nozzle is at now; only dots next to it count, so one stroke through the middle of a thin cookie does not do both sides */ at = -1; private last: [number, number] | null = null;
+  /** where the icing lies: x, y, thickness */ bead: [number, number, number][] = []; near: Float32Array; who: Int32Array; /** dots the nozzle has gone past, not only come close to */ private past: Uint8Array; len = 0; off = 0; /** the way the nozzle went beside the dots, without giving icing */ dry = 0; private was: [number, number] | null = null; /** the dot the nozzle is at now; only dots next to it count, so one stroke through the middle of a thin cookie does not do both sides */ at = -1; private last: [number, number] | null = null;
   constructor(public way: Poly) { this.near = new Float32Array(way.length).fill(9); this.who = new Int32Array(way.length).fill(-1); this.past = new Uint8Array(way.length); }
   seen(i: number) { return this.past[i] === 1 && this.near[i]! < REACH; }
   get part() { let n = 0; for (let i = 0; i < this.near.length; i++) if (this.seen(i)) n++; return n / this.near.length; }
@@ -37,14 +38,17 @@ export class Piping {
   /** nearest dot */
   to(x: number, y: number) { let b = 0, m = 1e9; this.way.forEach((p, i) => { const d = Math.hypot(p[0]! - x, p[1]! - y); if (d < m) { m = d; b = i; } }); return { i: b, d: m }; }
   up() { this.last = null; this.at = -1; }
+  /** the finger let go of the bag */ lift() { this.up(); this.was = null; }
+  /** the nozzle is held over x,y. Icing comes only along the dots and only over the cookie, so nobody can scribble across the plate; true when some came */
+  run(x: number, y: number, r = 0.115, over = true) { const l = this.was ? Math.hypot(x - this.was[0], y - this.was[1]) : 0, wet = over && this.to(x, y).d < BAND[this.last ? 1 : 0]; this.was = [x, y]; if (wet) this.go(x, y, r); else { if (this.last) this.up(); if (this.bead.length) this.dry += l; } return wet; }
   /** the nozzle goes on to x,y; returns the first new point */
   go(x: number, y: number, r = 0.115) {
     const from = this.bead.length, a = this.last ?? [x, y], l = Math.hypot(x - a[0], y - a[1]), n = Math.max(1, Math.ceil(l / 0.03)); if (this.last && l < 0.008) return from; this.len += l; const r0 = this.last ? this.bead.at(-1)![2] : r;
     for (let k = 1; k <= n; k++) { const t = k / n, u = a[0] + (x - a[0]) * t, v = a[1] + (y - a[1]) * t, i = this.bead.push([u, v, r0 + (r - r0) * t * 0.5]) - 1; const W = this.way, N = W.length, D = (q: number) => Math.hypot(W[q]![0]! - u, W[q]![1]! - v); if (this.at < 0) { let b = 9; for (let q = 0; q < N; q++) { const d = D(q) + (this.seen(q) ? 0.25 : 0); if (d < b) { b = d; this.at = q; } } if (D(this.at) > 0.5) this.at = -1; }
       let m = 9; if (this.at >= 0) { let b = this.at, bd = 9, go = 0; for (let e = -5; e <= 5; e++) { const q = (this.at + e + N) % N, d = D(q); if (d < bd) { bd = d; b = q; go = e; } } if (bd < REACH) for (let e = 0; ; e += Math.sign(go)) { this.past[(this.at + e + N) % N] = 1; if (e === go) break; } this.at = b; m = bd; for (let e = -5; e <= 5; e++) { const q = (b + e + N) % N, d = D(q); if (d < this.near[q]!) { this.near[q] = d; this.who[q] = i; } } if (bd > 0.6) this.at = -1; } if (m > 0.3) this.off++; } this.last = [x, y]; return from;
   }
-  /** 0 to 1: how closely the dots were followed; icing far off the way and going round again and again cost something */
-  score() { let s = 0; for (const d of this.near) s += 1 - clamp((d - 0.035) / 0.24); const all = this.way.length * STEP; return clamp(s / this.near.length - Math.max(0, this.len / all - 1.35) * 0.35 - (this.off / Math.max(1, this.bead.length)) * 0.6); }
+  /** 0 to 1: how closely the dots were followed; icing far off the way, going round again and again and waving the bag about beside the dots cost something */
+  score() { let s = 0; for (const d of this.near) s += 1 - clamp((d - 0.035) / 0.24); const all = this.way.length * STEP; return clamp(s / this.near.length - Math.max(0, this.len / all - 1.35) * 0.35 - (this.off / Math.max(1, this.bead.length)) * 0.6 - Math.max(0, this.dry / all - 0.25) * 0.4); }
   /** the line that holds the icing: where it was really piped, and straight over the gaps */
   rim(): Poly { return this.way.map((p, i) => (this.seen(i) ? this.bead[this.who[i]!]!.slice(0, 2) : p)); }
 }

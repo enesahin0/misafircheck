@@ -12,7 +12,7 @@
 .perfect>b,h2.perfect,b.perfect{color:#1f9d4d}.good>b,h2.good,b.good{color:#e58a00}.bad>b,h2.bad,b.bad{color:#d2281f}
 #frame.dn[data-on=heap] .tray{transform:translateY(38%)}
 .dn .soon{gap:0!important;padding-right:9px!important}.dn .soon b{font-size:16px;margin-right:9px}.dn .soon img{width:50px;height:50px;margin:0 -10px}
-.icet{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}.icet.on{opacity:1}.icet>*{position:absolute}.icet .tool{left:0;top:0;height:auto;z-index:3;opacity:0;transition:opacity .15s;filter:drop-shadow(10px 16px 7px #5a200a55);will-change:transform}
+.icet{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s}.icet.on{opacity:1}.icet>*{position:absolute}.icet .tool{left:0;top:0;height:auto;z-index:3;opacity:0;transition:opacity .15s;filter:drop-shadow(10px 16px 7px #5a200a55);will-change:transform}
 #frame.dn[data-on=ice] .todo{opacity:1!important;translate:0 0!important}
 #frame.dn[data-on=ice] .pin,#frame.dn[data-on=done] .pin,#frame.dn[data-on=ice] .max{opacity:0!important}#frame.dn[data-on=ice]:has(.tip.in) .todo{opacity:0!important}
 .dn .foot>.disc{display:none}.goalrow u{text-decoration:none;color:#b3202a;white-space:nowrap}.pinrow>img{width:46px!important;margin:0 -10px 0 -8px!important}
