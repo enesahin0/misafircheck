@@ -17,13 +17,13 @@ export const CATS = [
     items: [['İnce siyah', '#0c0a0a', [.0011, .0016, 0, .2]], ['Klasik siyah', '#0c0a0a', [.0014, .0030, .014, .25]], ['Kedi gözü', '#0c0a0a', [.0016, .0044, .026, .3]], ['Kahve', '#3a2116', [.0014, .0030, .014, .25]], ['Lacivert', '#16245a', [.0015, .0036, .020, .3]], ['Zümrüt', '#0d4a3a', [.0015, .0036, .020, .3]]] },
   { id: 'lash', name: 'Rimel', view: 'eyes', kind: 5, layer: 'aux', chan: [1, 0, 0, 0], tex: 'cream', r: .020, flow: .13, sound: 2600, tool: { len: .40, tip: .16, ang: 62 },
     items: [['Siyah', '#000000'], ['Kahve', '#3a1c10'], ['Bordo', '#5a0c20'], ['Lacivert', '#10246a']] },
-  { id: 'cheek', name: 'Allık', view: 'face', kind: 1, layer: 'cheek', tex: 'powder', r: .060, flow: .034, grain: .22, dust: 2, sound: 1500, tool: { len: .50, tip: .20, ang: 32 },
+  { id: 'cheek', name: 'Allık', view: 'face', kind: 1, layer: 'cheek', tex: 'powder', r: .060, flow: .034, grain: .22, dust: 2, sound: 1500, heavy: .4, press: .45, tool: { len: .50, tip: .20, ang: 32 },
     items: [['Pembe', '#e07284'], ['Şeftali', '#eb8a68'], ['Gül', '#c4566a'], ['Mercan', '#ec6a58'], ['Mürdüm', '#8f3452'], ['Bronz', '#a5653f'], ['Kontür', '#6e4634']] },
-  { id: 'glow', name: 'Aydınlatıcı', view: 'face', kind: 1, layer: 'glow', tex: 'shimmer', r: .036, flow: .060, grain: .2, dust: 1, sound: 1700, sprite: 't_eye', tool: { len: .50, tip: .08, ang: 32 },
+  { id: 'glow', name: 'Aydınlatıcı', view: 'face', kind: 1, layer: 'glow', tex: 'shimmer', r: .036, flow: .060, grain: .2, dust: 1, sound: 1700, heavy: .3, press: .35, sprite: 't_eye', tool: { len: .50, tip: .08, ang: 32 },
     items: [['Şampanya', '#ffe0ba'], ['İnci', '#fbeef0'], ['Pembe altın', '#ffc4b2'], ['Altın', '#f5c572'], ['Buz', '#d9e6fb']] },
-  { id: 'lip', name: 'Ruj', view: 'lips', kind: 4, layer: 'lip', tex: 'cream', r: .017, flow: .30, hard: .35, sound: 700, pull: 1.6, tool: { len: .30, tip: .22, ang: 30 }, fins: true,
+  { id: 'lip', name: 'Ruj', view: 'lips', kind: 4, layer: 'lip', tex: 'cream', r: .017, flow: .30, hard: .35, sound: 700, pull: 1.6, heavy: .9, press: 1, tool: { len: .30, tip: .22, ang: 30 }, fins: true,
     items: [['Kırmızı', '#b3141f'], ['Vişne', '#7b0d21'], ['Gül', '#b64d5e'], ['Ten', '#b4735f'], ['Mercan', '#d84b39'], ['Fuşya', '#bd1a62'], ['Mürdüm', '#54152f'], ['Kahve', '#6f392b'], ['Pembe', '#dd8294']] },
-  { id: 'clean', name: 'Temizle', view: 'face', kind: 5, erase: true, tex: 'liquid', r: .045, flow: .45, hard: .4, sound: 900, tool: { len: .13, tip: .5, ang: 0 }, sprite: 'p_clean', items: [['Pamuk', '#ffffff']] },
+  { id: 'clean', name: 'Temizle', view: 'face', kind: 5, erase: true, tex: 'liquid', r: .040, flow: .45, hard: .4, sound: 900, heavy: 1, press: .9, tool: { len: .115, tip: .5, ang: 0 }, sprite: 't_clean', items: [['Pamuk', '#ffffff']] },
 ];
 // gloss, satin body, glitter, crispness of lip lines
 export const FINS = [['mat', 'Mat', [.05, 0, 0, 1]], ['saten', 'Saten', [.55, 0, 0, .7]], ['parlak', 'Parlak', [1.25, 0, 0, .35]], ['simli', 'Simli', [.8, 0, 1, .5]]];

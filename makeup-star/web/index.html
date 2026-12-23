@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Make-Up Star</title>
-<meta name="claude:search" content="Make-Up Star is a Turkish-language photo-real makeup game for phone and desktop. The player picks one of three AI-generated portrait models, then applies foundation, brows, eyeshadow, eyeliner, mascara, blush, highlighter and lipstick with a finger or mouse, changes the light and views the finished look with its product credits. White cosmetics-counter interface with photographed products.">
+<meta name="claude:search" content="Make-Up Star is a Turkish-language photo-real makeup game for phone and desktop. The player picks one of three AI-generated photo-real women, then turns the three-dimensional head and applies foundation, brows, eyeshadow, eyeliner, mascara, blush, highlighter and lipstick with a finger or mouse, changes the light and views the finished look with its product credits. White cosmetics-counter interface with photographed products.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,8 @@ button:disabled{opacity:.35;cursor:default}
 #tray{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 0 calc(8px + env(safe-area-inset-bottom));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #name{display:flex;align-items:baseline;gap:10px;padding:0 20px;height:34px}
 #kind{font-weight:500;font-size:22px}#shade{color:var(--soft);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fins{margin-left:auto;display:flex;gap:14px}#fins button{height:34px;font-size:15px;color:var(--soft);border-bottom:1.5px solid #0000}#fins [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#fins:empty{display:none}#fins{margin-left:auto;display:flex;gap:14px}#fins button{height:34px;font-size:15px;color:var(--soft);border-bottom:1.5px solid #0000}#fins [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#sym{height:34px;font-size:15px;color:var(--soft);border-bottom:1.5px solid #0000;margin-left:auto}#sym[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}#fins:not(:empty)+#sym{display:none}
 #shades{display:flex;height:66px;margin:4px 20px 0;padding-top:12px}#shades.none{display:none}
 #shades button{flex:1 1 0;position:relative;height:54px;align-self:flex-end;transition:flex-grow .3s,height .3s}
 #shades i{position:absolute;inset:0;background:var(--t) center/160px;background-color:var(--c);background-blend-mode:multiply}
@@ -51,6 +52,6 @@ body:not(.on) #tray,body:not(.on) #top,body:not(.on) #lights{visibility:hidden}
 </style></head><body>
 <div id="stage"><canvas id="gl" aria-label="Makyaj yapılan yüz"></canvas><p id="tip" role="status"></p><div id="top"><b>Make-Up Star</b><button id="undo" disabled>Geri al</button><button id="before" aria-pressed="false">Öncesi</button><button id="done">Bitir</button></div><div id="lights" role="group" aria-label="Işık"></div>
 <div id="card"><h2 id="cname"></h2><ul id="credits"></ul><div><button id="back">Makyaja dön</button><button id="other">Başka biri</button></div></div></div>
-<div id="tray"><div id="name"><span id="kind"></span><span id="shade"></span><div id="fins"></div></div><div id="shades"></div><div id="cats"></div></div>
+<div id="tray"><div id="name"><span id="kind"></span><span id="shade"></span><div id="fins"></div><button id="sym" aria-pressed="false">Simetrik</button></div><div id="shades"></div><div id="cats"></div></div>
 <div id="intro"><div id="who"></div><div id="hello"><h1>Make-Up Star</h1><p>Bugün kime makyaj yapıyorsun?</p><p id="err" role="alert"></p></div></div>
 <script type="module" src="js/main.js"></script></body></html>

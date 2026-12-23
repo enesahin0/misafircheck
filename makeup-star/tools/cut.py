@@ -23,6 +23,9 @@ for p in sorted(glob.glob(src + '/[pt]_*.png')):
         info[k] = dict(asp=round((x1 - x0) / (y1 - y0), 4), an=[round(tipx, 4), .012] if k[0] == 't' else [.5, .5])
         if k[0] == 't': save(k, cv2.resize(r, None, fx=min(1, 1024 / r.shape[0]), fy=min(1, 1024 / r.shape[0]), interpolation=cv2.INTER_AREA)); continue
     r = np.dstack([a, al * 255])[y0:y1, x0:x1]; f = min(1, 360 / r.shape[0]); save(k, cv2.resize(r, None, fx=f, fy=f, interpolation=cv2.INTER_AREA))
+if os.path.exists(src + '/t_clean2.png'):          # the pad in the hand, shot on black: brightness is its own matte
+    a = cv2.imread(src + '/t_clean2.png').astype(np.float32); m = nd.gaussian_filter(a.mean(-1), 2) > 70; lb, n = nd.label(m); m = nd.binary_fill_holes(lb == 1 + int(np.argmax(nd.sum(m, lb, range(1, n + 1))))); y, x = np.where(m); y0, y1, x0, x1 = y.min() - 3, y.max() + 4, x.min() - 3, x.max() + 4; al = alpha(nd.binary_erosion(m, iterations=2)); i = nd.distance_transform_edt(~nd.binary_erosion(m, iterations=5), return_distances=False, return_indices=True); a = a[i[0], i[1]]
+    save('t_clean', np.dstack([np.clip(a * 1.02, 0, 250), al * 255])[y0:y1, x0:x1]); info['t_clean'] = dict(asp=round((x1 - x0) / (y1 - y0), 4), an=[.5, .5])
 for p in glob.glob(src + '/x_*.png'):
     k = os.path.basename(p)[:-4]; a = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2GRAY).astype(np.float32); a = a - nd.gaussian_filter(a, 90) ; a = a / (np.percentile(np.abs(a), 97) + 1e-3) * 24 + 234; cv2.imwrite(f'{out}/ui/{k}.webp', cv2.resize(np.clip(a, 0, 255).astype(np.uint8), (320, 320), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_WEBP_QUALITY, 86])
 json.dump(info, open(out + '/tools.json', 'w')); print(info)

@@ -1,25 +1,32 @@
 """Turn an aligned set of portraits into game data.
 
-  prep.py <in dir> <name> <seed> <out dir> <face.task> <depth.onnx>
+  prep.py <in dir> <name> <shift> <out dir> <face.task>
 
-Reads  <name>_<seed>.png (portrait), <name>_{eye,lip}.png (close-ups), <name>_{shut,lopen,lshut}.png (lids shut,
+Reads  <name>_c.png (portrait, moved down by <shift> px), <name>_mesh.npz (head/fuse.py), <name>_{eye,lip}.png (close-ups), <name>_{shut,lopen,lshut}.png (lids shut,
        then both states wearing mascara) and <name>_rect.json (where the close-ups sit)
-Writes <out>/<name>/{open,shut,lopen,lshut}.jpg, geo.png, mask.png, zone.png, meta.json
+Writes <out>/<name>/{open,shut,iris}.jpg, mask.png, zone.png, left.jpg, right.jpg, head.bin, meta.json
 """
 import sys, os, json
 import numpy as np, cv2
 import scipy.ndimage as nd
-import mediapipe as mp, onnxruntime as ort
+import mediapipe as mp
 
-src, name, seed, out, task, depth_model = sys.argv[1:7]
+src, name, shift, out, task = sys.argv[1:6]
 out = os.path.join(out, name); os.makedirs(out, exist_ok=True)
 # the portrait at double size, with separately photographed close-ups laid in for the eyes and lips
-base = cv2.imread(f'{src}/{name}_{seed}.png'); base = cv2.resize(base, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4); R = json.load(open(f'{src}/{name}_rect.json'))
+base = cv2.imread(f'{src}/{name}_c.png'); base = cv2.resize(base, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4); R = {k: [x, y + int(shift), w, h] for k, (x, y, w, h) in json.load(open(f'{src}/{name}_rect.json')).items()}
 rng = np.random.default_rng(1); fine = cv2.GaussianBlur(rng.normal(0, 1, base.shape[:2]).astype(np.float32), (0, 0), .8); base = np.clip(base + fine[..., None] * 5.0, 0, 255).astype(np.uint8)      # the close-ups carry finer grain
 def lay(full, crop, r, f=(.05, .09)):
     x, y, w, h = [v * 2 for v in r]; c = cv2.imread(crop).astype(np.float32); t = full[y:y + h, x:x + w].astype(np.float32); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(h) + .5) / h); st = lambda a, e: (lambda q: q * q * (3 - 2 * q))(np.clip(a / e, 0, 1))
     k = (st(np.minimum(u, 1 - u), f[0]) * st(np.minimum(v, 1 - v), f[1]))[..., None]; lo = lambda a: cv2.GaussianBlur(a, (0, 0), w / 9.); c = c + (lo(t) - lo(c)) * (1 if 'lip' in crop else 0)
     full = full.copy(); full[y:y + h, x:x + w] = np.clip(t * (1 - k) + c * k, 0, 255).astype(np.uint8); return full
+# macro shots of forehead, cheeks and chin: their pores go over the portrait's own tones, so no seam can show
+if os.path.exists(f'{src}/{name}_bands.json'):
+    acc = np.zeros(base.shape, np.float32); wsum = np.zeros(base.shape[:2], np.float32)
+    for k, (x, y, w, h) in json.load(open(f'{src}/{name}_bands.json')).items():
+        if not os.path.exists(f'{src}/{name}_{k}.png'): continue
+        x, y, w, h = x * 2, y * 2, w * 2, h * 2; c = cv2.imread(f'{src}/{name}_{k}.png').astype(np.float32); hf = c - cv2.GaussianBlur(c, (0, 0), 9); u = np.minimum.outer(np.minimum(np.arange(h), np.arange(h)[::-1]), np.full(w, 1e9)); v = np.minimum(np.arange(w), np.arange(w)[::-1])[None]; k_ = np.clip((np.minimum(u, v) - 16) / 44., 0, 1); acc[y:y + h, x:x + w] += hf * k_[..., None]; wsum[y:y + h, x:x + w] += k_
+    t_ = base.astype(np.float32); own = t_ - cv2.GaussianBlur(t_, (0, 0), 9); k_ = np.clip(wsum, 0, 1)[..., None]; base = np.clip(t_ - own * k_ + acc / np.maximum(wsum, 1)[..., None], 0, 255).astype(np.uint8)
 face = lay(base, f'{src}/{name}_lip.png', R['lip']); im = {'open': lay(face, f'{src}/{name}_eye.png', R['eye'])}
 for k in ('shut', 'lopen', 'lshut'): im[k] = lay(face, f'{src}/{name}_{k}.png', R['eye'])
 band = [v * 2 for v in R['eye']]
@@ -106,13 +113,46 @@ oval = fill(smooth(A[OV]))
 sk = ab[(oval > .5) & (lip < .1) & (eyeball < .1) & (brow < .1)]; mu, sd = np.median(sk, 0), sk.std(0) + np.array([14, 3, 3]); z = np.sqrt((((ab - mu) / sd / 2.6) ** 2).sum(-1))
 skin = np.clip(1.6 - z, 0, 1) * (1 - bg); skin = np.maximum(skin * (np.arange(H)[:, None] > A[10][1] - H * .07), (g(oval, W / 90.) > .72) * 1.) ; skin = np.clip(g(skin, W / 260.), 0, 1) * (1 - g(eyeball, 1.)) * (1 - lip)
 
-# ---- shape: monocular depth, smoothed, to normals ----------------------------------------------------
-s = ort.InferenceSession(depth_model, providers=['CPUExecutionProvider']); dh, dw = 14 * round(H / W * 37), 14 * 37
-t = cv2.resize(cv2.cvtColor(im['open'], cv2.COLOR_BGR2RGB), (dw, dh), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; t = ((t - [.485, .456, .406]) / [.229, .224, .225]).transpose(2, 0, 1)[None].astype(np.float32)
-D = s.run(None, {s.get_inputs()[0].name: t})[0][0]; D = cv2.resize(D, (W, H), interpolation=cv2.INTER_CUBIC); q = D[(oval > .5)]; lo_, hi = np.percentile(D[bg < .5], 1), q.max(); D = np.clip((D - lo_) / (hi - lo_), 0, 1)
-Ds = g(D, W / 150.); gy, gx = np.gradient(Ds); k = W * .55; nx, ny = -gx * k, gy * k; nz = np.ones_like(nx); n = np.sqrt(nx ** 2 + ny ** 2 + 1); nx, ny = nx / n * (1 - bg), ny / n * (1 - bg)
+# ---- shape: the fused head (tools/head.py) ----------------------------------------------------------
+DIST = 4.5; m = np.load(f'{src}/{name}_mesh.npz'); V_, F_, N_, C_, cams = m['V'], m['F'], m['N'], m['C'], m['cams']; Zf = m['Z'].astype(np.float32); hh, hw = Zf.shape
+P_ = np.dstack([((np.arange(hw) + .5) / hw - .5)[None] * Zf / DIST, (np.arange(hh) + .5 - hh / 2)[:, None] / hw * Zf / DIST, Zf]); P_ = np.dstack([cv2.GaussianBlur(P_[..., i], (0, 0), 1.6) for i in range(3)]); Nf = np.cross(np.gradient(P_, axis=1), np.gradient(P_, axis=0)); Nf /= np.linalg.norm(Nf, axis=-1, keepdims=True) + 1e-12; Nf *= -np.sign(Nf[..., 2:])
+views = os.environ.get('VIEWS', 'L42,R42').split(','); pics = [cv2.imread(f'{src}/{name}_{v}.png') for v in views]; uvw, wts = [], []
+def look(M): P = (V_ @ M[:, :3].T + M[:, 3]); return P, (P[:, 0] / P[:, 2] * DIST + .5) * hw, P[:, 1] / P[:, 2] * DIST * hw + hh / 2
+for k, (M, Zv) in enumerate(zip(cams, [Zf] + [m['Z_' + v] for v in views])):
+    P, x, y = look(M); NN = N_ @ M[:, :3].T; q = np.clip(-(NN * P).sum(1) / np.linalg.norm(P, axis=1), 0, 1); zz = nd.map_coordinates(Zv, [y - .5, x - .5], order=1, mode='nearest'); vis = np.clip(1.6 - np.abs(zz - P[:, 2]) / .025, 0, 1); ins = np.clip(np.minimum(np.minimum(x, hw - x), np.minimum(y, hh - y)) / 14, 0, 1)
+    if k:                                                                               # backdrop that leaked onto the body counts as unseen
+        lab_ = cv2.cvtColor(np.clip(cv2.GaussianBlur(pics[k - 1].astype(np.float32), (0, 0), 1.5), 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32); b0 = np.median(lab_[int(hh * .3):int(hh * .5), [*range(8, 40), *range(hw - 40, hw - 8)]].reshape(-1, 3), 0); gy_ = (np.hypot(lab_[..., 1] - b0[1], lab_[..., 2] - b0[2]) < 6) & (lab_[..., 0] > b0[0] - 45); gy_ = cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx(gy_.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((19, 19), np.uint8)).astype(np.float32), (0, 0), 3); vis = vis * np.clip(1.2 - 1.4 * nd.map_coordinates(gy_, [y - .5, x - .5], order=1, mode='nearest'), 0, 1)
+    wts.append(np.clip((q - (.34 if k == 0 else .22)) / .30, 0, 1) ** 1.5 * vis * ins * (3. if k == 0 else 1.))
+w = np.array(wts); known = np.clip(w.max(0) / .06, 0, 1); w = w / w.sum(0).clip(1e-6)
+from scipy.sparse import coo_matrix, diags                                          # let the seams melt into each other
+E_ = np.r_[F_[:, [0, 1]], F_[:, [1, 2]], F_[:, [2, 0]]]; Aj = coo_matrix((np.ones(len(E_) * 2), (np.r_[E_[:, 0], E_[:, 1]], np.r_[E_[:, 1], E_[:, 0]])), shape=(len(V_),) * 2).tocsr(); Aj.data[:] = 1; Aj = diags(1 / np.asarray(Aj.sum(1)).ravel()) @ Aj
+hard = w.copy()
+for _ in range(6): w = .5 * w + .5 * (Aj @ w.T).T; w = np.where(hard < .002, np.minimum(w, .0), w)
+w /= w.sum(0).clip(1e-9)
+for _ in range(3): known = .5 * known + .5 * (Aj @ known)
+# the two sides were painted separately: match their colour to the front where they overlap
+for k, v in enumerate(views):
+    P, x, y = look(cams[k + 1]); _, x0, y0 = look(cams[0]); s_ = (hard[0] > .5) & (np.array(wts)[k + 1] > .3); f = lambda im_, x, y, sc: np.stack([nd.map_coordinates(cv2.GaussianBlur(im_[..., c].astype(np.float32), (0, 0), 3 * sc), [y[s_] * sc - .5, x[s_] * sc - .5], order=1) for c in range(3)], -1); a, b = f(im['open'], x0, y0, 2), f(pics[k], x, y, 1); r = np.log((a + 4) / (b + 4)); gain = np.exp(np.median(r, 0)); print(v, 'colour gain', gain.round(3)); pics[k] = np.clip(pics[k].astype(np.float32) * gain, 0, 255)
+    both = np.minimum(np.array(wts)[0] / 3, np.array(wts)[k + 1]); s_ = both > .02; a, b = f(im['open'], x0, y0, 2), f(pics[k], x, y, 1); r = np.clip(np.log((a + 6) / (b + 6)), -.7, .7); den = np.zeros((hh, hw), np.float32); num = np.zeros((hh, hw, 3), np.float32); xi, yi = np.clip(x[s_].astype(int), 0, hw - 1), np.clip(y[s_].astype(int), 0, hh - 1); np.add.at(den, (yi, xi), both[s_]); np.add.at(num, (yi, xi), r * both[s_][:, None]); fld = np.zeros_like(num)
+    for sg in (90, 40, 16): d_ = cv2.GaussianBlur(den, (0, 0), sg); q_ = cv2.GaussianBlur(num, (0, 0), sg) / (d_[..., None] + 1e-6); cf = np.clip(d_ / (den.mean() * .5), 0, 1)[..., None]; fld = fld * (1 - cf) + q_ * cf         # and then place by place, so light on the neck and jaw carries round the corner
+    pics[k] = np.clip(pics[k] * np.exp(cv2.GaussianBlur(fld, (0, 0), 8)), 0, 255)
+    up = cv2.resize(pics[k], None, fx=1.5, fy=1.5, interpolation=cv2.INTER_LANCZOS4); up += cv2.GaussianBlur(rng.normal(0, 1, up.shape[:2]).astype(np.float32), (0, 0), .8)[..., None] * 5; cv2.imwrite(f"{out}/{('left', 'right')[k]}.jpg", np.clip(up, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 85])
+# fourth byte: skin (1) or hair (0), from the pictures themselves
+ref_ = cv2.cvtColor(im['open'], cv2.COLOR_BGR2LAB).astype(np.float32); sk_ = np.median(ref_[(oval > .5) & (lip < .1) & (eyeball < .1) & (brow < .1)], 0); col = np.zeros((len(V_), 3), np.float32)
+for k, (M, pc, sc) in enumerate(zip(cams, [im['open'], *pics], (2, 1, 1))):
+    P, x, y = look(M); L_ = cv2.cvtColor(np.clip(cv2.GaussianBlur(pc.astype(np.float32), (0, 0), 2.5 * sc), 0, 255).astype(np.uint8), cv2.COLOR_BGR2LAB).astype(np.float32); col += np.stack([nd.map_coordinates(L_[..., c], [y * sc - .5, x * sc - .5], order=1, mode='nearest') for c in range(3)], -1) * w[k][:, None]
+chroma = np.hypot(col[:, 1] - 128, col[:, 2] - 128); cs = np.hypot(*(sk_[1:] - 128)); isskin = np.clip((chroma / cs - .52) / .2, 0, 1) * np.clip((col[:, 0] - sk_[0] * .28) / (sk_[0] * .2), 0, 1); yc = A[152][1] / 2 / hw - hh / hw / 2; isskin = np.where(V_[:, 1] > yc + .03, 1, isskin)
+ov_ = cv2.GaussianBlur(cv2.dilate(oval.astype(np.float32), np.ones((25, 25))), (0, 0), 6); _, x0, y0 = look(cams[0]); infront = np.abs(nd.map_coordinates(Zf, [y0 - .5, x0 - .5], order=1, mode='nearest') - V_[:, 2]) < .05; isskin = np.maximum(isskin, (nd.map_coordinates(ov_, [y0 * 2 - .5, x0 * 2 - .5], order=1, mode='nearest') > .4) & infront)
+for _ in range(3): isskin = .5 * isskin + .5 * (Aj @ isskin)
+nv, nt = len(V_), len(F_); vb = np.zeros((nv, 20), np.uint8); vb[:, :12] = V_.astype('<f4').view(np.uint8).reshape(nv, 12); vb[:, 12:15] = np.clip(np.round(N_ * 127), -127, 127).astype(np.int8).view(np.uint8); vb[:, 16:19] = np.round(w.T * known[:, None] * 255).astype(np.uint8); vb[:, 19] = np.round(isskin * 255)
+gw, gh = 416, 624; Zg = cv2.resize(Zf, (gw, gh), interpolation=cv2.INTER_NEAREST) if 0 else cv2.resize(Zf, (gw, gh), interpolation=cv2.INTER_AREA); Ng_ = cv2.resize(Nf.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA)
+open(f'{out}/head.bin', 'wb').write(vb.tobytes() + F_.astype('<u4').tobytes() + np.clip((Zg - DIST) * 20000, -32000, 32000).astype('<i2').tobytes() + np.clip(np.round(np.dstack([Ng_[..., 0], -Ng_[..., 1]]) * 127), -127, 127).astype(np.int8).tobytes())
+m4 = lambda M: np.r_[M, [[0, 0, 0, 1]]].T.ravel().round(6).tolist(); at = lambda i: (lambda x, y: [float((x / W - .5) * Zf[int(y / 2), int(x / 2)] / DIST), float((y - H / 2) / W * Zf[int(y / 2), int(x / 2)] / DIST), float(Zf[int(y / 2), int(x / 2)])])(*A[i])
+bgl = lambda y0, y1: np.median((np.r_[im['open'][int(H * y0):int(H * y1), 10:60].reshape(-1, 3), im['open'][int(H * y0):int(H * y1), -60:-10].reshape(-1, 3)][:, ::-1] / 255.) ** 2.2, 0).round(4).tolist()
+hairc = np.median((im['open'][int(H * .085):int(H * .13), int(W * .40):int(W * .60)].reshape(-1, 3)[:, ::-1] / 255.) ** 2.2, 0); extra = dict(hair=(hairc * .8).round(4).tolist(), nv=nv, nt=nt, grid=[gw, gh], pivot=C_.astype(float).round(5).tolist(), camL=m4(cams[1]), camR=m4(cams[2]), bg=[(np.array(bgl(.45, .55)) * 1.10).round(4).tolist(), (np.array(bgl(.08, .16)) * .80).round(4).tolist()], nose=(A[4] / [W, H]).tolist(), **(lambda j: dict(jewel=j['jewel'], lobe=[[float((x / hw - .5) * Zf[y, x] / DIST), float((y - hh / 2) / hw * Zf[y, x] / DIST), float(Zf[y, x])] for x, y in j['lobe_px']]))(json.load(open(f'{src}/{name}_jewel.json'))))
 png = lambda f, *c: cv2.imwrite(f'{out}/{f}', cv2.resize(np.dstack([np.clip(x * 255, 0, 255).astype(np.uint8) for x in c[::-1]]), (W // 2, H // 2), interpolation=cv2.INTER_AREA))
-png('geo.png', nx * .5 + .5, ny * .5 + .5, g(D, W / 220.)); png('mask.png', lip, skin, brow); png('zone.png', np.clip(g(shadow, W / 260.), 0, 1), bg, g(eyeball, .8))
+png('mask.png', lip, skin, brow); png('zone.png', np.clip(g(shadow, W / 260.), 0, 1), bg, g(eyeball, .8))
+OPEN_ = im['open'].copy()
 cv2.imwrite(f'{out}/open.jpg', im['open'], [cv2.IMWRITE_JPEG_QUALITY, 88]); bx, by, bw, bh = band
 # mascara only ever adds lashes: outside the lash zone the pictures are identical
 Y, XX = np.mgrid[0:H, 0:W]
@@ -133,17 +173,38 @@ for e in range(2):
 Z = g(Z, 5) * (1 - np.clip(g(brow, 3) * 1.5, 0, 1)); ll = cv2.cvtColor(im['shut'], cv2.COLOR_BGR2LAB).astype(np.float32); ref = np.median(cv2.cvtColor(im['open'], cv2.COLOR_BGR2LAB)[(oval > .5) & (lip < .1) & (eyeball < .1) & (brow < .1)], 0); lo = np.dstack([g(ll[..., i], 16) for i in range(3)]); fine_ = np.dstack([g(ll[..., i], 1.1) for i in range(3)])
 t = ll.copy(); t[..., 0] = lo[..., 0] + (fine_[..., 0] - lo[..., 0]) * .75 + (ll[..., 0] - fine_[..., 0]) * .45 + np.clip(ref[0] - 10 - lo[..., 0], -4, 14) * .6; t[..., 1:] = ll[..., 1:] + (ref[1:] + [1.5, -1.0] - lo[..., 1:]) * .72
 ll = ll * (1 - Z[..., None]) + t * Z[..., None]; bare = cv2.cvtColor(np.clip(ll, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR).astype(np.float32)
-lz = lashzone(True)[..., None] * .62; closed_ = np.dstack([nd.grey_closing(bare[..., i], size=(3, 15)) for i in range(3)]); bare = bare * (1 - lz) + closed_ * lz; im['shut'] = np.clip(bare, 0, 255).astype(np.uint8); im['lshut'] = np.minimum(im['lshut'], raw).astype(np.uint8)
+lz = lashzone(True)[..., None] * .92; closed_ = np.dstack([nd.grey_closing(bare[..., i], size=(3, 15)) for i in range(3)]); bare = bare * (1 - lz) + closed_ * lz; im['shut'] = np.clip(bare, 0, 255).astype(np.uint8); im['lshut'] = np.minimum(im['lshut'], raw).astype(np.uint8)
+# the strands are real geometry in the game, so the printed ones go
+z_ = lashzone(False) * (1 - np.clip(g(brow, 3) * 1.5, 0, 1)); a_ = im['open'].astype(np.float32); disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)); cl_ = np.dstack([cv2.GaussianBlur(cv2.morphologyEx(cv2.GaussianBlur(a_[..., i], (0, 0), .8), cv2.MORPH_CLOSE, disc), (0, 0), 2.2) for i in range(3)]); hf = a_ - np.dstack([g(a_[..., i], 2.2) for i in range(3)]); cl_ = np.clip(cl_ + np.clip(hf, -5, 9) * .7, 0, 255)
+drk = g(np.clip((cl_.mean(-1) - a_.mean(-1) - 5) / 14, 0, 1), 1.4)[..., None]; k_ = np.clip(g(z_ * (1 - eyeball), 1.2), 0, 1)[..., None] * np.clip(drk * 1.5, 0, 1); noeye = a_ * (1 - k_) + cl_ * k_; im['open'] = np.clip(noeye, 0, 255).astype(np.uint8); cv2.imwrite(f'{out}/open.jpg', im['open'], [cv2.IMWRITE_JPEG_QUALITY, 88])
+# iris: unrolled from the half the lids and the catchlight leave clear, then laid out as a full disc
+pupil = []; discs = []
+for e in range(2):
+    x, y, r_ = iris[e][0] * W, iris[e][1] * H, iris[e][2] * H; gy_ = g(cv2.cvtColor(OPEN_, cv2.COLOR_BGR2GRAY), 1.); Yp, Xp = np.mgrid[0:H, 0:W][:, int(y - r_ * .9):int(y + r_ * .7), int(x - r_ * .6):int(x + r_ * .6)]; v_ = gy_[Yp, Xp]; row = rows[e]; sx = (Xp - eyes[e][0] * W) / ((eyes[e][1] - eyes[e][0]) * W); ins_ = Yp > np.interp(sx, S, row[:, 0]) * H + 5; th = np.percentile(v_[ins_], 9); d_ = (v_ <= th + 4) & ins_; lb_, n_ = nd.label(d_); b_ = lb_ == 1 + int(np.argmax(nd.sum(d_, lb_, range(1, n_ + 1)))); px, py = float(Xp[b_].mean()), float(Yp[b_].mean()); px = np.clip(px, x - r_ * .15, x + r_ * .15); py = np.clip(py, y - r_ * .32, y + r_ * .1); pupil.append([px / W, py / H])
+    n_ = 384; q_ = (np.arange(n_) + .5) / n_ * 2.3 - 1.15; XX_, YY_ = np.meshgrid(q_, q_); rr = np.hypot(XX_, YY_); tt = np.arctan2(YY_, XX_); acc = np.zeros((n_, n_, 3)); ww = np.zeros((n_, n_)); hot = g(((gy_ > np.percentile(v_[ins_], 88) * 1.25)).astype(np.float32), 2.5)
+    for th_, w0 in ((tt, 1.), (-tt, .15), (np.pi - tt, .15), (tt + np.pi, .12), (tt + 1.3, .02), (tt - 1.3, .02), (tt + 2.4, .01), (tt - 2.4, .01)):
+        xs, ys_ = px + np.cos(th_) * rr * r_, py + np.sin(th_) * rr * r_; s_ = (xs - eyes[e][0] * W) / ((eyes[e][1] - eyes[e][0]) * W); lo_, up_ = np.interp(s_, S, row[:, 1]) * H, np.interp(s_, S, row[:, 0]) * H; ok_ = np.clip((ys_ - up_ - 13) / 9, 0, 1) * np.clip((lo_ - ys_ - 3) / 4, 0, 1) * np.clip(1 - nd.map_coordinates(hot, [ys_, xs], order=1) * np.where(rr < .9, 5, 0), 0, 1); wgt = w0 * ok_ ** 2 + 1e-7 * w0
+        acc += np.dstack([nd.map_coordinates(OPEN_[..., c].astype(np.float32), [ys_, xs], order=3) for c in range(3)]) * wgt[..., None]; ww += wgt
+    discs.append((acc / ww[..., None], ww))
+D_, _ = max(discs, key=lambda q: np.minimum(q[1], 1).sum()); rad = np.clip(rr * 40, 0, 63); mean_ = lambda a: np.array([[a[(rad.astype(int) == i)][..., c].mean() for c in range(3)] for i in range(47)])
+an = (tt + np.pi) / (2 * np.pi); f_ = np.zeros_like(rr)                                          # finer fibres than the camera resolved
+for k, (fa, fr, am) in enumerate(((90, 2.5, .10), (170, 4, .09), (300, 6, .07))): t_ = cv2.resize(rng.normal(0, 1, (int(fr * 3), fa)).astype(np.float32), (1536, 512), interpolation=cv2.INTER_CUBIC); t_ = np.roll(t_, 0); f_ += am * nd.map_coordinates(t_, [np.clip(rr / 1.15, 0, 1) * 511, an * 1535], order=1, mode='wrap')
+fib = np.clip((rr - .34) / .08, 0, 1) * np.clip((.97 - rr) / .08, 0, 1); D_ = D_ * (1 + (f_ * fib)[..., None]); D_ = np.where((rr < .27)[..., None], D_ * .35 + 3, D_); cv2.imwrite(f'{out}/iris.jpg', np.clip(D_, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
+ss_ = []
+for e in range(2):
+    xs = (eyes[e][0] + (eyes[e][1] - eyes[e][0]) * np.linspace(.22, .9, 160)) * W; s_ = np.linspace(.22, .9, 160)
+    for f__ in (.45, .6, .75): ys_ = (np.interp(s_, S, rows[e][:, 0]) * (1 - f__) + np.interp(s_, S, rows[e][:, 1]) * f__) * H; k_ = np.hypot(xs - pupil[e][0] * W, ys_ - pupil[e][1] * H) > iris[e][2] * H * 1.12; ss_.append(OPEN_[ys_[k_].astype(int), xs[k_].astype(int)])
+ss_ = np.concatenate(ss_).astype(np.float32); ss_ = ss_[ss_.mean(-1) >= np.percentile(ss_.mean(-1), 55)]; extra.update(pupil=pupil, sclera=(((np.median(ss_, 0)[::-1] / 255.) ** 2.2) * 1.12).round(4).tolist())
 im['lopen'] = lashes(im['open'], im['lopen'], lashzone(False)); im['lshut'] = lashes(im['shut'], im['lshut'], lashzone(True))
-for k in ('shut', 'lopen', 'lshut'): cv2.imwrite(f'{out}/{k}.jpg', im[k][by:by + bh, bx:bx + bw], [cv2.IMWRITE_JPEG_QUALITY, 92])
+for k in ('shut',): cv2.imwrite(f'{out}/{k}.jpg', im[k][by:by + bh, bx:bx + bw], [cv2.IMWRITE_JPEG_QUALITY, 92])
 cw = int(H * .42); cx = int(A[168][0]); cv2.imwrite(f'{out}/cover.jpg', cv2.resize(im['open'][int(H * .10):int(H * .86), cx - cw // 2:cx + cw // 2], (int(1300 * .42 / .76), 1300), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 84])
 
 lin = (bgr[..., ::-1] / 255.) ** 2.2; lum = lin @ [.2126, .7152, .0722]; cheeks = (oval > .5) & (lip < .1) & (eyeball < .1) & (brow < .1)
 v = lum[cheeks]; hi = cheeks & (lum > np.percentile(v, 45)) & (lum < np.percentile(v, 92)); lp = (lip > .9) & (inner < .5)
-json.dump(dict(band=[bx / W, by / H, bw / W, bh / H], w=W, h=H, asp=W / H, mid=float((A[168][0] + A[2][0] + A[152][0]) / 3 / W), eye=eyes, lid=np.concatenate(rows).round(5).tolist(), iris=iris, lumSkin=float(np.median(lum[hi])), lumLip=float(np.median(lum[lp])), skin=np.median(lin[hi], 0).round(4).tolist(),
+json.dump(dict(**extra, band=[bx / W, by / H, bw / W, bh / H], w=W, h=H, asp=W / H, mid=float((A[168][0] + A[2][0] + A[152][0]) / 3 / W), eye=eyes, lid=np.concatenate(rows).round(5).tolist(), iris=iris, lumSkin=float(np.median(lum[hi])), lumLip=float(np.median(lum[lp])), skin=np.median(lin[hi], 0).round(4).tolist(),
                lipBox=[float(A[LO][:, 0].min() / W), float(A[LO][:, 1].min() / H), float(A[LO][:, 0].max() / W), float(A[LO][:, 1].max() / H)], top=float(A[10][1] / H), chin=float(A[152][1] / H), cheek=(A[[50, 280]] / [W, H]).tolist()), open(f'{out}/meta.json', 'w'))
 # contact sheet for a human check
-v = im['open'].copy().astype(np.float32); v[..., 2] += lip * 90; v[..., 1] += shadow * 70; v[..., 0] += brow * 90; v = np.hstack([np.clip(v, 0, 255), np.dstack([skin * 255] * 3), np.dstack([(ny * .5 + .5) * 255, (nx * .5 + .5) * 255, D * 255]), np.dstack([bg * 255] * 3)]).astype(np.uint8)
+v = im['open'].copy().astype(np.float32); v[..., 2] += lip * 90; v[..., 1] += shadow * 70; v[..., 0] += brow * 90; v = np.hstack([np.clip(v, 0, 255), np.dstack([skin * 255] * 3), cv2.resize(np.abs(Nf * 255).astype(np.float32), (W, H)), np.dstack([bg * 255] * 3)]).astype(np.uint8)
 for e in range(2):
     for k, c in ((0, (0, 255, 0)), (1, (255, 255, 0)), (2, (0, 0, 255)), (3, (255, 0, 255))):
         x = eyes[e][0] + (eyes[e][1] - eyes[e][0]) * S; cv2.polylines(v, [np.round(np.c_[x * W, rows[e][:, k] * H]).astype(np.int32)], False, c, 1, cv2.LINE_AA)
