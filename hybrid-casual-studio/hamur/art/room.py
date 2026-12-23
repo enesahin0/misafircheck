@@ -1,6 +1,9 @@
 """The inside of the bakery as one real room: every thing stands on the floor, on a table or on a wall, in its own place.
-After building, the true sizes are measured; the drawing stops if two things run into each other, float, or stick out of the room.
-python room.py <kose|on|tezgah>[_eski] ...   (Q=.5 small previews)"""
+python room.py check            true sizes: stops if two things run into each other, float or stick out of the room; tells what hides what on the screen
+python room.py whole old        the finished room / the first day in one picture (to compare the layers with)
+python room.py <layer>|cards    od_<layer>.png in its place in the room, with its shadow / ca_<piece>.png for the cards. Q=.5 small previews
+Then room_pack.py cuts them for the game."""
+import json
 from oven import *
 from shapely.geometry import MultiPoint
 import oven as OV
@@ -77,6 +80,7 @@ def f_rack():
         if i in (1,3): lay(('kruvasan','pogaca')[i//2%2],-.32,0,z+.03,.17,20); lay(('kruvasan','pogaca')[i//2%2],.30,0,z+.03,.17,-10)
         else: [cook(x,y,z+.025) for x,y in q]
 def glass(loc,size): o=box(clear(a=.07),loc,size,.01); o.visible_shadow=False
+SLOT=lambda i,w=3.0:(-w/2+.12+(w-.24)/4*(i%4+.5),-.02,.95+(.685 if i<4 else .01)+.03)
 def f_case(w=3.0):
     body(w,1.25,.95,RED,CR); z0=.95; h=1.35; fr=mat(CR,.3,coat=.7); wd=mat('#ffd9a8',.5); m=mat('#ffe9c8',.5,emit=.35,ecol='#ffdca0')
     box(m,(0,.50,z0+h/2),(w-.10,.05,h),.01); box(fr,(0,0,z0+h),(w,1.2,.10),.04)
@@ -84,9 +88,9 @@ def f_case(w=3.0):
         for y in (-.55,.53): box(fr,(x,y,z0+h/2),(.09,.09,h),.03)
     glass((0,-.56,z0+h/2),(w-.18,.02,h-.06)); glass((-w/2+.05,0,z0+h/2),(.02,1.0,h-.06)); glass((w/2-.05,0,z0+h/2),(.02,1.0,h-.06)); box(wd,(0,.12,z0+.66),(w-.16,.72,.045),.015)
     for x in np.linspace(-w/2+.6,w/2-.6,max(2,int(w/1.1))): point((x,-.35,z0+h-.12),7,.12,'#ffe2b4')
-    B=['pogaca','simit','kruvasan','ekmek','corek','baget','pide','ev']; n=max(3,round(w/.74)); p=(w-.24)/n
-    for j,z in enumerate((z0+.01,z0+.685)):
-        for i in range(n): x=-w/2+.12+p*(i+.5); cyl(mat('#ffffff',.25,coat=.8),(x,-.02,z+.015),.31,.03,.012); k=B[(i+j*n)%len(B)]; lay(k,x,-.02,z+.03,.155 if k!='ev' else .14,0 if k in('ev','baget','corek') else 12*i)
+    for i in range(8): x,y,z=SLOT(i,w); cyl(mat('#ffffff',.25,coat=.8),(x,y,z-.015),.31,.03,.012)
+def f_loaf(i): k=BREADS[i]; x,y,z=SLOT(i); lay(k,x,y,z,.155 if k!='ev' else .14,0 if k in('ev','baget','corek') else 12)
+BREADS=['pogaca','simit','baget','kruvasan','corek','pide','ekmek','ev']   # the order in which they are won
 def f_till():
     m=mat(MINT2,.25,coat=1); w=mat(CR,.3,coat=.7); g=mat('#f3b640',.2,1,coat=.5); box(m,(0,0,.16),(.72,.56,.32),.06); box(m,(0,.10,.42),(.60,.30,.32),.08,(math.radians(-18),0,0)); box(w,(0,.16,.70),(.50,.08,.22),.04); box(g,(0,-.29,.13),(.60,.03,.14),.012)
     for i in range(3):
@@ -106,7 +110,6 @@ def sack(x,y,s,r):
     m=nmat('#efdcb6','#e0c594',3,rough=.95,bump=.3); e=empty((x,y,0),(0,0,r),s); blob([((0,0,.42),(.42,.32,.42)),((0,0,.18),(.44,.34,.18)),((0,0,.72),(.34,.24,.22)),((0,0,.98),(.20,.13,.12)),((-.16,0,1.05),(.10,.09,.10)),((.16,0,1.05),(.10,.09,.10))],m,.03,8,parent=e); tube(mat(RED,.6),[(.20*math.cos(t),.14*math.sin(t),.90) for t in np.linspace(0,6.28,16)[:-1]],.03,parent=e,cyclic=True)
     grab(lambda:shape2d(mat(RED,.6),[(math.cos(t)*.0+.012*16*math.sin(t)**3,.012*(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t))) for t in np.linspace(0,6.28,40)[:-1]],.01,.005),(0,-.345,.45),0,.8,e)
 def f_sacks(): sack(-.36,0,.95,.12); sack(.46,.03,.78,-.2)
-def f_lampost(): pass
 def f_chalk():
     w=woodm('#d9995c','#b97640',.8,.5,'z'); b=mat('#33443f',.9); c=mat('#fff6e6',.95,emit=.3,ecol='#ffffff')
     for s in (-1,1):
@@ -158,27 +161,29 @@ def seen(r,lim=.09):
         U=[wv(s,c,p) for p in P]; L.append((n,on,MultiPoint([(u.x*s.render.resolution_x,u.y*s.render.resolution_y) for u in U]).convex_hull,sum(u.z for u in U)/len(U)))
     for a in L:
         for b in L:
-            if a is b or b[3]>=a[3] or a[1]==b[0] or b[1]==a[0] or 'rug' in (a[0][:3],b[0][:3]) or (a[0],b[0]) in (('bench','case'),('bench','front')): continue   # the kitchen bench stands behind the shop counter on purpose
+            if a is b or b[3]>=a[3] or a[1]==b[0] or b[1]==a[0] or 'hali' in (a[0],b[0]): continue
             k=a[2].intersection(b[2]).area/a[2].area
             if k>lim: print(f'BAD {b[0]} hides {k:.0%} of {a[0]} on the screen')
 def pts(k,dg):
     o=k.evaluated_get(dg); me=o.to_mesh(); q=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',q); m=np.array(o.matrix_world); o.to_mesh_clear(); q=q.reshape(-1,3)@m[:3,:3].T+m[:3,3]; return np.array([q.min(0),q.max(0)])
+WALLC={'mavi':'#a9dcf5','sari':'#ffdc8c','pembe':'#ffc0c8','nane':'#aee6d2'}; FLOORC={'pembe':'#f6b9a0','mavi':'#9ecbea','nane':'#97d8c4','sari':'#ffd27a'}
 class Room:
     def __init__(s,W,D,H,old=False): s.W,s.D,s.H,s.old,s.L=W,D,H,old,[]
-    def shell(s,left=True,right=False):
-        W,D,H,old=s.W,s.D,s.H,s.old; q=np.random.default_rng(2); C=('#fff1dc','#f6b9a0') if not old else ('#c3b29c','#a08a77'); n=int(W); T=[mat(c,.35 if not old else .9,coat=.35 if not old else 0) for c in C]
+    def shell(s,left=True,right=True,wall_='mavi',floor_='pembe'):
+        W,D,H,old=s.W,s.D,s.H,s.old; s.parts={}; n0=set(bpy.data.objects); q=np.random.default_rng(2); C=('#fff1dc',FLOORC[floor_]) if not old else ('#c3b29c','#a08a77'); n=int(W); T=[mat(c,.35 if not old else .9,coat=.35 if not old else 0) for c in C]
         for i in range(int(W)):
             for j in range(int(D)): box(T[(i+j)%2],(-W/2+i+.5,-D/2+j+.5,-.10+(q.uniform(-.03,.0) if old else 0)),(.985,.985,.2),.025,(0,0,math.radians(q.uniform(-1.5,1.5)) if old else 0))
-        box(mat('#c98f63' if not old else '#7d6551',.6),(0,0,-.32),(W+.02,D+.02,.26),.05); a,b,c=('#a9dcf5','#fff8ea','#8fcbea') if not old else ('#b9ad98','#9c8d78','#a89a85')
+        box(mat('#c98f63' if not old else '#7d6551',.6),(0,0,-.32),(W+.02,D+.02,.26),.05); s.parts['floor']=set(bpy.data.objects)-n0; a,b,c=(WALLC[wall_],'#fff8ea','#8fcbea') if not old else ('#b9ad98','#9c8d78','#a89a85')
         def wall(L):
             """drawn along x, front = -y"""
             box(nmat(a,c,.5,rough=.9,bump=.05) if old else mat(a,.7),(0,.13,H/2-.2),(L+.02,.26,H+.4),.03); m=mat(b,.4,coat=.4) if not old else nmat(b,'#85755f',1,rough=.9); k=int(L*2)
             for i in range(k):
                 if not (old and i in (3,10)): box(m,(-L/2+(i+.5)*L/k,-.03,.62),(L/k-.02,.08,1.24),.025)
             box(m,(0,-.06,1.28),(L,.14,.12),.04); box(m,(0,-.06,.09),(L,.13,.18),.04); box(m,(0,.10,H),(L+.1,.38,.16),.05)
-        grab(lambda:wall(W),(0,D/2,0)); 
-        if left: grab(lambda:wall(D),(-W/2,0,0),90)
-        if right: grab(lambda:wall(D),(W/2,0,0),-90)
+        s.sides={'B':grab(lambda:wall(W),(0,D/2,0))}
+        if left: s.sides['L']=grab(lambda:wall(D),(-W/2,0,0),90)
+        if right: s.sides['R']=grab(lambda:wall(D),(W/2,0,0),-90)
+        s.parts['wall']=set(bpy.data.objects)-n0-s.parts['floor']
         s.box=(-W/2-.01,-D/2-.01,-.01,W/2+.01,D/2+.01,H+.1)
     def put(s,name,f,x,y,z=0,rot=0,on=None): e=grab(f,(x,y,z),rot); s.L.append((name,e,on)); return e
     def back(s,name,f,x,z): return s.put(name,f,x,s.D/2-.12,z)
@@ -197,47 +202,100 @@ class Room:
                 if not all(l2[i]-.02<=lo[i] and hi[i]<=h2[i]+.02 for i in (0,1)): bad.append(f'{n} hangs over the edge of {on}')
         for i,a in enumerate(K):
             for b in K[i+1:]:
-                if B[a][2]==b or B[b][2]==a or 'rug' in (a[:3],b[:3]): continue
+                if B[a][2]==b or B[b][2]==a or 'hali' in (a,b): continue
                 o=np.minimum(B[a][1],B[b][1])-np.maximum(B[a][0],B[b][0])
                 if (o>.01).all(): bad.append(f'{a} runs into {b} by {o.round(2)}')
         for b in bad: print('BAD',b)
         assert not bad or os.environ.get('DRAFT'),'fix the places first'
 def sun(k=1): world('#ffffff','#f3cdb4',.62*k); area((7,-9,13),(0,0,0),2600*k,3.0,'#fff0da'); area((-9,-12,8),(0,0,1),700*k,8,'#fff4ee')
-def kose(old):
-    """a corner, seen from above"""
-    r=Room(8,8,4.6,old); r.shell()
-    if old:
-        r.put('oven',lambda:f_oven(True),-1.35,3.16,on='floor'); r.put('crate',f_crate,2.4,3.2,on='floor'); r.put('crate2',f_crate,-1.7,-1.3,rot=90,on='floor'); r.put('sacks',lambda:sack(0,0,.95,.3),1.5,.2,on='floor'); r.left('window',lambda:w_window(True),1.0,1.75); r.left('door',lambda:w_door(True),-2.45,0)
+def f_plank():
+    """the first day: a board on two crates to work on"""
+    for x in (-.82,.82): grab(f_crate,(x,0,0),90,.95)
+    box(woodm('#a88462','#7c5c40',.9,.9,'x',0,3),(0,0,.86),(2.9,1.15,.10),.02); blob([((0,0,.15),(.36,.32,.17))],nmat('#f7e3bd','#edd2a2',3,rough=.7,bump=.1),.03,8,loc=(.1,0,.91))
+def f_crates():
+    """the first day: the shop counter is two old crates"""
+    for x,k in ((-.75,0),(.75,8)): grab(f_crate,(x,0,0),k,1.12)
+    box(woodm('#a88462','#7c5c40',.9,.9,'x',0,5),(0,0,1.0),(2.7,1.0,.09),.02)
+def f_bowls(): f_counter(3.4); grab(lambda:bowlshape(mat(RED,.22,coat=1),(0,0,0),.40,.38),(1.0,.05,1.5)); sphere(mat('#fffaf0',.95),(1.0,.05,1.75),(.34,.34,.16))
+def f_giant():
+    """the big smiling cookie"""
+    g=nmat('#f4b660','#df9440',2.2,rough=.55,bump=.22,coat=.2); d=mat('#5a2a16',.2,coat=1); w=woodm('#f0b87c','#dba062',.8,.4,'x'); r=.95; box(w,(0,0,.10),(1.5,.8,.20),.06); [box(mat(RED,.25,coat=1),(q*.42,0,.25),(.22,.62,.22),.06) for q in (-1,1)]
+    e=empty((0,0,.22+r),(math.radians(80),0,0)); P=lambda x,y,z:(x,y,z); cyl(g,(0,0,0),r,.40,.17,parent=e,seg=96)
+    for a,k,q in ((.45,.80,.10),(1.25,.78,.085),(2.0,.80,.10),(2.75,.82,.085),(3.6,.80,.10),(4.3,.80,.085),(5.0,.80,.10),(5.75,.82,.085),(1.6,.42,.08)): sphere(d,(math.cos(a)*r*k,math.sin(a)*r*k,.185),(q,q,.06),parent=e)
+    k=mat('#2a1510',.08,coat=1); wh=mat('#ffffff',.2,emit=.6)
+    for q in (-1,1): sphere(k,(q*.30,.09,.20),(.115,.15,.06),parent=e); sphere(wh,(q*.30+.035,.15,.255),(.04,.045,.025),parent=e); sphere(mat('#ff8f86',.6),(q*.52,-.12,.195),(.13,.085,.02),parent=e)
+    tube(k,[(.25*math.sin(t),-.16-.15*math.cos(t),.21) for t in np.linspace(-1.25,1.25,14)],.036,parent=e)
+def w_sign(gold):
+    """the name board; the letters are written by the game"""
+    q=(math.pi/2,0,0); e=empty((0,-.02,.45),q); n0=set(bpy.data.objects)
+    def slab_(*a):
+        slab(*a)
+        for o in set(bpy.data.objects)-n0:
+            if o.parent is None and o is not e: o.parent=e
+    if not gold: slab_(woodm('#a98867','#7d6046',.9,.8,'x',0),Polygon(rr_(3.1,.80,.08)),0,.16,.05); return
+    slab_(mat(RED,.18,coat=1),Polygon(rr_(3.3,.96,.34)),0,.22,.08); slab_(mat(CR,.35,coat=.6),Polygon(rr_(2.86,.62,.24)),.16,.26,.03); L=mat('#fff3c4',.2,emit=2.6,ecol='#ffdf8a'); R=list(Polygon(rr_(3.08,.79,.29)).exterior.coords); P=[Polygon(rr_(3.08,.79,.29)).exterior.interpolate(i/24,True) for i in range(24)]
+    for p in P: sphere(L,(p.x,p.y,.235),(.05,.05,.05),parent=e)
+# ---------- where everything stands: name -> (what, x, y, z, stands on) ; W = on the back wall, L = on the left wall ----------
+W_,D_,H_=8,10,4.4; K=D_/2
+AT={'levha0':(lambda:w_sign(0),-2.0,'W',3.42),'levha':(lambda:w_sign(1),-2.0,'W',3.38),'raf':(lambda:w_shelf(3.4,('jar','jar3','jar2','jar','jar4')),1.95,'W',3.0),'cam0':(lambda:w_window(True),'L',.64,1.7),'cam':(w_window,'L',.64,1.7),
+ 'firin0':(lambda:f_oven(True),-2.0,K-.84,0),'firin':(f_oven,-2.0,K-.84,0),'tezgah':(f_bowls,1.95,K-.75,0),'mikser':(f_mixer,1.0,K-.75,1.5,'tezgah'),'cuval':(f_sacks,2.95,2.55,0),'masa0':(f_plank,-1.55,.85,0),'masa':(f_table,-1.55,.85,0),'vitrin0':(f_crates,1.95,-1.35,0),'vitrin':(f_case,1.95,-1.35,0),'kasa':(f_till,2.95,-1.35,2.36,'vitrin'),
+ 'hali':(lambda:rug(3.6,2.0),-1.75,-3.1,0),'kafe':(f_cafe,-1.75,-3.1,0),'cicek':(f_plant,-3.17,-1.42,0),'dev':(f_giant,2.45,-4.1,0),**{f'ek{i}':(lambda i=i:f_loaf(i),1.95,-1.35,0,'vitrin') for i in range(8)}}
+FIRST=['levha0','cam0','firin0','masa0','vitrin0']; LAST=['levha','raf','cam','firin','tezgah','mikser','cuval','masa','vitrin',*[f'ek{i}' for i in range(8)],'kasa','hali','kafe','cicek','dev']
+def stand(r,n):
+    f,x,y,*q=AT[n]
+    if y=='W': return r.back(n,f,x,q[0])
+    if x=='L': return r.left(n,f,y,q[0])
+    return r.put(n,f,x,y,q[0],on=q[1] if len(q)>1 else 'floor')
+FW,FH=8.9,11.9
+def eye(w):
+    s=bpy.context.scene; camera((0,-22,21),(0,.35,1.5),lens=1); c=s.camera.data; c.sensor_width=36; c.lens=36*s.camera.location.length/max(FW,FH); s.render.resolution_x=int(w); s.render.resolution_y=int(w*FH/FW); s.view_settings.look='None'
+def start(old=False,wall_='mavi',floor_='pembe'):
+    q=float(os.environ.get('Q',1)); w=1080*q; reset(int(w),int(w),32 if q==1 else 12); sun(.85 if old else 1); r=Room(W_,D_,H_,old); r.shell(wall_=wall_,floor_=floor_); eye(w); return r
+def screen(P):
+    from bpy_extras.object_utils import world_to_camera_view as wv; s=bpy.context.scene; bpy.context.view_layer.update(); return [(lambda u:(u.x,1-u.y))(wv(s,s.camera,V(p))) for p in P]
+def whole(old):
+    r=start(old); 
+    if not old: bake_all(BREADS)
+    for n in (FIRST if old else LAST): stand(r,n)
+    r.check(); seen(r)
+    if not old:
+        a,b=screen([(-4,K,H_),(4,K,1.35)]); P=dict(zip(('sign','smoke','glow','tag','floor'),screen([(-2.0,K-.4,3.86),(-1.72,K-.95,3.45),(-2.0,K-2.2,.95),(1.95,-1.98,.98),(-4,K,0)]))); P['wall']=[*a,*b]; json.dump({k:[round(q,4) for q in v] for k,v in P.items()},open('points.json','w'))
+def layer(n):
+    """one thing in its place; the room itself only catches the shadow"""
+    k,_,c=n.partition('_'); old=n in('duvar0','zemin0') or n in FIRST; r=start(old,**({'wall_':c} if k=='duvar' and c else {'floor_':c} if k=='zemin' and c else {}))
+    if k[:5] in('duvar','zemin'):
+        for o in r.parts['floor' if k[:5]=='duvar' else 'wall']: o.is_holdout=True
     else:
-        r.put('oven',f_oven,-1.35,3.16,on='floor'); r.put('counter',lambda:f_counter(3.2),2.25,3.25,on='floor'); r.put('mixer',f_mixer,1.40,3.25,1.5,on='counter'); r.put('stand',f_stand,2.95,3.22,1.5,on='counter')
-        r.back('shelf1',lambda:w_shelf(3.0,('jar','ekmek','jar2','jar4')),2.25,3.05); r.back('clock',w_clock,-3.2,3.05); r.left('window',w_window,1.0,1.85); r.left('door',w_door,-2.45,0); r.put('table',f_table,.9,.5,on='floor'); r.put('case',lambda:f_case(2.9),2.35,-3.15,on='floor'); r.put('cafe',f_cafe,-1.66,-2.25,rot=90,on='floor'); r.put('sacks',f_sacks,3.18,1.2,on='floor'); r.put('plant',f_plant,-3.12,-.58,on='floor'); r.put('rug',lambda:rug(2.0,3.1),-1.66,-2.25,.0); r.put('till',f_till,3.35,-3.15,2.36,on='case')
-    r.check(); el=math.radians(38); d=V((math.cos(el)*.7071,-math.cos(el)*.7071,math.sin(el)))*40; t=V((0,0,1.42)); camera(tuple(t+d),tuple(t),ortho=1); return r,12.0,12.3
-def f_stand(): w=mat('#ffffff',.2,coat=1); cyl(w,(0,0,.16),.05,.3,.01); cyl(w,(0,0,.02),.2,.04,.01); cyl(w,(0,0,.32),.42,.05,.02); lay('ev',0,0,.345,.22)
-def on(old):
-    """straight on, like a doll's house: as deep as a phone is tall, so nothing has to stand in front of something else"""
-    r=Room(8,10,4.4,old); r.shell(True,True); K=5.0
-    r.put('oven',f_oven,-2.0,K-.84,on='floor'); r.put('counter',lambda:f_counter(3.4),1.95,K-.75,on='floor'); r.put('mixer',f_mixer,1.1,K-.75,1.5,on='counter'); r.put('stand',f_stand,2.9,K-.75,1.5,on='counter')
-    r.back('shelf1',lambda:w_shelf(3.4,('jar','ekmek','jar2','simit','jar4')),1.95,3.25)
-    r.put('table',f_table,-1.55,.85,on='floor'); r.put('sacks',f_sacks,2.95,2.75,on='floor'); r.put('case',lambda:f_case(3.0),1.95,-1.35,on='floor'); r.put('till',f_till,2.95,-1.35,2.36,on='case'); r.put('cafe',f_cafe,-1.75,-3.1,on='floor'); r.put('rug',lambda:rug(3.6,2.0),-1.75,-3.1,0); r.left('window',w_window,.6,1.7); r.put('plant',f_plant,3.3,-3.9,on='floor')
-    r.check(); camera((0,-22,21),(0,.35,1.45),lens=1); return r,'p',8.9,11.6
-def tezgah(old):
-    """the guest's side of the counter"""
-    r=Room(10,6,7.6,old); r.shell(False)
-    r.put('bench',lambda:body(9.6,1.7,1.5,MINT2),0,2.02,on='floor'); r.put('oven',lambda:grab(f_oven,sc=.80),0,2.17,1.5,on='bench'); [r.back(n,lambda T=T:w_shelf(2.3,T),x,z) for n,T,x,z in (('shelfA',('jar','ekmek','jar2'),-2.7,3.25),('shelfB',('kruvasan','jar3','simit'),-2.7,4.45),('shelfC',('jar4','pide','jar'),2.7,3.25),('shelfD',('baget','jar2','corek'),2.7,4.45))]; r.put('mixer',f_mixer,-2.6,2.1,1.5,on='bench'); r.put('bowl',lambda:(bowlshape(mat(RED,.22,coat=1),(0,0,0),.42,.40),sphere(mat('#f7e3bd',.7),(0,0,.33),(.36,.36,.2))),2.5,2.1,1.5,on='bench')
-    r.put('case',lambda:f_case(4.1),-1.5,-1.9,on='floor'); r.put('front',lambda:body(2.5,1.25,1.5,RED),2.25,-1.9,on='floor'); r.put('till',lambda:grab(f_till,sc=1.35),2.75,-1.9,1.5,on='front'); r.put('cup',lambda:(cyl(mat('#ffffff',.2,coat=1),(0,0,.02),.3,.04,.01),[cook(a,b,z,.14) for a,b,z in ((-.1,.05,.04),(.12,.05,.04),(0,-.05,.10))]),1.6,-1.9,1.5,on='front')
-    for x in (-2.6,0,2.6): grab(lambda:hang(0),(x,1.7,6.0))
-    r.check(); camera((0,-24,11.5),(0,0,2.75),lens=1); return r,'p',7.7,9.6
-def esya():
-    """single things for the cards"""
-    for k,f,z,h in (('mikser',f_mixer,.58,1.55),('vitrin',lambda:f_case(2.2),1.2,3.5),('kafe',f_cafe,.85,3.5),('masa',f_table,.85,3.5),('cicek',f_plant,.78,2.15),('tezgah',lambda:f_counter(2.4),.8,2.9),('raf',lambda:w_shelf(2.4,('jar','ekmek','jar2')),.3,2.8),('kasa',f_till,.45,1.15)):
-        reset(260,220,16); bpy.context.scene.view_settings.look='None'; TP.clear(); bake_all(['corek','pogaca','simit','kruvasan','ekmek','baget','pide','ev']) if k in('vitrin','raf') else None; sun(); grab(f,(0,0,0),-20); camera((0,-20,9),(0,0,z),ortho=h); render(f'es_{k}.png')
-def draw(a):
-    if a=='esya': return esya()
-    n,_,o=a.partition('_'); old=bool(o); w,h=900,(900 if n!='x' else 0); q=float(os.environ.get('Q',1)); s=reset(int(w*q),int(w*q),28 if q==1 else 12); bake_all(['corek','pogaca','simit','kruvasan','ekmek','baget','pide','ev'] if not old else []); sun(.82 if old else 1)
-    R_,*k=globals()[n](old); c=s.camera.data
-    if k[0]=='p': d=s.camera.location.length; c.sensor_width=36; c.lens=36*d/max(k[1:]); W,H=k[1:]
-    else: W,H=k; c.ortho_scale=max(W,H)
-    s.render.resolution_y=int(w*q*H/W); s.view_settings.look='None'; seen(R_)
-    if not os.environ.get('DRY'): render(f'oda_{a}.png')
+        if n[:2]=='ek': bake_all([BREADS[int(n[2:])]])
+        for q in r.parts.values():
+            for o in q: o.is_shadow_catcher=True
+        b=AT[n][4] if len(AT[n])>4 else None
+        if b:
+            e=stand(r,b); r.L.pop()
+            for o in kids(e):
+                if n[:2]=='ek' and o.type=='MESH' and (o.matrix_world.translation.z>2.2 or 0): o.is_holdout=True
+                else: o.is_shadow_catcher=True
+        e=stand(r,n); bpy.context.view_layer.update()
+        if n[:2]=='ek':
+            for o in bpy.data.objects:
+                if o.visible_shadow is False: o.hide_render=True
+            for o in [o for o in bpy.data.objects if o.type=='MESH' and o.is_shadow_catcher]:
+                if (o.matrix_world@V(o.bound_box[1])).z>2.15 and o.matrix_world.translation.z>2.1: o.is_shadow_catcher=False; o.is_holdout=True
+        dg=bpy.context.evaluated_depsgraph_get(); A=np.concatenate([pts(o,dg) for o in kids(e) if o.type in('MESH','CURVE')]); lo,hi=A.min(0),A.max(0); m=1.3 if n[:2]!='ek' else .1; U=screen([(x,y,z) for x in (lo[0]-m,hi[0]+m) for y in (lo[1]-m,hi[1]+m) for z in (max(0,lo[2]-m),hi[2]+.1)]); s=bpy.context.scene.render; s.use_border=True; s.border_min_x=max(0,min(u[0] for u in U)); s.border_max_x=min(1,max(u[0] for u in U)); s.border_min_y=max(0,1-max(u[1] for u in U)); s.border_max_y=min(1,1-min(u[1] for u in U))
+    render(f'od_{n}.png')
+def patch(c): 
+    for i in range(3):
+        for j in range(3): box(mat(('#fff1dc',FLOORC[c])[(i+j)%2],.35,coat=.35),(i-1,j-1,0),(.97,.97,.2),.04)
+def panel(c): box(mat(WALLC[c],.7),(0,0,1.7),(2.6,.2,1.9),.05); box(mat(CR,.4,coat=.4),(0,-.03,.85),(2.6,.26,.14),.04); [box(mat('#fff8ea',.4,coat=.4),(-1.3+.26+i*.52,0,.42),(.49,.22,.74),.03) for i in range(5)]
+CARDS={'cam':(w_window,1.0,3.0),'masa':(f_table,.75,3.4),'firin':(f_oven,1.75,4.3),'vitrin':(f_case,1.15,3.9),'cuval':(f_sacks,.55,1.9),'raf':(lambda:w_shelf(2.4,('jar','jar3','jar2')),.32,2.9),'tezgah':(lambda:f_counter(2.4),.75,3.0),'mikser':(f_mixer,.58,1.6),'kasa':(f_till,.42,1.2),'hali':(lambda:rug(2.6,1.7),0,3.1),'cicek':(f_plant,.78,2.15),'kafe':(f_cafe,.80,3.6),'dev':(f_giant,1.1,2.7),**{'zemin_'+c:(lambda c=c:patch(c),0,3.9) for c in FLOORC},**{'boya_'+c:(lambda c=c:panel(c),1.3,3.3) for c in WALLC}}
+def card(n):
+    f,z,h=CARDS[n]; reset(330,250,24); bpy.context.scene.view_settings.look='None'; sun(); grab(f,(0,0,0),-20 if n not in('raf','cam','dev') else -8); camera((0,-20,9 if n!='hali' and n[:5]!='zemin' else 20),(0,0,z),ortho=h*1.05); render(f'ca_{n}.png')
 if __name__=='__main__':
-    for a in sys.argv[1:]: draw(a)
+    for a in sys.argv[1:]:
+        if a in('check','whole','old'):
+            if a=='check': os.environ['Q']='.3'
+            whole(a=='old')
+            if a!='check': render(f'od__{a}.png')
+        elif a=='cards': [card(n) for n in CARDS]
+        elif a[:5]=='card:': card(a[5:])
+        else: layer(a)

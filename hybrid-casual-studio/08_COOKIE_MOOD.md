@@ -132,13 +132,14 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 **Amaç:** eski, dökülen bir fırın devraldın; kurabiye satıp onu beş yıldızlı yap.
 
 - **Para:** her kurabiye en çok 10 para (kesme 4, pişirme 2, süsleme 4). Bahşiş: 3 + alınmış parça sayısı + üç mühür birden gelirse satışın dörtte biri. Sipariş kutusu iki katı. Bölüm tam parayı bir kez verir; tekrar oynanınca yalnız en iyi kazancı geçen kısım (en az kurabiye başına 1). Eski kayıtlara bitirdikleri bölümlerin parası sonradan yazılır.
-- **Dükkân önü:** menüdeki "Dükkân" ile ya da bölüm sonunda alınabilecek bir şey varken "Dükkâna git" ile açılır; tente geçişi aynı. 15 parça, üçerli beş takım; her takım bir yıldız. Sıra: temiz cam, saksılar, duvar boyası | kara tahta, kapı, tente | ışıklar, cam çiçekleri, bank | sokak lambası, çatı, kahve masası | bisiklet, balonlar, dev kurabiye. Fiyatlar 6'dan 220'ye (`src/street.ts`).
-- **Renkler:** duvar ve tente dört renk, duvara ya da tenteye dokununca bedava değişir.
-- **Vitrin** artık dükkânın camından girilir. Mühürler ekmekleri, para dükkânı büyütür; işleri karışmaz. Açılan ekmekler camda da görünür.
+- **Dükkânın içi (3B oda):** menüdeki "Dükkân" ile ya da bölüm sonunda alınabilecek bir şey varken "Dükkâna git" ile açılır. Parmakla sağa sola (biraz da yukarı aşağı) çevrilir; önüne gelen yan duvar kaybolur. 15 parça, üçerli beş takım; her takım bir yıldız. Sıra: zemin, cam, duvar boyası | hamur masası, kırmızı fırın, vitrin | un çuvalları, raf, tezgâh | mikser, yazar kasa, halı | çiçek, kahve masası, dev kurabiye. Fiyatlar 6'dan 220'ye (`src/street.ts`).
+- **Alınca:** eski eşya uçup gider, yenisi yukarıdan düşer, ezilip yaylanır, toz kalkar, yanındakiler zıplar; zemin ve boya eskisinin üstünden kayarak gelir. Eşyaya dokununca zıplar.
+- **Renkler:** duvar ve zemin dört renk, dokununca bedava değişir.
+- **Vitrin** (ekmek rafları) odadaki cam vitrine dokununca açılır; kazanılan ekmekler onun içine dizilir. Mühürler ekmekleri, para dükkânı büyütür.
 - **Denge (hesap, gerçek oyuncu verisi değil):** ilk parça ilk bölümden sonra alınır; dikkatli ve normal taklit oyuncu 58 bölüm içinde beş yıldıza ulaşır, yeni parça için en çok 6 bölüm beklenir (`tests/hamur-street.test.ts`).
-- **Kod:** `src/street.ts` kurallar, `src/front.ts` dükkân ekranı, `src/street.json` parçaların yeri (araç yazar). Çizim: `art/street.py`, kesme: `art/street_pack.py`. Sesler: `coin`, `till` (gerçek kayıt, CC0).
+- **Kod:** `src/street.ts` kurallar, `src/front.ts` dükkân ekranı, `src/room.ts` 3B oda (Three.js), `src/oda.bin` bütün modeller. Çizim: `art/room.py` (oda ve yerleşim kontrolü), `art/room_bake.py` (ışığı ve gölgeyi modelin üstüne işler), `art/room_pack.py` (oyuna paketler). Sesler: `coin`, `till` (gerçek kayıt, CC0).
 - **Sıradaki:** beş yıldızdan sonra paranın işi yok. Aday: ikinci dükkân ya da sokağın öbür evleri, fırın adını oyuncunun yazması, bilmece sipariş (`13_`).
 
-### Karar: dükkânın dışı değil içi (23 Aralık, kurucu)
+### Karar: dükkânın dışı değil içi, düz resim değil 3B (23 Aralık, kurucu)
 
-Kurucu dış görünüşü beğenmedi: eşyalar üst üste biniyor. Fırının **içi** gelişecek. Üç bakış örneği çizildi (`art/room.py`), seçim bekleniyor; oyunda hâlâ dış görünüş var. Kural, bütün ekranlar için: eşya yere, masaya ya da duvara oturur, başka eşyanın içine girmez, ekranda önemli bir şeyi kapatmaz. Oyunda görülen küçükler: kenarda kesilen "Mükemmel!" yazısı, tepsinin kenarına binen merdane, saatin ayaklarını örten "Bekle" tuşu; oda işiyle birlikte düzelecek.
+İlk hâli dükkânın sokaktan görünüşüydü; kurucu beğenmedi, çünkü ayrı çizilen parçalar üst üste biniyordu. Üç bakış örneğinden "karşıdan" seçildi, "2D gibi durmasın, sağ sol yapabilelim" dendi; oda gerçek 3B oldu. **Kural, bütün ekranlar için:** eşya yere, masaya ya da duvara oturur, başka eşyanın içine girmez, ekranda önemli bir şeyi kapatmaz (`room.py check` ve `tests/hamur-street.test.ts` bakar).
