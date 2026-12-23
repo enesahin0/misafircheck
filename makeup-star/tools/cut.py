@@ -10,7 +10,9 @@ def cut(p, t=16):
 def alpha(obj): return np.clip(nd.gaussian_filter(nd.binary_erosion(obj, iterations=1).astype(np.float32), 1.0) * 1.15, 0, 1)
 def save(f, rgba): cv2.imwrite(f'{out}/ui/{f}.webp', np.clip(rgba, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88])
 for p in sorted(glob.glob(src + '/[pt]_*.png')):
-    k = os.path.basename(p)[:-4]; a, obj = cut(p, 4 if 'clean' in p else 16)
+    k = os.path.basename(p)[:-4]
+    if k == 't_clean2': continue
+    a, obj = cut(p, 4 if 'clean' in p else 16)
     if k[0] == 't':                    # turned objects are symmetric; their cast shadow is not
         hard = obj & ((a.max(-1) - a.min(-1) > 22) | (a.mean(-1) < 110)); Yh, Xh = np.where(hard); m = np.polyfit(Yh, Xh, 1, w=np.ones(len(Yh))); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]; mir = nd.map_coordinates(obj.astype(np.float32), [yy, 2 * (m[0] * yy + m[1]) - xx], order=1) > .5
         obj &= mir
