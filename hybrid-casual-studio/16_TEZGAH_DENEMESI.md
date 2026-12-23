@@ -1,0 +1,34 @@
+# Cookie Mood: tezgâh denemesi (23 Aralık 2026)
+
+Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini satıcaklar". Bu, eldeki 58 bölümlük oyuna dokunmayan **ayrı bir deneme**. Komut: `npm run hamur:tezgah` → `hamur/dist-tezgah/index.html`. Kendi kaydı var (`cookiemood-tezgah-v1`).
+
+## Bir gün
+1. **Bugün ne yapalım?** Tepsiye en fazla 4 kurabiye seçilir, varsa hamur çeşidi de. Fiyatlar kalıbın altında yazar.
+2. Yoğur, aç, kes, pişir (eskisi gibi, elle).
+3. Süslerken **krema rengini oyuncu seçer**.
+4. **Tepsi hazır:** her kurabiyenin yıldızı ve değeri. Dükkânı aç ya da bir tepsi daha yap (günde en çok 2 tepsi, dolapta 8 yer).
+5. **Dükkân:** müşteriler kapıdan girer, istediğini söyler, fiyat verir. **Sat** ya da **Satma**. Satmayınca bazısı fiyatı artırır, bazısı gider.
+6. **Akşam:** Satış, Malzeme, Kâr ve alınabilecek üç yeni şey.
+
+## Kurallar
+- Değer = türün fiyatı × ne kadar iyi yapıldığı. Müşterinin teklifi bunun biraz altında ya da üstündedir.
+- Kötü ya da bayat kurabiyeyi herkes almaz.
+- Müşterinin pazarlığı huyundan gelir (iyi kalpli, normal, pazarlıkçı, titiz). **Görünüşünden asla.**
+- Bayatlama: 1. gün taze ve dumanı üstünde, 2. gün soluk ve ucuz (%85), 3. gün gri, çatlak, yarı fiyat, 4. sabah kalkar.
+- Malzeme: sade hamur, pembe ve beyaz krema hep bedava. Özel olanlar kurabiye başına 1-2 altın. Yani para bitse de üretim durmaz.
+- Eski sürümdeki un parası burada yok.
+- Aynı müşteriler sayfa yenilense de aynı sırayla gelir; gün ortasında kapanan oyun kaldığı müşteriden sürer.
+
+## Müşteriler
+Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen, takı ve isim rastgele birleşir. Mevsim beş günde bir değişir: kışın mont, atkı, bere; yazın tişört ve hasır şapka. Yaşlıların saçı ağarır.
+
+## Dosyalar
+`hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `tests/hamur-stall.test.ts`.
+
+## Kurucunun reddettikleri
+Kuşlara verme, indirim sepeti, poğaça, simit, pizza, baklava.
+
+## Beğenilirse sıradakiler
+Yeni şekiller ve hamur renkleri, süs seçimi, sandviç ve dolgulu kurabiye, özel siparişler, kurabiye albümü, geri gelen müşteriler, yeni fırın ve makineler. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
+
+Deneme sayfası (özel): https://claude.ai/artifact/L2JzzpYiD9VubAYyZhCeWj

@@ -1,0 +1,37 @@
+// The rules of the stall: what a cookie costs, what it is worth, how it goes stale, what a guest wants and offers. No pictures here, so it can be tested.
+import { type Guest, type Mood } from './crowd.ts';
+export type Shape = 'heart' | 'star' | 'moon' | 'candy' | 'tree' | 'carrot' | 'crown' | 'man'; export type Dough = 'w' | 'c'; export type Ice = 'pink' | 'white' | 'yellow' | 'choco' | 'blue' | 'purple';
+/** q = how well it was made, 0 to 1; day = the day it was baked; pic = its picture */
+export interface Cookie { k: Shape; dough: Dough; ice: Ice; q: number; day: number; pic: string }
+/** what a perfect cookie with plain dough and free icing is worth */
+export const BASE: Record<Shape, number> = { heart: 20, star: 22, moon: 25, candy: 27, tree: 30, carrot: 32, crown: 36, man: 42 };
+/** what one cookie costs more with this, and how much more it is worth then: always clearly more than it costs */
+export const COST = { c: 2, yellow: 1, choco: 2, blue: 2, purple: 2 } as const, MORE = { c: 6, yellow: 4, choco: 6, blue: 6, purple: 7 } as const;
+const at = (o: Readonly<Record<string, number>>, k: string) => o[k] ?? 0;
+export const costOf = (k: string) => at(COST, k), full = (c: Pick<Cookie, 'k' | 'dough' | 'ice'>) => BASE[c.k] + at(MORE, c.dough) + at(MORE, c.ice);
+/** fresh, one day old, stale; after that it is gone */
+export const AGE = [1, 0.85, 0.5], ageOf = (c: Pick<Cookie, 'day'>, day: number) => Math.max(0, day - c.day), alive = (c: Pick<Cookie, 'day'>, day: number) => ageOf(c, day) < AGE.length;
+/** cutting, baking and icing, each from 0 to 1 */ export const quality = (cut: number, bake: number, ice: number) => Math.max(0.1, Math.min(1, 0.35 * cut + 0.3 * bake + 0.35 * ice));
+export const starsOf = (q: number) => (q >= 0.85 ? 3 : q >= 0.6 ? 2 : 1);
+export const value = (c: Cookie, day: number) => Math.max(1, Math.round(full(c) * c.q * (AGE[ageOf(c, day)] ?? 0.5)));
+/** how likely somebody takes it at all */
+export const likes = (q: number, age: number, mood: Mood = 'fair') => (q >= 0.9 ? 0.98 : q >= 0.7 ? 0.88 : q >= 0.5 ? 0.55 : 0.2) * [1, 0.92, 0.45][Math.min(2, age)]! * (mood === 'picky' && q < 0.85 ? 0.7 : 1);
+/** what a guest came for; no k = any good cookie */ export interface Wish { k?: Shape; ice?: Ice; dough?: Dough }
+export type R = () => number; const pick = <T>(r: R, l: readonly T[]) => l[Math.floor(r() * l.length)]!;
+export function wish(r: R, stock: readonly Cookie[], shapes: readonly Shape[]): Wish { const p = r(); if (p < 0.2 || !stock.length) return p < 0.2 ? {} : { k: pick(r, shapes) }; if (p < 0.72) { const c = pick(r, stock); return r() < 0.4 ? { k: c.k, ice: c.ice } : c.dough === 'c' && r() < 0.5 ? { k: c.k, dough: 'c' } : { k: c.k }; } return { k: pick(r, shapes) }; }
+/** 2 = just what was asked for, 1 = the right shape, 0 = something else */
+export const match = (w: Wish, c: Cookie) => (!w.k ? 1 : c.k !== w.k ? 0 : (w.ice && w.ice !== c.ice) || (w.dough && w.dough !== c.dough) ? 1 : w.ice || w.dough ? 2 : 1);
+/** the cookie the guest points at: the best match, then the better one; -1 = nothing for this guest */
+export function choose(r: R, w: Wish, stock: readonly Cookie[], day: number) { if (!stock.length) return -1; let b = -1, m = -1; stock.forEach((c, i) => { const s = match(w, c) * 10 + c.q * AGE[Math.min(2, ageOf(c, day))]!; if (s > m) { m = s; b = i; } }); return w.k && match(w, stock[b]!) === 0 && r() > 0.6 ? -1 : b; }
+const SPAN: Record<Mood, [number, number]> = { kind: [1.0, 1.25], fair: [0.9, 1.08], haggler: [0.65, 0.88], picky: [0.9, 1.12] }, STAY: Record<Mood, number> = { kind: 0.6, fair: 0.6, haggler: 0.88, picky: 0.4 };
+export interface Offer { i: number; coins: number; worth: number; m: number }
+export function offer(r: R, g: Pick<Guest, 'mood'>, w: Wish, stock: readonly Cookie[], day: number): Offer | null { const i = choose(r, w, stock, day); if (i < 0) return null; const c = stock[i]!, m = match(w, c), v = value(c, day), [a, b] = SPAN[g.mood]; return { i, m, worth: v, coins: Math.max(1, Math.round(v * (a + (b - a) * r()) * (m === 2 ? 1.2 : 1))) }; }
+/** after "no": some offer more, once; null = the guest leaves */
+export const again = (r: R, g: Pick<Guest, 'mood'>, o: Offer): number | null => (r() < STAY[g.mood] ? Math.max(o.coins + 1, Math.round(o.coins + (o.worth * 1.08 - o.coins) * (0.55 + 0.45 * r()))) : null);
+/** guests on one day */ export const crowd = (day: number) => (day === 1 ? 4 : day < 4 ? 5 : day < 8 ? 6 : 7);
+/** places in the case and on one tray */ export const ROOM = 8, TRAY = 4;
+/** what can be bought in the evening, cheap things first */
+export const GOODS = [['candy', 40], ['choco', 45], ['c', 60], ['yellow', 55], ['pin', 80], ['tree', 100], ['blue', 90], ['carrot', 130], ['purple', 120], ['crown', 180], ['man', 240]] as const; export type Good = (typeof GOODS)[number][0];
+export const FREE_SHAPES: readonly Shape[] = ['heart', 'star', 'moon'], FREE_ICE: readonly Ice[] = ['pink', 'white'];
+export const shapesOf = (own: readonly string[]): Shape[] => (Object.keys(BASE) as Shape[]).filter((k) => FREE_SHAPES.includes(k) || own.includes(k)), icesOf = (own: readonly string[]): Ice[] => (['pink', 'white', 'yellow', 'choco', 'blue', 'purple'] as const).filter((k) => FREE_ICE.includes(k) || own.includes(k));
+/** the next three things on offer */ export const onSale = (own: readonly string[]) => GOODS.filter(([g]) => !own.includes(g)).slice(0, 3);

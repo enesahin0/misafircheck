@@ -10,18 +10,21 @@ import { type Hand, type HandLevel, createHand } from './hand.ts';
 import { createFront } from './front.ts';
 import { type Floor, type Wall, PRICE, back_, bill, canBuy, known, pay, target } from './street.ts';
 import { RIDDLES, bakeScore, extra as bonus, order as orderOf, slip as slipOf } from './order.ts';
+import { guest as someone } from './crowd.ts'; import { type Made, type StallSave, createStall, portrait } from './stall.ts';
 import BAG from './deco/bag.webp?url';
 import HL from './hand.json' with { type: 'json' };
 const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => (n === 'bag' ? BAG : ART[`./art/${n}.webp`]) ?? '';
 /** the game with rolling, cutting and icing by hand (npm run hamur:elle); without it the old game on squares is built */
 declare const __HAND__: boolean; const HAND = typeof __HAND__ === 'boolean' && __HAND__;
+/** the trial with the stall (npm run hamur:tezgah): the player plans every tray and sells the cookies to guests */
+declare const __STALL__: boolean; const STALL = HAND && typeof __STALL__ === 'boolean' && __STALL__;
 const CODES: Record<string, number> = { w: 1, c: 3, y: 5, b: 6 }, HLV = HL as unknown as HandLevel[], NH = HLV.length - 1, asLevel = (l: HandLevel): Level => { const w = Math.round(Math.sqrt(l.a * 1.2)), h = Math.max(2, Math.round(l.a / w)), d = l.d; return { w, h, ...(d ? { tone: l.c!.join(''), c: Array.from({ length: w * h }, (_, i) => CODES[(d.ax ? Math.floor(i / w) < h / 2 : i % w < w / 2) ? d.a : d.b]!) } : {}), order: l.t.flat(), first: l.t[1] ? l.t[0]!.length : undefined, par: l.k, spare: 0 }; };
 const LEVELS = HAND ? HLV.slice(0, NH).map(asLevel) : OLD, BOXES = HAND ? HLV.slice(NH).map(asLevel) : OLD_BOXES, NEED = HAND ? [5, 11, 19, 30, 45, 63, 86, 112] : OLD_NEED;
-/** after the last level the later ones come round again */ const nth = (i: number) => (i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))), level = (i: number): Level => LEVELS[nth(i)]!;
-const BREADS = ['pogaca', 'simit', 'baget', 'kruvasan', 'corek', 'pide', 'ekmek', 'ev'], KEY = HAND ? 'cookiemood-elle-v1' : 'sonhamur-v1';
+/** after the last level the later ones come round again */ const nth = (i: number) => (i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))), level = (i: number): Level => (STALL ? asLevel(stall.level()) : LEVELS[nth(i)]!);
+const BREADS = ['pogaca', 'simit', 'baget', 'kruvasan', 'corek', 'pide', 'ekmek', 'ev'], KEY = STALL ? 'cookiemood-tezgah-v1' : HAND ? 'cookiemood-elle-v1' : 'sonhamur-v1';
 /** while the game is tried out: holding the level plate in the menu opens a card to jump to any level. Set to false for the shops */
 const TRIAL = true;
-const save = { v: 4, lv: 0, seals: [] as number[], boxSeals: [] as number[], breads: 0, boxes: 0, mute: false, still: false, lang: '' as Lang | '', seen: 0, oven: 0, /** the bread that stands on the counter and goes to the guests; -1 = none */ treat: 0, /** the money, what was bought for the bakery, the most each level ever paid; met = the bakery was seen */ coins: 0, own: [] as string[], wall: 'mavi' as Wall, floor: 'pembe' as Floor, best: [] as number[], met: 0 }; try { const o = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { v?: number; lv?: number; seals?: number[] }; if (!o.v) o.lv = Math.min(o.lv ?? 0, COCOA_AT[0]! - 1); /* older saves meet a new dough from its first level */ if ((o.v ?? 0) < 3) o.lv = Math.min(o.lv ?? 0, COLOUR_AT[0]! - 1); if ((o.v ?? 0) < 4) o.seals = Array(o.lv ?? 0).fill(ORDER | COLOUR_OK); /* there were no seals yet: two for every finished level */ Object.assign(save, o, { v: 4 }); save.own = known(save.own); delete (save as { cloth?: string }).cloth; if (HAND && !('own' in o)) { save.best = back_(LEVELS.slice(0, save.lv).map((l) => l.order.length)); save.coins = save.best.reduce((a, b) => a + b, 0); } } catch { /* private window */ }
+const save = { v: 4, lv: 0, seals: [] as number[], boxSeals: [] as number[], breads: 0, boxes: 0, mute: false, still: false, lang: '' as Lang | '', seen: 0, oven: 0, /** the bread that stands on the counter and goes to the guests; -1 = none */ treat: 0, /** the money, what was bought for the bakery, the most each level ever paid; met = the bakery was seen */ coins: 0, own: [] as string[], wall: 'mavi' as Wall, floor: 'pembe' as Floor, best: [] as number[], met: 0, stall: null as StallSave | null }; try { const o = JSON.parse(localStorage.getItem(KEY) ?? '{}') as { v?: number; lv?: number; seals?: number[] }; if (!o.v) o.lv = Math.min(o.lv ?? 0, COCOA_AT[0]! - 1); /* older saves meet a new dough from its first level */ if ((o.v ?? 0) < 3) o.lv = Math.min(o.lv ?? 0, COLOUR_AT[0]! - 1); if ((o.v ?? 0) < 4) o.seals = Array(o.lv ?? 0).fill(ORDER | COLOUR_OK); /* there were no seals yet: two for every finished level */ Object.assign(save, o, { v: 4 }); save.own = known(save.own); delete (save as { cloth?: string }).cloth; if (HAND && !('own' in o)) { save.best = back_(LEVELS.slice(0, save.lv).map((l) => l.order.length)); save.coins = save.best.reduce((a, b) => a + b, 0); } } catch { /* private window */ }
 const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private window */ } };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', parent?: Element, html = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; parent?.append(e); return e; };
@@ -37,7 +40,7 @@ const logo = el('div', 'title', F); pic('title', '', logo); const mood = faces(l
 const pin = el('div', 'pin', F), pinPart = ['l', 'm', 'r'].map((c) => pic('pin', '', el('div', c, pin)));
 // the bakery front: awning with the level sign on top, the counter base with the buttons below
 el('div', 'cab', F); el('div', 'awn', F); const tray = el('div', 'tray', F), pal = el('div', 'pal', tray); pic('tray', 'pan', tray); const slotsEl = el('div', 'slots', tray);
-const hud = el('div', 'hud', F), homeB = disc('home', 'c', '', () => home(), hud), sign = el('div', 'sign', hud); const gearB = disc('gear', 'c', '', () => settings(), hud), chipsEl = el('div', 'todo', F), kbar = el('div', 'kbar', F, '<i></i>');
+const hud = el('div', 'hud', F), homeB = disc('home', 'c', '', () => { if (STALL && mode !== 'menu') stall.leave(home); else home(); }, hud), sign = el('div', 'sign', hud); const gearB = disc('gear', 'c', '', () => settings(), hud), chipsEl = el('div', 'todo', F), kbar = el('div', 'kbar', F, '<i></i>');
 const foot = el('div', 'foot', F), undoB = disc('undo', 'c', '', () => undo(), foot), kneadB = btn('big red', '', () => tryKnead(), foot), askB = disc('', 'c', '', () => void ask(), foot); const face = el('span', 'face', askB); pic('face_chef', '', face);
 const menu = el('div', 'menu', F), lvE = el('div', 'lvl', menu), playB = btn('play', '', () => void start_(), menu), mrow = el('div', 'mrow', menu), setB = btn('rnd', '', () => settings(), mrow), shopB = btn('rnd', '', () => void (HAND ? street() : shop()), mrow);
 const treatE = pic('br_pogaca', 'treat', F); const ends = el('div', 'ends', F), againB = btn('retry', '', () => { nextB.classList.remove('in'); void onward(-1, lvN); }, ends), nextB = btn('big red nextb', '', () => onNext(), ends); let onNext = () => {};
@@ -48,13 +51,16 @@ function words() {
   for (const [b, w] of [[homeB, t.toMenu], [gearB, t.settings], [undoB, t.undo], [askB, t.hint]] as const) b.setAttribute('aria-label', w); setB.innerHTML = ''; pic('rnd_gear', '', setB); el('span', '', setB, t.settings); shopB.innerHTML = ''; pic('rnd_shop', '', shopB); el('span', '', shopB, HAND ? t.street : t.shop); againB.innerHTML = ''; const d = el('i', '', againB); pic('disc_c', '', d); pic('ic_undo', '', d); el('span', '', againB, t.retry);
 }
 snd.on = !save.mute;
+/** the planned tray: the awning comes down, then the dough is rolled out */
+async function tray_() { modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; mode = 'goals'; const my = ++run; hg.stop(); stopRoll(); load(save.lv); tray.className = 'tray'; sayIt(''); fly.innerHTML = ''; show('goals'); dough.setBall(left(start(L)), 1, start(L)); layout(); dough.bump(0, 0, 4.2, 1.4); snd.play('slap'); await wait(calm ? 60 : 420); if (my === run) void begin(save.lv); }
+const stall = createStall({ F, save, keep, calm, el, pic, btn, disc, art, sheet: (h) => sheet(h), shut: () => { modal.className = 'modal'; }, home: () => home(), bake: () => void tray_() });
 
 // ---------- state ----------
 let mode: 'menu' | 'goals' | 'play' | 'knead' | 'roll' | 'bake' | 'ice' | 'hand' | 'still' = 'still', lvN = 0, L = level(0), G = goals(0), S: Sheet = start(L), open: number[] = [], kneads = 0, extra = false, redo = false, hist: { S: Sheet; open: number[]; chips: Record<number, number[][]>; got: Record<number, Tone>; kneads: number }[] = [], got: Record<number, Tone> = {}, chips: Record<number, number[][]> = {}, W = 390, H = 844, unit = 60, q = 26, cy = 300, run = 0;
 /** seals so far; `extra` = a handful of dough was added in this level, so the seal for few kneads is gone; `redo` = a tray was burnt or raw, so the seal for the colour is gone */
 const seals = () => sealsIn(save.seals) + sealsIn(save.boxSeals), won = () => (boxN < 0 ? save.seals[lvN] : save.boxSeals[boxN]) ?? 0;
 /** which order box is open (-1 = a normal level); `got` = the colour each cut cookie really has */
-let boxN = -1; const load = (i: number, b = -1) => { lvN = i; boxN = b; L = b < 0 ? level(i) : BOXES[b]!; G = b < 0 ? goals(i) : { bake: 'golden' }; slots = []; open = all(); /* nothing of a level that was left half way may stay */ }, title = () => (boxN < 0 ? `${t.level} ${lvN + 1}` : t.boxes[boxN]!), all = () => L.order.map((_, i) => i), count = () => needs(L, all()).n, dyed = () => !!L.c?.some((v) => v > 4), isFree = (i: number) => dyed() && !toneOf(L, i), colour = (i: number) => got[i] ?? toneOf(L, i), waiting = () => (save.boxes < Math.min(BOXES.length, save.breads - 2) ? save.boxes : -1);
+let boxN = -1; const load = (i: number, b = -1) => { lvN = STALL ? Math.min(i, 8) : i; boxN = b; L = b < 0 ? level(i) : BOXES[b]!; G = b < 0 && !STALL ? goals(i) : { bake: 'golden' }; slots = []; open = all(); /* nothing of a level that was left half way may stay */ }, title = () => (STALL ? stall.day() : boxN < 0 ? `${t.level} ${lvN + 1}` : t.boxes[boxN]!), all = () => L.order.map((_, i) => i), count = () => needs(L, all()).n, dyed = () => !!L.c?.some((v) => v > 4), isFree = (i: number) => dyed() && !toneOf(L, i), colour = (i: number) => got[i] ?? toneOf(L, i), waiting = () => (save.boxes < Math.min(BOXES.length, save.breads - 2) ? save.boxes : -1);
 type Slot = { gone?: boolean; tr: 0 | 1; k: Kind; choc: boolean; tone: Tone; box: HTMLElement; cutter: HTMLElement; x: number; y: number };
 /** `cur` = the tray on the counter. Four cookies fit on one, so a bigger order has two: the full one slides away and an empty one comes */
 let slots: Slot[] = [], cur: 0 | 1 = 0; const here = (i: number) => slots[i]?.tr === cur;
@@ -62,7 +68,7 @@ let slots: Slot[] = [], cur: 0 | 1 = 0; const here = (i: number) => slots[i]?.tr
 const WIDE: Record<Kind, number> = { dot: 0.86, candy: 1.89, moon: 1.83, carrot: 0.9, heart: 1.89, tree: 2.62, star: 2.67, crown: 3, man: 2.9 };
 const box = { tw: 0, th: 0, tx: 0, ty: 0 };
 /** the part of the game that is played by hand; it shares the counter, the dough and the tray with the rest */
-const hg: Hand = HAND ? createHand({ F, dough, canvas: cv, pin, pinPart, tray, slotsEl, info: chipsEl, kbar, main: kneadB, fly, box, el, pic, art, say: (s) => sayIt(s), show: (s) => show(s) }) : (null as unknown as Hand), handLevel = () => HLV[boxN < 0 ? nth(lvN) : NH + boxN]!;
+const hg: Hand = HAND ? createHand({ F, dough, canvas: cv, pin, pinPart, tray, slotsEl, info: chipsEl, kbar, main: kneadB, fly, box, el, pic: STALL ? (n, c, p) => pic(n.replace(/^raw_/, 'hraw_'), c, p) : pic, art: STALL ? (n) => art(n.replace(/^raw_/, 'hraw_')) : art, say: (s) => sayIt(s), show: (s) => show(s) }) : (null as unknown as Hand), handLevel = () => (STALL ? stall.level() : HLV[boxN < 0 ? nth(lvN) : NH + boxN]!);
 /** a cookie of the tray as it looks now */
 const mk = (i: number, st: 'raw' | 'plain') => { const s = slots[i]!; return HAND ? hg.cookie(i, st) : cookie(s.k, st, s.choc, colour(i), chips[i]); };
 /** a copy of the tray: pictures that were drawn by the game have to be drawn again */
@@ -113,13 +119,13 @@ const landing = (cloth: number, sign: number) => { if (calm) return; const my = 
 // ---------- menu: the dough itself ----------
 function stopRoll() { rolls = false; rolledOut = null; iced = null; if (touch !== null) dough.up(); touch = null; snd.hush(); F.classList.remove('rolling'); }
 function home() {
-  run++; if (HAND) hg.stop(); stopRoll(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; tray.className = 'tray'; nextB.classList.remove('in'); againB.classList.remove('in'); sayIt(''); load(save.lv); slots = []; dough.setBall(Math.max(12, left(start(L))), 1, start(L)); dough.mark([]);
+  run++; if (HAND) hg.stop(); stopRoll(); if (STALL) stall.iced(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; tray.className = 'tray'; nextB.classList.remove('in'); againB.classList.remove('in'); sayIt(''); load(save.lv); slots = []; dough.setBall(Math.max(12, left(start(L))), 1, start(L)); dough.mark([]);
   treatE.classList.toggle('no', !treat()); if (treat()) treatE.src = art(treat()); lvE.textContent = title(); shopB.classList.toggle('new', waiting() >= 0 || ready() || (HAND && canBuy(save.own, save.coins))); playB.innerHTML = ''; pic('play_' + lang, '', playB); playB.setAttribute('aria-label', t.play); layout();
 }
 /** Play: the buttons go, the name flies up, the dough stays; then the goals of the level come */
-async function start_() { if (mode !== 'menu') return; newOrder(); mode = 'goals'; const my = ++run; show('goals'); snd.play('slap', { v: 0.6 }); dough.bump(0, 0, 2.4, 1.3); layout(false); await wait(calm ? 60 : 420); if (my === run) brief(); }
+async function start_() { if (mode !== 'menu') return; if (STALL) { stall.start(); return; } newOrder(); mode = 'goals'; const my = ++run; show('goals'); snd.play('slap', { v: 0.6 }); dough.bump(0, 0, 2.4, 1.3); layout(false); await wait(calm ? 60 : 420); if (my === run) brief(); }
 /** the next level, or an old one once more, without going through the menu: a new ball of dough lands on the counter */
-async function onward(b = -1, i = save.lv) { modal.className = 'modal'; againB.classList.remove('in'); if (b < 0 && i === save.lv && save.lv >= LEVELS.length && !save.seen) { save.seen = 1; keep(); const m = sheet(t.done); btn('big red', t.shop, () => { modal.className = 'modal'; void (HAND ? street() : shop()); }, m); return; } shopEl.className = 'shop'; oven.className = 'oven'; mode = 'goals'; const my = ++run; if (HAND) hg.stop(); stopRoll(); load(i, b); newOrder(); tray.className = 'tray'; sayIt(''); fly.innerHTML = ''; show('goals'); dough.setBall(left(start(L)), 1, start(L)); layout(); dough.bump(0, 0, 4.2, 1.4); dough.poof(W / 2, dough.cy, 30, 1.2); snd.play('slap'); buzz(18); await wait(calm ? 60 : 380); if (my === run) brief(); }
+async function onward(b = -1, i = save.lv) { modal.className = 'modal'; if (STALL) { if (F.dataset.on === 'menu') stall.start(); else void tray_(); return; } againB.classList.remove('in'); if (b < 0 && i === save.lv && save.lv >= LEVELS.length && !save.seen) { save.seen = 1; keep(); const m = sheet(t.done); btn('big red', t.shop, () => { modal.className = 'modal'; void (HAND ? street() : shop()); }, m); return; } shopEl.className = 'shop'; oven.className = 'oven'; mode = 'goals'; const my = ++run; if (HAND) hg.stop(); stopRoll(); load(i, b); newOrder(); tray.className = 'tray'; sayIt(''); fly.innerHTML = ''; show('goals'); dough.setBall(left(start(L)), 1, start(L)); layout(); dough.bump(0, 0, 4.2, 1.4); dough.poof(W / 2, dough.cy, 30, 1.2); snd.play('slap'); buzz(18); await wait(calm ? 60 : 380); if (my === run) brief(); }
 /** the treat of the day: the bread the player chose in the window */ const treat = () => (HAND && save.treat >= 0 && save.treat < save.breads ? 'br_' + BREADS[save.treat] : '');
 const goalText = () => (L.par ? t.gFew.replace('#', String(L.par)) : t.gNone);
 /** the place of a seal at the end of a row: pressed in red wax, or still empty */
@@ -134,7 +140,7 @@ function brief() {
 // ---------- what kind of order it is (order.ts) ----------
 /** helped = a hint or a wrong cutter: the extra tip is gone. baked = how well the last tray was baked, 0 to 1. Nothing here ends a level: whatever goes wrong only makes the cookies cheaper */
 let ord: ReturnType<typeof orderOf> = {}, helped = false, baked = 0;
-function newOrder() { if (!HAND) return; ord = boxN < 0 ? orderOf(lvN) : {}; helped = false; }
+function newOrder() { if (!HAND || STALL) return; ord = boxN < 0 ? orderOf(lvN) : {}; helped = false; }
 const plate = () => { sign.textContent = title(); };
 /** the slip of the order: riddles, or pictures that are covered after a moment. The player picks the cutters before the dough comes */
 async function ask_() {
@@ -152,7 +158,7 @@ async function ask_() {
 /** rolling, cutting and kneading are done in hg.ts; then the tray goes to the oven as always */
 async function byHand(my: number) {
   open = []; hist = []; kneads = 0; redo = false; got = {}; chips = {}; cur = 0; tray.className = 'tray'; tray.querySelector('.next')?.remove(); F.querySelectorAll('.tray.out').forEach((e) => e.remove()); plate(); sign.classList.toggle('gold', save.boxes > 0); slots = hg.build(handLevel()) as unknown as Slot[]; mode = 'hand'; layout(false);
-  await hg.play(boxN < 0 ? lvN : 9, boxN < 0 && [HLV.findIndex((l) => l.d && 'wc'.includes(l.d.a)), HLV.findIndex((l) => l.d && 'yb'.includes(l.d.a))].includes(lvN)); if (my !== run) return; cur = hg.cur; void bake();
+  await hg.play(boxN < 0 ? lvN : 9, !STALL && boxN < 0 && [HLV.findIndex((l) => l.d && 'wc'.includes(l.d.a)), HLV.findIndex((l) => l.d && 'yb'.includes(l.d.a))].includes(lvN)); if (my !== run) return; cur = hg.cur; void bake();
 }
 async function begin(i = save.lv, b = -1) {
   if (mode !== 'menu' && mode !== 'still' && mode !== 'goals') return; snd.wake(); modal.className = 'modal'; const my = ++run; stopRoll(); load(i, b); if (HAND) { void byHand(my); return; } mode = 'still'; build(); kneadB.innerHTML = `<span>${t.knead}</span>`; kneadB.className = 'big cream'; undoB.setAttribute('disabled', ''); show('play'); S = start(L); const n = left(S); dough.setBall(n, 1, S); layout(false); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);
@@ -335,6 +341,7 @@ async function serve(gold: boolean, my: number, again = false, shade = 1) {
   todo = slots.flatMap((s, i) => (s.gone ? [] : [i])); mode = 'ice'; sayIt(fresh(6) ? t.ice : ''); await new Promise<void>((r) => (iced = r)); if (my !== run) return; mode = 'still'; touch = null; sayIt('');
   }
   await wait(420); if (my !== run) return; snd.tune([0, 4, 7, 12, 16], 0.085, 0.55); dough.hide();
+  if (STALL) { save.lv++; keep(); stall.made((hg.slots as unknown as (Slot & { ice: number; f: number; icing: string; pic: HTMLCanvasElement | null })[]).filter((s) => !s.gone).map((s) => ({ k: s.k, cut: s.f, ice: s.ice, icing: s.icing as Made['icing'], pic: s.ice >= 0 ? s.pic : null })), baked); return; }
   const old = won(), now = (HAND ? (!hg.cut().bad && hg.cut().kneads <= L.par ? ORDER : 0) | (!hg.iced().bad && slots.some((s) => !s.gone) ? FEW : 0) : ORDER | (kneads <= L.par && !extra ? FEW : 0)) | (gold && !again ? COLOUR_OK : 0), list = boxN < 0 ? save.seals : save.boxSeals, k = boxN < 0 ? lvN : boxN; while (list.length < k) list.push(0); list[k] = old | now;
   if (boxN < 0) save.lv = Math.max(save.lv, lvN + 1); else save.boxes = Math.max(save.boxes, boxN + 1); let got_: Paid | null = null; if (HAND) { const sold = hg.slots.filter((s) => !s.gone).map((s) => ({ cut: s.f, ice: Math.max(0, s.ice) })), b = bill(sold, baked, now === (ORDER | FEW | COLOUR_OK), save.own.length, boxN >= 0, bonus(ord, helped), Math.max(0, hg.cut().kneads - handLevel().k)), best = boxN < 0 ? save.best[lvN] : undefined, sum = pay(b.sum, best, sold.length); if (boxN < 0) { while (save.best.length < lvN) save.best.push(0); save.best[lvN] = Math.max(best ?? 0, b.sum); } got_ = { ...b, sum, again: best !== undefined, before: save.coins }; save.coins += sum; } keep(); await wait(420); if (my !== run) return; result(old, got_);
 }
@@ -389,7 +396,7 @@ async function cover() {
 }
 const raise = () => { const b = shopEl.querySelector('.board'); void b?.animate([{ transform: 'none' }, { transform: 'translateY(4%)', offset: 0.3 }, { transform: 'translateY(-130%)' }], { duration: calm ? 10 : 330, easing: 'ease-in', fill: 'forwards' }); };
 /** the inside of the bakery, where the money is spent */
-const front = HAND ? createFront({ root: shopEl, save, keep, calm, size: () => [W, H], breads: BREADS, art, el, pic, btn, disc, home: () => void unshop(() => home()), inside: () => void shop(), play: () => void unshop(() => void onward()), next: () => (save.lv < LEVELS.length || !save.seen ? `${t.level} ${save.lv + 1}` : t.next), call: () => waiting() >= 0 || ready(), busy: () => moving }) : null;
+const front = HAND ? createFront({ root: shopEl, save, keep, calm, size: () => [W, H], breads: BREADS, art, el, pic, btn, disc, home: () => void unshop(() => home()), inside: () => void shop(), play: () => void unshop(() => void onward()), next: () => STALL ? stall.day() : (save.lv < LEVELS.length || !save.seen ? `${t.level} ${save.lv + 1}` : t.next), call: () => waiting() >= 0 || ready(), busy: () => moving }) : null;
 async function street() {
   const tn = await cover(), my = shopN; if (!tn || !front) return; shopEl.className = 'shop on open front'; await Promise.race([front.build(), wait(5000)]); /* the cloth always goes up again, the room may come later */ if (my !== shopN) return; tn.getAnimations().forEach((a) => a.cancel()); snd.play('paper', { v: 0.5, rate: 0.85 }); await tn.animate([{ transform: DOWN() }, { transform: 'translateY(-101%)' }], { duration: calm ? 10 : 620, easing: 'cubic-bezier(.35,0,.6,1)', fill: 'forwards' }).finished; if (my !== shopN) return; moving = false; front.open();
 }
@@ -429,7 +436,8 @@ function trial() {
   const m = sheet(t.trial); let n = save.lv + 1; const r = el('div', 'jump', m), put = (d: number) => btn('sw2', (d > 0 ? '+' : '−') + Math.abs(d), () => { n = Math.max(1, Math.min(LEVELS.length, n + d)); b.textContent = String(n); }, r); put(-10); put(-1); const b = el('b', '', r, String(n)); put(1); put(10);
   btn('big red', t.goTo, () => { save.lv = n - 1; keep(); home(); }, m); btn('big cream', t.tryBox, () => { save.breads = Math.max(3, save.breads); save.boxes = 0; keep(); home(); void shop(); }, m); if (HAND) btn('big cream', t.giveCoins, () => { save.coins += 300; keep(); home(); void street(); }, m); btn('text', t.wipe, () => { Object.assign(save, { coins: 0, own: [], best: [], met: 0, wall: 'mavi', floor: 'pembe', lv: 0, seals: [], boxSeals: [], breads: 0, boxes: 0, seen: 0, oven: 0, treat: 0 }); keep(); home(); }, m); btn('text', t.back, () => { modal.className = 'modal'; }, m);
 }
-if (TRIAL) { let h: ReturnType<typeof setTimeout> | undefined; lvE.addEventListener('pointerdown', () => { h = setTimeout(() => { if (mode === 'menu') { buzz(20); trial(); } }, 550); }); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) lvE.addEventListener(e, () => clearTimeout(h)); }
+if (STALL) { F.classList.add('stl'); dough.U.honey!.value = 1; hg.colours = { pick: (f) => stall.icing(f), begun: () => stall.fix(), done: () => stall.iced() }; }
+if (TRIAL && !STALL) { let h: ReturnType<typeof setTimeout> | undefined; lvE.addEventListener('pointerdown', () => { h = setTimeout(() => { if (mode === 'menu') { buzz(20); trial(); } }, 550); }); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) lvE.addEventListener(e, () => clearTimeout(h)); }
 
 // ---------- nobody touches the screen: a glove shows the move, but the work stays with the player ----------
 const glove = pic('hand', 'glove', F), gd = { t: 0 };
@@ -459,7 +467,8 @@ function back() {
   if (modal.classList.contains('on') && ['menu', 'play', 'knead', 'roll', 'hand'].includes(mode)) { modal.className = 'modal'; return true; }
   if (mode === 'menu') return false;
   if (F.dataset.on === 'bake' || (F.dataset.on === 'serve' && !nextB.classList.contains('in'))) return true; // the tray is in the oven or on its way out: nothing to go back to
+  if (STALL) { if (modal.classList.contains('on')) return true; if (stall.on) { stall.close(); home(); } else stall.leave(home); return true; }
   home(); return true;
 }
-void snd.load(); Object.assign(window, { __back: back, __h: { hand: hg, art, RIDDLES, order: () => ({ ord, helped, baked, L: handLevel() }), mood, swap, dough, snd, save, begin, home, shop, onward, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { cur, mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits, unveil, trial, bread, street, front, box: (b: number) => void onward(b) } });
+void snd.load(); Object.assign(window, { __back: back, __h: { hand: hg, art, RIDDLES, order: () => ({ ord, helped, baked, L: handLevel() }), mood, swap, dough, snd, save, begin, home, shop, onward, stall, someone, portrait, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { cur, mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits, unveil, trial, bread, street, front, box: (b: number) => void onward(b) } });
 words(); home(); requestAnimationFrame(frame);
