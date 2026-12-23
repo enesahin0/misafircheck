@@ -96,7 +96,7 @@ Durum: 2, kakaolu hamur, sarı ve mavi hamur, ilk sipariş kutusu ile yeni tabel
 - Süren sesler (yoğurma, merdane, fırın) her ekran değişiminde kapanır (`snd.hush`).
 - Merdane kenar resmi (`border-image`) ile çizilince iPhone'da görünmedi; şimdi üç ayrı resim. iPhone'da yeniden denenmesi gerekir.
 - Tepsi fırına oranı bozulmadan, açık kapağın üstünden girer; ağzın üst kenarı onu örter.
-- Saate erken basmak pişirmeyi bitirmez, "DAHA DEĞİL" der.
+- ~~Saate erken basmak pişirmeyi bitirmez, "DAHA DEĞİL" der.~~ (23 Aralık: her an basılır, erken çıkan az para eder.)
 
 ### Menülü elle oynanış (23 Aralık, kurucu istedi)
 
@@ -154,6 +154,9 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - Yıldız: arka plan kararır, ışınlar döner, yazı kırmızı levhada durur; yıldız yerine uçmadan önce yazı kaybolur.
 - Sayılar: 15 parça, 3'lü 5 takım (5 yıldız), duvar ve zemin 4'er renk, vitrinde 8 ekmek.
 
+**Can ve acele sipariş aynı gün kaldırıldı**, bkz. "Kime yapıyoruz" bölümü. Kalan: bilmeceli ve aklında tut siparişleri.
+
+(Eski hâli)
 **Zorluk** (kurallar `hamur/src/order.ts`, denemeler `tests/hamur-order.test.ts`):
 - 3 can. Şunların her biri bir can götürür: kötü kesik, eksik kurabiye, yanık tepsi, kötü süs, yanlış kalıp, süresi biten acele sipariş, izin verilenden **fazla yoğurma**. Can bitince müşteri vazgeçer, para gelmez, bölüm baştan denenir. Tek hata bölümü bitirmez.
 - Fazla yoğurmanın can götürmesi en önemli kural. Benzetilmiş oyuncuyla ölçüldü (`npx tsx hamur/tools/tune.ts lives 0 4`): yalnız kötü kesik sayılınca neredeyse kimse can kaybetmiyordu, çünkü yeniden yoğurmak bedavaydı. Şimdi ilk 6 bölümde kayıp yok denecek kadar az, 20. bölümden sonra çoğu bölümde normal oyuncuların yaklaşık yarısı en az bir can kaybediyor. Süsleme, pişirme, bilmece ve süre bu ölçüde yok.
@@ -170,6 +173,29 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - **1 saniye hazırlık:** alet tutulunca altındaki halka yeşil dolar, dolunca akmaya başlar ve basılı tuttukça akar. Bırakıp yeniden tutunca yarım saniye.
 - **İşaretli alan:** kremada kurabiyenin içindeki kesikli çizgili yer; süste kremanın bir parçası (kalpte iç kalp, yıldızda orta daire, ağaçta iki şerit, ayda alt yarı, şekerde orta, havuçta üst, taçta alt şerit, adamda göbek; `ice.ts` `PART`).
 - **El hissi:** yavaş = kalın, hızlı = ince, durunca büyüyen birikinti. Halka torbada kalanı gösterir, alanın dışında kırmızı olur. Torba boşalırsa olduğu kadarıyla biter.
-- **Puan:** alanın dolan payı eksi taşan. Toplam = krema %60 + süs %40. Kötü olursa bir can gider.
+- **Puan:** alanın dolan payı eksi taşan. Toplam = krema %60 + süs %40. (Can kalktı; kötü süs yalnız az para eder.)
 - Sahte elle ölçüm (24 deneme, 8 şekil): parmak 6 nokta şaşınca neredeyse hep Mükemmel, 15 noktada çoğunlukla İyi, 24 noktada çoğunlukla Kötü (kalp ve yıldız daha affedici). Krema 1,5-8 saniye, süs 1-6 saniye. Gerçek parmakla ölçülmedi.
 - Tabelada "Bölüm" yazısı ve kalpler krem alanın içine alındı.
+
+## Kime yapıyoruz ve sakin oyun (23 Aralık, kurucu istedi: "relaxing chill olmalı")
+
+**Kime:** akşam koltukta ya da yolda 5-10 dakika kafa boşaltmak isteyen, fırın ve pasta videosu izlemeyi seven yetişkin. Yarışmak için değil, güzel bir şey yapmak için açar. Bu tanım bizim kararımız, ölçülmüş bilgi değil: "sakin oyun" oyuncusu hakkında internetteki yaş ve cinsiyet yüzdelerinin kaynağı doğrulanamadı. Doğrulanabilen: Sago'nun beş ülkede yaptığı ankette bu oyunlar stres atmak ve baskısız oynamak için açılıyor; Epic'in görüştüğü yapımcılar "kendi hızında, sayaç ve baskı olmadan" diye anlatıyor.
+
+**Ölçü (yeni her fikir için):** oyuncuyu acele ettiriyor mu, emeğini elinden alıyor mu? Evetse girmez. Hata yapılabilir ama bedeli azalan paradır, silinen bölüm değil.
+
+**Kalkanlar:** 3 can, "Müşteri vazgeçti", acele sipariş sayacı, "Daha değil" engeli, ilk pişirmede ibrenin yeşilde beklemesi.
+
+**Yerine gelenler**
+- Kurabiye 10 üzerinden değer: kesme 3,5, pişirme 3, süs 3,5. Bölüm sonunda pişirme de yüzdeyle yazar.
+- Sınırdan fazla her yoğurma 3 para un tutar, tuşun köşesinde yazar. Bölüm yine biter, kurabiye başına en az 1 para gelir.
+- Yanlış kalıp ya da ipucu yalnız ekstra bahşişi (%25) götürür.
+- Bilmeceli ve aklında tut siparişleri çeşit olarak kaldı: tek sayılı bölümlerde, sırayla (3., 5., 9., 11...). Arası hep sade.
+
+**Fırın saati** (`green`, `pace` `main.ts`; `bakeScore` `order.ts`)
+- Her an basılır. Yeşil = tam puan, iki yanındaki sarı = biraz az, daha erken = az pişti.
+- İbre artık bölümle hızlanır: ilk iki pişirme 1,3, sonra 1,7, 9. bölümden 2, 22. bölümden 2,25 kat. Yeşilde kalma süresi 1 saniyeden 0,42 saniyeye iner (eskiden 1,35 - 0,9).
+- Çok erken çıkan tepsi çiğdir: oyuncu ister geri verir (puan 0,7 kat), ister öyle bırakır. Yanan tepside hamur yeniden yoğrulur (kurucunun kararı, duruyor).
+
+**Düzeltilen iki hata:** tepsi fırına girerken görünmüyordu (`hole` sınıfının adı toplu değişiklikte bozulmuştu); vitrin resmi yana kaymıştı (elle oynanışın arka plan kuralı vitrini de tutuyordu, artık yalnız `.dn>.bg`).
+
+Kaynaklar: [Sago](https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/), [Epic Games](https://store.epicgames.com/news/best-cozy-games-why-cozy-feature-interview?lang=en-US). İkisi de arama özetinden okundu, sayfaların tamamı değil.

@@ -1,15 +1,15 @@
-// What makes one order different from the next: three hearts for mistakes, orders that are given as a riddle or have to be remembered, and orders in a hurry. No pictures here, so it can be tested.
+// What makes one order different from the next: orders that are given as a riddle or have to be remembered. There is no clock to race and nothing to lose: the game is for unwinding, good work just pays more. No pictures here, so it can be tested.
 import type { Kind } from './hand.ts';
-export const HEARTS = 3, KINDS: Kind[] = ['candy', 'moon', 'carrot', 'heart', 'tree', 'star', 'crown', 'man'];
-/** slip = the order is written on a slip and the player picks the cutters; rush = a clock runs while the dough is worked */
-export interface Order { slip?: 'riddle' | 'memory'; rush?: boolean }
+export const KINDS: Kind[] = ['candy', 'moon', 'carrot', 'heart', 'tree', 'star', 'crown', 'man'];
+/** slip = the order is written on a slip and the player picks the cutters */
+export interface Order { slip?: 'riddle' | 'memory' }
 /** levels that already bring something new of their own: two doughs, yellow and blue dough, a bigger pin */ const CALM = [1, 2, 6, 7, 12, 26, 32];
 /** what kind of order the level (counted from 0) is */
-export function order(i: number): Order { const n = i + 1; if (n % 10 === 0) return { slip: n % 20 ? 'riddle' : 'memory', rush: true }; if (CALM.includes(n)) return {}; if (n === 3) return { slip: 'riddle' }; if (n === 4) return { rush: true }; if (n === 5) return { slip: 'memory' }; return ([{ rush: true }, { slip: 'memory' }, {}, { slip: 'riddle' }] as Order[])[n % 4]!; }
-/** the seconds for rolling, cutting and kneading: enough for a calm hand, not for a dreaming one */
-export const seconds = (pulls: number, cookies: number, kneads: number) => Math.round(((10 + 2.2 * pulls + 6.5 * cookies + 16 * kneads) * 1.25) / 5) * 5;
-/** the bigger tip, as a share of the price: in time +50 %, the slip read without help +25 % */
-export const EXTRA = { rush: 0.5, slip: 0.25 }; export const extra = (o: Order, late: boolean, helped: boolean) => (o.rush && !late ? EXTRA.rush : 0) + (o.slip && !helped ? EXTRA.slip : 0);
+export function order(i: number): Order { const n = i + 1; if (CALM.includes(n) || n % 2 === 0) return {}; return { slip: n % 4 === 1 ? 'memory' : 'riddle' }; }
+/** the bigger tip for a slip that was read without help, as a share of the price */
+export const EXTRA = 0.25; export const extra = (o: Order, helped: boolean) => (o.slip && !helped ? EXTRA : 0);
+/** How well a tray is baked, 0 to 1. The green goes from a to b, burnt = coal. A moment too early or late costs little, much too early or late costs a lot */
+export const bakeScore = (at: number, a: number, b: number, coal: number) => (at >= coal ? 0 : at < a - 0.06 ? Math.max(0.1, 0.94 - (0.9 * (a - at)) / a) : at > b + 0.06 ? 0.94 - (0.6 * (at - b)) / (coal - b) : 1);
 /** the cookies of an order without repeats, and how many of each */
 export const kinds = (t: readonly (readonly Kind[])[]) => { const m = new Map<Kind, number>(); for (const k of t.flat()) m.set(k, (m.get(k) ?? 0) + 1); return [...m].map(([k, n]) => ({ k, n })); };
 /** the slip: which cookies are asked for (at most two riddles, the others are drawn on it; everything has to be remembered on a memory slip) and which cutters lie on the table */
