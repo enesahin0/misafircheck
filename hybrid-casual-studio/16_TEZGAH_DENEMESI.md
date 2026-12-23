@@ -3,7 +3,8 @@
 Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini satıcaklar". Bu, eldeki 58 bölümlük oyuna dokunmayan **ayrı bir deneme**. Komut: `npm run hamur:tezgah` → `hamur/dist-tezgah/index.html`. Kendi kaydı var (`cookiemood-tezgah-v1`).
 
 ## Giriş (2. tur, kurucunun "bodoslama dalıyoruz" yorumundan sonra)
-- **Hikâye:** ilk BAŞLA'da dört resim. Kemal Usta'nın kurabiyecisi, camdaki çocuk (oyuncu), sönen fırın, mektup ve anahtar. "Geç" ile atlanır, menüdeki ayarlardan "Hikâyeyi izle" ile yeniden açılır.
+- **Hikâye (altı sahne):** mutlu sokak, camdaki çocuk (oyuncu), birlikte yapılan ilk kurabiye, sönen fırın, mektup + anahtar + eski fotoğraf, sokağa dönüş. "İşin sırrı neşe." "Geç" ile atlanır, menüdeki ayarlardan "Hikâyeyi izle" ile yeniden açılır.
+- **Çizim kuralı (kurucu: "bu tarz şeyler istemiyoruz"):** resmin üstüne sonradan insan ya da eşya yapıştırılmaz. Her sahne tek parça 3B çizilir (`hamur/art/tale.py`); ayaklar ve kurabiyeler en alt noktasından ölçülerek yere/tabağa oturtulur, birbirine giren bir şey varsa program `CLASH` yazar. `CLASH` varken resim oyuna girmez.
 - **Usta anlatır:** dolap, para, müşteri noktaları ve ev tuşu tek tek ışıklanır. Dokununca devam eder.
 - **İlk müşteri ustadır:** önce az para verir, "Satma"yı öğretir; sonra artırır, "Sat"ı öğretir.
 - **Derin dükkân:** kapı uzakta. Müşteri kapıdan girer, tezgâha kadar yürür, işi bitince dönüp gider. Dokununca hızlanır.

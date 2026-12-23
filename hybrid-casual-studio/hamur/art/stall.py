@@ -1,4 +1,4 @@
-"""The stall of Cookie Mood: the wall with the door the guests come through (st_wall) and the counter with the sloping case (st_case); the deep room (st_room, st_open) and the pictures of the story (in_*). python stall.py room open case shop dark window street key"""
+"""The stall of Cookie Mood: the wall with the door the guests come through (st_wall) and the counter with the sloping case (st_case); the deep room (st_room, st_open). The pictures of the story are in tale.py. python stall.py room open case"""
 from bake import *
 def wall():
     s=reset(900,1300,int(os.environ.get('SPP','40')),False); world('#ffffff','#e9dccb',.75); area((-5,-9,9),(0,0,3),900,4,'#fff0d8'); area((6,-8,5),(0,0,3),380,5,'#ffe9e0')
@@ -87,7 +87,7 @@ def room(open_=0,name='st_room'):
         box(wood,(X-.55,14.2,z),(1.0,6.4,.14),.05)
         for i in range(5): y=11.7+i*1.25; c=('#ee5f7c','#ffd23f','#7cc66a','#8f9bff','#f79646')[(i+int(z))%5]; cyl(mat(c,.35,coat=.8),(X-.55,y,z+.45),.36,.72,.10); cyl(mat('#fff8ec',.4),(X-.55,y,z+.88),.38,.16,.05)
     # small round tables with chairs, a plant
-    for tx,ty,s_ in ((-3.3,14.6,1),(-3.7,8.6,1)):
+    for tx,ty,s_ in ((-2.95,15.0,1),(-3.05,9.0,1)):   # a chair with its back needs 2.2 to the wall
         cyl(trim,(tx,ty,-1.95),1.12,.16,.07); cyl(red,(tx,ty,-2.05),1.16,.08,.03); cyl(trim,(tx,ty,-2.95),.12,1.9,.03); lathe(trim,[(0,.0),(.62,.0),(.55,.1),(.12,.2),(0,.2)],(tx,ty,-3.9))
         cyl(mat('#fffaf0',.3,coat=.8),(tx-.3,ty-.2,-1.72),.24,.32,.05); lathe(mat('#fffaf0',.3,coat=.8),[(0,0),(.36,.0),(.46,.07),(.42,.09),(0,.04)],(tx+.45,ty+.1,-1.87)); [sphere(mat('#d98a3a',.6),(tx+.45+.13*a,ty+.1,-1.76+.05*abs(a)),(.17,.17,.07)) for a in (-1,1)]
         for a in (-1,1):
@@ -98,62 +98,5 @@ def room(open_=0,name='st_room'):
     for i in range(11): x=-5+i*1.0; z=5.3-.3*math.sin(math.pi*i/10); box(mat(('#ee5f7c','#ffd23f','#7cc66a','#8f9bff')[i%4],.7),(x,wy-.3,z),(.55,.05,.5),.03,(0,math.pi/4,0))
     c=camera((0,-14,2.6),(0,0,2.6)); c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.lens=36*14/10.2; c.data.shift_y=.3/10.2*(1428/1428); c.data.clip_end=200; render(name+'.png')
 def open_(): room(100,'st_open')
-# ---------- the story ----------
-def shop(dark=0,name='in_shop'):
-    """the shop from the street; dark = closed, in the evening"""
-    s=reset(1000,1400,int(os.environ.get('SPP','44')),False); s.view_settings.look='None'; world(*(('#5b6fb5','#8a6a92',.55) if dark else ('#ffffff','#efcfb2',.62))); k=.42 if dark else 1
-    area((-7,-14,13),(0,0,0),3100*k,5,'#9fb4ff' if dark else '#ffe9c4'); area((9,-12,6),(0,0,0),900*k,7,'#c5b5ff' if dark else '#ffe9dc')
-    box(mat('#4a5a9c' if dark else '#a9e0f7',1,emit=.35 if dark else .55),(0,22,8),(60,.2,40),0); wall_=mat('#fbd9c0',.8); trim=mat('#fffaf0',.45); red=mat('#e2333b',.4,coat=.5); wood=mat('#c98544',.6,bump=('wood',1,.12)); glass=mat('#26305a' if dark else '#ffe6b0',.15,coat=1,emit=0 if dark else .55); gold=mat('#e9b13a',.25,1)
-    for x in (-9.6,9.6): box(mat('#bfe3d2' if x<0 else '#cfc4f2',.8),(x,2.4,3),(7.4,3,13.8),.1)
-    box(wall_,(0,1.2,2.6),(10.6,2,13),.15); box(red,(0,.9,9.3),(11.2,2.8,.6),.2); box(trim,(0,.1,8.85),(10.9,.5,.3),.1)
-    for x in (-3,0,3): box(trim,(x,.15,7.0),(1.9,.2,2.5),.08); box(mat('#26305a',.2,coat=1) if dark else mat('#8fd0ee',.2,coat=1),(x,.05,7.0),(1.55,.12,2.15),.05); box(trim,(x,0,7.0),(.1,.12,2.2),.03); box(red,(x,-.1,5.65),(2.0,.5,.35),.08)
-    # window and door
-    box(trim,(-1.75,.12,-.6),(6.2,.25,5.0),.12); box(glass,(-1.75,.0,-.6),(5.7,.12,4.5),.05); box(trim,(-1.75,-.06,-.6),(.14,.12,4.5),.04); box(wood,(-1.75,-.35,-3.15),(6.5,.9,.3),.08); box(red,(3.35,.1,-.75),(2.9,.35,6.4),.12); box(glass,(3.35,-.06,.2),(2.0,.12,3.7),.05); cyl(gold,(4.5,-.3,-1.2),.08,.9,.03)
-    if not dark:
-        for i in range(4): q=empty((-3.7+i*1.3,-.35,-2.75),(math.pi/2-.35,0,0),.55 if i!=1 else .46); solid(bakedm(),centre(('heart','star','moon','heart')[i],outline(('heart','star','moon','heart')[i])),.36,.14,q); slab(ice(('#ff6fa5','#ffc93e','#8f9bff','#fffaf0')[i]),centre(('heart','star','moon','heart')[i],outline(('heart','star','moon','heart')[i])).buffer(-.16),.31,.43,.055,q)
-        box(mat('#fff3e0',.5),(-1.75,-.3,-1.0),(5.3,.5,.12),.04); [sphere(mat(('#d98a3a','#ffd0dc','#8a4a24')[i%3],.6),(-3.9+i*.72,-.35,-.72),(.30,.25,.22)) for i in range(7)]
-    else:
-        for i in range(5): box(mat('#7c5638',.8,bump=('wood',1,.2)),(-1.75+.1*math.sin(i*5),-.22,-2.5+i*.95),(6.1,.14,.42),.05,(0,math.radians((-2,3,-1.5,2,-3)[i]),0))
-        q=empty((3.35,-.3,.55),(math.radians(0),math.radians(-7),0)); box(mat('#fff3e0',.6),(0,0,0),(1.5,.1,.9),.06,parent=q); [tube(mat('#7a4320',.6),[(s_*.45,0,.45),(0,.05,1.1)],.025,parent=q) for s_ in (-1,1)]
-        tube(mat('#b9342f',.5),[(-.42,-.09,-.2),(.42,-.09,.2)],.06,parent=q); tube(mat('#b9342f',.5),[(-.42,-.09,.2),(.42,-.09,-.2)],.06,parent=q)
-    # awning
-    for i in range(11): c=red if i%2==0 else trim; x=-4.75+i*.95; box(c,(x,-1.15,3.05),(.95,3.0,.16),.05,(math.radians(24),0,0)); cyl(c,(x,-2.52,2.32),.475,.14,.05,(math.pi/2,0,0))
-    # sign with a cookie
-    q=empty((0,-.15,4.55),(math.radians(4),0,0)); box(wood,(0,0,0),(4.6,.35,1.5),.3,parent=q); w=empty((0,-.22,0),(math.pi/2,0,0),.62,q)
-    for x,z in ((-1.9,1),(0,1.25),(1.9,1)): e=empty((x*1.1,0,0),(0,0,0),z*.9,w); solid(bakedm(),Point(0,0).buffer(.8,40),.34,.13,e); [sphere(mat('#4a2212',.3,coat=.5),(.42*math.cos(a)*r_,.42*math.sin(a)*r_,.34),(.11,.11,.07),parent=e) for a,r_ in ((.3,1),(1.7,1.1),(2.9,.9),(4.1,1.15),(5.3,1),(0,.05))]
-    # pavement, pots, a lamp
-    box(mat('#8d8fb0' if dark else '#f1dcc6',.85),(0,-6,-4.05),(40,16,.3),.02); [box(mat('#7f82a6' if dark else '#e6cbb2',.85),(x,-6,-3.9),(.05,16,.02),.0) for x in np.arange(-9,9.1,1.8)]
-    for x in (-5.9,5.6): lathe(mat('#c0504a',.6),[(0,0),(.45,0),(.62,.95),(.55,1.0),(0,.9)],(x,-1.2,-3.9)); blob([((x+.4*math.cos(a),-1.2+.3*math.sin(a),-2.6+.3*(i%3)),(.34,.3,.42)) for i,a in enumerate(np.linspace(0,6.28,9))],mat('#8a7a4e' if dark else '#5fae58',.8),.05,5)
-    if dark:
-        q=np.random.default_rng(3); [sphere(mat(('#c98544','#b5642a','#d9a441')[i%3],.8),(q.uniform(-5,5),q.uniform(-7,-1.8),-3.87),(.26,.15,.03),(0,0,q.uniform(0,3))) for i in range(22)]
-    camera((0,-30,6.5),(0,0,2.1),ortho=14.6); render(name+'.png')
-def dark(): shop(1,'in_dark')
-def window():
-    """from inside: the shop window with cookies on the sill; the glass is empty, a child stands behind it (in_win), and the street behind the child (in_street)"""
-    s=reset(1000,1400,int(os.environ.get('SPP','44'))); s.view_settings.look='None'; world('#ffffff','#f0d9c0',.7); area((-6,-10,9),(0,0,0),1500,4,'#ffe9c4'); area((6,-9,3),(0,0,-1),500,5,'#ffe4d6')
-    blue=mat('#a5dcf2',.75); red=mat('#e2333b',.35,coat=.6); wood=mat('#d99a5c',.5,bump=('wood',.8,.10))
-    for a,b,c,d in ((-6,-3.6,-6,8),(3.6,6,-6,8),(-3.6,3.6,4.2,8),(-3.6,3.6,-6,-2.2)): box(blue,((a+b)/2,.3,(c+d)/2),(b-a,.4,d-c),.01)
-    for x in (-3.6,3.6): box(red,(x,.1,1.0),(.42,.62,6.5),.1)
-    for z in (-2.2,4.2): box(red,(0,.1,z),(7.6,.7,.42),.1)
-    for s_ in (-1,1): blob([((s_*(3.05-.12*i),-.15,3.9-.62*i),(.62-.07*i,.16,.5)) for i in range(5)],mat('#ff9db0',.85),.05,6)
-    for i in range(9): x=-3.4+i*.85; cyl(red if i%2==0 else mat('#fffaf0',.5),(x,-.35,3.95),.44,.14,.05,(math.pi/2,0,0))
-    box(wood,(0,-1.0,-2.5),(9,2.6,.34),.12); white=mat('#fffaf0',.3,coat=.8)
-    for x,k,c in ((-2.35,'heart','#ff6fa5'),(0,'star','#ffc93e'),(2.35,'moon','#8f9bff')):
-        lathe(white,[(0,0),(.55,0),(.45,.10),(.12,.22),(.12,.62),(.3,.72),(1.02,.76),(1.08,.86),(1.02,.84),(0,.80)],(x,-1.1,-2.34)); g=centre(k,outline(k))
-        for i,(a,b,t) in enumerate(((-.35,.25,-.2),(.38,.2,.3),(0,-.25,0))): q=empty((x+a,-1.1-b*0-.18*i,-1.52+.30),(math.radians(62),0,t),.44); solid(bakedm(),g,.36,.14,q); slab(ice(c),g.buffer(-.15),.31,.43,.055,q)
-    camera((0,-20,2.4),(0,0,1.0),ortho=12.4); render('in_win.png')
-def street():
-    s=reset(700,980,int(os.environ.get('SPP','32')),False); s.view_settings.look='None'; world('#ffffff','#f3dcc4',.85); area((-7,-14,13),(0,0,0),3000,5,'#ffe9c4'); box(mat('#a9e0f7',1,emit=.6),(0,22,8),(60,.2,40),0); houses(9,1.0,-3.9,x0=-10,n=6); tree(-3.6,3,-3.9); box(mat('#f1dcc6',.85),(0,-3,-4.05),(40,24,.3),.02); camera((0,-30,4.5),(0,0,1.0),ortho=12.4); render('in_street.png')
-def key():
-    """the letter on the table: an envelope, a key with a heart, a card"""
-    s=reset(1000,1400,int(os.environ.get('SPP','44')),False); s.view_settings.look='None'; light(1.0); W=mat('#d99a5c',.55,bump=('wood',.7,.12))
-    for i in range(7): box(W,(-7.2+i*2.4,0,-.2),(2.36,24,.3),.04)
-    P=empty((-.25,1.5,0),(0,0,math.radians(5))); box(mat('#fff1d6',.8),(0,0,.05),(6.2,4.3,.08),.03,parent=P); shape2d(mat('#ffe3bd',.8),[(-3.05,2.1),(3.05,2.1),(0,-.55)],.02,.03,(0,0,.13),(0,0,0),parent=P); q=empty((0,-.35,.17),(0,0,0),.62,P); slab(mat('#d9323f',.3,coat=.8),Point(0,0).buffer(.95,40),0,.18,.08,q); slab(mat('#b8202c',.3,coat=.8),affinity.scale(centre('heart',outline('heart')),.55,.55,origin=(0,0)),.16,.26,.04,q)
-    C=empty((.2,-3.1,0),(0,0,math.radians(-7))); box(mat('#fffaf0',.8),(0,0,.09),(5.4,3.6,.05),.02,parent=C)
-    for i,l in enumerate((3.6,4.1,2.4)): tube(mat('#8a6a5a',.8),[(-2.1,1.15-.55*i,.13)]+[(-2.1+l*t,1.15-.55*i+.07*math.sin(t*30+i),.13) for t in np.linspace(.03,1,60)],.028,parent=C)
-    e=empty((1.6,-.95,.12),(0,0,.2),.62,C); g=centre('heart',outline('heart')); solid(bakedm(),g,.30,.12,e); slab(ice('#ff6fa5'),g.buffer(-.15),.26,.36,.05,e)
-    gold=mat('#ffc23a',.3,.35,coat=1); K=empty((-1.0,-1.2,.42),(math.radians(4),0,math.radians(-28)),1.25); G=empty((0,0,0),(0,0,0),1,K); torus(gold,(-1.35,0,0),.52,.13,(0,0,0),G); tube(gold,[(-.85,0,0),(1.7,0,0)],.13,parent=G); [box(gold,(x,-.32,0),(.24,.52,.2),.05,parent=G) for x in (1.15,1.55)]
-    tube(mat('#e2333b',.6),[(-1.75,.05,0),(-2.2,.5,-.05),(-2.75,.75,-.12),(-3.0,.35,-.15),(-2.6,.0,-.12),(-1.85,-.05,.05)],.05,parent=G)
-    camera((0,-9,20),(0,-.7,0),ortho=12.6); render('in_key.png')
 if __name__=='__main__':
-    for a in sys.argv[1:]: {'wall':wall,'case':case,'room':room,'open':open_,'shop':shop,'dark':dark,'window':window,'street':street,'key':key}[a]()
+    for a in sys.argv[1:]: {'wall':wall,'case':case,'room':room,'open':open_}[a]()
