@@ -2,8 +2,15 @@
 
 Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini satıcaklar". Bu, eldeki 58 bölümlük oyuna dokunmayan **ayrı bir deneme**. Komut: `npm run hamur:tezgah` → `hamur/dist-tezgah/index.html`. Kendi kaydı var (`cookiemood-tezgah-v1`).
 
+## Giriş (2. tur, kurucunun "bodoslama dalıyoruz" yorumundan sonra)
+- **Hikâye:** ilk BAŞLA'da dört resim. Kemal Usta'nın kurabiyecisi, camdaki çocuk (oyuncu), sönen fırın, mektup ve anahtar. "Geç" ile atlanır, menüdeki ayarlardan "Hikâyeyi izle" ile yeniden açılır.
+- **Usta anlatır:** dolap, para, müşteri noktaları ve ev tuşu tek tek ışıklanır. Dokununca devam eder.
+- **İlk müşteri ustadır:** önce az para verir, "Satma"yı öğretir; sonra artırır, "Sat"ı öğretir.
+- **Derin dükkân:** kapı uzakta. Müşteri kapıdan girer, tezgâha kadar yürür, işi bitince dönüp gider. Dokununca hızlanır.
+- **Krema ve süs sınırlı:** altta ne kadar kaldığı görünür. Boşa sıkan yetiştiremez, "Krema bitti!" yazar. Dikkatli elde biraz artar.
+
 ## Bir gün
-1. **Bugün ne yapalım?** Tepsiye en fazla 4 kurabiye seçilir, varsa hamur çeşidi de. Fiyatlar kalıbın altında yazar.
+1. **Dükkânda plan:** usta sorar, tezgâhın üstünde kalıplara dokunup tepsi doldurulur (en fazla 4 kurabiye), varsa hamur da seçilir. Fiyatlar kalıbın altında yazar.
 2. Yoğur, aç, kes, pişir (eskisi gibi, elle).
 3. Süslerken **krema rengini oyuncu seçer**.
 4. **Tepsi hazır:** her kurabiyenin yıldızı ve değeri. Dükkânı aç ya da bir tepsi daha yap (günde en çok 2 tepsi, dolapta 8 yer).
@@ -23,7 +30,7 @@ Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini 
 Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen, takı ve isim rastgele birleşir. Mevsim beş günde bir değişir: kışın mont, atkı, bere; yazın tişört ve hasır şapka. Yaşlıların saçı ağarır.
 
 ## Dosyalar
-`hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `tests/hamur-stall.test.ts`.
+`hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `tale.ts` (hikâye), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `tests/hamur-stall.test.ts`.
 
 ## Kurucunun reddettikleri
 Kuşlara verme, indirim sepeti, poğaça, simit, pizza, baklava.

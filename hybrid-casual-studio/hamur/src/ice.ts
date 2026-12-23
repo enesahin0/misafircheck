@@ -36,16 +36,16 @@ const CELL = 0.05;
 export function cells(f: Dist, step = CELL) { const p: number[][] = []; let deep = 0, sum = 0; for (let y = -HALF; y < HALF; y += step) for (let x = -HALF; x < HALF; x += step) { const v = f(x, y); if (v > 0) { p.push([x, y]); deep = Math.max(deep, v); sum += v; } } return { p, deep, mean: sum / Math.max(1, p.length) }; }
 /** Icing that runs out of the bag as long as it is held: slow = thick, fast = thin, held still = a puddle that grows. It lies where the hand is, also beside the area. */
 export class Fill {
-  pts: number[][]; got: Uint8Array; private n = 0; private spots = new Set<number>(); /** size of the area, thickness of a normal line, what is in the bag (seconds) */ size: number; brush: number; all: number; left: number; r: number; pace = 0; private last: [number, number] | null = null;
-  constructor(public zone: Dist) { const c = cells(zone); this.pts = c.p; this.got = new Uint8Array(c.p.length); this.size = c.p.length * CELL * CELL; this.brush = /* thin arms want a thin line */ clamp(Math.min(c.deep * 0.56, c.mean * 1.12), 0.13, 0.205); this.r = this.brush * 0.6; this.all = this.left = 1.6 + (this.size / this.brush) * 0.95; }
+  pts: number[][]; got: Uint8Array; private n = 0; private spots = new Set<number>(); /** size of the area, thickness of a normal line, what is in the bag (squares it can cover, once) */ size: number; brush: number; all: number; left: number; r: number; pace = 0; private last: [number, number] | null = null;
+  constructor(public zone: Dist) { const c = cells(zone); this.pts = c.p; this.got = new Uint8Array(c.p.length); this.size = c.p.length * CELL * CELL; this.brush = /* thin arms want a thin line */ clamp(Math.min(c.deep * 0.56, c.mean * 1.12), 0.13, 0.205); this.r = this.brush * 0.6; this.all = this.left = 0.12 + this.size * 1.14 + /* narrow places need more strokes */ 1.52 * this.brush * outline(zone).reduce((n, l) => n + l.reduce((m, p, i) => m + (i ? Math.hypot(p[0]! - l[i - 1]![0]!, p[1]! - l[i - 1]![1]!) : 0), 0), 0); }
   get part() { return this.n / Math.max(1, this.pts.length); }
   /** icing beside the area, compared with the area */ get spill() { return (this.spots.size * CELL * CELL) / Math.max(0.1, this.size); }
   get done() { return this.part >= 0.975 || this.left <= 0; }
   lift() { this.last = null; this.r = this.brush * 0.6; this.pace = 0; }
   /** the nozzle is at x,y for dt seconds; gives the new icing: x, y, half width */
   run(x: number, y: number, dt: number): [number, number, number][] {
-    if (this.left <= 0) return []; const a = this.last ?? [x, y], l = Math.hypot(x - a[0], y - a[1]), k = Math.max(1, Math.ceil(l / 0.05)), o: [number, number, number][] = []; this.left -= dt; this.pace += (l / Math.max(1e-3, dt) - this.pace) * Math.min(1, dt * 12);
-    const b = this.brush, want = b * clamp(1.62 - this.pace * 0.21, 0.62, 1.62); for (let i = 1; i <= k; i++) { /* it swells slowly and gets thin at once */ const t = i / k; this.r += (want - this.r) * Math.min(1, want > this.r ? (dt / k) * 2.6 : (l / k) * 5 + (dt / k) * 6); this.put(a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, this.r); o.push([a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, this.r]); } this.last = [x, y]; return o;
+    if (this.left <= 0) return []; const a = this.last ?? [x, y], l = Math.hypot(x - a[0], y - a[1]), k = Math.max(1, Math.ceil(l / 0.05)), o: [number, number, number][] = []; this.pace += (l / Math.max(1e-3, dt) - this.pace) * Math.min(1, dt * 12);
+    const b = this.brush, want = b * clamp(1.62 - this.pace * 0.21, 0.62, 1.62); for (let i = 1; i <= k; i++) { /* it swells slowly and gets thin at once */ const t = i / k; this.r += (want - this.r) * Math.min(1, want > this.r ? (dt / k) * 2.6 : (l / k) * 5 + (dt / k) * 6); this.left -= (2 * this.r * l) / k + (0.16 * dt) / k; this.put(a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, this.r); o.push([a[0] + (x - a[0]) * t, a[1] + (y - a[1]) * t, this.r]); } this.last = [x, y]; return o;
   }
   private put(x: number, y: number, r: number) { const q = (r + 0.02) ** 2; this.pts.forEach((p, i) => { if (!this.got[i] && (p[0]! - x) ** 2 + (p[1]! - y) ** 2 < q) { this.got[i] = 1; this.n++; } }); /* a little over the line does not matter */ const m = Math.ceil(r / CELL), X = Math.round(x / CELL), Y = Math.round(y / CELL); for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) { const u = (X + i) * CELL, v = (Y + j) * CELL; if ((u - x) ** 2 + (v - y) ** 2 < r * r && this.zone(u, v) < -0.09) this.spots.add((Y + j + 200) * 1000 + X + i + 200); } }
   /** 0 to 1: how much of the area is filled, less what went over its edge */
@@ -62,7 +62,7 @@ const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.15
 /** Sprinkles that run out of the tin as long as it is held; they fall where they fall. */
 export class Sow {
   want: number[][]; private got: Uint8Array; private n = 0; thrown = 0; stray = 0; all: number; private acc = 0;
-  constructor(public zone: Dist) { this.want = cells(zone, 0.14).p; this.got = new Uint8Array(this.want.length); this.all = Math.round(16 + this.want.length * 2.3); }
+  constructor(public zone: Dist) { this.want = cells(zone, 0.14).p; this.got = new Uint8Array(this.want.length); this.all = Math.round(8 + this.want.length * 1.6); }
   get left() { return this.all - this.thrown; } get part() { return this.n / Math.max(1, this.want.length); } get done() { return this.part >= 0.95 || this.left <= 0; }
   has(i: number) { return this.got[i] === 1; }
   /** the tin is over x,y for dt seconds; gives the sprinkles that begin to fall */

@@ -367,6 +367,7 @@ function settings() {
   const inGame = mode === 'play' || (HAND && hg.on), m = sheet(t.settings), row = (s: string, v: () => string, f: () => void) => { const d = el('div', 'setrow', m); el('span', '', d, s); const b = btn('sw2', v(), () => { f(); b.textContent = v(); b.classList.toggle('off', b.textContent === t.off); }, d); b.classList.toggle('off', v() === t.off); };
   row(t.soundL, () => (save.mute ? t.off : t.on), () => { save.mute = !save.mute; snd.mute(save.mute); keep(); }); row(t.buzzL, () => (save.still ? t.off : t.on), () => { save.still = !save.still; feel.on = !save.still; keep(); buzz(30); });
   row(t.langL, () => (lang === 'tr' ? 'Türkçe' : 'English'), () => { save.lang = lang === 'tr' ? 'en' : 'tr'; speak(save.lang); keep(); words(); if (mode === 'menu') home(); else if (mode === 'goals') { if (!HAND) signUI(); } else if (HAND && hg.on) { plate(); hg.words(); } else status(); settings(); });
+  if (STALL && mode === 'menu') btn('big cream', lang === 'tr' ? 'Hikâyeyi izle' : 'Watch the story', () => { modal.className = 'modal'; void stall.tale(); }, m);
   if (inGame) btn('big cream', t.again, () => { run++; mode = 'still'; if (HAND) void onward(boxN, lvN); else void begin(lvN, boxN); }, m); btn('big red', t.ok, () => { modal.className = 'modal'; if (mode === 'goals') brief(); }, m);
 }
 function sheet(h: string) { modal.innerHTML = ''; const m = el('div', 'panel', modal); el('h2', '', m, h); modal.className = 'modal on'; snd.play('paper'); return m; }
