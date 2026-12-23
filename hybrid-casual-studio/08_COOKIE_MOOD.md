@@ -49,7 +49,7 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 
 **İş oyuncunun elinde (22 Aralık, "sanki hiç bi şey yapmıyoruz"):** ilk açış, yoğurma, merdane, "Fırına ver" ve süsleme artık hep oyuncuda; kendi kendine yapan kod kaldırıldı (`guide` yalnız eldiveni oynatır). Fırında yeşil alan bölümle daralır (`green`, ilk üç pişirmede 1,35 saniye, en dar 0,90), erken = çiğ, geç = koyu, çok geç = yanık (`COAL`), çiğ ve yanık yeniden pişer. Görev kartı açıkken ev ve ayar tuşları çalışır. Çay saati kutusu vitrinde altta, kendi yerinde. Fırın ekranına tente, yeşil tezgâh ve mutfak eşyası denendi, kurucu beğenmedi, **eski sade görünüme dönüldü**.
 
-**Elle kesme denemesi (22 Aralık, kurucu istedi; asıl oyuna henüz girmedi):** ayrı sayfa, `npm run hamur:deneme` → `hamur/dist-deneme/deneme.html`. Kurucunun derdi: "oyunda hata yapma şansım yok".
+**Elle kesme denemesi (22 Aralık, kurucu istedi; menülü sürümü 23 Aralık bölümünde):** ayrı sayfa, artık `npm run hamur:elle`, aşağıya bak. Kurucunun derdi: "oyunda hata yapma şansım yok".
 - Hamurda kare yok (`src/free.ts`): kalıp nereye konursa oradan keser, taşan yer kurabiyede eksik kalır. Doluluk %96,5 ve üstü Mükemmel, %86 ve üstü İyi, altı Kötü. Kötü kesim bölümü bitirmez. Geri al yok.
 - Merdane hamurun üstünde gezdirilir (`Spread`): yalnız geçtiği yer açılır, aynı yerden geçmek bir şey kazandırmaz, hamur kesik çizgili en büyük alana kadar büyür. Küçük merdane en iyi 5, orta 2, büyük 1 çekiş (`tools/pins.ts` ölçer). En iyi sayı Mükemmel, 1-2 fazlası İyi.
 - Merdane hiç dönmez, hep yatay durur ve parmağı izler; yalnız yukarı aşağı gidiş açar. Her geçiş bir çekiştir, parmak kalkmasa da yön dönünce yenisi sayılır.
@@ -97,3 +97,15 @@ Durum: 2, kakaolu hamur, sarı ve mavi hamur, ilk sipariş kutusu ile yeni tabel
 - Merdane kenar resmi (`border-image`) ile çizilince iPhone'da görünmedi; şimdi üç ayrı resim. iPhone'da yeniden denenmesi gerekir.
 - Tepsi fırına oranı bozulmadan, açık kapağın üstünden girer; ağzın üst kenarı onu örter.
 - Saate erken basmak pişirmeyi bitirmez, "DAHA DEĞİL" der.
+
+### Menülü elle oynanış (23 Aralık, kurucu istedi)
+
+Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, toplama ve süsleme artık bütün oyuna takılı bir sürümde: `npm run hamur:elle` → `hamur/dist-elle/index.html`. **Asıl oyun (kareli kesim) değişmedi**; `__HAND__` yapı ayarı kapalıyken aynen derlenir. Eski tek başına deneme sayfası kalktı.
+
+- **Kod:** `src/hand.ts` elle oynanış (`createHand`: `build, play, decorate, stop, layout, frame`). Menü, fırın, mühür, vitrin ve ayarlar `main.ts` içinde kaldı. Kayıt ayrı: `cookiemood-elle-v1`.
+- **Bölümler:** 40 bölüm + "Çay saati" kutusu, `src/hand.json`. `tools/tune.ts` hesaplar: hata payı olan bir taklit oyuncu her hamur miktarını 24 kez oynar, dikkatli oyuncu hep kazanır. Kesme mührünü alma payı ilk bölümlerde %90-100, sonlarda %50-70; her beşinci bölüm biraz kolay. Bunlar **gerçek oyuncu verisi değil**.
+- **Merdane:** 1-9 küçük (en iyi 5 çekiş), 10-21 orta (2), 22 ve sonrası büyük (1). Boyu hamura göre az değişir (`pinFor`), yoksa az hamur 2 çekişte açılıyordu.
+- **Mühürler:** Kesme (hiç "Kötü" yok ve yoğurma sınırı aşılmadı), Pişirme (istenen renk), Süsleme (hiç "Kötü" yok). Yoğurma sınırı çoğu bölümde 1, bazılarında 0, ikisinde 2.
+- **Vitrin:** ekmek eşikleri 40 bölüme göre 4, 9, 15, 23, 33, 46, 61, 78 mühür.
+- **Bu sürümde yok:** kakaolu ve renkli hamur, damla çikolata, geri alma, aşçıya sorma tuşu.
+- **Denendi (bilgisayarda, fare ve dokunma taklidiyle):** 1, 2, 3, 4, 10, 27 ve 40 baştan sona, yanan tepsi, kötü kesim, yarıda menüye dönme, baştan başlama, dil değiştirme, sipariş kutusunun başı. Gerçek telefonda denenmedi.

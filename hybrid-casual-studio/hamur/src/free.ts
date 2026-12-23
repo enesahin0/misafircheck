@@ -39,6 +39,8 @@ export const rollWord = (n: number, ideal: number): Word => (n <= ideal ? 'perfe
 // ---------- rolling out ----------
 /** the pins, from the first small one to the big one: length in squares, how much one pull presses, and the pulls a careful player needs */
 export const PINS = [{ long: 2.3, heft: 0.5, ideal: 5 }, { long: 4, heft: 1, ideal: 2 }, { long: 6.8, heft: 1, ideal: 1 }] as const;
+/** the pin of a level: a little shorter for little dough, so the small one always needs about five pulls, the middle one two and the big one a single one */
+export const pinFor = (p: number, area: number) => ({ ...PINS[p]!, long: PINS[p]!.long * Math.max(0.55, Math.min(1.1, Math.sqrt(area / 23))) });
 const M = 61, BINS = 72, REACH = 0.42, DONE = 0.93;
 /** The lump on its way to the sheet. Every spot of the final sheet knows how flat it is; one pull presses it by `heft` at most, and a spot that is flat gains nothing from more pulls.
  *  The outline grows only in the directions where the dough under the pin was still thick. */
