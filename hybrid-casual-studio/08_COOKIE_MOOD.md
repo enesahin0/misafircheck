@@ -70,6 +70,8 @@ Kurucunun gördüğü kusurlar (22 Aralık, düzeltildi): hamurun kenarı tırt�
 
 Gerçek telefonda akıcılık ve ses denemesi, marka kontrolü (bakılmadı), reklam ve satın alma (şu an yok; "bir avuç hamur" bedava). **Android paketi hazır** (`com.cookiemood.game`, Android 8+): `npm run hamur:apk` → `hamur/android/app/build/outputs/apk/debug/app-debug.apk`. Deneme imzalıdır, mağazaya konmaz. Simge: `art/appicon.py` → `tools/icons.ts`. Gerçek telefonda henüz denenmedi.
 
+**Elle süsleme (denemede, 23 Aralık):** pişen kurabiyeler sırayla büyük tabağa gelir. 1) Krema torbasıyla noktaların üstünden geçilir (`ice.ts`: `track` yolu kurabiyenin kendi kenarından çıkarır, eksik kesilmiş kurabiyede de çalışır; `Piping` izler ve puanlar). 2) Halka kapanınca içi parlak krema ile dolar (`Glaze`, yükseklik haritası ışıklandırılır). 3) Süs serpilir (`strewn`: kremanın üstüne ve her yanına). Puan = %70 çizgi + %30 süs; ≥ %92 Mükemmel, ≥ %75 İyi. Parmak nereye basarsa bassın torba en yakın noktadan başlar, kaldırılınca kaldığı yerden sürer. Masa ve parmak `icetable.ts`, çizimler `art/decor.py` → `src/deco/`, testler `tests/hamur-ice.test.ts`. Sonuç kartında Merdane, Kesme, Süsleme ayrı yazar. Asıl oyuna geçmedi; kurucunun kararını bekliyor.
+
 ## Genişletme planı (kurucu onayladı)
 
 Kurucu: "bu amaç tam yeterli değil gibi." Bakılan oyunlar: Good Pizza Great Pizza (hikâyeli müşteriler, gün gün ilerleme), Color Block Jam (buz, sandık, zincir, ip gibi engeller), Jamcutter (yanık kabuk, kuru üzüm, kâğıt, ekşi maya tek tek gelir; günlük tahta, sonsuz mod), Gossip Harbor (sipariş yaparak yanmış lokantayı onarma).

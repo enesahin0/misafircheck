@@ -16,3 +16,7 @@
 #frame.dn[data-on=heap] .tray{transform:translateY(38%)}
 .dn .soon{gap:0!important;padding-right:9px!important}.dn .soon b{font-size:16px;margin-right:9px}.dn .soon img{width:50px;height:50px;margin:0 -10px}
 .cks.many{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px 0}.cks.many b{display:none}.cks.many small{font-family:inherit;font-weight:800;font-size:15px}.cks.many .perfect small{color:#1f9d4d}.cks.many .good small{color:#e58a00}.cks.many .bad small{color:#d2281f}.cks.many .ck{height:56px}.cks.many .ck>*{width:96px!important;height:96px!important;margin:-48px}
+.icet{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}.icet.on{opacity:1}.icet>*{position:absolute}.icet .tool{left:0;top:0;height:auto;z-index:3;opacity:0;transition:opacity .15s;filter:drop-shadow(10px 16px 7px #5a200a55);will-change:transform}
+#frame.dn[data-on=ice] .todo{opacity:1!important;translate:0 0!important}
+.rows{display:grid;grid-template-columns:auto auto 1fr;gap:3px 8px;align-items:baseline;text-align:left;font-size:min(17px,4.2vw);padding:2px 4px}.rows b{color:#6a2c18}.rows b.perfect{color:#1f9d4d}.rows b.good{color:#e58a00}.rows b.bad{color:#d2281f}.rows small{font-size:13px;white-space:nowrap;color:#9a5a30}
+#frame.dn[data-on=ice] .pin,#frame.dn[data-on=done] .pin,#frame.dn[data-on=ice] .max{opacity:0!important}#frame.dn[data-on=ice]:has(.tip.in) .todo{opacity:0!important}
