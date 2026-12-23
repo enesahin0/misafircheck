@@ -162,3 +162,11 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - Acele sipariş (4. bölümde başlar): açma, kesme ve yoğurma sürelidir. Süre biterse bir can ve ekstra bahşiş gider, bölüm sürer.
 - Ekstra bahşiş: acele +%50, ipuçsuz bilmece ya da hafıza +%25. Her 10. bölüm ikisi birden. Yeni hamur ve yeni merdane gelen bölümler sade kalır.
 
+## Krema ve süs yeniden (23 Aralık)
+
+Kurucu: "krema illa çizgileri takip et diyor, hâlâ saçma çizilebiliyor; süsler dokununca başlıyor, çoğu kenara dökülüyor, hemen bitiyor."
+
+- **Krema:** torbanın ucu çizgiye oturur ve ray üstünde gibi gider (`ice.ts` `Piping.run`). Parmak ne yaparsa yapsın krema çizginin en çok 0,12 kare yanındadır. Puanı parmak belirler: çizgiden uzak kalan krema hafif dalgalı, acele eden ince olur ("Biraz yavaş, krema inceliyor!"); çizgiden iyice çıkınca krema durur ve kalan yer parlar. Bırakıp devam etmek bedavadır. Hız ekrandaki parmağa göre ölçülür, küçük kurabiye haksızlığa uğramaz.
+- **Süs:** kutu kurabiyenin yanında bekler. Tutunca dökmez; kremanın üstünde gezdirdikçe döker, dururken çok az. Her şeker kremanın üstüne düşer, tabağa hiç düşmez, dolu yere yığılmaz. Açık noktalar boş yerleri gösterir; hepsi şekerlenince biter, sayaç yok.
+- Sahte parmakla ölçülen süre (saat elle çevrildi): krema 1,6-3,6 saniye, süs 2,6-4,9 saniye. Kötü süsü artık yalnız krema belirler.
+- Tabelada "Bölüm" yazısı ve kalpler krem alanın içine alındı.

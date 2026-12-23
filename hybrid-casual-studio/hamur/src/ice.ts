@@ -27,30 +27,40 @@ export function track(d: Dist): Poly | null {
 /** how icing is called; a finger is never as exact as a cutter */
 export const iceWord = (f: number): Word => (f >= 0.92 ? 'perfect' : f >= 0.75 ? 'good' : 'bad');
 
-/** near enough to a dot to count it as done */ const REACH = 0.42;
-/** the bag gives icing only this close to the dots; a line that runs already may stray a little more */ const BAND = [0.25, 0.31] as const;
+/** how far beside the line the finger may be (squares): to begin, and while the icing runs */ const CATCH = 0.34, LOSE = 0.46, /** the nozzle goes at most this fast (squares a second) */ TOP = 7, /** thinner than this the line looks poor */ THIN = 0.098;
+/** The nozzle runs along the line like on a rail: the finger leads it, the icing always lies tidily on the line. A finger that wanders makes the line a little wavy, a hasty one makes it thin, and when it leaves the line the icing stops. */
 export class Piping {
-  /** where the icing lies: x, y, thickness */ bead: [number, number, number][] = []; near: Float32Array; who: Int32Array; /** dots the nozzle has gone past, not only come close to */ private past: Uint8Array; len = 0; off = 0; /** the way the nozzle went beside the dots, without giving icing */ dry = 0; private was: [number, number] | null = null; /** the dot the nozzle is at now; only dots next to it count, so one stroke through the middle of a thin cookie does not do both sides */ at = -1; private last: [number, number] | null = null;
-  constructor(public way: Poly) { this.near = new Float32Array(way.length).fill(9); this.who = new Int32Array(way.length).fill(-1); this.past = new Uint8Array(way.length); }
-  seen(i: number) { return this.past[i] === 1 && this.near[i]! < REACH; }
-  get part() { let n = 0; for (let i = 0; i < this.near.length; i++) if (this.seen(i)) n++; return n / this.near.length; }
-  get done() { return this.part > 0.975; }
+  /** where the icing lies: x, y, thickness */ bead: [number, number, number][] = []; who: Int32Array; /** how far the finger was from each dot, and how thick the icing is there */ private dev: Float32Array; private fat: Float32Array; private wet: Uint8Array; private wave = 0;
+  /** the place of the nozzle on the line, counted in dots; null = it is in the air */ at: number | null = null; /** how often the icing stopped because the finger left the line */ breaks = 0; /** how fast the nozzle goes, and which way */ pace = 0; private dir = 0; r = 0.13;
+  /** `big` = how large one square is on the screen (1 = 90 points): haste is about the finger, not about the size of the cookie */
+  constructor(public way: Poly, private big = 1) { const n = way.length; this.who = new Int32Array(n).fill(-1); this.dev = new Float32Array(n).fill(9); this.fat = new Float32Array(n); this.wet = new Uint8Array(n); }
+  seen(i: number) { return this.wet[i] === 1; }
+  get part() { let n = 0; for (const v of this.wet) n += v; return n / this.wet.length; }
+  get done() { return this.part >= 1; }
   /** nearest dot */
   to(x: number, y: number) { let b = 0, m = 1e9; this.way.forEach((p, i) => { const d = Math.hypot(p[0]! - x, p[1]! - y); if (d < m) { m = d; b = i; } }); return { i: b, d: m }; }
-  up() { this.last = null; this.at = -1; }
-  /** the finger let go of the bag */ lift() { this.up(); this.was = null; }
-  /** the nozzle is held over x,y. Icing comes only along the dots and only over the cookie, so nobody can scribble across the plate; true when some came */
-  run(x: number, y: number, r = 0.115, over = true) { const l = this.was ? Math.hypot(x - this.was[0], y - this.was[1]) : 0, wet = over && this.to(x, y).d < BAND[this.last ? 1 : 0]; this.was = [x, y]; if (wet) this.go(x, y, r); else { if (this.last) this.up(); if (this.bead.length) this.dry += l; } return wet; }
-  /** the nozzle goes on to x,y; returns the first new point */
-  go(x: number, y: number, r = 0.115) {
-    const from = this.bead.length, a = this.last ?? [x, y], l = Math.hypot(x - a[0], y - a[1]), n = Math.max(1, Math.ceil(l / 0.03)); if (this.last && l < 0.008) return from; this.len += l; const r0 = this.last ? this.bead.at(-1)![2] : r;
-    for (let k = 1; k <= n; k++) { const t = k / n, u = a[0] + (x - a[0]) * t, v = a[1] + (y - a[1]) * t, i = this.bead.push([u, v, r0 + (r - r0) * t * 0.5]) - 1; const W = this.way, N = W.length, D = (q: number) => Math.hypot(W[q]![0]! - u, W[q]![1]! - v); if (this.at < 0) { let b = 9; for (let q = 0; q < N; q++) { const d = D(q) + (this.seen(q) ? 0.25 : 0); if (d < b) { b = d; this.at = q; } } if (D(this.at) > 0.5) this.at = -1; }
-      let m = 9; if (this.at >= 0) { let b = this.at, bd = 9, go = 0; for (let e = -5; e <= 5; e++) { const q = (this.at + e + N) % N, d = D(q); if (d < bd) { bd = d; b = q; go = e; } } if (bd < REACH) for (let e = 0; ; e += Math.sign(go)) { this.past[(this.at + e + N) % N] = 1; if (e === go) break; } this.at = b; m = bd; for (let e = -5; e <= 5; e++) { const q = (b + e + N) % N, d = D(q); if (d < this.near[q]!) { this.near[q] = d; this.who[q] = i; } } if (bd > 0.6) this.at = -1; } if (m > 0.3) this.off++; } this.last = [x, y]; return from;
+  /** where to go on: the open dot nearest to x,y that lies next to icing; the first dot when there is none yet */
+  next(x: number, y: number) { const n = this.way.length; let b = 0, m = 1e9; if (this.bead.length) for (let i = 0; i < n; i++) if (!this.wet[i] && (this.wet[(i + 1) % n] || this.wet[(i + n - 1) % n])) { const d = Math.hypot(this.way[i]![0]! - x, this.way[i]![1]! - y); if (d < m) { m = d; b = i; } } return b; }
+  /** the finger let go of the bag */ lift() { this.at = null; this.pace = this.dir = 0; }
+  private spot(s: number) { const n = this.way.length, i = Math.floor(s), t = s - i, a = this.way[((i % n) + n) % n]!, b = this.way[(((i + 1) % n) + n) % n]!; return [a[0]! + (b[0]! - a[0]!) * t, a[1]! + (b[1]! - a[1]!) * t] as const; }
+  /** The finger is at x,y for dt seconds. Gives the place of the nozzle while icing comes, null while it is in the air */
+  run(x: number, y: number, dt: number): [number, number] | null {
+    const n = this.way.length, W = this.way;
+    if (this.at === null) { const q = this.to(x, y); if (q.d > CATCH) return null; let i = q.i; /* close to the end of the icing it goes on exactly there, so no holes are left */ if (this.bead.length && !this.wet[i]) for (let e = 1; e <= 6; e++) if (this.wet[(i + e) % n] || this.wet[(i - e + n) % n]) { i = (this.wet[(i + e) % n] ? i + e : i - e + n) % n; break; } this.at = i; this.wave = 0; this.r = 0.12; }
+    // the dot nearest to the finger, but only a little further along: the line can't jump to the other side of a thin cookie
+    const s0: number = this.at; let b = s0, d = 1e9, m = 1e9; for (let e = -13; e <= 13; e++) { const s = Math.round(s0) + e, q = W[((s % n) + n) % n]!, l = Math.hypot(q[0]! - x, q[1]! - y), c = l + Math.abs(e) * 0.016 + (e * this.dir < 0 ? 0.16 : 0); /* turning back needs a clear move */ if (c < m) { m = c; d = l; b = s; } } if (d > LOSE) { if (!this.done) this.breaks++; this.lift(); return null; }
+    if (Math.abs(b - s0) < 0.75) b = s0; const go = Math.max(-1, Math.min(1, (b - s0) / Math.max(1e-6, (TOP / this.big * dt) / STEP))) * ((TOP / this.big * dt) / STEP), v = (Math.abs(go) * STEP * this.big) / Math.max(1e-4, dt); this.pace += (v - this.pace) * Math.min(1, dt * 14); if (Math.abs(go) > 0.05) this.dir = Math.sign(go);
+    const [nx, ny] = this.spot(b), [ax, ay] = this.spot(b - 1), [bx, by] = this.spot(b + 1), tl = Math.hypot(bx - ax, by - ay) || 1, side = ((x - nx) * -(by - ay) + (y - ny) * (bx - ax)) / tl, want = Math.max(-0.075, Math.min(0.075, side * 0.26)), fat = clamp(0.158 - this.pace * 0.0165, 0.08, 0.148);
+    const steps = Math.max(1, Math.ceil(Math.abs(go) / 0.5)); for (let k = 1; k <= steps; k++) {
+      const s = s0 + (go * k) / steps, m = Math.abs(go) / steps; this.wave += (want - this.wave) * Math.min(1, m * 0.16); /* a bag that is held still goes on giving icing for a moment: a small drop */ this.r += (fat - this.r) * Math.min(1, m * 0.22 + dt * 1.5);
+      const p = this.spot(s), a = this.spot(s - 1), c = this.spot(s + 1), l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, o: [number, number, number] = [p[0] - ((c[1] - a[1]) / l) * this.wave, p[1] + ((c[0] - a[0]) / l) * this.wave, this.r], id = this.bead.push(o) - 1, i = ((Math.round(s) % n) + n) % n; if (!this.wet[i] || this.who[i]! < 0) this.who[i] = id; if (!this.wet[i]) this.fat[i] = this.r; this.wet[i] = 1; this.dev[i] = Math.min(this.dev[i]!, d);
+    }
+    this.at = (((s0 + go) % n) + n) % n; const o = this.bead.at(-1)!; /* the ends run together when only a dot or two are missing */ let miss = 0; for (const v_ of this.wet) miss += v_ ? 0 : 1; if (miss && miss <= 3) for (let i = 0; i < n; i++) if (!this.wet[i]) { this.wet[i] = 1; this.dev[i] = d; this.fat[i] = this.r; this.bead.push([W[i]![0]!, W[i]![1]!, this.r]); this.who[i] = this.bead.length - 1; } return [o[0], o[1]];
   }
-  /** 0 to 1: how closely the dots were followed; icing far off the way, going round again and again and waving the bag about beside the dots cost something */
-  score() { let s = 0; for (const d of this.near) s += 1 - clamp((d - 0.035) / 0.24); const all = this.way.length * STEP; return clamp(s / this.near.length - Math.max(0, this.len / all - 1.35) * 0.35 - (this.off / Math.max(1, this.bead.length)) * 0.6 - Math.max(0, this.dry / all - 0.25) * 0.4); }
+  /** 0 to 1: how closely and calmly the line was followed */
+  score() { let off = 0, thin = 0, n = 0; this.wet.forEach((v, i) => { if (!v) return; n++; off += clamp((this.dev[i]! - 0.09) / 0.27); if (this.fat[i]! < THIN) thin++; }); return n ? clamp((n / this.wet.length) * (1 - 0.8 * (off / n) - 0.24 * (thin / n) - 0.05 * Math.min(6, this.breaks))) : 0; }
   /** the line that holds the icing: where it was really piped, and straight over the gaps */
-  rim(): Poly { return this.way.map((p, i) => (this.seen(i) ? this.bead[this.who[i]!]!.slice(0, 2) : p)); }
+  rim(): Poly { return this.way.map((p, i) => (this.who[i]! >= 0 ? this.bead[this.who[i]!]!.slice(0, 2) : p)); }
 }
 
 /** the icing as a height field, lit from the upper left like everything else */
@@ -77,5 +87,10 @@ export class Glaze {
     } this.g.putImageData(this.im, 0, 0, a, c, b - a, d - c);
   }
 }
-/** how good the sprinkles are: on the icing (not beside it) and all over it; `face` = places spread evenly over the icing */
-export function strewn(hits: number[][], thrown: number, face: number[][]) { if (!thrown || !face.length) return 0; let n = 0; for (const p of face) if (hits.some((h) => (h[0]! - p[0]!) ** 2 + (h[1]! - p[1]!) ** 2 < 0.40 * 0.40)) n++; return clamp(0.35 * (hits.length / thrown) + 0.65 * Math.min(1, n / face.length / 0.92)); }
+/** places spread evenly over the icing, a little inside its edge: every one of them wants a sprinkle */
+export function wants(face: number[][], on: Dist): number[][] { const o: number[][] = []; for (const p of face) { const [x, y] = p as [number, number]; if (![[0.07, 0], [-0.07, 0], [0, 0.07], [0, -0.07]].every(([a, b]) => on(x + a!, y + b!) > 0)) continue; if (o.every((q) => Math.hypot(q[0]! - x, q[1]! - y) > 0.28)) o.push(p); } return o; }
+const NEAR = 0.25; export const had = (p: number[], hits: number[][]) => hits.some((h) => Math.hypot(h[0]! - p[0]!, h[1]! - p[1]!) < NEAR);
+/** where the next sprinkle falls when the tin is over x,y: always on the icing, and only where there is still room, so nothing is wasted; null = the tin is beside it, or enough lies here */
+export function drop(x: number, y: number, hits: number[][], on: Dist, rnd = Math.random, want: number[][] = []): [number, number] | null { /* a place that still has none comes first */ for (const p of want) if (Math.hypot(p[0]! - x, p[1]! - y) < 0.36 && !had(p, hits)) return [p[0]! + (rnd() - 0.5) * 0.1, p[1]! + (rnd() - 0.5) * 0.1]; let b: [number, number] | null = null, m = 0.15; for (let i = 0; i < 12; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 0.36, u = x + Math.cos(a) * r, v = y + Math.sin(a) * r; if (on(u, v) <= 0 || on(u + 0.06, v) <= 0 || on(u - 0.06, v) <= 0 || on(u, v + 0.06) <= 0 || on(u, v - 0.06) <= 0) continue; let d = 0.3; for (const h of hits) d = Math.min(d, Math.hypot(h[0]! - u, h[1]! - v)); if (d > m) { m = d; b = [u, v]; } } return b; }
+/** how good the sprinkles are: the share of the places that got one */
+export const strewn = (hits: number[][], want: number[][]) => (want.length ? want.filter((p) => had(p, hits)).length / want.length : 1);
