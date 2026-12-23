@@ -1,6 +1,6 @@
 # geo.py out/a.png ... -> out/a.npy : relative depth (scale free) from Depth Anything 3 mono
 import sys,json,torch,numpy as np,cv2,time,types
-sys.path.insert(0,__import__('os').environ.get('DA3_SRC','depth-anything-3/src'))
+sys.path.insert(0,'/home/user/bytedance-seed/depth-anything-3/src')
 torch.jit.script=lambda f,*a,**k:f
 from depth_anything_3.model.dinov2.dinov2 import DinoV2
 from depth_anything_3.model.dpt import DPT

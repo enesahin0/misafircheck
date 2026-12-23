@@ -2,17 +2,17 @@
 import { VS, LIN, LID } from './engine.js';
 export const DIST = 4.5;                                           // camera distance, in photo widths
 export const FACE_VS = `#version 300 es
-layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aW;
-uniform mat4 uM,uCL,uCR; uniform vec4 uView,uPressP,uPressV; uniform float uAsp1; out vec3 vP,vN,vA; out vec4 vW; out vec2 u,uL,uR;
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aW; layout(location=3) in vec4 aO;
+uniform mat4 uM,uCL,uCR,uCB; uniform vec4 uMapB; uniform vec3 uPiv; uniform float uMorph; uniform float uMapL; uniform vec4 uView,uPressP,uPressV; uniform float uAsp1; out vec3 vP,vN,vA; out vec4 vW; out vec2 u,uL,uR,uK,uO;
 vec2 pj(vec3 q){ return vec2(q.x/q.z*${DIST}+.5,q.y/q.z*${DIST}*uAsp1+.5); }
 void main(){ vec3 d=aP-uPressP.xyz; float k=exp(-dot(d,d)/(uPressP.w*uPressP.w)); vec3 P=aP+uPressV.xyz*k;       // soft tissue follows the hand and takes its picture with it
-  u=pj(aP); uL=pj((uCL*vec4(aP,1.)).xyz); uR=pj((uCR*vec4(aP,1.)).xyz); vec4 q=uM*vec4(P,1.); vP=q.xyz; vA=aP; vN=aN; vW=aW; vec2 s=pj(q.xyz); vec2 n=(s-uView.xy)/uView.zw; gl_Position=vec4(n.x,-n.y,(q.z-${DIST})*.5,1.); gl_Position.xyz*=q.z; gl_Position.w=q.z; }`;
+  u=pj(aP); uL=pj((uCL*vec4(aP,1.)).xyz)*vec2(uMapL,1.); { vec3 r=vec3(uPiv.x-abs(aP.x-uPiv.x),aP.yz); vec2 b=pj((uCB*vec4(r,1.)).xyz); uK=b*uMapB.xz+uMapB.yw; } uR=pj((uCR*vec4(aP,1.)).xyz); uO=aO.xy*.06*(1.-uMorph); uL+=aO.zw*.06*uMorph*vec2(uMapL,1.); uR+=aO.zw*.06*uMorph; vec4 q=uM*vec4(P,1.); vP=q.xyz; vA=aP; vN=aN; vW=aW; vec2 s=pj(q.xyz); vec2 n=(s-uView.xy)/uView.zw; gl_Position=vec4(n.x,-n.y,(q.z-${DIST})*.5,1.); gl_Position.xyz*=q.z; gl_Position.w=q.z; }`;
 export const FACE_FS = `#version 300 es
-precision highp float; in vec3 vP,vN,vA; in vec4 vW; in vec2 u,uL,uR; out vec4 o; ${LIN} ${LID}
+precision highp float; in vec3 vP,vN,vA; in vec4 vW; in vec2 u,uL,uR,uK,uO; out vec4 o; ${LIN} ${LID}
 float ss(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*(3.-2.*t); }
 vec2 ss(vec2 a,vec2 b,vec2 x){ vec2 t=clamp((x-a)/(b-a),0.,1.); return t*t*(3.-2.*t); }
 uniform sampler2D tL,tR,tZ,tOpen,tShut,tIris,tMask,tZone,tBase,tCheek,tGlow,tEye,tLip,tAux;
-uniform mat4 uM; uniform vec4 uEyeC[2]; uniform vec3 uEyeG[2],uCam,uSclera; uniform vec2 uIris; uniform float uPx,uDbg; uniform vec3 uKey0; uniform vec2 uBlink,uAsp,uRes; uniform vec3 uHairC; uniform float uSpecK,uChinY,uBefore,uZoom,uTime,uMid,uBlinkOnly;
+uniform mat4 uM; uniform vec4 uEyeC[2]; uniform vec3 uEyeG[2],uCam,uSclera; uniform vec2 uIris; uniform float uPx,uDbg,uFace,uHasB; uniform vec3 uPivF,uNeck; uniform vec3 uA,uB; uniform vec2 uC,uCv; uniform vec3 uKey0; uniform vec2 uBlink,uAsp,uRes; uniform vec3 uHairC; uniform float uSpecK,uChinY,uBefore,uZoom,uTime,uMid,uBlinkOnly;
 uniform vec3 uLref;                     // luminance of lit skin, lips, 1/skin
 uniform vec3 uSkin,uLipC,uLashC,uLinerC,uBrowC; uniform vec4 uLiner; uniform vec4 uLipFin; uniform vec4 uEyeFin; uniform vec4 uGlowFin;
 uniform vec3 uKeyD,uKeyC,uAmbC,uRimD,uRimC,uGrade; uniform float uKeyK,uExpo; uniform vec3 uBack; uniform float uBackK;
@@ -38,7 +38,7 @@ void main(){
   int e=uv.x<uMid?0:1; float s=sOf(e,uv.x); vec4 l=lidAt(e,s); float bk=e==0?uBlink.x:uBlink.y;
   float ylid=mix(l.x,l.z,bk),yb=l.w;
   vec2 pu=uv;                             // where the pigment on this bit of skin was painted (eyes-shut space)
-  vec3 c=op(uv); float lash=0.,lineD=9.; vec4 aux; float inEye=ss(-.10,.0,s)*ss(1.12,1.,s); 
+  vec3 c=op(uv+uO); float lash=0.,lineD=9.; vec4 aux; float inEye=ss(-.10,.0,s)*ss(1.12,1.,s); 
   float wall=0.; vec3 eN=vec3(0.,0.,-1.),eC=eN; vec2 bq=(uv-uBand.xy)/uBand.zw;
   if(all(greaterThan(bq,vec2(0.)))&&all(lessThan(bq,vec2(1.)))){
     float w=ss(-.34,.02,s)*ss(1.36,.98,s);                                      // fades out past the corners
@@ -49,8 +49,8 @@ void main(){
     if(wall>0.){ vec3 ec=eyeball(e,vA,s,uv.y-ylid,l.y-uv.y,eN,eC); vec3 ph=op(uv); ec=mix(ph*mix(.5,1.,ss(0.,.006,uv.y-ylid)),ec,ss(.05,.17,s)); c=mix(c,ec,wall); }                       // the pink corner stays the photograph's
     c*=1.-.35*(1.-wall)*exp(-max(ylid-uv.y,0.)/.0011)*step(uv.y,ylid+.001)*inX; }                 // lash roots darken the rim
   // skin the camera at the front never saw comes from the photographs of either side
-  vec3 sl=lin(texture(tL,uL).rgb),sr=lin(texture(tR,uR).rgb); float ws=vW.y+vW.z; float kF=max(ss(.22,.58,wF/(wF+ws+1e-4)),max(wall,seen*ss(-.30,-.05,s)*ss(1.32,1.06,s)*ss(l.w-.035,l.w-.012,uv.y)*ss(l.y+.045,l.y+.018,uv.y))); vec3 cs2=(sl*vW.y+sr*vW.z)/(ws+1e-4); vec3 cf=c; c=mix(cs2,c,kF);
-  c=mix(mix(vA.y>uChinY?uSkin*vec3(.27,.20,.155):uHairC,cf,(1.-ss(.05,.13,vA.z-zf))*(1.-ss(.0,.35,vN.y)*step(uChinY-.02,vA.y))),c,clamp((wF+ws)*1.02,0.,1.)); vec3 raw=c; vec4 mk=textureLod(tMask,uv,0.)*seen,mp=textureLod(tMask,pu,0.)*seen; vec3 g=textureLod(tZ,uv,0.).gba; vec4 zn=textureLod(tZone,uv,0.); vec3 Ng=normalize(vN),Nd=vec3(g.rg*2.-1.,0.); Nd=vec3(Nd.x,-Nd.y,-sqrt(max(.02,1.-dot(Nd.xy,Nd.xy)))); Ng=normalize(mix(Ng,Nd,ss(.3,1.,wF/(wF+ws+1e-4))*seen*.7*ss(.35,.65,-vN.z)));
+  vec3 sl=lin(texture(tL,uL).rgb),sr=lin(texture(tR,uR).rgb); float ws=vW.y+vW.z; float kF=max(ss(.22,.58,wF/(wF+ws+1e-4)),max(wall,seen*ss(-.30,-.05,s)*ss(1.32,1.06,s)*ss(l.w-.035,l.w-.012,uv.y)*ss(l.y+.045,l.y+.018,uv.y))); kF=max(kF,uFace); vec3 cB=lin(texture(tL,uK).rgb); vec3 cs2=(sl*vW.y+sr*vW.z)/(ws+1e-4); vec3 cf=c; c=mix(cs2,c,kF);
+  vec3 dark=mix(vA.y>uChinY?uNeck:uHairC,cB,uHasB*ss(uPivF.z-.12,uPivF.z-.04,vA.z)); c=mix(dark,c,max(uFace,clamp((wF+ws)*1.02,0.,1.))); vec3 raw=c; vec4 mk=textureLod(tMask,uv,0.)*seen,mp=textureLod(tMask,pu,0.)*seen; vec3 g=textureLod(tZ,uv,0.).gba; vec4 zn=textureLod(tZone,uv,0.); vec3 Ng=normalize(vN),Nd=vec3(g.rg*2.-1.,0.); Nd=vec3(Nd.x,-Nd.y,-sqrt(max(.02,1.-dot(Nd.xy,Nd.xy)))); Ng=normalize(mix(Ng,Nd,ss(.3,1.,wF/(wF+ws+1e-4))*seen*.7*ss(.35,.65,-vN.z)));
   // pores and lines tilt the surface: read them from the picture's own fine shading
   vec3 mid0=lin(textureLod(tOpen,uv,max(uLod,1.)+1.6).rgb); vec2 px=vec2(1./uRes.x,1./uRes.y)*1.1; float hx=lum(op(uv+vec2(px.x,0.)))-lum(op(uv-vec2(px.x,0.))),hy=lum(op(uv+vec2(0.,px.y)))-lum(op(uv-vec2(0.,px.y)));
   float fr0=ss(.35,.70,-vN.z); float fine=fr0*kF*seen*(1.-mk.b)*(1.-wall); vec3 Nb=normalize(Ng-vec3(hx,hy,0.)/max(uLref.x,.02)*1.5*fine);
@@ -96,9 +96,16 @@ void main(){
   if(wall>.01){ vec3 q=R3*eC; vec3 nn=normalize(vec3(q.x,-q.y,-q.z)),rf=reflect(-V,nn),kx=normalize(cross(vec3(0.,1.,0.),keyV)),ky=cross(keyV,kx); float z=dot(rf,keyV); vec2 b=vec2(dot(rf,kx),dot(rf,ky))/max(z,.05); vec2 bx=ss(vec2(.30,.38)+.05,vec2(.30,.38)-.05,abs(b)); float box=bx.x*bx.y*step(0.,z)*(1.-.35*ss(.02,.0,abs(b.x))); float fr=.03+.97*pow(1.-max(dot(nn,V),0.),5.);
     float open=ss(.0005,.0040,uv.y-ylid); lit+=wall*open*(box*vec3(.62)*kc+min(fr,.16)*uBack*.16+ss(.93,.99,dot(rf,normalize(vec3(.75,-.10,.65))))*.05); float lw=l.y-uv.y; lit+=wall*exp(-pow((lw-.0011)/.0007,2.))*.13*kc*ss(.1,.3,s)*(.5+.5*noise(vec2(uv.x*900.,1.))); }          // window in the cornea, tear line on the lower lid
   float fz=pow(1.-clamp(dot(N,V),0.,1.),4.); lit+=lum(c)*fz*sk*.10*mix(vec3(1.),uAmbC*2.,uKeyK);                                                  // down on the edge of the cheek
-  float hair=1.-ss(.0,.25,vW.w); float al=mix(1.,ss(.0,.20,dot(normalize(vec3((R3*vN)*vec3(1.,-1.,-1.))),V)),hair);
+  float hair=1.-ss(.0,.25,vW.w); float bgk=textureLod(tZone,uv,0.).g; float al=(1.-uFace*ss(.25,.85,bgk))*mix(1.,ss(.0,.20,dot(normalize(vec3((R3*vN)*vec3(1.,-1.,-1.))),V)),hair);
   lit*=uExpo; vec3 x=lit; x=mix(x,1.-exp(-x*1.35),ss(.55,1.4,lum(x)));                                                                 // shoulder only
-  x*=uGrade; vec2 v=gl_FragCoord.xy/uRes; x=pow(max(x,0.),vec3(1./2.2)); x+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.012; o=vec4(x,al); if(uDbg>0.&&uDbg<1.5) o=vec4(kF*seen,(1.-kF)*vW.y/(ws+1e-4),(1.-kF)*vW.z/(ws+1e-4),1.); }`;
+  x*=uGrade; vec2 v=gl_FragCoord.xy/uRes; x=pow(max(x,0.),vec3(1./2.2)); if(vA.y>.50){ vec2 fu=min(u,1.-u); float far=ss(.0,.13,fu.x)*ss(.0,.09,fu.y); vec2 bu=gl_FragCoord.xy/uCv-uC; vec3 bc=mix(uA,uB,ss(.05,.95,length(bu*vec2(.9,.75))))*uBack*uExpo*uGrade; x=mix(pow(max(bc,0.),vec3(1./2.2)),x,mix(1.,far,ss(.50,.60,vA.y))*(1.-ss(.545,.665,vA.y))); }         // the shoulders melt into the studio where the photograph ends
+  x+=(hash(gl_FragCoord.xy+fract(uTime)*61.)-.5)*.012; o=vec4(x,al); if(uDbg>0.&&uDbg<1.5) o=vec4(kF*seen,(1.-kF)*vW.y/(ws+1e-4),(1.-kF)*vW.z/(ws+1e-4),1.); }`;
+// dark underside of the hair: keeps the backdrop from glinting through the soft outline
+export const SHELL_VS = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aW; uniform mat4 uM; uniform vec4 uView; uniform float uAsp1; out float w;
+void main(){ vec4 q=uM*vec4(aP-normalize(aN)*.010,1.); w=aW.w; vec2 s=vec2(q.x/q.z*${DIST}+.5,q.y/q.z*${DIST}*uAsp1+.5),n=(s-uView.xy)/uView.zw; gl_Position=vec4(n.x*q.z,-n.y*q.z,(q.z-${DIST})*.5*q.z,q.z); }`;
+export const SHELL_FS = `#version 300 es
+precision highp float; in float w; out vec4 o; uniform vec3 uHairC,uGrade; uniform float uExpo; void main(){ if(w>.35) discard; o=vec4(pow(uHairC*.45*uExpo*uGrade,vec3(1./2.2)),1.); }`;
 export const BACK_FS = `#version 300 es
 precision highp float; in vec2 u; out vec4 o; ${LIN} uniform vec3 uA,uB,uBack,uGrade; uniform float uExpo,uTime; uniform vec2 uC;
 float ss(float a,float b,float x){ float t=clamp((x-a)/(b-a),0.,1.); return t*t*(3.-2.*t); }

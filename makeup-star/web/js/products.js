@@ -1,7 +1,7 @@
 // Everything on the counter. kind: 0 skin, 1 cheek, 2 lid gradient, 3 liner, 4 lips, 5 free
 export const WOMEN = {
   defne: { name: 'Defne', base: 1, brow: '#2a1c15' },
-  amara: { name: 'Amara', soon: 1, base: 5, brow: '#120c0a' },
+  amara: { name: 'Amara', hair: 'curly', base: 5, brow: '#120c0a' },
   mina: { name: 'Mina', soon: 1, base: 0, brow: '#1d1614' },
 };
 export const CATS = [
