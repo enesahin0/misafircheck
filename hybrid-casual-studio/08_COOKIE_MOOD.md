@@ -138,3 +138,7 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - **Denge (hesap, gerçek oyuncu verisi değil):** ilk parça ilk bölümden sonra alınır; dikkatli ve normal taklit oyuncu 58 bölüm içinde beş yıldıza ulaşır, yeni parça için en çok 6 bölüm beklenir (`tests/hamur-street.test.ts`).
 - **Kod:** `src/street.ts` kurallar, `src/front.ts` dükkân ekranı, `src/street.json` parçaların yeri (araç yazar). Çizim: `art/street.py`, kesme: `art/street_pack.py`. Sesler: `coin`, `till` (gerçek kayıt, CC0).
 - **Sıradaki:** beş yıldızdan sonra paranın işi yok. Aday: ikinci dükkân ya da sokağın öbür evleri, fırın adını oyuncunun yazması, bilmece sipariş (`13_`).
+
+### Karar: dükkânın dışı değil içi (23 Aralık, kurucu)
+
+Kurucu dış görünüşü beğenmedi: eşyalar üst üste biniyor. Fırının **içi** gelişecek. Üç bakış örneği çizildi (`art/room.py`), seçim bekleniyor; oyunda hâlâ dış görünüş var. Kural, bütün ekranlar için: eşya yere, masaya ya da duvara oturur, başka eşyanın içine girmez, ekranda önemli bir şeyi kapatmaz. Oyunda görülen küçükler: kenarda kesilen "Mükemmel!" yazısı, tepsinin kenarına binen merdane, saatin ayaklarını örten "Bekle" tuşu; oda işiyle birlikte düzelecek.
