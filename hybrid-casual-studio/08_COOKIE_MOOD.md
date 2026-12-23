@@ -116,3 +116,13 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 - **Yerleri:** kakaolu 7, 9, 13, 16, 19, 23, 29, 33, 39, 46; sarı/mavi 26, 27, 31, 36, 42, 49, 53, 57. Hepsinde dikkatli taklit oyuncu kazanıyor, normal olan %33-100.
 - **Araç:** `tools/tune.ts tones`, `weave`, `check`. Testler `tests/hamur-elle.test.ts`.
 - **APK:** `VERSION_CODE=2 VERSION_NAME=1.1.0 npm run hamur:apk` artık **elle oynanan sürümü** paketler (aynı kimlik `com.cookiemood.game`, aynı deneme imzası: eskisinin üstüne kurulur). Paketin içindeki dosyalarla 7, 9 ve 53. bölüm bilgisayarda baştan sona oynandı; gerçek telefonda denenmedi.
+
+### Telefon görüntülerinden çıkan düzeltmeler (23 Aralık, kurucu istedi; yalnız elle oynanan sürüm)
+
+- **Süsleme:** krema torbası ve şeker kutusu artık birer eşya. Üstünden **tutulur** ve parmakla birlikte gider; başka yere dokununca zıplamaz, sallanır ve aşçı "Krema torbasından tut!" der. Altındaki halka nereye düşeceğini gösterir. Krema yalnız noktaların yakınında ve kurabiyenin üstünde akar (`Piping.run`), tabağa taşmaz. Boşa sallamak puan düşürür: karalama "Kötü" çıkar.
+- **Vitrin:** yandan kayma kalktı. Çizgili tente bütün ekranı örter, arkasında sahne değişir, tente yerine toplanır, tabela iner, ekmekler tek tek konar. Çıkış da böyle (`shop`, `unshop`). Tente ve tabelanın inişi korunur, kurucu seviyor.
+- **Vitrin ne işe yarar:** olan ekmeğe dokununca "Günün lezzeti" yapılır; menüde tezgâhta durur, bölüm sonunda müşteriye ikram edilir (yalnız görüntü, oyunu kolaylaştırmaz). Olmayana dokununca kaç mühür eksik ve hangi bölümlerde mühür kaldığı çıkar; dokununca o bölüm açılır. Mühürü dolan ekmek vitrinden de pişirilir ("Hazır!").
+- **Bölüm yazısı** başlangıç kartında bir kez, çerçeveli tabela olarak durur; oyun başlayınca yukarı geçer.
+- **Gölgeler:** çizimlerin gölgesi resmin kenarında kesildiği için köşeli duruyordu. `tools/shadows.py` gölgeyi şeklin kendisinden yeniden yapar. Yeni tuş ya da tabela çizilince bu araç da çalıştırılır.
+- **Devam ve Tekrar dene** birlikte ortalanır.
+- Pizza oyunu araştırması ve sıradaki fikirler: `13_IYI_PIZZA_FIKIRLERI.md` (karar bekliyor).
