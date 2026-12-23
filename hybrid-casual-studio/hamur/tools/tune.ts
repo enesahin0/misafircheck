@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import OUT from '../src/outlines.json' with { type: 'json' };
 import PLAIN from '../src/levels.json' with { type: 'json' };
-import { type Poly, Spread, areaOf, best, cutOut, field, fill, pinFor, polyArea, sample, sheet, wordOf } from '../src/free.ts';
+import { type Poly, type Side, Spread, areaOf, areas, best, blend, cutOut, field, fill, pinFor, polyArea, sample, sheet, splitAt, wordOf } from '../src/free.ts';
 const P = OUT as unknown as Record<string, Poly>, KEEP = 0.85, BIG = 29.5, [part, of, file] = process.argv.slice(2);
 type Src = { order: string[]; first?: number }; const ALL: Src[] = [...(PLAIN as Src[]), /* the order box */ { order: ['heart', 'star', 'moon', 'tree', 'candy', 'crown'], first: 3 }];
 const g = () => (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
@@ -16,6 +16,38 @@ function play(trays: string[][], area: number, tries: number, slip: number) {
 /** how many pulls a careful hand needs with this pin */
 function pulls(area: number, p: number) { const pin = pinFor(p, area), s = new Spread(field(sheet(area, 1)), 0.6), pull = (o: Spread, x: number) => { o.lift(); for (let t = -4; t < 4; t += 0.18) o.roll(x, t, x, t + 0.18, pin.long, pin.heft); }; let n = 0; for (; !s.closing && n < 9; n++) { let b = -1, m = 0; for (let x = -2.6; x <= 2.61; x += 0.2) { const c = Object.assign(Object.create(Object.getPrototypeOf(s)) as Spread, s); c.flat = s.flat.slice(); c.s = s.s.slice(); pull(c, x); if (c.done > b) { b = c.done; m = x; } } pull(s, m); } return n; }
 if (part === 'join') { const a = Array.from({ length: +of! }, (_, i) => JSON.parse(readFileSync(`${file}.${i}`, 'utf8')) as { i: number; a: number; p: number; n: number }[]).flat().sort((x, y) => x.i - y.i); writeFileSync(new URL('../src/hand.json', import.meta.url), '[\n' + a.map((l) => JSON.stringify({ ...l, n: pulls(l.a, l.p), i: undefined })).join(',\n') + '\n]\n'); console.log(a.length, 'levels'); process.exit(); }
+// ---------- two colours: `tones PART OF OUTFILE`, then `weave OF OUTFILE` puts them between the other levels ----------
+/** the place among all levels, the cookies of each tray, their colours, the two halves of the dough, the direction of the line between them, and how often one may knead */
+const TWO: [number, string[][], string[], string, 0 | 1, number][] = [
+  [7, [['heart', 'candy', 'heart', 'candy']], ['wwcc'], 'wc', 0, 0], [9, [['heart', 'moon'], ['heart', 'candy']], ['wc', 'mm'], 'wc', 0, 1], [13, [['tree', 'moon'], ['star', 'candy']], ['wc', 'mm'], 'cw', 0, 1], [16, [['candy', 'candy', 'carrot'], ['heart', 'moon']], ['wwc', 'mm'], 'wc', 1, 1],
+  [19, [['star', 'heart', 'moon'], ['tree', 'candy']], ['wcc', 'mm'], 'wc', 0, 1], [23, [['man', 'crown'], ['heart', 'candy']], ['wc', 'mm'], 'cw', 1, 1], [29, [['star', 'moon', 'tree'], ['heart', 'candy', 'candy']], ['wwc', 'mmm'], 'wc', 0, 1], [33, [['tree', 'candy', 'heart', 'moon'], ['star', 'heart']], ['wwcc', 'mm'], 'cw', 0, 1],
+  [39, [['man', 'candy', 'crown'], ['moon', 'heart']], ['wwc', 'mm'], 'wc', 1, 1], [46, [['star', 'heart', 'carrot', 'candy'], ['man', 'moon']], ['wwcc', 'mm'], 'cw', 0, 1],
+  [26, [['heart', 'heart'], ['heart']], ['yb', 'g'], 'yb', 0, 1], [27, [['star', 'moon'], ['tree', 'candy']], ['yb', 'gg'], 'yb', 0, 1], [31, [['candy', 'moon', 'heart'], ['star', 'heart']], ['yyb', 'gg'], 'by', 0, 1], [36, [['tree', 'heart', 'candy'], ['moon', 'candy']], ['ybb', 'gg'], 'yb', 1, 1],
+  [42, [['star', 'candy', 'moon'], ['tree', 'heart', 'candy']], ['yyb', 'ggg'], 'by', 0, 1], [49, [['heart', 'moon', 'tree'], ['star', 'moon']], ['yyb', 'gg'], 'yb', 1, 1], [53, [['star', 'moon', 'heart', 'candy'], ['tree', 'heart']], ['yybb', 'gg'], 'yb', 0, 1], [57, [['tree', 'heart', 'moon', 'candy'], ['star', 'moon', 'candy']], ['yybb', 'ggg'], 'by', 0, 1],
+]; TWO.sort((a, b) => a[0] - b[0]);
+type Half = { ax: 0 | 1; at: number; a: string; b: string };
+/** the same two players with dough of two halves: a cookie of the wrong colour does not count, kneading blends the colours for good */
+function play2(t: string[][], c: string[], area: number, H: Half, tries: number, slip: number) {
+  let D = field(sheet(area, 1)), two: Half | null = H, tone = '', kneads = 0, fresh = true, bad = 0; const side = (n: string): Side | undefined | null => (two ? (n === two.a ? { ax: two.ax, at: two.at, s: -1 } : n === two.b ? { ax: two.ax, at: two.at, s: 1 } : null) : n === tone ? undefined : null);
+  const look = (k: string, n: string) => { const S = side(n); if (S === null) return { x: 0, y: 0, f: 0 }; if (!tries) return best(D, P[k]!, 0.2, S); let b = { x: 0, y: 0, f: 0 }, m = 0; const R = Math.sqrt(area) * 0.62; for (let z = 0; z < tries * 8 && m < tries; z++) { const x = (Math.random() - 0.5) * 2 * R, y = (Math.random() - 0.5) * 2 * R; if (sample(D, x, y) < 0.15 || (S && ((S.ax ? y : x) - S.at) * S.s < 0)) continue; m++; const f = fill(D, P[k]!, x, y, S); if (f > b.f) b = { x, y, f }; if (f > 0.985) break; } return b; };
+  for (const [ti, tr] of t.entries()) { let left = tr.map((k, i) => ({ k, n: c[ti]![i]! })).sort((a, b) => polyArea(P[b.k]!) - polyArea(P[a.k]!)); while (left.length) {
+    const o = left.map((v) => ({ v, ...look(v.k, v.n) })); let pick = o.find((v) => v.f >= (tries ? 0.93 : 0.975));
+    if (!pick) { const [ra, rb] = two ? areas(D, two.ax, two.at) : [0, 0], nt = two ? (Math.min(ra, rb) > 0.12 ? blend(two.a, two.b) : ra > rb ? two.a : two.b) : tone, rest = areaOf(D) * KEEP, keep = left.filter((v) => v.n === nt), now = o.sort((a, b) => b.f - a.f)[0]!;
+      if (keep.length === left.length && !fresh && rest > polyArea(P[left.at(-1)!.k]!) * 0.75) { kneads++; D = field(sheet(rest, kneads * 5 + 1)); two = null; tone = nt; fresh = true; continue; } if (now.f < 0.22) { bad += left.length; left = []; break; } pick = now; }
+    const x = pick.x + g() * slip, y = pick.y + g() * slip; if (wordOf(fill(D, P[pick.v.k]!, x, y, side(pick.v.n) ?? undefined)) === 'bad') bad++; D = cutOut(D, P[pick.v.k]!, x, y); left.splice(left.indexOf(pick.v), 1); fresh = false; } }
+  return { bad, kneads };
+}
+if (part === 'weave') {
+  const HAND = new URL('../src/hand.json', import.meta.url), a = (JSON.parse(readFileSync(HAND, 'utf8')) as { p: number; c?: string[] }[]).filter((l) => !l.c), box = a.pop()!, b = Array.from({ length: +of! }, (_, i) => JSON.parse(readFileSync(`${file}.${i}`, 'utf8')) as { i: number; a: number; p: number }[]).flat().sort((x, y) => x.i - y.i); for (const l of b) { const p = a[l.i - 2]!.p; a.splice(l.i - 1, 0, { ...l, p, n: pulls(l.a, p), i: undefined } as never); } a.push(box); writeFileSync(HAND, '[\n' + a.map((l) => JSON.stringify(l)).join(',\n') + '\n]\n'); console.log(a.length, 'levels'); process.exit();
+}
+if (part === 'tones') {
+  const [, , , pt_, of_, out] = process.argv, res: object[] = []; TWO.forEach(([i, t, c, ab, ax, k], n) => {
+    if (n % +of_! !== +pt_!) return; const ar = (x: string) => t.flat().reduce((s, q, j) => s + (c.join('')[j] === x ? polyArea(P[q]!) : 0), 0), na = ar(ab[0]!), nb = ar(ab[1]!), nm = t.flat().reduce((s, q) => s + polyArea(P[q]!), 0) - na - nb, need = na + nb + nm / KEEP, goal = Math.max(0.35, 0.92 - i * 0.014), share = Math.max(0.32, Math.min(0.68, na / (na + nb))); let ok = 0, H: Half | null = null, st = 'NONE';
+    for (const m of [3.6, 3.2, 2.9, 2.6, 2.35, 2.15, 1.95, 1.8, 1.65, 1.5, 1.38, 1.28, 1.2]) { const A = Math.min(BIG, need * m); if (need * m > BIG * 1.12) continue; const h: Half = { ax, at: +splitAt(field(sheet(A, 1)), ax, share).toFixed(2), a: ab[0]!, b: ab[1]! }, N_ = Array.from({ length: 24 }, () => play2(t, c, A, h, 70, 0.09)), won = N_.filter((v) => !v.bad && v.kneads <= k).length / 24, care = Array.from({ length: 2 }, () => play2(t, c, A, h, 0, 0.03)).every((v) => !v.bad && v.kneads <= k); if (H && (won < goal || !care)) break; ok = A; H = h; st = `normal ${Math.round(won * 100)}% careful ${care}`; }
+    res.push({ i, t, a: +ok.toFixed(1), k, c, d: H }); console.log(i, t.flat().length, 'need', need.toFixed(1), 'area', ok.toFixed(1), 'at', H?.at, 'goal', goal.toFixed(2), st);
+  }); writeFileSync(`${out}.${pt_}`, JSON.stringify(res)); process.exit();
+}
+if (part === 'check') { /* how the two-colour levels of hand.json play now: `check PART OF` */ const [, , , pt_, of_] = process.argv; (JSON.parse(readFileSync(new URL('../src/hand.json', import.meta.url), 'utf8')) as { t: string[][]; c: string[]; a: number; k: number; d?: Half }[]).map((l, i) => ({ ...l, i: i + 1 })).filter((l) => l.d).forEach((l, n) => { if (n % +of_! !== +pt_!) return; const w = Array.from({ length: 24 }, () => play2(l.t, l.c, l.a, l.d!, 70, 0.09)).filter((v) => !v.bad && v.kneads <= l.k).length, c = Array.from({ length: 2 }, () => play2(l.t, l.c, l.a, l.d!, 0, 0.03)).every((v) => !v.bad && v.kneads <= l.k); console.log(l.i, 'normal', Math.round((w / 24) * 100) + '%', 'careful', c); }); process.exit(); }
 const res: object[] = [];
 ALL.forEach((l, i) => {
   if (i % +of! !== +part!) return; const first = l.first ?? (l.order.length > 4 ? Math.ceil(l.order.length / 2) : l.order.length), t = [l.order.slice(0, first), l.order.slice(first)].filter((v) => v.length), need = l.order.reduce((a, k) => a + polyArea(P[k]!), 0), pin = i === 40 ? 1 : i < 9 ? 0 : i < 21 ? 1 : 2;

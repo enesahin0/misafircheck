@@ -12,8 +12,8 @@ import HL from './hand.json' with { type: 'json' };
 const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => (n === 'bag' ? BAG : ART[`./art/${n}.webp`]) ?? '';
 /** the game with rolling, cutting and icing by hand (npm run hamur:elle); without it the old game on squares is built */
 declare const __HAND__: boolean; const HAND = typeof __HAND__ === 'boolean' && __HAND__;
-const HLV = HL as HandLevel[], asLevel = (l: HandLevel): Level => { const w = Math.round(Math.sqrt(l.a * 1.2)); return { w, h: Math.max(2, Math.round(l.a / w)), order: l.t.flat(), first: l.t[1] ? l.t[0]!.length : undefined, par: l.k, spare: 0 }; };
-const LEVELS = HAND ? HLV.slice(0, 40).map(asLevel) : OLD, BOXES = HAND ? HLV.slice(40).map(asLevel) : OLD_BOXES, NEED = HAND ? [4, 9, 15, 23, 33, 46, 61, 78] : OLD_NEED;
+const CODES: Record<string, number> = { w: 1, c: 3, y: 5, b: 6 }, HLV = HL as unknown as HandLevel[], NH = HLV.length - 1, asLevel = (l: HandLevel): Level => { const w = Math.round(Math.sqrt(l.a * 1.2)), h = Math.max(2, Math.round(l.a / w)), d = l.d; return { w, h, ...(d ? { tone: l.c!.join(''), c: Array.from({ length: w * h }, (_, i) => CODES[(d.ax ? Math.floor(i / w) < h / 2 : i % w < w / 2) ? d.a : d.b]!) } : {}), order: l.t.flat(), first: l.t[1] ? l.t[0]!.length : undefined, par: l.k, spare: 0 }; };
+const LEVELS = HAND ? HLV.slice(0, NH).map(asLevel) : OLD, BOXES = HAND ? HLV.slice(NH).map(asLevel) : OLD_BOXES, NEED = HAND ? [5, 11, 19, 30, 45, 63, 86, 112] : OLD_NEED;
 /** after the last level the later ones come round again */ const nth = (i: number) => (i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))), level = (i: number): Level => LEVELS[nth(i)]!;
 const BREADS = ['pogaca', 'simit', 'baget', 'kruvasan', 'corek', 'pide', 'ekmek', 'ev'], KEY = HAND ? 'cookiemood-elle-v1' : 'sonhamur-v1';
 /** while the game is tried out: holding the level plate in the menu opens a card to jump to any level. Set to false for the shops */
@@ -59,7 +59,7 @@ let slots: Slot[] = [], cur: 0 | 1 = 0; const here = (i: number) => slots[i]?.tr
 const WIDE: Record<Kind, number> = { dot: 0.86, candy: 1.89, moon: 1.83, carrot: 0.9, heart: 1.89, tree: 2.62, star: 2.67, crown: 3, man: 2.9 };
 const box = { tw: 0, th: 0, tx: 0, ty: 0 };
 /** the part of the game that is played by hand; it shares the counter, the dough and the tray with the rest */
-const hg: Hand = HAND ? createHand({ F, dough, canvas: cv, pin, pinPart, tray, slotsEl, info: chipsEl, kbar, main: kneadB, fly, box, el, pic, art, say: (s) => sayIt(s), show: (s) => show(s) }) : (null as unknown as Hand), handLevel = () => HLV[boxN < 0 ? nth(lvN) : 40 + boxN]!;
+const hg: Hand = HAND ? createHand({ F, dough, canvas: cv, pin, pinPart, tray, slotsEl, info: chipsEl, kbar, main: kneadB, fly, box, el, pic, art, say: (s) => sayIt(s), show: (s) => show(s) }) : (null as unknown as Hand), handLevel = () => HLV[boxN < 0 ? nth(lvN) : NH + boxN]!;
 /** a cookie of the tray as it looks now */
 const mk = (i: number, st: 'raw' | 'plain') => { const s = slots[i]!; return HAND ? hg.cookie(i, st) : cookie(s.k, st, s.choc, colour(i), chips[i]); };
 /** a copy of the tray: pictures that were drawn by the game have to be drawn again */
@@ -130,7 +130,7 @@ function brief() {
 /** rolling, cutting and kneading are done in hg.ts; then the tray goes to the oven as always */
 async function byHand(my: number) {
   open = []; hist = []; kneads = 0; redo = false; got = {}; chips = {}; cur = 0; tray.className = 'tray'; tray.querySelector('.next')?.remove(); F.querySelectorAll('.tray.out').forEach((e) => e.remove()); sign.textContent = title(); sign.classList.toggle('gold', save.boxes > 0); slots = hg.build(handLevel()) as unknown as Slot[]; mode = 'hand'; layout(false);
-  await hg.play(boxN < 0 ? lvN : 9); if (my !== run) return; cur = hg.cur; void bake();
+  await hg.play(boxN < 0 ? lvN : 9, boxN < 0 && [HLV.findIndex((l) => l.d && 'wc'.includes(l.d.a)), HLV.findIndex((l) => l.d && 'yb'.includes(l.d.a))].includes(lvN)); if (my !== run) return; cur = hg.cur; void bake();
 }
 async function begin(i = save.lv, b = -1) {
   if (mode !== 'menu' && mode !== 'still' && mode !== 'goals') return; snd.wake(); modal.className = 'modal'; const my = ++run; stopRoll(); load(i, b); if (HAND) { void byHand(my); return; } mode = 'still'; build(); kneadB.innerHTML = `<span>${t.knead}</span>`; kneadB.className = 'big cream'; undoB.setAttribute('disabled', ''); show('play'); S = start(L); const n = left(S); dough.setBall(n, 1, S); layout(false); snd.play('slap', { v: 0.8 }); dough.bump(0, 0, 3, 1.2); dough.poof(W / 2, dough.cy, 26);

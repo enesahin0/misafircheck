@@ -14,7 +14,7 @@
     "hamur:single": "vite build --config hamur/vite.config.ts --mode single",
     "hamur:elle": "vite build --config hamur/vite.elle.ts",
     "hamur:levels": "tsx hamur/tools/levels.ts && tsx hamur/tools/cocoa.ts",
-    "hamur:apk": "npm run hamur:build && cd hamur && cap sync android && cd android && ./gradlew assembleDebug",
+    "hamur:apk": "tsc -p hamur/tsconfig.json && vite build --config hamur/vite.elle.ts --mode apk && cd hamur && cap sync android && cd android && ./gradlew assembleDebug",
     "test": "vitest run",
     "levels": "tsx tools/build-levels.ts",
     "icons": "tsx tools/make-icons.ts",

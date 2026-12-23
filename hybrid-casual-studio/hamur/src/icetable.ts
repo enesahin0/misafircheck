@@ -10,6 +10,8 @@ export const LOOK: Record<string, { ice: string; kind: Kind; cols: string[] }> =
   candy: { ice: '#ff6fa5', kind: 'rod', cols: ['#ffffff', '#fff27a', '#8be0ff'] }, tree: { ice: '#46b86c', kind: 'ball', cols: ['#ff4f5e', '#ffd23f', '#5cc8ff', '#ffffff'] }, carrot: { ice: '#ff9a3c', kind: 'rod', cols: ['#45b862', '#ffffff', '#ffe27a'] },
   crown: { ice: '#b06cf0', kind: 'ball', cols: ['#ffd23f', '#ff5d8f', '#6fdcff'] }, man: { ice: '#fff1dc', kind: 'ball', cols: ['#ee3f5f', '#46b86c', '#3fb4ee'] },
 };
+/** the same icing on dough of the same colour would not be seen */
+const TONED: typeof LOOK = { gtree: { ...LOOK.tree!, ice: '#fffaf0' }, bmoon: { ice: '#ffe27a', kind: 'star', cols: ['#ffffff', '#ee3f5f'] }, ystar: { ...LOOK.star!, ice: '#ff6fa5', cols: ['#ffffff', '#3fb4ee', '#45b862'] } };
 /** the upper side of a cookie lies this much higher in the picture than the table */
 export const TOP = 0.30 * Math.cos((65 * Math.PI) / 180);
 const TOOLS = { bag: { src: BAG, w: 1, tip: [0.0261, 0.9847], ratio: 391 / 307 }, tin: { src: TIN, w: 0.80, tip: [0.1702, 0.9144], ratio: 257 / 235 } } as const;
@@ -31,8 +33,8 @@ export class IceTable {
   private px(x: number, y: number) { return [this.cx + x * this.u, this.cy + (y * TILT - TOP) * this.u] as const; }
   private world(x: number, y: number): [number, number] { return [(x - this.cx) / this.u, ((y - this.cy) / this.u + TOP) / TILT]; }
   /** ices one cookie; null when there is too little of it to ice */
-  ice(k: string, cookie: HTMLElement, d: (x: number, y: number) => number, u: number): Promise<Iced> | null {
-    const w = track(d); if (!w) return null; this.look = LOOK[k]!; this.u = u; this.d = d; this.cookie = cookie; this.way = new Piping(w); const xs = w.map((p) => p[0]!), ys = w.map((p) => p[1]!), a = Math.min(...xs) - 0.5, b = Math.max(...xs) + 0.5, c = Math.min(...ys) - 0.5, e = Math.max(...ys) + 0.5; const res = Math.min(u * this.box.k * 0.85, Math.sqrt(230000 / ((b - a) * (e - c) * TILT))); const g = (this.glaze = new Glaze(a, c, b, e, res, TILT, this.look.ice)); g.c.className = 'glaze'; Object.assign(g.c.style, { left: this.cx + a * u + 'px', top: this.cy + (c * TILT - TOP) * u + 'px', width: g.w / res * u + 'px', height: g.h / res * u + 'px' }); this.el.insertBefore(g.c, this.top); this.el.insertBefore(cookie, g.c);
+  ice(k: string, cookie: HTMLElement, d: (x: number, y: number) => number, u: number, tone = ''): Promise<Iced> | null {
+    const w = track(d); if (!w) return null; this.look = TONED[tone + k] ?? LOOK[k]!; this.u = u; this.d = d; this.cookie = cookie; this.way = new Piping(w); const xs = w.map((p) => p[0]!), ys = w.map((p) => p[1]!), a = Math.min(...xs) - 0.5, b = Math.max(...xs) + 0.5, c = Math.min(...ys) - 0.5, e = Math.max(...ys) + 0.5; const res = Math.min(u * this.box.k * 0.85, Math.sqrt(230000 / ((b - a) * (e - c) * TILT))); const g = (this.glaze = new Glaze(a, c, b, e, res, TILT, this.look.ice)); g.c.className = 'glaze'; Object.assign(g.c.style, { left: this.cx + a * u + 'px', top: this.cy + (c * TILT - TOP) * u + 'px', width: g.w / res * u + 'px', height: g.h / res * u + 'px' }); this.el.insertBefore(g.c, this.top); this.el.insertBefore(cookie, g.c);
     for (const q of [this.low, this.top]) q.getContext('2d')!.clearRect(0, 0, q.width, q.height); this.hits = []; this.falls = []; this.thrown = 0; this.acc = 0; this.n = Math.round(clamp(w.length * 0.27, 10, 24)); this.goal = []; this.aim = null; this.wet = false; this.told = false; this.squirt = 0; this.hold('bag'); const s = this.px(w[0]![0]!, w[0]![1]!); this.pos = { x: s[0] + 14, y: s[1] - 14 }; this.state = 'pipe'; return new Promise((r) => (this.ok = r));
   }
   stop() { this.state = 'off'; this.ok = null; this.way = null; this.aim = null; this.glaze?.c.remove(); this.cookie?.remove(); this.glaze = null; this.cookie = null; for (const q of [this.low, this.top, this.fx]) q.getContext('2d')!.clearRect(0, 0, q.width, q.height); this.tool.style.opacity = '0'; }

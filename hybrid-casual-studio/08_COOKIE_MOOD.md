@@ -103,9 +103,16 @@ Durum: 2, kakaolu hamur, sarı ve mavi hamur, ilk sipariş kutusu ile yeni tabel
 Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, toplama ve süsleme artık bütün oyuna takılı bir sürümde: `npm run hamur:elle` → `hamur/dist-elle/index.html`. **Asıl oyun (kareli kesim) değişmedi**; `__HAND__` yapı ayarı kapalıyken aynen derlenir. Eski tek başına deneme sayfası kalktı.
 
 - **Kod:** `src/hand.ts` elle oynanış (`createHand`: `build, play, decorate, stop, layout, frame`). Menü, fırın, mühür, vitrin ve ayarlar `main.ts` içinde kaldı. Kayıt ayrı: `cookiemood-elle-v1`.
-- **Bölümler:** 40 bölüm + "Çay saati" kutusu, `src/hand.json`. `tools/tune.ts` hesaplar: hata payı olan bir taklit oyuncu her hamur miktarını 24 kez oynar, dikkatli oyuncu hep kazanır. Kesme mührünü alma payı ilk bölümlerde %90-100, sonlarda %50-70; her beşinci bölüm biraz kolay. Bunlar **gerçek oyuncu verisi değil**.
-- **Merdane:** 1-9 küçük (en iyi 5 çekiş), 10-21 orta (2), 22 ve sonrası büyük (1). Boyu hamura göre az değişir (`pinFor`), yoksa az hamur 2 çekişte açılıyordu.
+- **Bölümler:** 58 bölüm (40 sade, 18 iki renkli) + "Çay saati" kutusu, `src/hand.json`. `tools/tune.ts` hesaplar: hata payı olan bir taklit oyuncu her hamur miktarını 24 kez oynar, dikkatli oyuncu hep kazanır. Kesme mührünü alma payı ilk bölümlerde %90-100, sonlarda %50-70; her beşinci bölüm biraz kolay. Bunlar **gerçek oyuncu verisi değil**.
+- **Merdane:** 1-11 küçük (en iyi 5 çekiş), 12-31 orta (2), 32 ve sonrası büyük (1). Boyu hamura göre az değişir (`pinFor`), yoksa az hamur 2 çekişte açılıyordu.
 - **Mühürler:** Kesme (hiç "Kötü" yok ve yoğurma sınırı aşılmadı), Pişirme (istenen renk), Süsleme (hiç "Kötü" yok). Yoğurma sınırı çoğu bölümde 1, bazılarında 0, ikisinde 2.
-- **Vitrin:** ekmek eşikleri 40 bölüme göre 4, 9, 15, 23, 33, 46, 61, 78 mühür.
-- **Bu sürümde yok:** kakaolu ve renkli hamur, damla çikolata, geri alma, aşçıya sorma tuşu.
+- **Vitrin:** ekmek eşikleri 58 bölüme göre 5, 11, 19, 30, 45, 63, 86, 112 mühür.
+- **Bu sürümde yok:** damla çikolata, ikili ve serbest renkli kalıp, geri alma, aşçıya sorma tuşu.
 - **Denendi (bilgisayarda, fare ve dokunma taklidiyle):** 1, 2, 3, 4, 10, 27 ve 40 baştan sona, yanan tepsi, kötü kesim, yarıda menüye dönme, baştan başlama, dil değiştirme, sipariş kutusunun başı. Gerçek telefonda denenmedi.
+
+### Kakaolu ve renkli hamur elle oynanışta (23 Aralık, kurucu istedi) + APK 1.1
+
+- **Kural:** hamur iki yarım açılır (sade + kakaolu ya da sarı + mavi). Her kalıbın içinde kendi rengi görünür, kurabiye o yarıdan kesilir. Çizginin üstünden kesmek serbest: kurabiye iki renkli çıkar, yanlış renk eksik sayılır ("Renk karıştı"). Tamamen yanlış yarıya konan kalıp geri döner. Yoğurunca sade + kakaolu ebruli, sarı + mavi yeşil olur; düz renkler bitmeden yoğurma kapalıdır.
+- **Yerleri:** kakaolu 7, 9, 13, 16, 19, 23, 29, 33, 39, 46; sarı/mavi 26, 27, 31, 36, 42, 49, 53, 57. Hepsinde dikkatli taklit oyuncu kazanıyor, normal olan %33-100.
+- **Araç:** `tools/tune.ts tones`, `weave`, `check`. Testler `tests/hamur-elle.test.ts`.
+- **APK:** `VERSION_CODE=2 VERSION_NAME=1.1.0 npm run hamur:apk` artık **elle oynanan sürümü** paketler (aynı kimlik `com.cookiemood.game`, aynı deneme imzası: eskisinin üstüne kurulur). Paketin içindeki dosyalarla 7, 9 ve 53. bölüm bilgisayarda baştan sona oynandı; gerçek telefonda denenmedi.

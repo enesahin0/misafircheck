@@ -25,10 +25,18 @@ export function cutOut(D: Float32Array, P: Poly, x: number, y: number, wall = 0.
 const DOTS = new WeakMap<Poly, number[][]>();
 /** points spread evenly over a cutter */
 const dots = (P: Poly, s = 0.09) => { let o = DOTS.get(P); if (!o) { o = []; for (let y = -1.7; y <= 1.7; y += s) for (let x = -1.7; x <= 1.7; x += s) if (inside(P, x, y) > 0.015) o.push([x, y]); DOTS.set(P, o); } return o; };
-/** how much of the cutter is over dough, 0 to 1 */
-export function fill(D: Float32Array, P: Poly, x: number, y: number) { const o = dots(P); let n = 0; for (const [a, b] of o) if (sample(D, x + a!, y + b!) > -0.015) n++; return n / o.length; }
+/** dough of two colours: only what lies on one side of the line counts (`ax` 0 = a line from top to bottom, 1 = from left to right; `s` -1 = before it, 1 = behind it) */
+export type Side = { ax: 0 | 1; at: number; s: -1 | 1 };
+/** how much of the cutter is over dough (of the right colour), 0 to 1 */
+export function fill(D: Float32Array, P: Poly, x: number, y: number, S?: Side) { const o = dots(P); let n = 0; for (const [a, b] of o) if (sample(D, x + a!, y + b!) > -0.015 && (!S || ((S.ax ? y + b! : x + a!) - S.at) * S.s > -0.08)) n++; return n / o.length; }
+/** where the line has to be so that `share` of the sheet lies before it */
+export function splitAt(D: Float32Array, ax: 0 | 1, share: number) { const c = new Float32Array(N); let all = 0, n = 0; for (let q = 0; q < N * N; q++) if (D[q]! > 0) { c[ax ? (q / N) | 0 : q % N]!++; all++; } for (let i = 0; i < N; i++) if ((n += c[i]!) >= all * share) return at(i); return 0; }
+/** how much dough of each colour is left */
+export const areas = (D: Float32Array, ax: 0 | 1, line: number) => { const o: [number, number] = [0, 0]; for (let q = 0; q < N * N; q++) if (D[q]! > 0) o[at(ax ? (q / N) | 0 : q % N) < line ? 0 : 1] += STEP * STEP; return o; };
+/** what two colours turn into when they are kneaded together: marble, or green */
+export const blend = (a: string, b: string) => (a === b ? a : 'yb'.includes(a) ? 'g' : 'm');
 /** the best place left for a cutter; of equally full ones the one nearest to an edge, so the rest stays in one piece */
-export function best(D: Float32Array, P: Poly, step = 0.16) { let b = { x: 0, y: 0, f: 0, s: -9 }; const R = SPAN / 2 - 1.2, go = (x: number, y: number) => { const f = fill(D, P, x, y); if (f + 0.02 < b.f) return; const s = f * 10 - Math.max(0, sample(D, x, y)) * 0.25 + Math.hypot(x, y) * 0.02; if (s > b.s) b = { x, y, f, s }; }; for (let y = -R; y <= R; y += step) for (let x = -R; x <= R; x += step) if (sample(D, x, y) > 0.2) go(x, y); const { x, y } = b; for (let v = -0.12; v <= 0.121; v += 0.04) for (let u = -0.12; u <= 0.121; u += 0.04) go(x + u, y + v); return b; }
+export function best(D: Float32Array, P: Poly, step = 0.16, S?: Side) { let b = { x: 0, y: 0, f: 0, s: -9 }; const R = SPAN / 2 - 1.2, go = (x: number, y: number) => { const f = fill(D, P, x, y, S); if (f + 0.02 < b.f) return; const s = f * 10 - Math.max(0, sample(D, x, y)) * 0.25 + Math.hypot(x, y) * 0.02; if (s > b.s) b = { x, y, f, s }; }; for (let y = -R; y <= R; y += step) for (let x = -R; x <= R; x += step) if (sample(D, x, y) > 0.2) go(x, y); const { x, y } = b; for (let v = -0.12; v <= 0.121; v += 0.04) for (let u = -0.12; u <= 0.121; u += 0.04) go(x + u, y + v); return b; }
 
 export type Word = 'perfect' | 'good' | 'bad';
 /** how a cut is called: a full cookie, a small nick, or a real bite missing */
