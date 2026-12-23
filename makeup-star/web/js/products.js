@@ -1,8 +1,8 @@
 // Everything on the counter. kind: 0 skin, 1 cheek, 2 lid gradient, 3 liner, 4 lips, 5 free
 export const WOMEN = {
   defne: { name: 'Defne', base: 1, brow: '#2a1c15' },
-  amara: { name: 'Amara', base: 5, brow: '#120c0a' },
-  mina: { name: 'Mina', base: 0, brow: '#1d1614' },
+  amara: { name: 'Amara', soon: 1, base: 5, brow: '#120c0a' },
+  mina: { name: 'Mina', soon: 1, base: 0, brow: '#1d1614' },
 };
 export const CATS = [
   { id: 'base', name: 'Fondöten', view: 'face', kind: 0, layer: 'base', tex: 'liquid', r: .050, flow: .16, hard: .1, tool: { len: .20, tip: .30, ang: 24 }, off: [0, 0],

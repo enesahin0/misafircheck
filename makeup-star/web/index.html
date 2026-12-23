@@ -42,6 +42,7 @@ button:disabled{opacity:.35;cursor:default}
 #who{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}#who button{flex:1 1 0;position:relative;overflow:hidden;transition:flex-grow .62s cubic-bezier(.6,0,.2,1)}
 #who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
 #who span{position:absolute;left:20px;bottom:12px;color:#fff;font-size:24px;text-shadow:0 1px 16px #000c}
+#who button:disabled{opacity:1}#who span{text-align:left}#who button:disabled img{filter:grayscale(1) brightness(.62)}#who small{display:block;font-size:14px;opacity:.8}
 #who.going .go{flex-grow:14}#who.going span{opacity:0}
 #hello{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}h1{font-weight:400;font-size:clamp(44px,13.2vw,72px);line-height:.95;letter-spacing:-.035em;margin:0 0 10px}#hello p{margin:0;color:var(--soft);font-size:17px}#err{color:#a01020}
 .on #intro{opacity:0;visibility:hidden}.card #tray{transform:translateY(105%)}.card #lights,.card #tip,.card #top button{display:none}.card #card{display:block}

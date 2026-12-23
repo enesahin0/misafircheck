@@ -144,6 +144,11 @@ for k, (M, pc, sc) in enumerate(zip(cams, [im['open'], *pics], (2, 1, 1))):
 chroma = np.hypot(col[:, 1] - 128, col[:, 2] - 128); cs = np.hypot(*(sk_[1:] - 128)); isskin = np.clip((chroma / cs - .52) / .2, 0, 1) * np.clip((col[:, 0] - sk_[0] * .28) / (sk_[0] * .2), 0, 1); yc = A[152][1] / 2 / hw - hh / hw / 2; isskin = np.where(V_[:, 1] > yc + .03, 1, isskin)
 ov_ = cv2.GaussianBlur(cv2.dilate(oval.astype(np.float32), np.ones((25, 25))), (0, 0), 6); _, x0, y0 = look(cams[0]); infront = np.abs(nd.map_coordinates(Zf, [y0 - .5, x0 - .5], order=1, mode='nearest') - V_[:, 2]) < .05; isskin = np.maximum(isskin, (nd.map_coordinates(ov_, [y0 * 2 - .5, x0 * 2 - .5], order=1, mode='nearest') > .4) & infront)
 for _ in range(3): isskin = .5 * isskin + .5 * (Aj @ isskin)
+t_ = (w[0] > .5).astype(np.float32); m_ = t_.copy()                                            # where two views were joined the surface has a faint ridge that raking light would find
+for _ in range(70): m_ = .5 * m_ + .5 * (Aj @ m_)
+m_ = np.clip((1 - np.abs(2 * m_ - 1)) * 4, 0, 1)[:, None]; sm = N_.copy()
+for _ in range(260): sm = .3 * sm + .7 * (Aj @ sm)
+N_ = N_ * (1 - m_) + sm * m_; N_ /= np.linalg.norm(N_, axis=1, keepdims=True).clip(1e-6)
 nv, nt = len(V_), len(F_); vb = np.zeros((nv, 20), np.uint8); vb[:, :12] = V_.astype('<f4').view(np.uint8).reshape(nv, 12); vb[:, 12:15] = np.clip(np.round(N_ * 127), -127, 127).astype(np.int8).view(np.uint8); vb[:, 16:19] = np.round(w.T * known[:, None] * 255).astype(np.uint8); vb[:, 19] = np.round(isskin * 255)
 gw, gh = 416, 624; Zg = cv2.resize(Zf, (gw, gh), interpolation=cv2.INTER_NEAREST) if 0 else cv2.resize(Zf, (gw, gh), interpolation=cv2.INTER_AREA); Ng_ = cv2.resize(Nf.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA)
 open(f'{out}/head.bin', 'wb').write(vb.tobytes() + F_.astype('<u4').tobytes() + np.clip((Zg - DIST) * 20000, -32000, 32000).astype('<i2').tobytes() + np.clip(np.round(np.dstack([Ng_[..., 0], -Ng_[..., 1]]) * 127), -127, 127).astype(np.int8).tobytes())
