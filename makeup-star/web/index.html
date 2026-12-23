@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Make-Up Star</title>
+<meta name="claude:search" content="Make-Up Star is a Turkish-language photo-real makeup game for phone and desktop. The player picks one of three AI-generated portrait models, then applies foundation, brows, eyeshadow, eyeliner, mascara, blush, highlighter and lipstick with a finger or mouse, changes the light and views the finished look with its product credits. White cosmetics-counter interface with photographed products.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17110f;--soft:#6d6461;--line:#e4dfdd}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#fff;color:var(--ink);font:400 16px/1.35 Jost,Futura,"Century Gothic",sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+#stage{position:fixed;inset:0;background:#756d67}
+#gl{width:100%;height:100%;display:block;touch-action:none;cursor:none}
+#top{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:22px;padding:calc(10px + env(safe-area-inset-top)) 20px 26px;color:#fff;background:linear-gradient(#0006,#0000);pointer-events:none}
+#top>*{pointer-events:auto}#top button{height:44px;font-size:16px}
+#top b{font-weight:500;font-size:19px;margin-right:auto;pointer-events:none}
+#lights{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:24px;padding:26px 20px 24px;color:#fff;background:linear-gradient(#0000,#0007);pointer-events:none}
+#lights button{pointer-events:auto;height:36px;font-size:15px;opacity:.72;border-bottom:1.5px solid #0000}#lights [aria-pressed=true]{opacity:1;border-color:#fff}
+#tip{position:absolute;left:0;right:0;top:84px;text-align:center;color:#fff;font-size:17px;text-shadow:0 1px 14px #000a;pointer-events:none}
+#tray{position:absolute;left:0;right:0;bottom:0;background:#fff;padding:14px 0 calc(8px + env(safe-area-inset-bottom));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#name{display:flex;align-items:baseline;gap:10px;padding:0 20px;height:34px}
+#kind{font-weight:500;font-size:22px}#shade{color:var(--soft);font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fins{margin-left:auto;display:flex;gap:14px}#fins button{height:34px;font-size:15px;color:var(--soft);border-bottom:1.5px solid #0000}#fins [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+#shades{display:flex;height:66px;margin:4px 20px 0;padding-top:12px}#shades.none{display:none}
+#shades button{flex:1 1 0;position:relative;height:54px;align-self:flex-end;transition:flex-grow .3s,height .3s}
+#shades i{position:absolute;inset:0;background:var(--t) center/160px;background-color:var(--c);background-blend-mode:multiply}
+#shades.quad i{background:linear-gradient(var(--c3) 0 0) 0 0/100% 25%,linear-gradient(var(--c) 0 0) 0 33.4%/100% 25%,linear-gradient(var(--c1) 0 0) 0 66.7%/100% 25%,linear-gradient(var(--c2) 0 0) 0 100%/100% 25%;background-repeat:no-repeat}
+#shades [aria-pressed=true]{height:66px;flex-grow:1.9}
+#cats{display:flex;overflow-x:auto;scrollbar-width:none;padding:8px 10px 0;position:relative}#cats::-webkit-scrollbar{display:none}
+#cats button{flex:0 0 78px;display:block;text-align:center;padding-bottom:6px}
+#cats .p{display:flex;height:74px;align-items:flex-end;justify-content:center}#cats img{height:64px;max-width:76px;object-fit:contain;object-position:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+#cats .n{display:inline-block;margin-top:5px;font-size:14px;color:var(--soft);line-height:22px;white-space:nowrap}
+#cats [aria-pressed=true] img{transform:scale(1.15)}#cats [aria-pressed=true] .n{color:var(--ink);font-weight:500}#cats .done .n::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-left:5px;vertical-align:middle}
+#card{display:none;position:absolute;left:0;right:0;bottom:0;color:#fff;padding:110px 24px calc(22px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0009 55%,#000c)}
+#cname{font-size:46px;line-height:1;font-weight:400;margin:0 0 14px;letter-spacing:-.02em}
+#credits{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}#credits li{display:grid;grid-template-columns:22px 1fr;column-gap:10px;align-items:center;line-height:1.2}#credits i{width:22px;height:34px;grid-row:1/3}#credits span{opacity:.78;font-size:14px}#credits b{font-weight:500;font-size:16px;grid-column:2;white-space:nowrap}
+#card div{display:flex;gap:26px}#card button{height:44px;border-bottom:1.5px solid #fff}
+#intro{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;transition:opacity .45s,visibility .45s;z-index:5}
+#who{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}#who button{flex:1 1 0;position:relative;overflow:hidden;transition:flex-grow .62s cubic-bezier(.6,0,.2,1)}
+#who img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
+#who span{position:absolute;left:20px;bottom:12px;color:#fff;font-size:24px;text-shadow:0 1px 16px #000c}
+#who.going .go{flex-grow:14}#who.going span{opacity:0}
+#hello{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}h1{font-weight:400;font-size:clamp(44px,13.2vw,72px);line-height:.95;letter-spacing:-.035em;margin:0 0 10px}#hello p{margin:0;color:var(--soft);font-size:17px}#err{color:#a01020}
+.on #intro{opacity:0;visibility:hidden}.card #tray{transform:translateY(105%)}.card #lights,.card #tip,.card #top button{display:none}.card #card{display:block}
+body:not(.on) #tray,body:not(.on) #top,body:not(.on) #lights{visibility:hidden}
+@media(min-width:860px){#stage{right:420px}.card #stage{right:0}#tray{position:fixed;left:auto;right:0;top:0;width:420px;display:flex;flex-direction:column;padding:28px 0}#cats{order:-1;flex-wrap:wrap;overflow:auto;padding:0 22px 26px;flex:1;align-content:center}#cats button{flex:0 0 33.33%;padding:6px 0 14px}#cats .p{height:112px}#cats img{height:98px;max-width:112px}#cats .n{font-size:16px}#name,#shades{margin-left:28px;margin-right:28px}#name{padding:0}#shades{height:104px}#shades button{height:80px}#shades [aria-pressed=true]{height:92px}.card #tray{transform:translateX(105%)}#hello{display:flex;align-items:baseline;gap:36px;padding:26px 40px 34px}#hello h1{margin:0}#who{flex-direction:row}#who span{font-size:28px;left:32px;bottom:24px}#card{padding:160px 48px 40px}#cname{font-size:96px}#credits{max-width:640px}}
+@media(max-height:700px) and (max-width:859px){#cats .p{height:58px}#cats img{height:50px}#shades{height:54px;padding-top:6px}#shades button{height:42px}#shades [aria-pressed=true]{height:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="stage"><canvas id="gl" aria-label="Makyaj yapılan yüz"></canvas><p id="tip" role="status"></p><div id="top"><b>Make-Up Star</b><button id="undo" disabled>Geri al</button><button id="before" aria-pressed="false">Öncesi</button><button id="done">Bitir</button></div><div id="lights" role="group" aria-label="Işık"></div>
+<div id="card"><h2 id="cname"></h2><ul id="credits"></ul><div><button id="back">Makyaja dön</button><button id="other">Başka biri</button></div></div></div>
+<div id="tray"><div id="name"><span id="kind"></span><span id="shade"></span><div id="fins"></div></div><div id="shades"></div><div id="cats"></div></div>
+<div id="intro"><div id="who"></div><div id="hello"><h1>Make-Up Star</h1><p>Bugün kime makyaj yapıyorsun?</p><p id="err" role="alert"></p></div></div>
+<script type="module" src="js/main.js"></script></body></html>
