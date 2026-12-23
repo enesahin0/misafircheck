@@ -8,6 +8,7 @@
 - `kitchen.py`: tezgâh, tepsi, merdane, kap, ekmekler, vitrin ve beyaz gün ışığı (`light`). `Q=.4` küçük ve hızlı deneme çizer.
 - `room.py`: fırının içi, tek gerçek oda. `check` gerçek ölçülere bakar: eşyalar birbirine girerse, havada kalırsa, odadan taşarsa durur. `cards` dükkân kartlarının resimlerini çizer.
 - `room_bake.py <ad> ...`: odadaki eşyaları hafif 3B modele çevirir, ışığı ve gölgeyi üstlerine işler (adlar dosyanın başında; `Q=.5` hızlı taslak).
+- Animasyonlar için oda dışında üç model daha var: `kutu`, `kapak` (hediye kutusu, eşyanın boyuna göre gerilir) ve `rulo` (boya rulosu).
 - `room_pack.py <model klasörü> <kart klasörü> <hamur/src>`: `src/oda.bin`, `src/art/oda_*`, `os_*`, `pi_*` dosyalarını yazar.
 - `pack.py <klasör>`: bulunduğu klasördeki PNG'leri oyunun küçük WebP dosyalarına çevirir.
 

@@ -32,7 +32,7 @@ Pizza oyununu yürüten şey pizza yapmak değil, **pizzayı bir sebep için yap
 - Mühürler kalır ve ekmekleri açar. Para eşya alır. İkisinin işi karışmaz.
 - **Dikkat:** satın alınan alet oyunu fazla kolaylaştırmasın. Merdane büyüyünce bölümün çekiş sınırı da daralır; bugün de öyle.
 
-### 2. Bilmece sipariş
+### 2. Bilmece sipariş (yapıldı, 23 Aralık)
 - Arada bir bölümde kalıplar hazır gelmez, bir fiş gelir: *"Gökte iki şey var, biri gündüz görünmez."* Oyuncu raftan yıldızla ayı kendi seçer.
 - Anlamazsa **"Ne?"** tuşu bir kez açık söyler, bahşiş kaçar.
 - Fiş kısa olur, müşteri kendini anlatmaz. Kuralımız ("öznel yorum yok") bozulmaz.
@@ -57,7 +57,7 @@ Pizza oyununu yürüten şey pizza yapmak değil, **pizzayı bir sebep için yap
 
 ## Almayalım dediklerim
 
-- **Bekleyen müşteri ve süre baskısı.** Bizim oyunun keyfi hamurla oyalanmak. Heyecanı zaten fırın saati veriyor.
+- **Her bölümde süre baskısı.** Bizim oyunun keyfi hamurla oyalanmak. (23 Aralık: kurucu oyunu düz bulunca yalnız bazı bölümlere "acele sipariş" kondu; süre bitince bölüm bitmiyor.)
 - **Her malzemenin masrafı.** Kremayı idareli kullanmaya çalışan oyuncu süslemekten soğur.
 - **Uzun konuşmalar.** Sen de istemedin, telefonda da okunmuyor.
 - **Pahalı eşya için aynı bölümü defalarca oynatmak.** Tekrar hissini büyütür.
@@ -65,7 +65,7 @@ Pizza oyununu yürüten şey pizza yapmak değil, **pizzayı bir sebep için yap
 ## Karar bekleyen iki şey
 
 1. Müşteri bölümün **başında** da görünsün mü? Bugünkü kural "yalnız sonda". Bilmece fişi için başta bir an görünmesi iyi olur; istemezsen yalnız fiş gelir.
-2. Sıradaki hangisi? (1 numara yapıldı.) Önerim bilmece sipariş.
+2. Sıradaki hangisi? (1 numara yapıldı.) 2 numara da yapıldı.
 
 ## Kaynaklar
 

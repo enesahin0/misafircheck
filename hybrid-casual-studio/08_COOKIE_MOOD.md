@@ -143,3 +143,22 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 ### Karar: dükkânın dışı değil içi, düz resim değil 3B (23 Aralık, kurucu)
 
 İlk hâli dükkânın sokaktan görünüşüydü; kurucu beğenmedi, çünkü ayrı çizilen parçalar üst üste biniyordu. Üç bakış örneğinden "karşıdan" seçildi, "2D gibi durmasın, sağ sol yapabilelim" dendi; oda gerçek 3B oldu. **Kural, bütün ekranlar için:** eşya yere, masaya ya da duvara oturur, başka eşyanın içine girmez, ekranda önemli bir şeyi kapatmaz (`room.py check` ve `tests/hamur-street.test.ts` bakar).
+
+### Yenileme animasyonları ve zorluk (23 Aralık, kurucu istedi: "dümdüz oynanıyor"; yalnız elle oynanan sürüm)
+
+**Dükkânda yenileme.** Her eşya türünün kendi geçişi var (`hamur/src/room.ts`, `front.ts`):
+- Zemin: karolar öne yakın köşeden arkaya doğru tek tek takla atar, üstünde duran eşyalar dalga geçerken zıplar. Renk değişince de aynısı olur.
+- Duvar boyası: gerçek bir rulo sol, arka ve sağ duvarı 17 şeritte boyar, oda ruloyla birlikte döner.
+- Eşyalar: eskisi gider, kurdeleli hediye kutusu düşer, iki kez sallanır, kapağı uçar, eşya içinden fırlar. Kamera yaklaşır.
+- Cam ve raf: odanın içinden uçup duvara çarpar. Halı: rulo olarak düşer ve açılır.
+- Yıldız: arka plan kararır, ışınlar döner, yazı kırmızı levhada durur; yıldız yerine uçmadan önce yazı kaybolur.
+- Sayılar: 15 parça, 3'lü 5 takım (5 yıldız), duvar ve zemin 4'er renk, vitrinde 8 ekmek.
+
+**Zorluk** (kurallar `hamur/src/order.ts`, denemeler `tests/hamur-order.test.ts`):
+- 3 can. Şunların her biri bir can götürür: kötü kesik, eksik kurabiye, yanık tepsi, kötü süs, yanlış kalıp, süresi biten acele sipariş, izin verilenden **fazla yoğurma**. Can bitince müşteri vazgeçer, para gelmez, bölüm baştan denenir. Tek hata bölümü bitirmez.
+- Fazla yoğurmanın can götürmesi en önemli kural. Benzetilmiş oyuncuyla ölçüldü (`npx tsx hamur/tools/tune.ts lives 0 4`): yalnız kötü kesik sayılınca neredeyse kimse can kaybetmiyordu, çünkü yeniden yoğurmak bedavaydı. Şimdi ilk 6 bölümde kayıp yok denecek kadar az, 20. bölümden sonra çoğu bölümde normal oyuncuların yaklaşık yarısı en az bir can kaybediyor. Süsleme, pişirme, bilmece ve süre bu ölçüde yok.
+- Bilmeceli sipariş (3. bölümde başlar): istenen şekil bilmeceyle anlatılır, kalıbı oyuncu seçer. Her kalıp için 4 bilmece, Türkçe ve İngilizce. En çok 2 bilmece sorulur.
+- Aklında tut (5. bölümde başlar): sipariş birkaç saniye görünür, sonra kapanır.
+- Acele sipariş (4. bölümde başlar): açma, kesme ve yoğurma sürelidir. Süre biterse bir can ve ekstra bahşiş gider, bölüm sürer.
+- Ekstra bahşiş: acele +%50, ipuçsuz bilmece ya da hafıza +%25. Her 10. bölüm ikisi birden. Yeni hamur ve yeni merdane gelen bölümler sade kalır.
+
