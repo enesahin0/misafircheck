@@ -1,0 +1,2 @@
+/** a file of the game as bytes. In the one-page build it stands inside the page as a data: address, and the page it is shown in forbids fetch() for those, so it is read by hand */
+export async function bytes(u: string): Promise<ArrayBuffer> { if (!u.startsWith('data:')) return (await fetch(u)).arrayBuffer(); const s = atob(u.slice(u.indexOf(',') + 1)), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer; }

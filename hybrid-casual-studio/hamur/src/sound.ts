@@ -1,10 +1,9 @@
 // Plays the kitchen sounds: real recordings (src/snd, cut by art/sounds.py), a few takes of each so nothing repeats exactly, and loops that follow the finger.
+import { bytes } from './bytes';
 const FILES = import.meta.glob<string>('./snd/*.mp3', { eager: true, query: '?url', import: 'default' });
 export type Name = 'squish' | 'peel' | 'slap' | 'stretch' | 'rolling' | 'cutter' | 'pop' | 'tray' | 'slide' | 'no' | 'tick' | 'tock' | 'ring' | 'door' | 'shut' | 'oven' | 'icing' | 'plop' | 'paper' | 'wood' | 'note' | 'coin' | 'till';
 export const LOOPS = ['stretch', 'rolling', 'oven'] as const; type Loop = (typeof LOOPS)[number];
 const isLoop = (k: string): k is Loop => (LOOPS as readonly string[]).includes(k);
-/** in the one-page build the sounds are inside the page, so nothing is fetched */
-async function bytes(u: string) { if (!u.startsWith('data:')) return (await fetch(u)).arrayBuffer(); const s = atob(u.slice(u.indexOf(',') + 1)), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer; }
 /** cuts the silence that mp3 puts before a hit; a loop also gets its end folded over its start, so there is no seam */
 export function tidy(x: Float32Array, sr: number, looped: boolean) {
   let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); let a = 0; while (a < x.length && Math.abs(x[a]!) < m * 0.02) a++;

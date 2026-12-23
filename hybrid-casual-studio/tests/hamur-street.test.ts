@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { FLOORS, PIECES, PRICE, SET, STARS, WALLS, bill, canBuy, known, offer, pay, stars, target, worth } from '../hamur/src/street.ts';
 import HL from '../hamur/src/hand.json' with { type: 'json' };
@@ -17,6 +17,7 @@ describe('money and the bakery', () => {
     expect(Object.values(H).reduce((a, m) => a + m.m.c / 3, 0)).toBeLessThan(140000);
     const solid = [...fixed.filter((p) => p !== 'zemin' && p !== 'hali'), 'levha']; for (const [i, a] of solid.entries()) for (const b of solid.slice(i + 1)) { if (a === 'tezgah' && b === 'mikser') continue; /* it stands on the counter, next to the bowl */ const A = H[a]!.b, B = H[b]!.b, deep = [0, 1, 2].map((k) => Math.min(A[k + 3]!, B[k + 3]!) - Math.max(A[k]!, B[k]!)); expect(Math.min(...deep), `${a} and ${b}`).toBeLessThan(0.06); }
   });
+  it('files are only read through bytes(): the page the game is shown in forbids fetch() of files that stand inside it', () => { for (const f of readdirSync('hamur/src').filter((n) => n.endsWith('.ts') && n !== 'bytes.ts')) expect(readFileSync('hamur/src/' + f, 'utf8'), f).not.toMatch(/\bfetch\(|FileLoader|GLTFLoader|ImageBitmapLoader/); });
   it('a level pays in full once', () => { expect(pay(40, undefined, 4)).toBe(40); expect(pay(50, 40, 4)).toBe(10); expect(pay(30, 40, 4)).toBe(4); });
   it('careful and normal players both finish the bakery within the levels, and never wait more than six levels for something new', () => {
     const good = year(0.97, 0.95, () => true, (i) => i % 4 !== 3), mid = year(0.85, 0.8, (i) => i % 3 !== 0, (i) => i % 3 === 1); console.log('careful', JSON.stringify(good), '\nnormal ', JSON.stringify(mid));

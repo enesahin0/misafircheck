@@ -1,4 +1,5 @@
 // The bakery as a real 3D room. The light and the shadows are painted on the models (art/room_bake.py); here they get their shine, stand, fall, hop and can be looked at from the left and from the right.
+import { bytes } from './bytes';
 import * as THREE from 'three';
 import BIN from './oda.bin?url';
 interface Part { o: number; v: number; i: number; c: number; lo: number[]; ex: number[] } interface Model { b: number[]; m: Part; g?: Part; s?: Record<string, number[]> }
@@ -13,12 +14,14 @@ const SV = `varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*mode
 const PF = `uniform float a; varying vec2 u; void main(){ float d=length(u-.5)*2.; gl_FragColor=vec4(1.,.97,.92,a*smoothstep(1.,.35,d)); }`;
 export const RW = 8, RD = 10, RH = 4.4, TURN = 0.62, REST = 0.22; const LOOK = new THREE.Vector3(0, -0.1, 1.0), CORNERS = [-1, 1].flatMap((x) => [-1, 1].flatMap((y) => [-0.4, RH].filter((z) => y > 0 || z < 1).map((z) => new THREE.Vector3((x * RW) / 2 + x * 0.25, (y * RD) / 2 + y * 0.2, z))));
 let data: Promise<{ H: Record<string, Model>; raw: ArrayBuffer; at: number }> | null = null;
-const read = () => (data ??= fetch(BIN).then((r) => r.arrayBuffer()).then((raw) => { const n = new DataView(raw).getUint32(0, true); return { H: JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n))) as Record<string, Model>, raw, at: 4 + n }; }));
+const read = () => (data ??= bytes(BIN).then((raw) => { const n = new DataView(raw).getUint32(0, true); return { H: JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n))) as Record<string, Model>, raw, at: 4 + n }; }).catch((e: unknown) => { data = null; throw e; }));
 /** one canvas and one set of models for the whole game; they stay when the shop is closed */
 export class Room3 {
   canvas = document.createElement('canvas'); private r: THREE.WebGLRenderer; private scene = new THREE.Scene(); private cam = new THREE.PerspectiveCamera(30, 1, 5, 70); things = new Map<string, Thing>(); private tex = new Map<string, Promise<THREE.Texture>>(); private geo = new Map<string, THREE.BufferGeometry>();
   yaw = REST; pitch = 0.74; private vy = 0; private toYaw: number | null = null; private hold = false; private last = 0; private raf = 0; private W = 1; private H = 1; private top = 0; private bot = 1; private jobs = new Set<(t: number, dt: number) => boolean>(); private dirty = true; /** called after every picture */ onDraw: () => void = () => 0; /** something moves all the time */ alive = false; private art: (n: string) => string;
-  constructor(art: (n: string) => string) { this.art = art; this.canvas.className = 'room3'; this.r = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true }); this.r.setClearColor(0, 0); this.cam.up.set(0, 0, 1); }
+  constructor(art: (n: string) => string) { this.art = art; this.canvas.className = 'room3'; this.r = new THREE.WebGLRenderer({ canvas: this.canvas, alpha: true, antialias: true }); this.r.setClearColor(0, 0); this.cam.up.set(0, 0, 1); this.canvas.addEventListener('webglcontextrestored', () => { this.dirty = true; }); }
+  /** the room could not be made: give the picture card back */
+  end() { this.stop(); this.r.dispose(); this.r.forceContextLoss(); }
   private picture(n: string) { let p = this.tex.get(n); if (!p) this.tex.set(n, (p = new THREE.TextureLoader().loadAsync(this.art(n)).then((t) => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t; }))); return p; }
   private shape(k: string, m: Part, raw: ArrayBuffer, at: number) { let g = this.geo.get(k); if (g) return g; g = new THREE.BufferGeometry(); const S = 20, b16 = new THREE.InterleavedBuffer(new Uint16Array(raw.slice(at + m.o, at + m.o + m.v * S)), S / 2), b8 = new THREE.InterleavedBuffer(new Int8Array(raw.slice(at + m.o, at + m.o + m.v * S)), S), bu = new THREE.InterleavedBuffer(new Uint8Array(raw.slice(at + m.o, at + m.o + m.v * S)), S);
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(b16, 3, 0, true)); g.setAttribute('normal', new THREE.InterleavedBufferAttribute(b8, 3, 8, true)); g.setAttribute('uv', new THREE.InterleavedBufferAttribute(b16, 2, 6, true)); g.setAttribute('mk', new THREE.InterleavedBufferAttribute(bu, 4, 16, true)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(raw.slice(at + m.i, at + m.i + m.c * 2)), 1)); this.geo.set(k, g); return g; }
