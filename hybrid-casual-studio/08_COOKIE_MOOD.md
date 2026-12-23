@@ -164,9 +164,12 @@ Kurucu: "normal menülü halini atsana bi bu şekilde". Elle açma, kesme, topla
 
 ## Krema ve süs yeniden (23 Aralık)
 
-Kurucu: "krema illa çizgileri takip et diyor, hâlâ saçma çizilebiliyor; süsler dokununca başlıyor, çoğu kenara dökülüyor, hemen bitiyor."
+Önce krema ray gibi çizgiye oturtuldu. Kurucu: "yönlendirme var, hata sıfıra iniyor; tuttuktan 1 saniye sonra dökmeye başlasın; çizgiyi takip etmesin, hepsinde belli alanlar olsun, nasıl doldurduğumuzla ilgili olsun." Bugünkü kural:
 
-- **Krema:** torbanın ucu çizgiye oturur ve ray üstünde gibi gider (`ice.ts` `Piping.run`). Parmak ne yaparsa yapsın krema çizginin en çok 0,12 kare yanındadır. Puanı parmak belirler: çizgiden uzak kalan krema hafif dalgalı, acele eden ince olur ("Biraz yavaş, krema inceliyor!"); çizgiden iyice çıkınca krema durur ve kalan yer parlar. Bırakıp devam etmek bedavadır. Hız ekrandaki parmağa göre ölçülür, küçük kurabiye haksızlığa uğramaz.
-- **Süs:** kutu kurabiyenin yanında bekler. Tutunca dökmez; kremanın üstünde gezdirdikçe döker, dururken çok az. Her şeker kremanın üstüne düşer, tabağa hiç düşmez, dolu yere yığılmaz. Açık noktalar boş yerleri gösterir; hepsi şekerlenince biter, sayaç yok.
-- Sahte parmakla ölçülen süre (saat elle çevrildi): krema 1,6-3,6 saniye, süs 2,6-4,9 saniye. Kötü süsü artık yalnız krema belirler.
+- **Yönlendirme yok.** Krema elin olduğu yere akar: tabağa da, kurabiyenin kenarına da (`ice.ts` `Fill`).
+- **1 saniye hazırlık:** alet tutulunca altındaki halka yeşil dolar, dolunca akmaya başlar ve basılı tuttukça akar. Bırakıp yeniden tutunca yarım saniye.
+- **İşaretli alan:** kremada kurabiyenin içindeki kesikli çizgili yer; süste kremanın bir parçası (kalpte iç kalp, yıldızda orta daire, ağaçta iki şerit, ayda alt yarı, şekerde orta, havuçta üst, taçta alt şerit, adamda göbek; `ice.ts` `PART`).
+- **El hissi:** yavaş = kalın, hızlı = ince, durunca büyüyen birikinti. Halka torbada kalanı gösterir, alanın dışında kırmızı olur. Torba boşalırsa olduğu kadarıyla biter.
+- **Puan:** alanın dolan payı eksi taşan. Toplam = krema %60 + süs %40. Kötü olursa bir can gider.
+- Sahte elle ölçüm (24 deneme, 8 şekil): parmak 6 nokta şaşınca neredeyse hep Mükemmel, 15 noktada çoğunlukla İyi, 24 noktada çoğunlukla Kötü (kalp ve yıldız daha affedici). Krema 1,5-8 saniye, süs 1-6 saniye. Gerçek parmakla ölçülmedi.
 - Tabelada "Bölüm" yazısı ve kalpler krem alanın içine alındı.

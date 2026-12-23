@@ -1,31 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import O from '../hamur/src/outlines.json';
 import { inside, type Poly } from '../hamur/src/free';
-import { Piping, drop, iceWord, strewn, track, wants } from '../hamur/src/ice';
+import { Fill, Sow, area, cells, iceWord, outline, part } from '../hamur/src/ice';
 
 const P = O as unknown as Record<string, Poly>, KINDS = ['heart', 'star', 'moon', 'candy', 'tree', 'carrot', 'crown', 'man'], DT = 1 / 60;
-const way = (k: string, d = (x: number, y: number) => inside(P[k]!, x, y)) => track(d)!;
-/** a finger that goes along the line at `v` squares a second, `off(t)` beside it (t = seconds) */
-const lead = (T: Poly, v = 2.5, off: (t: number) => number = () => 0, share = 1.1, p = new Piping(T)) => { const n = T.length, step = (v * DT) / 0.07; for (let s = 0, t = 0; s <= n * share && !p.done; s += step, t += DT) { const i = Math.floor(s) % n, a = T[i]!, b = T[(i + 1) % n]!, l = Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!) || 1, o = off(t); p.run(a[0]! - ((b[1]! - a[1]!) / l) * o, a[1]! + ((b[0]! - a[0]!) / l) * o, DT); } return p; };
-const beside = (p: Piping) => Math.max(...p.bead.map((b) => p.to(b[0], b[1]).d));
+type F = (x: number, y: number) => number;
+const cookie = (k: string): F => (x, y) => inside(P[k]!, x, y), seen: Record<string, F> = {}, zone = (k: string) => (seen[k] ??= area(cookie(k))!);
+/** a hand that goes to the nearest open place, `keep` away from the border, and is `off` beside it */
+function hand(T: Fill | Sow, open: () => number[][], keep: number, off = 0, v = 2) {
+  let p = open()[0]!.slice(), goal: number[] | null = null; for (let t = 0; t < 40 && !T.done; t += DT) {
+    const o = open(); if (!o.length) break; if (!goal || Math.hypot(goal[0]! - p[0]!, goal[1]! - p[1]!) < 0.06) { goal = [...o].sort((a, b) => Math.hypot(a[0]! - p[0]!, a[1]! - p[1]!) - Math.hypot(b[0]! - p[0]!, b[1]! - p[1]!))[0]!.slice(); for (let i = 0; i < 12 && T.zone(goal[0]!, goal[1]!) < keep; i++) { const g = (a: number, b: number) => T.zone(goal![0]! + a, goal![1]! + b), gx = g(0.02, 0) - g(-0.02, 0), gy = g(0, 0.02) - g(0, -0.02), l = Math.hypot(gx, gy) || 1; goal = [goal[0]! + (gx / l) * 0.03, goal[1]! + (gy / l) * 0.03]; } }
+    const d = Math.hypot(goal[0]! - p[0]!, goal[1]! - p[1]!) || 1, s = Math.min(d, v * DT); p = [p[0]! + ((goal[0]! - p[0]!) / d) * s, p[1]! + ((goal[1]! - p[1]!) / d) * s]; T.run(p[0]! + Math.sin(t * 5) * off, p[1]! + Math.cos(t * 6.3) * off, DT);
+  }
+}
+const ice = (k: string, off = 0) => { const f = new Fill(zone(k)); hand(f, () => f.pts.filter((_, i) => !f.got[i]), f.brush * 0.75, off); return f; };
+const sow = (k: string, off = 0) => { const s = new Sow(part(k, zone(k))); hand(s, () => s.want.filter((_, i) => !s.has(i)), 0.05, off); return s; };
 
 describe('icing by hand', () => {
-  it('finds one closed way inside every shape', () => { for (const k of KINDS) { const T = way(k); expect(T.length).toBeGreaterThan(30); T.forEach((p, i) => { expect(inside(P[k]!, p[0]!, p[1]!)).toBeGreaterThan(0.05); const q = T[(i + 1) % T.length]!; expect(Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!)).toBeLessThan(0.16); }); } });
-  it('also finds it on a cookie with a missing side, and none on a crumb', () => { for (const k of KINDS) { const d = (x: number, y: number) => Math.min(inside(P[k]!, x, y), 0.25 - x), T = way(k, d); for (const p of T) expect(d(p[0]!, p[1]!)).toBeGreaterThan(0.04); } expect(track((x, y) => 0.2 - Math.hypot(x, y))).toBeNull(); });
-  it('a careful finger is perfect, one a little beside the line is still good, a wild one is bad', () => { for (const k of KINDS) { const T = way(k), a = lead(T), b = lead(T, 2.5, (t) => 0.12 * Math.sin(t * 5), 2.6), c = lead(T, 2.5, (t) => 0.40 * Math.sin(t * 9), 3); expect(a.done, k).toBe(true); expect(iceWord(a.score()), k).toBe('perfect'); expect(b.done, k).toBe(true); expect(b.score(), k).toBeLessThan(a.score()); expect(b.score(), k).toBeGreaterThan(0.75); expect(iceWord(c.score()), k).toBe('bad'); } });
-  it('whatever the finger does, the icing lies tidily on the line', () => {
-    for (const k of KINDS) { const T = way(k); expect(beside(lead(T, 2.5, (t) => 0.40 * Math.sin(t * 9), 3)), k).toBeLessThan(0.12); const wild = new Piping(T); let x = -1.5, y = -1.5; for (let i = 0; i < 200 && !wild.done; i++) { const u = Math.sin(i * 0.21) * 1.5, v = i % 2 ? 1.5 : -1.5; for (let j = 1; j <= 24; j++) wild.run(x + ((u - x) * j) / 24, y + ((v - y) * j) / 24, DT); x = u; y = v; } if (wild.bead.length) { expect(beside(wild), k).toBeLessThan(0.12); expect(iceWord(wild.score()), k).toBe('bad'); } }
-  });
-  it('the line has no holes: every bit of icing touches the next one', () => { for (const k of KINDS) { const p = lead(way(k), 3); for (let i = 1; i < p.bead.length; i++) expect(Math.hypot(p.bead[i]![0] - p.bead[i - 1]![0], p.bead[i]![1] - p.bead[i - 1]![1]), k).toBeLessThan(0.16); } });
-  it('is only closed when the nozzle has gone all the way round, in either direction', () => { for (const k of KINDS) { const T = way(k), half = lead(T, 2.5, undefined, 0.5); expect(half.done).toBe(false); expect(half.part).toBeLessThan(0.62); expect(lead([...T].reverse()).done).toBe(true); } });
-  it('one stroke through the middle of the moon does not do both sides', () => { const T = way('moon'), n = T.length, p = new Piping(T); for (let i = 0; i < n / 2; i++) { const a = T[i]!, b = T[n - 1 - i]!; for (let z = 0; z < 3; z++) p.run((a[0]! + b[0]!) / 2, (a[1]! + b[1]!) / 2, DT); } expect(p.done).toBe(false); });
-  it('haste makes the line thin and costs points', () => { const T = way('heart'), a = lead(T, 2.5), b = lead(T, 6.5, undefined, 1.6); expect(b.bead.at(-1)![2]).toBeLessThan(a.bead.at(-1)![2] - 0.02); expect(b.score()).toBeLessThan(a.score() - 0.1); });
-  it('letting go and going on costs nothing, leaving the line a little', () => { const T = way('heart'), n = T.length, p = lead(T, 2.5, undefined, 0.5); p.lift(); const e = T[p.next(0, 0)]!; expect(p.to(e[0]!, e[1]!).i).toBe(p.next(0, 0)); for (let i = Math.floor(n * 0.45); i <= n + 3 && !p.done; i++) for (let z = 0; z < 2; z++) p.run(T[i % n]![0]!, T[i % n]![1]!, DT); expect(p.done).toBe(true); expect(p.breaks).toBe(0); expect(iceWord(p.score())).toBe('perfect'); const q = lead(T, 2.5, undefined, 0.4); q.run(4, 4, DT); expect(q.breaks).toBe(1); expect(q.at).toBeNull(); });
-  it('every sprinkle lands on the icing, nothing falls beside the cookie', () => {
-    for (const k of KINDS) { const on = (x: number, y: number) => (inside(P[k]!, x, y) > 0.1 ? 1 : 0), face: number[][] = []; for (let x = -2; x <= 2; x += 0.12) for (let y = -2; y <= 2; y += 0.12) if (on(x, y)) face.push([x, y]); const w = wants(face, on); expect(w.length, k).toBeGreaterThan(4); expect(drop(3, 3, [], on)).toBeNull();
-      const all: number[][] = []; for (let i = 0; i < 900; i++) { const c = w[i % w.length]!, p = drop(c[0]!, c[1]!, all, on); if (p) all.push(p); } for (const h of all) expect(on(h[0]!, h[1]!)).toBe(1); expect(strewn(all, w), k).toBeGreaterThan(0.99); expect(all.length, k).toBeLessThan(115);
-      const led: number[][] = []; for (const c of w) { const p = drop(c[0]!, c[1]!, led, on, Math.random, w); if (p) led.push(p); } for (const h of led) expect(on(h[0]!, h[1]!)).toBe(1); expect(strewn(led, w), k + ': once over every bright dot is enough').toBe(1);
-      const heap: number[][] = []; for (let i = 0; i < 900; i++) { const p = drop(w[0]![0]!, w[0]![1]!, heap, on); if (p) heap.push(p); } expect(heap.length, 'held still, the tin stops when the place is full').toBeLessThan(22); if (w.length > 12) expect(strewn(heap, w), k).toBeLessThan(0.6);
-    }
+  it('marks an area inside every cookie, away from its edge', () => { for (const k of KINDS) { const c = cells(zone(k)); expect(c.p.length, k).toBeGreaterThan(150); for (const p of c.p) expect(cookie(k)(p[0]!, p[1]!), k).toBeGreaterThan(0.03); const o = outline(zone(k)); expect(o.length, k).toBeGreaterThan(0); for (const q of o[0]!) expect(Math.abs(zone(k)(q[0]!, q[1]!))).toBeLessThan(0.03); } });
+  it('also on a cookie with a missing side, and none on a crumb', () => { for (const k of KINDS) { const d: F = (x, y) => Math.min(cookie(k)(x, y), 0.25 - x), z = area(d)!; for (const p of cells(z).p) expect(d(p[0]!, p[1]!), k).toBeGreaterThan(0); expect(cells(part(k, z), 0.1).p.length, k).toBeGreaterThan(5); } expect(area((x, y) => 0.2 - Math.hypot(x, y))).toBeNull(); });
+  it('a careful hand is perfect, an untidy one is bad', () => { for (const k of KINDS) { const a = ice(k), c = ice(k, 0.34); expect(a.part, k).toBeGreaterThan(0.97); expect(iceWord(a.score()), k).toBe('perfect'); expect(a.left, k).toBeGreaterThan(0); expect(c.spill, k).toBeGreaterThan(a.spill); expect(iceWord(c.score()), k).toBe('bad'); } });
+  it('the icing lies where the hand is, nothing leads it', () => { const f = new Fill(zone('heart')), o = f.run(0.9, -0.8, DT); expect(o.at(-1)!.slice(0, 2)).toEqual([0.9, -0.8]); expect(f.part).toBeLessThan(0.05); });
+  it('held still it makes a puddle, fast it gets thin', () => { const a = new Fill(zone('heart')), b = new Fill(zone('heart')); for (let i = 0; i < 90; i++) { a.run(0, 0, DT); b.run((i * 5) / 60, 0, DT); } expect(a.r).toBeGreaterThan(a.brush * 1.5); expect(b.r).toBeLessThan(b.brush); });
+  it('the bag gets empty, and then the icing is as good as the part that is filled', () => { const f = new Fill(zone('star')); for (let i = 0; i < 3000 && !f.done; i++) f.run(0, 0, DT); expect(f.left).toBeLessThanOrEqual(0); expect(f.part).toBeLessThan(0.5); expect(iceWord(f.score())).toBe('bad'); expect(f.run(0, 0, DT)).toEqual([]); });
+  it('letting go costs nothing', () => { const f = new Fill(zone('heart')); f.run(0, 0, DT); const l = f.left; f.lift(); expect(f.left).toBe(l); const o = f.run(0.5, 0, DT); expect(o).toHaveLength(1); });
+  it('the sprinkles belong on a part of the icing', () => { for (const k of KINDS) { const z = zone(k), p = part(k, z), a = cells(z).p.length, b = cells(p).p.length; expect(b, k).toBeLessThan(a * 0.8); expect(b, k).toBeGreaterThan(a * 0.15); for (const q of cells(p).p) expect(z(q[0]!, q[1]!)).toBeGreaterThan(0); } });
+  it('a careful hand strews well, strewing beside the area or in one place is bad', () => {
+    for (const k of KINDS) { let a = 0; for (let i = 0; i < 8; i++) a += sow(k).score() / 8; expect(a, k).toBeGreaterThan(0.92); const s = new Sow(part(k, zone(k))); while (!s.done) s.run(1.7, 1.7, DT); expect(s.score(), k).toBe(0); }
+    const h = new Sow(part('heart', zone('heart'))); while (!h.done) h.run(0.1, 0, DT); expect(iceWord(h.score())).toBe('bad');
   });
 });
