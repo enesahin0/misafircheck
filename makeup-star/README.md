@@ -17,7 +17,7 @@ Telefonda ve masaüstünde tarayıcıda çalışan, fotoğraf gerçekliğinde ma
 - `web/js/products.js`: kadınlar, ürünler, renkler, ışıklar (yeni renk eklemek için burası)
 - `web/data/`: portreler, maskeler, 3D baş (`head.json`), ürün görselleri
 - `tools/prep.py`: portreden maske, derinlik ve göz kapağı verisi çıkarır
-- `tools/head/`: portreden 3D baş. Sıra: `geo.py` (derinlik), `fit.py` (yüz noktaları), `side.py` (±42° görünüm ve boyanacak yerler), yan görünümlerin üretilmesi, tekrar `geo.py`, `fuse.py` (tek yüzey), `skin.py` (cilt yakın çekimleri), en son `tools/prep.py`
+- `tools/head/`: portreden 3D baş. Sıra: `geo.py` (derinlik), `fit.py` (yüz noktaları), `side.py` (±42° görünüm ve boyanacak yerler), yan görünümlerin üretilmesi, tekrar `geo.py`, `fuse.py` (tek kapalı yüzey, dış hattı fotoğrafla aynı), `back.py` (başın arkası, profilden boyanacak yerler), `skin.py` (cilt yakın çekimleri), en son `tools/prep.py`
 - `tools/cut.py`: ürün fotoğraflarını beyaz fondan ayırır
 
 ## Kaynaklar
