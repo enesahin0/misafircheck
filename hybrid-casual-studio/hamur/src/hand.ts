@@ -54,7 +54,7 @@ const pt = (e: PointerEvent) => { const r = F.getBoundingClientRect(); return [e
 /** the pin always lies from left to right, under the finger */
 function putPin(x: number, y: number) {
   const long = PINF().long, s = (0.86 * dough.unit * [0.80, 0.92, 1.05][L.p]!) / 92 * 1.12, b = Math.max(24, long * dough.unit - 20 * s), e = Math.round(230 * s), w = 2 * Math.round((b + 404 * s) / 2), m = w - 2 * e, k = m / 440, put = (i: number, X: number, wd: number, iw: number, ix: number) => { const im = pinPart[i]!, d = im.parentElement!; d.style.left = X + 'px'; d.style.width = wd + 'px'; im.style.width = iw + 'px'; im.style.left = ix + 'px'; };
-  put(0, 0, e, 900 * s, 0); put(1, e, m, 900 * k, -230 * k); put(2, w - e, e, 900 * s, e - 900 * s); const [px, py] = dough.toScreen(x, y, 0.42); pin.style.width = w + 'px'; pin.style.height = 254 * s + 'px'; pin.style.transform = `translate(${px - w / 2}px,${py - 107 * s}px)`;
+  put(0, 0, e, 900 * s, 0); put(1, e, m, 900 * k, -230 * k); put(2, w - e, e, 900 * s, e - 900 * s); const [px, yy] = dough.toScreen(x, y, 0.42), py = Math.min(yy, tray.getBoundingClientRect().top - F.getBoundingClientRect().top - 78 * s); /* it never lies on the tray */ pin.style.width = w + 'px'; pin.style.height = 254 * s + 'px'; pin.style.transform = `translate(${px - w / 2}px,${py - 107 * s}px)`;
 }
 function rollOut(area: number) {
   const O = sheet(area, kneads * 5 + 1); ringP = O; mode = 'roll'; pulls = 1; const my = run; show('roll'); look(unit, cy); lump = new Spread(field(O), Math.min(0.62, dough.R / Math.sqrt(area / Math.PI))); dough.startSpread(lump); signs(); setTimeout(() => { if (my === run) ring(); }, 420); goal.classList.add('on'); putPin(0, lump.size + 0.75); pin.classList.add('on');
