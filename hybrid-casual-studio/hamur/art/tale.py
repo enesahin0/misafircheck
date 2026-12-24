@@ -53,6 +53,12 @@ def _hand(mt):
     for s in (-1,1):
         if s in ARMS: a,b=(np.array(x,float) for x in ARMS[s][-2:]); d=(b-a)/np.linalg.norm(b-a); blob([(tuple(b),(.20,.185,.20)),(tuple(b+d*.14),(.16,.145,.16)),(tuple(b+np.array((-s*.15,-.09,.02))),(.075,.075,.105))],mt,.028,6)
         else: blob([((s*1.10,-.09,-1.93),(.175,.165,.20)),((s*.99,-.20,-1.90),(.075,.075,.115))],mt,.028,6)
+_arm0=crowd.arm
+def _arm(s,n=16):
+    """bare arms and short sleeves follow the pose too"""
+    if s not in ARMS: return _arm0(s,n)
+    w=np.array(walk([(s*.62,.03,-.27)]+ARMS[s])); t=np.linspace(0,len(w)-1,n); return [tuple(np.array([np.interp(q,range(len(w)),w[:,i]) for i in range(3)])) for q in t]
+crowd.arm=_arm
 crowd.hold=_hold; crowd.torso=_torso; crowd.fold=_fold; crowd.hand=_hand; crowd.H_=lambda: empty((0,0,1.33),NOD)
 def tint(ms,c,pat=None):
     C=lin(c)

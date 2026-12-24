@@ -44,7 +44,7 @@ def flat_star(x,z,s): slab(mat('#ffe27a',.5,emit=.4),centre('star',outline('star
 def main(state):
     old=state=='old'; s=reset(int(W_*62*RES),int(H*62*RES),SPP,False); s.view_settings.look='None'; SEEN.clear()
     world('#ffffff','#efcfb2',.55); [area((x-9,-16,15),(x,-2,-1),4200,3.2,'#ffe6bd') for x in (-20,0,20)]; [area((x+9,-14,6),(x,0,0),500,7,'#ffe9dc') for x in (-14,14)]
-    box(mat('#bfd9e6' if old else '#a9e0f7',1,emit=.55),(0,24,8),(120,.2,60),0); box(mat('#c9a88d',.9),(0,-14,-4.06),(90,34,.3),0); q=np.random.default_rng(5); [box(mat(('#f3dfca','#ecd3ba','#f7e6d3')[q.integers(3)],.8),(x+(j%2)*.9,-4.5-j*1.5 if -33.7<x<-17 else -.95-j*1.5,-3.96),(1.76,1.46,.12),.05) for j in range(5) for x in np.arange(-30.6,30.7,1.8)]
+    box(mat('#bfd9e6' if old else '#a9e0f7',1,emit=.55),(0,24,8),(120,.2,60),0); box(mat('#c9a88d',.9),(0,-9,-4.06),(90,46,.3),0); q=np.random.default_rng(5); [box(mat(('#f3dfca','#ecd3ba','#f7e6d3')[q.integers(3)],.8),(x+(j%2)*.9,-4.5-j*1.5 if -33.7<x<-17 else -.95-j*1.5,-3.96),(1.76,1.46,.12),.05) for j in range(5) for x in np.arange(-30.6,30.7,1.8)]
     at(-2*STEP,lambda:parkland(old)); at(-STEP,(lambda:shut('flowers')) if old else (lambda:neighbour(0,'#d8efd0','#58b368','#3f8f5a','flowers'))); at(0,shop(state)); at(STEP,(lambda:shut('books')) if old else (lambda:neighbour(0,'#cfc4f2','#4a90d9','#3b5b85','books'))); at(2*STEP,lambda:square(old))
     if not old:
         [lamp(x,-3.6,.4) for x in (-5.6,5.6)]
@@ -52,6 +52,6 @@ def main(state):
         folk('ruby',(21.2,-1.8),4,UP,ground=-2.99); folk('miles',(24.0,-1.8),-6,CLAP,ground=-2.99)
     if state=='feast':
         for i in range(5): x=(i-2)*STEP; flags((x-STEP/2,-3.4,4.9),(x+STEP/2,-3.4,4.9),.7,13); bulbs((x-STEP/2,-3.8,6.9),(x+STEP/2,-3.8,6.9),.8,12)
-        folk('anna',(-17.6,-5.0),6,CLAP); folk('lin',(-4.0,-4.8),8,CLAP); folk('walter',(4.0,-4.8),-8,CLAP); folk('amara',(14.6,-4.8),-8,WAVE); folk('henry',(17.8,-4.6),6,WAVEL); folk('sky',(26.6,-4.6),-10,WAVEL)
+        folk('anna',(-17.6,-5.0),6,CLAP); folk('lin',(-4.0,-4.8),8,CLAP); folk('walter',(4.0,-4.8),-8,CLAP); folk('amara',(14.5,-4.8),-8,CLAP); folk('henry',(17.3,-4.6),6,CLAP); folk('sky',(26.6,-4.6),-10,WAVEL)
     c=camera((0,-60,9.0),(0,0,1.65),ortho=W_); c.data.clip_end=200; render(f'st_street_{state}.png')
 if __name__=='__main__': [main(a) for a in sys.argv[1:]]

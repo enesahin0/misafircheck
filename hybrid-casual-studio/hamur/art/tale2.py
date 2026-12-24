@@ -111,7 +111,8 @@ def post():
         for x in (-.4,3.0): torus(k_,(x,y,Z+.93),.84,.09,(math.pi/2,0,0)); [tube(mat('#cfd6dd',.4,.4),[(x-.8*math.cos(a),y,Z+.93-.8*math.sin(a)),(x+.8*math.cos(a),y,Z+.93+.8*math.sin(a))],.015) for a in np.arange(5)*.628]
         for p in ([(-.4,y,Z+.93),(1.1,y,Z+.95),(2.4,y,Z+2.1),(.55,y,Z+2.15),(1.1,y,Z+.95)],[(-.4,y,Z+.93),(.55,y,Z+2.15),(.45,y,Z+2.5)],[(3.0,y,Z+.93),(2.35,y,Z+2.45)]): tube(r,p,.085)
         tube(k_,[(2.35,y-.55,Z+2.55),(2.35,y,Z+2.5),(2.35,y+.55,Z+2.55)],.07); blob([((.45,y,Z+2.6),(.42,.24,.13)),((.75,y,Z+2.6),(.24,.13,.10))],k_,.03,4)
-        box(mat('#d9a066',.8),(3.15,y,Z+2.55),(.95,.95,.65),.08); [box(mat(c,.7),(2.95+i*.2,y-.05*i,Z+2.98),(.10,.62,.42),.02,(0,.12*i-.1,0)) for i,c in enumerate(('#fffaf0','#ffd9e4','#d9efff'))]
+        for q in (-.3,.3): tube(k_,[(2.46,y+q*.3,Z+2.18),(2.6,y+q,Z+2.18),(3.45,y+q,Z+2.18)],.05); tube(k_,[(3.0,y+q*.6,Z+.93),(3.36,y+q,Z+2.18)],.04) # the rack that carries the box
+        box(mat('#d9a066',.8),(2.99,y,Z+2.55),(.95,.95,.65),.08); [box(mat(c,.7),(2.79+i*.2,y-.05*i,Z+2.98),(.10,.62,.42),.02,(0,.12*i-.1,0)) for i,c in enumerate(('#fffaf0','#ffd9e4','#d9efff'))]
     note('things',new(bike)); a=folk('henry',(.6,-4.6),-6,HOLD); h=spot(a,(.72,-1.15,-.66)); note('letter',new(lambda:(box(mat('#fffaf0',.7),(h.x+.02,h.y-.12,h.z+.38),(.95,.05,.62),.02,(math.radians(-10),0,.05)),box(mat('#e8505b',.5),(h.x+.02,h.y-.16,h.z+.38),(.2,.03,.2),.05,(math.radians(-10),0,.05)))))
     chef((-2.5,-4.7),12,CLAP); cam(); check('letter'); render('s_06.png')
 def kitchen(old=0,table_=1):
