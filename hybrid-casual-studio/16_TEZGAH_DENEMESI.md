@@ -51,7 +51,7 @@ Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini 
 - **"Her şeyi aç (deneme)"** ayarlarda; yalnız denemek için, kaydı bozmaz. **Yayından önce kaldırılacak.**
 
 ## Müşteriler
-Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen, takı ve isim rastgele birleşir. Mevsim beş günde bir değişir: kışın mont, atkı, bere; yazın tişört ve hasır şapka. Yaşlıların saçı ağarır.
+Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen, takı ve isim rastgele birleşir. Kıyafet gerçek takvimdeki mevsime göredir: kışın mont, atkı, bere; yazın tişört ve hasır şapka. Yaşlıların saçı ağarır.
 
 ## Dosyalar
 `hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `tale.ts` (hikâye), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `bake.py` + `more_pack.py` (yeni kalıp ve hamurlar, `hamur/src/more/`), `tests/hamur-stall.test.ts`.
@@ -60,7 +60,7 @@ Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen,
 Kuşlara verme, indirim sepeti, poğaça, simit, pizza, baklava.
 
 ## Beğenilirse sıradakiler
-Süs seçimi, sandviç ve dolgulu kurabiye, özel siparişler, kurabiye albümü, geri gelen müşteriler, yeni fırın ve makineler. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
+Süs seçimi, sandviç, siparişler, albüm ve geri gelen komşular eklendi: `17_MAHALLE_MOTORU.md`. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
 
 APK: 24 Aralık 2026, sürüm 1.2 (`VERSION_CODE=3 VERSION_NAME=1.2.0 npm run hamur:apk`; eski 58 bölümlü sürüm için `hamur:apk-elle`). Sonraki derlemede VERSION_CODE en az 4 olmalı.
 

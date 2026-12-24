@@ -10,7 +10,7 @@ import { type Hand, type HandLevel, createHand } from './hand.ts';
 import { createFront } from './front.ts';
 import { type Floor, type Wall, PRICE, back_, bill, canBuy, known, pay, target } from './street.ts';
 import { RIDDLES, bakeScore, extra as bonus, order as orderOf, slip as slipOf } from './order.ts';
-import { guest as someone } from './crowd.ts'; import { MOREART, type Made, type StallSave, createStall, portrait } from './stall.ts';
+import { guest as someone, wear } from './crowd.ts'; import { MOREART, type Made, type StallSave, createStall, portrait } from './stall.ts';
 import BAG from './deco/bag.webp?url';
 import HL from './hand.json' with { type: 'json' };
 const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => (n === 'bag' ? BAG : ART[`./art/${n}.webp`] ?? (STALL ? MOREART[`./more/${n}.webp`] : '')) ?? '';
@@ -42,18 +42,18 @@ const pin = el('div', 'pin', F), pinPart = ['l', 'm', 'r'].map((c) => pic('pin',
 el('div', 'cab', F); el('div', 'awn', F); const tray = el('div', 'tray', F), pal = el('div', 'pal', tray); pic('tray', 'pan', tray); const slotsEl = el('div', 'slots', tray);
 const hud = el('div', 'hud', F), homeB = disc('home', 'c', '', () => { if (STALL && mode !== 'menu') stall.leave(home); else home(); }, hud), sign = el('div', 'sign', hud); const gearB = disc('gear', 'c', '', () => settings(), hud), chipsEl = el('div', 'todo', F), kbar = el('div', 'kbar', F, '<i></i>');
 const foot = el('div', 'foot', F), undoB = disc('undo', 'c', '', () => undo(), foot), kneadB = btn('big red', '', () => tryKnead(), foot), askB = disc('', 'c', '', () => void ask(), foot); const face = el('span', 'face', askB); pic('face_chef', '', face);
-const menu = el('div', 'menu', F), lvE = el('div', 'lvl', menu), playB = btn('play', '', () => void start_(), menu), mrow = el('div', 'mrow', menu), setB = btn('rnd', '', () => settings(), mrow), shopB = btn('rnd', '', () => void (HAND ? street() : shop()), mrow);
+const menu = el('div', 'menu', F), lvE = el('div', 'lvl', menu), playB = btn('play', '', () => void start_(), menu), mrow = el('div', 'mrow', menu), setB = btn('rnd', '', () => settings(), mrow), shopB = btn('rnd', '', () => { if (STALL) stall.book.open(); else void (HAND ? street() : shop()); }, mrow);
 const treatE = pic('br_pogaca', 'treat', F); const ends = el('div', 'ends', F), againB = btn('retry', '', () => { nextB.classList.remove('in'); void onward(-1, lvN); }, ends), nextB = btn('big red nextb', '', () => onNext(), ends); let onNext = () => {};
 const tip = el('div', 'tip', F), oven = el('div', 'oven', F), modal = el('div', 'modal', F), shopEl = el('div', 'shop', F), fly = el('div', 'fly', F);
 /** every word that stays on screen; called again when the language changes */
 function words() {
   document.documentElement.lang = lang; document.title = NAME;
-  for (const [b, w] of [[homeB, t.toMenu], [gearB, t.settings], [undoB, t.undo], [askB, t.hint]] as const) b.setAttribute('aria-label', w); setB.innerHTML = ''; pic('rnd_gear', '', setB); el('span', '', setB, t.settings); shopB.innerHTML = ''; pic('rnd_shop', '', shopB); el('span', '', shopB, HAND ? t.street : t.shop); againB.innerHTML = ''; const d = el('i', '', againB); pic('disc_c', '', d); pic('ic_undo', '', d); el('span', '', againB, t.retry);
+  for (const [b, w] of [[homeB, t.toMenu], [gearB, t.settings], [undoB, t.undo], [askB, t.hint]] as const) b.setAttribute('aria-label', w); setB.innerHTML = ''; pic('rnd_gear', '', setB); el('span', '', setB, t.settings); shopB.innerHTML = ''; pic('rnd_shop', '', shopB); el('span', '', shopB, STALL ? (lang === 'tr' ? 'Sokağım' : 'My Street') : HAND ? t.street : t.shop); againB.innerHTML = ''; const d = el('i', '', againB); pic('disc_c', '', d); pic('ic_undo', '', d); el('span', '', againB, t.retry);
 }
 snd.on = !save.mute;
 /** the planned tray: the awning comes down, then the dough is rolled out */
 async function tray_() { modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; mode = 'goals'; const my = ++run; hg.stop(); stopRoll(); load(save.lv); tray.className = 'tray'; sayIt(''); fly.innerHTML = ''; show('goals'); dough.setBall(left(start(L)), 1, start(L)); layout(); dough.bump(0, 0, 4.2, 1.4); snd.play('slap'); await wait(calm ? 60 : 420); if (my === run) void begin(save.lv); }
-const stall = createStall({ F, save, keep, calm, el, pic, btn, disc, art, sheet: (h) => sheet(h), shut: () => { modal.className = 'modal'; }, home: () => home(), bake: () => void tray_() });
+const stall = createStall({ F, save, keep, calm, el, pic, btn, disc, art, sheet: (h) => { const m = sheet(h), fit = new ResizeObserver(() => { if (!m.isConnected) { fit.disconnect(); return; } const z = Number(m.style.zoom || 1), k = Math.min(1, (F.clientHeight - 16) / (m.offsetHeight || 1)); /* a long sheet shrinks a little on a short phone, so that its button is always there */ if (z === 1 && k < 0.999) m.style.zoom = String(k); }); fit.observe(m); return m; }, shut: () => { modal.className = 'modal'; }, home: () => home(), bake: () => void tray_() });
 
 // ---------- state ----------
 let mode: 'menu' | 'goals' | 'play' | 'knead' | 'roll' | 'bake' | 'ice' | 'hand' | 'still' = 'still', lvN = 0, L = level(0), G = goals(0), S: Sheet = start(L), open: number[] = [], kneads = 0, extra = false, redo = false, hist: { S: Sheet; open: number[]; chips: Record<number, number[][]>; got: Record<number, Tone>; kneads: number }[] = [], got: Record<number, Tone> = {}, chips: Record<number, number[][]> = {}, W = 390, H = 844, unit = 60, q = 26, cy = 300, run = 0;
@@ -120,7 +120,7 @@ const landing = (cloth: number, sign: number) => { if (calm) return; const my = 
 function stopRoll() { rolls = false; rolledOut = null; iced = null; if (touch !== null) dough.up(); touch = null; snd.hush(); F.classList.remove('rolling'); }
 function home() {
   run++; if (HAND) hg.stop(); stopRoll(); if (STALL) stall.iced(); mode = 'menu'; show('menu'); modal.className = 'modal'; shopEl.className = 'shop'; oven.className = 'oven'; fly.innerHTML = ''; tray.className = 'tray'; nextB.classList.remove('in'); againB.classList.remove('in'); sayIt(''); load(save.lv); slots = []; dough.setBall(Math.max(12, left(start(L))), 1, start(L)); dough.mark([]);
-  treatE.classList.toggle('no', !treat()); if (treat()) treatE.src = art(treat()); lvE.textContent = title(); shopB.classList.toggle('new', waiting() >= 0 || ready() || (HAND && canBuy(save.own, save.coins))); playB.innerHTML = ''; pic('play_' + lang, '', playB); playB.setAttribute('aria-label', t.play); layout();
+  treatE.classList.toggle('no', !treat()); if (treat()) treatE.src = art(treat()); lvE.textContent = title(); if (STALL) stall.menu(); shopB.classList.toggle('new', !STALL && (waiting() >= 0 || ready() || (HAND && canBuy(save.own, save.coins)))); playB.innerHTML = ''; pic('play_' + lang, '', playB); playB.setAttribute('aria-label', t.play); layout();
 }
 /** Play: the buttons go, the name flies up, the dough stays; then the goals of the level come */
 async function start_() { if (mode !== 'menu') return; if (STALL) { stall.start(); return; } newOrder(); mode = 'goals'; const my = ++run; show('goals'); snd.play('slap', { v: 0.6 }); dough.bump(0, 0, 2.4, 1.3); layout(false); await wait(calm ? 60 : 420); if (my === run) brief(); }
@@ -270,7 +270,7 @@ let takeOut: (() => void) | null = null; const GOLD = [3.1, 4.5] as const, BURN 
 /** when to take them out for each colour */
 const OUT: Record<Bake, number> = { golden: 3.8, light: 2.4, dark: 4.6 };
 /** how wide the green is on the dial, and how fast the hand goes: slow the first times, later quick enough to have to look. Beside the green the tray is not lost, only worth less */
-const green = () => (save.oven < 2 ? 1.35 : boxN >= 0 ? 1 : lvN < 8 ? 1.15 : lvN < 21 ? 1.05 : 0.95), pace = () => (save.oven < 2 ? 1.3 : boxN >= 0 || lvN < 8 ? 1.7 : lvN < 21 ? 2 : 2.25), NEAR = 0.85;
+const green = () => (save.oven < 2 ? 1.35 : STALL && stall.owns('bell') ? 1.6 : boxN >= 0 ? 1 : lvN < 8 ? 1.15 : lvN < 21 ? 1.05 : 0.95), pace = () => (save.oven < 2 ? 1.3 : boxN >= 0 || lvN < 8 ? 1.7 : lvN < 21 ? 2 : 2.25), NEAR = 0.85;
 /** the oven on its worktop: seen only from outside, with a face, a door that folds down and a chimney */
 function stove() {
   oven.innerHTML = ''; pic('ov_wall', 'wall', oven); const o = el('div', 'ov', oven); pic('ov_body', '', o); const op = pic('ov_open', 'open', o), hole = el('div', 'hole', o), dr = el('div', 'dr', o); pic('ov_door', '', dr); el('i', 'glow', dr); for (const x of ['l', 'r']) pic('ov_eye', 'eye ' + x, o); const puffs = el('div', 'puffs', o);
@@ -341,7 +341,7 @@ async function serve(gold: boolean, my: number, again = false, shade = 1) {
   todo = slots.flatMap((s, i) => (s.gone ? [] : [i])); mode = 'ice'; sayIt(fresh(6) ? t.ice : ''); await new Promise<void>((r) => (iced = r)); if (my !== run) return; mode = 'still'; touch = null; sayIt('');
   }
   await wait(420); if (my !== run) return; snd.tune([0, 4, 7, 12, 16], 0.085, 0.55); dough.hide();
-  if (STALL) { save.lv++; keep(); stall.made((hg.slots as unknown as (Slot & { ice: number; f: number; icing: string; pic: HTMLCanvasElement | null })[]).filter((s) => !s.gone).map((s) => ({ k: s.k, cut: s.f, ice: s.ice, icing: s.icing as Made['icing'], pic: s.ice >= 0 ? s.pic : null })), baked); return; }
+  if (STALL) { save.lv++; keep(); stall.made((hg.slots as unknown as (Slot & { ice: number; f: number; icing: string; top?: string; two?: boolean; pic: HTMLCanvasElement | null })[]).filter((s) => !s.gone).map((s) => ({ k: s.k, top: s.top as Made['top'], two: s.two, cut: s.f, ice: s.ice, icing: s.icing as Made['icing'], pic: s.ice >= 0 ? s.pic : null })), baked); return; }
   const old = won(), now = (HAND ? (!hg.cut().bad && hg.cut().kneads <= L.par ? ORDER : 0) | (!hg.iced().bad && slots.some((s) => !s.gone) ? FEW : 0) : ORDER | (kneads <= L.par && !extra ? FEW : 0)) | (gold && !again ? COLOUR_OK : 0), list = boxN < 0 ? save.seals : save.boxSeals, k = boxN < 0 ? lvN : boxN; while (list.length < k) list.push(0); list[k] = old | now;
   if (boxN < 0) save.lv = Math.max(save.lv, lvN + 1); else save.boxes = Math.max(save.boxes, boxN + 1); let got_: Paid | null = null; if (HAND) { const sold = hg.slots.filter((s) => !s.gone).map((s) => ({ cut: s.f, ice: Math.max(0, s.ice) })), b = bill(sold, baked, now === (ORDER | FEW | COLOUR_OK), save.own.length, boxN >= 0, bonus(ord, helped), Math.max(0, hg.cut().kneads - handLevel().k)), best = boxN < 0 ? save.best[lvN] : undefined, sum = pay(b.sum, best, sold.length); if (boxN < 0) { while (save.best.length < lvN) save.best.push(0); save.best[lvN] = Math.max(best ?? 0, b.sum); } got_ = { ...b, sum, again: best !== undefined, before: save.coins }; save.coins += sum; } keep(); await wait(420); if (my !== run) return; result(old, got_);
 }
@@ -368,6 +368,7 @@ function settings() {
   row(t.soundL, () => (save.mute ? t.off : t.on), () => { save.mute = !save.mute; snd.mute(save.mute); keep(); }); row(t.buzzL, () => (save.still ? t.off : t.on), () => { save.still = !save.still; feel.on = !save.still; keep(); buzz(30); });
   row(t.langL, () => (lang === 'tr' ? 'Türkçe' : 'English'), () => { save.lang = lang === 'tr' ? 'en' : 'tr'; speak(save.lang); keep(); words(); if (mode === 'menu') home(); else if (mode === 'goals') { if (!HAND) signUI(); } else if (HAND && hg.on) { plate(); hg.words(); } else status(); settings(); });
   /* only while the stall is tried out: everything open at once */ if (STALL) btn('big cream', stall.all ? (lang === 'tr' ? 'Her şey açık ✓' : 'Everything open ✓') : lang === 'tr' ? 'Her şeyi aç (deneme)' : 'Open everything (test)', () => { stall.all = !stall.all; modal.className = 'modal'; if (F.dataset.on !== 'menu' && stall.on) void stall.start(); }, m);
+  /* only while the stall is tried out: look at another season */ if (STALL && mode === 'menu') { const Z = ['', 'xmas', 'year', 'love', 'lunar', 'egg', 'blossom', 'mum', 'sum', 'world', 'hall', 'thanks'], N: Record<string, [string, string]> = { '': ['Takvime göre', 'By date'], xmas: ['Noel', 'Christmas'], year: ['Yılbaşı', 'New Year'], love: ['Sevgililer Günü', 'Valentine’s'], lunar: ['Ay Yeni Yılı', 'Lunar New Year'], egg: ['Paskalya', 'Easter'], blossom: ['Kiraz çiçeği', 'Cherry blossom'], mum: ['Anneler Günü', 'Mother’s Day'], sum: ['Yaz partisi', 'Summer party'], world: ['Kurabiye partisi', 'Cookie party'], hall: ['Cadılar Bayramı', 'Halloween'], thanks: ['Şükran Günü', 'Thanksgiving'] }; row(lang === 'tr' ? 'Mevsim (deneme)' : 'Season (test)', () => N[stall.season]![lang === 'tr' ? 0 : 1], () => { stall.season = Z[(Z.indexOf(stall.season) + 1) % Z.length]!; }); }
   if (STALL && mode === 'menu') btn('big cream', lang === 'tr' ? 'Hikâyeyi izle' : 'Watch the story', () => { modal.className = 'modal'; void stall.tale(); }, m);
   if (inGame) btn('big cream', t.again, () => { run++; mode = 'still'; if (HAND) void onward(boxN, lvN); else void begin(lvN, boxN); }, m); btn('big red', t.ok, () => { modal.className = 'modal'; if (mode === 'goals') brief(); }, m);
 }
@@ -438,7 +439,7 @@ function trial() {
   const m = sheet(t.trial); let n = save.lv + 1; const r = el('div', 'jump', m), put = (d: number) => btn('sw2', (d > 0 ? '+' : '−') + Math.abs(d), () => { n = Math.max(1, Math.min(LEVELS.length, n + d)); b.textContent = String(n); }, r); put(-10); put(-1); const b = el('b', '', r, String(n)); put(1); put(10);
   btn('big red', t.goTo, () => { save.lv = n - 1; keep(); home(); }, m); btn('big cream', t.tryBox, () => { save.breads = Math.max(3, save.breads); save.boxes = 0; keep(); home(); void shop(); }, m); if (HAND) btn('big cream', t.giveCoins, () => { save.coins += 300; keep(); home(); void street(); }, m); btn('text', t.wipe, () => { Object.assign(save, { coins: 0, own: [], best: [], met: 0, wall: 'mavi', floor: 'pembe', lv: 0, seals: [], boxSeals: [], breads: 0, boxes: 0, seen: 0, oven: 0, treat: 0 }); keep(); home(); }, m); btn('text', t.back, () => { modal.className = 'modal'; }, m);
 }
-if (STALL) { F.classList.add('stl'); dough.U.honey!.value = 1; hg.colours = { pick: (f) => stall.icing(f), begun: () => stall.fix(), done: () => stall.iced() }; }
+if (STALL) { F.classList.add('stl'); dough.U.honey!.value = 1; hg.colours = { pick: (f) => stall.icing(f), begun: () => stall.fix(), done: () => stall.iced(), strew: (f) => stall.topping(f), strewn: () => stall.fixTop(), top: () => stall.topped() }; }
 if (TRIAL && !STALL) { let h: ReturnType<typeof setTimeout> | undefined; lvE.addEventListener('pointerdown', () => { h = setTimeout(() => { if (mode === 'menu') { buzz(20); trial(); } }, 550); }); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) lvE.addEventListener(e, () => clearTimeout(h)); }
 
 // ---------- nobody touches the screen: a glove shows the move, but the work stays with the player ----------
@@ -472,5 +473,5 @@ function back() {
   if (STALL) { if (modal.classList.contains('on')) return true; if (stall.on) { stall.close(); home(); } else stall.leave(home); return true; }
   home(); return true;
 }
-void snd.load(); Object.assign(window, { __back: back, __h: { hand: hg, art, RIDDLES, order: () => ({ ord, helped, baked, L: handLevel() }), mood, swap, dough, snd, save, begin, home, shop, onward, stall, someone, portrait, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { cur, mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits, unveil, trial, bread, street, front, box: (b: number) => void onward(b) } });
+void snd.load(); Object.assign(window, { __back: back, __h: { hand: hg, art, RIDDLES, order: () => ({ ord, helped, baked, L: handLevel() }), mood, swap, dough, snd, save, begin, home, shop, onward, stall, someone, portrait, wear, start: start_, fail, serve: (g: boolean) => { mode = 'still'; show('serve'); void serve(g, run); }, get s() { return { cur, mode, S, open, L, lvN, unit, cy, slots, W, H, kn }; }, solve: () => solve(L, S, open), slotXY, dims, bake, result, fits, unveil, trial, bread, street, front, box: (b: number) => void onward(b) } });
 words(); home(); requestAnimationFrame(frame);

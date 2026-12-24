@@ -94,8 +94,7 @@ def room(open_=0,name='st_room'):
             cx=tx+a*1.55; cyl(mat('#f08a9a',.7),(cx,ty+.1,-2.75),.52,.18,.08); [cyl(wood,(cx+u*.34,ty+.1+v*.34,-3.35),.06,1.1,.02) for u in (-1,1) for v in (-1,1)]; tube(wood,[(cx+a*.42,ty-.35,-2.7),(cx+a*.52,ty-.35,-1.7),(cx+a*.54,ty+.1,-1.45),(cx+a*.52,ty+.55,-1.7),(cx+a*.42,ty+.55,-2.7)],.07)
     lathe(mat('#fffaf0',.4,coat=.4),[(0,0),(.42,0),(.58,.85),(.52,.88),(0,.8)],(-4.9,18.2,-3.9)); blob([((-4.9+.45*math.cos(a),18.2+.3*math.sin(a),-2.3+.35*(i%3)),(.26,.2,.62),(0,.6*math.cos(a),0)) for i,a in enumerate(np.linspace(0,6.28,11))],mat('#5fae58',.75),.04,5)
     for lx,ly in ((-2.5,15),(2.0,15),(-2.9,8.5)): tube(mat('#7a4320',.5),[(lx,ly,13),(lx,ly,6.0)],.035); lathe(red,[(0,.55),(.14,.52),(.36,.36),(.80,.0),(.75,.0),(.30,.33),(0,.45)],(lx,ly,5.5)); sphere(mat('#fff3c4',.5,emit=5),(lx,ly,5.55),.2)
-    # little flags along the wall
-    for i in range(11): x=-5+i*1.0; z=5.3-.3*math.sin(math.pi*i/10); box(mat(('#ee5f7c','#ffd23f','#7cc66a','#8f9bff')[i%4],.7),(x,wy-.3,z),(.55,.05,.5),.03,(0,math.pi/4,0))
+    # what hangs along the wall is a picture of its own: the little flags of every day, or the feast of the season (deco.py)
     c=camera((0,-14,2.6),(0,0,2.6)); c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.lens=36*14/10.2; c.data.shift_y=.3/10.2*(1428/1428); c.data.clip_end=200; render(name+'.png')
 def open_(): room(100,'st_open')
 if __name__=='__main__':

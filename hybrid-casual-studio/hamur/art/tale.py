@@ -10,20 +10,23 @@ SPP=int(os.environ.get('SPP','40')); RES=float(os.environ.get('RES','1')); GROUN
 def new(f):
     """what f() makes, without the helpers that only hide things in crowd.py"""
     a=set(bpy.data.objects); f(); return [o for o in bpy.data.objects if o not in a]
-def verts(obs):
-    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); V_=[];F_=[]
+def verts(obs,faces=True):
+    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); V_=[];F_=[];n=0
     for o in obs:
         if o.type not in ('MESH','CURVE') or o.hide_render: continue
-        e=o.evaluated_get(dg); me=e.to_mesh(); n=len(V_); V_+=[e.matrix_world@v.co for v in me.vertices]; F_+=[[n+i for i in p.vertices] for p in me.polygons]; e.to_mesh_clear()
-    return V_,F_
-def down(root,obs,z,gap=0): v,_=verts(obs); root.location.z+=z+gap-min(p.z for p in v); return root
+        e=o.evaluated_get(dg); me=e.to_mesh(); q=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',q); m=np.array(e.matrix_world); V_.append(q.reshape(-1,3)@m[:3,:3].T+m[:3,3])
+        if faces: me.calc_loop_triangles(); t=np.empty(len(me.loop_triangles)*3,dtype=np.int32); me.loop_triangles.foreach_get('vertices',t); F_.append(t.reshape(-1,3)+n)
+        n+=len(me.vertices); e.to_mesh_clear()
+    return np.concatenate(V_),(np.concatenate(F_) if faces else None)
+def tree_(obs): v,f=verts(obs); return BVHTree.FromPolygons(v.tolist(),f.tolist(),all_triangles=True)
+def down(root,obs,z,gap=0): v,_=verts(obs,False); root.location.z+=z+gap-float(v[:,2].min()); return root
 SEEN={}
 def note(name,obs): SEEN.setdefault(name,[]).extend(obs); return obs
 def clash(*pairs):
     T={}
     for a,b in pairs:
         for n in (a,b):
-            if n not in T: T[n]=BVHTree.FromPolygons(*verts(SEEN[n]))
+            if n not in T: T[n]=tree_(SEEN[n])
         k=len(T[a].overlap(T[b])); print('CLASH' if k else 'clear',a,b,k)
 def stand(k,c,at,s,name='cookie'):
     """a cookie that stands leaning back a little, on its lowest point"""
@@ -40,16 +43,16 @@ def walk(pts,n=18):
     for i in range(1,len(p)-2):
         for t in np.linspace(0,1,n//(len(pts)-1)+1)[:-1]: a,b,c,d=p[i-1:i+3]; o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
     return o+[p[-2]]
-def _torso(mt,g=0,sleeve=True):
-    B=[((0,.05,-.62),(.90+g,.60+g,.80+g)),((0,.04,-1.7),(.86+g,.58+g,1.1)),((0,.02,.05),(.56+g*.6,.44+g,.40+g*.4)),((-.74,.05,-.32),(.36+g,.36+g,.36+g)),((.74,.05,-.32),(.36+g,.36+g,.36+g))]
+def _torso(mt,g=0,sleeve=True,long=0):
+    B=crowd.body(g,long)
     if sleeve:
-        for s in (-1,1): B+=[(tuple(p),(.27+g,)*3) for p in walk([(s*.80,.03,-.38)]+ARMS[s][:-1])] if s in ARMS else [((s*(.90+.018*i),.02-.008*i,-.50-.13*i),(.29+g,.31+g,.34)) for i in range(14)]
-    return blob(B,mt,.045,14)
+        for s in (-1,1): B+=[(tuple(p),(.215+g*.7,)*3) for p in walk([(s*.62,.03,-.27)]+ARMS[s][:-1])] if s in ARMS else [(p,(.225-.035*i/15+g*.7,)*3) for i,p in enumerate(crowd.arm(s))]
+    return blob(B,mt,.04,8)
 def _fold(mt): pass   # real light shows the arms well enough
 def _hand(mt):
     for s in (-1,1):
-        if s in ARMS: a,b=(np.array(x,float) for x in ARMS[s][-2:]); d=(b-a)/np.linalg.norm(b-a); blob([(tuple(b),(.24,.22,.24)),(tuple(b+d*.16),(.19,.17,.19)),(tuple(b+np.array((-s*.18,-.10,.02))),(.09,.09,.12))],mt,.03,6)
-        else: blob([((s*1.08,-.10,-2.52),(.22,.20,.24)),((s*.97,-.24,-2.50),(.09,.09,.13))],mt,.03,6)
+        if s in ARMS: a,b=(np.array(x,float) for x in ARMS[s][-2:]); d=(b-a)/np.linalg.norm(b-a); blob([(tuple(b),(.20,.185,.20)),(tuple(b+d*.14),(.16,.145,.16)),(tuple(b+np.array((-s*.15,-.09,.02))),(.075,.075,.105))],mt,.028,6)
+        else: blob([((s*1.10,-.09,-1.93),(.175,.165,.20)),((s*.99,-.20,-1.90),(.075,.075,.115))],mt,.028,6)
 crowd.hold=_hold; crowd.torso=_torso; crowd.fold=_fold; crowd.hand=_hand; crowd.H_=lambda: empty((0,0,1.33),NOD)
 def tint(ms,c,pat=None):
     C=lin(c)
@@ -77,11 +80,11 @@ def sweep(root,r=1.0):
         if o.type=='MESH' and max(o.dimensions)<.7 and o.matrix_world.translation.z<GROUND+.15 and (o.matrix_world.translation.xy-q.xy).length<r*root.scale.x: SEEN['shop'].remove(o); bpy.data.objects.remove(o)
 def spot(root,p): bpy.context.view_layer.update(); return root.matrix_world@V(p)
 def face(l,iris,brow,lash=False): return {'glad':['e_glad',('b_glad',brow),'m_laugh'],'calm':[('e_iris',iris),'e_pup',('b_calm',brow),'m_smile'],'sad':[('e_iris',iris),'e_pup',('b_sad',brow),'m_flat']}[l]+(['e_lash'] if lash and l!='glad' else [])
-SK='#e8ac84'; KID='#f3bf9a'
-def master(l): return [('l_pants','#3b3f55'),('l_shoes','#4a322a'),('hands',SK),'c_jacket',('skinb',SK),'x_cheek','x_old']+face(l,'#5a3420','#8a827c')+['c_hair','c_hat']
+SK='#f9d0b4'; KID='#fbd9c3'
+def master(l): return [('l_pants','#3b3f55'),('l_shoes','#4a322a'),('hands',SK),'c_jacket',('skinb',SK),'x_cheek','x_old']+face(l,'#3f7fc0','#d5cdc4')+['c_hair','c_hat']
 def child(l): return [('l_pants','#3f5f94'),('l_shoes','#8a4a2c'),('hands',KID),('knit','#f5b93d','#fff3dc'),('skin',KID),'x_cheek','x_freck']+face(l,'#7a4a26','#5a3018')+[('h_short','#6b3d20'),('a_beanie','#e8505b')]
-def granny(l): return [('l_skirt','#5b6fa8'),('l_shoes','#7a3b30'),('hands','#b9784f'),('knit','#a8405a'),('skin','#b9784f'),'x_cheek','x_old']+face(l,'#4a2d1a','#cfc8c2',True)+[('h_curl','#d9d2cb'),('a_round','#c8963c')]
-def girl(l): return [('l_bare','#f0b890'),('l_skirt','#ef7fa4'),('l_shoes','#e8505b'),('hands','#f0b890'),('knit','#4f9ec4','#fff6e6'),('skin','#f0b890'),'x_cheek','x_freck']+face(l,'#4a2d1a','#3a2418',True)+[('h_two','#3a2418')]
+def granny(l): return [('l_skirt','#5b6fa8'),('l_shoes','#7a3b30'),('hands','#dfa07a'),('knit','#a8405a'),('skin','#dfa07a'),'x_cheek','x_old']+face(l,'#4a2d1a','#cfc8c2',True)+[('h_curl','#d9d2cb'),('a_round','#c8963c')]
+def girl(l): return [('l_bare','#fbd9c3'),('l_skirt','#ef7fa4'),('l_shoes','#e8505b'),('hands','#fbd9c3'),('knit','#4f9ec4','#fff6e6'),('skin','#fbd9c3'),'x_cheek','x_freck']+face(l,'#4f8f4c','#a0401f',True)+[('h_two','#c9502a')]
 def set_(w=1000,h=1400): s=reset(int(w*RES),int(h*RES),SPP,False); s.view_settings.look='None'; SEEN.clear(); return s
 def eye(at,to,tall,dof=None): c=camera(at,to,dof=dof); c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.lens=36*(V(to)-V(at)).length/tall; c.data.clip_end=300; return c
 def hold_(root,p,k,c,s,name,yaw=0,lift=.30):

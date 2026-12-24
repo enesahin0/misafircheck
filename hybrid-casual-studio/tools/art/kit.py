@@ -1,4 +1,4 @@
-import bpy, math, sys, time, bmesh
+import bpy, math, os, sys, time, bmesh
 import numpy as np
 from mathutils import Vector, Matrix, Euler
 V=Vector
@@ -57,16 +57,26 @@ def shape2d(m,outline,depth,bev,loc=(0,0,0),rot=(math.pi/2,0,0),scale=1,parent=N
         s=c.splines.new('POLY'); s.points.add(len(ol)-1); s.use_cyclic_u=True
         for p,(x,y) in zip(s.points,ol): p.co=(x,y,0,1)
     o=obj(c,None,loc,rot,scale,parent,False); c.materials.append(m); return o
+def _tone(me2,color): n=len(me2.vertices); co=np.empty(n*3); me2.vertices.foreach_get('co',co); co=co.reshape(-1,3); col=np.ones((n,4)); col[:,:3]=color(co); a=me2.color_attributes.new('col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',col.ravel())
 def blob(parts,m,vox=.03,smooth=14,color=None,parent=None,loc=(0,0,0),rot=(0,0,0),scale=1):
     """ellipsoids (centre, radii, rotation) melted into one body, coloured per vertex"""
+    # melting takes seconds and the same heads and jackets come in many pictures, so the result is kept on disk
+    import hashlib,tempfile
+    key=hashlib.sha1(repr(([[np.round(np.asarray(x,float),5).tolist() for x in p] for p in parts],vox,smooth,2)).encode()).hexdigest(); kept=os.path.join(os.environ.get('BLOBS') or os.path.join(tempfile.gettempdir(),'blobs'),key+'.npz')
+    if os.path.exists(kept):
+        z=np.load(kept); me2=bpy.data.meshes.new('b'); me2.vertices.add(len(z['v'])); me2.vertices.foreach_set('co',z['v'].ravel()); f=z['f']; me2.loops.add(f.size); me2.loops.foreach_set('vertex_index',f.ravel()); me2.polygons.add(len(f)); me2.polygons.foreach_set('loop_start',np.arange(len(f),dtype=np.int32)*4); me2.update(calc_edges=True)
+        if color: _tone(me2,color)
+        return obj(me2,m,loc,rot,scale,parent)
     b=bmesh.new()
     for p in parts:
         c,r=p[0],p[1]; ro=p[2] if len(p)>2 else (0,0,0); r=r if hasattr(r,'__len__') else (r,)*3
-        bmesh.ops.create_uvsphere(b,u_segments=40,v_segments=20,radius=1,matrix=Matrix.Translation(c)@Euler(ro).to_matrix().to_4x4()@Matrix.Diagonal((*r,1)))
+        sg=40 if max(r)>.45 else 20   # small balls need no more, the melting smooths them anyway
+        bmesh.ops.create_uvsphere(b,u_segments=sg,v_segments=sg//2,radius=1,matrix=Matrix.Translation(c)@Euler(ro).to_matrix().to_4x4()@Matrix.Diagonal((*r,1)))
     me=bpy.data.meshes.new('b'); b.to_mesh(me); b.free(); o=link(bpy.data.objects.new('b',me)); q=o.modifiers.new('r','REMESH'); q.mode='VOXEL'; q.voxel_size=vox; q=o.modifiers.new('s','SMOOTH'); q.iterations=smooth; q.factor=.5
     dg=bpy.context.evaluated_depsgraph_get(); me2=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); bpy.data.objects.remove(o)
-    if color:
-        n=len(me2.vertices); co=np.empty(n*3); me2.vertices.foreach_get('co',co); co=co.reshape(-1,3); col=np.ones((n,4)); col[:,:3]=color(co); a=me2.color_attributes.new('col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',col.ravel())
+    if all(len(p.vertices)==4 for p in me2.polygons):
+        v=np.empty(len(me2.vertices)*3,dtype=np.float32); me2.vertices.foreach_get('co',v); f=np.empty(len(me2.loops),dtype=np.int32); me2.loops.foreach_get('vertex_index',f); os.makedirs(os.path.dirname(kept),exist_ok=True); tmp=f'{kept[:-4]}.{os.getpid()}.npz'; np.savez(tmp,v=v.reshape(-1,3),f=f.reshape(-1,4)); os.replace(tmp,kept)
+    if color: _tone(me2,color)
     return obj(me2,m,loc,rot,scale,parent)
 def paint(o,color):
     me=o.data; n=len(me.vertices); co=np.empty(n*3); me.vertices.foreach_get('co',co); co=co.reshape(-1,3); col=np.ones((n,4)); col[:,:3]=color(co); a=me.color_attributes.new('col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',col.ravel())

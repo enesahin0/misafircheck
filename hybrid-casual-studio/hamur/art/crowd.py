@@ -17,26 +17,36 @@ def soft(P_,n=8):
 def head(mt,H): return [sphere(mt,(0,0,0),R,parent=H)]+[sphere(mt,(s*1.0,.05,-.08),(.17,.12,.22),parent=H) for s in (-1,1)]
 def H_(): return empty((0,0,1.33))
 def nohead(): H=H_(); hold(head(m(),H)); return H
-def torso(mt,g=0,sleeve=True):
-    """shoulders, chest and both arms hanging down; g = how much thicker"""
-    B=[((0,.05,-.62),(.90+g,.60+g,.80+g)),((0,.04,-1.7),(.86+g,.58+g,1.1)),((0,.02,.05),(.56+g*.6,.44+g,.40+g*.4)),((-.74,.05,-.32),(.36+g,.36+g,.36+g)),((.74,.05,-.32),(.36+g,.36+g,.36+g))]
-    if sleeve: B+=[((s*(.90+.018*i),.02-.008*i,-.50-.13*i),(.29+g,.31+g,.34)) for s in (-1,1) for i in range(14)]
-    return blob(B,mt,.045,14)
-def fold(mt): # small seam at the arms, so the arm is seen as an arm
-    for s in (-1,1): tube(mt,[(s*.66,-.42,-.72),(s*.70,-.46,-1.2),(s*.72,-.46,-2.0)],.022,taper=[.2,1,1])
-def hand(mt): [blob([((s*1.08,-.10,-2.52),(.22,.20,.24)),((s*.97,-.24,-2.50),(.09,.09,.13))],mt,.03,6) for s in (-1,1)]
+# The body: a short, slim trunk with a waist (hem at -1.95), arms that hang free beside it, and legs as long as the trunk (-1.9 to -3.9).
+def body(g=0,long=0):
+    Z=(-.22,-.50,-.80,-1.20,-1.62); B=[((0,.05,z),(np.interp(-z,[-q for q in Z],(.56,.68,.65,.60,.655))+g,np.interp(-z,[-q for q in Z],(.42,.50,.49,.465,.495))+g,.34)) for z in np.linspace(-.22,-1.62,15)]
+    B+=[((0,.02,.05),(.50+g*.6,.42+g,.38+g*.4))]+[((s*.58,.04,-.24),(.30+g*.8,.32+g*.8,.29+g*.8)) for s in (-1,1)]
+    return B+([((0,.05,z),(.665+g-.03*(z+1.6),.50+g,.36)) for z in np.linspace(-1.68,-2.2,6)] if long else [])
+def S(x,z,g=0,o=.02,long=0):
+    """how far to the front the trunk reaches there, so that buttons and seams lie on it"""
+    y=[c[1]-r[1]*math.sqrt(q) for c,r in body(g,long) if (q:=1-((x-c[0])/r[0])**2-((z-c[2])/r[2])**2)>0]; return (min(y) if y else -.30)-o
+def arm(s,n=16):
+    """from the shoulder down to the wrist, a little away from the body"""
+    return [(s*(.62+.44*math.sin(t*math.pi/2)**.8+.03*t),.04-.12*t*t,-.26-1.46*t) for t in np.linspace(0,1,n)]
+def torso(mt,g=0,sleeve=True,long=0):
+    B=body(g,long)
+    if sleeve: B+=[(p,(.225-.035*i/15+g*.7,)*3) for s in (-1,1) for i,p in enumerate(arm(s))]
+    return blob(B,mt,.04,8)
+def fold(mt): pass   # the arms hang free, no seam has to show them
+def hand(mt): [blob([((s*1.10,-.09,-1.93),(.175,.165,.20)),((s*.99,-.20,-1.90),(.075,.075,.115))],mt,.028,6) for s in (-1,1)]
 # ---------- what is seen of them while they are still far away from the counter ----------
 @part
 def hands(): hand(m(.5))
 @part
-def l_bare(): [tube(m(.5),[(s*.42,.05,-2.5),(s*.43,.05,-3.1),(s*.43,.02,-3.6)],.24) for s in (-1,1)]
+def l_bare(): [tube(m(.5),[(s*.33,.05,-1.7),(s*.35,.04,-2.7),(s*.36,.03,-3.62)],.20,taper=[1.1,1,.85]) for s in (-1,1)]
 @part
 def l_pants():
-    mt=m(.8); blob([((0,.05,-2.45),(.84,.55,.42))]+[((s*.43,.05,-2.5-.12*i),(.37-.006*i,.38-.006*i,.2)) for s in (-1,1) for i in range(9)],mt,.035,8); [torus(m(.8,'#d6d6d6'),(s*.43,.05,-3.50),.31,.05) for s in (-1,1)]
+    mt=m(.8); blob([((0,.05,-1.82),(.62,.47,.34))]+[((s*(.31+.003*i),.05-.001*i,-1.95-.105*i),(.305-.004*i,.32-.004*i,.18)) for s in (-1,1) for i in range(15)],mt,.035,5); [torus(m(.8,'#d6d6d6'),(s*.352,.036,-3.42),.225,.045) for s in (-1,1)]
 @part
-def l_skirt(): mt=m(.75); lathe(mt,soft([(.70,-2.0),(.86,-2.35),(1.02,-2.8),(1.14,-3.18),(1.08,-3.22),(.9,-2.9)]),(0,.04,0),(0,0,0),(1,.72,1)); [tube(m(.8,'#d2d2d2'),[(x*.72,-.62*math.sqrt(1-(x*.8)**2)-.02,-2.4),(x*1.0,-.80*math.sqrt(1-(x*.8)**2)-.03,-3.16)],.018) for x in (-.75,-.38,0,.38,.75)]
+def l_skirt():
+    mt=m(.75); lathe(mt,soft([(.52,-1.5),(.62,-1.8),(.82,-2.25),(1.0,-2.72),(.96,-2.77),(.78,-2.5)]),(0,.05,0),(0,0,0),(1,.74,1)); [tube(m(.8,'#d2d2d2'),[(r*math.sin(a),.05-.74*r*math.cos(a)-.012,z) for r,z in ((.70,-1.97),(.835,-2.26),(1.0,-2.68))],.017) for a in (-1.0,-.5,0,.5,1.0)]
 @part
-def l_shoes(): [ (blob([((s*.45,-.12,-3.74),(.33,.50,.20)),((s*.45,.10,-3.60),(.28,.28,.24))],m(.45,coat=.4),.03,8), blob([((s*.45,-.12,-3.88),(.35,.52,.07))],m(.6,'#fffaf0'),.02,4)) for s in (-1,1)]
+def l_shoes(): [ (blob([((s*.38,-.10,-3.74),(.29,.45,.20)),((s*.37,.10,-3.60),(.24,.25,.24))],m(.45,coat=.4),.03,6), blob([((s*.38,-.10,-3.88),(.31,.47,.07))],m(.6,'#fffaf0'),.02,4)) for s in (-1,1)]
 # ---------- the old master who teaches ----------
 def cloth(mt,w0,w1,z0,z1,out=0,n=40):
     """a piece of cloth that lies around the belly and falls down from it"""
@@ -44,16 +54,17 @@ def cloth(mt,w0,w1,z0,z1,out=0,n=40):
     for i in range(n+1):
         t=i/n; z=z0+(z1-z0)*t; w=w0+(w1-w0)*t; r=min(1,(1-t)*4)
         for k in range(n+1):
-            u=2*k/n-1; x=u*w*(1 if t<.9 else 1-.10*((t-.9)/.1)**2); y=.04-(.70+.06*t+out)*math.sqrt(max(.05,1-(x/1.02)**2))-.022*t*math.sin(u*9); vs.append((x,y,z))
+            u=2*k/n-1; x=u*w*(1 if t<.9 else 1-.10*((t-.9)/.1)**2); y=.05-(.585+.05*t+out)*math.sqrt(max(.05,1-(x/.96)**2))-.018*t*math.sin(u*9); vs.append((x,y,z))
     for i in range(n):
         for k in range(n): a=i*(n+1)+k; fs.append((a,a+1,a+n+2,a+n+1))
     me=bpy.data.meshes.new('c'); me.from_pydata(vs,[],fs); me.update(); o=obj(me,mt); q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.05; q.offset=0; q=o.modifiers.new('b','BEVEL'); q.width=.02; q.segments=3; return o
 def apron(c,dark):
-    cloth(c,.74,.80,-1.10,-2.86); tube(mat('#b8323a',.6),[(x,.04-.75*math.sqrt(1-(x/1.02)**2),-1.10) for x in np.linspace(-.80,.80,9)],.055)
-    cloth(mat('#e2594f',.7),.36,.34,-1.62,-2.12,.05,20); tube(mat('#fff1d6',.6),[(x,.04-.795*math.sqrt(1-(x/1.02)**2),-1.63) for x in np.linspace(-.35,.35,7)],.022)
+    Y=lambda x,o: .05-(.585+o)*math.sqrt(1-(x/.96)**2)
+    cloth(c,.60,.66,-.95,-2.45); tube(mat('#b8323a',.6),[(x,Y(x,.02),-.95) for x in np.linspace(-.64,.64,9)],.05)
+    cloth(mat('#e2594f',.7),.30,.28,-1.35,-1.75,.05,20); tube(mat('#fff1d6',.6),[(x,Y(x,.085),-1.36) for x in np.linspace(-.29,.29,7)],.02)
 @part
 def c_jacket():
-    w=mat('#fbf6ec',.65); r_=mat('#d9483f',.5); torso(w,.05); fold(m(.8,'#d9d0c4')); [sphere(r_,(s*.24,-.72,z),(.06,.04,.06)) for s in (-1,1) for z in (-.15,-.5,-.85)]
+    w=mat('#fbf6ec',.65); r_=mat('#d9483f',.5); torso(w,.08); [sphere(r_,(s*.21,S(s*.21,z,.08,.0),z),(.055,.04,.055)) for s in (-1,1) for z in (-.18,-.46,-.74)]
     tube(r_,[(-.40,-.28,.36),(0,-.56,.18),(.40,-.28,.36)],.12); blob([((0,-.62,.02),(.13,.08,.14))],r_,.02,5)
     apron(mat('#d9483f',.7),r_)
 @part
@@ -61,7 +72,7 @@ def c_hat():
     H=nohead(); w=mat('#fffaf0',.75,sss=.05); lathe(w,[(.90,0),(.93,.05),(.93,.50),(.90,.55)],(0,.05,.52),(math.radians(6),0,0),(1,.95,1),H); blob([((.62*math.cos(a),.05+.58*math.sin(a),1.36),(.46,.46,.40)) for a in np.arange(7)*2*math.pi/7]+[((0,.05,1.50),(.8,.8,.42)),((0,.05,1.10),(.86,.82,.24))],w,.04,8,None,H)
 @part
 def c_hair():
-    H=nohead(); h=mat('#8a827c',.55); blob([((s*.94,.10,.02),(.2,.42,.44)) for s in (-1,1)],h,.035,8,None,H); blob([((s*.23,-.92,-.31),(.30,.12,.12),(0,s*.12,0)) for s in (-1,1)]+[((s*.50,-.80,-.25),(.11,.09,.09)) for s in (-1,1)],h,.025,8,None,H)
+    H=nohead(); h=mat('#e4ddd4',.55); blob([((s*.94,.10,.02),(.2,.42,.44)) for s in (-1,1)],h,.035,8,None,H); blob([((s*.23,-.92,-.31),(.30,.12,.12),(0,s*.12,0)) for s in (-1,1)]+[((s*.50,-.80,-.25),(.11,.09,.09)) for s in (-1,1)],h,.025,8,None,H)
 # ---------- from behind, when they walk away ----------
 @part
 def b_torso(): mt=m(.7); torso(mt,.07); fold(m(.8,'#d0d0d0')); tube(m(.8,'#dadada'),[(-.40,-.40,.24),(0,-.52,.16),(.40,-.40,.24)],.05)
@@ -106,50 +117,50 @@ def skinb():
     mt=m(.5); H=H_(); head(mt,H); sphere(mt,F(0,-.13,.03),(.19,.17,.15),parent=H); cyl(mt,(0,.02,.40),.30,.5,.05)
 @part
 def arms():
-    mt=m(.5); [tube(mt,[(s*.88,.02,-.5),(s*.98,-.02,-1.1),(s*1.05,-.08,-2.30)],.21) for s in (-1,1)]; hand(mt)
+    mt=m(.5); [tube(mt,arm(s,6),.165,taper=[1.1,1.05,1,.95,.9,.85]) for s in (-1,1)]; hand(mt)
 # ---------- worn inside ----------
 @part
 def tee():
-    mt=m(.75); torso(mt,0,False); blob([((s*.86,.03,-.52),(.36,.37,.36),(0,s*-.25,0)) for s in (-1,1)],mt,.04,8); torus(m(.7,'#dcdcdc'),(0,.02,.33),.37,.055,(math.radians(8),0,0))
+    mt=m(.75); torso(mt,0,False); blob([(p,(.25,)*3) for s in (-1,1) for p in arm(s)[1:6]],mt,.035,5); torus(m(.7,'#dcdcdc'),(0,.02,.33),.37,.055,(math.radians(8),0,0))
 @part
 def shirt():
     mt=m(.6); torso(mt); fold(m(.8,'#cfcfcf'))
     for s in (-1,1): blob([((s*.20,-.47,.26),(.24,.07,.13),(.35,s*.55,s*.25))],mt,.02,5)
-    tube(m(.7,'#d8d8d8'),[(0,-.52,.12),(0,-.68,-.4),(0,-.69,-1.2),(0,-.66,-2.1),(0,-.52,-2.6)],.03)
-    for z in (-.12,-.52,-.92,-1.32): sphere(m(.3,'#a9a9a9'),(0,-.62-(.08 if z<-.3 else 0),z),(.055,.04,.055))
+    tube(m(.7,'#d8d8d8'),[(0,S(0,z,0,.0),z) for z in np.linspace(.10,-1.88,12)],.026)
+    for z in (-.12,-.46,-.80,-1.14,-1.48): sphere(m(.3,'#a9a9a9'),(0,S(0,z,0,.02),z),(.05,.04,.05))
 @part
 def knit():
     mt=mat(W,.9,bump=('n',22,.5)); torso(mt,.05); fold(m(.9,'#cdcdcd')); [torus(mt,(0,.02,.36+.10*i),.36-.012*i,.085) for i in range(2)]
-    tube(m(.9,'#e2e2e2'),[(-.66,-.42,-.55),(-.33,-.66,-.62),(0,-.72,-.64),(.33,-.66,-.62),(.66,-.42,-.55)],.03)
+    tube(m(.9,'#e2e2e2'),[(x,S(x,-.56,.05,.0),-.56) for x in np.linspace(-.50,.50,9)],.026); tube(m(.9,'#e2e2e2'),[(x,S(x,-1.78,.05,.0),-1.78) for x in np.linspace(-.56,.56,9)],.022)
 @part
 def blouse():
     mt=m(.6); torso(mt); fold(m(.8,'#cfcfcf')); blob([((.25*math.cos(a)*1.55,.02+.25*math.sin(a)*1.75,.30),(.17,.15,.09)) for a in np.arange(11)*2*math.pi/11],m(.6,'#ffffff'),.02,5)
 # ---------- worn over it ----------
-def cutfront(o,top=.30,low=.34,z0=.5):
+def cutfront(o,top=.24,low=.30,z0=.5):
     """opens a coat at the front"""
     me=bpy.data.meshes.new('k'); b=bmesh.new(); v=[b.verts.new((x,y,z)) for y in (-3,-.0) for x,z in ((-top,z0),(top,z0),(low,-3),(-low,-3))]
     for f in ((0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)): b.faces.new([v[i] for i in f])
     bmesh.ops.recalc_face_normals(b,faces=b.faces); b.to_mesh(me); b.free(); k=link(bpy.data.objects.new('k',me)); k.hide_render=True; q=o.modifiers.new('c','BOOLEAN'); q.object=k; q.operation='DIFFERENCE'; q.solver='EXACT'
-def lapel(mt,w=.20):
-    for s in (-1,1): blob([((s*(.36+.02*i),-.60-.05*min(i,2),.20-.17*i),(w-.022*i,.07,.15),(0,s*.25,s*.25)) for i in range(5)],mt,.025,6)
-def edge(mt,r=.05):
-    for s in (-1,1): tube(mt,[(s*.33,-.52,.28),(s*.35,-.70,-.3),(s*.355,-.74,-1.0),(s*.36,-.72,-2.2),(s*.36,-.56,-2.68)],r)
+def lapel(mt,w=.18,g=.1):
+    for s in (-1,1): blob([((s*(.29+.015*i),S(s*.29,.16-.15*i,g,.03),.18-.15*i),(w-.022*i,.07,.13),(0,s*.25,s*.25)) for i in range(5)],mt,.025,6)
+def edge(mt,r=.05,g=.1,long=0):
+    for s in (-1,1): tube(mt,[(s*.265,S(s*.265,z,g,.0,long),z) for z in np.linspace(.20,-2.42 if long else -1.84,12)],r)
 def inside(): hold(torso(m(),.03))   # what is worn under it is another picture
 @part
 def coat():
-    nohead(); inside(); mt=m(.7); o=torso(mt,.12); cutfront(o); lapel(m(.7,'#e6e6e6'),.23); edge(m(.7,'#dedede'),.045); fold(m(.8,'#c6c6c6'))
-    for z in (-.75,-1.25): sphere(m(.3,'#8d8d8d'),(.50,-.76,z),(.075,.04,.075))
+    nohead(); inside(); mt=m(.7); o=torso(mt,.10,True,1); cutfront(o); lapel(m(.7,'#e6e6e6'),.20,.10); edge(m(.7,'#dedede'),.04,.10,1)
+    for z in (-.80,-1.20,-1.60): sphere(m(.3,'#8d8d8d'),(.40,S(.40,z,.10,.0,1),z),(.06,.04,.06))
 @part
 def puffer():
-    nohead(); inside(); mt=m(.35,coat=.3); B=[((0,.02,.05),(.68,.58,.45)),((-.74,.05,-.32),(.48,.48,.46)),((.74,.05,-.32),(.48,.48,.46))]+[((0,.04,-.42-.36*i),(1.02,.76,.235)) for i in range(7)]+[((s*(.92+.045*i),.0,-.55-.34*i),(.44,.46,.215)) for s in (-1,1) for i in range(6)]
-    o=blob(B,mt,.035,3); cutfront(o); edge(m(.4,'#eeeeee'),.075); blob([((s*(.24+.12*i),-.44+.17*i,.36),(.17,.15,.19)) for s in (-1,1) for i in range(4)],mt,.03,8)
+    nohead(); inside(); mt=m(.35,coat=.3); B=[((0,.02,.05),(.60,.54,.43)),((-.58,.05,-.24),(.40,.42,.38)),((.58,.05,-.24),(.40,.42,.38))]+[((0,.05,-.40-.30*i),(.82,.62,.195)) for i in range(6)]+[(arm(s,7)[i],(.33,.34,.175)) for s in (-1,1) for i in range(1,7)]
+    o=blob(B,mt,.035,3); cutfront(o); edge(m(.4,'#eeeeee'),.065,.14); blob([((s*(.22+.11*i),-.42+.16*i,.36),(.16,.14,.18)) for s in (-1,1) for i in range(4)],mt,.03,8)
 @part
 def denim():
-    nohead(); inside(); mt=mat(W,.85,bump=('n',60,.2)); o=torso(mt,.09); cutfront(o,.34,.40); st=m(.6,'#ffffff'); edge(m(.8,'#e0e0e0'),.05); fold(m(.8,'#c0c0c0'))
-    for s in (-1,1): blob([((s*.36,-.50,.20),(.24,.08,.14),(.2,s*.5,s*.3))],mt,.02,5); box(m(.8,'#dadada'),(s*.62,-.66,-.72),(.32,.06,.12),.03,(0,0,s*.45)); sphere(m(.3,'#8d8d8d'),(s*.62,-.71,-.74),.04)
+    nohead(); inside(); mt=mat(W,.85,bump=('n',60,.2)); o=torso(mt,.08); cutfront(o,.27,.32); st=m(.6,'#ffffff'); edge(m(.8,'#e0e0e0'),.045,.08); fold(m(.8,'#c0c0c0'))
+    for s in (-1,1): blob([((s*.31,-.47,.20),(.22,.08,.13),(.2,s*.5,s*.3))],mt,.02,5); box(m(.8,'#dadada'),(s*.49,S(s*.49,-.66,.08,.0),-.66),(.26,.06,.10),.03,(0,0,s*.55)); sphere(m(.3,'#8d8d8d'),(s*.49,S(s*.49,-.67,.08,.05),-.67),.035)
 @part
 def cardi():
-    nohead(); inside(); mt=mat(W,.95,bump=('n',26,.5)); o=torso(mt,.08); cutfront(o,.22,.36); edge(mat('#e6e6e6',.95,bump=('n',26,.5)),.085); fold(m(.9,'#c6c6c6')); [sphere(m(.4,'#8d8d8d'),(.36,-.80,z),(.06,.04,.06)) for z in (-.8,-1.25)]
+    nohead(); inside(); mt=mat(W,.95,bump=('n',26,.5)); o=torso(mt,.07); cutfront(o,.20,.30); edge(mat('#e6e6e6',.95,bump=('n',26,.5)),.07,.07); fold(m(.9,'#c6c6c6')); [sphere(m(.4,'#8d8d8d'),(.29,S(.29,z,.07,.06),z),(.05,.04,.05)) for z in (-.75,-1.10,-1.45)]
 # ---------- hair: drawn without what the head hides ----------
 def B(H,parts,sm=10,v=.035): return blob(parts,mat(W,.55),v,sm,None,H)
 TOP=[((0,-.26,.66),(.78,.58,.40))]   # no bare skin between the hair and the fringe
@@ -280,18 +291,31 @@ def a_straw():
     H=nohead(); c=mat(W,.8,bump=('n',40,.35)); lathe(c,[(0,.0),(1.62,-.10),(1.68,-.05),(1.62,.02),(1.0,.12)],(0,.02,.56),(math.radians(10),0,0),1,H); dome(c,H,.56,.62); torus(m(.6,'#8f8f8f'),(0,.05,.70),1.10,.07,(math.radians(8),0,0),H,(1,.96,1.6))
 @part
 def a_scarf():
-    H=H_(); hold(head(m(),H)); c=mat(W,.95,bump=('n',20,.5)); [torus(c,(0,.02,.22+.13*i),.50-.05*i,.17,(math.radians(6),0,0)) for i in range(2)]; tube(c,[(.30,-.50,.18),(.38,-.80,-.3),(.36,-.86,-.95)],.17,taper=[1,1,.9]); [tube(c,[(.36+x,-.86,-.95),(.36+x*1.2,-.87,-1.18)],.035) for x in (-.12,-.04,.04,.12)]
+    H=H_(); hold(head(m(),H)); c=mat(W,.95,bump=('n',20,.5)); [torus(c,(0,.02,.22+.13*i),.50-.05*i,.17,(math.radians(6),0,0)) for i in range(2)]; tube(c,[(.30,-.50,.18),(.36,-.72,-.3),(.34,-.74,-.90)],.155,taper=[1,1,.9]); [tube(c,[(.34+x,-.74,-.90),(.34+x*1.2,-.75,-1.12)],.035) for x in (-.12,-.04,.04,.12)]
 @part
 def a_band(): H=nohead(); q=empty((0,.0,.18),(math.radians(-14),0,0),1,H); c=m(.35,coat=.6); tube(c,[(1.15*math.cos(a),0,1.10*math.sin(a)) for a in np.linspace(.12,math.pi-.12,15)],.085,parent=q); blob([((s*(.10+.22*t),-.02,.0),(.08,.07,.07+.10*t)) for s in (-1,1) for t in np.linspace(0,1,6)],c,.018,6,None,q,(.55,-.08,1.0),(0,.55,0))
+# hats for the feasts
+@part
+def a_witch():
+    H=nohead(); c=mat('#5b3f8f',.8); lathe(c,[(0,.10),(1.72,.0),(1.78,.06),(1.70,.12),(.95,.16),(.78,.40),(.50,.72),(.27,.94),(0,1.02)],(0,.10,.56),(math.radians(8),0,0),(1,.92,1),H); blob([((.12,.06,1.50),(.22,.20,.14)),((.32,.04,1.50),(.15,.15,.11))],c,.03,6,None,H); lathe(mat('#ff9a2a',.6),[(.96,.0),(.97,.22),(.89,.24),(.89,.0)],(0,.10,.72),(math.radians(8),0,0),(1,.92,1),H); box(mat('#ffd23f',.3,.6),(0,-.86,.70),(.36,.10,.30),.05,(math.radians(-8),0,0),H); box(mat('#5b3f8f',.8),(0,-.92,.70),(.18,.06,.14),.02,(math.radians(-8),0,0),H)
+@part
+def a_santa():
+    H=nohead(); w=mat('#ffffff',.95); r=mat('#e2333b',.85); lathe(r,[(1.06,.0),(1.02,.42),(.80,.82),(.48,1.12),(0,1.28)],(0,.06,.42),(0,0,0),(1,.95,1),H); blob([((.34+.17*i,.0,1.52-.045*i*i),(.40-.035*i,.36-.03*i,.30-.02*i)) for i in range(6)],r,.03,9,None,H); sphere(w,(1.24,-.42,.72),.25,parent=H); blob([((1.10*math.cos(a),.05+1.04*math.sin(a),.50),(.23,.23,.20)) for a in np.arange(26)*2*math.pi/26],w,.04,5,None,H)
+@part
+def a_bunny():
+    H=nohead(); w=mat('#fffaf0',.9); p=mat('#ffb3c9',.9); tube(w,[(1.10*math.cos(a),.05,.12+1.02*math.sin(a)) for a in np.linspace(.15,math.pi-.15,16)],.08,parent=H); [(sphere(w,(s*.42,.05,1.38),(.24,.15,.46),(0,s*.20,0),H),sphere(p,(s*.42,-.06,1.37),(.13,.09,.33),(0,s*.20,0),H)) for s in (-1,1)]
+@part
+def a_party():
+    H=nohead(); q=empty((.12,.05,.86),(0,math.radians(9),0),1,H); lathe(mat('#4a9de0',.5),[(0,0),(.56,0),(.03,.86),(0,.88)],(0,0,0),(0,0,0),(1,1,1),q); [sphere(mat(c,.5),(t_*math.cos(a),t_*math.sin(a),z),.085,parent=q) for a,z,c in ((-1.9,.16,'#ffd23f'),(-1.2,.22,'#ff7fa8'),(-1.65,.42,'#ffffff'),(-1.1,.52,'#ffd23f'),(-2.3,.32,'#7cd67a')) for t_ in (.56-.615*z,)]; sphere(mat('#ff7fa8',.9),(0,0,.90),.15,parent=q)
 @part
 def a_flower(): H=nohead(); f=empty((.70,-.72,.72),(math.radians(-25),0,math.radians(35)),1.15,H); [sphere(m(.5),(.17*math.cos(a),0,.17*math.sin(a)),(.12,.05,.12),parent=f) for a in np.arange(6)*math.pi/3]; sphere(m(.5,'#ffd23f'),(0,-.05,0),.09,parent=f)
 @part
-def a_pearl(): [sphere(mat('#fffaf0',.2,coat=1),(.52*math.sin(a),.02-.56*math.cos(a),.16-.16*math.cos(a)),.07) for a in np.linspace(-1.25,1.25,13)]
+def a_pearl(): [sphere(mat('#fffaf0',.2,coat=1),(.52*math.sin(a),.02-.52*math.cos(a),.16-.16*math.cos(a)),.065) for a in np.linspace(-1.25,1.25,13)]
 @part
 def a_ear(): H=nohead(); [ (sphere(m(.15,'#ffd257',metal=1),(s*1.05,-.06,-.34),.075,parent=H)) for s in (-1,1)]
 @part
 def a_bag():
-    c=m(.55); tube(c,[(-.62,-.36,.10),(-.1,-.80,-.55),(.55,-.80,-1.35),(.80,-.70,-1.8)],.065); box(c,(.86,-.72,-2.15),(.78,.30,.66),.12,(0,0,.4)); box(m(.55,'#dcdcdc'),(.80,-.88,-2.02),(.78,.06,.34),.05,(0,0,.4))
+    c=m(.55); tube(c,[(-.50,-.36,.06),(-.12,S(-.12,-.45,.1,.04),-.45),(.32,S(.32,-1.0,.1,.04),-1.0),(.62,-.52,-1.42)],.055); box(c,(.66,-.60,-1.72),(.66,.26,.54),.11,(0,0,.4)); box(m(.55,'#dcdcdc'),(.61,-.74,-1.61),(.66,.05,.28),.045,(0,0,.4))
 @part
 def a_phones(): H=nohead(); c=m(.3,coat=.6); tube(c,[(1.13*math.cos(a),.05,1.18*math.sin(a)) for a in np.linspace(.0,math.pi,15)],.085,parent=H); [blob([((s*1.12,.02,-.05),(.15,.28,.32))],c,.03,4,None,H) for s in (-1,1)]
 TALL='b_torso b_long b_scarf hands l_bare l_pants l_skirt l_shoes c_jacket arms tee shirt knit blouse coat puffer denim cardi a_bag a_scarf'.split()   # down to the shoes; everything else ends at the counter
