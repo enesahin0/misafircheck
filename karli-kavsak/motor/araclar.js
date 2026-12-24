@@ -1,0 +1,54 @@
+// Araç kataloğu: gövdeler ezilebilir ızgaralardan kurulur; z=0 yer düzlemidir, sonra ağırlık merkezine kaydırılır.
+const CAM = rgb(44, 66, 96), CAM2 = rgb(70, 100, 135), PLASTIK = rgb(34, 35, 42), ALTI = rgb(20, 20, 24);
+const lerp = (a, b, t) => a + (b - a) * t, shade = (c, k) => c.map(v => clamp(v * k, 0, 1));
+const prof = (pts, x) => { for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) return lerp(pts[i - 1][1], pts[i][1], (x - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0])); return pts[pts.length - 1][1]; };
+const seq = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+
+function saloon(paint, o = {}) {
+  const L = o.L || 4.25, W = o.W || 1.72, h = L / 2, hw = W / 2, s = new Shape(), van = o.wagon;
+  const top = [[-h, .86], [-h + .5, .93], [.6, .95], [1.1, .88], [h, .74]];
+  s.grid(seq(-h, h, 9), [-1, -.45, .45, 1], [0, .34, 1], (x, y, w) => { const e = Math.pow(Math.abs(x) / h, 6), half = hw * (1 - .1 * e) * (w ? 1 : .93); return [x + (w === 0 ? -Math.sign(x) * .1 * e : 0), y * half, lerp(.27, prof(top, x), w)]; },
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? paint : (f === 'sag' || f === 'sol') ? (j === 0 ? shade(paint, .55) : paint)
+      : f === 'on' ? (j === 0 ? { c: rgb(120, 122, 128) } : i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' })
+        : (j === 0 ? { c: rgb(120, 122, 128) } : i === 1 ? paint : { c: rgb(226, 40, 34), tag: 'stop' }));
+  const b0 = van ? -h + .12 : -1.42, b1 = .92, t0 = van ? -h + .4 : -.98, t1 = .22, z1 = o.h || 1.42;
+  s.grid([0, .1, .48, .56, .9, 1], [-1, -.3, .3, 1], [0, 1], (u, y, w) => [lerp(lerp(b0, b1, u), lerp(t0, t1, u), w), y * lerp(hw * .92, hw * .74, w), lerp(.88, z1, w)],
+    (f, i) => f === 'alt' ? null : f === 'ust' ? (o.roof || paint) : (f === 'sag' || f === 'sol') ? (i === 0 || i === 2 || i === 4 ? paint : i === 3 ? CAM2 : CAM) : { c: f === 'on' ? CAM2 : CAM, tag: 'cam' });
+  if (o.taksi) s.box(-.35, -.32, z1, .0, .32, z1 + .2, rgb(255, 214, 92), { tag: 'tabela' });
+  if (o.port) { for (const y of [-.5, .5]) s.box(-1.1, y - .05, z1, .15, y + .05, z1 + .09, PLASTIK); }
+  return { s, L, W, H: z1, m: o.m || 1150, com: .52, wb: L * .305, track: hw - .1, r: .33, sag: .1, damp: .32, rest: .36, power: 6.2, vmax: 34 };
+}
+function minibus(paint, stripe) {
+  const L = 5.7, W = 2, h = L / 2, s = new Shape(), top = [[-h, 2.32], [1.6, 2.36], [2.15, 2.2], [h, 1.2]];
+  s.grid([-h, -2.1, -1.3, -.5, .3, 1.1, 1.9, 2.35, h], [-1, -.4, .4, 1], [0, .22, .5, .82, 1], (x, y, w) => { const t = prof(top, x); return [x - (x === h ? w * .25 : 0), y * (w > .4 ? lerp(1, .88, (w - .4) / .6) : 1), lerp(.32, t, w)]; },
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i >= 6 ? { c: CAM2, tag: 'cam' } : paint) : (f === 'sag' || f === 'sol') ? (j === 2 && i > 0 && i < 7 ? (i === 6 ? CAM2 : CAM) : j === 1 ? stripe : j === 0 ? shade(stripe, .7) : paint)
+      : f === 'on' ? (j === 0 ? PLASTIK : j === 1 && i !== 1 ? { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' } : paint) : (j === 2 ? { c: CAM, tag: 'cam' } : j === 1 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : j === 0 ? PLASTIK : paint));
+  s.box(1.2, -.55, 2.34, 1.5, .55, 2.6, rgb(255, 224, 140), { tag: 'tabela' });
+  return { s, L, W, H: 2.36, m: 2300, com: .85, wb: 1.75, track: .88, r: .38, sag: .11, damp: .28, rest: .38, power: 5, vmax: 28 };
+}
+function kamyon(cab, box, stripe) {
+  const L = 8, W = 2.4, s = new Shape(), grey = rgb(52, 54, 62);
+  s.box(-3.95, -.5, .62, 3.6, .5, .98, grey);
+  s.grid(seq(-4, 1.75, 6), [-1.2, -.4, .4, 1.2], [0, .16, .3, 1], (x, y, w) => [x, y, lerp(1.02, 3.3, w)], (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? shade(box, 1.08) : (f === 'sag' || f === 'sol') ? (j === 1 ? stripe : box) : f === 'arka' ? (j === 0 ? (i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : grey) : shade(box, i === 1 ? .8 : .92)) : box);
+  s.grid([1.95, 2.35, 3.1, 4], [-1.12, -.4, .4, 1.12], [0, .3, .52, .9, 1], (x, y, w) => [x - (x === 4 ? Math.max(0, w - .5) * .7 : 0), y * (w > .85 ? .93 : 1), lerp(.5, 2.7, w)],
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? cab : (f === 'sag' || f === 'sol') ? (j === 2 && i === 1 ? CAM2 : j === 0 ? shade(cab, .5) : cab) : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 1 ? (i === 1 ? grey : cab) : j === 2 ? { c: CAM2, tag: 'cam' } : cab) : cab);
+  for (const y of [-.75, 0, .75]) s.box(3.05, y - .09, 2.7, 3.2, y + .09, 2.82, rgb(255, 168, 60), { tag: 'tabela' });
+  return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .13, damp: .24, rest: .45, power: 3.6, vmax: 25 };
+}
+const KATALOG = {
+  dogan: () => saloon(rgb(196, 44, 40)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
+  steysin: () => saloon(rgb(74, 116, 84), { wagon: 1, port: 1, L: 4.4, m: 1300 }), turuncu: () => saloon(rgb(222, 104, 38), { L: 3.9, wagon: 1, m: 950, h: 1.46 }),
+  dolmus: () => minibus(rgb(228, 226, 214), rgb(52, 98, 160)), kamyon: () => kamyon(rgb(214, 150, 44), rgb(214, 216, 214), rgb(178, 44, 40))
+};
+function makeVehicle(kind) {
+  const d = KATALOG[kind](), s = d.s; for (const v of s.v) v[2] -= d.com; s.o = s.v.map(v => v.slice());
+  const big = d.L > 7, r = big ? .58 : d.L > 5 ? .5 : .43, nx = Math.max(4, Math.round(d.L / (r * 1.7))), sph = [];
+  const zs = big ? [.95, 1.9, 2.72] : d.L > 5 ? [.75, 1.6] : [.68], hx = d.L / 2 - r + .06, hy = d.W / 2 - r + .03;
+  for (const z of zs) for (let i = 0; i < nx; i++) for (const y of big ? [-hy, 0, hy] : [-hy, hy]) { const x = lerp(-hx, hx, i / (nx - 1)); if (big && y === 0 && i > 0 && i < nx - 1) continue; if (big && z > 2.3 && x > 2.6) continue; sph.push([x, y, z - d.com, r]); }
+  if (d.L < 5) for (const x of [-.75, .05]) for (const y of [-.36, .36]) sph.push([x, y, 1.05 - d.com, .36]);
+  const xs = Array.isArray(d.wb) ? d.wb : [d.wb, -d.wb], wheels = [];
+  xs.forEach((x, i) => { for (const y of [-d.track, d.track]) wheels.push({ x, y, z: d.rest + d.r - d.sag - d.com, r: d.r, steer: i === 0, len: d.rest - d.sag, spin: 0, slip: 0, off: false }); });
+  return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .3, rest: .08, dim: d, crushMax: big ? .5 : .8,
+    vehicle: { wheels, rest: d.rest, sag: d.sag, damp: d.damp, power: d.power, vmax: d.vmax, grip: 1, maxSteer: big ? .55 : .62, steer: 0, steerNow: 0, throttle: 0, brake: 0, hand: 0, wreck: 0, slip: 0, speed: 0 },
+    hp: 1, far: [1, 1], lights: true, fire: 0, heat: 0, soot: 0 });
+}
