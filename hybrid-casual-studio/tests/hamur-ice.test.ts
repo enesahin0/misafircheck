@@ -3,7 +3,7 @@ import O from '../hamur/src/outlines.json';
 import { inside, type Poly } from '../hamur/src/free';
 import { Fill, Sow, area, cells, iceWord, outline, part } from '../hamur/src/ice';
 
-const P = O as unknown as Record<string, Poly>, KINDS = ['heart', 'star', 'moon', 'candy', 'tree', 'carrot', 'crown', 'man'], DT = 1 / 60;
+const P = O as unknown as Record<string, Poly>, KINDS = ['heart', 'star', 'moon', 'candy', 'tree', 'carrot', 'crown', 'man', 'flower', 'cloud', 'apple', 'fish', 'bear', 'fly'], DT = 1 / 60;
 type F = (x: number, y: number) => number;
 const cookie = (k: string): F => (x, y) => inside(P[k]!, x, y), seen: Record<string, F> = {}, zone = (k: string) => (seen[k] ??= area(cookie(k))!);
 /** a hand that goes to the nearest open place, `keep` away from the border, and is `off` beside it */

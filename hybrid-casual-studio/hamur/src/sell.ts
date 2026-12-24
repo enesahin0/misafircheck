@@ -1,12 +1,12 @@
 // The rules of the stall: what a cookie costs, what it is worth, how it goes stale, what a guest wants and offers. No pictures here, so it can be tested.
 import { type Guest, type Mood } from './crowd.ts';
-export type Shape = 'heart' | 'star' | 'moon' | 'candy' | 'tree' | 'carrot' | 'crown' | 'man'; export type Dough = 'w' | 'c'; export type Ice = 'pink' | 'white' | 'yellow' | 'choco' | 'blue' | 'purple';
+export type Shape = 'heart' | 'star' | 'moon' | 'candy' | 'tree' | 'carrot' | 'crown' | 'man' | 'flower' | 'cloud' | 'apple' | 'fish' | 'bear' | 'fly'; /** plain, cocoa, strawberry, lemon, pistachio, marbled */ export type Dough = 'w' | 'c' | 's' | 'l' | 'n' | 'm'; export type Ice = 'pink' | 'white' | 'yellow' | 'choco' | 'blue' | 'purple';
 /** q = how well it was made, 0 to 1; day = the day it was baked; pic = its picture */
 export interface Cookie { k: Shape; dough: Dough; ice: Ice; q: number; day: number; pic: string }
 /** what a perfect cookie with plain dough and free icing is worth */
-export const BASE: Record<Shape, number> = { heart: 20, star: 22, moon: 25, candy: 27, tree: 30, carrot: 32, crown: 36, man: 42 };
+export const BASE: Record<Shape, number> = { heart: 20, star: 22, moon: 25, flower: 26, candy: 27, cloud: 28, apple: 29, tree: 30, fish: 31, carrot: 32, bear: 34, crown: 36, fly: 38, man: 42 };
 /** what one cookie costs more with this, and how much more it is worth then: always clearly more than it costs */
-export const COST = { c: 2, yellow: 1, choco: 2, blue: 2, purple: 2 } as const, MORE = { c: 6, yellow: 4, choco: 6, blue: 6, purple: 7 } as const;
+export const COST = { c: 2, s: 2, l: 2, n: 3, m: 3, yellow: 1, choco: 2, blue: 2, purple: 2 } as const, MORE = { c: 6, s: 7, l: 6, n: 9, m: 10, yellow: 4, choco: 6, blue: 6, purple: 7 } as const;
 const at = (o: Readonly<Record<string, number>>, k: string) => o[k] ?? 0;
 export const costOf = (k: string) => at(COST, k), full = (c: Pick<Cookie, 'k' | 'dough' | 'ice'>) => BASE[c.k] + at(MORE, c.dough) + at(MORE, c.ice);
 /** fresh, one day old, stale; after that it is gone */
@@ -18,7 +18,7 @@ export const value = (c: Cookie, day: number) => Math.max(1, Math.round(full(c) 
 export const likes = (q: number, age: number, mood: Mood = 'fair') => (q >= 0.9 ? 0.98 : q >= 0.7 ? 0.88 : q >= 0.5 ? 0.55 : 0.2) * [1, 0.92, 0.45][Math.min(2, age)]! * (mood === 'picky' && q < 0.85 ? 0.7 : 1);
 /** what a guest came for; no k = any good cookie */ export interface Wish { k?: Shape; ice?: Ice; dough?: Dough }
 export type R = () => number; const pick = <T>(r: R, l: readonly T[]) => l[Math.floor(r() * l.length)]!;
-export function wish(r: R, stock: readonly Cookie[], shapes: readonly Shape[]): Wish { const p = r(); if (p < 0.2 || !stock.length) return p < 0.2 ? {} : { k: pick(r, shapes) }; if (p < 0.72) { const c = pick(r, stock); return r() < 0.4 ? { k: c.k, ice: c.ice } : c.dough === 'c' && r() < 0.5 ? { k: c.k, dough: 'c' } : { k: c.k }; } return { k: pick(r, shapes) }; }
+export function wish(r: R, stock: readonly Cookie[], shapes: readonly Shape[]): Wish { const p = r(); if (p < 0.2 || !stock.length) return p < 0.2 ? {} : { k: pick(r, shapes) }; if (p < 0.72) { const c = pick(r, stock); return r() < 0.4 ? { k: c.k, ice: c.ice } : c.dough !== 'w' && r() < 0.5 ? { k: c.k, dough: c.dough } : { k: c.k }; } return { k: pick(r, shapes) }; }
 /** 2 = just what was asked for, 1 = the right shape, 0 = something else */
 export const match = (w: Wish, c: Cookie) => (!w.k ? 1 : c.k !== w.k ? 0 : (w.ice && w.ice !== c.ice) || (w.dough && w.dough !== c.dough) ? 1 : w.ice || w.dough ? 2 : 1);
 /** the cookie the guest points at: the best match, then the better one; -1 = nothing for this guest */
@@ -30,8 +30,12 @@ export function offer(r: R, g: Pick<Guest, 'mood'>, w: Wish, stock: readonly Coo
 export const again = (r: R, g: Pick<Guest, 'mood'>, o: Offer): number | null => (r() < STAY[g.mood] ? Math.max(o.coins + 1, Math.round(o.coins + (o.worth * 1.08 - o.coins) * (0.55 + 0.45 * r()))) : null);
 /** guests on one day */ export const crowd = (day: number) => (day === 1 ? 4 : day < 4 ? 5 : day < 8 ? 6 : 7);
 /** places in the case and on one tray */ export const ROOM = 8, TRAY = 4;
-/** what can be bought in the evening, cheap things first */
-export const GOODS = [['candy', 40], ['choco', 45], ['c', 60], ['yellow', 55], ['pin', 80], ['tree', 100], ['blue', 90], ['carrot', 130], ['purple', 120], ['crown', 180], ['man', 240]] as const; export type Good = (typeof GOODS)[number][0];
+/** what can be bought in the evening: cutters, doughs, then icings and the pin, cheap things first */
+export const GOODS = [['flower', 35], ['candy', 40], ['cloud', 60], ['apple', 80], ['tree', 100], ['fish', 115], ['carrot', 130], ['bear', 150], ['crown', 180], ['fly', 210], ['man', 240], ['s', 50], ['c', 60], ['l', 90], ['n', 140], ['m', 200], ['choco', 45], ['yellow', 55], ['pin', 80], ['blue', 90], ['purple', 120]] as const; export type Good = (typeof GOODS)[number][0];
 export const FREE_SHAPES: readonly Shape[] = ['heart', 'star', 'moon'], FREE_ICE: readonly Ice[] = ['pink', 'white'];
 export const shapesOf = (own: readonly string[]): Shape[] => (Object.keys(BASE) as Shape[]).filter((k) => FREE_SHAPES.includes(k) || own.includes(k)), icesOf = (own: readonly string[]): Ice[] => (['pink', 'white', 'yellow', 'choco', 'blue', 'purple'] as const).filter((k) => FREE_ICE.includes(k) || own.includes(k));
-/** the next three things on offer */ export const onSale = (own: readonly string[]) => GOODS.filter(([g]) => !own.includes(g)).slice(0, 3);
+export const DOUGHS: readonly Dough[] = ['w', 's', 'c', 'l', 'n', 'm'], doughsOf = (own: readonly string[]) => DOUGHS.filter((k) => k === 'w' || own.includes(k));
+/** a present from the master on the second morning */ export const GIFT = ['flower', 's'] as const;
+const sort = (g: string) => (g in BASE ? 0 : (DOUGHS as readonly string[]).includes(g) ? 1 : 2);
+/** three things on offer: the next cutter, the next dough, the next icing; when one kind is sold out, more of the others */
+export const onSale = (own: readonly string[]) => { const l = GOODS.filter(([g]) => !own.includes(g)), a = [0, 1, 2].flatMap((n) => l.filter(([g]) => sort(g) === n).slice(0, 1)); return [...a, ...l.filter((g) => !a.includes(g))].slice(0, 3); };

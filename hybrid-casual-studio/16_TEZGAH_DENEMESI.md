@@ -27,16 +27,39 @@ Kurucu: "iyi pizza kötü pizza gibi bişeye çevircez, insanlar ürettiklerini 
 - Eski sürümdeki un parası burada yok.
 - Aynı müşteriler sayfa yenilense de aynı sırayla gelir; gün ortasında kapanan oyun kaldığı müşteriden sürer.
 
+## Kalıplar ve hamurlar (4. tur)
+| Kalıp | Fiyatı | Dükkânda |  | Hamur | Dükkânda | Kurabiye başına |
+|---|---|---|---|---|---|---|
+| Kalp 20, yıldız 22, ay 25 | | baştan var | | Sade | baştan var | bedava |
+| Çiçek | 26 | 2. gün hediye | | Çilekli | 2. gün hediye | 2 |
+| Şeker | 27 | 40 | | Kakaolu | 60 | 2 |
+| Bulut | 28 | 60 | | Limonlu | 90 | 2 |
+| Elma | 29 | 80 | | Fıstıklı | 140 | 3 |
+| Ağaç | 30 | 100 | | Ebruli | 200 | 3 |
+| Balık | 31 | 115 | | | | |
+| Havuç | 32 | 130 | | | | |
+| Ayıcık | 34 | 150 | | | | |
+| Taç | 36 | 180 | | | | |
+| Kelebek | 38 | 210 | | | | |
+| Adam | 42 | 240 | | | | |
+
+- **Hediye:** ikinci günün sabahı usta çiçek kalıbını ve çilekli hamuru verir; yenilik hemen görülsün diye.
+- **Akşam dükkânı** her zaman bir kalıp, bir hamur, bir krema (ya da merdane) sunar; oyuncu seçer. Fiyatlar `GOODS` içinde.
+- **Hamur seçimi:** Yoğur'un yanındaki hamur topu. Dokununca hepsi içindeki malzemeyle (çilek, limon, fıstık, çikolata, başak) büyük görünür.
+- Kalıp sekizi geçince ikinci sayfa açılır, sığmayan küçültülmez. Kullanılmamış yeni şeyde "Yeni" yazar.
+- Süsleme bitince ayıcığa, balığa ve adama göz, çiçeğe orta, kelebeğe gövde boncuğu konur.
+- **"Her şeyi aç (deneme)"** ayarlarda; yalnız denemek için, kaydı bozmaz. **Yayından önce kaldırılacak.**
+
 ## Müşteriler
 Yaş, cinsiyet, ten, göz, saç (renk ve şekil), iç giysi, dış giysi, desen, takı ve isim rastgele birleşir. Mevsim beş günde bir değişir: kışın mont, atkı, bere; yazın tişört ve hasır şapka. Yaşlıların saçı ağarır.
 
 ## Dosyalar
-`hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `tale.ts` (hikâye), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `tests/hamur-stall.test.ts`.
+`hamur/src/sell.ts` (fiyat, teklif, satılacaklar), `crowd.ts` (rastgele müşteri), `stall.ts` + `stall.css` (ekranlar), `tale.ts` (hikâye), `hamur/art/crowd.py`, `stall.py`, `crowd_pack.py`, `honey.py` (çizimler), `bake.py` + `more_pack.py` (yeni kalıp ve hamurlar, `hamur/src/more/`), `tests/hamur-stall.test.ts`.
 
 ## Kurucunun reddettikleri
 Kuşlara verme, indirim sepeti, poğaça, simit, pizza, baklava.
 
 ## Beğenilirse sıradakiler
-Yeni şekiller ve hamur renkleri, süs seçimi, sandviç ve dolgulu kurabiye, özel siparişler, kurabiye albümü, geri gelen müşteriler, yeni fırın ve makineler. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
+Süs seçimi, sandviç ve dolgulu kurabiye, özel siparişler, kurabiye albümü, geri gelen müşteriler, yeni fırın ve makineler. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
 
 Deneme sayfası (özel): https://claude.ai/artifact/L2JzzpYiD9VubAYyZhCeWj

@@ -19,6 +19,7 @@ def cr(P,n=5):
 def rnd(p,r): return p.buffer(-r,24).buffer(2*r,24).buffer(-r,24)
 def outline(k):
     """cell units, y downwards, sits on the cells of the shape"""
+    if k in NEW: g=new_shape(k); x0,y0,x1,y1=g.bounds; return affinity.translate(g,-(x0+x1)/2,-(y0+y1)/2)
     if k=='dot': return Point(.5,.5).buffer(.44,40)
     if k=='heart': return rnd(Polygon(bez((1,1.93),((.5,1.6),(.04,1.2),(.04,.68)),((.04,0),(.8,-.05),(1,.42)),((1.2,-.05),(1.96,0),(1.96,.68)),((1.96,1.2),(1.5,1.6),(1,1.93)))),.13)
     if k=='star': return rnd(Polygon([(1.5+math.cos(-math.pi/2+i*math.pi/5)*(.80 if i%2 else 1.52),1.58+math.sin(-math.pi/2+i*math.pi/5)*(.80 if i%2 else 1.52)) for i in range(10)]),.10)
@@ -29,7 +30,19 @@ def outline(k):
         b=Polygon(cr([(.5,.72),(.80,.74),(.93,.98),(.86,1.5),(.70,2.2),(.5,2.94),(.30,2.2),(.14,1.5),(.07,.98),(.20,.74)])); g=unary_union([Polygon(cr([(.5+dx*.0,.82),(.5+dx-.13,.40),(.5+dx*1.25,.08),(.5+dx+.13,.40)])) for dx in (-.24,0,.24)]); return rnd(unary_union([b,g]).buffer(.03),.05)
     if k=='candy': return rnd(unary_union([Point(1,.5).buffer(.43,40),Polygon([(.80,.5),(.06,.06),(.16,.5),(.06,.94)]).buffer(.03),Polygon([(1.2,.5),(1.94,.06),(1.84,.5),(1.94,.94)]).buffer(.03)]),.05)
     if k=='crown': return rnd(Polygon([(.10,.10),(.86,1.02),(1.5,.55),(2.14,1.02),(2.90,.10),(2.72,1.93),(.28,1.93)]).union(Point(.14,.20).buffer(.15)).union(Point(2.86,.20).buffer(.15)).union(Point(1.5,.60).buffer(.15)),.07)
-def size(k): c=SHAPES[k]['cells']; return max(a for a,_ in c)+1,max(b for _,b in c)+1
+def ell(x,y,a,b,t=0): return affinity.translate(affinity.rotate(affinity.scale(Point(0,0).buffer(1,48),a,b),t),x,y)
+def new_shape(k):
+    """the shapes of the stall, around 0,0, y downwards; every bridge is wide enough for a cookie that does not break"""
+    if k=='flower': return rnd(unary_union([Point(math.sin(a)*.68,-math.cos(a)*.68).buffer(.50,40) for a in np.arange(5)*2*math.pi/5]+[Point(0,0).buffer(.62,40)]),.05)
+    if k=='cloud': return rnd(unary_union([Point(-.80,.22).buffer(.47,40),Point(-.22,-.22).buffer(.62,40),Point(.48,-.06).buffer(.52,40),Point(.95,.30).buffer(.39,40),sbox(-.80,.10,.95,.69)]),.07)
+    if k=='fish': return rnd(unary_union([ell(-.22,0,1.02,.66),Polygon([(.50,0),(1.32,-.66),(1.12,0),(1.32,.66)]).buffer(.05),Polygon([(-.50,-.50),(.02,-.98),(.38,-.36)]).buffer(.05),Polygon([(-.20,.55),(.14,.90),(.32,.40)]).buffer(.05)]),.06)
+    if k=='apple': return rnd(unary_union([ell(-.36,.16,.66,.86,8),ell(.36,.16,.66,.86,-8),Polygon([(-.09,-.45),(-.15,-1.18),(.07,-1.18),(.10,-.45)]).buffer(.02),ell(.52,-.86,.40,.21,-30),Polygon([(0,-.70),(.40,-.92),(.46,-.66),(.04,-.50)])]),.05)
+    if k=='bear': return rnd(unary_union([ell(0,.14,1.06,.94),Point(-.74,-.64).buffer(.37,40),Point(.74,-.64).buffer(.37,40)]),.06)
+    if k=='fly': return rnd(unary_union([ell(s*.68,-.42,.66,.54,s*-32) for s in (-1,1)]+[ell(s*.52,.48,.50,.44,s*30) for s in (-1,1)]+[ell(0,.02,.19,.86)]),.06)
+NEW=('flower','cloud','fish','apple','bear','fly')
+def size(k):
+    if k in NEW: return 0,0
+    c=SHAPES[k]['cells']; return max(a for a,_ in c)+1,max(b for _,b in c)+1
 def polys(g): return [g] if g.geom_type=='Polygon' else [x for x in getattr(g,'geoms',[]) if x.area>.004]
 def centre(k,g): w,h=size(k); return affinity.translate(affinity.scale(g,1,-1,origin=(0,0)),-w/2,h/2)
 def ring(co,step=.02):
@@ -63,6 +76,21 @@ def nmat(a,b,scale=3.2,lo=.42,hi=.62,rough=.8,bump=.25,sss=.0,coat=0,bs=16,spots
 TONE=''   # '' plain dough, 'c' cocoa, 'm' marbled, 'y' turmeric yellow, 'b' blueberry, 'g' both kneaded together
 # light, lighter, edge, (specks: colour, size, how many) for raw and baked; each colour also has its own specks, for eyes that mix colours up
 DYE=dict(y=(('#fbd51f','#ffe74a','#e0a80f',('#e58a12',15,.64)),('#f0c01c','#f7d238','#b57a10',('#c96f0e',15,.64))),b=(('#6d92e6','#86a7f0','#4a68bd',('#3d4ea8',7,.63)),('#5a7cd0','#6d8fdd','#3a4f98',('#33418c',7,.63))),g=(('#7cc653','#95d56d','#549a35',('#f6ec7a',12,.64)),('#69ad42','#7ebd55','#45761f',('#e2d45c',12,.64))))
+# the doughs of the stall: s strawberry, l lemon, n pistachio
+DYE.update(s=(('#f48fa9','#fbb0c2','#cf6482',('#c22a55',13,.63)),('#dd6f8a','#e98aa0','#a03f5a',('#9e1f45',13,.63))),l=(('#ffe22e','#fff07a','#dfae14',('#fffbe0',12,.64)),('#f6cd1e','#fde052','#b98510',('#fff0b0',12,.64))),n=(('#a8d077','#c3e29b','#78a048',('#5c8a30',13,.62)),('#90b85c','#a9cd79','#5d7d31',('#4a6d26',13,.62))))
+def lump(c):
+    """a ball of dough with what gives it its taste: the button of a dough"""
+    global TONE; TONE='' if c=='w' else c; blob([((0,0,.52),(.80,.74,.52)),((-.22,.10,.70),(.50,.46,.40)),((.26,-.12,.60),(.52,.48,.42))],rawm(),.03,10); G=mat('#4fa53a',.5)
+    if c=='s':
+        for x,y,k in ((.62,-.74,1),(.98,-.42,.78)): 
+            blob([((x,y,.34*k),(.30*k,.28*k,.26*k)),((x,y-.10*k,.16*k),(.20*k,.20*k,.18*k))],mat('#e8213f',.25,coat=1),.02,6); [tube(G,[(x,y+.02,.58*k),(x+.24*k*math.cos(a),y+.02+.22*k*math.sin(a),.54*k)],.05*k,taper=[1,.3]) for a in np.arange(6)*1.047]
+            [sphere(mat('#ffe27a',.4),(x+.27*k*math.cos(a)*math.cos(b),y+.26*k*math.sin(a)*math.cos(b),.30*k+.24*k*math.sin(b)),(.022,)*3) for a in np.linspace(3.4,6.0,6) for b in (.05,.55)]
+    if c=='l': q=empty((.66,-.66,.36),(math.radians(62),0,math.radians(8))); cyl(mat('#ffd21f',.4,coat=.6),(0,0,0),.42,.16,.04,parent=q); cyl(mat('#fffbe6',.5),(0,0,.09),.37,.02,.01,parent=q); [shape2d(mat('#ffe14d',.2,coat=1),[(.05*math.cos(a+.26),.05*math.sin(a+.26))]+[(.33*math.cos(a+t),.33*math.sin(a+t)) for t in np.linspace(.07,.45,6)],.01,.008,(0,0,.105),(0,0,0),1,q) for a in np.arange(8)*math.pi/4]
+    if c=='n':
+        for x,y,t in ((.60,-.70,.4),(.98,-.40,-.6),(.30,-.92,1.3)): q=empty((x,y,.16),(0,0,t)); sphere(mat('#e9d3a6',.5),(0,0,0),(.27,.19,.15),parent=q); sphere(mat('#8fbf3f',.5),(.03,0,.07),(.22,.11,.12),parent=q)
+    if c in 'cm':
+        for x,y,t,z in ((.66,-.68,.35,.10),(.86,-.46,-.3,.29)): q=empty((x,y,z),(0,0,t)); B=mat('#5a2c14',.3,coat=.6); box(B,(0,0,0),(.62,.46,.16),.03,parent=q); [box(mat('#6d3819',.3,coat=.6),(a,b,.09),(.25,.18,.05),.02,parent=q) for a in (-.15,.15) for b in (-.11,.11)]
+    if c=='w': q=empty((.72,-.66,.10),(0,0,.5)); W=mat('#e6b04a',.5); tube(W,[(-.1,-.5,0),(0,.4,.02)],.03,parent=q); [sphere(W,(s*.09,-.02+.13*i,.05),(.07,.12,.06),(0,0,-s*.5),parent=q) for i in range(4) for s in (-1,1)]; sphere(W,(.01,.54,.04),(.06,.12,.06),parent=q)
 GLAZE=dict(y='#ffdc2e',b='#4f83f2',g='#6fcf3c')   # the icing of a dyed cookie
 dyem=lambda k: (lambda d:nmat(d[0],d[1],3,.35,.65,.75 if not k else .62,.18 if not k else .35,.15 if not k else 0,edge=d[2],spots=d[3]))(DYE[TONE][k])
 rawm=lambda: dyem(0) if TONE in DYE else nmat('#74452a','#855234',3,.35,.65,.75,.18,.10,edge='#55301a') if TONE=='c' else nmat('#f3cf95','#fae3b8',3,.35,.65,.75,.18,.15,edge='#c99058' if TONE else '#e2ac66',swirl='#7a4629' if TONE else None)
@@ -161,7 +189,8 @@ def sprite(f,name,W=4.2,Hh=4.2,spp=30 if UNIT>=160 else 22,shadow=True):
 if __name__=='__main__':
     for a in sys.argv[1:]:
         t,k=a.split('_'); TONE=''
-        if t[0] in 'cmybg' and t[1:] in ('raw','plain','done','full'): TONE,t=t[0],t[1:]
+        if t[0] in 'cmybgsln' and t[1:] in ('raw','plain','done','full'): TONE,t=t[0],t[1:]
         if a=='chip_x': SHAPES['x']=0; W,Hh=.9,.9
+        elif t=='ball': W,Hh=3.3,2.7
         else: W,Hh=4.2,4.2
-        sprite(dict(cut=lambda:cutter(k),raw=lambda:raw(k),full=lambda:full(k),done=lambda:drizzle(k) if TONE=='m' else baked(k),plain=lambda:baked(k,True),choc=lambda:baked(k,choc=True),chip=lambda:chips())[t],a+'.png',W,Hh)
+        sprite(dict(cut=lambda:cutter(k),raw=lambda:raw(k),full=lambda:full(k),done=lambda:drizzle(k) if TONE=='m' else baked(k),plain=lambda:baked(k,True),choc=lambda:baked(k,choc=True),chip=lambda:chips(),ball=lambda:lump(k))[t],a+'.png',W,Hh)

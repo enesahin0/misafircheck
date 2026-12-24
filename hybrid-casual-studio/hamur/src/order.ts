@@ -19,7 +19,7 @@ export function slip(t: readonly (readonly Kind[])[], how: 'riddle' | 'memory', 
 }
 function shuffle<T>(a: readonly T[], rnd: () => number) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; }
 /** Every riddle fits one cutter only. They are about the thing, never about the player or the guest. */
-export const RIDDLES: Record<'tr' | 'en', Record<Kind, string[]>> = {
+export const RIDDLES: Record<'tr' | 'en', Record<Exclude<Kind, 'flower' | 'cloud' | 'apple' | 'fish' | 'bear' | 'fly'>, string[]> & { [k in Kind]?: string[] }> = {
   tr: {
     moon: ['Gece çıkar, her gün şekil değiştirir.', 'Bazen incecik, bazen yusyuvarlak.', 'Gökte bir tane, denizi o çeker.', 'Astronotlar oraya ayak bastı.'],
     star: ['Gündüz kaybolur, gece göz kırpar.', 'Beş köşesi var, gökte binlercesi.', 'Kayarken gören dilek tutar.', 'İyi otelde beş tane bulunur.'],

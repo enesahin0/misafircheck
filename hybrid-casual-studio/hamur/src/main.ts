@@ -10,15 +10,15 @@ import { type Hand, type HandLevel, createHand } from './hand.ts';
 import { createFront } from './front.ts';
 import { type Floor, type Wall, PRICE, back_, bill, canBuy, known, pay, target } from './street.ts';
 import { RIDDLES, bakeScore, extra as bonus, order as orderOf, slip as slipOf } from './order.ts';
-import { guest as someone } from './crowd.ts'; import { type Made, type StallSave, createStall, portrait } from './stall.ts';
+import { guest as someone } from './crowd.ts'; import { MOREART, type Made, type StallSave, createStall, portrait } from './stall.ts';
 import BAG from './deco/bag.webp?url';
 import HL from './hand.json' with { type: 'json' };
-const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => (n === 'bag' ? BAG : ART[`./art/${n}.webp`]) ?? '';
+const ART = import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>, art = (n: string) => (n === 'bag' ? BAG : ART[`./art/${n}.webp`] ?? (STALL ? MOREART[`./more/${n}.webp`] : '')) ?? '';
 /** the game with rolling, cutting and icing by hand (npm run hamur:elle); without it the old game on squares is built */
 declare const __HAND__: boolean; const HAND = typeof __HAND__ === 'boolean' && __HAND__;
 /** the trial with the stall (npm run hamur:tezgah): the player plans every tray and sells the cookies to guests */
 declare const __STALL__: boolean; const STALL = HAND && typeof __STALL__ === 'boolean' && __STALL__;
-const CODES: Record<string, number> = { w: 1, c: 3, y: 5, b: 6 }, HLV = HL as unknown as HandLevel[], NH = HLV.length - 1, asLevel = (l: HandLevel): Level => { const w = Math.round(Math.sqrt(l.a * 1.2)), h = Math.max(2, Math.round(l.a / w)), d = l.d; return { w, h, ...(d ? { tone: l.c!.join(''), c: Array.from({ length: w * h }, (_, i) => CODES[(d.ax ? Math.floor(i / w) < h / 2 : i % w < w / 2) ? d.a : d.b]!) } : {}), order: l.t.flat(), first: l.t[1] ? l.t[0]!.length : undefined, par: l.k, spare: 0 }; };
+const CODES: Record<string, number> = { w: 1, c: 3, y: 5, b: 6 }, HLV = HL as unknown as HandLevel[], NH = HLV.length - 1, asLevel = (l: HandLevel): Level => { const w = Math.round(Math.sqrt(l.a * 1.2)), h = Math.max(2, Math.round(l.a / w)), d = l.d; return { w, h, ...(d ? { tone: l.c!.join(''), c: Array.from({ length: w * h }, (_, i) => CODES[(d.ax ? Math.floor(i / w) < h / 2 : i % w < w / 2) ? d.a : d.b]!) } : {}), order: l.t.flat() as Level['order'], first: l.t[1] ? l.t[0]!.length : undefined, par: l.k, spare: 0 }; };
 const LEVELS = HAND ? HLV.slice(0, NH).map(asLevel) : OLD, BOXES = HAND ? HLV.slice(NH).map(asLevel) : OLD_BOXES, NEED = HAND ? [5, 11, 19, 30, 45, 63, 86, 112] : OLD_NEED;
 /** after the last level the later ones come round again */ const nth = (i: number) => (i < LEVELS.length ? i : 20 + ((i * 11) % (LEVELS.length - 20))), level = (i: number): Level => (STALL ? asLevel(stall.level()) : LEVELS[nth(i)]!);
 const BREADS = ['pogaca', 'simit', 'baget', 'kruvasan', 'corek', 'pide', 'ekmek', 'ev'], KEY = STALL ? 'cookiemood-tezgah-v1' : HAND ? 'cookiemood-elle-v1' : 'sonhamur-v1';
@@ -65,7 +65,7 @@ type Slot = { gone?: boolean; tr: 0 | 1; k: Kind; choc: boolean; tone: Tone; box
 /** `cur` = the tray on the counter. Four cookies fit on one, so a bigger order has two: the full one slides away and an empty one comes */
 let slots: Slot[] = [], cur: 0 | 1 = 0; const here = (i: number) => slots[i]?.tr === cur;
 /** how wide each cookie really is, in squares: the room between them is shared out evenly by eye */
-const WIDE: Record<Kind, number> = { dot: 0.86, candy: 1.89, moon: 1.83, carrot: 0.9, heart: 1.89, tree: 2.62, star: 2.67, crown: 3, man: 2.9 };
+const WIDE: Record<Kind, number> = { dot: 0.86, candy: 1.89, moon: 1.83, carrot: 0.9, heart: 1.89, tree: 2.62, star: 2.67, crown: 3, man: 2.9, ...{ flower: 2.29, cloud: 2.61, apple: 2.05, fish: 2.6, bear: 2.22, fly: 2.62 } };
 const box = { tw: 0, th: 0, tx: 0, ty: 0 };
 /** the part of the game that is played by hand; it shares the counter, the dough and the tray with the rest */
 const hg: Hand = HAND ? createHand({ F, dough, canvas: cv, pin, pinPart, tray, slotsEl, info: chipsEl, kbar, main: kneadB, fly, box, el, pic: STALL ? (n, c, p) => pic(n.replace(/^raw_/, 'hraw_'), c, p) : pic, art: STALL ? (n) => art(n.replace(/^raw_/, 'hraw_')) : art, say: (s) => sayIt(s), show: (s) => show(s) }) : (null as unknown as Hand), handLevel = () => (STALL ? stall.level() : HLV[boxN < 0 ? nth(lvN) : NH + boxN]!);
@@ -145,7 +145,7 @@ const plate = () => { sign.textContent = title(); };
 /** the slip of the order: riddles, or pictures that are covered after a moment. The player picks the cutters before the dough comes */
 async function ask_() {
   const my = run, how = ord.slip!, S = slipOf(handLevel().t, how, lvN), m = sheet(title()), said = RIDDLES[lang], my_ = () => my === run && m.isConnected; m.classList.add('low', 'slip'); m.firstElementChild!.className = save.boxes ? 'plate gold' : 'plate'; const head = el('b', 'head', m, how === 'riddle' ? t.riddleT : t.memoryT), paper = el('div', 'paper ' + how, m);
-  const L_ = S.lines.map((v) => { const d = el('div', 'line', paper), h = el('span', 'qdisc', d); if (how === 'memory' || !v.ask) pic('done_' + v.k, '', h); if (v.n > 1) el('i', '', d, '×' + v.n); if (how === 'riddle' && v.ask) { const r = said[v.k]; el('p', '', d, r[Math.floor(Math.random() * r.length)]!); d.prepend(h); } return { ...v, d, h, ok: !v.ask }; });
+  const L_ = S.lines.map((v) => { const d = el('div', 'line', paper), h = el('span', 'qdisc', d); if (how === 'memory' || !v.ask) pic('done_' + v.k, '', h); if (v.n > 1) el('i', '', d, '×' + v.n); if (how === 'riddle' && v.ask) { const r = said[v.k]!; el('p', '', d, r[Math.floor(Math.random() * r.length)]!); d.prepend(h); } return { ...v, d, h, ok: !v.ask }; });
   const now = () => L_.find((v) => !v.ok), mark = () => { if (how === 'riddle') { const c = now(); L_.forEach((v) => v.d.classList.toggle('on', v === c)); } };
   const grid = el('div', 'picks', m), wrong: HTMLElement[] = []; let shut = how === 'memory';
   const end = async () => { shut = true; snd.tune([0, 4, 7, 12], 0.08, 0.5); buzz(30); hint.disabled = true; m.classList.add('good'); await wait(calm ? 200 : 850); if (my_()) void begin(lvN, boxN); };
@@ -367,6 +367,7 @@ function settings() {
   const inGame = mode === 'play' || (HAND && hg.on), m = sheet(t.settings), row = (s: string, v: () => string, f: () => void) => { const d = el('div', 'setrow', m); el('span', '', d, s); const b = btn('sw2', v(), () => { f(); b.textContent = v(); b.classList.toggle('off', b.textContent === t.off); }, d); b.classList.toggle('off', v() === t.off); };
   row(t.soundL, () => (save.mute ? t.off : t.on), () => { save.mute = !save.mute; snd.mute(save.mute); keep(); }); row(t.buzzL, () => (save.still ? t.off : t.on), () => { save.still = !save.still; feel.on = !save.still; keep(); buzz(30); });
   row(t.langL, () => (lang === 'tr' ? 'Türkçe' : 'English'), () => { save.lang = lang === 'tr' ? 'en' : 'tr'; speak(save.lang); keep(); words(); if (mode === 'menu') home(); else if (mode === 'goals') { if (!HAND) signUI(); } else if (HAND && hg.on) { plate(); hg.words(); } else status(); settings(); });
+  /* only while the stall is tried out: everything open at once */ if (STALL) btn('big cream', stall.all ? (lang === 'tr' ? 'Her şey açık ✓' : 'Everything open ✓') : lang === 'tr' ? 'Her şeyi aç (deneme)' : 'Open everything (test)', () => { stall.all = !stall.all; modal.className = 'modal'; if (F.dataset.on !== 'menu' && stall.on) void stall.start(); }, m);
   if (STALL && mode === 'menu') btn('big cream', lang === 'tr' ? 'Hikâyeyi izle' : 'Watch the story', () => { modal.className = 'modal'; void stall.tale(); }, m);
   if (inGame) btn('big cream', t.again, () => { run++; mode = 'still'; if (HAND) void onward(boxN, lvN); else void begin(lvN, boxN); }, m); btn('big red', t.ok, () => { modal.className = 'modal'; if (mode === 'goals') brief(); }, m);
 }
