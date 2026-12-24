@@ -73,7 +73,7 @@ export function createStall(d: Deps) {
   const PANES = [[28.9, 51.6, 10, 15.6], [40.3, 51.6, 10, 15.6], [59.7, 53, 9.2, 16]] as const;
   function weather(p: HTMLElement, k: Sky, n: number) { const r = dice(7); for (let i = 0; i < n; i++) { const e = el('i', 'wx ' + k, p); e.style.cssText = `left:${Math.round(r() * 100)}%;--s:${(0.7 + r() * 0.6).toFixed(2)};animation-delay:${(-r() * 9).toFixed(2)}s;animation-duration:${(k === 'rain' ? 0.6 + r() * 0.25 : 4.5 + r() * 3).toFixed(2)}s`; } }
   /** what hangs in the room: the player's own things and the season */
-  function dress(rm: HTMLElement) { const z = today().season, lay = (n: string) => { const u = d.art('st_d_' + n); if (u) pic('st_d_' + n, 'deco', rm); }; const k = sky(); if (z?.out || k === 'snow') lay('snow'); else if (z?.id === 'blossom' || k === 'petals') lay('petal'); if (k && !d.calm) for (const [x, y, a, b] of PANES) { const e = el('div', 'pane', rm); e.style.cssText = `left:${x}%;top:${y}%;width:${a}%;height:${b}%`; weather(e, k, k === 'rain' ? 9 : 7); } for (const g of L().deco) if (!(g === 'lights' && z?.deco === 'pine')) lay(g); lay(z?.deco ?? 'base');  }
+  function dress(rm: HTMLElement) { const z = today().season, lay = (n: string) => { const u = d.art('st_d_' + n); if (u) pic('st_d_' + n, 'deco', rm); }; const k = sky(); if (z?.out || k === 'snow') { lay('snow'); const u = d.art('st_d_snowd'); if (u) pic('st_d_snowd', 'deco snwd', rm); } else if (z?.id === 'blossom' || k === 'petals') lay('petal'); if (k && !d.calm) for (const [x, y, a, b] of PANES) { const e = el('div', 'pane', rm); e.style.cssText = `left:${x}%;top:${y}%;width:${a}%;height:${b}%`; weather(e, k, k === 'rain' ? 9 : 7); } for (const g of L().deco) if (!(g === 'lights' && z?.deco === 'pine')) lay(g); lay(z?.deco ?? 'base');  }
   /** the first page wears the season too */
   const fest = el('div', 'fest', F); function menu() { fest.innerHTML = ''; const n = today(), z = n.season, k = z?.sky ?? null; if (z && z.deco !== 'base') { const u = d.art('gl_' + z.deco); if (u) pic('gl_' + z.deco, 'gl', fest); } if (k && !d.calm) { const e = el('div', 'fall', fest); weather(e, k, 16); } }
 
@@ -135,7 +135,7 @@ export function createStall(d: Deps) {
   }
 
   // ---------- the shop is open ----------
-  /** where the picture of the open door lies on the picture of the room */ const DOOR = { left: '54.76%', top: '38.66%', width: '21.98%' }; let door!: HTMLImageElement; const swing = (o: boolean) => { door.classList.toggle('on', o); snd.play('door', { v: o ? 0.35 : 0.2, rate: o ? 1.3 : 1.1 }); if (o) snd.tune([12, 19], 0.12, 0.3); };
+  /** where the picture of the open door lies on the picture of the room */ const DOOR = { left: '54.76%', top: '38.66%', width: '21.98%' }; let door!: HTMLImageElement; const swing = (o: boolean) => { door.classList.toggle('on', o); door.parentElement?.classList.toggle('ajar', o); snd.play('door', { v: o ? 0.35 : 0.2, rate: o ? 1.3 : 1.1 }); if (o) snd.tune([12, 19], 0.12, 0.3); };
   let spots: HTMLElement[] = [], purse!: HTMLElement, dots!: HTMLElement, says!: HTMLElement, worthE!: HTMLElement, deal!: HTMLElement, G: { e: HTMLElement; g: Guest; set: (l: Look) => Promise<void> } | null = null, choice: ((b: boolean) => void) | null = null;
   const PX = [0.159, 0.386, 0.614, 0.841], PY = [0.405, 0.722], place = (i: number) => [PX[i % 4]!, PY[i >> 2]!] as const;
   function build() {

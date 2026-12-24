@@ -68,3 +68,4 @@
 @media (max-height:740px){.buy2 .g,.buy2 .g .evi{height:46px}.buy2 .g .evi{width:46px}.buy2 .g img:not(.evi):not(.bl):not(.pn){width:66px;height:66px}.sums div{padding:2px 8px 0}.sums .tot{padding-top:4px}.joy{margin:2px 0 0}.evp{width:104px;height:104px}}
 #frame .boxl b img,#frame .ahead img,#frame .ices.tops small img{display:inline-block}.outs .pp{width:calc(100% + 14px);max-width:92px;margin:0 -7px}.outs .pp img{width:100%;height:auto;aspect-ratio:1}
 @media (max-height:740px){.buy2 .g .bl{width:44px}}
+.room9 .snwd{opacity:0;transition:opacity .16s}.room9.ajar .snwd{opacity:1}
