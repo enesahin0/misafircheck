@@ -112,8 +112,8 @@ class Physics {
 
 // Çarpma noktasındaki köşeleri ve çarpışma kürelerini itme yönünde kalıcı olarak kaydırır.
 function crush(b, x, dir, depth, R, rnd) {
-  const l = b.inv(V.sub(x, b.p)), n = b.inv(dir), s = b.shape;
+  const l = b.inv(V.sub(x, b.p)), n = b.inv(dir), s = b.shape; if (l[2] < .4 && Math.abs(n[2]) < .5) n[2] += .3;
   s.v.forEach((v, i) => { const d = Math.hypot(v[0] - l[0], v[1] - l[1], (v[2] - l[2]) * .8); if (d > R) return; const o = s.o[i], k = (1 - d / R), a = depth * k * (1.15 + .5 * Math.sin(i * 12.9898));
-    for (let j = 0; j < 3; j++) { const lim = b.crushMax || .75; v[j] = clamp(v[j] + n[j] * a + (rnd() - .5) * a * .5, o[j] - lim, o[j] + lim); } });
+    for (let j = 0; j < 3; j++) { const lim = (b.crushMax || .75) * (j === 2 ? .45 : 1); v[j] = clamp(v[j] + n[j] * a + (rnd() - .5) * a * .5, o[j] - lim, o[j] + lim); } });
   b.sph.forEach((v, i) => { const d = Math.hypot(v[0] - l[0], v[1] - l[1], v[2] - l[2]); if (d > R + .2) return; const k = depth * .7 * (1 - d / (R + .2)), o = b.sph0[i]; for (let j = 0; j < 2; j++) v[j] = clamp(v[j] + n[j] * k, o[j] - .55, o[j] + .55); });
 }

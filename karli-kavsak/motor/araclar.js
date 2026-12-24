@@ -16,7 +16,7 @@ function saloon(paint, o = {}) {
     (f, i) => f === 'alt' ? null : f === 'ust' ? (o.roof || paint) : (f === 'sag' || f === 'sol') ? (i === 0 || i === 2 || i === 4 ? paint : i === 3 ? CAM2 : CAM) : { c: f === 'on' ? CAM2 : CAM, tag: 'cam' });
   if (o.taksi) s.box(-.35, -.32, z1, .0, .32, z1 + .2, rgb(255, 214, 92), { tag: 'tabela' });
   if (o.port) { for (const y of [-.5, .5]) s.box(-1.1, y - .05, z1, .15, y + .05, z1 + .09, PLASTIK); }
-  return { s, L, W, H: z1, m: o.m || 1150, com: .52, wb: L * .305, track: hw - .1, r: .33, sag: .1, damp: .32, rest: .36, power: 6.2, vmax: 34 };
+  return { s, L, W, H: z1, m: o.m || 1150, com: .52, wb: L * .305, track: hw - .1, r: .33, sag: .17, damp: .2, rest: .42, power: 6.2, vmax: 34 };
 }
 function minibus(paint, stripe) {
   const L = 5.7, W = 2, h = L / 2, s = new Shape(), top = [[-h, 2.32], [1.6, 2.36], [2.15, 2.2], [h, 1.2]];
@@ -24,7 +24,7 @@ function minibus(paint, stripe) {
     (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i >= 6 ? { c: CAM2, tag: 'cam' } : paint) : (f === 'sag' || f === 'sol') ? (j === 2 && i > 0 && i < 7 ? (i === 6 ? CAM2 : CAM) : j === 1 ? stripe : j === 0 ? shade(stripe, .7) : paint)
       : f === 'on' ? (j === 0 ? PLASTIK : j === 1 && i !== 1 ? { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' } : paint) : (j === 2 ? { c: CAM, tag: 'cam' } : j === 1 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : j === 0 ? PLASTIK : paint));
   s.box(1.2, -.55, 2.34, 1.5, .55, 2.6, rgb(255, 224, 140), { tag: 'tabela' });
-  return { s, L, W, H: 2.36, m: 2300, com: .85, wb: 1.75, track: .88, r: .38, sag: .11, damp: .28, rest: .38, power: 5, vmax: 28 };
+  return { s, L, W, H: 2.36, m: 2300, com: .85, wb: 1.75, track: .88, r: .38, sag: .19, damp: .17, rest: .46, power: 5, vmax: 28 };
 }
 function kamyon(cab, box, stripe) {
   const L = 8, W = 2.4, s = new Shape(), grey = rgb(52, 54, 62);
@@ -33,7 +33,7 @@ function kamyon(cab, box, stripe) {
   s.grid([1.95, 2.35, 3.1, 4], [-1.12, -.4, .4, 1.12], [0, .3, .52, .9, 1], (x, y, w) => [x - (x === 4 ? Math.max(0, w - .5) * .7 : 0), y * (w > .85 ? .93 : 1), lerp(.5, 2.7, w)],
     (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? cab : (f === 'sag' || f === 'sol') ? (j === 2 && i === 1 ? CAM2 : j === 0 ? shade(cab, .5) : cab) : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 1 ? (i === 1 ? grey : cab) : j === 2 ? { c: CAM2, tag: 'cam' } : cab) : cab);
   for (const y of [-.75, 0, .75]) s.box(3.05, y - .09, 2.7, 3.2, y + .09, 2.82, rgb(255, 168, 60), { tag: 'tabela' });
-  return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .13, damp: .24, rest: .45, power: 3.6, vmax: 25 };
+  return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .22, damp: .15, rest: .54, power: 3.6, vmax: 25 };
 }
 const KATALOG = {
   dogan: () => saloon(rgb(196, 44, 40)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
@@ -48,7 +48,7 @@ function makeVehicle(kind) {
   if (d.L < 5) for (const x of [-.75, .05]) for (const y of [-.36, .36]) sph.push([x, y, 1.05 - d.com, .36]);
   const xs = Array.isArray(d.wb) ? d.wb : [d.wb, -d.wb], wheels = [];
   xs.forEach((x, i) => { for (const y of [-d.track, d.track]) wheels.push({ x, y, z: d.rest + d.r - d.sag - d.com, r: d.r, steer: i === 0, len: d.rest - d.sag, spin: 0, slip: 0, off: false }); });
-  return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .3, rest: .08, dim: d, crushMax: big ? .5 : .8,
+  return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .34, rest: 0, dim: d, crushMax: big ? .6 : 1.15,
     vehicle: { wheels, rest: d.rest, sag: d.sag, damp: d.damp, power: d.power, vmax: d.vmax, grip: 1, maxSteer: big ? .55 : .62, steer: 0, steerNow: 0, throttle: 0, brake: 0, hand: 0, wreck: 0, slip: 0, speed: 0 },
     hp: 1, far: [1, 1], lights: true, fire: 0, heat: 0, soot: 0 });
 }

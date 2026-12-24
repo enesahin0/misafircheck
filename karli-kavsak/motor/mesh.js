@@ -1,7 +1,7 @@
 // Geometri üretimi. Dünya birimi metre, z yukarı.
 // Köşe düzeni: konum3 normal3 renk3 malzeme ışıma salınım kimlik
 const STRIDE = 13;
-const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, GOLGESIZ: 50 };
+const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, KAYA: 9, GOLGESIZ: 50 };
 
 function rng(seed) { // tohumlu rastgele: aynı sahne her açılışta aynı kurulur
   let s = seed >>> 0;
@@ -77,4 +77,26 @@ class Shape {
     }
     return this;
   }
+}
+
+// Bitki damgaları: 0 yaprak kümesi, 1 ot demeti, 2 çalı/çiçek, 3 iğne yaprak. Değer 1 koyu ... 4 parlak.
+function leafAtlas() {
+  const A = new Uint8Array(64 * 32), r = rng(77), put = (c, row, x, y, t) => { if (x >= 0 && x < 8 && y >= 0 && y < 8) A[(row * 8 + y) * 64 + c * 8 + x] = t; };
+  for (let c = 0; c < 8; c++) {
+    for (const row of [0, 3]) { const rx = row ? 3.9 : 2.5 + r() * 1.1, ry = row ? 1.7 + r() * .6 : 2 + r() * .9;
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const dx = (x - 3.5) / rx, dy = (y - 3.5) / ry, d = dx * dx + dy * dy + (r() - .5) * .75; if (d > 1) continue; const h = -dy * .8 - dx * .35 + (r() - .5) * 1.1; put(c, row, x, y, h > .62 ? 4 : h > .05 ? 3 : h > -.5 ? 2 : 1); } }
+    const n = 3 + (r() * 3 | 0); for (let i = 0; i < n; i++) { let x = 3 + (r() * 3 | 0) - 1; const h = 2 + (r() * 3 | 0), l = r() < .5 ? -1 : 1; for (let k = 0; k < h; k++) { if (k > 1 && r() < .55) x += l; put(c, 1, x, 7 - k, k === 0 ? 1 : k === h - 1 ? 4 : r() < .5 ? 2 : 3); } }
+    for (let i = 0; i < 13; i++) { const a = r() * 6.28, q = Math.sqrt(r()), x = Math.round(3.5 + Math.cos(a) * q * 3.4), y = Math.round(5 + Math.sin(a) * q * 2.2); put(c, 2, x, y, y > 5 ? 1 + (r() < .4) : r() < .45 ? 4 : 2 + (r() < .5)); }
+  }
+  return A;
+}
+// Bitki noktası ekler. tür: 0 yaprak, 1 ot, 2 çalı, 3 iğne. kok: tabanı yere basar, gölge düşürmez.
+function leaf(L, p, n, c, tur, boy, sal, kok = 0) { L.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], tur * 8, boy, sal, kok); }
+// Düzlemlerle yontulmuş kaya: yüzler keskin, dip yosunlu.
+function rock(m, x, y, z, R, seed, o = {}) {
+  const r = rng(seed), t = 1.618; let v = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(p => { const l = Math.hypot(...p); return p.map(q => q / l); }), f = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let k = R > .7 ? 2 : 1; k--;) { const g = [], mid = new Map(), h = (a, b) => { const key = Math.min(a, b) + '_' + Math.max(a, b); if (!mid.has(key)) { const q = [0, 1, 2].map(i => v[a][i] + v[b][i]), l = Math.hypot(...q); mid.set(key, v.push(q.map(i => i / l)) - 1); } return mid.get(key); }; for (const [a, b, c] of f) { const d = h(a, b), e = h(b, c), w = h(c, a); g.push([a, d, w], [d, b, e], [w, e, c], [d, e, w]); } f = g; }
+  const pl = Array.from({ length: 9 }, () => { const a = r() * 6.283, u = r() * 1.5 - .45, s = Math.sqrt(Math.max(0, 1 - u * u)); return [Math.cos(a) * s, Math.sin(a) * s, u, .6 + r() * .22]; }), a = r() * 6.283, ca = Math.cos(a), sa = Math.sin(a), sx = 1.05 + r() * .4, sy = .8 + r() * .2, sz = o.sz || .62 + r() * .22;
+  v = v.map(p => { let k = 1; for (const q of pl) { const d = p[0] * q[0] + p[1] * q[1] + p[2] * q[2]; if (d > .001) k = Math.min(k, q[3] / d); } const X = p[0] * k * sx, Y = p[1] * k * sy; return [x + (X * ca - Y * sa) * R, y + (X * sa + Y * ca) * R, z + (p[2] * k * sz + .22) * R]; });
+  const g = .88 + r() * .2, C = o.c || rgb(172 * g, 167 * g, 158 * g), yos = rgb(96, 94, 60); for (const [i, j, k] of f) { const h = (v[i][2] + v[j][2] + v[k][2]) / 3 - z, mo = clamp(1 - h / (R * .34), 0, 1) * .8, c = C.map((q, n) => lerp(q, yos[n], mo)); m.quad(v[i], v[j], v[k], v[k], c, { mat: MAT.KAYA, n: (() => { const n = V.norm(V.cross(V.sub(v[j], v[i]), V.sub(v[k], v[i]))); return n; })() }); }
 }

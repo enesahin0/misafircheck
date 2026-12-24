@@ -1,16 +1,16 @@
-# Karlı kavşak
+# İzometrik piksel motoru ve iki sahne
 
-Tarayıcıda çalışan izometrik piksel sanatı araba motoru ve örnek sahnesi. Kütüphane ve görsel dosyası yok, her şey kodla üretilir. `index.html` dosyasını açmak yeter (WebGL2 gerekir).
+Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 
-| Dosya | İşi |
-| --- | --- |
-| `motor/mesh.js` | Geometri, ezilebilir gövde ızgaraları |
-| `motor/grafik.js` | G-tampon, ışıklar, yükseklik haritasında gölge, kontur, piksel büyütme |
-| `motor/fizik.js` | Katı cisim, çarpışma, süspansiyon, lastik, ezilme |
-| `motor/araclar.js` | Araç kataloğu (`KATALOG`) |
-| `sahne.js` | Kasaba: evler, ağaçlar, zemin, sokak eşyası (`ESYA`) |
-| `oyun.js` | Trafik, kaza yönetmeni, parçacıklar, ışık kurulumları (`ORTAM`), ses |
+| Dosya | İş |
+|---|---|
+| `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
+| `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
+| `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
+| `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
+| `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, kalıcı ezilme |
+| `motor/araclar.js` | Araç modelleri ve yay ayarları |
+| `sahne.js`, `oyun.js` | Karlı kavşak ve ortak oyun döngüsü |
+| `bozkir-sahne.js`, `bozkir.js` | Arazi, bitki örtüsü, sürü davranışı |
 
-Tuşlar: WASD/oklar sürüş, boşluk el freni, K korna, C kamyon, R baştan, tekerlek yakınlık.
-
-Görsel yaklaşım FireOwl Games'in (Instagram: fireowlgames) paylaştığı videolardan esinlendi. Kod, modeller ve kasaba özgündür, o oyundan dosya içermez.
+Çizim dili FireOwl Games'in (@fireowlgames) paylaştığı videolardan esinlendi. Onların kodu ya da görselleri kullanılmadı.

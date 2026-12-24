@@ -1,12 +1,12 @@
 // Oyun döngüsü: trafik, yönetmen, parçacıklar, ışık listesi, girdi.
 const ORTAM = {
-  aksam: { sun: [-.62, .30, .72], sunC: [.115, .15, .27], sky: [.145, .165, .25], gnd: [.08, .08, .115], lamp: 1, roof: 1, tint: [1.02, 1, 1.03], amb: .34 },
-  safak: { sun: [-.88, .22, .33], sunC: [1.25, .62, .36], sky: [.31, .33, .50], gnd: [.20, .17, .2], lamp: .8, roof: .9, tint: [1.04, 1, .98], amb: .6 },
-  gunduz: { sun: [-.6, .36, .68], sunC: [1.12, 1.04, .88], sky: [.44, .48, .59], gnd: [.28, .28, .3], lamp: 0, roof: .8, tint: [1, 1, 1], amb: 1 }
+  aksam: { sun: [-.62, .30, .72], sunC: [.05, .06, .09], sky: [.27, .28, .345], gnd: [.13, .13, .165], lamp: 1, roof: 1, tint: [1, 1, 1], amb: .42 },
+  safak: { sun: [-.88, .22, .33], sunC: [.95, .52, .30], sky: [.44, .43, .52], gnd: [.26, .23, .27], lamp: .8, roof: .9, tint: [1.04, 1, .98], amb: .6 },
+  gunduz: { sun: [-.6, .36, .68], sunC: [.52, .49, .43], sky: [.62, .62, .67], gnd: [.40, .39, .42], lamp: 0, roof: .8, tint: [1, 1, 1], amb: 1 }
 };
 class Game {
   constructor(canvas) {
-    this.R = new Renderer(canvas); this.scene = new Scene(); this.R.setGround(paintGround()); this.R.setStatic(this.scene.m);
+    this.R = new Renderer(canvas); this.scene = new Scene(); this.R.setGround(paintGround()); this.R.setStatic(this.scene.m); if (this.scene.leaves) this.R.setLeaves(this.scene.leaves); this.toz = KAR; this.gust = 0;
     this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 8; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
   }
   reset() {
@@ -45,11 +45,11 @@ class Game {
     if (c.floor && c.jn * c.a.im < .9) return;
     for (const [b, x, s] of [[c.a, c.x, 1], [c.b, c.x, -1]]) {
       if (!b || b.pinned) continue; const dv = c.jn * b.im; if (!b.vehicle) { continue; }
-      if (dv < .5 || c.floor && dv < 1.4) continue; const depth = Math.min(.34, (dv - .35) * (b.m > 5000 ? .2 : .1)); for (const k of c.all) if (k.jn > c.jn * .12) crush(b, k.x, V.mul(k.n, s), depth * Math.min(1, .45 + k.jn / c.jn), b.m > 5000 ? 1.5 : 1.25, this.rnd);
+      if (dv < .5 || c.floor && dv < 1.4) continue; const depth = Math.min(.5, (dv - .35) * (b.m > 5000 ? .22 : .14)); for (const k of c.all) if (k.jn > c.jn * .12) crush(b, k.x, V.mul(k.n, s), depth * Math.min(1, .45 + k.jn / c.jn), b.m > 5000 ? 1.6 : 1.5, this.rnd);
       b.hp = Math.max(0, b.hp - dv * .06); this.impact = Math.max(this.impact, dv); const l = b.inv(V.sub(x, b.p)), h = b.dim.L / 2;
       if (l[0] > h - 1.1 && dv > .8) { const i = l[1] > 0 ? 0 : 1; if (b.far[i]) { b.far[i] = 0; this.burst(x, b.v, 5, [rgb(255, 244, 210)], 2.5, 1); } }
       if (b.ai && !b.ai.run && dv > .9) { b.ai = null; b.vehicle.wreck = b === this.player ? 0 : 1; b.vehicle.throttle = 0; }
-      if (dv > .9) { const p = b.shape.q[(this.rnd() * 20) | 0].c, n = Math.min(46, 3 + dv * 7 | 0); this.burst(x, V.mul(b.v, .6), n, [p, rgb(40, 40, 46), rgb(150, 156, 166)], 4.5, 1); if (this.rnd() < .6) this.burst(x, V.mul(b.v, .5), n, [rgb(255, 214, 120), rgb(255, 160, 60), rgb(255, 246, 214)], 7.5, .7, 1); if (dv > 2.2) { const t = [lerp(x[0], b.p[0], .3), lerp(x[1], b.p[1], .3), b.p[2] + b.dim.H - b.dim.com]; this.burst(t, V.mul(b.v, .8), 34, [p, KAR, rgb(40, 40, 46), rgb(170, 205, 220), rgb(214, 236, 244)], 6.5, 1); this.burst(t, V.mul(b.v, .7), 46, [rgb(255, 214, 120), rgb(255, 150, 50), rgb(255, 246, 214)], 8.5, .8, 1); this.puff(t, 5, shade(KAR, .9), .9, 1.4, .4, 1.4); }
+      if (dv > .9) { const p = b.shape.q[(this.rnd() * 20) | 0].c, n = Math.min(46, 3 + dv * 7 | 0); this.burst(x, V.mul(b.v, .6), n, [p, rgb(40, 40, 46), rgb(150, 156, 166)], 4.5, 1); if (this.rnd() < .5) this.burst(x, V.mul(b.v, .5), Math.ceil(n * .22), [rgb(255, 214, 120), rgb(255, 160, 60), rgb(255, 246, 214)], 6, .35, 1); if (dv > 2.2) { const t = [lerp(x[0], b.p[0], .3), lerp(x[1], b.p[1], .3), b.p[2] + b.dim.H - b.dim.com]; this.burst(t, V.mul(b.v, .8), 34, [p, KAR, rgb(40, 40, 46), rgb(170, 205, 220), rgb(214, 236, 244)], 6.5, 1); this.burst(t, V.mul(b.v, .7), 46, [rgb(255, 214, 120), rgb(255, 150, 50), rgb(255, 246, 214)], 8.5, .8, 1); this.puff(t, 5, shade(KAR, .9), .9, 1.4, .4, 1.4); }
         if (!b.glass && dv > 1.4) { b.glass = 1; this.burst(b.at([.4, 0, .8]), b.v, 26, [rgb(170, 205, 220), rgb(214, 236, 244), rgb(96, 130, 156)], 4, 1); } this.puff(x, 2, KAR, .7); }
       if (dv > 1.9 && this.rnd() < .5) { const w = b.vehicle.wheels.map((w, i) => [Math.hypot(w.x - l[0], w.y - l[1]), i, w]).sort((a, b) => a[0] - b[0])[0]; if (w[0] < 1.5 && !w[2].off && b.vehicle.wheels.filter(w => w.off).length < 2) this.dropWheel(b, w[2], x); }
     }
@@ -71,23 +71,27 @@ class Game {
     P.step(dt);
   }
   effects(dt) {
-    this.traffic(dt); const e = ORTAM[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = E[k].map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k], e[k], f); E.sun = V.norm(E.sun);
+    this.traffic(dt); const e = (this.ortam || ORTAM)[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = E[k].map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k], e[k], f); E.sun = V.norm(E.sun);
     this.shake *= Math.exp(-dt * 5); this.flash *= Math.exp(-dt * 9);
     for (const b of this.phys.bodies) {
       if (b.dying) { b.dying -= dt; b.on = b.dying <= 0 ? 0 : this.rnd() < .5 ? 1 : .15; if (b.dying <= 0) b.dying = 0; }
       if (!b.vehicle) continue; const c = b.vehicle, sp = Math.hypot(b.v[0], b.v[1]);
       for (const w of c.wheels) { if (!w.touch || w.off) { w.last = null; continue; } const road = onRoad(w.c[0], w.c[1]), p = w.c; if (w.last && sp > .6 && (!road || w.slip > .12)) { const L = Math.hypot(p[0] - w.last[0], p[1] - w.last[1]); if (L > .12) { this.track(w.last, p, road ? .13 : .16, road ? [.12, .12, .14, Math.min(.55, w.slip)] : [.40, .41, .47, .42]); w.last = p; } } else if (!w.last || sp > .6) w.last = p;
-        if (sp > 3 && this.rnd() < dt * (road ? w.slip * 14 : 9 + w.slip * 22)) this.puff([p[0], p[1], p[2] + .1], 1, shade(KAR, .95), .55 + w.slip * .4, .9, .42, .7); if (!road && sp > 4 && this.rnd() < dt * 30) this.parts.push({ p: [p[0], p[1], p[2] + .1], v: [b.v[0] * .4 + (this.rnd() - .5) * 2, b.v[1] * .4 + (this.rnd() - .5) * 2, 1 + this.rnd() * 2], c: KAR, l: 1.2, s: .13, d: .5 }); }
+        if (sp > 3 && this.rnd() < dt * (road ? w.slip * 14 : 9 + w.slip * 22)) this.puff([p[0], p[1], p[2] + .1], 1, shade(this.toz, .95), .3 + w.slip * .3, .7, .5, .8); if (!road && sp > 4 && this.rnd() < dt * 30) this.parts.push({ p: [p[0], p[1], p[2] + .1], v: [b.v[0] * .4 + (this.rnd() - .5) * 2, b.v[1] * .4 + (this.rnd() - .5) * 2, 1 + this.rnd() * 2], c: this.toz, l: 1.2, s: .13, d: .5 }); }
       if (!b.ai || b.hp > .7) { if (this.rnd() < dt * 3 && c.throttle > 0) this.puff(b.at([-b.dim.L / 2 - .1, -.5, -.3]), 1, rgb(170, 172, 182), .35, .4, .28, .8); }
       if (b.hp < .5) { const eng = b.at([b.dim.L / 2 - .7, 0, .5]); b.heat += dt * (b.hp < .32 ? 1 : 0); if (b.heat > 3.2 && b.fire < 1) b.fire = Math.min(1, b.fire + dt * .35); if (b.heat > 46) b.fire = Math.max(0, b.fire - dt * .6); b.soot = Math.min(.8, b.soot + b.fire * dt * .06);
-        if (this.rnd() < dt * (6 + b.fire * 7)) { const dark = b.fire > .2; this.soft.push({ k: 0, p: V.add(eng, [(this.rnd() - .5) * .4, (this.rnd() - .5) * .4, .4 + b.fire * .8]), v: [.35 + this.rnd() * .3, -.2, 1.9 + b.fire * 1.9], c: dark ? shade(rgb(122, 116, 116), .6 + this.rnd() * .7) : rgb(176, 180, 190), s: .5 + b.fire * .5, g: .65 + b.fire * .45, a: dark ? .45 : .4, l: 2 + b.fire * 1.6, m: 3.6, r: this.rnd() * 99, w: dark ? eng : null }); }
-        if (b.fire > .05 && this.rnd() < dt * 55 * b.fire) this.soft.push({ k: 1, p: V.add(eng, [(this.rnd() - .5) * 1.1, (this.rnd() - .5) * 1.1, 0]), v: [.2, 0, 1.5 + this.rnd() * 1.7], c: null, s: .34 + this.rnd() * .4 * b.fire, g: -.35, a: 1, l: .55, m: .6, r: this.rnd() * 99 }); if (b.fire > .4 && this.rnd() < dt * 9) this.burst(eng, [0, 0, 1.5], 1, [rgb(255, 180, 70)], 2, .8, 1); }
+        this.burn(eng, b.fire, dt, 1, 1); }
     }
-    for (const c of this.scene.chimneys) if (this.rnd() < dt * 4) this.soft.push({ k: 0, p: c.slice(), v: [.7, -.4, .8], c: rgb(150, 154, 168), s: .45, g: .5, a: .3, l: 4, m: 4, r: this.rnd() * 99 });
+    for (const c of this.scene.chimneys) if (this.rnd() < dt * 5) this.soft.push({ k: 0, t: 0, p: c.slice(), v: [.45, -.35, .9], s: .2, g: .17, l: 4, m: 4, r: this.rnd() * 99 | 0 });
     for (const p of this.parts) { p.l -= dt; if (p.rest) continue; p.v[2] -= 9.8 * dt; const q = Math.exp(-dt * p.d); for (let i = 0; i < 3; i++) { p.v[i] *= q; p.p[i] += p.v[i] * dt; } const h = groundH(p.p[0], p.p[1]) + .05; if (p.p[2] < h) { p.p[2] = h; p.v[2] *= -.32; p.v[0] *= .55; p.v[1] *= .55; if (Math.hypot(...p.v) < .4) p.rest = 1; } }
     this.parts = this.parts.filter(p => p.l > 0); for (const p of this.soft) { p.l -= dt; for (let i = 0; i < 3; i++) p.p[i] += p.v[i] * dt; p.v[2] *= Math.exp(-dt * .35); p.s = Math.max(.08, p.s + p.g * dt); } this.soft = this.soft.filter(p => p.l > 0);
     this.people(dt); this.beeps = 0;
     const p = this.player, tgt = this.auto ? [3, 1.5, 1] : [p.p[0] + p.v[0] * .45, p.p[1] + p.v[1] * .45, 1]; const s = 1 - Math.exp(-dt * (this.auto ? 1 : 2.6)); for (let i = 0; i < 3; i++) this.camT[i] = lerp(this.camT[i], tgt[i], s); const S = this.calm ? 0 : this.shake * .45; this.R.cam = [this.camT[0] + Math.sin(this.t * 71) * S, this.camT[1] + Math.sin(this.t * 57 + 1) * S, this.camT[2]]; if (this.sound) this.engineSound();
+  }
+  // Yanma: önce beyaz buhar, tutuşunca 1-2 piksellik közler ve rüzgâr altında siyah damarlı tek kütle duman.
+  burn(x, fire, dt, size, thick) {
+    const r = this.rnd; if (fire > .04) for (let n = dt * 85 * size * (.4 + fire); n > r(); n--) { const a = (r() + r() - 1) * .8 * size, c = 1 - Math.abs(a) / size; this.soft.push({ k: 1, p: V.add(x, [a * .7 + .1, -a * .7, r() * .25]), v: [.15, -.15, (.8 + r() * 1.9) * (.4 + c) * Math.sqrt(size)], s: r() < .35 ? .24 : .13, g: 0, l: .16 + r() * .3 * (.5 + c), m: .46, h: c + r() * .5, r: 0 }); }
+    if (thick && r() < dt * (7 + fire * 13) * thick) { const lee = fire > .15 && r() < .5; this.soft.push({ k: 0, t: fire > .15 ? (lee ? 2 : 1) : 0, p: V.add(x, lee ? [.28 * size, -.28 * size, .5] : [(r() - .7) * .5 * size, (.7 - r()) * .5 * size, .5]), v: [(lee ? .5 : .12 + r() * .2), (lee ? -.45 : -.05 - r() * .1), 1.9 + fire * .7], s: (lee ? .3 : .34) * size, g: (lee ? .24 : .36) * size, l: 3.4 + fire * 1.6, m: 3.4 + fire * 1.6, r: r() * 99 | 0 }); }
   }
   people(dt) {
     for (const p of this.peds) {
@@ -110,20 +114,24 @@ class Game {
   render() {
     const R = this.R, m = this.dynA, ppm = R.ppm, L = [], soft = [], parts = [], E = this.env; m.a.length = 0; m.id = 100;
     for (const p of this.peds) { const z = groundH(p.x, p.y), s = Math.sin(p.a) * .16 * (p.mv ? 1 : 0), hx = Math.cos(p.h || 0), hy = Math.sin(p.h || 0), bob = Math.abs(s) * .3; const bx = (x, y, r, a, b, c) => m.box(x - r, y - r, z + a, x + r, y + r, z + b, c); bx(p.x + hx * s - hy * .1, p.y + hy * s + hx * .1, .1, 0, .75, p.c[1]); bx(p.x - hx * s + hy * .1, p.y - hy * s - hx * .1, .1, 0, .75, p.c[1]); bx(p.x, p.y, .24, .7 + bob, 1.36 + bob, p.c[0]); bx(p.x, p.y, .16, 1.36 + bob, 1.62 + bob, rgb(222, 178, 146)); bx(p.x, p.y, .18, 1.6 + bob, 1.8 + bob, p.c[1]); }
+    if (this.folk) this.folk(m, soft, L);
     const halo = (p, r, c, a) => soft.push(...p, ...c, a, Math.round(r * ppm) | 1, 2, 0);
     for (const l of this.scene.lights) L.push({ ...l, c: V.mul(l.c, E.lamp) }); for (const h of this.scene.halos) halo([h[0], h[1], h[2]], h[3], [1, .8, .5], h[4] * E.lamp);
     for (const b of this.phys.bodies) {
       if (b.vehicle ? this.onScreen(b.p, 60) : this.onScreen(b.p, 40)) this.emit(b); const lit = Math.max(.22, E.lamp);
-      if (b.kind === 'lamba' && b.on > 0 && E.lamp > .02) { const p = b.at([0, 0, 2.2]), f = b.p[0] === 13.4 && Math.sin(this.t * 23) + Math.sin(this.t * 7.3) > 1.2 ? .4 : 1, k = b.on * f * E.lamp; L.push({ p, c: [2.05 * k, 1.28 * k, .62 * k], r: 13, near: .7 }); halo(V.add(p, [-.4, -.4, .33]), 2.4, [1, .72, .38], .55 * k); }
+      if (b.kind === 'lamba' && b.on > 0 && E.lamp > .02) { const p = b.at([0, 0, 2.2]), f = b.p[0] === 13.4 && Math.sin(this.t * 23) + Math.sin(this.t * 7.3) > 1.2 ? .4 : 1, k = b.on * f * E.lamp; L.push({ p, c: [1.5 * k, 1.12 * k, .68 * k], r: 11.5, near: .7 }); halo(V.add(p, [-.4, -.4, .33]), 2.4, [1, .72, .38], .55 * k); }
       if (!b.vehicle) continue; const c = b.vehicle, n = b.far[0] + b.far[1], h = b.dim.L / 2, z = b.m > 5000 ? -.25 : b.m > 2000 ? -.1 : .1;
-      if (b.lights && n) { const y = (b.far[0] - b.far[1]) * b.dim.W * .36, p = b.at([h + .12, y, z]), d = V.norm(b.dir([1, 0, -.13])); L.push({ p, d, o: .80, i: .965, c: V.mul([4.4, 3.9, 2.9], (n === 2 ? 1 : .6) * lit), r: 21, near: .35 }); for (const s of [1, -1]) if (b.far[s > 0 ? 0 : 1] && d[0] + d[1] < .5) halo(b.at([h + .2, s * b.dim.W * .36, z]), 1.5, [1, .92, .7], .5 * lit); }
-      if (b.lights) { const br = c.brake > .05 || c.hand || c.wreck; L.push({ p: b.at([-h - .35, 0, .15]), d: V.norm(b.dir([-1, 0, -.35])), o: -.15, i: .7, c: V.mul([2.6, .26, .16], (br ? 1 : .22) * lit), r: br ? 6.5 : 4, near: .3 }); }
-      if (b.fire > .05) { const f = b.fire * (.75 + .25 * Math.sin(this.t * 19) * Math.sin(this.t * 31 + 1) + .15 * this.rnd()); L.push({ p: b.at([h - .7, 0, 1.6]), c: [2.7 * f, 1.25 * f, .38 * f], r: 13, near: 1 }); halo(b.at([h - .7, 0, 1]), 4.4, [1, .5, .2], .4 * f); }
+      if (b.lights && n) { const y = (b.far[0] - b.far[1]) * b.dim.W * .36, p = b.at([h + .12, y, z]), d = V.norm(b.dir([1, 0, -.17])); L.push({ p, d, o: .86, i: .985, c: V.mul([2.7, 2.5, 2.05], (n === 2 ? 1 : .6) * lit), r: 15, near: .35 }); for (const s of [1, -1]) if (b.far[s > 0 ? 0 : 1] && d[0] + d[1] < .5) halo(b.at([h + .2, s * b.dim.W * .36, z]), 1.5, [1, .92, .7], .5 * lit); }
+      if (b.lights) { const br = c.brake > .05 || c.hand || c.wreck; for (const s of br ? [-1, 1] : [0]) L.push({ p: b.at([-h - .75, s * b.dim.W * .3, -.1]), c: V.mul([1.9, .46, .36], (br ? 1 : .5) * Math.max(.5, lit)), r: br ? 2.5 : 2, near: .3 }); }
+      if (b.fire > .05) { const f = b.fire * (.75 + .25 * Math.sin(this.t * 19) * Math.sin(this.t * 31 + 1) + .15 * this.rnd()); L.push({ p: b.at([h - .7, 0, 1.6]), c: [1.5 * f, .92 * f, .5 * f], r: 11, near: 1 }); halo(b.at([h - .7, 0, 1]), 3, [1, .5, .2], .16 * f); }
     }
-    const fires = this.phys.bodies.filter(b => b.fire > .1);
+    const fires = this.phys.bodies.filter(b => b.fire > .1).concat(this.scene.fires || []);
     for (const p of this.parts) parts.push(...p.p, ...p.c, p.em ? 1 : 0, Math.max(1, Math.round(p.s * ppm)), 0, 0);
-    this.soft.sort((a, b) => (b.p[0] + b.p[1]) - (a.p[0] + a.p[1])); for (const p of this.soft) { let c = p.c, a = p.a * clamp(p.l / p.m * 1.8, 0, 1); if (p.k === 1) { const t = p.l / p.m; c = t > .66 ? [1, .93, .62] : t > .33 ? [1, .64, .2] : [.92, .3, .1]; a = 1; } else { let k = Math.max(.52, E.amb), r = 0; for (const f of fires) { const d = V.len(V.sub(p.p, f.p)); r += f.fire * .8 / (1 + d * d * .22); } c = [Math.min(1, c[0] * k + r * .8), Math.min(1, c[1] * k + r * .36), Math.min(1, c[2] * k + r * .12)]; a = Math.round(a * 8) / 8; } soft.push(...p.p, ...c, a, Math.max(2, Math.round(p.s * 2 * ppm)), p.k, p.r); }
-    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1500 : 0, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
+    // Düz tonlar: yaş basamaklı, duman kütlesi tek leke gibi birleşir. Açık tonlar önce, siyah damar en üstte.
+    const DUMAN = [[[178, 184, 194], [166, 171, 181], [150, 154, 162], [138, 140, 146]], [[98, 95, 94], [112, 110, 111], [126, 125, 127], [138, 138, 141]], [[38, 37, 33], [50, 48, 42], [62, 60, 54], [92, 90, 86]]], ALEV = [[255, 238, 204], [252, 206, 98], [252, 160, 48], [252, 110, 28], [204, 60, 44], [132, 34, 24]];
+    this.soft.sort((a, b) => (a.k * 9 + (a.t || 0)) - (b.k * 9 + (b.t || 0)));
+    for (const p of this.soft) { const age = 1 - p.l / p.m; let c, a = 1; if (p.k === 1) c = ALEV[clamp(Math.floor(age * 3.4 + 2.6 - p.h * 1.9 + this.rnd() * .8), 0, 5)].map(v => v / 255); else { a = p.c ? p.a * (age > .75 ? .35 : age > .45 ? .7 : 1) : age > .88 ? .25 : age > .72 ? .55 : .93; c = p.c || DUMAN[p.t][Math.min(3, age * 4.4 | 0)].map(v => v / 255); const k = E.amb; let r = 0; for (const f of fires) { const q = V.sub(p.p, f.p), d = q[0] * q[0] + q[1] * q[1] + q[2] * q[2]; r += f.fire * .55 / (1 + d * .3); } c = [Math.min(1, c[0] * (k + r)), Math.min(1, c[1] * (k + r * .66)), Math.min(1, c[2] * (k + r * .4))]; } soft.push(...p.p, ...c, a, Math.max(1, Math.round((p.k ? p.s : p.s * 2) * ppm)), p.k, p.r); }
+    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1500 : 0, gust: this.gust, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
   }
   resize() {
     const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }

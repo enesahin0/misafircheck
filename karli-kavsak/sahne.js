@@ -44,7 +44,7 @@ function paintGround() { // 1 doku pikseli = 12,5 cm; en yakın örnekleme tırt
 const HARF = { 'Ç': ['111', '100', '100', '111', '010'], 'A': ['010', '101', '111', '101', '101'], 'Y': ['101', '101', '010', '010', '010'], 'F': ['111', '100', '110', '100', '100'], 'I': ['1', '1', '1', '1', '1'], 'R': ['110', '101', '110', '101', '101'], 'N': ['101', '111', '111', '111', '101'], 'B': ['110', '101', '110', '101', '110'], 'K': ['101', '101', '110', '101', '101'], 'L': ['100', '100', '100', '100', '111'], ' ': ['0', '0', '0', '0', '0'] };
 
 class Scene {
-  constructor() { this.m = new Mesh(); this.boxes = []; this.posts = []; this.lights = []; this.chimneys = []; this.halos = []; this.nid = 10; this.build(); }
+  constructor() { this.m = new Mesh(); this.leaves = []; this.boxes = []; this.posts = []; this.lights = []; this.chimneys = []; this.halos = []; this.nid = 10; this.build(); }
   // Dış cepheler -y ve -x yönünde görünür; pencere, hatıl ve kapı bu iki yüze konur.
   house(o) {
     const { x0, y0, x1, y1 } = o, m = this.m, fl = o.floors || 2, fh = o.fh || 2.7, h = fl * fh, mat = o.mat ?? MAT.SIVA, base = .14, r = rng(o.seed || 1); m.id = this.nid++;
@@ -84,11 +84,10 @@ class Scene {
     if (o.baca !== 0) { const bx = lerp(x0, x1, o.bx ?? .75), by = (y0 + y1) / 2 + .6, bz = zz + H + .7; m.id = this.nid++; m.box(bx - .38, by - .38, z, bx + .38, by + .38, bz, rgb(120, 60, 50), { mat: MAT.TUGLA }); m.box(bx - .46, by - .46, bz, bx + .46, by + .46, bz + .16, KAR); if (o.duman) this.chimneys.push([bx, by, bz + .3]); }
   }
   pine(x, y, h, seed, amp) {
-    const m = this.m, r = rng(seed); m.id = 1; m.beam([x, y, 0], [x, y, h * .5], .17, .1, rgb(72, 48, 40)); const N = Math.round(h * h * 13 + 90), R = [.7071, -.7071, 0], U = [.35355, .35355, .866];
-    for (let i = 0; i < N; i++) { const t = Math.pow(r(), 1.35), tier = 1 - .15 * ((t * 7) % 1), rad = h * .27 * (1 - t) * tier + .08, a = r() * 6.283, k = Math.sqrt(.35 + .65 * r()), p = [x + Math.cos(a) * rad * k, y + Math.sin(a) * rad * k, h * (.1 + .9 * t) - k * rad * .28], n = V.norm([Math.cos(a), Math.sin(a), .55]), s = .09 + r() * .11;
-      const g = .7 + r() * .6, col = r() < .34 && n[2] > .3 ? shade(KAR, .8 + r() * .2) : r() < .5 ? rgb(34 * g, 74 * g, 62 * g) : rgb(44 * g, 86 * g, 58 * g), w = s * (1 + r() * .8);
-      const q = (u, v) => [p[0] + R[0] * u + U[0] * v, p[1] + R[1] * u + U[1] * v, p[2] + U[2] * v]; m.quad(q(-w, -s), q(w, -s), q(w * .8, s), q(-w * .8, s), col, { n, mat: MAT.YAPRAK, sway: .3 + t * 1.4 });
-      if (amp && r() < .16) { const c = [rgb(255, 196, 80), rgb(255, 90, 70), rgb(110, 190, 255), rgb(130, 230, 130)][(r() * 4) | 0], f = V.mul([.612, .612, -.5], -.35), z = (u, v) => V.add(q(u, v), f); m.quad(z(-.08, -.08), z(.08, -.08), z(.08, .08), z(-.08, .08), c, { n, mat: MAT.AMPUL + MAT.GOLGESIZ, emis: 1, sway: .3 + t * 1.4 }); } }
+    const m = this.m, r = rng(seed), L = this.leaves; m.id = 2; m.beam([x, y, 0], [x, y, h * .5], .17, .1, rgb(72, 48, 40));
+    for (let i = 0, N = Math.round(h * h * 5 + 60); i < N; i++) { const t = Math.pow(r(), 1.3), rad = h * .25 * (1 - t) * (1 - .15 * ((t * 7) % 1)) + .06, a = r() * 6.283, k = Math.sqrt(.3 + .7 * r()), p = [x + Math.cos(a) * rad * k, y + Math.sin(a) * rad * k, h * (.1 + .9 * t) - k * rad * .28], n = V.norm([Math.cos(a), Math.sin(a), .75]), g = .75 + r() * .4;
+      const kar = r() < .27; leaf(L, p, n, kar ? shade(KAR, .72 + r() * .15) : rgb(48 * g, 92 * g, 74 * g), r() < .6 ? 0 : 3, 8, .4 + t * .8);
+      if (amp && r() < .5) { const c = [rgb(255, 196, 80), rgb(255, 90, 70), rgb(110, 190, 255), rgb(130, 230, 130)][(r() * 4) | 0], z = V.add([x + Math.cos(a) * rad, y + Math.sin(a) * rad, p[2]], [-.4, -.4, .33]), q = (u, v) => [z[0] + .7071 * u + .3535 * v, z[1] - .7071 * u + .3535 * v, z[2] + .866 * v]; m.quad(q(-.08, -.08), q(.08, -.08), q(.08, .08), q(-.08, .08), c, { n, mat: MAT.AMPUL + MAT.GOLGESIZ, emis: 1 }); } }
     this.posts.push({ x, y, r: .32, h: h * .8, tree: { x, y, h, r: h * .24 } });
   }
   bare(x, y, h, seed) {
