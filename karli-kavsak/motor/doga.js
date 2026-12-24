@@ -2,15 +2,20 @@
 // Işık üstten-soldan gelir: tepe damgaları açık, alt ve iç damgalar koyu. Dış çizgi YOK, silueti yapraklar bozar.
 const TON = (c, k) => c.map(v => v * k), SEC = (r, a) => a[(r() * a.length) | 0];
 const YAPRAK = {
-  mese: [rgb(86, 100, 54), rgb(98, 112, 60), rgb(74, 88, 50), rgb(114, 126, 66)], cam: [rgb(66, 100, 84), rgb(78, 116, 96), rgb(56, 88, 72)], ladin: [rgb(58, 98, 76), rgb(68, 112, 86), rgb(50, 86, 68)],
+  mese: [rgb(74, 102, 56), rgb(86, 114, 60), rgb(62, 88, 52), rgb(106, 128, 66)], cam: [rgb(66, 100, 84), rgb(78, 116, 96), rgb(56, 88, 72)], ladin: [rgb(58, 98, 76), rgb(68, 112, 86), rgb(50, 86, 68)],
   guz: [rgb(150, 130, 56), rgb(128, 118, 52), rgb(168, 142, 62), rgb(108, 104, 48)], kavak: [rgb(118, 124, 60), rgb(98, 108, 54), rgb(140, 140, 70)], ahlat: [rgb(104, 110, 62), rgb(122, 126, 72), rgb(88, 96, 54)]
 };
 function lob(L, r, c, R, basik, n, renk, tur, sal, taban) { // tek yaprak kütlesi
   for (let i = 0; i < n; i++) { const a = r() * 6.283, w = r() * 2 - 1, q = Math.cbrt(.2 + .8 * r()), s = Math.sqrt(1 - w * w), N = [Math.cos(a) * s, Math.sin(a) * s, w], p = [c[0] + N[0] * R * q, c[1] + N[1] * R * q, c[2] + N[2] * R * basik * q]; const isik = clamp((p[2] - taban[0]) / taban[1], 0, 1); leaf(L, p, V.norm([N[0], N[1], N[2] + .9]), TON(SEC(r, renk), (.62 + .5 * isik + .16 * w) * (.9 + r() * .2)), tur, 8, sal); }
 }
-function mese(m, L, h, r, o = {}) { // çatallı koyu gövde, dal uçlarında ayrı yaprak kütleleri, aralarda boşluk
-  const G = o.govde || rgb(74, 62, 58), D = TON(G, .72), renk = o.renk || YAPRAK.mese, f = [0, 0, h * .27]; m.beam([0, 0, -.2], f, h * .036, h * .03, D); for (let i = 0; i < 4; i++) m.beam([Math.cos(i * 1.57) * h * .06, Math.sin(i * 1.57) * h * .06, -.05], [0, 0, h * .09], .1, .1, D);
-  const n = 13 + (r() * 3 | 0), t = [h * .42, h * .56]; for (let i = 0; i < n; i++) { const ust = i < 4, a = i * 2.4 + r() * .5, e = h * (ust ? .06 + r() * .1 : .2 + r() * .16), z = h * (ust ? .8 + r() * .1 : .55 + r() * .24), q = [Math.cos(a) * e, Math.sin(a) * e, z], y = [q[0] * .55, q[1] * .55, lerp(f[2], z, .55)]; m.beam(f, y, h * .02, h * .015, G); m.beam(y, q, h * .015, .05, G); lob(L, r, q, h * (.085 + r() * .045), .75, Math.round(h * 2.9 * (o.sik || 1)), renk, 0, .9, t); lob(L, r, q, h * (.13 + r() * .05), .8, Math.round(h * 1.5), renk, 2, .9, t); }
+function mese(m, L, h, r, o = {}) { // kalın gövde, dörtte birde üç dört kalın dala ayrılır; tacın ORTASI açık, dalların arasından arka görünür
+  const G = o.govde || rgb(92, 76, 70), D = TON(G, .78), renk = o.renk || YAPRAK.mese, a0 = r() * 6.283, t = [h * .5, h * .5], f = [0, 0, h * .24], P = (a, e, z) => [Math.cos(a) * h * e, Math.sin(a) * h * e, h * z];
+  m.beam([0, 0, -.2], f, h * .042, h * .034, D); for (let i = 0; i < 5; i++) m.beam(P(a0 + i * 1.257, .075, -.01), [0, 0, h * .1], h * .014, h * .022, D);
+  const kume = (q, k) => { lob(L, r, q, h * .088 * k, .72, Math.round(h * 2.7 * k * (o.sik || 1)), renk, 0, .9, t); lob(L, r, q, h * .135 * k, .75, Math.round(h * 1.9 * k), renk, 2, .9, t); };
+  const n = 3 + (r() < .5 ? 1 : 0); for (let i = 0; i < n; i++) { // ana dal, dirsek, iki üç ince dal; yaprak yalnız uçlarda
+    const a = a0 + i / n * 6.283 + (r() - .5) * .5, d = P(a, .17 + r() * .03, .47 + r() * .04), u = P(a + (r() - .5) * .3, .27 + r() * .05, .66 + r() * .06); m.beam(V.sub(f, [0, 0, h * .02]), d, h * .028, h * .021, G); m.beam(d, u, h * .02, h * .009, G); kume(u, 1.05);
+    for (const s of [-1, 1]) { const q = P(a + s * (.42 + r() * .2), .28 + r() * .07, .62 + r() * .12); m.beam(d, q, h * .012, h * .006, G); kume(q, .78 + r() * .2); } const y = P(a + (r() - .5) * .6, .18 + r() * .05, .77 + r() * .06); m.beam(d, y, h * .013, h * .006, G); kume(y, .95); }
+  const b = P(r() * 6.283, .03, .55); m.beam(f, b, h * .022, h * .015, G); for (let i = 0; i < 4; i++) { const q = P(a0 + i * 1.57 + r(), i ? .09 + r() * .04 : .01, i ? .83 + r() * .05 : .97); m.beam(b, q, h * .012, h * .005, G); kume(q, i ? 1.05 : .9); }
 }
 function saricam(m, L, h, r, o = {}) { // altı koyu, üstü turuncu gövde; yassı iğne tabakaları
   const e = (r() - .5) * h * .06, at = t => [e * t, e * .5 * t, h * t]; m.beam([0, 0, -.2], at(.42), .2, .16, rgb(66, 54, 52)); m.beam(at(.42), at(.9), .15, .08, rgb(164, 88, 64));

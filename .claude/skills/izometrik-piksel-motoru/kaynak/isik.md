@@ -15,6 +15,9 @@ Renkler 0-255. Işık değerleri albedoyu çarpan RGB'dir (1 = olduğu gibi).
 - Güneş **arkadan ve soldan** gelir (ekran ekseninde sağ -.34, uzak +.63, yukarı .70). Gölge öne ve sağa düşer.
 - Gölge zemini yaklaşık x0,70 yapar, morumsu kalır, kenarı 1-2 piksel yumuşaktır.
 
+- **İnce levha gölge haritasında kaybolur.** `golge()` ile görünmeyen, daha kalın bir hacim ekle (`MAT.GOLGE`): yalnız gölge verir, kendisi çizilmez.
+- **Gölge haritasında boş yer arazinin altında olmalı** (-30). Sıfır kalırsa sıfırın altındaki vadide her şey kendi gölgesinde kalır: üst yüzler kararır, yalnız uzak kenarda 1 piksel açık kalır.
+
 ## Lamba
 
 - Havuz geniş, düz bir **plato**; uzak kenarı hızlı, yakın kenarı yavaş söner. Formül `1 - d²/r²`, ters kare değil.

@@ -36,7 +36,7 @@ try { g = window.OYUN = new Atolye(cv); } catch (e) { console.error(e); $('hata'
 if (g) {
   g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('masa').innerHTML = Object.keys(MASA).map(k => `<button data-m="${k}">${MASA[k].ad}</button>`).join('');
-  const goster = () => { $('ad').textContent = g.M.ad; $('ipucu').textContent = g.M.not; for (const b of $('masa').children) b.setAttribute('aria-pressed', b.dataset.m === g.ad); $('don').hidden = !['nesne', 'agac', 'cali'].includes(g.ad); };
+  const goster = () => { $('ad').textContent = g.M.ad; $('ipucu').textContent = g.M.not; for (const b of $('masa').children) b.setAttribute('aria-pressed', b.dataset.m === g.ad); $('don').hidden = !['nesne', 'agac', 'cali', 'suru'].includes(g.ad); };
   $('masa').onclick = e => { const m = e.target.dataset.m; if (m) { g.masa(m); location.hash = m; goster(); } }; addEventListener('hashchange', () => { const m = location.hash.slice(1); if (m in MASA && m !== g.ad) { g.masa(m); goster(); } });
   $('don').onclick = () => { g.don = g.don ? 0 : 1; $('don').setAttribute('aria-pressed', !!g.don); }; $('bastan').onclick = () => g.masa(g.ad);
   const K = ['son', 'renk', 'yüzey yönü', 'ışık', 'yükseklik']; $('katman').onclick = () => { g.R.view = (g.R.view + 1) % 5; $('katman').textContent = 'Katman: ' + K[g.R.view]; };

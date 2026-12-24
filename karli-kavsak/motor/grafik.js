@@ -17,7 +17,7 @@ class Renderer {
     const WPOS = `uniform sampler2D uD;uniform vec3 uCam;uniform vec2 uHalf;
       vec3 wpos(vec2 u){float d=(texture(uD,u).r*2.-1.)*ZR;vec2 s=(u*2.-1.)*uHalf;return uCam+R*s.x+U*s.y+F*d;}`;
     const PROJ = `uniform vec3 uCam;uniform vec2 uHalf;vec4 proj(vec3 p){vec3 d=p-uCam;return vec4(dot(d,R)/uHalf.x,dot(d,U)/uHalf.y,dot(d,F)/ZR,1);}`;
-    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;if(vM.x>=50.)vM.x-=50.;gl_Position=proj(vP);}`,
+    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);}`,
       HEAD + NOISE + `in vec3 vP,vN,vC;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG;uniform float uEm,uT,uSnow;
       void main(){vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float al=abs(n.x)>abs(n.y)?vP.y:vP.x;vec3 cell=floor(vP*8.+.01);
@@ -39,7 +39,7 @@ class Renderer {
       HEAD + `in vec3 vC,vN;flat in vec2 vT;flat in float vK;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uAt;void main(){int t=int(texelFetch(uAt,ivec2(vT*8.)+ivec2(min(gl_PointCoord*8.,7.9)),0).r*255.+.5);if(t==0)discard;
         float k=t==1?.36:t==2?.70:t==3?1.:1.42;k=mix(1.,k,vK);o0=vec4(vC*k,0);o1=vec4(normalize(vN)*.5+.5,3./255.);}`);
     this.pLeafH = this.prog(HEAD + ATTR + `out float z;void main(){z=aP.z;gl_Position=aM.w>.5?vec4(9,9,9,1):vec4(aP.xy/${WORLD / 2}.,0,1);gl_PointSize=5.;}`, HEAD + `in float z;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;if(dot(p,p)>.25)discard;o=vec4(z+.25,-z+.45,0,1);}`);
-    this.pH = this.prog(HEAD + ATTR + `out float z;void main(){vec3 p=sway();z=p.z;gl_Position=aM.x>=50.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
+    this.pH = this.prog(HEAD + ATTR + `out float z;void main(){vec3 p=sway();z=p.z;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
       HEAD + `in float z;out vec4 o;void main(){o=vec4(z,-z,0,1);}`);
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
         vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
@@ -131,7 +131,7 @@ class Renderer {
   setStatic(mesh) {
     const gl = this.gl; if (this.stat) this.fill(this.stat, mesh.a, STRIDE, true); else this.stat = this.buffer(new Float32Array(mesh.a));
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST);
-    gl.clearColor(0, -50, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
+    gl.clearColor(-30, -50, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
   }
   heights(b, t) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
   setLeaves(arr) { // köşe düzeni mesh ile aynı: aM = damga, boy, salınım, köklü mü

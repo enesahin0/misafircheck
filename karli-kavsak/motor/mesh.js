@@ -1,7 +1,7 @@
 // Geometri üretimi. Dünya birimi metre, z yukarı.
 // Köşe düzeni: konum3 normal3 renk3 malzeme ışıma salınım kimlik
 const STRIDE = 13;
-const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, KAYA: 9, GOLGESIZ: 50 };
+const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, KAYA: 9, GOLGESIZ: 50, GOLGE: 100 };
 
 function rng(seed) { // tohumlu rastgele: aynı sahne her açılışta aynı kurulur
   let s = seed >>> 0;
