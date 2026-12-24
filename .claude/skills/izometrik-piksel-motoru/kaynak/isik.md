@@ -1,0 +1,45 @@
+# Işık, renk, duman, ateş
+
+Renkler 0-255. Işık değerleri albedoyu çarpan RGB'dir (1 = olduğu gibi).
+
+## Ortam
+
+| Hava | gök (`sky`) | alt yüz (`gnd`) | güneş (`sunC`) |
+|---|---|---|---|
+| Atölye gündüz | .70 .695 .735 | .40 .39 .43 | .40 .405 .36 |
+| Atölye gece | .345 .455 .62 | 0 .05 .17 | .05 .06 .07 |
+| Karlı akşam | .375 .365 .405 | .19 .18 .21 | .05 .05 .06 |
+
+- Dama zemin gündüz açık (142,144,143), koyu (112,113,115). Gece açık (55,71,96), koyu (38,54,76). Yeni ortamı bu zemine karşı ayarla.
+- Alt/üst karışımı `pow(.5+.5*n.z, 1.6)`: yan yüzler bilerek çok koyu.
+- Güneş **arkadan ve soldan** gelir (ekran ekseninde sağ -.34, uzak +.63, yukarı .70). Gölge öne ve sağa düşer.
+- Gölge zemini yaklaşık x0,70 yapar, morumsu kalır, kenarı 1-2 piksel yumuşaktır.
+
+## Lamba
+
+- Havuz geniş, düz bir **plato**; uzak kenarı hızlı, yakın kenarı yavaş söner. Formül `1 - d²/r²`, ters kare değil.
+- **Sodyum lambası maviyi yutar.** Işık rengi eksi mavilidir: `[1.75, .62, -.42]`. Sonuç dama üstünde (255,155,55) ve (233,119,0).
+- Köy lambası krem ve kısıktır: `KASABA = [.38,.26,.11]`, her yöne yayılır, duvara yumuşak geçişle vurur.
+- Toplam ışık 1,9'u geçerse renk korunarak kısılır (`l /= max(1, max(r,g)/1.9)`).
+- Direk 1-2 piksel, kafa 4x3 piksel, hale 2-3 piksel.
+- **Yanan lamba gölge haritasına yazılmaz.** Yazılırsa dibinde koyu halka çıkar.
+- Kırılınca: ışık **aynı karede** söner, dipten mavi ark (.9,1.25,1.7) 1 saniye çakar, 15-25 kıvılcım çıkar, direk dibinden menteşeli devrilir.
+
+## Araç ışıkları
+
+| Işık | Renk | Biçim |
+|---|---|---|
+| Far | 1.15 .84 .20 | Arabanın 1-2 piksel önünde başlar, keskin kenarlı koni, 19 m boyunca neredeyse eşit |
+| Fren | 2.7 -.05 -.42 | Arkaya yapışık yarım elips, yaklaşık 12-20 piksel |
+| Arka lamba | aynısı x.45 | 4-7 piksel |
+| Sinyal, dörtlü | 1.35 .62 -.34 | Dört köşede havuz, kaput ve bagajı da boyar, kabin mavi kalır |
+| Geri vites | 1.05 .90 .55 | Arkada kısa, haki beyaz |
+
+Gündüz hepsi üçte bire iner.
+
+## Ateş ve duman
+
+- Alev 1-2 piksellik karelerdir: çekirdek krem (255,238,204), sonra (252,206,98), (252,160,48), (252,110,28), kenarda koyu kırmızı.
+- Sıra: ince açık buhar, yuvarlak gri kütle, rüzgâr altında **neredeyse siyah damar**, yukarı doğru genişleyen sütun.
+- Duman 4 düz tondan oluşur, saydam yığın değildir. Ateş dumanın altını ısıtır.
+- Gündüz yangın zemini çok az ısıtır (gecenin %30'u).

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Motor atölyesi</title>
+<meta name="claude:search" content="İzometrik piksel sanatı oyun motorunun deney masaları. Yol nesneleri, ağaçlar, çalılar, araba çarpışması, sokak lambası, araç ışıkları ve yapılar yalın zeminde tek tek izlenir. Isometric pixel art engine test bench with car crash physics and lighting.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f2ead8;--gece:#22262c;--cizgi:#3c4560;--isik:#f3b04b;--kirmizi:#c0342c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--gece);color:var(--ink);font:16px/1.4 "Pixelify Sans","Trebuchet MS",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;outline:0}
+header{position:absolute;left:16px;top:12px;text-shadow:2px 2px 0 #10131c;pointer-events:none;max-width:calc(100% - 32px)}
+h1{margin:0;font-size:32px;font-weight:600;line-height:1.05}
+#ipucu{margin:4px 0 0;font-size:16px;max-width:44ch}
+nav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--gece);border:2px solid #0c0e15;box-shadow:inset 0 0 0 2px var(--cizgi);height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#2a3147}button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--isik);outline-offset:1px}
+button[aria-pressed=true]{background:var(--isik);color:#231a0c;box-shadow:none}
+.grup{display:flex}.grup button+button{margin-left:-2px}
+#pedal{position:absolute;left:12px;right:12px;bottom:172px;display:none;justify-content:space-between;pointer-events:none}
+#pedal div{display:flex;gap:8px;align-items:flex-end}#pedal button{pointer-events:auto;height:64px;min-width:64px;opacity:.88;touch-action:none}
+@media(pointer:coarse){#pedal{display:flex}#pedal+nav button{padding:0 10px}}
+#hata{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--gece)}#hata[hidden]{display:none}
+@media(max-width:600px){h1{font-size:26px}#ipucu{font-size:14px}nav{gap:6px}nav button{font-size:14px;padding:0 9px}}
+#masa{flex-wrap:wrap}#masa button{white-space:nowrap;flex:0 0 auto}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Motor deney masası"></canvas>
+<header><h1 id="ad">Motor atölyesi</h1><p id="ipucu"></p></header>
+<nav><div class="grup" id="masa"></div><button id="don" aria-pressed="true">Döndür</button><button id="katman">Katman: son</button><button id="bastan">Baştan</button></nav>
+<div id="hata" hidden>Bu sayfa WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="oyun.js"></script><script src="atolye.js"></script>
+<script>{
+const $ = i => document.getElementById(i), cv = $('c'); let g;
+try { g = window.OYUN = new Atolye(cv); } catch (e) { console.error(e); $('hata').hidden = false; }
+if (g) {
+  g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('masa').innerHTML = Object.keys(MASA).map(k => `<button data-m="${k}">${MASA[k].ad}</button>`).join('');
+  const goster = () => { $('ad').textContent = g.M.ad; $('ipucu').textContent = g.M.not; for (const b of $('masa').children) b.setAttribute('aria-pressed', b.dataset.m === g.ad); $('don').hidden = !['nesne', 'agac', 'cali'].includes(g.ad); };
+  $('masa').onclick = e => { const m = e.target.dataset.m; if (m) { g.masa(m); location.hash = m; goster(); } }; addEventListener('hashchange', () => { const m = location.hash.slice(1); if (m in MASA && m !== g.ad) { g.masa(m); goster(); } });
+  $('don').onclick = () => { g.don = g.don ? 0 : 1; $('don').setAttribute('aria-pressed', !!g.don); }; $('bastan').onclick = () => g.masa(g.ad);
+  const K = ['son', 'renk', 'yüzey yönü', 'ışık', 'yükseklik']; $('katman').onclick = () => { g.R.view = (g.R.view + 1) % 5; $('katman').textContent = 'Katman: ' + K[g.R.view]; };
+  goster(); if (!window.TEST) { const loop = t => { g.frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+}</script></body></html>

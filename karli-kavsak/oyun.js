@@ -1,17 +1,20 @@
 // Oyun döngüsü: trafik, yönetmen, parçacıklar, ışık listesi, girdi.
+const KREM = [1.05, .72, .34], KASABA = [.38, .26, .11];
+const KIVILCIM = [rgb(255, 176, 56), rgb(236, 118, 24), rgb(255, 238, 190), rgb(255, 150, 40)];
 const ORTAM = {
-  aksam: { sun: [-.62, .30, .72], sunC: [.05, .06, .09], sky: [.27, .28, .345], gnd: [.13, .13, .165], lamp: 1, roof: 1, tint: [1, 1, 1], amb: .42 },
+  aksam: { sun: [-.62, .30, .72], sunC: [.05, .05, .06], sky: [.375, .365, .405], gnd: [.19, .18, .21], lamp: 1, roof: 1, tint: [1, 1, 1], amb: .42, doy: 1 },
   safak: { sun: [-.88, .22, .33], sunC: [.95, .52, .30], sky: [.44, .43, .52], gnd: [.26, .23, .27], lamp: .8, roof: .9, tint: [1.04, 1, .98], amb: .6 },
   gunduz: { sun: [-.6, .36, .68], sunC: [.52, .49, .43], sky: [.62, .62, .67], gnd: [.40, .39, .42], lamp: 0, roof: .8, tint: [1, 1, 1], amb: 1 }
 };
+const QCARP = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]]; // x y z w
 class Game {
   constructor(canvas) {
     this.R = new Renderer(canvas); this.scene = new Scene(); this.R.setGround(paintGround()); this.R.setStatic(this.scene.m); if (this.scene.leaves) this.R.setLeaves(this.scene.leaves); this.toz = KAR; this.gust = 0;
-    this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 8; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
+    this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 1; this.lambaAcik = 1; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
   }
   reset() {
     const P = this.phys = new Physics(groundH); P.boxes = this.scene.boxes.concat([[-70, -64, -1, -63, 64, 20], [63, -64, -1, 70, 64, 20], [-64, 60, -1, 64, 66, 20], [-64, -56, -1, 64, -50, 20]]); P.posts = this.scene.posts;
-    P.grip = (x, y) => !onRoad(x, y) ? .42 : y > YOL ? .24 : .72; this.t = 0; this.parts = []; this.soft = []; this.tracks = []; this.flash = 0; this.shake = 0; this.hold = 0; this.truckAt = 5.5; this.spawnAt = [0, 0]; this.nid = 0; this.peds = []; this.auto = true; this.impact = 0; if (this.groundDirty) { this.R.setGround(paintGround()); this.groundDirty = false; }
+    P.grip = (x, y) => !onRoad(x, y) ? .42 : y > YOL ? .24 : .72; this.t = 0; this.yikik = []; this.parts = []; this.soft = []; this.tracks = []; this.flash = 0; this.shake = 0; this.hold = 0; this.truckAt = 5.5; this.spawnAt = [0, 0]; this.nid = 0; this.peds = []; this.auto = true; this.impact = 0; if (this.groundDirty) { this.R.setGround(paintGround()); this.groundDirty = false; }
     for (const e of ESYA) P.bodies.push(makeProp(...e)); P.onHit = c => this.hit(c); P.onBreak = (b, o, v) => this.broke(b, o, v);
     this.player = this.addCar('dogan', -25, 1, 9); this.addCar('dolmus', 26, -1, 8); this.addCar('sedan', 38, -1, 8); this.addCar('steysin', -40, 1, 8); this.addCar('taksi', 14, -1, 8); this.target = null;
     this.R.cam = [2, 2, 1]; this.camT = [2, 2, 1];
@@ -49,15 +52,18 @@ class Game {
       b.hp = Math.max(0, b.hp - dv * .06); this.impact = Math.max(this.impact, dv); const l = b.inv(V.sub(x, b.p)), h = b.dim.L / 2;
       if (l[0] > h - 1.1 && dv > .8) { const i = l[1] > 0 ? 0 : 1; if (b.far[i]) { b.far[i] = 0; this.burst(x, b.v, 5, [rgb(255, 244, 210)], 2.5, 1); } }
       if (b.ai && !b.ai.run && dv > .9) { b.ai = null; b.vehicle.wreck = b === this.player ? 0 : 1; b.vehicle.throttle = 0; }
-      if (dv > .9) { const p = b.shape.q[(this.rnd() * 20) | 0].c, n = Math.min(46, 3 + dv * 7 | 0); this.burst(x, V.mul(b.v, .6), n, [p, rgb(40, 40, 46), rgb(150, 156, 166)], 4.5, 1); if (this.rnd() < .5) this.burst(x, V.mul(b.v, .5), Math.ceil(n * .22), [rgb(255, 214, 120), rgb(255, 160, 60), rgb(255, 246, 214)], 6, .35, 1); if (dv > 2.2) { const t = [lerp(x[0], b.p[0], .3), lerp(x[1], b.p[1], .3), b.p[2] + b.dim.H - b.dim.com]; this.burst(t, V.mul(b.v, .8), 34, [p, KAR, rgb(40, 40, 46), rgb(170, 205, 220), rgb(214, 236, 244)], 6.5, 1); this.burst(t, V.mul(b.v, .7), 46, [rgb(255, 214, 120), rgb(255, 150, 50), rgb(255, 246, 214)], 8.5, .8, 1); this.puff(t, 5, shade(KAR, .9), .9, 1.4, .4, 1.4); }
-        if (!b.glass && dv > 1.4) { b.glass = 1; this.burst(b.at([.4, 0, .8]), b.v, 26, [rgb(170, 205, 220), rgb(214, 236, 244), rgb(96, 130, 156)], 4, 1); } this.puff(x, 2, KAR, .7); }
+      if (dv > .9) { const p = b.shape.q[(this.rnd() * 20) | 0].c, n = b.sac > this.t ? 0 : Math.min(12, 2 + dv * 2.2 | 0); if (n) b.sac = this.t + .3; this.burst(x, V.mul(b.v, .6), n, [p, rgb(40, 40, 46), rgb(150, 156, 166)], 4.5, 1); if (n) this.burst(x, V.mul(b.v, .5), Math.ceil(n * .5), [rgb(255, 214, 120), rgb(255, 160, 60), rgb(255, 246, 214)], 6, .35, 1); if (n && dv > 2.2) { const t = [lerp(x[0], b.p[0], .3), lerp(x[1], b.p[1], .3), b.p[2] + b.dim.H - b.dim.com]; this.burst(t, V.mul(b.v, .8), 8, [p, KAR, rgb(40, 40, 46), rgb(170, 205, 220), rgb(214, 236, 244)], 6.5, 1); this.burst(t, V.mul(b.v, .7), 9, [rgb(255, 214, 120), rgb(255, 150, 50), rgb(255, 246, 214)], 8.5, .8, 1); this.puff(t, 2, shade(KAR, .9), .5, 1, .3, .9); }
+        if (!b.glass && dv > 1.4) { b.glass = 1; this.burst(b.at([.4, 0, .8]), b.v, 9, [rgb(170, 205, 220), rgb(214, 236, 244), rgb(96, 130, 156)], 4, 1); } if (n) this.puff(x, 1, KAR, .5); }
+      if (b.pan && dv > 1.3) { const k = l[0] > h * .45 ? 'kaput' : l[0] < -h * .45 ? 'bagaj' : l[1] < 0 ? 'sag' : 'sol', P = b.pan[k]; P.acik = 1; P.h = Math.max(P.h, Math.min(1.15, .15 + dv * .13)); P.v += dv; if (dv > 8.5 && k === 'kaput' && !P.yok) { P.yok = 1; this.parca(b, [1.4, 0, .5], [.65, .7, .05], b.dim.paint); } }
       if (dv > 1.9 && this.rnd() < .5) { const w = b.vehicle.wheels.map((w, i) => [Math.hypot(w.x - l[0], w.y - l[1]), i, w]).sort((a, b) => a[0] - b[0])[0]; if (w[0] < 1.5 && !w[2].off && b.vehicle.wheels.filter(w => w.off).length < 2) this.dropWheel(b, w[2], x); }
     }
     const dv = c.jn * (c.b ? Math.min(c.a.im, 1 / 900) : c.a.im); if (dv > .9 && !c.floor) { this.shake = Math.min(1, this.shake + dv * .1); this.crash(dv, c.x); if (c.post && c.post.tree) this.shakeTree(c.post.tree, dv); }
   }
+  parca(b, l, s, c) { const S = new Shape(); S.box(-s[0], -s[1], -s[2], s[0], s[1], s[2], c); S.o = S.v; const o = new Body({ kind: 'parca', shape: S, sph: [[-s[0] * .7, 0, 0, .15], [s[0] * .7, 0, 0, .15], [0, s[1] * .7, 0, .15], [0, -s[1] * .7, 0, .15]], m: 14, size: [s[0] * 2, s[1] * 2, .2], mu: .4, rest: .2, id: b.id }); o.p = b.at(l); o.q = b.q.slice(); o.rot(); o.v = V.add(V.mul(b.v, .7), [(this.rnd() - .5) * 3, (this.rnd() - .5) * 3, 4.5]); o.w = [this.rnd() * 8 - 4, this.rnd() * 8 - 4, 3]; o.ghost = b; this.phys.bodies.push(o); }
   dropWheel(b, w, x) { w.off = true; const s = new Shape().wheel(0, 0, 0, w.r, .24); s.o = s.v; const o = new Body({ kind: 'teker', shape: s, sph: [[0, 0, 0, w.r]], m: 22, size: [w.r * 2, .3, w.r * 2], mu: .25, rest: .45, id: b.id }); o.p = b.at([w.x, w.y * 1.25, w.z - w.len + .1]); o.q = b.q.slice(); o.rot(); o.v = V.add(V.mul(b.v, 1.1), V.add(V.mul(V.norm(V.sub(o.p, b.p)), 4.5), [0, 0, 3.5])); o.w = b.dir([0, 9, 2]); o.ghost = b; this.phys.bodies.push(o); }
   broke(b, o, v) {
     if (b.kind === 'kardan') { b.dead = true; this.burst([b.p[0], b.p[1], .8], V.mul(o.v, .7), 70, [KAR, shade(KAR, .9), shade(KAR, 1.08)], 4, 1); this.burst([b.p[0], b.p[1], 1.9], V.mul(o.v, .8), 9, [rgb(236, 130, 40), rgb(34, 34, 40), rgb(190, 48, 44)], 3, 1); this.puff(b.p, 9, KAR, 1.2); this.crash(1, b.p, 1); return; }
+    if (b.kind === 'direk') { const s = this.rnd() < .5 ? -1 : 1, k = V.norm([-o.v[0] - s * o.v[1] * .5, -o.v[1] + s * o.v[0] * .5, 0]); b.on = 0; b.ark = 1.2; b.dead = true; b.home = b.p.slice(); b.yik = { eks: [-k[1], k[0], 0], q: b.q.slice(), a: .06, h: .7 }; (this.yikik = this.yikik || []).push(b); this.burst([b.p[0], b.p[1], .5], V.mul(o.v, .25), 26, KIVILCIM, 6, .5, 1); this.burst([b.p[0], b.p[1], b.h], [0, 0, 0], 12, [rgb(190, 200, 214), rgb(140, 152, 170)], 1.4, 1); this.crash(.8, b.p); return; }
     if (b.kind === 'lamba') { b.dying = 1.6; this.burst([b.p[0], b.p[1], 4.2], [0, 0, 0], 14, [rgb(255, 226, 150), rgb(255, 180, 80)], 4, .6, 1); } this.burst(b.p, V.mul(o.v, .4), 6, [b.shape.q[0].c, KAR], 3, 1); this.crash(.8, b.p);
   }
   shakeTree(t, dv) { const n = Math.min(60, dv * 16) | 0; for (let i = 0; i < n; i++) { const a = this.rnd() * 6.28, r = this.rnd() * t.r; this.parts.push({ p: [t.x + Math.cos(a) * r, t.y + Math.sin(a) * r, t.h * (.3 + this.rnd() * .6)], v: [this.rnd() - .5, this.rnd() - .5, -this.rnd()], c: this.rnd() < .8 ? KAR : rgb(44, 86, 58), l: 6 + this.rnd() * 8, s: this.rnd() < .3 ? .26 : .14, d: 2.2 }); } }
@@ -72,6 +78,7 @@ class Game {
   }
   effects(dt) {
     this.traffic(dt); const e = (this.ortam || ORTAM)[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = E[k].map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k], e[k], f); E.sun = V.norm(E.sun);
+    this.yikik = (this.yikik || []).filter(b => b.t0 === undefined || this.t - b.t0 < 60); for (const b of this.yikik) { const y = b.yik; if (b.t0 === undefined) b.t0 = this.t; y.h += 3.4 * Math.sin(y.a) * dt; y.a += y.h * dt; if (y.a > 1.53) { y.a = 1.53; if (y.h > .6) { y.h *= -.22; this.puff(b.at([0, 0, b.h * .8]), 2, this.toz, .4, .3, .3, .8); } else y.h = 0; } const s = Math.sin(y.a / 2), e = y.eks, p = [e[0] * s, e[1] * s, 0, Math.cos(y.a / 2)], q = y.q; b.q = QCARP(p, q); b.rot(); b.ark = Math.max(0, b.ark - dt); if (b.ark > 0 && this.rnd() < dt * 20) this.burst([b.p[0], b.p[1], b.p[2] + .2], [0, 0, 0], 3, KIVILCIM, 5, .45, 1); }
     this.shake *= Math.exp(-dt * 5); this.flash *= Math.exp(-dt * 9);
     for (const b of this.phys.bodies) {
       if (b.dying) { b.dying -= dt; b.on = b.dying <= 0 ? 0 : this.rnd() < .5 ? 1 : .15; if (b.dying <= 0) b.dying = 0; }
@@ -79,8 +86,10 @@ class Game {
       for (const w of c.wheels) { if (!w.touch || w.off) { w.last = null; continue; } const road = onRoad(w.c[0], w.c[1]), p = w.c; if (w.last && sp > .6 && (!road || w.slip > .12)) { const L = Math.hypot(p[0] - w.last[0], p[1] - w.last[1]); if (L > .12) { this.track(w.last, p, road ? .13 : .16, road ? [.12, .12, .14, Math.min(.55, w.slip)] : [.40, .41, .47, .42]); w.last = p; } } else if (!w.last || sp > .6) w.last = p;
         if (sp > 3 && this.rnd() < dt * (road ? w.slip * 14 : 9 + w.slip * 22)) this.puff([p[0], p[1], p[2] + .1], 1, shade(this.toz, .95), .3 + w.slip * .3, .7, .5, .8); if (!road && sp > 4 && this.rnd() < dt * 30) this.parts.push({ p: [p[0], p[1], p[2] + .1], v: [b.v[0] * .4 + (this.rnd() - .5) * 2, b.v[1] * .4 + (this.rnd() - .5) * 2, 1 + this.rnd() * 2], c: this.toz, l: 1.2, s: .13, d: .5 }); }
       if (!b.ai || b.hp > .7) { if (this.rnd() < dt * 3 && c.throttle > 0) this.puff(b.at([-b.dim.L / 2 - .1, -.5, -.3]), 1, rgb(170, 172, 182), .35, .4, .28, .8); }
+      if (b.pan) { const az = clamp((b.v[2] - (b.vz || 0)) / dt, -30, 30); b.vz = b.v[2]; for (const k in b.pan) { const P = b.pan[k]; if (!P.acik && P.a < .01) continue; P.v += ((P.acik ? P.h : 0) - P.a) * 70 * dt - P.v * 7 * dt - az * .05 * dt; P.a = clamp(P.a + P.v * dt, 0, 1.35); } }
+      if (c.wreck && b.hp > .15 && !b.sinyal && (b.kazaT = (b.kazaT || 0) + dt) > 1.6) b.sinyal = 3;
       if (b.hp < .5) { const eng = b.at([b.dim.L / 2 - .7, 0, .5]); b.heat += dt * (b.hp < .32 ? 1 : 0); if (b.heat > 3.2 && b.fire < 1) b.fire = Math.min(1, b.fire + dt * .35); if (b.heat > 46) b.fire = Math.max(0, b.fire - dt * .6); b.soot = Math.min(.8, b.soot + b.fire * dt * .06);
-        this.burn(eng, b.fire, dt, 1, 1); }
+        this.burn(eng, b.fire, dt, 1.55, 1); }
     }
     for (const c of this.scene.chimneys) if (this.rnd() < dt * 5) this.soft.push({ k: 0, t: 0, p: c.slice(), v: [.45, -.35, .9], s: .2, g: .17, l: 4, m: 4, r: this.rnd() * 99 | 0 });
     for (const p of this.parts) { p.l -= dt; if (p.rest) continue; p.v[2] -= 9.8 * dt; const q = Math.exp(-dt * p.d); for (let i = 0; i < 3; i++) { p.v[i] *= q; p.p[i] += p.v[i] * dt; } const h = groundH(p.p[0], p.p[1]) + .05; if (p.p[2] < h) { p.p[2] = h; p.v[2] *= -.32; p.v[0] *= .55; p.v[1] *= .55; if (Math.hypot(...p.v) < .4) p.rest = 1; } }
@@ -90,8 +99,8 @@ class Game {
   }
   // Yanma: önce beyaz buhar, tutuşunca 1-2 piksellik közler ve rüzgâr altında siyah damarlı tek kütle duman.
   burn(x, fire, dt, size, thick) {
-    const r = this.rnd; if (fire > .04) for (let n = dt * 85 * size * (.4 + fire); n > r(); n--) { const a = (r() + r() - 1) * .8 * size, c = 1 - Math.abs(a) / size; this.soft.push({ k: 1, p: V.add(x, [a * .7 + .1, -a * .7, r() * .25]), v: [.15, -.15, (.8 + r() * 1.9) * (.4 + c) * Math.sqrt(size)], s: r() < .35 ? .24 : .13, g: 0, l: .16 + r() * .3 * (.5 + c), m: .46, h: c + r() * .5, r: 0 }); }
-    if (thick && r() < dt * (7 + fire * 13) * thick) { const lee = fire > .15 && r() < .5; this.soft.push({ k: 0, t: fire > .15 ? (lee ? 2 : 1) : 0, p: V.add(x, lee ? [.28 * size, -.28 * size, .5] : [(r() - .7) * .5 * size, (.7 - r()) * .5 * size, .5]), v: [(lee ? .5 : .12 + r() * .2), (lee ? -.45 : -.05 - r() * .1), 1.9 + fire * .7], s: (lee ? .3 : .34) * size, g: (lee ? .24 : .36) * size, l: 3.4 + fire * 1.6, m: 3.4 + fire * 1.6, r: r() * 99 | 0 }); }
+    const r = this.rnd; if (fire > .04) for (let n = dt * 130 * size * (.4 + fire); n > r(); n--) { const a = (r() + r() - 1) * .8 * size, c = 1 - Math.abs(a) / size; this.soft.push({ k: 1, p: V.add(x, [a * .7 + .1, -a * .7, r() * .25]), v: [.15, -.15, (.8 + r() * 1.9) * (.4 + c) * Math.sqrt(size)], s: r() < .35 ? .24 : .13, g: 0, l: .16 + r() * .3 * (.5 + c), m: .46, h: c + r() * .5, r: 0 }); }
+    if (thick && r() < dt * (7 + fire * 13) * thick) { const lee = fire > .15 && r() < .5; this.soft.push({ k: 0, t: fire > .15 ? (lee ? 2 : 1) : 0, p: V.add(x, lee ? [.28 * size, -.28 * size, .5] : [(r() - .7) * .5 * size, (.7 - r()) * .5 * size, .5]), v: [(lee ? .5 : .12 + r() * .2), (lee ? -.45 : -.05 - r() * .1), 2.6 + fire * 2.1], s: (lee ? .3 : .34) * size, g: (lee ? .24 : .36) * size, l: 3.6 + fire * 2.4, m: 3.6 + fire * 2.4, r: r() * 99 | 0 }); }
   }
   people(dt) {
     for (const p of this.peds) {
@@ -105,10 +114,16 @@ class Game {
   track(a, b, w, c) { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * w, ny = dx / l * w; const v = (x, y) => this.tracks.push(x, y, 0, ...c, 0, 0, 0); v(a[0] + nx, a[1] + ny); v(b[0] + nx, b[1] + ny); v(b[0] - nx, b[1] - ny); v(a[0] + nx, a[1] + ny); v(b[0] - nx, b[1] - ny); v(a[0] - nx, a[1] - ny); this.groundDirty = true; }
   // ---- çizim listesi ----
   emit(b) {
-    const m = this.dynA, W = b.shape.v.map(v => b.at(v)), c = b.vehicle; m.id = b.vehicle ? b.id : b.kind === 'lamba' ? 101 : b.kind === 'teker' ? 199 : 130;
-    const day = this.env.lamp; for (const q of b.shape.q) { const p = q.i.map(i => W[i]); let e = q.emis || 0, col = q.c; const t = q.tag;
-      if (t === 'farL') e = b.far[0] && b.lights ? 1 : 0; else if (t === 'farR') e = b.far[1] && b.lights ? 1 : 0; else if (t === 'stop') e = c.brake > .05 || c.hand || c.wreck ? 1 : .38; else if (t === 'cam' && b.glass) col = rgb(26, 30, 38); else if (t === 'tabela') e = b.hp > .4 ? .8 : 0; else if (t === 'lamba') e = b.on * day; else if (t === 'ikaz') e = b.pinned ? (Math.sin(this.t * 4 + b.p[1]) > 0 ? 1 : .15) * Math.max(.4, day) : 0;
-      if (b.soot) col = shade(col, 1 - b.soot * .8); m.quad(p[0], p[1], p[2], p[3], col, { emis: e, mat: q.mat || 0 }); }
+    const m = this.dynA, W = b.shape.v.map(v => b.at(v)), c = b.vehicle; m.id = b.vehicle ? b.id : b.kind === 'lamba' ? 101 : b.kind === 'direk' ? 6 : b.kind === 'teker' ? 199 : 130;
+    const day = this.env.lamp, isikli = b.kind === 'direk' && b.on > 0 && day > .1; // yanan lamba kendi havuzunu gölgelemez
+    for (const q of b.shape.q) { const p = q.i.map(i => W[i]); let e = q.emis || 0, col = q.c; const t = q.tag;
+      if (t === 'farL') e = b.far[0] && b.lights ? 1 : 0; else if (t === 'farR') e = b.far[1] && b.lights ? 1 : 0; else if (t === 'stop') e = c.brake > .05 || c.hand || c.wreck ? 1 : .38; else if ((t === 'cam' || t === 'yansi') && b.glass) col = rgb(26, 30, 38); else if (t === 'yansi') col = V.add(V.mul(CAM, day), V.mul([.70, .74, .76], 1 - day)); else if (t === 'tabela') e = b.hp > .4 ? .8 : 0; else if (t === 'lamba') { e = b.on * day; if (!b.on) col = rgb(66, 70, 80); } else if (t === 'ikaz') e = b.pinned ? (Math.sin(this.t * 4 + b.p[1]) > 0 ? 1 : .15) * Math.max(.4, day) : 0;
+      if (b.soot) col = shade(col, 1 - b.soot * .8); if (q.pan && b.pan && (b.pan[q.pan].a > .03 || b.pan[q.pan].yok)) { // açık parça: altındaki boşluk koyu, kapak menteşede döner
+        const P = b.pan[q.pan], M = b.dim.mentese, kap = q.pan === 'sag' || q.pan === 'sol'; if (kap) { m.quad(p[0], p[1], p[2], p[3], rgb(20, 20, 30)); continue; }
+        const L = q.i.map(i => b.shape.v[i]), hx = M[q.pan], hz = .92 - b.dim.com, s = q.pan === 'kaput' ? 1 : -1, A = Math.sin(P.a), C = Math.cos(P.a), B = L.map(v => b.at([v[0], v[1], v[2] - .22])); m.quad(B[0], B[1], B[2], B[3], rgb(26, 26, 34)); if (q.pan === 'kaput') { const e = b.at([1.3, 0, .28]), u = b.dir([.3, 0, 0]), w = b.dir([0, .35, 0]); m.quad(V.sub(V.sub(e, u), w), V.sub(V.add(e, u), w), V.add(V.add(e, u), w), V.add(V.sub(e, u), w), rgb(96, 92, 92)); }
+        if (P.yok) continue; const D = L.map(v => { const dx = Math.abs(v[0] - hx), dz = v[2] - hz; return b.at([hx + s * (dx * C - dz * A), v[1], hz + dx * A + dz * C]); }); m.quad(D[0], D[1], D[2], D[3], col); continue; }
+      m.quad(p[0], p[1], p[2], p[3], col, { emis: e, mat: isikli ? MAT.GOLGESIZ : q.mat || 0 }); }
+    if (b.pan) for (const [k, s] of [['sag', -1], ['sol', 1]]) { const P = b.pan[k]; if (P.a <= .03 || P.yok) continue; const hx = b.dim.mentese.kapi, y = s * b.dim.W / 2, c = b.dim.com, G = (t, z) => b.at([hx - Math.cos(P.a) * t, y + s * Math.sin(P.a) * t, z - c]); m.quad(G(0, .32), G(.95, .32), G(.95, .9), G(0, .9), b.dim.paint); m.quad(G(.25, .9), G(.95, .9), G(.8, 1.32), G(.45, 1.32), CAM); }
     if (c) for (const w of c.wheels) { if (w.off) continue; const N = 8, s = w.steer ? c.steerNow : 0, cs = Math.cos(s), sn = Math.sin(s), z = w.z - w.len, wd = w.r > .45 ? .17 : .12; const pt = (a, y) => { const u = Math.cos(a) * w.r, v = Math.sin(a) * w.r; return b.at([w.x + u * cs - y * sn, w.y + u * sn + y * cs, z + v]); }; const dk = rgb(26, 26, 30), hb = rgb(116, 118, 124), o = w.y > 0 ? 1 : -1; for (let i = 0; i < N; i++) { const a = i / N * 6.2832, d = (i + 1) / N * 6.2832; m.quad(pt(a, -wd), pt(d, -wd), pt(d, wd), pt(a, wd), dk); const e = pt(0, o * wd), g = b.at([w.x - o * wd * sn, w.y + o * wd * cs, z]); m.quad(g, pt(a, o * wd), pt(d, o * wd), g, ((i + Math.floor(w.spin * 1.27)) & 3) === 0 ? hb : dk); } }
   }
   render() {
@@ -117,13 +132,17 @@ class Game {
     if (this.folk) this.folk(m, soft, L);
     const halo = (p, r, c, a) => soft.push(...p, ...c, a, Math.round(r * ppm) | 1, 2, 0);
     for (const l of this.scene.lights) L.push({ ...l, c: V.mul(l.c, E.lamp) }); for (const h of this.scene.halos) halo([h[0], h[1], h[2]], h[3], [1, .8, .5], h[4] * E.lamp);
+    for (const b of this.yikik || []) { this.emit(b); if (b.ark > 0) L.push({ p: V.add(b.p, V.add(V.mul(this.R.away, -.6), [0, 0, 1.3])), c: V.mul([.9, 1.25, 1.7], b.ark * (.4 + this.rnd())), r: 6, near: 1.3 }); }
     for (const b of this.phys.bodies) {
       if (b.vehicle ? this.onScreen(b.p, 60) : this.onScreen(b.p, 40)) this.emit(b); const lit = Math.max(.22, E.lamp);
-      if (b.kind === 'lamba' && b.on > 0 && E.lamp > .02) { const p = b.at([0, 0, 2.2]), f = b.p[0] === 13.4 && Math.sin(this.t * 23) + Math.sin(this.t * 7.3) > 1.2 ? .4 : 1, k = b.on * f * E.lamp; L.push({ p, c: [1.5 * k, 1.12 * k, .68 * k], r: 11.5, near: .7 }); halo(V.add(p, [-.4, -.4, .33]), 2.4, [1, .72, .38], .55 * k); }
+      if (b.kind === 'direk' && b.on > 0 && E.lamp > .02) { const k = b.on * E.lamp, u = this.lambaRenk || KASABA, one = V.mul(this.R.away, -.55); L.push({ p: V.add(b.at([0, 0, b.h - .9]), one), d: V.norm(V.add(b.dir([0, -.5, 0]), [0, 0, -1])), o: this.lambaAcik ? -.5 : .10, i: this.lambaAcik ? .2 : .34, c: V.mul(u, k), r: b.h * (this.lambaAcik ? 2.8 : 3.1), near: 1.1 }); halo(V.add(b.at([0, 0, b.h - .2]), one), 3, [1, .62, .26], .6 * k); }
+      if (b.kind === 'lamba' && b.on > 0 && E.lamp > .02) { const p = b.at([0, 0, 2.2]), f = b.p[0] === 13.4 && Math.sin(this.t * 23) + Math.sin(this.t * 7.3) > 1.2 ? .4 : 1, k = b.on * f * E.lamp; L.push({ p, c: [1.5 * k, 1.12 * k, .68 * k], r: 11.5, near: .7 }); halo(V.add(p, this.R.front(.66)), 2.4, [1, .72, .38], .55 * k); }
       if (!b.vehicle) continue; const c = b.vehicle, n = b.far[0] + b.far[1], h = b.dim.L / 2, z = b.m > 5000 ? -.25 : b.m > 2000 ? -.1 : .1;
-      if (b.lights && n) { const y = (b.far[0] - b.far[1]) * b.dim.W * .36, p = b.at([h + .12, y, z]), d = V.norm(b.dir([1, 0, -.17])); L.push({ p, d, o: .86, i: .985, c: V.mul([2.7, 2.5, 2.05], (n === 2 ? 1 : .6) * lit), r: 15, near: .35 }); for (const s of [1, -1]) if (b.far[s > 0 ? 0 : 1] && d[0] + d[1] < .5) halo(b.at([h + .2, s * b.dim.W * .36, z]), 1.5, [1, .92, .7], .5 * lit); }
-      if (b.lights) { const br = c.brake > .05 || c.hand || c.wreck; for (const s of br ? [-1, 1] : [0]) L.push({ p: b.at([-h - .75, s * b.dim.W * .3, -.1]), c: V.mul([1.9, .46, .36], (br ? 1 : .5) * Math.max(.5, lit)), r: br ? 2.5 : 2, near: .3 }); }
-      if (b.fire > .05) { const f = b.fire * (.75 + .25 * Math.sin(this.t * 19) * Math.sin(this.t * 31 + 1) + .15 * this.rnd()); L.push({ p: b.at([h - .7, 0, 1.6]), c: [1.5 * f, .92 * f, .5 * f], r: 11, near: 1 }); halo(b.at([h - .7, 0, 1]), 3, [1, .5, .2], .16 * f); }
+      if (b.lights && n) { const y = (b.far[0] - b.far[1]) * b.dim.W * .36, p = b.at([h - 1.2, y, z]), d = V.norm(b.dir([1, 0, -.13])); L.push({ p, d, o: .865, i: .905, c: V.mul([1.15, .84, .20], (n === 2 ? 1 : .6) * lit * (E.far || 1)), r: 19, near: 1.6 }); for (const s of [1, -1]) if (b.far[s > 0 ? 0 : 1] && d[0] + d[1] < .5) halo(b.at([h + .2, s * b.dim.W * .36, z]), 1.5, [1, .92, .7], .5 * lit); }
+      if (b.lights) { const br = c.brake > .05 || c.hand || c.wreck; L.push({ p: b.at([-h - .05, 0, .12]), d: b.dir([-1, 0, -.35]), o: -.1, i: .55, c: V.mul([2.7, -.05, -.42], (br ? 1 : .45) * Math.max(.3, lit)), r: br ? 4.6 : 1.5, near: .3 });
+        if (b.geri || c.speed < -.4 && c.throttle < 0) { L.push({ p: b.at([-h - .5, 0, .1]), d: b.dir([-1, 0, -.1]), o: .35, i: .8, c: V.mul([1.05, .9, .55], Math.max(.4, lit)), r: 4.2, near: .3 }); }
+        if (b.sinyal && Math.sin(this.t * 8.5) > -.1) for (const s of [-1, 1]) if (b.sinyal === 3 || b.sinyal === (s > 0 ? 1 : 2)) for (const e of [-1, 1]) L.push({ p: b.at([e * (h + .35), s * b.dim.W * .42, .55]), c: V.mul([1.35, .62, -.34], Math.max(.45, lit)), r: 2.7, near: .5 }); }
+      if (b.fire > .05) { const f = b.fire * (.75 + .25 * Math.sin(this.t * 19) * Math.sin(this.t * 31 + 1) + .15 * this.rnd()); L.push({ p: b.at([h - .7, 0, 1.6]), c: V.mul([1.5, .86, .36], f * lerp(.3, 1, E.lamp)), r: 11, near: 1 }); halo(b.at([h - .7, 0, 1]), 3, [1, .5, .2], .16 * f); }
     }
     const fires = this.phys.bodies.filter(b => b.fire > .1).concat(this.scene.fires || []);
     for (const p of this.parts) parts.push(...p.p, ...p.c, p.em ? 1 : 0, Math.max(1, Math.round(p.s * ppm)), 0, 0);
@@ -131,12 +150,12 @@ class Game {
     const DUMAN = [[[178, 184, 194], [166, 171, 181], [150, 154, 162], [138, 140, 146]], [[98, 95, 94], [112, 110, 111], [126, 125, 127], [138, 138, 141]], [[38, 37, 33], [50, 48, 42], [62, 60, 54], [92, 90, 86]]], ALEV = [[255, 238, 204], [252, 206, 98], [252, 160, 48], [252, 110, 28], [204, 60, 44], [132, 34, 24]];
     this.soft.sort((a, b) => (a.k * 9 + (a.t || 0)) - (b.k * 9 + (b.t || 0)));
     for (const p of this.soft) { const age = 1 - p.l / p.m; let c, a = 1; if (p.k === 1) c = ALEV[clamp(Math.floor(age * 3.4 + 2.6 - p.h * 1.9 + this.rnd() * .8), 0, 5)].map(v => v / 255); else { a = p.c ? p.a * (age > .75 ? .35 : age > .45 ? .7 : 1) : age > .88 ? .25 : age > .72 ? .55 : .93; c = p.c || DUMAN[p.t][Math.min(3, age * 4.4 | 0)].map(v => v / 255); const k = E.amb; let r = 0; for (const f of fires) { const q = V.sub(p.p, f.p), d = q[0] * q[0] + q[1] * q[1] + q[2] * q[2]; r += f.fire * .55 / (1 + d * .3); } c = [Math.min(1, c[0] * (k + r)), Math.min(1, c[1] * (k + r * .66)), Math.min(1, c[2] * (k + r * .4))]; } soft.push(...p.p, ...c, a, Math.max(1, Math.round((p.k ? p.s : p.s * 2) * ppm)), p.k, p.r); }
-    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1500 : 0, gust: this.gust, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
+    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1000 : 0, gust: this.gust, leaves: this.yaprak, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
   }
   resize() {
     const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    // piksel boyu tam sayı kalır; yakınlaştırma dünyanın piksel yoğunluğunu değiştirir
-    const k = Math.max(2, Math.round(Math.sqrt(w * h) / 330)); this.R.ppm = this.zoom; this.R.resize(k);
+    // PPM hiç değişmez; yakınlaşma yalnız büyütme katını artırır, piksel boyu tam sayı kalır
+    const k = Math.max(1, Math.round(Math.sqrt(w * h) / 235 * this.zoom)); this.R.resize(k);
   }
   advance(sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) { this.step(1 / 120); this.step(1 / 120); this.effects(1 / 60); } }
   frame(now) {

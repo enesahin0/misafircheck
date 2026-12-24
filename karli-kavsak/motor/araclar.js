@@ -8,15 +8,15 @@ function saloon(paint, o = {}) {
   const L = o.L || 4.25, W = o.W || 1.72, h = L / 2, hw = W / 2, s = new Shape(), van = o.wagon;
   const top = [[-h, .86], [-h + .5, .93], [.6, .95], [1.1, .88], [h, .74]];
   s.grid(seq(-h, h, 9), [-1, -.45, .45, 1], [0, .34, 1], (x, y, w) => { const e = Math.pow(Math.abs(x) / h, 6), half = hw * (1 - .1 * e) * (w ? 1 : .93); return [x + (w === 0 ? -Math.sign(x) * .1 * e : 0), y * half, lerp(.27, prof(top, x), w)]; },
-    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? paint : (f === 'sag' || f === 'sol') ? (j === 0 ? shade(paint, .55) : paint)
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? { c: paint, pan: i > 5 ? 'kaput' : i < 2 && !van ? 'bagaj' : 0 } : (f === 'sag' || f === 'sol') ? { c: j === 0 ? shade(paint, .55) : paint, pan: i === 4 || i === 5 ? f : 0 }
       : f === 'on' ? (j === 0 ? { c: rgb(120, 122, 128) } : i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' })
         : (j === 0 ? { c: rgb(120, 122, 128) } : i === 1 ? paint : { c: rgb(226, 40, 34), tag: 'stop' }));
-  const b0 = van ? -h + .12 : -1.42, b1 = .92, t0 = van ? -h + .4 : -.98, t1 = .22, z1 = o.h || 1.42;
-  s.grid([0, .1, .48, .56, .9, 1], [-1, -.3, .3, 1], [0, 1], (u, y, w) => [lerp(lerp(b0, b1, u), lerp(t0, t1, u), w), y * lerp(hw * .92, hw * .74, w), lerp(.88, z1, w)],
-    (f, i) => f === 'alt' ? null : f === 'ust' ? (o.roof || paint) : (f === 'sag' || f === 'sol') ? (i === 0 || i === 2 || i === 4 ? paint : i === 3 ? CAM2 : CAM) : { c: f === 'on' ? CAM2 : CAM, tag: 'cam' });
+  const b0 = van ? -h + .12 : -1.16, b1 = .8, t0 = van ? -h + .4 : -.88, t1 = .16, z1 = o.h || (van ? 1.42 : 1.33);
+  s.grid([0, .1, .48, .56, .9, 1], [-1, -.3, .3, 1], [0, 1], (u, y, w) => [lerp(lerp(b0, b1, u), lerp(t0, t1, u), w), y * lerp(hw * .92, hw * .7, w), lerp(.88, z1, w)],
+    (f, i) => f === 'alt' ? null : f === 'ust' ? (o.roof || paint) : (f === 'sag' || f === 'sol') ? (i === 0 || i === 2 || i === 4 ? paint : CAM) : { c: CAM, tag: f === 'on' && i === 0 ? 'yansi' : 'cam' });
   if (o.taksi) s.box(-.35, -.32, z1, .0, .32, z1 + .2, rgb(255, 214, 92), { tag: 'tabela' });
   if (o.port) { for (const y of [-.5, .5]) s.box(-1.1, y - .05, z1, .15, y + .05, z1 + .09, PLASTIK); }
-  return { s, L, W, H: z1, m: o.m || 1150, com: .52, wb: L * .305, track: hw - .1, r: .33, sag: .17, damp: .2, rest: .42, power: 6.2, vmax: 34 };
+  return { s, L, W, H: z1, paint, mentese: { kaput: .71, bagaj: -1.18, kapi: .71 }, m: o.m || 1150, com: .52, wb: L * .305, track: hw - .1, r: .33, sag: .17, damp: .2, rest: .42, power: 6.2, vmax: 34 };
 }
 function minibus(paint, stripe) {
   const L = 5.7, W = 2, h = L / 2, s = new Shape(), top = [[-h, 2.32], [1.6, 2.36], [2.15, 2.2], [h, 1.2]];
@@ -36,10 +36,12 @@ function kamyon(cab, box, stripe) {
   return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .22, damp: .15, rest: .54, power: 3.6, vmax: 25 };
 }
 const KATALOG = {
-  dogan: () => saloon(rgb(196, 44, 40)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
+  beyaz: () => saloon(rgb(246, 226, 202)), dolu: () => saloon(rgb(238, 236, 230), { taksi: 1 }),
+  dogan: () => saloon(rgb(226, 82, 72)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
   steysin: () => saloon(rgb(74, 116, 84), { wagon: 1, port: 1, L: 4.4, m: 1300 }), turuncu: () => saloon(rgb(222, 104, 38), { L: 3.9, wagon: 1, m: 950, h: 1.46 }),
   dolmus: () => minibus(rgb(228, 226, 214), rgb(52, 98, 160)), kamyon: () => kamyon(rgb(214, 150, 44), rgb(214, 216, 214), rgb(178, 44, 40))
 };
+const PAN = () => ({ a: 0, v: 0, h: 0, acik: 0 }); // menteşeli parça: açı, hız, denge açısı
 function makeVehicle(kind) {
   const d = KATALOG[kind](), s = d.s; for (const v of s.v) v[2] -= d.com; s.o = s.v.map(v => v.slice());
   const big = d.L > 7, r = big ? .58 : d.L > 5 ? .5 : .43, nx = Math.max(4, Math.round(d.L / (r * 1.7))), sph = [];
@@ -50,5 +52,5 @@ function makeVehicle(kind) {
   xs.forEach((x, i) => { for (const y of [-d.track, d.track]) wheels.push({ x, y, z: d.rest + d.r - d.sag - d.com, r: d.r, steer: i === 0, len: d.rest - d.sag, spin: 0, slip: 0, off: false }); });
   return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .34, rest: 0, dim: d, crushMax: big ? .6 : 1.15,
     vehicle: { wheels, rest: d.rest, sag: d.sag, damp: d.damp, power: d.power, vmax: d.vmax, grip: 1, maxSteer: big ? .55 : .62, steer: 0, steerNow: 0, throttle: 0, brake: 0, hand: 0, wreck: 0, slip: 0, speed: 0 },
-    hp: 1, far: [1, 1], lights: true, fire: 0, heat: 0, soot: 0 });
+    pan: d.mentese ? { kaput: PAN(), bagaj: PAN(), sag: PAN(), sol: PAN() } : null, sinyal: 0, geri: 0, hp: 1, far: [1, 1], lights: true, fire: 0, heat: 0, soot: 0 });
 }

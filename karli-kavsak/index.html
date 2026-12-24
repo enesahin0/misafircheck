@@ -32,12 +32,12 @@ button[aria-pressed=true]{background:var(--isik);color:#231a0c;box-shadow:none}
 <div class="grup" id="vakit"><button data-m="aksam" aria-pressed="true">Akşam</button><button data-m="safak" aria-pressed="false">Şafak</button><button data-m="gunduz" aria-pressed="false">Gündüz</button></div>
 <button id="kar" aria-pressed="true">Kar</button><button id="yavas" aria-pressed="false">Ağır çekim</button><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button><button id="ses" aria-pressed="false">Ses</button><button id="bastan">Baştan</button></nav>
 <div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
-<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="sahne.js"></script><script src="oyun.js"></script>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="sahne.js"></script><script src="oyun.js"></script>
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'); let g;
 try { g = window.OYUN = new Game(cv); } catch (e) { console.error(e); $('hata').hidden = false; }
 if (g) {
-  g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; if (innerWidth < 600) g.zoom = 7;
+  g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (matchMedia('(pointer: coarse)').matches) $('ipucu').textContent = 'Kırmızı araba senin. Alttaki pedallarla sür.';
   const map = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand' };
   const drive = () => { if (g.auto) { g.auto = false; $('ipucu').textContent = 'Kaldırımdaki her şey devrilebilir. Kasislerde yaylanmayı, karda kaymayı dene.'; setTimeout(() => $('ipucu').textContent = '', 9000); } };
@@ -47,7 +47,7 @@ if (g) {
   const tog = (i, f) => $(i).onclick = () => { const v = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', v); f(v); cv.focus(); };
   tog('kar', v => g.snow = v); tog('yavas', v => g.slow = v ? .25 : 1); tog('ses', v => { g.startSound(); if (g.sound) v ? g.sound.a.resume() : g.sound.a.suspend(); });
   $('kamyon').onclick = () => { g.truck(); cv.focus(); }; $('bastan').onclick = () => { g.reset(); cv.focus(); };
-  const Z = [6, 8, 11, 16]; const zoom = d => { const i = clamp(Z.indexOf(g.zoom) + d, 0, 3); g.zoom = Z[Math.max(0, i)]; }; $('yakin').onclick = () => { if (g.zoom >= 16) g.zoom = 6; else zoom(1); cv.focus(); };
+  const Z = [1, 1.5, 2, 3]; const zoom = d => { const i = clamp(Z.indexOf(g.zoom) + d, 0, 3); g.zoom = Z[Math.max(0, i)]; }; $('yakin').onclick = () => { if (g.zoom >= 3) g.zoom = 1; else zoom(1); cv.focus(); };
   cv.onwheel = e => { e.preventDefault(); const n = performance.now(); if (n - (zoom.t || 0) > 180) { zoom.t = n; zoom(e.deltaY < 0 ? 1 : -1); } }; cv.onpointerdown = () => cv.focus();
   const K = ['son', 'renk', 'yüzey yönü', 'ışık', 'yükseklik']; $('katman').onclick = () => { g.R.view = (g.R.view + 1) % 5; $('katman').textContent = 'Katman: ' + K[g.R.view]; cv.focus(); };
   $('vakit').onclick = e => { const m = e.target.dataset.m; if (!m) return; g.mode = m; for (const b of $('vakit').children) b.setAttribute('aria-pressed', b === e.target); cv.focus(); };

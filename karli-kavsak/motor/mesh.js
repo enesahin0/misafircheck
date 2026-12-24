@@ -10,9 +10,11 @@ function rng(seed) { // tohumlu rastgele: aynı sahne her açılışta aynı kur
 const rgb = (r, g, b) => [r / 255, g / 255, b / 255];
 
 class Mesh {
-  constructor() { this.a = []; this.id = 0; }
+  constructor() { this.a = []; this.id = 0; this.T = null; }
+  // f içinde çizilen her şeyi x,y,z noktasına taşır ve a kadar döndürür
+  at(x, y, z, a, f) { const o = this.T, c = Math.cos(a), s = Math.sin(a); this.T = o ? [o[0] + x * o[3] - y * o[4], o[1] + x * o[4] + y * o[3], o[2] + z, c * o[3] - s * o[4], s * o[3] + c * o[4]] : [x, y, z, c, s]; f(this); this.T = o; }
   get count() { return this.a.length / STRIDE; }
-  vert(p, n, c, m, e, s) { this.a.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m, e, s, this.id); }
+  vert(p, n, c, m, e, s) { const T = this.T; if (T) { p = [T[0] + p[0] * T[3] - p[1] * T[4], T[1] + p[0] * T[4] + p[1] * T[3], T[2] + p[2]]; n = [n[0] * T[3] - n[1] * T[4], n[0] * T[4] + n[1] * T[3], n[2]]; } this.a.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], m, e, s, this.id); }
   quad(a, b, c, d, col, o = {}) {
     let n = o.n;
     if (!n) {
@@ -79,14 +81,15 @@ class Shape {
   }
 }
 
-// Bitki damgaları: 0 yaprak kümesi, 1 ot demeti, 2 çalı/çiçek, 3 iğne yaprak. Değer 1 koyu ... 4 parlak.
+// Bitki damgaları, 5 piksel/metre için bire bir çizildi. Kural: üst piksel açık, orta düz, ALT piksel neredeyse siyah.
+// 0 yaprak kümesi, 1 ot demeti, 2 tek yaprak, 3 iğne kümesi. Değer 1 koyu ... 4 parlak.
 function leafAtlas() {
   const A = new Uint8Array(64 * 32), r = rng(77), put = (c, row, x, y, t) => { if (x >= 0 && x < 8 && y >= 0 && y < 8) A[(row * 8 + y) * 64 + c * 8 + x] = t; };
+  const leke = (c, row, w, h, delik) => { for (let y = 0; y < h; y++) { const pay = (y === 0 || y === h - 1) ? (r() * 2 | 0) + 1 : r() < .4 ? 1 : 0, x0 = 4 - (w >> 1) + (r() < .5 ? pay : 0), n = w - pay; for (let i = 0; i < n; i++) { if (r() < delik) continue; const q = r(); put(c, row, x0 + i, 4 - (h >> 1) + y, y === h - 1 ? (q < .72 ? 1 : 2) : y === 0 ? (q < .42 ? 4 : 3) : q < .14 ? 4 : q < .62 ? 3 : 2); } } };
   for (let c = 0; c < 8; c++) {
-    for (const row of [0, 3]) { const rx = row ? 3.9 : 2.5 + r() * 1.1, ry = row ? 1.7 + r() * .6 : 2 + r() * .9;
-      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { const dx = (x - 3.5) / rx, dy = (y - 3.5) / ry, d = dx * dx + dy * dy + (r() - .5) * .75; if (d > 1) continue; const h = -dy * .8 - dx * .35 + (r() - .5) * 1.1; put(c, row, x, y, h > .62 ? 4 : h > .05 ? 3 : h > -.5 ? 2 : 1); } }
-    const n = 3 + (r() * 3 | 0); for (let i = 0; i < n; i++) { let x = 3 + (r() * 3 | 0) - 1; const h = 2 + (r() * 3 | 0), l = r() < .5 ? -1 : 1; for (let k = 0; k < h; k++) { if (k > 1 && r() < .55) x += l; put(c, 1, x, 7 - k, k === 0 ? 1 : k === h - 1 ? 4 : r() < .5 ? 2 : 3); } }
-    for (let i = 0; i < 13; i++) { const a = r() * 6.28, q = Math.sqrt(r()), x = Math.round(3.5 + Math.cos(a) * q * 3.4), y = Math.round(5 + Math.sin(a) * q * 2.2); put(c, 2, x, y, y > 5 ? 1 + (r() < .4) : r() < .45 ? 4 : 2 + (r() < .5)); }
+    leke(c, 0, 3 + (r() * 3 | 0), 3 + (r() < .5 ? 1 : 0), .06); leke(c, 3, 4 + (r() * 2 | 0), 2 + (r() < .6 ? 1 : 0), .12);
+    leke(c, 2, 1 + (r() * 3 | 0), 2, 0); // tek yaprak: bir açık, altında bir koyu
+    const n = 2 + (r() * 3 | 0); for (let i = 0; i < n; i++) { let x = 2 + (r() * 4 | 0); const h = 1 + (r() * 3 | 0); for (let k = 0; k < h; k++) { if (k && r() < .5) x += r() < .5 ? 1 : -1; put(c, 1, x, 7 - k, k === 0 ? 1 : k === h - 1 ? (r() < .6 ? 4 : 3) : 2); } if (h === 1) put(c, 1, x, 6, 3); }
   }
   return A;
 }
