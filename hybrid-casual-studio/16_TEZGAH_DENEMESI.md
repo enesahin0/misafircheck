@@ -62,4 +62,6 @@ Kuşlara verme, indirim sepeti, poğaça, simit, pizza, baklava.
 ## Beğenilirse sıradakiler
 Süs seçimi, sandviç ve dolgulu kurabiye, özel siparişler, kurabiye albümü, geri gelen müşteriler, yeni fırın ve makineler. Dengenin (fiyat, müşteri sayısı) gerçek oyuncuyla denenmesi gerekiyor; şimdilik yalnız hesapla denendi.
 
+APK: 24 Aralık 2026, sürüm 1.2 (`VERSION_CODE=3 VERSION_NAME=1.2.0 npm run hamur:apk`; eski 58 bölümlü sürüm için `hamur:apk-elle`). Sonraki derlemede VERSION_CODE en az 4 olmalı.
+
 Deneme sayfası (özel): https://claude.ai/artifact/L2JzzpYiD9VubAYyZhCeWj
