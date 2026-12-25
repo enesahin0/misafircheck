@@ -27,6 +27,8 @@ G-tampon (renk+parlama, yön+kimlik, derinlik), tepeden yükseklik haritası, g�
 
 Bir dosyada şunları tanımla: `groundH(x,y)`, `onRoad(x,y)`, `KAR` (tozun rengi), `paintGround()` (1024x1024 RGBA, 8 texel/m), `ESYA`, `GECIT`, `KASIS`, `YOL`, `makeProp` ve `class Scene { m, leaves, boxes, posts, lights, halos, chimneys }`. En kısa örnek `atolye.js`, en dolu örnek `bozkir-sahne.js`.
 
+En hızlı yol artık `senaryo.js` iskeleti: ayrıntısı [senaryo.md](senaryo.md).
+
 ## Bilinen sınırlar
 
 - Yükseklik haritası tek katmanlıdır. Köprü altı ve saçak altı gölgesi yaklaşıktır; tabanı ve tepesi olan nesne dolu sütun sayılır.

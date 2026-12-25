@@ -1,4 +1,4 @@
-# İzometrik piksel motoru, atölye ve iki sahne
+# İzometrik piksel motoru, atölye ve sahneler
 
 Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 
@@ -7,6 +7,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `atolye.html` | Motor atölyesi: nesne, ağaç, çalı, sürü, çarpışma, lamba, araç ışığı ve yapı masaları |
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
+| `sahneler.html` | Beş yer, beş hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
 | `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, kalıcı ezilme |
@@ -14,6 +15,9 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `motor/doga.js` | Meşe, sarıçam, ladin, kavak ve on çalı türü |
 | `motor/nesne.js` | Kaya, levha, korkuluk, moloz, koyun, devrilen sokak lambası |
 | `motor/yapi.js` | Ev ve karlı çatı |
+| `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
+| `motor/anadolu.js` | İnsan, eşek, at, kerpiç ev, cami, çeşme, balon, peri bacası |
+| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve beş sahnenin tanımı |
 | `atolye.js` | Deney masalarının kurulumu |
 | `sahne.js`, `oyun.js` | Karlı kavşak ve ortak oyun döngüsü |
 | `bozkir-sahne.js`, `bozkir.js` | Arazi, bitki örtüsü, sürü davranışı |

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Beş yer, beş hikâye</title>
+<meta name="claude:search" content="Tek sayfada beş izometrik piksel sanatı sahne: akşam kızıllığında karlı dağ geçidi, göle uçan araba, çok eski Anadolu köyü, yol çalışmasındaki rampaya hızlı giren genç ve şafakta peri bacalarının üstünde balonlar. Sahne ve günün saati seçilir, arabalar sürülebilir. Isometric pixel art dioramas with physics, lake splash, ramp jump, hot air balloons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3ebe0;--gece:#24232b;--cizgi:#4d4a5a;--isik:#e8a95c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--gece);color:var(--ink);font:16px/1.4 "Pixelify Sans","Trebuchet MS",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;outline:0}
+header{position:absolute;left:16px;top:12px;text-shadow:2px 2px 0 #14131a;pointer-events:none;max-width:calc(100% - 32px)}
+h1{margin:0;font-size:32px;font-weight:600;line-height:1.05}
+#ipucu{margin:4px 0 0;font-size:16px;max-width:44ch}
+nav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--ink);background:var(--gece);border:2px solid #121118;box-shadow:inset 0 0 0 2px var(--cizgi);height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#35333f}button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--isik);outline-offset:1px}
+button[aria-pressed=true]{background:var(--isik);color:#24160a;box-shadow:none}
+.grup{display:flex}.grup button+button{margin-left:-2px}
+#pedal{position:absolute;left:12px;right:12px;bottom:172px;display:none;justify-content:space-between;pointer-events:none}
+#pedal div{display:flex;gap:8px;align-items:flex-end}#pedal button{pointer-events:auto;height:64px;min-width:64px;opacity:.88;touch-action:none}
+@media(pointer:coarse){#pedal{display:flex}#pedal+nav button{padding:0 10px}}
+#hata{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--gece)}#hata[hidden]{display:none}
+@media(max-width:600px){h1{font-size:26px}#ipucu{font-size:14px}nav{gap:6px}nav button{font-size:14px;padding:0 9px;white-space:nowrap;flex-shrink:0}#yer{flex-wrap:wrap;row-gap:4px}#pedal{bottom:220px}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Seçili sahne, oynanabilir"></canvas>
+<header><h1 id="baslik">Karlı geçit</h1><p id="ipucu"></p></header>
+<div id="pedal"><div><button data-k="left" aria-label="Sola">Sol</button><button data-k="right" aria-label="Sağa">Sağ</button></div><div><button data-k="down">Fren</button><button data-k="hand">El freni</button><button data-k="up">Gaz</button></div></div>
+<nav><div class="grup" id="yer" role="group" aria-label="Sahne"></div><div class="grup" id="vakit" role="group" aria-label="Vakit"></div>
+<button id="bastan">Baştan</button><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button><button id="ses" aria-pressed="false">Ses</button></nav>
+<div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/arazi.js"></script><script src="motor/anadolu.js"></script><script src="oyun.js"></script><script src="senaryo.js"></script><script src="sahneler/gecit.js"></script><script src="sahneler/gol.js"></script><script src="sahneler/koy.js"></script><script src="sahneler/rampa.js"></script><script src="sahneler/balon.js"></script>
+<script>{
+const $ = i => document.getElementById(i), cv = $('c'), ilk = location.hash.slice(1); let g;
+try { g = window.OYUN = new Senaryo(cv, SAHNE[ilk] ? ilk : 'gecit'); } catch (e) { console.error(e); $('hata').hidden = false; }
+if (g) {
+  g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let zam;
+  const dokun = matchMedia('(pointer: coarse)').matches, bas = (grup, b) => { for (const c of grup.children) c.setAttribute('aria-pressed', c === b); };
+  const dugme = (grup, ad, f) => { const b = document.createElement('button'); b.textContent = ad; b.onclick = () => { f(b); cv.focus(); }; grup.append(b); return b; };
+  const yaz = () => { $('baslik').textContent = SN.baslik; $('ipucu').textContent = SN.ipucu + (dokun ? '' : ' WASD ile araba sende.'); clearTimeout(zam); $('vakit').replaceChildren(); for (const k in SN.vakit) dugme($('vakit'), SN.vakit[k].ad, b => { g.vakitSec(k); bas($('vakit'), b); }).setAttribute('aria-pressed', k === g.mode); };
+  const git = (ad, b) => { if (ad !== g.ad) g.sec(ad); else g.reset(); history.replaceState(null, '', '#' + ad); bas($('yer'), b); yaz(); };
+  for (const ad in SAHNE) { const b = dugme($('yer'), SAHNE[ad].baslik, b => git(ad, b)); b.dataset.ad = ad; b.setAttribute('aria-pressed', ad === g.ad); } yaz();
+  const map = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand' };
+  const drive = () => { if (g.auto) { g.devral(); $('ipucu').textContent = 'Araba sende. Boşluk el freni, Baştan düğmesi sahneyi geri alır.'; clearTimeout(zam); zam = setTimeout(() => $('ipucu').textContent = '', 8000); } };
+  addEventListener('keydown', e => { const k = map[e.code]; if (k) { if (e.target.closest('nav') && k === 'hand') return; e.preventDefault(); g.keys[k] = true; drive(); } else if (!e.repeat && !e.ctrlKey && !e.metaKey) { if (e.code === 'KeyK') g.beep(g.player, 330, .4); if (e.code === 'KeyR') { g.reset(); yaz(); } const n = +e.key; if (n > 0 && n < 6) $('yer').children[n - 1].click(); } });
+  addEventListener('keyup', e => { const k = map[e.code]; if (k) g.keys[k] = false; }); addEventListener('blur', () => g.keys = {});
+  for (const b of document.querySelectorAll('[data-k]')) { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); g.keys[b.dataset.k] = true; drive(); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => g.keys[b.dataset.k] = false; }
+  $('ses').onclick = () => { const v = $('ses').getAttribute('aria-pressed') !== 'true'; $('ses').setAttribute('aria-pressed', v); g.startSound(); if (g.sound) v ? g.sound.a.resume() : g.sound.a.suspend(); cv.focus(); };
+  $('bastan').onclick = () => { g.reset(); yaz(); cv.focus(); };
+  const Z = [1, 1.5, 2, 3], zoom = d => { g.zoom = Z[clamp(Z.indexOf(g.zoom) + d, 0, 3)]; }; $('yakin').onclick = () => { if (g.zoom >= 3) g.zoom = 1; else zoom(1); cv.focus(); };
+  cv.onwheel = e => { e.preventDefault(); const n = performance.now(); if (n - (zoom.t || 0) > 180) { zoom.t = n; zoom(e.deltaY < 0 ? 1 : -1); } }; cv.onpointerdown = () => cv.focus();
+  const K = ['son', 'renk', 'yüzey yönü', 'ışık', 'yükseklik']; $('katman').onclick = () => { g.R.view = (g.R.view + 1) % 5; $('katman').textContent = 'Katman: ' + K[g.R.view]; cv.focus(); };
+  if (!window.TEST) { const loop = t => { g.frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+}</script></body></html>

@@ -25,7 +25,8 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
    - ağaç, çalı, ot, kaya, arazi: [kaynak/doga.md](kaynak/doga.md)
    - bina, çatı, pencere, yol, tabela: [kaynak/yapi-yol.md](kaynak/yapi-yol.md)
    - araç, çarpışma, kapak, süspansiyon: [kaynak/arac-fizik.md](kaynak/arac-fizik.md)
-   - dosyalar, sınıflar, yeni sahne iskeleti: [kaynak/motor.md](kaynak/motor.md)
+   - dosyalar, sınıflar: [kaynak/motor.md](kaynak/motor.md)
+   - **yeni yer kurmak**, dağ, göl, köy, rampa, balon: [kaynak/senaryo.md](kaynak/senaryo.md)
 2. Yeni nesneyi **önce atölyede** (`atolye.html`) yalın dama zeminde kur. Sahneye ancak orada okunur hale gelince koy.
 3. Ekran görüntüsü al, varsa örnek kareyle yan yana koy. **Önce gözle, sonra sayıyla** bak: `betik/goruntu.js`, `betik/yanyana.py`.
 4. Farkları yaz, en büyük üçünü düzelt, tekrar bak. En az iki tur.

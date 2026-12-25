@@ -35,7 +35,15 @@ function kamyon(cab, box, stripe) {
   for (const y of [-.75, 0, .75]) s.box(3.05, y - .09, 2.7, 3.2, y + .09, 2.82, rgb(255, 168, 60), { tag: 'tabela' });
   return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .22, damp: .15, rest: .54, power: 3.6, vmax: 25 };
 }
+function otobus(a, b) { // şehirler arası: camlar gece içeriden yanar
+  const L = 10.6, W = 2.4, h = L / 2, s = new Shape(), n = 11;
+  s.grid(seq(-h, h, n), [-1.2, -.45, .45, 1.2], [0, .2, .42, .74, 1], (x, y, w) => [x - (x === h ? Math.max(0, w - .3) * .5 : 0), y * (w > .8 ? .93 : 1), lerp(.42, 3.15, w)],
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i % 4 === 2 ? shade(a, .86) : a) : (f === 'sag' || f === 'sol') ? (j === 2 ? { c: i % 2 ? rgb(255, 214, 140) : rgb(238, 190, 118), tag: 'ic' } : j === 1 ? b : j === 0 ? shade(a, .62) : a)
+      : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 2 || j === 1 && i === 1 ? { c: CAM2, tag: 'cam' } : j === 3 && i === 1 ? { c: rgb(255, 206, 110), tag: 'tabela' } : b) : (j === 1 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : j === 2 ? { c: CAM, tag: 'cam' } : a));
+  return { s, L, W, H: 3.15, m: 9500, com: 1.05, wb: [3.3, -2.6, -3.5], track: 1.02, r: .48, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27 };
+}
 const KATALOG = {
+  sahin: () => saloon(rgb(236, 234, 226), { roof: rgb(34, 36, 42) }), eski: () => minibus(rgb(214, 204, 178), rgb(64, 138, 142)), otobus: () => otobus(rgb(232, 228, 218), rgb(150, 44, 46)),
   beyaz: () => saloon(rgb(246, 226, 202)), dolu: () => saloon(rgb(238, 236, 230), { taksi: 1 }),
   dogan: () => saloon(rgb(226, 82, 72)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
   steysin: () => saloon(rgb(74, 116, 84), { wagon: 1, port: 1, L: 4.4, m: 1300 }), turuncu: () => saloon(rgb(222, 104, 38), { L: 3.9, wagon: 1, m: 950, h: 1.46 }),

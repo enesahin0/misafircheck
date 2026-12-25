@@ -1,0 +1,33 @@
+// 5. Sürpriz: peri bacaları, şafak, sis ve balonlar
+{
+  const TF = [[176, 146, 124], [188, 157, 133], [199, 168, 142], [210, 179, 152], [220, 190, 163]], TB = [[190, 150, 122], [206, 168, 136], [216, 184, 154], [198, 142, 112], [224, 200, 172]], OT = [[118, 108, 74], [130, 118, 80], [142, 128, 88], [154, 139, 98], [166, 150, 108]], YL = [[186, 160, 132], [196, 169, 140], [206, 179, 149], [214, 187, 157], [222, 196, 167]];
+  const RNK = [[rgb(206, 62, 50), rgb(240, 200, 96), rgb(238, 232, 218)], [rgb(52, 104, 150), rgb(236, 230, 214), rgb(228, 140, 52)], [rgb(232, 148, 48), rgb(124, 48, 84), rgb(244, 214, 120)], [rgb(62, 140, 120), rgb(242, 220, 150), rgb(206, 70, 56)], [rgb(150, 64, 120), rgb(238, 176, 130), rgb(250, 236, 206)]];
+  const TUR = (a) => [Math.cos(a) * 24 - 2, Math.sin(a) * 9 - 14];
+  SAHNE.balon = {
+    baslik: 'Peri bacaları', ipucu: 'Sürpriz: şafak sökerken balonlar kalkıyor, vadiden atlılar geçiyor.', mode: 'safak', toz: rgb(206, 178, 148), bak: [0, 3, 7], yari: 2.4, banket: .6, sev: 5, serit: 1.15, tutus: .7, tutusDis: .55, esinti: .35, lamba: [.4, .26, .1],
+    vakit: { safak: { ad: 'Şafak', e: { sun: [-.80, .34, .34], sunC: [1.06, .62, .38], sky: [.42, .41, .54], gnd: [.32, .27, .31], lamp: .7, roof: -1, tint: [1, 1, 1], amb: .62, doy: 1.04, cloud: 0, sis: [.70, .54, .54, .62], sisA: [18, 66, -1.2, 2.4] } },
+      gece: { ad: 'Şafaktan önce', e: { sun: [-.5, .6, .5], sunC: [.13, .15, .24], sky: [.27, .29, .44], gnd: [.17, .17, .26], lamp: 1, roof: -1, tint: [1, 1, 1], amb: .36, doy: 1.02, cloud: 0, sis: [.24, .22, .34, .55], sisA: [18, 60, -1.2, 2.2] } } },
+    yol: [[-74, 4, 5], [-50, 2, 4], [-32, 4, 3.6], [-16, 2, 3], [-2, 5, 3], [12, 3, 3.2], [26, 7, 4], [42, 6, 5.4], [74, 10, 8]],
+    ham(u, v) { const d = Math.abs(v + 14 + Math.sin(u * .07) * 4), b = smooth(6, 20, d) * 3.4 + NO.n(u * .09, v * .09) * 1.8 - .9, k = smooth(19, 27, v + NO.n(u * .08, 3) * 9 - 3), q = sirt(u * .06, v * .05); return b + k * (8 + q * 7) + smooth(34, 60, v) * 6 + smooth(.2, .8, k) * sirt(u * .22, v * .1) * 2.4; },
+    duz(x, y) { return EGIM(x, y) > 1 ? .35 : 0; },
+    boya(u, v, x, y, d, s, g) { const a = Math.abs(d); if (a < 2.4 + NO.n(s * .6, 2) * .5) return Math.abs(a - 1.15) < .32 ? firca(TF, u, v, g, .4, 1) : firca(YL, u, v, g, .4, 1); const z = groundH(x, y); if (EGIM(x, y) > .6) return TB[Math.floor(z * .85 + NO.n(u * .16, v * .16) * 2.4) % 5].map(c => c * (.94 + g * .1)); return z < 2.2 && NO.n(u * .1, v * .15) > .42 ? firca(OT, u, v, g) : firca(TF, u, v, g); },
+    kur(S) {
+      const m = S.m, r = rng(12), P = [[-22, 11, 12, 2.6, 1], [-17, 13.5, 9.5, 2.1], [-26.5, 14, 8.6, 2], [-13.4, 10.6, 7, 1.7], [9, 14, 11, 2.5, 1], [14, 16, 13.4, 2.9, 1], [18.6, 13, 8.4, 1.9], [4.6, 17, 8, 1.9], [30, 15, 10, 2.3, 1], [-34, -8, 9, 2.2, 1], [-30, -11.6, 6.4, 1.6], [26, -8, 8.6, 2.1, 1], [30.6, -5.4, 6.8, 1.7], [22.4, -11, 5.2, 1.4], [-4, 19, 7, 1.8], [-40, 9, 11, 2.4, 1], [38, -14, 9, 2.2], [-10, -31, 6.6, 1.7], [-38, 18, 9, 2], [40, 18, 9, 2.1]];
+      P.forEach(([u, v, h, R, o], i) => { const [x, y] = XY(u, v), z = groundH(x, y) - .4; m.at(x, y, z, 0, t => peri(t, h, R, i * 7 + 3, { id: 130 + (i * 2) % 116, c: [rgb(212, 184, 156), rgb(220, 190, 166), rgb(204, 172, 144)][i % 3], oyma: o && [[.62, .6, .9, 1.6, 0], [-.3, 1.7, .6, .7, 1], [.9, h * .36, .6, .7, i % 2], [.1, h * .45, .5, .6, 1]] })); S.posts.push({ x, y, r: R * .95, h: z + h }); if (o) { const [a, b] = [x - .3 * R, y - R * 1.35]; S.lights.push({ p: [a, b, z + 1.8], c: [.7, .42, .17], r: 5, near: .4 }); } });
+      for (let i = 0, n = 0; i < 900 && n < 74; i++) { const u = r() * 100 - 50, v = r() * 66 - 40, [x, y] = XY(u, v); if (Math.max(Math.abs(x), Math.abs(y)) > 60 || !S.bos(x, y, 1.6) || EGIM(x, y) > .6 || S.posts.some(p => Math.hypot(p.x - x, p.y - y) < p.r + 1.4) || Math.abs(Math.hypot((u + 2) / 24, (v + 14) / 9) - 1) < .2) continue; n++; if (n < 9) S.agac(kavak, u, v, 6 + r() * 3, i, { r: .2 }); else if (n < 20) S.agac(mese, u, v, 3 + r() * 1.4, i, { r: .2 }); else S.cali(['geven', 'yavsan', 'bodur', 'kuru'][i & 3], u, v, .8 + r() * .4, i); }
+      for (let i = 0; i < 26; i++) { const u = r() * 90 - 45, v = r() * 56 - 36, [x, y] = XY(u, v); if (S.bos(x, y, 1) && Math.abs(Math.hypot((u + 2) / 24, (v + 14) / 9) - 1) > .16) S.kaya(u, v, .3 + r() * .8, i, rgb(196, 170, 146)); }
+      S.ot(7000, (u, v, d, r, x, y) => d > 3 && groundH(x, y) < 5 && NO.n(u * .1, v * .15) > .4 && EGIM(x, y) < .6 && [r() < .5 ? rgb(160, 142, 96) : rgb(120, 114, 74)]);
+    },
+    trafik: { tur: ['eski', 'steysin', 'sahin'], en: 2, hiz: 6, ara: 14 },
+    basla(g) {
+      g.player = g.araba('eski', 36, 1, 5, { hiz: 5.5 }); this.B = [[-15, 0, 7.5, 0], [15, -13, 9, 1], [3, 14, 17, 2], [31, 10, 15, 3], [-37, 16, 16, 4]].map(([u, v, z, c], i) => ({ u, v, z, c, f: i * 2.3, y: 0, k: i }));
+      for (let i = 0; i < 4; i++) g.kisiEkle(0, 0, { kos: 1, c: [rgb(112, 64, 42), rgb(206, 196, 184), rgb(64, 48, 44), rgb(150, 96, 54)][i], yele: i === 1 ? rgb(176, 164, 152) : undefined, binici: { ust: [rgb(176, 58, 50), rgb(62, 96, 128), rgb(214, 176, 90), rgb(92, 124, 86)][i], alt: rgb(54, 50, 56), bas: rgb(60, 50, 46) } }, { f: at, a: -i * .2, y0: (i % 2) * 1.5 });
+      g.kisiEkle(-8, -2.6, { ust: rgb(60, 110, 128), alt: rgb(60, 60, 74), kol: .5 }, { h: 1.6 }); g.kisiEkle(-6.8, -2.9, { ust: rgb(212, 108, 74), alt: rgb(74, 66, 90), etek: 1 }, { h: 1.2, sal: 1 }); g.kisiEkle(-9.4, -3, { ust: rgb(226, 196, 92), alt: rgb(56, 66, 86) }, { h: .4 });
+    },
+    yasa(g, dt) {
+      g.kure = []; for (const b of this.B) { b.u += dt * (.22 + b.k * .05); if (b.u > 58) b.u = -58; const q = Math.sin(g.t * .33 + b.f * 2.1), hd = q > .55 ? 1 : 0; b.y += (hd * (.75 + .25 * Math.sin(g.t * 21)) - b.y) * Math.min(1, dt * 9); [b.x, b.yy] = XY(b.u, b.v); b.zz = Math.max(groundH(b.x, b.yy) + 3, b.z + Math.sin(g.t * .16 + b.f) * 1.8); g.kure.push(b.x, b.yy, b.zz + 10, 5.3); }
+      for (const p of g.kisi) if (p.a !== undefined) { p.a += dt * .4; const k = TUR(p.a), n = TUR(p.a + .02), [x, y] = XY(k[0], k[1] - p.y0), [a, b] = XY(n[0], n[1] - p.y0); p.x = x; p.y = y; p.h = Math.atan2(b - y, a - x); p.o.adim = (p.o.adim || 0) + dt * 11; if (g.rnd() < dt * 9) g.puff([x, y, groundH(x, y) + .15], 1, KAR, .34, .6, .42, 1.2); } else if (p.sal) p.o.kol = Math.sin(g.t * .8) > 0 ? .85 + .15 * Math.sin(g.t * 9) : 0;
+    },
+    folk(g, m, soft, L) { for (const b of this.B) { if (b.x === undefined) continue; const [r0, r1, r2] = RNK[b.c]; m.at(b.x, b.yy, b.zz, b.k + g.t * .02, t => balon(t, r0, r1, r2, b.y, 60 + b.k * 3)); if (b.y > .08) { L.push({ p: [b.x, b.yy, b.zz + 3.4], c: V.mul([1.1, .62, .22], b.y * Math.max(.5, g.env.lamp)), r: 9, near: 1 }); soft.push(b.x, b.yy, b.zz + 3.6, 1, .7, .3, .35 * b.y, 21, 2, 0); } } }
+  };
+}
