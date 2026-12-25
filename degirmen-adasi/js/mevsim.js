@@ -67,7 +67,7 @@ const iklim = {
   ay: 9, hedef: null, akis: 'gercek', kendi: true, hava: HAVA[0], hiz: 1, doldur: 0, bas: 1, v: {}, w: [0, 0, 1, 0],
   T: 13, kap: 0, kara: 0, yagmur: 0, kar: 0, dolu: 0, sis: 0, tipi: 0, kir: 0, buz: 0, isi: 0, islak: 0, sarkit: 0, gok: 0, kalan: 90, kt: 0, kx: 0, kz: 0, cakis: 0, sonra: 3, parla: 0, gurle: -1,
   oku() { const a = ((this.ay % 12) + 12) % 12, i = Math.floor(a), j = (i + 1) % 12, f = sstep(0, 1, a - i); for (const k in AY) if (typeof AY[k][0] === 'number') this.v[k] = lerp(AY[k][i], AY[k][j], f); for (let q = 0; q < 4; q++) this.w[q] = lerp(AY.w[i][q], AY.w[j][q], f); this.no = Math.round(a) % 12; },
-  gercekAy() { return (9 + (Date.now() - this.bas0) / 864e5 / 30.44 * 12) % 12; },
+  gercekAy() { return (9 + (omur.simdi() - this.bas0) / 864e5 / 30.44 * 12) % 12; },
   // ayı seç: yıl hızla oraya akar
   git(a) { this.akis = null; this.hedef = a; if (this.kendi || !OLASI[OLASI_AY[a]][this.hava.id]) { this.sec(['kar', 'ayaz', 'acik', 'acik', 'acik', 'acik', 'sicak', 'acik', 'acik', 'acik', 'bulut', 'kar'][a], true); this.kendi = true; } this.kalan = 60; this.doldur = 4.5; this.bas = .5; },
   sec(id, sessiz) { const h = H_ID[id], eski = this.hava; if (!h) return; if (eski.yag > .3 && !h.yag && this.T > 4 && time.night < .4) this.gok = 1; this.hava = h; this.sonra = 1.2; ui0.wind = h.ruz; ui0.yeni = true; if (!sessiz) { this.kendi = false; this.bas = h.id === 'karbasti' ? .62 : .3; if (h.kar) this.doldur = Math.max(this.doldur, 2.5); if (h.yag) konusma.oldu('yağmur'); else if (konusma.olay?.ad === 'yağmur') konusma.olay = null; } this.sigin(); },
