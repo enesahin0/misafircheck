@@ -99,7 +99,7 @@ const konusma = {
     if (k.akil.length || k.bag.length) this.haber(k); this.defterYaz();
   },
   sure(s) { return clamp(1.5 + s.length * .056, 2.6, 13); },
-  ileri() { const s = this.simdi; if (s?.faz === 'konus') s.t = s.t >= s.sure ? 99 : s.sure; else if (this.ic) this.ic = null; },
+  ileri() { const s = this.simdi; if (this.sayfalar && (s ? s.faz === 'konus' && this.konusan : this.ic)) { const [i, son] = this.sayfa(); if (i < this.sayfalar.length - 1) { if (s) s.t = Math.max(s.t, son); else this.ic.t = this.sure(this.ic.m) - son; return; } } if (s?.faz === 'konus') s.t = s.t >= s.sure ? 99 : s.sure; else if (this.ic) this.ic = null; },
   step(dt) {
     if (this.olay && (this.olay.t -= dt) < 0) this.olay = null; if (this.ic && (this.ic.t -= dt) < 0) this.ic = null;
     const s = this.simdi; if (!s) { this.konusan = null; if ((this.bekle -= dt) < 0) this.sec(); return; }
@@ -129,18 +129,23 @@ const konusma = {
     else if (h === '^') { P.tx = -.1 + Math.sin(t * 10) * .04; P.hx -= .15; P.rx = -.5; P.re = -1.2; P.lx = -.5; P.le = -1.2; } else { const g = Math.floor(t * .45) % 3; P.rx = -.75 + Math.sin(t * 3.1) * .22; P.re = -1 + Math.sin(t * 4.3) * .25; P.rz = .25; if (g === 1) { P.lx = -.7 + Math.sin(t * 2.7) * .2; P.le = -1; P.lz = .25; } else if (g === 2) { P.rx = -1.25 + Math.sin(t * 5) * .12; P.re = -.3; } }
   },
 
-  // ---- balon ----
+  // ---- söz şeridi: yazı altta durur, konuşanın başında yalnız üç nokta görünür. Uzun söz sayfa sayfa gelir ----
+  bol(m) { const en = innerWidth <= 980 ? 100 : 165; if (m.length <= en) return [m]; const n = Math.ceil(m.length / en), hedef = m.length / n, L = []; let a = ''; for (const w of m.split(' ')) { if (a && L.length < n - 1 && (a.length + w.length + 1 > en || a.length > hedef * .55 && /[.!?]$/.test(a) || a.length > hedef * .85 && /[,;:]$/.test(a) || a.length >= hedef)) { L.push(a); a = w; } else a += (a ? ' ' : '') + w; } L.push(a); return L; },
+  // [geçen süre, toplam süre]
+  gecen() { const s = this.simdi; return s ? [s.t, s.sure] : this.ic ? [this.sure(this.ic.m) - this.ic.t, this.sure(this.ic.m)] : [0, 1]; },
+  sayfa() { const L = this.sayfalar, [t, d] = this.gecen(), top = L.join('').length; let u = 0; for (let i = 0; i < L.length; i++) { u += L[i].length; if (t < u / top * d || i === L.length - 1) return [i, u / top * d]; } },
+  gizle(v) { this.kapali = v; try { localStorage.setItem('degirmen-soz', v ? '0' : '1'); } catch { } },
   ciz() {
-    const b = this.el; if (!b) return; const s = this.simdi, ic = !s && this.ic, p = ic ? ic.p : s?.faz === 'konus' ? this.konusan : null; if (!p) { if (!b.hidden) b.hidden = true; return; }
-    const m = ic ? ic.m : this.metin, c = ic ? 'ic' : this.hal === '!' ? 'bagir' : this.hal === '~' ? 'fisilti' : ''; if (this.son !== p.id + m + c) { this.son = p.id + m + c; b.className = c; b.children[0].textContent = p.name; b.children[1].textContent = m; b.style.setProperty('--r', { rustem: '#3f6d93', halime: '#b0402f', temel: '#a8721a', bekir: '#7c2f2a', elif: '#8a5a12' }[p.id]); b.hidden = false; this.w = b.offsetWidth; this.h = b.offsetHeight; }
-    b.hidden = false; const evde = p.inside && house.cut < .5, [x, y] = evde ? R.toScreen(_t.set(-4.6, HOUSE.eave + 1.6, -4.3)) : R.toScreen(_t.set(p.x, p.y + (p.lie ? .8 : (/^(topla|as)$/.test(p.eq?.[0]?.ad) ? 2.9 : 1.95) * p.s + (p.binek ? .6 : 0)), p.z)), W = innerWidth, dar = W <= 820, ust = dar ? 128 : 12, X = clamp(x, this.w / 2 + 10, W - this.w / 2 - 10), Y = clamp(y - 12, this.h + ust, innerHeight - (dar ? 250 : 90));
-    b.style.transform = `translate(${Math.round(X - this.w / 2)}px,${Math.round(Y - this.h)}px)`; b.style.setProperty('--k', Math.round(clamp(x - X + this.w / 2, 14, this.w - 14)) + 'px');
+    const b = this.el, kutu = this.kutu, nk = this.nokta; if (!b) return; const s = this.simdi, ic = !s && this.ic, p = ic ? ic.p : s?.faz === 'konus' ? this.konusan : null; if (!p) { nk.hidden = true; this.bos ??= performance.now(); if (performance.now() - this.bos > 700) kutu.hidden = true; return; } this.bos = null;
+    const m = ic ? ic.m : this.metin, c = ic ? 'ic' : this.hal === '!' ? 'bagir' : this.hal === '~' ? 'fisilti' : '', k = p.id + m + c; if (this.son !== k) { this.son = k; this.sayfalar = this.bol(m); this.sy = -1; kutu.className = c; b.children[0].textContent = p.name + (ic ? ', içinden' : '') + ':'; kutu.style.setProperty('--r', { rustem: '#9cc4e6', halime: '#ff9d86', temel: '#f2c25c', bekir: '#e8876f', elif: '#ffd98a' }[p.id]); nk.style.setProperty('--k', { rustem: '#3f6d93', halime: '#b0402f', temel: '#a8721a', bekir: '#7c2f2a', elif: '#8a5a12' }[p.id]); }
+    const [i] = this.sayfa(); if (i !== this.sy) { this.sy = i; b.children[1].textContent = this.sayfalar[i] + (i < this.sayfalar.length - 1 ? ' …' : ''); } kutu.hidden = this.kapali; nk.classList.toggle('ac', !!this.kapali);
+    const evde = p.inside && house.cut < .5, [x, y] = evde ? R.toScreen(_t.set(-4.6, HOUSE.eave + 1.6, -4.3)) : R.toScreen(_t.set(p.x, p.y + (p.lie ? .8 : (/^(topla|as)$/.test(p.eq?.[0]?.ad) ? 2.9 : 1.95) * p.s + (p.binek ? .6 : 0)), p.z)); nk.hidden = x < 0 || y < 0 || x > innerWidth || y > innerHeight; nk.style.transform = `translate(${Math.round(x - 22)}px,${Math.round(y - 48)}px)`;
   },
   haber(k) { const n = this.not; n.textContent = ''; for (const [h, s] of k.akil) { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = this.kisi(h).name; d.append(b, ' ' + s); n.append(d); } n.classList.add('on'); clearTimeout(this.nt); this.nt = setTimeout(() => n.classList.remove('on'), 9000); },
 
   // ---- defter ----
   arayuz() {
-    const $ = i => document.getElementById(i); this.el = $('balon'); this.not = $('not'); this.el.onclick = () => this.ileri(); this.sekme = 'soz'; const d = $('defter');
+    const $ = i => document.getElementById(i); this.el = $('balon'); this.kutu = $('soz'); this.nokta = $('nokta'); this.not = $('not'); try { this.kapali = localStorage.getItem('degirmen-soz') === '0'; } catch { } this.el.onclick = () => this.ileri(); $('sus').onclick = () => { this.gizle(true); this.ciz(); this.nokta.focus({ preventScroll: true }); }; this.nokta.onclick = () => { this.gizle(false); this.ciz(); this.el.focus({ preventScroll: true }); }; this.sekme = 'soz'; const d = $('defter');
     const ac = v => { d.hidden = !v; $('defterb').setAttribute('aria-pressed', v); if (v) this.defterYaz(); }; $('defterb').onclick = () => ac(d.hidden); $('kapat').onclick = () => { ac(false); $('defterb').focus(); }; addEventListener('keydown', e => { if (e.key === 'Escape' && !d.hidden) ac(false); });
     for (const b of d.querySelectorAll('[data-s]')) b.onclick = () => { this.sekme = b.dataset.s; this.defterYaz(); d.querySelector('.ic').scrollTop = 0; };
   },

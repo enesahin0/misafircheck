@@ -39,17 +39,19 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 #tag{position:fixed;left:0;top:0;pointer-events:none;z-index:2}
 #tag span{position:absolute;bottom:10px;left:0;transform:translateX(-50%);background:var(--pap);color:var(--ink);padding:5px 9px 6px;white-space:nowrap;box-shadow:0 3px 0 var(--pap2),0 6px 0 rgba(30,15,25,.35)}
 #tag span::after{content:"";position:absolute;left:50%;bottom:-9px;width:6px;height:6px;margin-left:-3px;background:var(--pap2)}
-#balon{position:fixed;left:0;top:0;z-index:3;max-width:min(330px,calc(100vw - 20px));width:max-content;background:var(--pap);color:var(--ink);padding:7px 11px 9px;box-shadow:0 -3px 0 #fff3d2,0 3px 0 var(--pap2),-3px 0 0 var(--pap),3px 0 0 var(--pap),0 7px 0 rgba(30,15,25,.35);cursor:pointer;text-align:left;font-size:20px;line-height:1.12;text-wrap:pretty}
-#balon[hidden],#defter[hidden]{display:none}
-#balon b{display:block;font-weight:400;font-size:17px;line-height:1;color:var(--r);margin-bottom:3px}
-#balon span{display:block}
-#balon::after{content:"";position:absolute;left:var(--k,50%);bottom:-11px;width:8px;height:8px;margin-left:-4px;background:var(--pap2)}
-#balon.bagir{background:#ffd9a8;font-size:23px;box-shadow:0 -3px 0 #fff0d6,0 3px 0 #d9583c,-3px 0 0 #d9583c,3px 0 0 #d9583c,0 7px 0 rgba(30,15,25,.35)}
-#balon.fisilti{background:#d9cbbd;font-size:18px}
-#balon.ic{background:#e9ecdf;font-size:18px;color:#3d3a45}
-#balon.ic::after{width:6px;height:6px;border-radius:3px;box-shadow:5px 8px 0 -1px #e9ecdf}
-#not{position:fixed;left:18px;bottom:92px;width:300px;display:grid;gap:4px;padding:8px 11px 10px;background:color-mix(in srgb,var(--ink) 82%,transparent);font-size:18px;line-height:1.1;opacity:0;transition:opacity .5s;pointer-events:none;z-index:1}
-#not.on{opacity:1}#not b{font-weight:400;color:#ffcf7a}
+#soz[hidden],#nokta[hidden],#defter[hidden]{display:none}
+#alt{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(620px,calc(100vw - 36px));z-index:3;display:grid;gap:6px;justify-items:center;pointer-events:none}
+#soz{display:grid;grid-template-columns:1fr 44px;width:100%;background:color-mix(in srgb,var(--ink) 80%,transparent);pointer-events:auto;border-left:4px solid var(--r)}
+#balon{text-align:left;padding:7px 4px 9px 11px;min-height:44px;font-size:20px;line-height:1.14;text-wrap:pretty}
+#balon b{font-weight:400;color:var(--r);margin-right:7px}
+#sus{font-size:27px;color:#cdb9a4}#sus:hover{color:#fff}
+#soz.bagir #balon{color:#ffc08a}#soz.fisilti #balon{color:#c9bcb4}#soz.ic #balon{color:#cfdcc6}
+#nokta{position:fixed;left:0;top:0;z-index:2;width:44px;height:44px;display:grid;place-items:end center;pointer-events:none}
+#nokta.ac{pointer-events:auto}
+#nokta i{display:flex;gap:3px;padding:5px 6px;background:var(--pap);box-shadow:0 3px 0 var(--pap2)}
+#nokta i::before,#nokta i::after,#nokta i s{content:"";width:4px;height:4px;background:var(--k)}
+#not{width:min(330px,100%);display:grid;gap:4px;padding:8px 11px 10px;background:color-mix(in srgb,var(--ink) 82%,transparent);font-size:18px;line-height:1.1;opacity:0;transition:opacity .5s;pointer-events:none;z-index:1}
+#not:empty{display:none}#not.on{opacity:1}#not b{font-weight:400;color:#ffcf7a}
 #defter{position:fixed;right:18px;top:84px;bottom:92px;width:min(400px,calc(100vw - 28px));z-index:5;display:grid;grid-template-rows:auto auto 1fr;gap:8px;padding:12px;background:var(--pap);color:var(--ink);box-shadow:0 -3px 0 #fff3d2,0 3px 0 var(--pap2),-3px 0 0 var(--pap2),3px 0 0 var(--pap2)}
 #defter .ust{display:grid;grid-template-columns:1fr 1fr 44px;gap:5px}
 #defter button{min-height:44px;background:var(--pap2);padding:0 8px}#defter button[aria-pressed=true]{background:var(--wood);color:var(--pap)}
@@ -68,8 +70,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 .secici b{display:block;font-weight:400}.secici i{display:block;font-style:normal;font-size:16px;line-height:1.05;opacity:.8}
 .secici button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
 .secici .genis{grid-column:span 2}.secici .tum{grid-column:1/-1}
-#hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);position:fixed;left:50%;bottom:92px;transform:translateX(-50%);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
-#hint.off{opacity:0}
+#hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
+#hint.off{opacity:0}#alt:has(#soz:not([hidden])) #hint{display:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
 @media(max-width:1180px){#bar label{width:84px;padding:0 6px}#bar button{padding:0 8px;font-size:18px}}
 @media(max-width:980px){
@@ -79,8 +81,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
  .who{flex:none;width:176px;grid-template-columns:36px 1fr}.who canvas{width:36px;height:36px}
  #bar{left:12px;right:12px;bottom:12px;transform:none;display:grid;grid-template-columns:repeat(6,1fr)}#bar label{grid-column:span 3;width:auto;min-height:40px}#bar button{grid-column:span 2;padding:0 4px}
  #bar .sec{grid-column:span 3}.secici{left:12px;right:12px;width:auto;bottom:232px;transform:none;grid-template-columns:repeat(3,1fr);max-height:calc(100vh - 330px)}.secici button{padding:4px 5px;font-size:18px}.secici .genis{grid-column:auto}.secici .genis:last-child{grid-column:span 2}.secici i{font-size:15px}
- #hint{bottom:228px;font-size:17px}
- #balon{font-size:19px;max-width:min(300px,calc(100vw - 20px))}#not{left:12px;right:12px;width:auto;bottom:234px}
+ #hint{font-size:17px}
+ #alt{left:12px;right:12px;width:auto;transform:none;bottom:226px}
+ #balon{font-size:18px}
  #defter{left:12px;right:12px;width:auto;top:70px;bottom:12px}
  #tag span{white-space:normal;width:max-content;max-width:210px;text-align:center}
 }
@@ -93,10 +96,10 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 <header><h1>Değirmen Adası</h1><p id="clock">16:20</p><p id="hava">Ekim, açık</p></header>
 <nav id="folk" aria-label="Ada sakinleri"></nav>
 <div id="cam" class="p"><button type="button" id="left" aria-label="Sola döndür">◀</button><button type="button" id="home">Tüm ada</button><button type="button" id="defterb" aria-pressed="false" aria-controls="defter">Defter</button><button type="button" id="right" aria-label="Sağa döndür">▶</button></div>
-<p id="hint">Sürükle: döndür. Tekerlek: yaklaş. Sandığı, elmayı, çamaşırı tut ve fırlat. İnsana, hayvana, ağaca, suya dokun.</p>
 <div id="tag" hidden><span></span></div>
-<button type="button" id="balon" hidden aria-live="polite"><b></b><span></span></button>
-<div id="not" aria-live="polite"></div>
+<button type="button" id="nokta" hidden aria-label="Sözleri göster"><i><s></s></i></button>
+<div id="alt"><p id="hint">Sürükle: döndür. Tekerlek: yaklaş. Sandığı, elmayı, çamaşırı tut ve fırlat. İnsana, hayvana, ağaca, suya dokun.</p><div id="not" aria-live="polite"></div>
+<div id="soz" hidden><button type="button" id="balon" aria-live="polite"><b></b><span></span></button><button type="button" id="sus" aria-label="Sözleri gizle">×</button></div></div>
 <section id="defter" hidden aria-label="Defter">
 <div class="ust"><button type="button" data-s="soz">Konuşulanlar</button><button type="button" data-s="akil">Akıllarında</button><button type="button" id="kapat" aria-label="Defteri kapat">×</button></div>
 <p class="say"></p><div class="ic" tabindex="0"></div></section>
