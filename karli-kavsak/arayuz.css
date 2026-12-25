@@ -33,7 +33,7 @@ h1{margin:0;padding-top:4px;font-size:32px;font-weight:600;line-height:1.05;text
 #menu{position:absolute;right:var(--sag);top:calc(var(--yuk) + 52px);width:min(360px,100% - 24px);max-height:calc(100% - var(--yuk) - var(--alt) - 52px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px;background:var(--gece);border:2px solid var(--koyu);box-shadow:inset 0 0 0 2px var(--cizgi);display:grid;gap:14px}
 #menu h2{margin:0 0 6px;font-size:16px;font-weight:500;color:var(--isik)}
 .grup{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
-#yer,#masa,.iki{grid-template-columns:1fr 1fr}#yer button,#masa button{text-align:left}
+#yer,#gez,#masa,.iki{grid-template-columns:1fr 1fr}#yer button,#gez button,#masa button{text-align:left}
 section:has(.grup:empty){display:none}
 #hata{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--gece)}
 @media(max-width:600px){h1{font-size:26px}#ipucu{font-size:15px}}

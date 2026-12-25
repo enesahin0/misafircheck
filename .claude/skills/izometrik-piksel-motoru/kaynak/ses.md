@@ -35,3 +35,7 @@ Sahne kendi ortamını `sesler(g, S)` içinde kurar. Yol asfaltsa sahneye `sertY
 
 - Ses ancak tıklamayla başlar: `g.sesAc(true)`.
 - Sayfa `file://` ile açılırsa kayıtlar düz ses öğesiyle çalınır: motor devri ve sağ-sol ayrımı kabalaşır. Tam hali için `python3 -m http.server`.
+
+## Sahne müziği
+
+Her yürünen yerde müziğin bir kaynağı vardır (radyo, hoparlör, kasetçi): `muzik: (g, D) => ({x: [x, y], v, ic})`. Yaklaştıkça açılır, uzakta boğuklaşır. Kayıt `ses/muzik/<sahne>.mp3` olarak durur ve adı `motor/ses.js` içindeki `MUZIK` kümesine yazılınca çalar; küme boşsa hiçbir dosya istenmez. Telifli kayıt depoya girmez.

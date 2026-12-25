@@ -45,3 +45,36 @@ Peron görevlisi, iki cam yıkayıcı ve tepsili çaycı ayrı durum makinelerid
 - Oyuncu kontrolü alınca beklemesin: sırada öne geçir.
 - Kar yağan vakitte yer de örtülmeli; iki zemin bir kez boyanır, geçişte değişir.
 - Yalnızlık boşlukla kurulur: az insan, az söz, uzak lamba, gidip gelmeyen otobüs. Eşyayla doldurma.
+
+## Yeni yürünen yer kurmak: `yayaSahne(ad, T)` (`motor/yaya.js`)
+
+Tesis elle yazıldı; ondan sonraki yedi yer (gar, sahil, vapur, hastane, sanayi, kantar, otogar) bu iskeletle kurulur. Eşyası `motor/ad.js`, hikâyesi `sahneler/ad.js`.
+
+| Anahtar | İş |
+|---|---|
+| `sinir`, `icler`, `kamS` | Yürünen alan, çatısı açılacak iç mekânlar `[x0, y0, x1, y1]`, kamera sınırı |
+| `kur(S)` / `kurD(g, D)` | Duran yapı / insan, araç, durum. `D.hal` ile `D.ht` olay zincirini tutar |
+| `olay(g, D, dt, ben)` | Zinciri yürütür. Seyir kipinde `D.bitti = 1` başa sarar; oyuncu kipinde ikinci tur kurulur |
+| `benimIs()` / `isler(g, D, p, ek, poz)` | Seyirde kahramanın adımları / oyuncunun yapabildikleri: `ek(x, y, r, ad, iş)` |
+| `kam`, `muzik`, `sesler`, `ciz` | Seyir kamerası, radyo yeri `{x, v, ic}`, ortam sesi, her karede oynayan parça ve lambalar |
+
+`ver(p, [adımlar], döngü)`: `{git, kol, h, hiz, sn, poz, esya, egil, giz, otur, bekle(g, D, p), f(g, p)}`. Konuşma `D.kon = [[kişi, söz, bekleme, koşul]]`.
+
+Araç: `arac(g, tür, x, y, yön, {...})`, `sur(g, b, yol([[x, y, R], ...]), {v, geri, son})`. Dünya duvarı 63,6 metrede: uzun araç kenardan yarı boyu kadar içeride doğar, içerideyken silinir.
+
+### Yazı
+
+`pikselYazi` harfi `yayaSahne` içinde dik basılır (`SN.dik`): harf kendi içinde kırılmaz, yalnız harften harfe basamak olur. Harf aralığı küçük yazıda .2828, büyük tabelada .5657. Başka aralıkta piksel ızgarası kayar ve harf bozulur.
+
+### Yedi yerden kalan dersler
+
+- Her yerin **tek bir olayı** olsun, gerisi onu beklesin: kaçan tren, kapanan rampa, gelen ambulans, kapanan kepenk, tartılan tır, su dökülen otobüs.
+- Olay bitince boşluk bırak. Kimsenin karşılamadığı yolcu, dolu perondan çok şey söyler.
+- Otobüsün kapısı sağda. Burnu -y'ye bakan otobüste kapı ve bagaj -x yüzünde, yani görünen yüzdedir.
+- Kapı noktası (`kapiYeri`) araç yokken boş döner; adım listesine sabit nokta yaz.
+- Park etmiş aracın camı gece yanmaz: `b.icKapali = 1`.
+- İnsanların yol ağı araçları bilmez. Dolanacakları noktayı elle ver ve araçla yol arasında iki metre bırak.
+- Ön plandaki tel ve direk resmi keser; teli arka caddenin ötesine at.
+- Düz duvara vuran geniş lamba hareli iz bırakır; aşağı bakan koni kullan.
+- Geçen araç da iş gören araçla çarpışır: yola çıkmadan önce yolun boşalmasını bekle.
+- Aynı cümle ikinci turda sıkar. Söze sayaç koy, ikinci tura başka sözler yaz.

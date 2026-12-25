@@ -7,7 +7,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `atolye.html` | Motor atölyesi: nesne, ağaç, çalı, sürü, çarpışma, lamba, araç ışığı ve yapı masaları |
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
-| `sahneler.html` | On yer, on hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı, uzun yol (bitmez, arabanın içinden de izlenir), dinlenme tesisi (gece dört, yaya oynanır: perona yanaşan otobüs, cam yıkayanlar, tepsili çaycı, tuvalet sırası) |
+| `sahneler.html` | On yedi yer, on yedi hikâye. Yol hikâyeleri: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı, uzun yol (bitmez, arabanın içinden de izlenir). Yürünen yerlerin ilki dinlenme tesisi (gece dört, yaya oynanır: perona yanaşan otobüs, cam yıkayanlar, tepsili çaycı, tuvalet sırası). Yürünen yerler: dinlenme tesisi, taşra garı, kışın sahil, araba vapuru, hastane acili, sanayi sitesi, benzinlik ve kantar, otogar |
 | `arayuz.css`, `arayuz.js` | Dört sayfanın ortak arayüzü: üç simge, menü (M ya da Esc) ve dokunmatik pedallar |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
@@ -19,7 +19,9 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
 | `motor/anadolu.js` | İnsan, eşek, at, çeşme, balon, peri bacası |
 | `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
-| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve on sahnenin tanımı |
+| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve on yedi sahnenin tanımı |
+| `motor/yaya.js` | Yürünen sahnelerin ortak iskeleti `yayaSahne(ad, {...})`: adım listeleri, pozlar, konuşma, kapı, koltuk, kamera, araç sürme |
+| `motor/gar.js`, `deniz.js`, `vapur.js`, `hastane.js`, `sanayi.js`, `kantar.js`, `otogar.js` | O yerlerin yapı ve eşya kitaplıkları |
 | `motor/tesis.js` | Yol üstü tesisi: çatısı açılan lokanta, neon ve piksel yazı, tuvalet, lastikçi, tabela direği, ankesör, peron |
 | `motor/akis.js` | Akan dünya: bitmeyen yol, 16 metrelik dilimler |
 | `motor/cam.js` | Arabanın içinden bakış: aynı dünya, ön cam kamerası, silecek ve kabin |
