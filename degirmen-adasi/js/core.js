@@ -21,7 +21,7 @@ const segDist = (x, z, ax, az, bx, bz) => {
 };
 
 const HALF = 13;                       // ada yarı genişliği
-const time = { t: 0, hour: 16.4, speed: 1, night: 0 };
+const time = { t: 0, gun: 1, hour: 16.4, speed: 1, night: 0 };
 
 // Rüzgâr: adanın üstünden geçen gerçek bir alan. Ot, ağaç, kumaş, ip, duman hepsi bunu okur.
 const wind = {

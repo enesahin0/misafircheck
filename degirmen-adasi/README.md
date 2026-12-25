@@ -9,5 +9,7 @@ Tarayıcıda çalışan, döndürülebilir izometrik 3D piksel diorama. Derleme 
 | `js/physics.js` | İp, kumaş, katı cisim çözücüsü |
 | `js/flora.js` | Ot yay alanı, eklemli ağaç |
 | `js/house.js`, `js/dyn.js` | Ev, eşyalar, fiziksel nesneler |
+| `js/konusma.js` | Kim kiminle ne zaman konuşur, ne öğrenir; sıradaki iş; balon ve defter |
+| `metin/` | 151 konuşma, 51 gündelik iş (yazım biçimi: `metin/OKU.md`), denetim: `node dene.js` |
 | `js/people.js` | Halk, hayvanlar, günlük program |
 | `js/main.js` | Döngü, girdi, arayüz |

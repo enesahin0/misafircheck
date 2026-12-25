@@ -11,7 +11,7 @@
     buildLand(R.scene); buildHouse(R.scene, std); wheel.build(R.scene, std); buildProps(R.scene, std); tree.build(R.scene); buildGrass(R.scene);
     const g = new THREE.BufferGeometry, P = [], I = [], n = water.N; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) P.push(i, j, 0); for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { let w = false; for (const q of [0, 1, n, n + 1]) if (water.b[j * n + i + q] < .7 || water.d[j * n + i + q] > .012) w = true; if (!w) continue; const k = j * n + i; I.push(k, k + n, k + 1, k + 1, k + n, k + n + 1); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const wm = new THREE.Mesh(g, waterMat()); wm.frustumCulled = false; buildFall(R.wet); R.wet.add(wm);
-    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); buildFolk(R.scene, std); buildUI();
+    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); buildFolk(R.scene, std); buildUI(); konusma.arayuz();
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
     $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
     const frame = now => {
@@ -24,7 +24,7 @@
   let smoke = 0, drip = 0, fly = 0, leafT = 0, uiT = 0;
   const flick = (i, a = .12) => 1 - a + a * Math.sin(time.t * 11 + i * 7) * Math.sin(time.t * 6.3 + i * 3);
   function sim(dt) {
-    time.t += dt; time.hour = (time.hour + dt * time.speed * (time.night > .9 ? .11 : .062)) % 24;
+    time.t += dt; { const a = time.hour; time.hour = (a + dt * time.speed * (time.hour > 1.5 && time.hour < 5.6 ? .16 : time.night > .9 && time.hour > 22.4 | time.hour < 1.5 ? .036 : .024) * (konusma.simdi ? .5 : 1)) % 24; if (time.hour < a) time.gun++; }
     wind.power = damp(wind.power, ui.wind + ui.cloud * .22, .8, dt); wind.step(dt); ui.cloud = damp(ui.cloud, ui.rain ? 1 : 0, .7, dt); water.rain = ui.cloud > .4 ? (ui.cloud - .4) * 1.6 : 0;
     // su kapağı yatağı yükseltir
     const G = damp(water.gate, ui.gate ? 1 : 0, 1.6, dt); if (Math.abs(G - water.gate) > 1e-4) { water.gate = G; const n = water.N, j = Math.round((-9 + HALF) / .2 - .5); for (let i = 0; i < n; i++) if (Math.abs(water.wx(i) - .55) < 1.15) for (const q of [j, j + 1]) { const k = q * n + i; water.b0 ??= {}; water.b0[k] ??= water.b[k]; water.b[k] = water.b0[k] + G * .62; } } wheel.gate.position.y = .95 - water.gate * .62;
@@ -32,7 +32,7 @@
     water.step(dt); wheel.step(dt); tree.step(dt); field.step(dt);
     const L = dyn.swTop; tree.pull(tree.swing[4], 0, -5 - (folk[4]?.mount ? 7 + Math.abs(phys.vx[dyn.swing.b.ids[0]]) * 2 : 0), 0);
     phys.step(dt); for (let i = 0; i < phys.splashes.length; i += 5) { const [x, y, z, r, v] = phys.splashes.slice(i, i + 5); water.splash(x, z, Math.max(.22, r * 1.8), Math.min(.16, r * v * .28)); fx.splash(x, y, z, Math.min(5, v * r * 6)); } phys.splashes.length = 0;
-    for (const p of folk) p.step(dt); for (const c of critters) { c.ph += dt; c.tick(dt); c.put(); } for (const it of dyn.items) if (it.b && !it.keep || it.name === 'top') { const i = it.b ? it.b.ids[0] : it.p; if (Math.abs(phys.vx[i]) + Math.abs(phys.vz[i]) > .4) field.press(phys.x[i], phys.z[i], .45, 60); }
+    konusma.step(dt); for (const p of folk) p.step(dt); for (const c of critters) { c.ph += dt; c.tick(dt); c.put(); } for (const it of dyn.items) if (it.b && !it.keep || it.name === 'top') { const i = it.b ? it.b.ids[0] : it.p; if (Math.abs(phys.vx[i]) + Math.abs(phys.vz[i]) > .4) field.press(phys.x[i], phys.z[i], .45, 60); }
     // duman, ateş, köpük, böcek, yaprak
     smoke -= dt; if (smoke < 0) { smoke = .13; fx.spawn(2, -6.2 + rr2(.1), 8.5, HOUSE.z0 - .02 + rr2(.1), 0, 1, 0, 5.5, .2 + Math.random() * .1); }
     fire.fuel = damp(fire.fuel, time.night > .3 ? 1 : .35, .2, dt); const fy = landH(FIRE.x, FIRE.z); if (!water.rain || time.night > .3) { for (let i = 0; i < 2; i++) if (Math.random() < dt * 48 * fire.fuel) fx.spawn(3, FIRE.x + rr2(.22), fy + .12 + Math.random() * .3, FIRE.z + rr2(.22), 0, 1 + Math.random() * 1, 0, .25 + Math.random() * .5, .05 + Math.random() * .1, pick([0xffd34d, 0xff9a35, 0xff6a2a, 0xfff0a8])); if (Math.random() < dt * 4 * fire.fuel) fx.spawn(3, FIRE.x, fy + .5, FIRE.z, rr2(.4), 1.6 + Math.random(), rr2(.4), 1.6, .05); if (Math.random() < dt * 5) fx.spawn(2, FIRE.x, fy + .8, FIRE.z, 0, .8, 0, 2.6, .12, 0xb8b0ae); }
@@ -64,7 +64,7 @@
     const want = ui.roof || (s && s.inside); house.cut = damp(house.cut, want ? 1 : 0, 4, dt); const c = sstep(0, 1, house.cut); house.roof.position.y = c * 9; house.roof.visible = c < .93; const dx = Math.sin(R.yaw), dz = Math.cos(R.yaw), F = HOUSE.floor + .55; for (const [k2, v] of [['S', dz], ['N', -dz], ['E', dx], ['W', -dx]]) { const u = house.walls[k2].material.uniforms.uCut, t = c > .3 && v > .12 ? F : c > .02 ? HOUSE.eave + .1 : 99; u.value = t === 99 ? 99 : damp(Math.min(u.value, 9), t, 7, dt); } house.door.visible = !(c > .3 && dz > .12);
     for (const p of folk) p.root.visible = !(p.inside && house.cut < .05);
     R.view(); if (s) { const [x, y, z] = R.toScreen(_v.set(s.x, s.y + 1, s.z)), q = devicePixelRatio || 1; U.uFocus.value.set((x * q) / R.rp + 1, R.H - 2 - (y * q) / R.rp, z + 51, 1); } else U.uFocus.value.w = 0;
-    water.upload(); dyn.sync(dt); lights(); R.draw(); uiT -= dt; if (uiT < 0) { uiT = .25; refreshUI(); } tag();
+    water.upload(); dyn.sync(dt); lights(); R.draw(); uiT -= dt; if (uiT < 0) { uiT = .25; refreshUI(); } tag(); konusma.ciz();
   }
 
   // ---- arayüz ----
@@ -74,14 +74,14 @@
   function buildUI() {
     for (const p of folk) { const b = document.createElement('button'); b.type = 'button'; b.className = 'who'; const c = document.createElement('canvas'); c.width = c.height = 14; portrait(c, p.id); const d = document.createElement('span'), n = document.createElement('b'), l = document.createElement('i'); n.textContent = p.name; d.append(n, l); b.append(c, d); b.onclick = () => select(p); $('folk').append(b); p.el = b; p.lab = l; }
     const tog = (id, f) => { const b = $(id); b.onclick = async () => { const v = await f(); b.setAttribute('aria-pressed', !!v); }; };
-    tog('rain', () => ui.rain = !ui.rain); tog('gate', () => ui.gate = !ui.gate); tog('roof', () => ui.roof = !ui.roof); tog('sound', () => snd.toggle()); tog('pause', () => { time.speed = time.speed ? 0 : 1; return !time.speed; });
-    $('wind').oninput = e => ui.wind = +e.target.value; const part = () => isDay() ? 0 : isEve() ? 1 : 2; $('hour').oninput = e => { const a = part(); time.hour = +e.target.value % 24; if (part() !== a) for (const p of folk) p.next(); }; $('px').onclick = () => { R.px = R.px >= 5 ? 2 : R.px + 1; try { localStorage.setItem('degirmen', JSON.stringify({ px: R.px })); } catch { } R.resize(); refreshUI(); };
+    tog('rain', () => { ui.rain = !ui.rain; if (ui.rain) konusma.oldu('yağmur'); return ui.rain; }); tog('gate', () => { ui.gate = !ui.gate; if (ui.gate) konusma.oldu('kapak'); return ui.gate; }); tog('roof', () => { ui.roof = !ui.roof; if (ui.roof) konusma.oldu('çatı'); return ui.roof; }); tog('sound', () => snd.toggle()); tog('pause', () => { time.speed = time.speed ? 0 : 1; return !time.speed; });
+    $('wind').oninput = e => ui.wind = +e.target.value; const part = () => isDay() ? 0 : isEve() ? 1 : 2; $('hour').oninput = e => { const a = part(); time.hour = +e.target.value % 24; konusma.oldu('saat'); if (part() !== a) { konusma.iptal(); for (const p of folk) p.next(); } }; $('px').onclick = () => { R.px = R.px >= 5 ? 2 : R.px + 1; try { localStorage.setItem('degirmen', JSON.stringify({ px: R.px })); } catch { } R.resize(); refreshUI(); };
     $('left').onclick = () => turn(1); $('right').onclick = () => turn(-1); $('home').onclick = () => { ui.sel = null; Object.assign(goal, { x: 0, y: 1.7, z: 0, zoom: 27, pitch: .56 }); refreshUI(); };
   }
   const turn = s => { ui.auto = false; const q = Math.PI / 4; goal.yaw = (Math.round(goal.yaw / q) + s) * q; };
   const PART = [[5, 'gece'], [7, 'şafak'], [11, 'sabah'], [14, 'öğle'], [17, 'ikindi'], [19, 'akşamüstü'], [21.8, 'akşam'], [25, 'gece']];
   function refreshUI() { const h = time.hour, m = Math.floor(h * 60 / 5) * 5; $('clock').textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}, ${PART.find(p => h < p[0])[1]}`; if (document.activeElement !== $('hour')) $('hour').value = h; $('px').lastElementChild.textContent = R.px + '×'; for (const p of folk) { const t = p.label; if (p.lab.textContent !== t) p.lab.textContent = t; p.el.setAttribute('aria-pressed', ui.sel === p); } }
-  function tag() { const s = ui.sel, t = $('tag'); if (!s) { t.hidden = true; return; } t.hidden = false; const [x, y] = R.toScreen(_v.set(s.x, s.y + (s.lie ? .7 : 1.95 * s.s), s.z)); t.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; const l = s.name + ': ' + s.label; if (t.firstElementChild.textContent !== l) t.firstElementChild.textContent = l; }
+  function tag() { const s = ui.sel, t = $('tag'); if (!s || konusma.konusan === s) { t.hidden = true; return; } t.hidden = false; const [x, y] = R.toScreen(_v.set(s.x, s.y + (s.lie ? .7 : 1.95 * s.s), s.z)); t.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; const l = s.name + ': ' + s.label; if (t.firstElementChild.textContent !== l) t.firstElementChild.textContent = l; }
 
   // ---- fare / dokunma ----
   const ptr = new Map; let mode = null, moved = 0, pinch = 0, hx = 0, hy = 0;
@@ -98,7 +98,7 @@
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; $('hint').classList.add('off'); if (ptr.size === 2) { mode = 'pinch'; phys.grab = null; const [a, b] = [...ptr.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); return; }
     if (e.button === 2 || e.shiftKey) { mode = 'pan'; return; } const { hit } = pickAt(e.clientX, e.clientY, e.pointerType !== 'mouse'); mode = 'orbit';
-    if (hit && (hit.item || hit.part !== undefined)) { const it = hit.item; if (it?.apple) dyn.release(it); const ids = it?.b ? it.b.ids : [it ? it.p : hit.part], c = it ? it.m.position : { x: phys.x[ids[0]], y: phys.y[ids[0]], z: phys.z[ids[0]] }, [, t] = ortho(c.x, c.y, c.z), off = {}; for (const i of ids) off[i] = [phys.x[i] - c.x, phys.y[i] - c.y, phys.z[i] - c.z]; phys.grab = { ids, off, t: t - .15, tx: c.x, ty: c.y, tz: c.z }; mode = 'grab'; ui.auto = false; canvas.style.cursor = 'grabbing'; grabMove(e.clientX, e.clientY); }
+    if (hit && (hit.item || hit.part !== undefined)) { const it = hit.item; if (it?.apple) dyn.release(it); const ids = it?.b ? it.b.ids : [it ? it.p : hit.part], c = it ? it.m.position : { x: phys.x[ids[0]], y: phys.y[ids[0]], z: phys.z[ids[0]] }, [, t] = ortho(c.x, c.y, c.z), off = {}; for (const i of ids) off[i] = [phys.x[i] - c.x, phys.y[i] - c.y, phys.z[i] - c.z]; phys.grab = { ids, off, ad: it?.name, t: t - .15, tx: c.x, ty: c.y, tz: c.z }; mode = 'grab'; ui.auto = false; canvas.style.cursor = 'grabbing'; grabMove(e.clientX, e.clientY); }
   });
   canvas.addEventListener('pointermove', e => {
     const p = ptr.get(e.pointerId), x = e.clientX, y = e.clientY;
@@ -108,13 +108,13 @@
   });
   function pan(dx, dy) { if (ui.sel) { ui.sel = null; refreshUI(); } ui.auto = false; const s = R.upp / R.cssPx, r = U.uRight.value, f = U.uFwd.value, k = dy * s / Math.sin(R.pitch), l = Math.hypot(f.x, f.z); goal.x = clamp(goal.x - r.x * dx * s + f.x / l * k, -13, 13); goal.z = clamp(goal.z - r.z * dx * s + f.z / l * k, -13, 13); }
   const up = e => {
-    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (mode === 'grab') { phys.grab = null; canvas.style.cursor = 'grab'; }
-    if (mode === 'orbit' && moved < 6 && e.type === 'pointerup') { const { hit, g } = pickAt(e.clientX, e.clientY, e.pointerType !== 'mouse'); if (hit?.person) select(hit.person); else if (hit?.critter) hit.critter.scare = 1; else if (hit?.tree) { tree.shake = .9; const a = dyn.apples.filter(a => a.hang && a.grow > .8); for (let i = 0; i < 3 && a.length; i++) dyn.release(a.splice(Math.random() * a.length | 0, 1)[0]); snd.tone(300, .3, .05, 'sawtooth', 120); } else if (hit?.wheel) wheel.w += 2.4; else if (g?.wet) { water.splash(g.x, g.z, .5, .16); fx.splash(g.x, g.y, g.z, 4); } else if (g && !g.house) field.press(g.x, g.z, 1.6, 700); else if (!g && ui.sel) select(ui.sel); else if (g?.house) { ui.roof = !ui.roof; $('roof').setAttribute('aria-pressed', ui.roof); } }
+    if (!ptr.has(e.pointerId)) return; ptr.delete(e.pointerId); if (mode === 'grab') { konusma.birakildi(phys.grab); phys.grab = null; canvas.style.cursor = 'grab'; }
+    if (mode === 'orbit' && moved < 6 && e.type === 'pointerup') { const { hit, g } = pickAt(e.clientX, e.clientY, e.pointerType !== 'mouse'); if (hit?.person) select(hit.person); else if (hit?.critter) hit.critter.scare = 1; else if (hit?.tree) { konusma.oldu('ağaç'); tree.shake = .9; const a = dyn.apples.filter(a => a.hang && a.grow > .8); for (let i = 0; i < 3 && a.length; i++) dyn.release(a.splice(Math.random() * a.length | 0, 1)[0]); snd.tone(300, .3, .05, 'sawtooth', 120); } else if (hit?.wheel) wheel.w += 2.4; else if (g?.wet) { water.splash(g.x, g.z, .5, .16); fx.splash(g.x, g.y, g.z, 4); } else if (g && !g.house) field.press(g.x, g.z, 1.6, 700); else if (!g && ui.sel) select(ui.sel); else if (g?.house) { ui.roof = !ui.roof; $('roof').setAttribute('aria-pressed', ui.roof); } }
     if (!ptr.size) mode = null; else mode = 'orbit';
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('wheel', e => { e.preventDefault(); goal.zoom = clamp(goal.zoom * Math.exp(clamp(e.deltaY, -120, 120) * .0016), 7, 42); }, { passive: false });
-  addEventListener('keydown', e => { if (e.target.matches?.('input')) return; const k = e.key.toLowerCase(); if (k === 'q') turn(1); else if (k === 'e') turn(-1); else if (k === 'escape' && ui.sel) select(ui.sel); else if (k === 'r') $('rain').click(); else if (k === 'c') $('roof').click(); });
+  addEventListener('keydown', e => { if (e.target.matches?.('input')) return; const k = e.key.toLowerCase(); if (k === 'd') $('defterb').click(); else if (k === 'q') turn(1); else if (k === 'e') turn(-1); else if (k === 'escape' && ui.sel) select(ui.sel); else if (k === 'r') $('rain').click(); else if (k === 'c') $('roof').click(); });
 
   if (matchMedia('(pointer: coarse)').matches) $('hint').textContent = 'Sürükle: döndür. İki parmak: yaklaş. Sandığı, elmayı, çamaşırı tut ve fırlat. Suya, ağaca dokun.';
   const fail = m => { const l = $('load'); if (l) l.textContent = m; };
