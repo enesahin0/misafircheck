@@ -1,5 +1,5 @@
 // node dene.js oku <tohum> <gün> | node dene.js toplu <ada sayısı> <gün>
-const vm = require('vm'), fs = require('fs'); for (const f of ['cekirdek', 'ada', 'olaylar', 'olaylar2']) vm.runInThisContext(fs.readFileSync(`${__dirname}/${f}.js`, 'utf8'), f + '.js');
+const vm = require('vm'), fs = require('fs'); for (const f of ['cekirdek', 'ada', 'olaylar', 'olaylar2','olaylar3']) vm.runInThisContext(fs.readFileSync(`${__dirname}/${f}.js`, 'utf8'), f + '.js');
 const [, , m = 'toplu', a = 300, g = 280, bas = 1] = process.argv;
 if (m === 'oku') { const S = gunSay(new Ada(+a), +g); let y = -1; for (const p of S.herkes.slice(0, 6)) console.log(p.isim, p.koken, p.is || '-', Object.keys(OZ).sort((x, z) => Math.abs(p.dogal[z] - .5) - Math.abs(p.dogal[x] - .5)).slice(0, 4).map(k => OZ[k][p.dogal[k] > .5 ? 1 : 0]).join(', ')); for (const e of S.gunluk) { const k = Math.floor(e.gun / 7); if (k !== y) { y = k; console.log(`\n== ${Math.floor(k / 4) + 1}. yıl, ${MEVSIM[k % 4]} ==`); } console.log(`${e.gun % 7 + 1} ${'·•●'[e.lv - 1]} ${e.txt}`); } }
 else {

@@ -17,10 +17,13 @@ class Ada {
   yet(p) { return this.yas(p) >= YAS.genc; } cocuk(p) { return this.yas(p) < YAS.cocuk; } bebek(p) { return this.yas(p) < YAS.bebek; } yasli(p) { return this.yas(p) >= YAS.yetiskin; } konusur(p) { return this.yas(p) >= 5; }
   get burada() { return this.herkes.filter(p => !p.olum && p.yer === 'ada'); } get sag() { return this.herkes.filter(p => !p.olum && p.yer !== 'gitti'); }
   // ---- akrabalık ----
-  hisim(a, b) { return !a || !b || a === b || this.kardesEk?.[a.id + '-' + b.id] || this.kardesEk?.[b.id + '-' + a.id] || this.soy(a, 3).some(x => this.soy(b, 3).includes(x)); }
+  hisim(a, b) { return !a || !b || a === b || this.kardesEk?.[a.id + '-' + b.id] || this.kardesEk?.[b.id + '-' + a.id] || this.ortak(a, b, 3, 2) || this.ortak(a, b, 2, 3); }
+  ortak(a, b, n, m) { const B = this.soy(b, m); return this.soy(a, n).some(x => B.includes(x)); }
   soy(p, n) { const r = [p.id]; if (n) for (const q of [p.ana, p.baba, p.ozbaba]) if (q != null) r.push(...this.soy(this.k(q), n - 1)); return r; }
   kardes(a, b) { return a !== b && (this.kardesEk?.[a.id + '-' + b.id] || this.kardesEk?.[b.id + '-' + a.id] || (a.ana != null && a.ana === b.ana) || (a.baba != null && a.baba === b.baba)); }
   cocuklari(p) { return this.herkes.filter(q => q.ana === p.id || q.baba === p.id); } anaBaba(p) { return [this.k(p.ana), this.k(p.baba)].filter(Boolean); }
+  // soyu bu adada kaç kişiyle sürüyor: son temsilci kolay kolay gitmez
+  soyu(p) { const u = q => [q.ana, q.baba].filter(x => x != null).flatMap(x => [x, ...u(this.k(x))]), A = new Set([p.id, ...u(p)]); return this.sag.filter(q => q !== p && [q.id, ...u(q)].some(x => A.has(x))).length; }
   bag(a, b) {                            // b, a'nın nesi olur
     if (a.es === b.id) return b.cins === 'k' ? 'karısı' : 'kocası'; if (a.ana === b.id) return 'annesi'; if (a.baba === b.id) return 'babası'; if (b.ana === a.id || b.baba === a.id) return b.cins === 'k' ? 'kızı' : 'oğlu'; if (this.kardes(a, b)) return b.dogum < a.dogum ? (b.cins === 'k' ? 'ablası' : 'ağabeyi') : 'kardeşi';
     for (const q of this.anaBaba(a)) if (this.anaBaba(q).includes(b)) return b.cins === 'k' ? 'ninesi' : 'dedesi'; for (const q of this.anaBaba(b)) if (this.anaBaba(q).includes(a)) return 'torunu'; return null;
@@ -88,7 +91,7 @@ class Ada {
   mevsimBasi() { const m = this.mevsim, z = this.z; if (m === 0) { this.hava = z.agir([['iyi', 3], ['kurak', 1], ['yağışlı', 1.4], ['bereketli', 1]]); this.tarla = 0; } if (m === 2) this.kisSert = sin(z.n(.5, .25), .05, 1); this.firtina = 0; }
   ekonomi() {
     const b = this.burada, z = this.z, m = this.mevsim, c = b.filter(p => this.yas(p) > 17 && !p.hasta && !this.yasli(p)), em = c.reduce((s, p) => s + .55 + p.oz.enerji * .55 + (p.is === 'çiftçi' ? .5 : 0), 0) + b.filter(p => this.yasli(p) && !p.hasta).length * .3, agiz = b.reduce((s, p) => s + (this.cocuk(p) ? .55 : 1), 0);
-    if (m === 0 && this.mgun > 1) this.tarla += em * .24; if (m === 1) this.tarla += em * .07 * (this.hava === 'kurak' ? .4 : 1); if (m === 2 && this.mgun < 4) this.erzak += this.tarla * 21 * { iyi: 1, kurak: .5, yağışlı: .85, bereketli: 1.35 }[this.hava || 'iyi'] / 4.6;
+    if (m === 0 && this.mgun > 1) this.tarla += em * .24; if (m === 1) this.tarla += em * .07 * (this.hava === 'kurak' ? .4 : 1); if (m === 2 && this.mgun < 4) this.erzak += this.tarla * 26 * { iyi: 1, kurak: .5, yağışlı: .85, bereketli: 1.35 }[this.hava || 'iyi'] / 4.6;
     this.erzak += Math.min(agiz * [.45, .65, .5, .22][m], em * [.42, .55, .45, .2][m]) - agiz; if (this.erzak < 0) { this.aclik = Math.min(8, (this.aclik || 0) + 1); this.erzak = 0; } else this.aclik = Math.max(0, (this.aclik || 0) - 2); this.erzak = Math.min(this.erzak, agiz * 30);
     this.odun = Math.min(40, this.odun + em * [.36, .36, .68, .15][m] - (m === 3 ? 1.5 + this.kisSert * 2.6 : .7) * (.4 + .1 * b.length)); if (this.odun < 0) { this.odun = 0; this.soguk = (this.soguk || 0) + 1; } else this.soguk = 0;
     for (const e of this.ev) e.cati = Math.max(0, e.cati - .0025 - (m === 3 ? .004 * this.kisSert : 0));
