@@ -9,7 +9,7 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
 
 ## Önce bunlar: bozulursa tarz gider
 
-1. **Ölçek sabittir: 1 metre = 5 piksel.** Araba hep yaklaşık 21x9 piksel. Yakınlaşınca detay artmaz, aynı pikseller büyür. `PPM` değiştirilmez, `zoom` yalnız büyütme katıdır.
+1. **Ölçek sabittir: 1 metre = 8,57 piksel** (`PPM = 60 / 7`, ilk ölçünün alanca 3 katı; kullanıcı 2, 3 ve 4 kat arasından bunu seçti). Araba hep yaklaşık 36x15 piksel. Yakınlaşınca detay artmaz, aynı pikseller büyür. `PPM` değiştirilmez, `zoom` yalnız büyütme katıdır. Piksel cinsinden yazılan her sayı `KAT` (8,57 / 5) ile çarpılır; metre cinsinden yazılana dokunulmaz. Aşağıdaki kaynaklarda "piksel" diye geçen eski ölçüler 5 px/m içindir, 1,7 ile çarp.
 2. **Kamera:** ortografik, 30 derece yukarıdan. Zemin derinliği x0,5, yükseklik x0,866. Yön (`setYaw`) sahneye göre seçilir: köy ve kır -45 derece, yol denemesi 0 derece.
 3. **Her şey 3B modeldir**, hazır resim yoktur. Piksel, düşük çözünürlüklü çizimden doğar. Tek istisna yaprak damgalarıdır.
 4. **Dış çizgi 1 piksel ve gövdenin DIŞINDA.** Araçta sabit koyu (22,24,20), gece gündüz aynı. Kaya, boru, evde kendi renginin koyusu. Bitki, ince levha, direk ve hayvanda hiç yok.
@@ -37,7 +37,7 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
 
 ## Teslimden önce bak
 
-- [ ] Araba 21 piksel civarı mı, tekerlekler dış çizgiyle birleşen koyu çıkıntı mı?
+- [ ] Araba 36 piksel civarı mı, tekerlekler dış çizgiyle birleşen koyu çıkıntı mı?
 - [ ] Gölgeler tek yöne mi, morumsu gri mi, nesnenin dibine değiyor mu?
 - [ ] Yanan lamba kendi havuzunu gölgeliyor mu? (Gölgelememeli.)
 - [ ] Işık havuzları üst üste binince beyaza ya da sarıya patlıyor mu? (Patlamamalı.)

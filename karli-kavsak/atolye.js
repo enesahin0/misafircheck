@@ -52,5 +52,5 @@ class Atolye extends Game {
   traffic() { this.phys.bodies = this.phys.bodies.filter(b => !b.dead); } people() { }
   folk(m, soft, L) { if (this.ek) this.ek(m); if (typeof yapiCanli === 'function') yapiCanli(this, m, soft, L || []); }
   effects(dt) { super.effects(dt); if (this.M.sure && this.t > this.M.sure) this.masa(this.ad); const h = this.bakis || this.M.bak; this.kam = this.kam.map((a, i) => lerp(a, h[i], 1 - Math.exp(-dt * 6))); this.R.cam = this.kam.slice(); }
-  resize() { const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.R.resize(Math.max(1, Math.round(Math.min(w, h * 1.15) / this.M.en))); }
+  resize() { const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } this.R.resize(Math.max(1, Math.round(Math.min(w, h * 1.15) / (this.M.en * KAT)))); }
 }

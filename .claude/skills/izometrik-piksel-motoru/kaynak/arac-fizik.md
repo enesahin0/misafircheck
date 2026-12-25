@@ -2,7 +2,7 @@
 
 ## Gövde (`motor/araclar.js`)
 
-- 4,25 x 1,72 m, ekranda 21x9 piksel. Üç kutu: kaput 7, tavan 5, bagaj 4-5 piksel.
+- 4,25 x 1,72 m, ekranda 36x15 piksel. Üç kutu: kaput 12, tavan 9, bagaj 7-8 piksel.
 - Kabin alçak ve dar (tavan 1,33 m). Uzun kabin arabayı oyuncak yapar.
 - Camlar lacivert siyah. Gündüz ön camda tek açık yansıma parçası, gece yok.
 - Yan yüz çok koyu, altta bir sıra daha koyu.

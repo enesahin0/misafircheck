@@ -99,7 +99,7 @@ class Senaryo extends Game {
     const a = p.ak; if (kac) { if (!(p.kacis > 0) && a && !p.ham && !p.rol && kacH > 5) { a.kizB = kacB; p.dal = kacH > 9 && a.no % 1 < .55; } p.kacis = .8; p.kd = kac; } let vx = 0, vy = 0; if (p.kacis > 0) { p.kacis -= dt; if (p.kacis <= 0 && a && a.kizB && !a.hal) { if (p.dal) this.yasam.gir(p, 'yat', .9, 'kalk'); else this.yasam.gir(p, 'kiz'); p.dal = 0; } const q = p.hizli || 5.4; vx = p.kd[0] * q; vy = p.kd[1] * q; p.bekle = 2.2; } else if (a && a.hal) { vx = a.vx; vy = a.vy; p.bekle = .4; } else if (it) p.bekle = Math.max(p.bekle || 0, 1.2); else if (p.bekle > 0) p.bekle -= dt; else { const l = Math.hypot(...S); if (l > .02) { const q = Math.min(1.5, l / dt); vx = -S[0] / l * q; vy = -S[1] / l * q; if (!bos(p.x + S[0], p.y + S[1])) { S[0] += vx * dt; S[1] += vy * dt; vx = vy = 0; } } }
     if (vx || vy) { if (bos(p.x + S[0] + vx * dt, p.y + S[1])) S[0] += vx * dt; if (bos(p.x + S[0], p.y + S[1] + vy * dt)) S[1] += vy * dt; } p.x += S[0]; p.y += S[1];
     const uz = Math.hypot(...S); p.ayak = uz > .25; { const v = Math.hypot(vx, vy); if (v > .3) { p.hk = Math.atan2(vy, vx); p.faz = (p.faz || 0) + v * dt * 2.6; } } }
-  get dar() { return Math.max(0, 32 - (this.R.W || 320) / 10); } // dar ekranda görünmeyen yarı genişlik (m): kamera o kadar daha yaklaşabilir
+  get dar() { return Math.max(0, 32 - (this.R.W || 320 * KAT) / (10 * KAT)); } // dar ekranda görünmeyen yarı genişlik (m): kamera o kadar daha yaklaşabilir
   bakis() { return SN.kamera && (SN.kamera(this)) || (() => { const p = this.player; if (!this.auto) return [p.p[0] + p.v[0] * .5, p.p[1] + p.v[1] * .5, p.p[2]]; const [u, v, z] = SN.bak, a = this.calm ? 0 : this.t; return [...XY(u + Math.sin(a * .06) * 2.5, v + Math.sin(a * .043) * 1.2), z]; })(); }
   // Altyazı: konuşma sayfadaki #soz satırına yazılır, süresi metnin boyuna göre
   soz(t, sn) { this.sozM = { t, son: this.t + (sn || 2.2 + t.length * .06) }; }
@@ -114,6 +114,6 @@ class Senaryo extends Game {
   // İçeriden bakışta aynı dünya çizilir, yalnız kamera değişir (motor/cam.js); kendi arabamız çizilmez
   render() { this.icK = this.icer ? icBakis(this) : null; const p = this.player, l = p.lights; if (this.icer && this.env.lamp < .6) p.lights = false; super.render(); p.lights = l; }
   onScreen(p, m = 0) { const I = this.icK; if (!I) return super.onScreen(p, m); if (p === this.player.p) return false; const d = V.dot(V.sub(p, I.goz), I.ileri); return d > -4 && d < 118; }
-  resize() { super.resize(); const h = this.R.canvas.height, k = Math.ceil(h / 262); if (h > this.R.canvas.width && this.R.K < k) this.R.resize(k); } // dik ekranda haritanın köşesi görünmesin
+  resize() { super.resize(); const h = this.R.canvas.height, k = Math.ceil(h / (262 * KAT)); if (h > this.R.canvas.width && this.R.K < k) this.R.resize(k); } // dik ekranda haritanın köşesi görünmesin
   sesler(S) { if (SN.sesler) SN.sesler(this, S); else S.ort('ruzgar', .3); }
 }

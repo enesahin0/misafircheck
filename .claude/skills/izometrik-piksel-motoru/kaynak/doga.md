@@ -2,7 +2,7 @@
 
 ## Yaprak kuralı
 
-Bitki, küçük damgaların yığınıdır (`leafAtlas`, 5 px/m için bire bir). Her damgada **üst piksel açık, orta düz, alt piksel neredeyse siyah**. Tonlar x1.42, x1, x.70, x.36. Otta bu kontrast %62'ye iner, yoksa konfeti olur.
+Bitki, küçük damgaların yığınıdır (`leafAtlas`, 5 px/m için çizildi, 8,57 px/m'de damga 2 kat basılır). Her damgada **üst piksel açık, orta düz, alt piksel neredeyse siyah**. Tonlar x1.42, x1, x.70, x.36. Otta bu kontrast %62'ye iner, yoksa konfeti olur.
 
 Damga türleri: 0 yaprak kümesi (3-5 piksel), 1 ot, 2 tek yaprak (1-3 piksel), 3 iğne.
 

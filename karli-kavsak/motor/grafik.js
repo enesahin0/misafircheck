@@ -1,6 +1,6 @@
 // Çizim motoru: düşük çözünürlüklü G-tampon -> ışık birikimi -> kontur + ton -> tam sayı büyütme.
 // Gölge: sahnenin tepeden "alt/üst yükseklik" haritası çıkarılır, her ışık bu haritada ışın yürütür.
-const WORLD = 128, HRES = 1024, PPM = 5; // metre başına piksel SABİT: yakınlaşınca detay artmaz, aynı pikseller büyür
+const WORLD = 128, HRES = 1024, PPM = 60 / 7, KAT = PPM / 5; // metre başına piksel SABİT: yakınlaşınca detay artmaz, aynı pikseller büyür. KAT: ilk ölçüye (5 px/m) oranı; alan olarak 3 kat piksel
 class Renderer {
   constructor(canvas) {
     const gl = this.gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
@@ -91,7 +91,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     this.pH = this.prog(HEAD + ATTR + `out float z;flat out float k;void main(){vec3 p=sway();z=p.z;k=aM.x;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
       HEAD + `in float z;flat in float k;out vec4 o;uniform float uAlt;void main(){o=uAlt>.5||k>39.&&k<41.?vec4(-99,-99,z,-z):vec4(z,-z,-99,-99);}`);
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
-        vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o-uKok,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
+        vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o-uKok,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=floor((r.x>.93?2.:1.)*${KAT.toFixed(3)}*(.6+r.z*.7)+.5);}`,
       HEAD + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(.72,.74,.80,.10);o1=vec4(.5,.5,1,0);}`);
     // Yağmur: 1 piksel eninde, 2-4 piksel boyunda çizgi
     this.pRain = this.prog(HEAD + NOISE + PROJ + `uniform float uT;flat out float vA;void main(){int id=gl_VertexID>>1;float i=float(id);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));vec3 b=vec3(76.,76.,24.),v=vec3(-1.6,.5,-15.)*(1.+r.y*.35);

@@ -42,7 +42,7 @@ class Game {
     [1, -1].forEach((dir, i) => { this.spawnAt[i] -= dt; const x = -dir * 58; if (this.spawnAt[i] > 0 || cars.length > 11) return; if (cars.some(b => Math.abs(b.p[0] - x) < 13 && Math.abs(b.p[1]) < 5)) return; const k = ['taksi', 'sedan', 'lacivert', 'steysin', 'turuncu', 'dolmus', 'dogan', 'kutu', 'hac', 'suv', 'tosbaga', 'pikap', 'panelvan', 'kamyonet', 'murat', 'spor']; this.addCar(k[(this.rnd() * k.length) | 0], x, dir, 7, { no: this.trNo = (this.trNo || 3) + 7 }); this.spawnAt[i] = 3 + this.rnd() * 4; });
     this.phys.bodies = this.phys.bodies.filter(b => { if (b.dead) return false; if (!b.vehicle) return b.age < 60 || b.prop; if (b === this.player) return true; if (b.ai && !b.ai.run && b.p[0] * b.ai.dir > 57) return false; if (b.p[2] < -5) return false; if (!b.ai && !b.fire && (b.idle = (b.idle || 0) + dt) > 30 && !this.onScreen(b.p, 30)) return false; return true; });
   }
-  onScreen(p, m = 0) { if (!this.R.snap) return true; const [x, y] = this.R.screen(p); return x > -m && y > -m && x < this.R.W + m && y < this.R.H + m; }
+  onScreen(p, m = 0) { if (!this.R.snap) return true; m *= KAT; const [x, y] = this.R.screen(p); return x > -m && y > -m && x < this.R.W + m && y < this.R.H + m; }
   // ---- çarpışma sonuçları ----
   // Darbe bir an değil, 0,1-0,3 saniye süren bir olaydır. Aynı ikilinin itmeleri toplanır, eşikler geçildikçe sıra işler:
   // boya kırıntısı, kapak, far camı, ön cam, tampon. Cam ve kırıntı arabanın ÇARPMADAN ÖNCEKİ hızıyla ileri uçar.
@@ -173,8 +173,8 @@ class Game {
   }
   resize() {
     const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-    // PPM hiç değişmez; yakınlaşma yalnız büyütme katını artırır, piksel boyu tam sayı kalır
-    const k = Math.max(1, Math.round(Math.sqrt(w * h) / 235 * this.zoom)); this.R.resize(k);
+    // PPM hiç değişmez; yakınlaşma yalnız büyütme katını artırır, piksel boyu tam sayı kalır. Görüş en çok yüzde 16 genişler, haritanın köşesi görünmez
+    const k = Math.max(1, Math.ceil(Math.sqrt(w * h) / (235 * KAT) * this.zoom / 1.16)); this.R.resize(k);
   }
   advance(sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) { this.step(1 / 120); this.step(1 / 120); this.effects(1 / 60); } }
   frame(now) {

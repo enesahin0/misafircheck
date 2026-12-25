@@ -50,7 +50,7 @@
     basla(g) {
       const s = ARZ.s0 + 60, V = 14.6; g.player = g.araba('toros', s, 1, V, { hiz: V, renk: rgb(74, 98, 100), yas: 1 }); this.on = g.araba('sedan', s + 24, 1, V, { hiz: V, renk: rgb(214, 216, 215), yas: 1 }); this.ark = g.araba('cip', s - 17, 1, V, { hiz: V, yas: 1 }); for (const b of [g.player, this.on, this.ark]) { b.ai.yan = 5.4; b.ai.kafile = 1; } this.karsi = 5; this.gokT = 14; g.kt = g.kt || null; const v = SN.vakit[g.mode]; g.yagis = v.yagmur; g.islak = v.islak; g.yol0 = 0; this.kn = 0; },
     yeniden(g) { this.basla(g); },
-    kamera(g) { const p = g.player, sx = -62 + (g.R.W * .0707 + g.R.H * .1414); if (p.p[0] < sx) return [sx, p.p[1] + 4, p.p[2]]; if (!g.auto || !p.v) return 0; const t = g.calm ? 0 : g.t; return [p.p[0] + p.v[0] * .30 + 2.4 + Math.sin(t * .07) * 2, p.p[1] + p.v[1] * .30 + 1.5 + Math.sin(t * .05) * 2, p.p[2] + .5]; },
+    kamera(g) { const p = g.player, sx = -62 + (g.R.W * .0707 + g.R.H * .1414) / KAT; if (p.p[0] < sx) return [sx, p.p[1] + 4, p.p[2]]; if (!g.auto || !p.v) return 0; const t = g.calm ? 0 : g.t; return [p.p[0] + p.v[0] * .30 + 2.4 + Math.sin(t * .07) * 2, p.p[1] + p.v[1] * .30 + 1.5 + Math.sin(t * .05) * 2, p.p[2] + .5]; },
     sesler(g, S) { const y = g.yagis || 0; S.ort('ruzgar', .22); if (y > .03) S.ort('yagmur', .5 * y); if (g.mode === 'gece') S.ort('gece', .12); if (g.mode === 'kizil') S.ort('kir_gunduz', .1); },
     yasa(g, dt) {
       const v = SN.vakit[g.mode], E = g.env, w = g.R.away, c = g.R.cam, a = c[0] * w[0] + c[1] * w[1], f = 1 - Math.exp(-dt * .8), L = this.sisL = this.sisL || v.sis.slice(); g.yagis = lerp(g.yagis || 0, v.yagmur, f); g.islak = lerp(g.islak || 0, v.islak, f * .6); for (const i of [0, 1]) { L[i] = lerp(L[i], v.sis[i], f); E.sisA[i] = a + L[i]; }

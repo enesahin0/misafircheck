@@ -3,7 +3,10 @@
 const HARF = { A: '.#.#.####.##.#', B: '##.#.###.#.###.', C: '.###..#..#...##', D: '##.#.##.##.###.', E: '####..##.#..###', F: '####..##.#..#..', G: '.###..#.##.#.##', H: '#.##.#####.##.#', I: '.#..#..#..#..#.', K: '#.##.###.#.##.#', L: '#..#..#..#..###', M: '#.#######.##.#', N: '##.#.##.##.##.#', O: '.#.#.##.##.#.#.', P: '##.#.###.#..#..', R: '##.#.###.#.##.#', S: '.###...#...###.', T: '###.#..#..#..#.', U: '#.##.##.##.####', V: '#.##.##.##.#.#.', Y: '#.##.#.#..#..#.', Z: '###..#.#.#..###', 0: '####.##.##.####', 1: '.#.##..#..#.###', 2: '##...#.#.#..###', 3: '###..#.##..####', 4: '#.##.####..#..#', 5: '####..##...###.', 6: '.###..####.####', W: '#...##...##.#.##.#.#.#.#.', 7: '###..#.#..#..#.', 8: '####.#####.####', 9: '####.####..###.', ':': '....#.....#....', '-': '......###......' };
 HARF.A = '.#.#.#####.##.#'; HARF.M = '#.#####.##.##.#'; const EKLI = { Ç: ['C', 0, 1], Ş: ['S', 0, 1], İ: ['I', 1, 0], Ö: ['O', 2, 0], Ü: ['U', 2, 0], '°': ['', 3, 0] };
 // P(a, z) -> dünya noktası; her harf 3x5 piksel, nokta ve çengel bir satır dışarı taşar. sec(i) harfin rengini ya da null verir.
-function pikselYazi(m, P, n, metin, pa, pz, sec) {
+// Harf hücresi tam sayı piksele oturur: yazı ortasından çok az büyür ya da küçülür, çizgiler eşit kalınlıkta çıkar
+const HUCRE = (P, pa, pz) => { const o = P(0, 0), a = P(1, 0), b = P(0, 1), x = Math.abs((a[0] - o[0]) * .70711 - (a[1] - o[1]) * .70711) * pa * PPM, z = Math.abs((b[0] - o[0]) * .35355 + (b[1] - o[1]) * .35355 + (b[2] - o[2]) * .86603) * pz * PPM, k = v => v < .75 ? 1 : Math.max(1, Math.round(v)) / v; return [k(x), k(z)]; };
+function pikselYazi(m, P0, n, metin, pa, pz, sec) {
+  const [ka, kz] = HUCRE(P0, pa, pz), en = yaziEni(metin) * pa, P = (a, z) => P0(a * ka - (ka - 1) * en / 2, z * kz + (kz - 1) * pz * 2.5);
   // dik: tek piksellik harflerde cephenin yarım piksellik eğimini harf içinde geri alır, harfler kırılmaz
   const dik = typeof SN !== 'undefined' && SN && SN.dik && !n[2] && (pa < .3 || pa === .5657) ? (n[1] < 0 ? -.5 : .5) * pz : 0;
   const F = (i, j, c) => { const a = i * pa, z = -j * pz, k = (i - x - 1.5) * dik, l = k + dik; m.quad(P(a, z - pz + k), P(a + pa, z - pz + l), P(a + pa, z + l), P(a, z + k), c[0], { n, emis: c[1], mat: MAT.GOLGESIZ }); }; let x = 0;
@@ -12,7 +15,7 @@ function pikselYazi(m, P, n, metin, pa, pz, sec) {
 const yaziEni = s => [...s].reduce((a, h) => a + (h === ' ' ? 2 : h === 'W' || h === 'ᴍ' ? 6 : 4), -1);
 // Büyük neon: 5x7, tek harf tek tüp
 const NEON = { U: '#...##...##...##...##...##...#.###.', M: '#...###.###.#.##.#.##...##...##...#', T: '#####..#....#....#....#....#....#..' };
-function neonHarf(m, P, n, h, pa, pz, c, e) { const b = NEON[h]; for (let i = 0; i < 35; i++) if (b[i] === '#') { const a = (i % 5) * pa, z = -((i / 5) | 0) * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); } }
+function neonHarf(m, P0, n, h, pa, pz, c, e) { const b = NEON[h], [ka, kz] = HUCRE(P0, pa, pz), P = (a, z) => P0(a * ka - (ka - 1) * pa * 2.5, z * kz + (kz - 1) * pz * 3.5); for (let i = 0; i < 35; i++) if (b[i] === '#') { const a = (i % 5) * pa, z = -((i / 5) | 0) * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); } }
 
 const BEYAZP = rgb(214, 206, 188), FORMIKA = rgb(176, 168, 146);
 function plastikSandalye(m, x, y, h, c = BEYAZP) { m.id = 0; m.at(x, y, 0, h, t => { for (const a of [-.17, .13]) for (const b of [-.19, .14]) t.box(a, b, 0, a + .05, b + .05, .42, TON(c, .7)); t.box(-.2, -.22, .4, .22, .22, .47, c); t.box(-.26, -.22, .47, -.19, .22, .92, TON(c, .94)); }); }
