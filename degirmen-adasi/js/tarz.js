@@ -98,7 +98,7 @@ const float RG=109.; ivec2 hi;
 float dz(ivec2 p){return texelFetch(tD,clamp(p,ivec2(0),hi),0).r*RG;}
 vec4 nm(ivec2 p){vec4 n=texelFetch(tN,clamp(p,ivec2(0),hi),0);n.xyz=n.xyz*2.-1.;return n;}
 vec3 sky(vec2 p){
-  vec2 u=p/uRes; float y=u.y; vec3 c=mix(uSky1,uSky0,clamp(y*1.05,0.,1.)); float olc=.066/max(uUpp,.004); vec2 w=(p-uRes*.5)/uRes.x*230.;
+  vec2 u=p/uRes; float y=u.y; vec3 c=mix(uSky1,uSky0,clamp(y*1.05,0.,1.)); float olc=.066/max(uUpp,.004); vec2 w=(p+uIz-uRes*.5)/uRes.x*230.;
   ${tz.gokDuz ? '' : `vec2 q=vec2(w.x+uYaw*260.,w.y); vec2 sq=q*1.1,si=floor(sq),sf=fract(sq)-.5; float st=h21(si); if(st>.9972) c+=uNight*(.4+.6*fract(st*913.))*smoothstep(.42,.08,length(sf))*(.75+.25*sin(uTime*1.6+st*900.));
   vec2 k=q/vec2(78.,26.)+vec2(uTime*.02,0.); float n=vn(k)*.55+vn(k*2.3+4.)*.27+vn(k*5.1)*.12+vn(k*11.3+2.)*.06;
   float cl=${tz.isik === 'cel' ? 'smoothstep(.5-uKap*.3,.53-uKap*.3,n)*.7+smoothstep(.6-uKap*.3,.63-uKap*.3,n)*.3' : tz.kup ? 'step(.56-uKap*.3,vn(floor(k*vec2(9.,7.))/vec2(9.,7.)))' : tz.piksel ? 'floor(smoothstep(.5-uKap*.3,.78,n)*2.+.5)/2.' : 'smoothstep(.46-uKap*.3,.86-uKap*.2,n)'};
@@ -143,7 +143,7 @@ ${tz.dof ? `{ float D=(z*109.-51.-uOdak),co=clamp(abs(D)/9.-.16,0.,1.)*${nf(tz.d
 ${tz.son === 'yagli' ? `{ vec2 w=q/uGen0; mat2 m1=mat2(.92,.39,-.39,.92),m2=mat2(.36,.93,-.93,.36); w+=vec2(vn(w*.03),vn(w*.03+9.))*9.; float h1=vn(m1*w*vec2(.045,.42)),h2=vn(m2*w*vec2(.045,.42)),h=mix(h1,h2,smoothstep(.42,.58,vn(w*.022+4.))),l=lu(al(q+vec2(1.2,1.2)))-lu(al(q-vec2(1.2,1.2))); c*=1.+(h-.5)*(z>.9995?.13:.22); c+=clamp(-l,-.12,.12)*.32; vec2 kv=gl_FragCoord.xy/uPx*uGen0*1.5; c*=.985+.03*sin(kv.x)*sin(kv.y); }` : ''}
 ${tz.isilti ? `c+=textureLod(tB,clamp(q/uRes,0.,1.),0.).rgb*${nf(tz.isilti)}*(.55+.75*uNight);` : ''}
  c+=uFlash*vec3(.5,.55,.7);
- if(uSis.x>.01||uSis.y>.01){ vec2 s=(q-uRes*.5)*uUpp; vec3 P=uKam+uRight*s.x+uUp*s.y+uFwd*(1.+z*109.); vec3 fc=mix(uSky0,uSky1,.62)*1.06+.03*(1.-uNight); float f; if(z>.9995) f=uSis.x*(.45+.4*vn(q*.004+uKay*.05))+uSis.y*.4; else { float n=vn(P.xz*.32-uKay*.1)*.6+vn(P.xz*.8-uKay*.2+P.y*.7)*.4; f=max(uSis.x*clamp(1.18-P.y*.13,.2,1.)*(.3+.85*n),uSis.y*(.22+.4*vn(vec2(dot(P.xz,uWind.xy)*.35-uTime*3.4,P.y*1.6)))); } c=mix(c,fc,clamp(f,0.,.86)); }
+ if(uSis.x>.01||uSis.y>.01){ vec2 s=(q-uRes*.5)*uUpp; vec3 P=uKam+uRight*s.x+uUp*s.y+uFwd*(1.+z*109.); vec3 fc=mix(uSky0,uSky1,.62)*1.06+.03*(1.-uNight); float f; if(z>.9995) f=uSis.x*(.45+.4*vn((q+uIz)*.004+uKay*.05))+uSis.y*.4; else { float n=vn(P.xz*.32-uKay*.1)*.6+vn(P.xz*.8-uKay*.2+P.y*.7)*.4; f=max(uSis.x*clamp(1.18-P.y*.13,.2,1.)*(.3+.85*n),uSis.y*(.22+.4*vn(vec2(dot(P.xz,uWind.xy)*.35-uTime*3.4,P.y*1.6)))); } c=mix(c,fc,clamp(f,0.,.86)); }
  float l=lu(c); c=mix(vec3(l),c,${nf(tz.doy)}); c=(c-.5)*${nf(tz.kontrast)}+.5; ${tz.sicak ? `c*=vec3(${nf(1 + tz.sicak)},1.,${nf(1 - tz.sicak)});` : ''} ${tz.isik === 'duz' || tz.son === 'suluboya' ? '' : `c*=1.-dot(u,u)*${tz.isik === 'gercek' ? '.42' : '.22'};`} c=max(c,vec3(0.)); c=c/(1.+max(vec3(0.),c-.84)*.6);
  ${tz.isik === 'gercek' ? 'c+=(ign(gl_FragCoord.xy)-.5)/200.;' : ''} o=vec4(c,1.); }`;
 

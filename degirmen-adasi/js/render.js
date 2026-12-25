@@ -4,11 +4,11 @@ const U = {
   uNight: { value: 0 }, uShadowM: { value: new M4 }, tShadow: { value: null }, uPL: { value: [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: [...Array(8)].map(() => new V3) },
   uWaterY: { value: .3 }, uUpp: { value: .06 }, uWind: { value: new THREE.Vector4(1, 0, 0, .4) }, uCloud: { value: 1 }, uSky0: { value: new V3 }, uSky1: { value: new V3 },
   tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni,
-  tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }, uGen0: { value: 1 }, uGen: { value: 1 }, uYakin: { value: 1 }
+  tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }, uIz: { value: new THREE.Vector2 }, uGen0: { value: 1 }, uGen: { value: 1 }, uYakin: { value: 1 }
 };
 const GL_COMMON = `
 uniform float uGen0,uGen,uYakin; uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
-uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
+uniform vec2 uIz; uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
 uniform highp sampler2D tKar; uniform float uKar,uKarY,uKir,uBuz,uSarkit,uCamur,uKap,uIsi,uGok; uniform vec4 uYap,uOt,uDok,uSis,uYagis; uniform vec2 uKay; uniform vec3 uSimsek,uDelik,uKam;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -16,7 +16,7 @@ vec4 karT(vec2 p){vec2 q=clamp((p+13.)*5.-.5,0.,128.99);ivec2 i=ivec2(q);vec2 f=
 ${GLT.ortak}`;
 const GL_LIGHT = `
 uniform highp sampler2D tShadow;
-${GLT.bayer || `float bayer(){ivec2 p=ivec2(gl_FragCoord.xy)&3;int b=(p.x^p.y)*4+p.y;b=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+((p.y>>1)&1);return (float(b)+.5)/16.;}`}
+${GLT.bayer || `float bayer(){ivec2 p=(ivec2(gl_FragCoord.xy)+(uPass==2?-1:1)*ivec2(uIz))&3;int b=(p.x^p.y)*4+p.y;b=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+((p.y>>1)&1);return (float(b)+.5)/16.;}`}
 ${GLT.golge || `float shadow(vec3 P,vec3 N,float bias){
   vec4 s=uShadowM*vec4(P+N*bias,1.);vec3 q=s.xyz*.5+.5;
   if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;
@@ -94,9 +94,9 @@ float dz(ivec2 p){return texelFetch(tD,clamp(p,ivec2(0),hi),0).r*RG;}
 vec4 nm(ivec2 p){vec4 n=texelFetch(tN,clamp(p,ivec2(0),hi),0);n.xyz=n.xyz*2.-1.;return n;}
 float bay(ivec2 p){p&=3;return (float(((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+((p.y>>1)&1))+.5)/16.;}
 vec3 sky(ivec2 p){
-  vec2 u=vec2(p)/uRes; float b=bay(p)-.5, y=floor(u.y*18.+b*.9+.5)/18.;
+  vec2 u=vec2(p)/uRes; float b=bay(p+ivec2(uIz))-.5, y=floor(u.y*18.+b*.9+.5)/18.;
   vec3 c=mix(uSky1,uSky0,clamp(y*1.05,0.,1.));
-  vec2 q=vec2(float(p.x)+uYaw*260.,float(p.y));
+  vec2 q=vec2(float(p.x)+uYaw*260.,float(p.y))+uIz;
   float st=h21(floor(q)); if(st>.9975) c+=uNight*(.35+.65*step(.4,fract(st*913.+uTime*.25*fract(st*77.))));
   vec2 k=q/vec2(78.,26.)+vec2(uTime*.02,0.); float n=vn(k)*.6+vn(k*2.3+4.)*.28+vn(k*5.1)*.12;
   float cl=floor(smoothstep(.5-uKap*.3,.78-uKap*.12,n+b*.05+${boyaGL('ayar2')}.x)*3.+.5)/3.; c=mix(c,mix(c,mix(${boyaGL('bulut')},${boyaGL('kapali')},uKap)*(1.-uSis.w*.22)*mix(1.,.3,uNight)+uSky1*.12,${boyaGL('ayar1')}.z),cl*.8);
@@ -126,9 +126,9 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
   vec3 c=texelFetch(tD,clamp(p,ivec2(0),ivec2(uRes)-1),0).rgb;
   vec2 u=vec2(p)/uRes-.5; float v=dot(u,u); c*=1.-v*.3; c+=uFlash*vec3(.5,.55,.7);
   if(uSis.x>.01||uSis.y>.01){
-    float z=texelFetch(tZ,clamp(p,ivec2(0),ivec2(uRes)-1),0).r; ivec2 k=p&3; float b=(float(((k.x^k.y)&1)*8+(k.y&1)*4+(((k.x^k.y)>>1)&1)*2+((k.y>>1)&1))+.5)/16.-.5;
+    float z=texelFetch(tZ,clamp(p,ivec2(0),ivec2(uRes)-1),0).r; ivec2 k=(p+ivec2(uIz))&3; float b=(float(((k.x^k.y)&1)*8+(k.y&1)*4+(((k.x^k.y)>>1)&1)*2+((k.y>>1)&1))+.5)/16.-.5;
     vec2 s=(vec2(p)+.5-uRes*.5)*uUpp; vec3 P=uKam+uRight*s.x+uUp*s.y+uFwd*(1.+z*109.); vec3 fc=mix(uSky0,uSky1,.62)*1.06+.03*(1.-uNight); float f;
-    if(z>.9995) f=uSis.x*(.45+.4*vn(vec2(p)*vec2(.012,.035)+uKay*.05))+uSis.y*.4;
+    if(z>.9995) f=uSis.x*(.45+.4*vn((vec2(p)+uIz)*vec2(.012,.035)+uKay*.05))+uSis.y*.4;
     else { float n=vn(P.xz*.32-uKay*.1)*.6+vn(P.xz*.8-uKay*.2+P.y*.7)*.4; f=uSis.x*clamp(1.18-P.y*.13,.2,1.)*(.3+.85*n); f=max(f,uSis.y*(.22+.4*vn(vec2(dot(P.xz,uWind.xy)*.35-uTime*3.4,P.y*1.6+dot(P.xz,vec2(-uWind.y,uWind.x))*.5)))); }
     f=clamp(floor(f*9.+.5+b*.9)/9.,0.,.86); c=mix(c,fc,f); }
   float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
@@ -157,6 +157,8 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
     this.upp = upp; U.uUpp.value = upp;
     const f = U.uFwd.value.set(-Math.sin(this.yaw) * cp, -sp, -Math.cos(this.yaw) * cp), r = U.uRight.value.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw)), u = U.uUp.value.crossVectors(r, f);
     const a = this.target.dot(r) / upp, b = this.target.dot(u) / upp, ia = Math.floor(a), ib = Math.floor(b); this.off.set(a - ia, b - ib);
+    // ızgara izi: ada kayınca nokta deseni ve gökyüzü de onunla aynı tam piksel kayar; yakınlaşma ve dönüş izi oynatmaz
+    const o = this.eskiT; U.uIz.value.x += ia - Math.floor(o.dot(r) / upp); U.uIz.value.y += ib - Math.floor(o.dot(u) / upp); o.copy(this.target);
     c.position.copy(this.target).addScaledVector(r, (ia - a) * upp).addScaledVector(u, (ib - b) * upp).addScaledVector(f, -52);
     c.quaternion.setFromRotationMatrix(_m.makeBasis(r, u, _t.copy(f).negate()));
     c.right = this.W * upp / 2; c.left = -c.right; c.top = this.H * upp / 2; c.bottom = -c.top; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
@@ -195,7 +197,7 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
     if (tz.isilti) { this.pass(this.parla[0], this.B[0]); this.pass(this.parla[1], this.B[1]); this.pass(this.parla[2], this.B[0]); } if (this.firca) this.pass(this.firca, this.E);
     this.final.uniforms.uPx.value = this.rp; U.uYakin.value = clamp(14 / this.zoom, .8, 1.9); this.pass(this.final, null);
   },
-  noRefl: [], golgesiz: []
+  eskiT: new V3, noRefl: [], golgesiz: []
 };
 
 // Su yüzeyi malzemesi: kırılma, yansıma, köpük, akış çizgileri, kostik
