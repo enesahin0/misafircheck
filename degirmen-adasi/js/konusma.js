@@ -50,7 +50,7 @@ const konusma = {
   },
   // kim yerinde kalır, kim yanına gider
   capa(k) {
-    const P = k.kim.map(h => this.kisi(h)), at = P.filter(p => p.state === 'do' && !p.mount && p.act.p !== 'ise'); if (!at.length && !k.yer) return null;
+    const P = k.kim.map(h => this.kisi(h)); if (P.some(p => p.yuksek)) return null; const at = P.filter(p => p.state === 'do' && !p.mount && p.act.p !== 'ise'); if (!at.length && !k.yer) return null;
     
     const kulak = (x, z) => folk.some(p => !P.includes(p) && !this.uyur(p) && Math.hypot(p.x - x, p.z - z) < 3.6);
     // yeri belli olan konuşma: herkes oraya gider
@@ -176,5 +176,5 @@ function isSec(p, eski) {
   const ev = iklim.ortada(), T = iklim.T, kosul = { gün: isDay(), sabah: saatte(5.8, 10.5), öğle: saatte(11, 15.5), akşam: aksamMi(), yağmur: yagar, kuru: !yagar && iklim.kar < .15, karlı: kar.ort > .05 && !ev, soğuk: T < 5 && !ev, sıcak: T > 27, donuk: iklim.sarkit > .4 && !ev, çiçekli: iklim.v.cic > .4 && !yagar, yaprak: iklim.v.dok > .55 && !yagar && kar.ort < .03, ekim: [9, 10].includes(iklim.no) && !yagar, fide: [3, 4].includes(iklim.no) && !yagar, elma: iklim.v.elma > .85 && !yagar, kötü: ev }, H = p.hafiza ??= new Map, n = p.isSay = (p.isSay || 0) + 1, dolu = a => folk.some(q => q !== p && q.act?.a && Math.hypot(q.act.a[0] - a[0], q.act.a[1] - a[1]) < .45);
   const yeni = ISLER.filter(i => i.kim.includes(h) && i.kos.split(' ').every(k => kosul[k])).map(i => { const o = { ...i, ...(i.a ? null : fireSeat(OTUR[h])) }; o.a = o.a.slice(); const tik = i.olur && olurTik(i.olur); o.tick = (q, dt, P) => { tik?.(q, dt); i.tik?.(q, dt, P); if (o.soz && !q.kon && q.t > 1.5) { konusma.dusun(q, o.soz); o.soz = null; } }; if (Math.random() < .5) o.soz = pick(i.ic); return o; });
   const hepsi = eski.filter(o => !(yagar && ISLAK.test(o.n))).concat(yeni).filter(o => !dolu(o.a) && mevsimlik(o)); let en = null, ep = -1;
-  for (const o of hepsi) { const s = Math.min(30, n - (H.get(o.n) ?? -9)), w = Math.random() * s * (o.n === 'çamaşırları asıyor' ? 9 : o.n === 'balık tutuyor' ? 2.5 : /karlı|sıcak|yaprak|çiçekli|donuk|fide|elma/.test(o.kos || '') ? 2.2 : 1); if (o.n !== p.last && w > ep) { ep = w; en = o; } } en ??= hepsi[0] || yeni.find(o => inR(HOUSE, o.a[0], o.a[1])) || eski[0] || { n: 'evde bekliyor', a: [-4.3 + rr2(1), -2.8], p: 'idle', d: 8 }; H.set(en.n, n); return en;
+  for (const o of hepsi) { const s = Math.min(30, n - (H.get(o.n) ?? -9)), w = Math.random() * s * (o.n === 'çamaşırları asıyor' ? 9 : /balık tutuyor|ağaç evde|ineği sağıyor/.test(o.n) ? 2.5 : /karlı|sıcak|yaprak|çiçekli|donuk|fide|elma/.test(o.kos || '') ? 2.2 : 1); if (o.n !== p.last && w > ep) { ep = w; en = o; } } en ??= hepsi[0] || yeni.find(o => inR(HOUSE, o.a[0], o.a[1])) || eski[0] || { n: 'evde bekliyor', a: [-4.3 + rr2(1), -2.8], p: 'idle', d: 8 }; H.set(en.n, n); return en;
 }

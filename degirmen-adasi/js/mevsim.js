@@ -40,7 +40,7 @@ const kar = {
     const c = this.N ** 2; this.d = new Float32Array(c); this.iz = new Float32Array(c); this.pay = new Float32Array(c); this.sav = new Float32Array(c); this.data = new Float32Array(c * 4); this.tex = new THREE.DataTexture(this.data, this.N, this.N, THREE.RGBAFormat, THREE.FloatType);
     for (let j = 0; j < this.N; j++) for (let i = 0; i < this.N; i++) {
       const x = water.wx(i), z = water.wx(j), k = j * this.N + i, px = Math.max(HOUSE.x0 - x, x - HOUSE.x1, 0), pz = Math.max(HOUSE.z0 - z, z - HOUSE.z1, 0), ev = Math.hypot(px, pz);
-      this.pay[k] = ev < .05 ? 0 : (ev < .75 ? .3 : 1) * (1 - pathW(x, z) * .3) * sstep(1.1, 2.3, Math.hypot(x - FIRE.x, z - FIRE.z)) * (.75 + noise2(x * .8 + 5, z * .8) * .5); this.sav[k] = noise2(x * .45 + 31, z * .3 + 8);
+      this.pay[k] = ev < .05 || Object.values(BARINAK).some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) ? 0 : (ev < .75 ? .3 : 1) * (1 - pathW(x, z) * .3) * sstep(1.1, 2.3, Math.hypot(x - FIRE.x, z - FIRE.z)) * (.75 + noise2(x * .8 + 5, z * .8) * .5); this.sav[k] = noise2(x * .45 + 31, z * .3 + 8);
     }
     this.tex.needsUpdate = true; U.tKar.value = this.tex;
   },

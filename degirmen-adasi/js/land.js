@@ -4,6 +4,9 @@ const OUT = [[7.4, 6.6, -.5], [9, 6.1, -.1], [10.8, 5.5, -.13], [13.4, 5.8, -.2]
 const POND = { x: 4.8, z: 6.8, rx: 4, rz: 3.3 };
 const HOUSE = { x0: -8, x1: -1.2, z0: -7, z1: -1.6, floor: .82, eave: 3.45 };
 const TREE = { x: 7.2, z: -5.6 };
+// barınaklar: kapladığı yer. Ağaç ev AGEV: tabanın ortası, y ağaç kurulunca belli olur
+const BARINAK = { ahır: { x0: 8.8, x1: 12.2, z0: -12.3, z1: -10.4 }, ağıl: { x0: 9.2, x1: 11.5, z0: 7.5, z1: 8.75 }, kümes: { x0: -4.5, x1: -2.95, z0: 5.8, z1: 7 }, ördek: { x0: 5.75, x1: 6.85, z0: 2.4, z1: 3.55 } };
+const AGEV = { x: 9.6, z: -3.7, y: 5.6, mx: 11.3 };
 
 function carve(h, x, z, line, w) {
   for (let i = 0; i < line.length - 1; i++) {

@@ -14,6 +14,8 @@ Tarayıcıda çalışan, döndürülebilir izometrik 3D piksel diorama. Derleme 
 | `js/house.js`, `js/dyn.js` | Ev, eşyalar, fiziksel nesneler |
 | `js/konusma.js` | Kim kiminle ne zaman konuşur, ne öğrenir; sıradaki iş; balon ve defter |
 | `js/eylem.js` | Sahne hareketleri: söylenen şeyin dünyada yapılması, elden ele geçen eşya, toplanıp asılan çamaşır |
-| `metin/` | 154 konuşma, 51 gündelik iş, mevsime ve havaya bağlı 23 iş (yazım biçimi: `metin/OKU.md`), denetim: `node dene.js` |
-| `js/people.js` | Halk, hayvanlar, günlük program |
+| `metin/` | 154 konuşma, 57 gündelik iş, mevsime ve havaya bağlı 23 iş (yazım biçimi: `metin/OKU.md`), denetim: `node dene.js` |
+| `js/people.js` | Halk, günlük program, olta |
+| `js/barinak.js` | Kümes, ördek evi, ahır, ağıl, ağaç ev, sincap kovuğu; kapı yolları |
+| `js/hayvan.js` | Bütün hayvanlar: huyları, yuvaları, gecesi, kışı; süt sağma ve ağaç eve çıkma |
 | `js/main.js` | Döngü, girdi, arayüz |

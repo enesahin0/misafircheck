@@ -11,7 +11,7 @@ function pathW(x, z) {
 const GL_GROUND = `
 vec3 grassC(vec2 p){float a=vn(p*.33)*.6+vn(p*.9+4.)*.4,b=vn(p*2.7+11.);float k=floor((a*.75+b*.25)*5.)/5.;
   vec3 c=mix(${boyaGL('otKoyu')},${boyaGL('otAcik')},smoothstep(.2,.75,k)); c=mix(c,${boyaGL('kizil')},floor(smoothstep(.42,.68,vn(p*.21+41.)*.8+b*.2)*3.+.5)/3.*${boyaGL('ayar1')}.x); return mix(c,${boyaGL('otKuru')},step(.72,vn(p*.5+20.))*.35);
-  float hz=h21(floor(p*5.)),ag=1.-smoothstep(3.,7.5,length(p-vec2(${TREE.x},${TREE.z}))); return mix(c,uDok.rgb*(.72+.4*h21(floor(p*5.)+3.)),step(1.-uDok.w*(.1+.72*ag),hz)); }`;
+  float hz=h21(floor(p*5.)),ag=1.-smoothstep(4.,9.8,length(p-vec2(${TREE.x},${TREE.z}))); return mix(c,uDok.rgb*(.72+.4*h21(floor(p*5.)+3.)),step(1.-uDok.w*(.1+.72*ag),hz)); }`;
 
 const streamW = (x, z) => { let d = 9; for (const L of [STREAM, OUT]) for (let i = 0; i < L.length - 1; i++) d = Math.min(d, segDist(x, z, L[i][0], L[i][1], L[i + 1][0], L[i + 1][1])[0]); const e = Math.hypot((x - POND.x) / POND.rx, (z - POND.z) / POND.rz); return Math.max(1 - sstep(1.5, 2.6, d), 1 - sstep(1.1, 1.4, e)); };
 function buildLand(scene) {
@@ -74,7 +74,7 @@ function buildGrass(scene) {
   field.init(); U.tField.value = field.tex;
   const root = [], dat = [], tint = []; // kök, [boy, en, faz, tür], renk
   const push = (x, z, h, w, t, c = [0, 0, 0], y = landH(x, z)) => { root.push(x, y - .03, z); dat.push(h, w, rnd() * 6.28, t); tint.push(...c); };
-  const busy = (x, z) => inR(HOUSE, x, z, .25) || Math.hypot(x - TREE.x, z - TREE.z) < 1.25 || Math.hypot(x - FIRE.x, z - FIRE.z) < .7;
+  const busy = (x, z) => inR(HOUSE, x, z, .25) || Math.hypot(x - TREE.x, z - TREE.z) < 1.8 || Object.values(BARINAK).some(b => inR(b, x, z, .1)) || Math.hypot(x - FIRE.x, z - FIRE.z) < .7;
   for (let i = 0; i < 30000; i++) {
     const x = rr(-12.95, 12.95), z = rr(-12.95, 12.95), y = landH(x, z); if (busy(x, z) || inR(FIELD, x, z) || inR(GARDEN, x, z)) continue;
     const wl = .3 + Math.max(0, (-z - 1) * .055); if (y < wl + .13 && streamW(x, z) > .3) continue; const p = pathW(x, z); if (p > .3 + rnd() * .3) continue;
@@ -112,27 +112,33 @@ const tree = {
   node(par, x, y, z, r) { const p = this.nodes[par], n = { par, rest: new V3(x, y, z), off: new V3(x, y, z), r, bx: 0, bz: 0, vx: 0, vz: 0, tx: 0, tz: 0, exp: 0, pos: new V3(x, y, z), q: new Quat, lq: new Quat }; if (p) n.off.sub(p.rest); this.nodes.push(n); return this.nodes.length - 1; },
   build(scene) {
     const B = new V3(TREE.x, landH(TREE.x, TREE.z) - .1, TREE.z), G = { P: [], N: [], C: [], B: [] }, clusters = [];
-    this.node(-1, B.x, B.y, B.z, 1.0);
+    this.node(-1, B.x, B.y, B.z, 1.2);
     const chain = (from, dir, len, seg, r0, r1, up, wob) => { const ids = [from]; const p = this.nodes[from].rest.clone(), d = dir.clone().normalize(); for (let i = 1; i <= seg; i++) { d.x += rr(-wob, wob); d.z += rr(-wob, wob); d.y += up; d.normalize(); p.addScaledVector(d, len / seg); ids.push(this.node(ids[i - 1], p.x, p.y, p.z, lerp(r0, r1, i / seg))); } return ids; };
-    const trunk = chain(0, new V3(-.1, 1, .06), 5.2, 6, .8, .5, .02, .07);
+    const trunk = this.govdeB = chain(0, new V3(-.05, 1, .03), 7.8, 8, 1.1, .62, .02, .045);
     const mains = [];
-    for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283 + rr(-.25, .25) + .5, up = k % 2 ? .95 : .55; mains.push(chain(trunk[k % 2 ? 6 : 5], new V3(Math.cos(a), up, Math.sin(a)), rr(3.1, 4), 4, .36, .15, .03, .13)); }
-    mains.push(chain(trunk[6], new V3(.1, 1, -.1), 3.6, 4, .4, .15, .02, .1));
-    this.swing = chain(trunk[4], new V3(-.04, .12, 1), 4.9, 5, .33, .17, .012, .02);   // salıncak dalı
+    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283 + rr(-.2, .2) + .5, ev = Math.abs(angDiff(a, .67)) < .6, up = ev ? 1.15 : k % 2 ? .95 : .5; mains.push(chain(trunk[ev ? 8 : k % 2 ? 7 : 6], new V3(Math.cos(a), up, Math.sin(a)), rr(5.1, 6.5), 5, .52, .18, .03, .12)); }
+    mains.push(chain(trunk[8], new V3(.1, 1, -.1), 4.6, 5, .52, .18, .02, .1), chain(trunk[8], new V3(-.7, 1, .3), 4.4, 5, .46, .17, .02, .1));
+    this.swing = chain(trunk[4], new V3(-.04, .1, 1), 5.4, 5, .44, .2, .012, .02);
+    // ağaç evi taşıyan dal ve kuş yuvasının dalı
+    AGEV.y = this.nodes[trunk[4]].rest.y + .62; this.evDal = chain(trunk[4], new V3(AGEV.x - B.x, .16, AGEV.z - B.z), 3.7, 3, .44, .3, .01, .01); this.evAlt = chain(trunk[3], new V3(AGEV.x - B.x, 1.05, AGEV.z - B.z + .9), 2.6, 2, .26, .2, 0, 0);
+    this.yuva = chain(trunk[4], new V3(-.85, .32, .62), 3.1, 4, .32, .13, .01, .03); clusters.push([this.yuva[4], 1.15]);   // salıncak dalı
     mains.push(this.swing);
-    for (const m of mains) for (let s = 0; s < 3; s++) { const f = m[2 + s % 3], a = rr(0, 6.28); if (m === this.swing && s < 2) continue; const n = this.nodes[f], out = n.rest.clone().sub(new V3(B.x, B.y + 5, B.z)).normalize(); const t = chain(f, new V3(out.x + Math.cos(a) * .8, out.y + .35, out.z + Math.sin(a) * .8), rr(1.3, 2), 2, .14, .06, .05, .12); clusters.push([t[2], rr(1.15, 1.6)]); }
-    for (const m of mains) clusters.push([m[4], rr(1.25, 1.7)], [m[3], rr(.9, 1.2)]); clusters.push([this.swing[5], 1.15]);
+    for (const m of mains) for (let s = 0; s < 4; s++) { const f = m[m === this.swing ? 2 + s : 2 + s % 4], a = rr(0, 6.28); if (m === this.swing && s < 3) continue; const n = this.nodes[f], out = n.rest.clone().sub(new V3(B.x, B.y + 7.4, B.z)).normalize(); const t = chain(f, new V3(out.x + Math.cos(a) * .8, out.y + .35, out.z + Math.sin(a) * .8), rr(1.6, 2.5), 2, .17, .07, .05, .12); clusters.push([t[2], rr(1.3, 1.85)]); }
+    for (const m of mains) if (m !== this.swing) clusters.push([m[5], rr(1.4, 1.9)], [m[4], rr(1.15, 1.5)], [m[3], rr(.9, 1.2)]); clusters.push([this.swing[5], 1.2], [this.swing[4], .85]);
+    // ağaç evin, yuvanın ve sincap kovuğunun önü açık kalsın: yaprak kümesi bakış yolunu kapatıyorsa konmaz
+    { this.yuvaD = this.swing[2]; const yn = this.nodes[this.yuvaD].rest, kv = this.kovuk = { h: 2, a: 1.75 }, g = this.govde(B.y + kv.h), pk = new V3(g[0] + Math.cos(kv.a) * g[2], B.y + kv.h, g[1] + Math.sin(kv.a) * g[2]), bak = new V3(.6, .53, .6).normalize(), T = [[new V3(AGEV.x + .1, AGEV.y + 1, AGEV.z), 1.5], [yn, .8], [pk, .4]];
+      for (let i = clusters.length - 1; i >= 0; i--) { const c = this.nodes[clusters[i][0]].rest, r = clusters[i][1]; if (T.some(([p, R]) => { const v = c.clone().sub(p), t = Math.max(0, v.dot(bak)); return v.addScaledVector(bak, -t).length() < R + r * .72; })) clusters.splice(i, 1); } }
     // boru yüzeyi: her halka kendi boğumuna bağlı
     const ringN = 9, bark = [.40, .30, .24];
     this.nodes.forEach((n, i) => {
-      if (n.par < 0) return; const p = this.nodes[n.par], ax = n.rest.clone().sub(p.rest).normalize(), u = new V3(1, 0, 0).cross(ax).normalize(), v = ax.clone().cross(u); const thick = n.par === 0 ? 1.25 : 1;
-      const ring = (q, r, f) => [...Array(ringN + 1)].map((_, k) => { const a = k / ringN * 6.2832, fl = f ? 1 + .55 * Math.max(0, Math.sin(a * 2.5 + 1)) : 1 + .08 * Math.sin(a * 3); return [q.x + (u.x * Math.cos(a) + v.x * Math.sin(a)) * r * fl, q.y + (u.y * Math.cos(a) + v.y * Math.sin(a)) * r * fl, q.z + (u.z * Math.cos(a) + v.z * Math.sin(a)) * r * fl]; });
-      const pr = n.par === 0 ? 1.0 : Math.min(p.r, n.r * 1.35), a = ring(p.rest, pr * thick, n.par === 0), b = ring(n.rest, n.r, false), j = 1 + rr(-.05, .05);
+      if (n.par < 0) return; const p = this.nodes[n.par], ax = n.rest.clone().sub(p.rest).normalize(), u = new V3(1, 0, 0).cross(ax).normalize(), v = ax.clone().cross(u); const thick = n.par === 0 ? 1.15 : 1;
+      const ring = (q, r, f) => [...Array(ringN + 1)].map((_, k) => { const a = k / ringN * 6.2832, fl = f ? 1 + .5 * Math.max(0, Math.sin(a * 2.5 + 1)) : 1 + .08 * Math.sin(a * 3); return [q.x + (u.x * Math.cos(a) + v.x * Math.sin(a)) * r * fl, q.y + (u.y * Math.cos(a) + v.y * Math.sin(a)) * r * fl, q.z + (u.z * Math.cos(a) + v.z * Math.sin(a)) * r * fl]; });
+      const pr = n.par === 0 ? 1.2 : Math.min(p.r, n.r * 1.35), a = ring(p.rest, pr * thick, n.par === 0), b = ring(n.rest, n.r, false), j = 1 + rr(-.05, .05);
       for (let k = 0; k < ringN; k++) { const V = [[a[k], n.par, p], [b[k], i, n], [b[k + 1], i, n], [a[k], n.par, p], [b[k + 1], i, n], [a[k + 1], n.par, p]]; const nn = new V3(...b[k]).add(new V3(...b[k + 1])).multiplyScalar(.5).sub(n.rest).normalize(); for (const [q, id, o] of V) { G.P.push(q[0] - o.rest.x, q[1] - o.rest.y, q[2] - o.rest.z); G.N.push(nn.x, nn.y, nn.z); G.C.push(bark[0] * j, bark[1] * j, bark[2] * j, 0); G.B.push(id); } }
     });
     // yaprak dökülünce görünen ince dallar; kendi sayacıyla üretilir ki adanın geri kalanı yerinde kalsın
     { let sd = 777; const q1 = () => (sd = (sd * 16807) % 2147483647) / 2147483647, q2 = (a, b) => a + q1() * (b - a), cu = (a, b, r0, r1, id, o) => { const ax = b.clone().sub(a).normalize(), u = new V3(.31, .2, .93).cross(ax).normalize(), v = ax.clone().cross(u), rg = (c, r) => [0, 1, 2, 3].map(k => { const t = k * 2.0944; return c.clone().addScaledVector(u, Math.cos(t) * r).addScaledVector(v, Math.sin(t) * r); }), A = rg(a, r0), D = rg(b, r1); for (let k = 0; k < 3; k++) { const nn = D[k].clone().add(D[k + 1]).multiplyScalar(.5).sub(b).normalize(), j = q2(.85, 1.05); for (const w of [A[k], D[k + 1], D[k], A[k], A[k + 1], D[k + 1]]) { G.P.push(w.x - o.x, w.y - o.y, w.z - o.z); G.N.push(nn.x, nn.y, nn.z); G.C.push(bark[0] * j * .9, bark[1] * j * .9, bark[2] * j * .9, 0); G.B.push(id); } } };
-      for (const [id, r] of clusters) { const o = this.nodes[id].rest, dis = o.clone().sub(new V3(B.x, B.y + 5.2, B.z)).normalize(); for (let t = 0; t < 9; t++) { const d = new V3(q2(-1, 1), q2(-.35, 1), q2(-1, 1)).normalize().addScaledVector(dis, .55).normalize(), m = o.clone().addScaledVector(d, r * q2(.4, .6)); cu(o, m, .055, .042, id, o); for (let s = 0; s < 3; s++) { const e = m.clone().addScaledVector(new V3(d.x + q2(-.75, .75), d.y + q2(-.35, .75), d.z + q2(-.75, .75)).normalize(), r * q2(.35, .6)); cu(m, e, .042, .026, id, o); } } } }
+      for (const [id, r] of clusters) { const o = this.nodes[id].rest, dis = o.clone().sub(new V3(B.x, B.y + 7.6, B.z)).normalize(); for (let t = 0; t < 9; t++) { const d = new V3(q2(-1, 1), q2(-.35, 1), q2(-1, 1)).normalize().addScaledVector(dis, .55).normalize(), m = o.clone().addScaledVector(d, r * q2(.4, .6)); cu(o, m, .055, .042, id, o); for (let s = 0; s < 3; s++) { const e = m.clone().addScaledVector(new V3(d.x + q2(-.75, .75), d.y + q2(-.35, .75), d.z + q2(-.75, .75)).normalize(), r * q2(.35, .6)); cu(m, e, .042, .026, id, o); } } } }
     const n = this.nodes.length; this.data = new Float32Array(n * 3 * 4); this.tex = new THREE.DataTexture(this.data, 3, n, THREE.RGBAFormat, THREE.FloatType);
     const tN = { tNode: { value: this.tex } }, vd = `uniform highp sampler2D tNode; mat4x3 nodeM(int i){vec4 a=texelFetch(tNode,ivec2(0,i),0),b=texelFetch(tNode,ivec2(1,i),0),c=texelFetch(tNode,ivec2(2,i),0);return mat4x3(a.xyz,b.xyz,c.xyz,vec3(a.w,b.w,c.w));}`;
     const g = new THREE.BufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute(G.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(G.N, 3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(G.C, 4)); g.setAttribute('aB', new THREE.Float32BufferAttribute(G.B, 1));
@@ -140,8 +146,8 @@ const tree = {
     tm.frustumCulled = false; scene.add(tm);
     // yapraklar: küme küresinin normaliyle ışıklanan küçük kartlar
     const off = [], nor = [], dat = [];
-    const cen = new V3(B.x, B.y + 7.2, B.z);
-    for (const [id, r] of clusters) { this.nodes[id].exp += r; const cnt = Math.round(150 * r * r), c = this.nodes[id].rest; for (let i = 0; i < cnt; i++) { const v = new V3(rr(-1, 1), rr(-1, 1), rr(-1, 1)); if (v.lengthSq() > 1 || v.lengthSq() < .16) { i--; continue; } const l = v.length(); v.multiplyScalar(1 / l); const o = v.clone().multiplyScalar(r * Math.pow(l, .5)); o.y *= .78; off.push(o.x, o.y, o.z); const w = c.clone().add(o).sub(cen).normalize(); v.lerp(w, .4).normalize(); nor.push(v.x, v.y, v.z); dat.push(id, rr(.17, .3), rnd() * 6.28, rnd()); } }
+    const cen = new V3(B.x, B.y + 10, B.z);
+    for (const [id, r] of clusters) { this.nodes[id].exp += r; const cnt = Math.round(132 * r * r), c = this.nodes[id].rest; for (let i = 0; i < cnt; i++) { const v = new V3(rr(-1, 1), rr(-1, 1), rr(-1, 1)); if (v.lengthSq() > 1 || v.lengthSq() < .16) { i--; continue; } const l = v.length(); v.multiplyScalar(1 / l); const o = v.clone().multiplyScalar(r * Math.pow(l, .5)); o.y *= .78; off.push(o.x, o.y, o.z); const w = c.clone().add(o).sub(cen).normalize(); v.lerp(w, .4).normalize(); nor.push(v.x, v.y, v.z); dat.push(id, rr(.18, .32), rnd() * 6.28, rnd()); } }
     this.clusters = clusters;
     this.leafMesh(scene, off, nor, dat, tN, vd, 0); this.tN = tN; this.vd = vd;
     // sarmaşık ve çalılar: sabit boğuma bağlı aynı yaprak sistemi
@@ -150,8 +156,8 @@ const tree = {
     for (let i = 0; i < 26; i++) { const t = i / 26; still(-8.1 + rr(0, 1.5) * (1 - t * .3), .8 + t * 3, HOUSE.z1 + .14, .42, 13, 1, 'z'); }
     for (let i = 0; i < 16; i++) { const t = i / 16; still(HOUSE.x1 + .12, .8 + t * 4.2, HOUSE.z0 + .3 + rr(0, 1) * (1 - t * .5), .4, 12, 1, 'x'); }
     this.leafMesh(scene, s, sn, sd, tN, vd, 1);
-    for (const n of this.nodes) { const k = clamp(1 - n.r / .8); n.om = lerp(2.4, 6.5, k); n.gain = lerp(.0022, .05, k * k) * (1 + n.exp * .5); }
-    this.nodes[0].gain = 0; this.step(.016);
+    for (const n of this.nodes) { const k = clamp(1 - n.r / 1.1); n.om = lerp(2.4, 6.5, k); n.gain = lerp(.0022, .05, k * k) * (1 + n.exp * .5); }
+    this.nodes[0].gain = 0; for (const i of [...trunk.slice(0, 6), ...this.evDal, ...this.evAlt]) { this.nodes[i].gain = 0; this.nodes[i].sabit = true; } this.step(.016);
   },
   leafMesh(scene, off, nor, dat, tN, vd, still) {
     const g = new THREE.InstancedBufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3)); g.setIndex([0, 1, 2, 2, 1, 3]);
@@ -166,6 +172,8 @@ if(uFocus.w>.5&&uPass==0){ vec2 d=gl_FragCoord.xy-uFocus.xy; if(gl_FragCoord.z*1
 float k=vC.r; vec3 a=vC.g>.5?${boyaGL('cali1')}:${boyaGL('yaprak1')},b2=vC.g>.5?${boyaGL('cali2')}:${boyaGL('yaprak2')}; C=vec4(k<.42?a:k<.9?mix(a,b2,.55):b2,0.); if(vC.g<.5) C.rgb=mix(C.rgb,${boyaGL('yaprakSari')},step(.93-uYap.z*.42,k)*.75); if(vC.g>.5&&k>.95) C.rgb=${boyaGL('caliCicek')}; if(vC.b>.5) C.rgb=${boyaGL('cicekli')}*(k<.3?1.12:k<.55?1.3:1.42); P=vR; edge=.42;`
     })); m.frustumCulled = false; scene.add(m); this[still ? 'ivy' : 'leaves'] = m;
   },
+  // gövdenin y yüksekliğindeki ortası ve kalınlığı: [x, z, r]
+  govde(y) { const T = this.govdeB; let i = 1; while (i < 8 && this.nodes[T[i]].rest.y < y) i++; const a = this.nodes[T[i - 1]], b = this.nodes[T[i]], t = clamp((y - a.rest.y) / (b.rest.y - a.rest.y)); return [lerp(a.rest.x, b.rest.x, t), lerp(a.rest.z, b.rest.z, t), lerp(i === 1 ? 1.75 : a.r, b.r, Math.sqrt(t))]; },
   step(dt) {
     const d = this.data, T = time.t; this.shake = Math.max(0, this.shake - dt);
     for (let i = 0; i < this.nodes.length; i++) {
@@ -179,6 +187,6 @@ float k=vC.r; vec3 a=vC.g>.5?${boyaGL('cali1')}:${boyaGL('yaprak1')},b2=vC.g>.5?
     this.tex.needsUpdate = true;
   },
   // boğuma dünya kuvveti uygula (salıncak ipi dalı aşağı çeker)
-  pull(id, fx, fy, fz, k = .004) { let i = id, n = 0; while (i > 0 && n++ < 5) { const o = this.nodes[i], p = this.nodes[o.par], lx = this.nodes[id].pos.x - p.pos.x, lz = this.nodes[id].pos.z - p.pos.z; o.tx += -fy * lz * k * .5 + fz * .002; o.tz += fy * lx * k * .5 - fx * .002; i = o.par; } }
+  pull(id, fx, fy, fz, k = .004) { let i = id, n = 0; while (i > 0 && n++ < 5) { const o = this.nodes[i]; if (o.sabit) break; const p = this.nodes[o.par], lx = this.nodes[id].pos.x - p.pos.x, lz = this.nodes[id].pos.z - p.pos.z; o.tx += -fy * lz * k * .5 + fz * .002; o.tz += fy * lx * k * .5 - fx * .002; i = o.par; } }
 };
-const BUSH = [[-12, -3.5, .8], [-11.4, -4.4, .55], [4.4, -10.8, .9], [5.4, -11.5, .65], [-1.4, -9.6, .7], [11.6, -10.6, .95], [12, -9.4, .6], [12.1, 9.6, .7], [9.9, 11.9, .85], [10.9, 12.2, .55], [3.6, 11.9, .6], [-5.8, 12.2, .5], [12, 3.4, .6], [-12.3, -.9, .5], [3.6, -2.6, .55], [-9.3, -7.6, .75], [-9.9, -8.5, .5]];
+const BUSH = [[-12, -3.5, .8], [-11.4, -4.4, .55], [4.4, -10.8, .9], [5.4, -11.5, .65], [-1.4, -9.6, .7], [6.3, -12.1, .8], [12.2, -6.6, .6], [12.1, 9.6, .7], [9.9, 11.9, .85], [10.9, 12.2, .55], [3.6, 11.9, .6], [-5.8, 12.2, .5], [12, 3.4, .6], [-12.3, -.9, .5], [3.6, -2.6, .55], [-9.3, -7.6, .75], [-9.9, -8.5, .5]];

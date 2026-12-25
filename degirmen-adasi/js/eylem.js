@@ -1,6 +1,6 @@
 // Söylenen her şey yapılır: el kol, eşya alıp verme, yürüme, çamaşır toplama. Metindeki "=" ve ">" satırları buradan oynar.
 const YER = { // [durduğu x, z, baktığı x, z]
-  kuyu: [-6.4, 4.05, -6.4, 2.9], köprü: [.6, .7, .6, 6], iskele: [2.35, 6.9, 5, 6.6], kapı: [-4.6, .5, -4.6, -3], ocak: [-6.2, -5.1, -6.2, -6], masa: [-5.5, -3.55, -4.3, -4.4], çuval: [-3.5, -2.5, -2.8, -2.1], taş: [-3.4, -2.75, -2.1, -2.75], odunluk: [-9.95, -4.4, -8.8, -5], arka: [-10, -6.4, -8.8, -7.4], kütük: [-10.1, -.95, -10.1, -2], ip: [-10.05, 2.2, -10.65, 1.5], tarla: [-6.2, 8.8, -9, 9.4], bahçe: [-3.2, 9.4, -2.6, 10.2], kümes: [-3.6, 2.9, -2.2, 3.8], ağaç: [5.5, -4.4, 7.2, -5.6], salıncak: [4.9, -1.6, 6, -1], ateş: [8.8, .2, 10, .9], dere: [-1.6, -.4, .6, -.6], çark: [2.1, -3.2, .4, -4.1], kapak: [2.2, -7.6, .5, -9], araba: [-9.8, 5.2, -11, 5.2], koyun: [9.6, 7.6, 10.4, 9], söğüt: [8.6, 3.4, 9.6, 4.6], sepet: [-5.9, -2.75, -6.3, -2.1], meydan: [-6.4, 4.6, 0, 6],
+  kuyu: [-6.4, 4.05, -6.4, 2.9], köprü: [.6, .7, .6, 6], iskele: [2.35, 6.9, 5, 6.6], kapı: [-4.6, .5, -4.6, -3], ocak: [-6.2, -5.1, -6.2, -6], masa: [-5.5, -3.55, -4.3, -4.4], çuval: [-3.5, -2.5, -2.8, -2.1], taş: [-3.4, -2.75, -2.1, -2.75], odunluk: [-9.95, -4.4, -8.8, -5], arka: [-10, -6.4, -8.8, -7.4], kütük: [-10.1, -.95, -10.1, -2], ip: [-10.05, 2.2, -10.65, 1.5], tarla: [-6.2, 8.8, -9, 9.4], bahçe: [-3.2, 9.4, -2.6, 10.2], kümes: [-2.3, 5.5, -3.7, 6.4], ağaç: [5.1, -4, 7.2, -5.6], salıncak: [4.9, -1.6, 6, -1], ateş: [8.8, .2, 10, .9], dere: [-1.6, -.4, .6, -.6], çark: [2.1, -3.2, .4, -4.1], kapak: [2.2, -7.6, .5, -9], araba: [-9.8, 5.2, -11, 5.2], koyun: [9.1, 9.6, 10.4, 9.9], söğüt: [8.6, 3.4, 9.6, 4.6], sepet: [-5.9, -2.75, -6.3, -2.1], meydan: [-6.4, 4.6, 0, 6],
   // yalnız gösterilen yerler
   gök: [0, 0, 0, 0, 1], çatı: [0, 0, -4.6, -4.3, 1], karşı: [0, 0, 20, 14], deniz: [0, 0, 24, 4], ev: [0, 0, -4.6, -4.3], yukarı: [0, 0, 0, 0, 1]
 };
@@ -108,7 +108,7 @@ const eylem = {
   // karşılık hareketi: sırada bekleyenin önüne geçer
   karsi(p, ad) { const q = p.eq ??= [], e = { ad, a: [], t: 0 }; q.splice(q[0]?.bas || q[0]?.yolda ? 1 : 0, 0, e); return e; },
   ekle(p, ad, ...a) { const e = { ad, a, t: 0 }; (p.eq ??= []).push(e); return e; },
-  gorev(p, ad, L) { if (p.kon) return; if (p.act?.off && p.state === 'do') p.act.off(p); this.temizle(p); p.act = { ...p.act, off: null }; p.gorevAd = ad; p.durus = null; for (const [f, ...a] of L) this.ekle(p, f, ...a); if (p.state === 'go') { p.path = null; p.state = 'do'; } this.ayril(p); },
+  gorev(p, ad, L) { if (p.kon) return; if (p.yuksek) { p.inis = true; return; } if (p.act?.off && p.state === 'do') p.act.off(p); this.temizle(p); p.act = { ...p.act, off: null }; p.gorevAd = ad; p.durus = null; for (const [f, ...a] of L) this.ekle(p, f, ...a); if (p.state === 'go') { p.path = null; p.state = 'do'; } this.ayril(p); },
   // konuşmanın bir satırındaki işleri başlat
   baslat(L) { const r = []; for (const i of L) for (const h of i.kim) { const p = konusma.kisi(h); if (konusma.uyur(p) || !p.kon) continue; const e = this.ekle(p, i.ad, ...i.a); e.h = h; e.once = r.filter(q => q.h !== h && q.a[0] === h); r.push(e); } return r; },
   kes(L) { for (const e of L) if (!e.bitti) { e.bitti = 1; for (const p of folk) if (p.eq?.[0] === e) this.kapat(p, e); for (const p of folk) if (p.eq) p.eq = p.eq.filter(q => q !== e); } },
