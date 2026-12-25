@@ -40,7 +40,7 @@ vec4 proj(vec3 p){vec3 d=p-uCam;return vec4(dot(d,R)/uHalf.x,dot(d,U)/uHalf.y,do
 #endif
 `;
     this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;out vec2 vU;flat out vec4 vM;out float vZ;void main(){vP=sway();vZ=dot(vP-uCam,F);vN=aN;vC=aC;vM=aM;vU=aM.yz;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);vP-=uKay;}`,
-      HEAD + NOISE + `in vec3 vP,vN,vC;in vec2 vU;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG,uZ;uniform float uEm,uT,uSnow;uniform vec3 uSuA,uSuB;
+      HEAD + NOISE + `in vec3 vP,vN,vC;in vec2 vU;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG,uZ;uniform float uEm,uT,uSnow;uniform vec3 uSuA,uSuB;uniform vec2 uAk;
 #ifdef PERS
 in float vZ;uniform vec3 uCam;uniform float uFk;
 #endif
@@ -64,7 +64,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         else if(m==8){e*=.35+.65*step(.35,fract(h1(floor(vP*2.))+floor(uT*1.6+h1(floor(vP.yxz*2.))*7.)*.37));}
         else if(m==9){float k=vn(vec2(al,vP.z*1.3)*2.3+vP.xy);c*=k>.62?1.09:k<.34?.88:1.;if(h1(cell)>.94)c*=.8;}
         else if(m==10){ // su: dört düz ton, ekranda yatay uzayan kırıklar, kıyıda köpük; yansıma birleştirmede eklenir
-          vec2 q=vec2(dot(vP.xy,R.xy),dot(vP.xy,vec2(-R.y,R.x)));float der=vP.z-texture(uZ,(vP.xy+uKay.xy)/${WORLD}.+.5).r,k=vn(vec2(q.x*.34+uT*.10,q.y*.95-uT*.16))*.6+vn(vec2(q.x*.8-uT*.13,q.y*2.1+uT*.1))*.4;
+          vec2 sp=vP.xy+uAk,q=vec2(dot(sp,R.xy),dot(sp,vec2(-R.y,R.x)));float der=vP.z-texture(uZ,(vP.xy+uKay.xy)/${WORLD}.+.5).r,k=vn(vec2(q.x*.34+uT*.10,q.y*.95-uT*.16))*.6+vn(vec2(q.x*.8-uT*.13,q.y*2.1+uT*.1))*.4;
           c=mix(uSuB,uSuA,smoothstep(.2,3.4,der));c*=k>.66?1.34:k>.52?1.1:k>.36?.94:.8;float kp=.10+.16*vn(q*.55+vec2(uT*.22,uT*.3));if(der<kp)c=vec3(.66,.70,.70);else if(der>kp+.12&&der<kp+.22&&vn(q*1.3)>.45)c=mix(c,vec3(.66,.70,.70),.4);}
         else if(m>=20&&m<40){ // araç boyası, yaş 0 yeni .. 3 hurda. Doku sacın kendi ölçüsündedir: araçla döner, sacla ezilir. vU.y>5 üst yüz
           e=0.;float s=floor(vU.x/17.),z=vU.y;bool ust=z>5.;vec2 q=floor(vU*5.+.01)/5.;float a=vn(q*1.5),b=vn(q*3.7+11.),k=h1(vec3(q*5.,s)),t=a*.6+b*.4,g=dot(c,vec3(.3,.59,.11)),r=h1(vec3(s,3.,7.));
@@ -282,7 +282,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHD); gl.viewport(0, 0, HRES, HRES); this.heights(this.dyn, s.t); if (s.ust && this.ust) this.heights(this.ust, s.t, 0, 1); if (s.leaves) { this.fill(this.dleaf, s.leaves, STRIDE); this.leafHeights(this.dleaf); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fG); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.clearColor(.1, .1, .14, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.use(Q.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat); if (s.ust && this.ust) this.draw(this.ust); if (this.dilim) for (const d of this.dilim) { this.use(Q.pG, { uKay: [d.x, 0, 0] }); this.draw(d.m); }
+    this.use(Q.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uAk: s.akinti || [0, 0], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat); if (s.ust && this.ust) this.draw(this.ust); if (this.dilim) for (const d of this.dilim) { this.use(Q.pG, { uKay: [d.x, 0, 0] }); this.draw(d.m); }
     if (this.leaf) { this.use(Q.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.leaf, gl.POINTS); if (this.dilim) for (const d of this.dilim) { this.use(Q.pLeaf, { uKay: [d.x, 0, 0] }); this.draw(d.y, gl.POINTS); } }
     if (s.leaves) { this.atlasTex(); this.use(Q.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.dleaf, gl.POINTS); }
     this.use(Q.pG, { uEm: I && s.env.lamp < .8 ? .4 : 1, uKay: [0, 0, 0] }); this.draw(this.dyn);
