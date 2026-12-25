@@ -27,7 +27,7 @@ const time = { t: 0, gun: 1, hour: 16.4, speed: 1, night: 0 };
 const wind = {
   power: .42, dir: .5, dx: 1, dz: 0, ph: 0, gust: 0,
   step(dt) {
-    this.dir = .55 + Math.sin(time.t * .05) * .45;
+    const s = clamp((this.power - .42) / .4); this.dir = .55 - s * 1.15 + Math.sin(time.t * .05) * .45 * (1 - s * .6);   // sert hava karadan değil yandan gelir
     this.dx = Math.cos(this.dir); this.dz = Math.sin(this.dir);
     this.ph += dt * (.7 + this.power * 2.6);
     this.gust = this.at(0, 0);

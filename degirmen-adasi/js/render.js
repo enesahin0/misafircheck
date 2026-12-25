@@ -3,13 +3,16 @@ const U = {
   uTime: { value: 0 }, uPass: { value: 0 }, uSun: { value: new V3(.5, .7, .3) }, uSunC: { value: new V3(1, 1, 1) }, uAmb: { value: new V3(.4, .4, .5) },
   uNight: { value: 0 }, uShadowM: { value: new M4 }, tShadow: { value: null }, uPL: { value: [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: [...Array(8)].map(() => new V3) },
   uWaterY: { value: .3 }, uUpp: { value: .06 }, uWind: { value: new THREE.Vector4(1, 0, 0, .4) }, uCloud: { value: 1 }, uSky0: { value: new V3 }, uSky1: { value: new V3 },
-  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni
+  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni,
+  tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }
 };
 const GL_COMMON = `
 uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
 uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
+uniform highp sampler2D tKar; uniform float uKar,uKarY,uKir,uBuz,uSarkit,uCamur,uKap,uIsi,uGok; uniform vec4 uYap,uOt,uDok,uSis,uYagis; uniform vec2 uKay; uniform vec3 uSimsek,uDelik,uKam;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+vec4 karT(vec2 p){vec2 q=clamp((p+13.)*5.-.5,0.,128.99);ivec2 i=ivec2(q);vec2 f=q-vec2(i);return mix(mix(texelFetch(tKar,i,0),texelFetch(tKar,i+ivec2(1,0),0),f.x),mix(texelFetch(tKar,i+ivec2(0,1),0),texelFetch(tKar,i+ivec2(1,1),0),f.x),f.y);}
 `;
 const GL_LIGHT = `
 uniform highp sampler2D tShadow;
@@ -33,9 +36,18 @@ vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
   float e=emi>.75?1.:(emi>.25?uNight:0.);
   return mix(c,a*(emi>.75?1.25:1.35),e);
 }`;
+// eşyanın, damın, dalın üstünde kar ve kırağı; evin içine girmez
+const GL_KAR = `
+float gKar=0.;
+void karla(inout vec3 c,inout vec3 N,vec3 P,float k){
+  if(P.x>${HOUSE.x0 - .1}&&P.x<${HOUSE.x1 + .1}&&P.z>${HOUSE.z0 - .1}&&P.z<${HOUSE.z1 + .1}&&P.y<3.5) return;
+  float n=vn(P.xz*4.3+P.y*2.),m=vn(P.xz*11.+P.y*7.); if(uKir>.02) c=mix(c,${boyaGL('kirac')},step(1.-uKir*(.06+.72*clamp(N.y,0.,1.)),m*.7+n*.3+.12)*.72);
+  float dz=abs(P.z-(${((HOUSE.z0 + HOUSE.z1) / 2).toFixed(2)})),v=1.-dz/${((HOUSE.z1 - HOUSE.z0) / 2 + .62).toFixed(2)},dam=P.x>${HOUSE.x0 - .7}&&P.x<${HOUSE.x1 + .7}&&v>-.05&&abs(P.y-(${(HOUSE.eave - .42).toFixed(2)}+3.75*pow(max(v,0.),1.22)-.12))<.34?1.:0.;
+  if(k>.02) c=mix(c,${boyaGL('kar')}*(.94+.06*step(.5,n)),gKar=step(1.12-k*.95,clamp(N.y*1.15+dam*.42*smoothstep(.55,.95,k),0.,1.)*(.72+.5*n))); if(gKar*dam*step(.6,k)>0.){ gKar=2.; N=normalize(vec3(0.,.8,P.z>${((HOUSE.z0 + HOUSE.z1) / 2).toFixed(2)}?.62:-.62)); }
+}`;
 const FSQ_V = `void main(){gl_Position=vec4(position.xy,0.,1.);}`;
 
-function mat({ vd = '', vb = '', fd = '', fb = '', uni = {}, attr = true, two = false, bias = '.05' } = {}) {
+function mat({ vd = '', vb = '', fd = '', fb = '', uni = {}, attr = true, two = false, bias = '.05', kar = 'uKar' } = {}) {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, side: two ? THREE.DoubleSide : THREE.FrontSide, uniforms: { ...U, ...uni },
     vertexShader: GL_COMMON + `${attr ? 'in vec4 aCol;' : ''} out vec3 vW,vN,vL; out vec4 vC; flat out vec3 vR;
@@ -43,13 +55,14 @@ ${vd}
 void main(){ vec3 p=position,n=normal; vec4 col=${attr ? 'aCol' : 'vec4(1.)'}; vec4 wp=modelMatrix*vec4(p,1.); vec3 wn=mat3(modelMatrix)*n; vR=vec3(0.);
 ${vb}
 vW=wp.xyz; vL=p; vN=wn; vC=col; gl_Position=projectionMatrix*viewMatrix*wp; }`,
-    fragmentShader: GL_COMMON + GL_LIGHT + `in vec3 vW,vN,vL; in vec4 vC; flat in vec3 vR; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
+    fragmentShader: GL_COMMON + GL_LIGHT + GL_KAR + `in vec3 vW,vN,vL; in vec4 vC; flat in vec3 vR; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
 ${fd}
 void main(){ vec3 N=normalize(vN),P=vW; vec4 C=vC; float edge=1.,bias=${bias};
 ${two ? 'if(!gl_FrontFacing) N=-N;' : ''}
 ${fb}
 if(uPass==1){ o0=vec4(1.); return; }
 if(uPass==2 && vW.y<uWaterY) discard;
+${kar ? `if(C.a<.2) { karla(C.rgb,N,P,${kar}); if(gKar>1.) edge=.12; }` : ''}
 o0=vec4(light(C.rgb,N,P,C.a,bias),1.); o1=vec4(N*.5+.5,edge); }`
   });
 }
@@ -84,7 +97,10 @@ vec3 sky(ivec2 p){
   vec2 q=vec2(float(p.x)+uYaw*260.,float(p.y));
   float st=h21(floor(q)); if(st>.9975) c+=uNight*(.35+.65*step(.4,fract(st*913.+uTime*.25*fract(st*77.))));
   vec2 k=q/vec2(78.,26.)+vec2(uTime*.02,0.); float n=vn(k)*.6+vn(k*2.3+4.)*.28+vn(k*5.1)*.12;
-  float cl=floor(smoothstep(.5,.78,n+b*.05+${boyaGL('ayar2')}.x)*3.+.5)/3.; c=mix(c,mix(c,${boyaGL('bulut')}*mix(1.,.3,uNight)+uSky1*.12,${boyaGL('ayar1')}.z),cl*.8);
+  float cl=floor(smoothstep(.5-uKap*.3,.78-uKap*.12,n+b*.05+${boyaGL('ayar2')}.x)*3.+.5)/3.; c=mix(c,mix(c,mix(${boyaGL('bulut')},${boyaGL('kapali')},uKap)*(1.-uSis.w*.22)*mix(1.,.3,uNight)+uSky1*.12,${boyaGL('ayar1')}.z),cl*.8);
+  if(uGok>.02){ vec2 e=(u-vec2(.5,.02))*vec2(uRes.x/uRes.y,1.); float r=(length(e)-min(.72,.46*uRes.x/uRes.y+.12))/.085+b*.2; if(r>0.&&r<1.) c+=(.5+.5*cos(6.283*(floor(r*6.)/7.+vec3(.0,.67,.33))))*uGok*.34*sin(r*3.14); }
+  if(uSimsek.z>0.){ float y=u.y,k1=(vn(vec2(y*5.,uSimsek.y))-.5)*.22+(vn(vec2(y*24.,uSimsek.y+9.))-.5)*.05,w=abs(u.x-uSimsek.x-k1)*uRes.x; float y2=clamp((.72-y)*1.4,0.,1.),w2=abs(u.x-uSimsek.x-k1-y2*.16-(vn(vec2(y*30.,uSimsek.y+4.))-.5)*.04)*uRes.x;
+    c+=vec3(.16,.18,.26)*exp(-w*.05); if(w<1.4&&y>.08) c=vec3(1.1,1.12,1.25); if(w2<.8&&y<.72&&y>.35) c=vec3(.9,.95,1.15); }
   return c;}
 void main(){
   ivec2 p=ivec2(gl_FragCoord.xy); hi=ivec2(uRes)-1; float d=dz(p); vec4 n=nm(p);
@@ -102,11 +118,18 @@ void main(){
   c=mix(c,c*${boyaGL('kenar')}+.012,ridge*step(.7,n.a)*(1.-far));
   c=mix(c,c*${boyaGL('cizgi')},far*smoothstep(.2,.9,n.a));
   o=vec4(c,1.); }`);
-    this.final = fsq({ tD: { value: this.D.texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, ...renk.uni }, renk.glsl + `
-uniform sampler2D tD; uniform float uPx,uFlash; uniform vec2 uOff; out vec4 o;
-void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); vec3 c=texelFetch(tD,clamp(p,ivec2(0),ivec2(uRes)-1),0).rgb;
+    this.final = fsq({ tD: { value: this.D.texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, tZ: { value: this.A.depthTexture } }, `
+uniform sampler2D tD; uniform highp sampler2D tZ; uniform float uPx,uFlash; uniform vec2 uOff; out vec4 o;
+void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIsi>.05) p.x+=int(floor(sin(float(p.y)*.42+uTime*5.)*vn(vec2(float(p.y)*.09,uTime*.7))*uIsi*1.9+.5));
+  vec3 c=texelFetch(tD,clamp(p,ivec2(0),ivec2(uRes)-1),0).rgb;
   vec2 u=vec2(p)/uRes-.5; float v=dot(u,u); c*=1.-v*.3; c+=uFlash*vec3(.5,.55,.7);
-  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=boya(c); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
+  if(uSis.x>.01||uSis.y>.01){
+    float z=texelFetch(tZ,clamp(p,ivec2(0),ivec2(uRes)-1),0).r; ivec2 k=p&3; float b=(float(((k.x^k.y)&1)*8+(k.y&1)*4+(((k.x^k.y)>>1)&1)*2+((k.y>>1)&1))+.5)/16.-.5;
+    vec2 s=(vec2(p)+.5-uRes*.5)*uUpp; vec3 P=uKam+uRight*s.x+uUp*s.y+uFwd*(1.+z*109.); vec3 fc=mix(uSky0,uSky1,.62)*1.06+.03*(1.-uNight); float f;
+    if(z>.9995) f=uSis.x*(.45+.4*vn(vec2(p)*vec2(.012,.035)+uKay*.05))+uSis.y*.4;
+    else { float n=vn(P.xz*.32-uKay*.1)*.6+vn(P.xz*.8-uKay*.2+P.y*.7)*.4; f=uSis.x*clamp(1.18-P.y*.13,.2,1.)*(.3+.85*n); f=max(f,uSis.y*(.22+.4*vn(vec2(dot(P.xz,uWind.xy)*.35-uTime*3.4,P.y*1.6+dot(P.xz,vec2(-uWind.y,uWind.x))*.5)))); }
+    f=clamp(floor(f*9.+.5+b*.9)/9.,0.,.86); c=mix(c,fc,f); }
+  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
   },
   resize() {
     const w = Math.max(2, innerWidth), h = Math.max(2, innerHeight), dpr = Math.min(devicePixelRatio || 1, 3), cw = Math.round(w * dpr), ch = Math.round(h * dpr);
@@ -122,7 +145,7 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); vec3 c
     c.position.copy(this.target).addScaledVector(r, (ia - a) * upp).addScaledVector(u, (ib - b) * upp).addScaledVector(f, -52);
     c.quaternion.setFromRotationMatrix(_m.makeBasis(r, u, _t.copy(f).negate()));
     c.right = this.W * upp / 2; c.left = -c.right; c.top = this.H * upp / 2; c.bottom = -c.top; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
-    this.edge.uniforms.uYaw.value = this.yaw;
+    this.edge.uniforms.uYaw.value = this.yaw; U.uKam.value.copy(c.position);
   },
   // ekran (css px) <-> dünya
   ray(cx, cy, o) {
@@ -194,6 +217,10 @@ void main(){
   float sho=th+(vn(vW.xz*3.+uTime*.35)-.5)*.1; foam=max(foam,step(sho,.045+.035*sin(uTime*1.1+vW.x*1.7+vW.z)));
   c=mix(c,${boyaGL('kopuk')}*(L*.88+.05),foam*.86);
   for(int i=0;i<8;i++){vec3 v=uPL[i].xyz-vW;float r=uPL[i].w*1.1,l=length(v);if(l<r){float kk=1.-l/r;vec3 h2=normalize(v/l-uFwd);c+=uPC[i]*(kk*kk*.12+step(.965,dot(normalize(N+vec3(vn(vW.xz*6.+uTime)-.5,0.,vn(vW.zx*6.-uTime)-.5)*.3),h2))*kk*.75);}}
+  if(uBuz>.03){ vec2 kt=karT(vW.xz).rg; float n=vn(vW.xz*.7+3.),n2=vn(vW.xz*2.3); float bz=uBuz*1.55-min(sp,2.)*.24-n*.42-smoothstep(.05,.9,th)*.28; if(uDelik.z>0.&&length(vW.xz-uDelik.xy)<uDelik.z*(.85+.3*n2)) bz=-1.;
+    if(bz>0.){ float al=floor(min(bz*3.2,1.)*3.+.5+b*.6)/3.; vec3 ic=mix(${boyaGL('buz')},${boyaGL('buz2')},step(.56,n2)*.45); float cr=abs(vn(vW.xz*1.15+7.)-.5),c2=abs(vn(vW.xz*2.6)-.5); ic=mix(ic,${boyaGL('buz2')},step(cr,.014)*.9+step(c2,.012)*.35); ic=ic*L*.62; ic=mix(ic,skyc,.1); ic+=uSunC*step(.985,dot(normalize(vec3(n2-.5,2.4,n-.5)),H))*.35*sh;
+      if(kt.y>.025+smoothstep(.3,.8,n*.7+n2*.3)*.14) ic=${boyaGL('kar')}*L*.97; c=mix(c,ic,clamp(al,0.,1.)); }
+    else if(uDelik.z>0.&&bz<-.5&&length(vW.xz-uDelik.xy)>uDelik.z*.62) c=${boyaGL('buz2')}*L*.9; }
   o=vec4(c,1.); }`
   });
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Değirmen Adası</title>
-<meta name="claude:search" content="Döndürülebilir izometrik 3D piksel diorama oyunu: ortaçağ değirmen evi, dev ağaç, dere, gölet ve şelale. Su, ip, kumaş, ot ve ağaç gerçek zamanlı fizikle hareket eder. Beş ada sakinini takip et, birbirleriyle konuşmalarını oku, kimin ne öğrendiğini deftere bak, nesneleri tutup fırlat, saati, rüzgârı, yağmuru ve renk paletini değiştir. Living pixel art world, cozy sandbox, physics toy.">
+<meta name="claude:search" content="Döndürülebilir izometrik 3D piksel diorama oyunu: ortaçağ değirmen evi, dev ağaç, dere, gölet ve şelale. Su, ip, kumaş, ot ve ağaç gerçek zamanlı fizikle hareket eder. Beş ada sakinini takip et, birbirleriyle konuşmalarını oku, kimin ne öğrendiğini deftere bak, nesneleri tutup fırlat, on iki ayı ve on beş çeşit havayı (kar, tipi, fırtına, dolu, kırağı, sis) seç. Living pixel art world, cozy sandbox, physics toy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#2b1c26;--pap:#f3dfb4;--pap2:#e2c48d;--red:#b8432f;--wood:#4a2d26}
@@ -18,7 +18,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 header{position:fixed;left:18px;top:16px;pointer-events:none;text-shadow:2px 2px 0 var(--ink)}
 h1{font-family:"Pixelify Sans",monospace;font-size:34px;line-height:1.05;margin:0;font-weight:600}
 #clock{margin:2px 0 0;font-size:23px;color:#ffe9b8}
-#folk{position:fixed;left:18px;top:92px;width:252px;display:grid;gap:7px}
+#hava{margin:0;font-size:20px}
+#folk{position:fixed;left:18px;top:116px;width:252px;display:grid;gap:7px}
 .who{display:grid;grid-template-columns:42px 1fr;gap:9px;align-items:center;text-align:left;min-height:46px;padding:4px;width:100%}
 .who{background:color-mix(in srgb,var(--ink) 72%,transparent)}
 .who:hover{background:var(--wood)}
@@ -61,22 +62,23 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 #defter summary{cursor:pointer;list-style:none;min-height:40px}#defter summary::-webkit-details-marker{display:none}
 #defter summary b{display:block;font-weight:400;color:var(--red);font-size:17px}#defter summary span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#defter details[open] summary span{display:none}#defter details[open] summary{min-height:0;padding-bottom:4px}
 #cam button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
-#renkler{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;display:grid;grid-template-columns:repeat(7,auto);gap:4px;padding:5px;max-width:calc(100vw - 24px)}
-#renkler[hidden]{display:none}
-#renkler button{min-height:44px;padding:6px 10px;display:grid;justify-items:center;gap:4px}#renkler button:hover{background:color-mix(in srgb,var(--wood) 70%,var(--pap))}
-#renkler button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
-#renkler i{display:flex}#renkler u{width:16px;height:18px}
+.secici{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 190px);overflow-y:auto}
+.secici[hidden]{display:none}
+.secici button{min-height:44px;padding:5px 8px;background:color-mix(in srgb,var(--ink) 40%,transparent)}.secici button:hover{background:color-mix(in srgb,var(--wood) 70%,var(--pap))}
+.secici b{display:block;font-weight:400}.secici i{display:block;font-style:normal;font-size:16px;line-height:1.05;opacity:.8}
+.secici button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
+.secici .genis{grid-column:span 2}.secici .tum{grid-column:1/-1}
 #hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);position:fixed;left:50%;bottom:92px;transform:translateX(-50%);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
 #hint.off{opacity:0}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
-@media(max-width:940px){#bar label{width:88px}#bar button{padding:0 9px}}
-@media(max-width:820px){
- header{left:14px;top:10px}h1{font-size:26px}#clock{font-size:20px}
+@media(max-width:1180px){#bar label{width:84px;padding:0 6px}#bar button{padding:0 8px;font-size:18px}}
+@media(max-width:980px){
+ header{left:14px;top:10px}h1{font-size:26px}#clock{font-size:20px}#hava{font-size:18px}
  #cam{top:12px;right:12px;padding:2px}#left,#right{display:none}
- #folk{left:0;right:0;top:74px;width:auto;display:flex;overflow-x:auto;gap:6px;padding:2px 14px 6px;scrollbar-width:none}
+ #folk{left:0;right:0;top:86px;width:auto;display:flex;overflow-x:auto;gap:6px;padding:2px 14px 6px;scrollbar-width:none}
  .who{flex:none;width:176px;grid-template-columns:36px 1fr}.who canvas{width:36px;height:36px}
  #bar{left:12px;right:12px;bottom:12px;transform:none;display:grid;grid-template-columns:repeat(6,1fr)}#bar label{grid-column:span 3;width:auto;min-height:40px}#bar button{grid-column:span 2;padding:0 4px}
- #renkler{left:12px;right:12px;bottom:232px;transform:none;grid-template-columns:repeat(3,1fr)}#bar #renk,#renkler button:first-child{grid-column:1/-1}
+ #bar .sec{grid-column:span 3}.secici{left:12px;right:12px;width:auto;bottom:232px;transform:none;grid-template-columns:repeat(3,1fr);max-height:calc(100vh - 330px)}.secici button{padding:4px 5px;font-size:18px}.secici .genis{grid-column:auto}.secici .genis:last-child{grid-column:span 2}.secici i{font-size:15px}
  #hint{bottom:228px;font-size:17px}
  #balon{font-size:19px;max-width:min(300px,calc(100vw - 20px))}#not{left:12px;right:12px;width:auto;bottom:234px}
  #defter{left:12px;right:12px;width:auto;top:70px;bottom:12px}
@@ -88,7 +90,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 <body>
 <div id="load">Değirmen Adası kuruluyor, dere yatağını buluyor…</div>
 <canvas id="c" aria-label="Döndürülebilir ada sahnesi"></canvas>
-<header><h1>Değirmen Adası</h1><p id="clock">16:20</p></header>
+<header><h1>Değirmen Adası</h1><p id="clock">16:20</p><p id="hava">Ekim, açık</p></header>
 <nav id="folk" aria-label="Ada sakinleri"></nav>
 <div id="cam" class="p"><button type="button" id="left" aria-label="Sola döndür">◀</button><button type="button" id="home">Tüm ada</button><button type="button" id="defterb" aria-pressed="false" aria-controls="defter">Defter</button><button type="button" id="right" aria-label="Sağa döndür">▶</button></div>
 <p id="hint">Sürükle: döndür. Tekerlek: yaklaş. Sandığı, elmayı, çamaşırı tut ve fırlat. Suya, ağaca tıkla.</p>
@@ -101,21 +103,24 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 <div id="bar" class="p">
 <label for="hour">Saat<input id="hour" type="range" min="0" max="23.9" step="0.1" value="16.4"></label>
 <label for="wind">Rüzgâr<input id="wind" type="range" min="0.03" max="1" step="0.01" value="0.42"></label>
-<button type="button" id="pause" aria-pressed="false">Saati durdur</button>
-<button type="button" id="rain" aria-pressed="false">Yağmur</button>
+<button type="button" id="mevsim" class="sec" aria-expanded="false" aria-controls="mevsimler">Mevsim: <span>Ekim</span></button>
+<button type="button" id="havab" class="sec" aria-expanded="false" aria-controls="havalar">Hava: <span>Açık</span></button>
+<button type="button" id="pause" aria-pressed="false">Durdur</button>
 <button type="button" id="gate" aria-pressed="false">Su kapağı</button>
 <button type="button" id="roof" aria-pressed="false">Evin içi</button>
 <button type="button" id="sound" aria-pressed="false">Ses</button>
 <button type="button" id="px">Piksel <span>3×</span></button>
-<button type="button" id="renk" aria-expanded="false" aria-controls="renkler">Renk: <span>Bozkır</span></button>
+<button type="button" id="renk">Boya: <span>Bozkır</span></button>
 </div>
-<div id="renkler" class="p" role="group" aria-label="Renk paleti" hidden></div>
+<div id="mevsimler" class="p secici" role="group" aria-label="Mevsim" hidden></div>
+<div id="havalar" class="p secici" role="group" aria-label="Hava" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="js/boya.js"></script>
 <script src="js/core.js"></script>
 <script src="js/land.js"></script>
 <script src="js/physics.js"></script>
 <script src="js/renk.js"></script>
+<script src="js/mevsim.js"></script>
 <script src="js/render.js"></script>
 <script src="js/sky.js"></script>
 <script src="js/flora.js"></script>
@@ -129,6 +134,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 <script src="metin/3-gundelik.js"></script>
 <script src="js/people.js"></script>
 <script src="metin/4-isler.js"></script>
+<script src="metin/5-mevsim.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -56,7 +56,8 @@ const dyn = {
         const i = it.p; if (!isFinite(x[i])) { x[i] = 0; y[i] = -99; z[i] = 0; vx[i] = vy[i] = vz[i] = 0; } m.position.set(x[i], y[i], z[i]);
         if (it.from !== undefined) { _p.set(x[it.from] - x[i], y[it.from] - y[i], z[it.from] - z[i]).normalize(); m.quaternion.setFromUnitVectors(_s.set(0, 1, 0), _p); }
         else if (!it.flat && !it.hang) { const s = Math.hypot(vx[i], vz[i]); if (s > .02) { _p.set(vz[i] / s, 0, -vx[i] / s); _q.setFromAxisAngle(_p, s * dt / (it.r / (it.apple ? 2.3 : 1.6))); m.quaternion.premultiply(_q); } }
-        if (it.apple) { if (it.hang) { it.grow = Math.min(1, it.grow + dt * .06); m.quaternion.identity(); if (it.grow >= 1 && Math.random() < dt * .0022 * (1 + wind.power * 8)) this.release(it); } else { it.age += dt; if (y[i] < -18 || it.age > 80) this.rehang(it); } m.scale.setScalar(Math.max(.15, it.grow)); }
+        if (it.flat) { m.visible = iklim.v.nil > .05; m.scale.setScalar(.2 + .8 * iklim.v.nil); }
+        if (it.apple) { m.visible = !it.hang || iklim.v.elma > .1; if (it.hang) { it.grow = Math.min(1, it.grow + dt * .06); m.quaternion.identity(); if (it.grow >= 1 && iklim.v.elma > .9 && Math.random() < dt * .0022 * (1 + wind.power * 8)) this.release(it); } else { it.age += dt; if (y[i] < -18 || it.age > 80) this.rehang(it); } m.scale.setScalar(Math.max(.15, it.grow * (it.hang ? .3 + .7 * iklim.v.elma : 1))); }
         else if (y[i] < -18) { const h = it.home || [0, 4, 0]; x[i] = phys.ox[i] = h[0]; y[i] = phys.oy[i] = h[1] + 2; z[i] = phys.oz[i] = h[2]; vx[i] = vy[i] = vz[i] = 0; }
       }
     }

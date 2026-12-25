@@ -10,7 +10,8 @@ function pathW(x, z) {
 }
 const GL_GROUND = `
 vec3 grassC(vec2 p){float a=vn(p*.33)*.6+vn(p*.9+4.)*.4,b=vn(p*2.7+11.);float k=floor((a*.75+b*.25)*5.)/5.;
-  vec3 c=mix(${boyaGL('otKoyu')},${boyaGL('otAcik')},smoothstep(.2,.75,k)); c=mix(c,${boyaGL('kizil')},floor(smoothstep(.42,.68,vn(p*.21+41.)*.8+b*.2)*3.+.5)/3.*${boyaGL('ayar1')}.x); return mix(c,${boyaGL('otKuru')},step(.72,vn(p*.5+20.))*.35);}`;
+  vec3 c=mix(${boyaGL('otKoyu')},${boyaGL('otAcik')},smoothstep(.2,.75,k)); c=mix(c,${boyaGL('kizil')},floor(smoothstep(.42,.68,vn(p*.21+41.)*.8+b*.2)*3.+.5)/3.*${boyaGL('ayar1')}.x); return mix(c,${boyaGL('otKuru')},step(.72,vn(p*.5+20.))*.35);
+  float hz=h21(floor(p*5.)),ag=1.-smoothstep(3.,7.5,length(p-vec2(${TREE.x},${TREE.z}))); return mix(c,uDok.rgb*(.72+.4*h21(floor(p*5.)+3.)),step(1.-uDok.w*(.1+.72*ag),hz)); }`;
 
 const streamW = (x, z) => { let d = 9; for (const L of [STREAM, OUT]) for (let i = 0; i < L.length - 1; i++) d = Math.min(d, segDist(x, z, L[i][0], L[i][1], L[i + 1][0], L[i + 1][1])[0]); const e = Math.hypot((x - POND.x) / POND.rx, (z - POND.z) / POND.rz); return Math.max(1 - sstep(1.5, 2.6, d), 1 - sstep(1.1, 1.4, e)); };
 function buildLand(scene) {
@@ -23,14 +24,20 @@ function buildLand(scene) {
   for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const k = j * n + i; I.push(k, k + n, k + 1, k + 1, k + n, k + n + 1); }
   const g = new THREE.BufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(C, 4)); g.setIndex(I);
   scene.add(new THREE.Mesh(g, mat({
-    fd: GL_GROUND, fb: `vec2 q=vW.xz; float n1=vn(q*4.3),n2=vn(q*1.6+8.); vec3 c=grassC(q);
+    vb: `vec4 kt=karT(p.xz); wp.y+=kt.r; col.a=kt.r;`, kar: '', fd: GL_GROUND, fb: `vec2 q=vW.xz; float n1=vn(q*4.3),n2=vn(q*1.6+8.); vec3 c=grassC(q);
 float pa=step(.5,vC.r+(n1-.5)*.55); vec3 dirt=mix(${boyaGL('yol1')},${boyaGL('yol2')},floor(n2*3.)/3.); float peb=step(.8,vn(q*6.+3.)); dirt=mix(dirt,${boyaGL('cakil')},peb*.6); c=mix(c,dirt,pa);
 float so=step(.5,vC.g+(n1-.5)*.4); vec3 soil=mix(${boyaGL('tarla1')},${boyaGL('tarla2')},step(.5,fract(q.x*1.25))); c=mix(c,soil,so);
 float wl=vW.y-uWaterY-max(0.,(-q.y-1.)*.055); float sand=step(wl+(n1-.5)*.16,.1)*step(.35,vC.b+(n1-.5)*.4); vec3 sd=mix(${boyaGL('kum1')},${boyaGL('kum2')},floor(n2*3.)/3.); sd=mix(sd,${boyaGL('kumTas')},step(.74,vn(q*3.4))*.8);
 if(q.y<-9.) sd=mix(${boyaGL('kaynak1')},${boyaGL('kaynak2')},floor(n1*3.)/3.); sd*=mix(.62,1.,smoothstep(-1.,-.05,wl)); c=mix(c,sd,sand);
 if(N.y<.66) c=mix(c,mix(${boyaGL('kaya1')},${boyaGL('kaya2')},floor(n1*3.)/3.),.8);
-c*=1.-uWet*.22; C=vec4(c,0.); edge=.62;` })));
+if(uCamur>.02) c=mix(c,c*${boyaGL('camur')},step(1.-uCamur*.75,max(pa,so)*.6+n2*.55));
+c*=1.-uWet*.24; float duz=max(pa,so)*.16+n2*.8; float gl=step(1.02-max(uWet-.35,0.)*.42,duz)*step(.94,N.y)*step(.2,wl); if(gl>0.) c=mix(c*.55,min(uSky1,vec3(.8))*.62,.62);
+c=mix(c,${boyaGL('kirac')},step(1.-uKir*.7,vn(q*5.)*.6+n2*.4)*.55);
+float sn=vC.a; if(sn>.004){ float e=.2; vec4 k0=karT(q); vec2 g=vec2(karT(q+vec2(e,0.)).r-karT(q-vec2(e,0.)).r,karT(q+vec2(0.,e)).r-karT(q-vec2(0.,e)).r)/(2.*e); float ko=step(.018+n2*.035+n1*.012,sn); if(ko>0.){ c=${boyaGL('kar')}*(.95+.05*floor(vn(q*vec2(1.1,2.3))*3.)/2.)*(1.-k0.b*.13); N=normalize(vec3(N.x*.6-g.x,N.y,N.z*.6-g.y)); } }
+C=vec4(c,0.); edge=.62;` })));
   // kesit: toprak katmanları ve altta sarkan kaya
+  { const g2 = new THREE.BufferGeometry, p = [], nn = [], c = [], id = []; const kn = 65; for (const [ax, sg] of [[0, 1], [1, 1], [0, -1], [1, -1]]) for (let i = 0; i <= kn; i++) { const f = -HALF + i * .4, x = ax ? sg * HALF : f, z = ax ? f : sg * HALF, y = h(x, z), k = p.length / 3; for (const u of [0, 1]) { p.push(x, y - .03, z); nn.push(ax ? sg : 0, 0, ax ? 0 : sg); c.push(1, 1, 1, u); } if (i < kn) id.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+    g2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nn, 3)); g2.setAttribute('aCol', new THREE.Float32BufferAttribute(c, 4)); g2.setIndex(id); const m2 = new THREE.Mesh(g2, mat({ two: true, kar: '', vb: 'float kd=karT(p.xz).r; wp.y+=col.a*(kd+.03); col.r=kd;', fb: `if(vC.r<.014) discard; if(!gl_FrontFacing) N=-N; C=vec4(${boyaGL('kar')}*(vC.a>.72?1.04:.93),0.); edge=.5;` })); m2.frustumCulled = false; scene.add(m2); }
   const G = new Geo, ring = []; const M = 96;
   for (let i = 0; i < M; i++) { const s = i / M * 4, k = s | 0, f = (s - k) * 26 - 13; ring.push(k === 0 ? [f, 13] : k === 1 ? [13, -f] : k === 2 ? [-f, -13] : [-13, f]); }
   const lv = [[0, 0, 1], [.5, 0, 1], [1.5, .1, .995], [2.6, .3, .97], [3.6, .7, .86], [5.2, 1.2, .66], [7.2, 1.6, .4], [9.6, 1.4, .12]];
@@ -83,7 +90,7 @@ function buildGrass(scene) {
   const m = new THREE.Mesh(g, mat({
     attr: false, two: true, bias: '.12',
     vd: GL_FIELD + `in vec3 aRoot,aTint; in vec4 aDat;`,
-    vb: `float t=p.y,H=aDat.x,ty=aDat.w; vec2 b=bend(aRoot.xz)*(ty>1.5?.62:.85); float fl=sin(uTime*(3.+aDat.z)+aDat.z*9.)*.09*uWind.w; b+=vec2(fl,-fl)+vec2(cos(aDat.z*7.),sin(aDat.z*7.))*.16;
+    kar: '', vb: `float t=p.y,H=aDat.x,ty=aDat.w; H*=ty<.5?uOt.x:ty<1.5?(.6+.4*uOt.x)*step(aDat.z/6.2832,uOt.y):ty<2.5?uOt.z:1.; vec2 b=bend(aRoot.xz)*(ty>1.5?.62:.85); float fl=sin(uTime*(3.+aDat.z)+aDat.z*9.)*.09*uWind.w; b+=vec2(fl,-fl)+vec2(cos(aDat.z*7.),sin(aDat.z*7.))*.16;
 float l=length(b),an=min(l,1.35); vec2 dir=l>1e-4?b/l:vec2(0.); float w=aDat.y*(ty>.5&&ty<1.5?(t>.7?1.35:.4):ty>1.5&&ty<2.5?(t>.62?1.:.5):ty>3.5?(t>.6&&t<.9?1.15:.35):1.);
 w=max(w,uUpp*(ty>.5&&t>.7?.95:.52)); float th=an*t; vec3 q=aRoot+vec3(dir.x*sin(th)*t*H,cos(th)*t*H,dir.y*sin(th)*t*H)+uRight*(p.x*w);
 wp=vec4(q,1.); wn=vec3(dir.x*l*.22,1.,dir.y*l*.22); vR=aRoot; col=vec4(aTint,ty+.1); p=vec3(p.x,t,aDat.z);`,
@@ -93,6 +100,8 @@ else if(ty==1) C.rgb=t>.7?mix(vC.rgb,${boyaGL('cicek')},${boyaGL('ayar1')}.y):g*
 else if(ty==2){ C.rgb=t>.6?vC.rgb*${boyaGL('basak')}*(fract(t*9.)>.5?1.:.86):mix(${boyaGL('sap1')},${boyaGL('sap2')},t); }
 else if(ty==3) C.rgb=mix(${boyaGL('saz1')},${boyaGL('saz2')},t);
 else C.rgb=t>.6&&t<.9?${boyaGL('kamis')}:${boyaGL('kamisSap')};
+if(ty==2) C.rgb=mix(C.rgb,${boyaGL('ekin')}*(.62+.4*t+.42*h21(floor(vR.xz*7.))+.2*vn(vR.xz*1.3))*.86,uOt.w);
+{ float hz=h21(floor(vR.xz*7.)); C.rgb=mix(C.rgb,${boyaGL('kirac')},uKir*step(.5,t)*step(.5,hz)*.85); C.rgb=mix(C.rgb,${boyaGL('kar')},step(.05,karT(vR.xz).r)*step(1.-uKar*.6,hz)*step(.45,t)*.9); }
 P=vR+vec3(0.,ty>1?t*.8:.12,0.); N=normalize(N); edge=0.;`
   })); m.frustumCulled = false; scene.add(m); R.noRefl.push(m); m.name = 'grass';
 }
@@ -121,6 +130,9 @@ const tree = {
       const pr = n.par === 0 ? 1.0 : Math.min(p.r, n.r * 1.35), a = ring(p.rest, pr * thick, n.par === 0), b = ring(n.rest, n.r, false), j = 1 + rr(-.05, .05);
       for (let k = 0; k < ringN; k++) { const V = [[a[k], n.par, p], [b[k], i, n], [b[k + 1], i, n], [a[k], n.par, p], [b[k + 1], i, n], [a[k + 1], n.par, p]]; const nn = new V3(...b[k]).add(new V3(...b[k + 1])).multiplyScalar(.5).sub(n.rest).normalize(); for (const [q, id, o] of V) { G.P.push(q[0] - o.rest.x, q[1] - o.rest.y, q[2] - o.rest.z); G.N.push(nn.x, nn.y, nn.z); G.C.push(bark[0] * j, bark[1] * j, bark[2] * j, 0); G.B.push(id); } }
     });
+    // yaprak dökülünce görünen ince dallar; kendi sayacıyla üretilir ki adanın geri kalanı yerinde kalsın
+    { let sd = 777; const q1 = () => (sd = (sd * 16807) % 2147483647) / 2147483647, q2 = (a, b) => a + q1() * (b - a), cu = (a, b, r0, r1, id, o) => { const ax = b.clone().sub(a).normalize(), u = new V3(.31, .2, .93).cross(ax).normalize(), v = ax.clone().cross(u), rg = (c, r) => [0, 1, 2, 3].map(k => { const t = k * 2.0944; return c.clone().addScaledVector(u, Math.cos(t) * r).addScaledVector(v, Math.sin(t) * r); }), A = rg(a, r0), D = rg(b, r1); for (let k = 0; k < 3; k++) { const nn = D[k].clone().add(D[k + 1]).multiplyScalar(.5).sub(b).normalize(), j = q2(.85, 1.05); for (const w of [A[k], D[k + 1], D[k], A[k], A[k + 1], D[k + 1]]) { G.P.push(w.x - o.x, w.y - o.y, w.z - o.z); G.N.push(nn.x, nn.y, nn.z); G.C.push(bark[0] * j * .9, bark[1] * j * .9, bark[2] * j * .9, 0); G.B.push(id); } } };
+      for (const [id, r] of clusters) { const o = this.nodes[id].rest, dis = o.clone().sub(new V3(B.x, B.y + 5.2, B.z)).normalize(); for (let t = 0; t < 9; t++) { const d = new V3(q2(-1, 1), q2(-.35, 1), q2(-1, 1)).normalize().addScaledVector(dis, .55).normalize(), m = o.clone().addScaledVector(d, r * q2(.4, .6)); cu(o, m, .055, .042, id, o); for (let s = 0; s < 3; s++) { const e = m.clone().addScaledVector(new V3(d.x + q2(-.75, .75), d.y + q2(-.35, .75), d.z + q2(-.75, .75)).normalize(), r * q2(.35, .6)); cu(m, e, .042, .026, id, o); } } } }
     const n = this.nodes.length; this.data = new Float32Array(n * 3 * 4); this.tex = new THREE.DataTexture(this.data, 3, n, THREE.RGBAFormat, THREE.FloatType);
     const tN = { tNode: { value: this.tex } }, vd = `uniform highp sampler2D tNode; mat4x3 nodeM(int i){vec4 a=texelFetch(tNode,ivec2(0,i),0),b=texelFetch(tNode,ivec2(1,i),0),c=texelFetch(tNode,ivec2(2,i),0);return mat4x3(a.xyz,b.xyz,c.xyz,vec3(a.w,b.w,c.w));}`;
     const g = new THREE.BufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute(G.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(G.N, 3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(G.C, 4)); g.setAttribute('aB', new THREE.Float32BufferAttribute(G.B, 1));
@@ -145,13 +157,13 @@ const tree = {
     const g = new THREE.InstancedBufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3)); g.setIndex([0, 1, 2, 2, 1, 3]);
     g.setAttribute('aOff', new THREE.InstancedBufferAttribute(new Float32Array(off), 3)); g.setAttribute('aNor', new THREE.InstancedBufferAttribute(new Float32Array(nor), 3)); g.setAttribute('aDat', new THREE.InstancedBufferAttribute(new Float32Array(dat), 4)); g.instanceCount = off.length / 3;
     const m = new THREE.Mesh(g, mat({
-      attr: false, two: true, bias: still ? '.12' : '.34', uni: tN, vd: vd + 'in vec3 aOff,aNor; in vec4 aDat;',
+      attr: false, two: true, bias: still ? '.12' : '.34', kar: still ? 'uKar' : 'uKar*.85', uni: tN, vd: vd + 'in vec3 aOff,aNor; in vec4 aDat;',
       vb: `vec3 c=aOff; wn=aNor; ${still ? '' : 'mat4x3 m=nodeM(int(aDat.x+.5)); c=m*vec4(aOff,1.); wn=mat3(m)*aNor;'}
 float s=uTime*(2.2+aDat.w*2.)+aDat.z+dot(c.xz,uWind.xy)*.7; vec3 fl=vec3(sin(s)*uWind.x,sin(s*1.7+1.)*.6,sin(s+.6)*uWind.y)*(.03+.13*uWind.w)*${still ? '.5' : '1.'}; c+=fl;
-float an=aDat.z+sin(s*1.3)*.35*uWind.w; vec2 r=vec2(p.x*cos(an)-p.y*sin(an),p.x*sin(an)+p.y*cos(an))*aDat.y; wp=vec4(c+uRight*r.x+uUp*r.y,1.); vR=c; col=vec4(aDat.w,${still}.,0.,0.);`,
+float hs=fract(aDat.z*7.313+aDat.w*3.71),va=${still ? 'max(uYap.x,.34)' : 'uYap.x'},vv=clamp((va*1.14-hs)/.14,0.,1.)*mix(.55,1.,va),cc=${still ? '0.' : 'step(hs,uYap.y*.62-.02)*(.55+.4*uYap.y)'}; float an=aDat.z+sin(s*1.3)*.35*uWind.w; vec2 r=vec2(p.x*cos(an)-p.y*sin(an),p.x*sin(an)+p.y*cos(an))*aDat.y*max(vv,cc); wp=vec4(c+uRight*r.x+uUp*r.y,1.); vR=c; col=vec4(aDat.w,${still}.,step(.01,cc),0.);`,
       fb: `vec2 q=vL.xy; if(abs(q.x)*1.25+abs(q.y)*.8>1.) discard;
 if(uFocus.w>.5&&uPass==0){ vec2 d=gl_FragCoord.xy-uFocus.xy; if(gl_FragCoord.z*109.<uFocus.z&&length(d)*uUpp<2.6+vn(vR.xz*2.)*.9) discard; }
-float k=vC.r; vec3 a=vC.g>.5?${boyaGL('cali1')}:${boyaGL('yaprak1')},b2=vC.g>.5?${boyaGL('cali2')}:${boyaGL('yaprak2')}; C=vec4(k<.42?a:k<.9?mix(a,b2,.55):b2,0.); if(vC.g<.5) C.rgb=mix(C.rgb,${boyaGL('yaprakSari')},step(.93,k)*.7); if(vC.g>.5&&k>.95) C.rgb=${boyaGL('caliCicek')}; P=vR; edge=.42;`
+float k=vC.r; vec3 a=vC.g>.5?${boyaGL('cali1')}:${boyaGL('yaprak1')},b2=vC.g>.5?${boyaGL('cali2')}:${boyaGL('yaprak2')}; C=vec4(k<.42?a:k<.9?mix(a,b2,.55):b2,0.); if(vC.g<.5) C.rgb=mix(C.rgb,${boyaGL('yaprakSari')},step(.93-uYap.z*.42,k)*.75); if(vC.g>.5&&k>.95) C.rgb=${boyaGL('caliCicek')}; if(vC.b>.5) C.rgb=${boyaGL('cicekli')}*(k<.3?1.12:k<.55?1.3:1.42); P=vR; edge=.42;`
     })); m.frustumCulled = false; scene.add(m); this[still ? 'ivy' : 'leaves'] = m;
   },
   step(dt) {

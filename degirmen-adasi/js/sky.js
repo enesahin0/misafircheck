@@ -9,12 +9,16 @@ const DAY2 = [
   [11, 0xf7e6c4, 0x817b74, 0x85827b, 0xd2cab4], [15, 0xf4d9ab, 0x7c766f, 0x7b7872, 0xcfc4a5], [17.3, 0xefb681, 0x6a625c, 0x656360, 0xcfbb8f], [18.8, 0xd98c5c, 0x534c48, 0x454447, 0xb39c74], [20, 0x625c68, 0x3b3a40, 0x25252b, 0x5a4f4a], [21.3, 0x3a4862, 0x2d323f, 0x111318, 0x2d3038], [24, 0x3a4862, 0x2c3140, 0x101217, 0x2a2d35]
 ];
 const _c1 = new THREE.Color, _c2 = new THREE.Color;
-function sky(hour, cloudy) {
+function sky(saat, cloudy) {
+  const hour = iklim.gunes(saat), I = iklim, kis = I.w[3], yaz = I.w[1], gz = (hour > 5.6 && hour < 19.4) ? 1 : .25;
   const boz = boya.takim, DAY = boz ? DAY2 : DAY1;
   let i = 0; while (i < DAY.length - 2 && DAY[i + 1][0] <= hour) i++; const a = DAY[i], b = DAY[i + 1], t = (hour - a[0]) / (b[0] - a[0]);
-  ['uSunC', 'uAmb', 'uSky0', 'uSky1'].forEach((k, j) => { _c1.set(a[j + 1]).lerp(_c2.set(b[j + 1]), t); if (cloudy) { const g = (_c1.r + _c1.g + _c1.b) / 3; _c1.lerp(boz ? _c2.setRGB(g * .9, g * .9, g * .88) : _c2.setRGB(g * .8, g * .9, g * 1.05), cloudy * .7); if (!j) _c1.multiplyScalar(1 - cloudy * .55); if (j > 1) _c1.multiplyScalar(1 - cloudy * .25); } U[k].value.set(_c1.r, _c1.g, _c1.b); });
+  ['uSunC', 'uAmb', 'uSky0', 'uSky1'].forEach((k, j) => { _c1.set(a[j + 1]).lerp(_c2.set(b[j + 1]), t); if (cloudy) { const g = (_c1.r + _c1.g + _c1.b) / 3; _c1.lerp(boz ? _c2.setRGB(g * .9, g * .9, g * .88) : _c2.setRGB(g * .8, g * .9, g * 1.05), cloudy * .7); if (!j) _c1.multiplyScalar(1 - cloudy * .55); if (j > 1) _c1.multiplyScalar(1 - cloudy * .25); } if (kis && !j) { _c1.r *= 1 - .07 * kis; _c1.b *= 1 + .1 * kis; } if (yaz && !j) { _c1.r *= 1 + .05 * yaz; _c1.b *= 1 - .05 * yaz; }
+    if (j > 1 && I.T < -3) _c1.lerp(_c2.setRGB(j > 2 ? .74 : .55, j > 2 ? .79 : .63, j > 2 ? .83 : .72), clamp((-I.T - 3) / 9) * .6 * gz * (1 - I.kap * .7));
+    if (j > 1 && I.kar > .05) _c1.lerp(_c2.setRGB(.63, .65, .68), Math.min(1, I.kar) * .55 * gz); if (j > 1 && I.isi > .05) _c1.lerp(_c2.setRGB(.93, .86, .70), I.isi * .4 * gz); if (I.kara > .02) _c1.multiplyScalar(1 - I.kara * (j ? .42 : .3)); if (j === 1 && I.kap > .1) _c1.multiplyScalar(1 + I.kap * .16);
+    U[k].value.set(_c1.r, _c1.g, _c1.b); });
   time.night = 1 - sstep(5.2, 6.8, hour) + sstep(18, 19.8, hour); U.uNight.value = time.night;
-  const day = hour > 5.6 && hour < 19.4, f = day ? (hour - 5.6) / 13.8 : ((hour - 19.4 + 24) % 24) / 10.2, az = lerp(-.55, 2.25, f), el = .42 + Math.sin(f * Math.PI) * .72;
+  const day = hour > 5.6 && hour < 19.4, f = day ? (hour - 5.6) / 13.8 : ((hour - 19.4 + 24) % 24) / 10.2, az = lerp(-.55, 2.25, f), el = .42 + Math.sin(f * Math.PI) * lerp(.72, .4, kis);
   // geçişte ışık kısılır, gölge zıplaması görünmez
   const fade = Math.min(1, Math.min(f, 1 - f) * 16); U.uSunC.value.multiplyScalar(fade * (day ? .92 : .8));
   U.uAmb.value.multiplyScalar(1.2 + time.night * .22);

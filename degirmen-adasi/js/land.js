@@ -28,7 +28,7 @@ function landH(x, z) {
 }
 
 const water = {
-  N: 130, S: .2, gate: 0, rain: 0, out: 0, outV: 0, outLevel: .2, flow: 0,
+  N: 130, S: .2, kay: 1, buz: 0, gate: 0, rain: 0, out: 0, outV: 0, outLevel: .2, flow: 0,
   init() {
     const n = this.N, c = n * n;
     for (const k of ['b', 'd', 'fx', 'fz', 'vx', 'vz', 'surf']) this[k] = new Float32Array(c);
@@ -47,7 +47,7 @@ const water = {
   gi(x) { return clamp((x + HALF) / this.S - .5, 0, this.N - 1.001); },
   step(dt) {
     const { N: n, S: s, b, d, fx, fz, vx, vz } = this, g = 9.8;
-    const rate = lerp(.62, .02, this.gate) + this.rain * .25;
+    const rate = lerp(.62, .02, this.gate) * this.kay + this.rain * .25;
     for (const k of this.src) d[k] += rate * dt / (this.src.length * s * s);
     // yüzey eğimi akıyı hızlandırır, sürtünme yavaşlatır
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
@@ -112,6 +112,7 @@ const water = {
   },
   // hacmi koruyan halka: ortası çukur, çevresi kabarık
   splash(x, z, r, amt) {
+    if (this.buz > .45 && Math.hypot(x - U.uDelik.value.x, z - U.uDelik.value.y) > .7) amt *= Math.max(0, 1 - this.buz * 1.3); if (amt <= 0) return;
     const n = this.N, s = this.S, R = Math.ceil(r * 2 / s), ci = Math.round((x + HALF) / s - .5), cj = Math.round((z + HALF) / s - .5);
     let sum = 0; const L = [];
     for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) {

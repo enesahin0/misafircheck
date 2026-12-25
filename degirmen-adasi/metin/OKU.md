@@ -1,6 +1,6 @@
 # Metinler
 
-`1-hikaye.js` uzun hikâyeler, `2-ogrenme.js` öğrenme ve oyuncunun yaptıklarına tepkiler, `3-gundelik.js` günlük konuşmalar, `4-isler.js` gündelik işler. Hepsi elle yazılır.
+`1-hikaye.js` uzun hikâyeler, `2-ogrenme.js` öğrenme ve oyuncunun yaptıklarına tepkiler, `3-gundelik.js` günlük konuşmalar, `4-isler.js` gündelik işler, `5-mevsim.js` mevsime ve havaya bağlı işler. Hepsi elle yazılır.
 
     @ad KİŞİLER | koşullar
     H: söz            (H! bağırır, H~ fısıldar, H_ üzgün, H^ güler)

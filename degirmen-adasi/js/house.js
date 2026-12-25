@@ -69,6 +69,7 @@ function buildHouse(scene, std) {
   for (const s of [-1, 1]) for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) Rf.box(dx + s * (.92 - j * .24), E + 1.42 + j * .27, dz + .92 - i * .33, .36, .08, .31, pick([CO.roof, CO.roof2, CO.roof3]), { rz: -s * .84, jit: .1 }); Rf.box(dx, E + 2.38, dz + .1, .2, .14, 2, CO.roof3);
   Rf.tri([dx - .62, E + 1.65, dz + .75], [dx + .62, E + 1.65, dz + .75], [dx, E + 2.32, dz + .75], CO.plaster);
   house.roof = new THREE.Group; house.roof.add(new THREE.Mesh(Rf.build(), std)); scene.add(house.roof);
+  { const Sk = new Geo, y0 = E - .4; for (const s of [1, -1]) for (let i = 0; i < 46; i++) { const a = hash2(i, s + 3), l = .16 + a * a * .62, x = lerp(RX0 + .1, RX1 - .1, (i + hash2(s, i) * .8) / 46); Sk.cyl(x, y0 - l / 2, mz + s * (hd - .03), .004, .032 + a * .035, l, 0xffffff, { seg: 5, jit: 0 }); } const m = new THREE.Mesh(Sk.build(), mat({ kar: '', vb: `p.y=${y0.toFixed(3)}+(p.y-${y0.toFixed(3)})*uSarkit; wp=modelMatrix*vec4(p,1.);`, fb: `if(uSarkit<.06) discard; C=vec4(mix(${boyaGL('buz')},${boyaGL('buz2')},step(.5,vn(vW.xz*9.+vW.y*5.))),0.); edge=.35;` })); house.roof.add(m); }
   // içerisi
   const I = new Geo, f = F + .03;
   I.box(-4.3, f + .02, -4.4, 2.6, .03, 1.9, 0x9c3f3c); I.box(-4.3, f + .03, -4.4, 2.3, .03, 1.6, 0xd6a75c); I.box(-4.3, f + .04, -4.4, 1.9, .03, 1.2, 0x8c3a44);
@@ -100,7 +101,7 @@ const wheel = {
   },
   step(dt) {
     let tq = 0; for (let i = 0; i < 12; i++) { const a = this.a + i / 12 * 6.2832, y = this.y + Math.sin(a) * this.r * .92, z = this.z + Math.cos(a) * this.r * .92, q = water.sample(this.x, z), s = clamp((q.y - y + .2) / .4) * (q.d > .03 ? 1 : 0); if (!s) continue; const pv = -Math.sin(a) * this.w * this.r, lev = -Math.sin(a), rel = q.vz * 1.6 - pv; tq += rel * Math.abs(rel) * s * lev * 2.6; const k = clamp(rel * s * .0006, -.004, .004); for (const o of [-.4, 0, .4]) water.push(this.x + o, z, 0, -k); if (s > .4 && Math.random() < Math.abs(this.w) * .03) { fx.spawn(1, this.x + rr2(.4), q.y + .05, z, rr2(.4), .8 + Math.random(), -.4 - Math.random() * .8, .5, .06); } if (y > this.y - .4 && Math.cos(a) < 0 && Math.random() < Math.abs(this.w) * .035) fx.spawn(1, this.x + rr2(.45), y, z, 0, -.3, 0, .8, .05); }
-    this.w += (tq * .5 - this.w * .16 - Math.sign(this.w) * Math.min(Math.abs(this.w), .02)) * dt; this.a += this.w * dt; this.mesh.rotation.x = -this.a; house.stone.rotation.y -= this.w * dt * 1.7;
+    this.w += (tq * .5 - this.w * .16 - Math.sign(this.w) * Math.min(Math.abs(this.w), .02)) * dt; this.a += this.w * dt; this.mesh.rotation.x = -this.a; house.stone.rotation.y -= this.w * dt * 1.7; if (iklim.buz > .4) this.w *= Math.exp(-dt * (iklim.buz - .4) * 5);
     if (house.stone && Math.abs(this.w) > .15 && Math.random() < .05 && house.cut > .5) fx.spawn(2, -2.1 + rr2(.7), 1.55, -2.75 + rr2(.7), rr2(.2), .3, rr2(.2), 1.2, .07, 0xf2e6cc);
   }
 };
@@ -130,7 +131,10 @@ function buildProps(scene, std) {
   const fence = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.round(L / 1.1); let pv; for (let i = 0; i <= n; i++) { const x = lerp(a[0], b[0], i / n), z = lerp(a[1], b[1], i / n), y = h(x, z), t = y + rr(.68, .8); G.box(x, y + .36, z, .11, .86, .11, CO.wood2, { rz: rr(-.07, .07), rx: rr(-.07, .07), jit: .1 }); if (pv) for (const d of [.12, .4]) G.beam([pv[0], pv[1] - d, pv[2]], [x, t - d + rr(-.04, .04), z], .07, CO.plank, { jit: .1 }); pv = [x, t, z]; } };
   fence([GARDEN.x0, GARDEN.z0], [-3.5, GARDEN.z0]); fence([-2.2, GARDEN.z0], [GARDEN.x1, GARDEN.z0]); fence([GARDEN.x0, GARDEN.z0], [GARDEN.x0, GARDEN.z1]); fence([GARDEN.x1, GARDEN.z0], [GARDEN.x1, GARDEN.z1]); fence([GARDEN.x0, GARDEN.z1], [GARDEN.x1, GARDEN.z1]);
   nav.block(GARDEN.x0 - .1, GARDEN.x0 + .2, GARDEN.z0, GARDEN.z1); nav.block(GARDEN.x1 - .2, GARDEN.x1 + .1, GARDEN.z0, GARDEN.z1);
-  for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const x = -4 + j * 1.2, z = 9 + i * .58, y = h(x, z); if (j === 1) { for (let k = 0; k < 6; k++) { const a = k * 1.05; G.ball(x + Math.cos(a) * .13, y + .12, z + Math.sin(a) * .13, .14, k % 2 ? 0x7fae57 : 0x9ac46a, { d: 0, sy: .8 }); } G.ball(x, y + .18, z, .14, 0xc3dc8f, { d: 0 }); } else if (j === 0) { G.cyl(x, y + .22, z, .03, .16, .4, 0x5f9440, { seg: 5 }); G.cyl(x, y + .03, z, .05, .09, .1, 0xe07b36, { seg: 5 }); } else { G.ball(x, y + .16, z, .2, 0xe08a35, { sy: .75 }); G.cyl(x, y + .34, z, .035, .03, .1, 0x5b7a38); } }
+  { const G = new Geo; for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const x = -4 + j * 1.2, z = 9 + i * .58, y = h(x, z); if (j === 1) { for (let k = 0; k < 6; k++) { const a = k * 1.05; G.ball(x + Math.cos(a) * .13, y + .12, z + Math.sin(a) * .13, .14, k % 2 ? 0x7fae57 : 0x9ac46a, { d: 0, sy: .8 }); } G.ball(x, y + .18, z, .14, 0xc3dc8f, { d: 0 }); } else if (j === 0) { G.cyl(x, y + .22, z, .03, .16, .4, 0x5f9440, { seg: 5 }); G.cyl(x, y + .03, z, .05, .09, .1, 0xe07b36, { seg: 5 }); } else { G.ball(x, y + .16, z, .2, 0xe08a35, { sy: .75 }); G.cyl(x, y + .34, z, .035, .03, .1, 0x5b7a38); } }
+  house.bahce = new THREE.Mesh(G.build(), std); scene.add(house.bahce); }
+  // Elif'in kardan adamı
+  { const A = new Geo, k = 0xf4f6f8; A.ball(0, .36, 0, .46, k, { d: 1, sy: .9, jit: .02 }); A.ball(0, .98, 0, .33, k, { d: 1, jit: .02 }); A.ball(0, 1.42, 0, .24, k, { d: 1, jit: .02 }); for (const s of [-1, 1]) { A.box(-.21, 1.47, s * .08, .05, .05, .05, 0x2a1c22); A.beam([0, 1.05, s * .3], [-.1, 1.3, s * .78], .045, CO.wood); } A.beam([-.22, 1.4, 0], [-.46, 1.37, 0], .07, 0xe07b36, { w1: .02, round: 1, seg: 5 }); A.cyl(0, 1.2, 0, .26, .27, .09, 0xb8443a, { seg: 9 }); A.cyl(0, 1.62, 0, .3, .29, .04, CO.wood, { seg: 9 }); A.cyl(0, 1.74, 0, .19, .17, .22, CO.wood, { seg: 8 }); kar.adamM = new THREE.Mesh(A.build(), mat({ kar: '' })); kar.adamM.position.set(8.1, h(8.1, 2.9), 2.9); kar.adamM.visible = false; scene.add(kar.adamM); }
   // korkuluk
   { const x = -9.6, z = 9.4, y = h(x, z); G.cyl(x, y + 1, z, .06, .06, 2, CO.wood2); G.beam([x - .7, y + 1.45, z + .1], [x + .7, y + 1.5, z - .1], .08, CO.wood2); G.cyl(x, y + 1.25, z, .3, .22, .75, 0x7c5a7e, { seg: 7 }); G.ball(x, y + 1.88, z, .22, CO.straw, { d: 1 }); G.cyl(x, y + 2.03, z, .4, .38, .04, 0x8a6239, { seg: 8 }); G.cyl(x, y + 2.2, z, .2, .1, .32, 0x8a6239, { seg: 7 }); }
   // kamp ateşi ve kütük oturaklar
@@ -156,5 +160,5 @@ function buildProps(scene, std) {
 // yürünen zemin
 function walkY(x, z) {
   if (x > -1 && x < 2.6 && z > -.1 && z < 1.5) return Math.max(house.by(x) + .05, landH(x, z)); if (x > -.4 && x < 3.1 && z > 6.4 && z < 8) return Math.max(.77, landH(x, z));
-  if (inR(HOUSE, x, z)) return HOUSE.floor + .04; if (x > -5.5 && x < -3.7 && z > HOUSE.z1 - .1 && z < HOUSE.z1 + 1.1) return z < HOUSE.z1 + .62 ? .77 : .61; return landH(x, z);
+  if (inR(HOUSE, x, z)) return HOUSE.floor + .04; if (x > -5.5 && x < -3.7 && z > HOUSE.z1 - .1 && z < HOUSE.z1 + 1.1) return z < HOUSE.z1 + .62 ? .77 : .61; return landH(x, z) + kar.at(x, z) * .5;
 }
