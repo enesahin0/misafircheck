@@ -12,10 +12,12 @@ const konusma = {
       const L = blok.trim().split('\n').map(s => s.trim()).filter(Boolean); if (!L[0]?.startsWith('@')) continue;
       const [bas, kos = ''] = L[0].slice(1).split('|').map(s => s.trim()), [id, ...kim] = bas.split(/\s+/), k = { id, kim, kos: kos.split(/\s+/).filter(Boolean), soz: [], akil: [], bag: [], sonra: [], olay: null };
       for (const t of k.kos) { if (t.startsWith('sonra:')) k.sonra = t.slice(6).split(','); else if (t.startsWith('olay:')) k.olay = t.slice(5); else k[t] = true; }
-      for (const s of L.slice(1)) {
-        let m; if ((m = s.match(/^~ ([RHTBE])-([RHTBE]) ([+-]\d+)$/))) k.bag.push([m[1] + m[2], +m[3]]); else if ((m = s.match(/^~ ([RHTBE]): (.+)$/))) k.akil.push([m[1], m[2]]);
-        else if ((m = s.match(/^([RHTBE])([!~^_]?): (.+)$/))) k.soz.push({ kim: m[1], hal: m[2], s: m[3] }); else console.error('okunmayan satır', id, s);
+      let bek = []; for (const s of L.slice(1)) {
+        let m; if ((m = s.match(/^([=>]) (.+)$/))) { const L = m[2].split(';').map(q => { const [kim, ad, ...a] = q.trim().split(/\s+/); return { kim: [...kim], ad, a }; }), son = k.soz.at(-1); if (m[1] === '>') bek.push(...L); else if (son) (son.is ??= []).push(...L); else console.error('sözden önce =', id); continue; }
+        if ((m = s.match(/^~ ([RHTBE])-([RHTBE]) ([+-]\d+)$/))) k.bag.push([m[1] + m[2], +m[3]]); else if ((m = s.match(/^~ ([RHTBE]): (.+)$/))) k.akil.push([m[1], m[2]]);
+        else if ((m = s.match(/^([RHTBE])([!~^_]?): (.+)$/))) { k.soz.push({ kim: m[1], hal: m[2], s: m[3], ...(bek.length ? { on: bek } : {}) }); bek = []; } else console.error('okunmayan satır', id, s);
       }
+      k.son = bek.length ? bek : null; k.yer = k.kos.find(t => t.startsWith('yer:'))?.slice(4); k.disari = !!(k.dış || k.yer && !evdeMi(k.yer) || k.soz.some(s => [...(s.is || []), ...(s.on || [])].some(i => /^(git|koş)$/.test(i.ad) && i.a[0] in YER && !evdeMi(i.a[0]))));
       this.liste.push(k); this.ada[id] = k;
     }
   },
@@ -37,8 +39,9 @@ const konusma = {
     const gordu = this.gectiMi(k.id); if (gordu && (k.tek || !tekrar)) return false;
     if (k.sonra.some(i => !this.gectiMi(i) || this.sira.slice(-3).some(x => x[0] === i))) return false;
     if (k.olay ? this.olay?.ad !== k.olay : false) return false;
-    const yagar = water.rain > 0; if (k.yağmur && !yagar || k.durdu && Math.abs(wheel.w) > .12) return false;
-    const P = k.kim.map(h => this.kisi(h));
+    const h = iklim.hava, cam = k.olay === 'çamaşır', yagar = (h.yag || 0) > .1 && (cam || water.rain > .1); if ((k.yağmur || k.olay === 'yağmur') && !yagar || k.durdu && Math.abs(wheel.w) > .12) return false;
+    if (k.kuru && (water.rain > 0 || iklim.kar > .15) || k.karsız && kar.ort > .04 || k.ılık && iklim.T < 14 || k.buzsuz && iklim.buz > .25 || k.karyağar && !((h.kar || 0) > .05) || k.disari && !cam && iklim.ortada()) return false;
+    const P = k.kim.map(h => this.kisi(h)); if (P.some(p => p.eq?.length || p.gorevAd)) return false;
     if (k.yatak) return (time.hour > 22.4 || time.hour < 4) && P.every(p => this.uyur(p));
     if (P.some(p => this.uyur(p) || /kestir|yatıyor|yatmaya/.test(p.label))) return false;
     if (k.gün && !saatte(6, 18.2) || k.sabah && !saatte(5.8, 10) || k.akşam && !saatte(18.5, 22.1) || k.gece && !(time.hour > 22.4 || time.hour < 1.3)) return false;
@@ -47,10 +50,12 @@ const konusma = {
   },
   // kim yerinde kalır, kim yanına gider
   capa(k) {
-    const P = k.kim.map(h => this.kisi(h)), at = P.filter(p => p.state === 'do' && !p.mount && p.act.p !== 'ise'); if (!at.length) return null;
+    const P = k.kim.map(h => this.kisi(h)), at = P.filter(p => p.state === 'do' && !p.mount && p.act.p !== 'ise'); if (!at.length && !k.yer) return null;
     
-    // sır konuşulacaksa başkasının kulağı dibinde olmaz: ikisi de kalkıp tenha bir yere gider
     const kulak = (x, z) => folk.some(p => !P.includes(p) && !this.uyur(p) && Math.hypot(p.x - x, p.z - z) < 3.6);
+    // yeri belli olan konuşma: herkes oraya gider
+    if (k.yer) { if (P.some(p => p.mount && p.state !== 'do')) return null; const yer = []; for (let i = 0; i < P.length; i++) { let n = null; for (let q = i ? 1 : 0; q < 7 && !n; q++) { const Y = YER[k.yer], a = Math.atan2(Y[2] - Y[0], Y[3] - Y[1]), [u, v] = [[0, 0], [1, 0], [-1, 0], [.8, -.8], [-.8, -.8], [1.6, 0], [0, -1.1]][q], x = Y[0] + Math.cos(a) * u + Math.sin(a) * v, z = Y[1] - Math.sin(a) * u + Math.cos(a) * v; if (!nav.blk[Math.floor((z + HALF) * 2) * 52 + Math.floor((x + HALF) * 2)] && Math.max(Math.abs(x), Math.abs(z)) < 12.3 && !yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) && !folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .55)) n = [x, z]; } if (!n || !findPath(P[i].x, P[i].z, ...n)) return null; yer.push(n); } if (k.tenha && kulak(...yer[0])) return null; return { oturan: [], giden: P, yer, x: yer[0][0], z: yer[0][1] }; }
+    // sır konuşulacaksa başkasının kulağı dibinde olmaz: ikisi de kalkıp tenha bir yere gider
     if (k.tenha && iklim.ortada()) return null;
     if (k.tenha && !k.gece && at.length === P.length && kulak(at[0].x, at[0].z)) {
       const y = [[-6.4, 4.5], [1.9, 7.2], [.2, .7], [-9.6, -.4], [4.4, 3.2]].filter(([x, z]) => !kulak(x, z) && this.tenhaMi(x, z, 5)).sort((a, b) => Math.hypot(P[0].x - a[0], P[0].z - a[1]) - Math.hypot(P[0].x - b[0], P[0].z - b[1]))[0]; if (!y) return null;
@@ -61,7 +66,7 @@ const konusma = {
     for (const g of giden) {
       let iyi = null, en = 1e9; for (let i = 0; i < 16; i++) {
         const a = i / 16 * 6.283, r = c.act.p === 'chop' || c.act.p === 'scythe' || c.act.p === 'capa' || c.act.p === 'fish' ? 1.6 : 1.15, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r, q = Math.floor((z + HALF) * 2) * 52 + Math.floor((x + HALF) * 2);
-        if (Math.max(Math.abs(x), Math.abs(z)) > 12.3 || nav.blk[q] || Math.abs(walkY(x, z) - walkY(c.x, c.z)) > .7 || yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) || folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .6)) continue;
+        if (Math.max(Math.abs(x), Math.abs(z)) > 12.3 || nav.blk[q] || walkY(x, z) < water.sample(x, z).y - .04 && water.sample(x, z).d > .06 || Math.abs(walkY(x, z) - walkY(c.x, c.z)) > .7 || yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) || folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .6)) continue;
         const s = Math.hypot(g.x - x, g.z - z) * .4 + Math.abs(angDiff(c.tf ?? c.face, a)) * 1.6 + Math.random() * .5; if (s < en) { en = s; iyi = [x, z]; }
       }
       if (!iyi || !findPath(g.x, g.z, ...iyi)) return null; yer.push(iyi);
@@ -86,23 +91,31 @@ const konusma = {
     for (const p of kisiler) { const o = kisiler.filter(q => q !== p); p.es = o; p.kon = o.map(q => q.name).join(' ve ') + ' ile konuşuyor'; if (k.yatak) p.kon = 'karanlıkta fısıldaşıyor'; }
     y.giden.forEach((p, i) => { if (p.act?.off) p.act.off(p); const c = y.c; p.act = { n: 'konuşuyor', konus: 1, go: c ? `${YANINA[HARF[c.id]]} yanına gidiyor` : 'kenara çekiliyor', a: y.yer[i], to: c ? [c.x, c.z] : y.yer[i ? 0 : 1], p: 'konus', d: 0 }; p.t = 0; p.state = 'go'; p.use(null); p.path = findPath(p.x, p.z, ...y.yer[i]) || [y.yer[i]]; });
   },
-  iptal() { const s = this.simdi; if (!s) return; this.simdi = this.konusan = null; for (const p of s.kisiler) { p.kon = null; p.es = null; if (p.act?.konus) { p.t = 1; p.act.d = 0; } } this.bekle = 4; },
+  // olay anında, kimse yanına gitmeden, olduğu yerden başlar
+  hemen(olay) { const L = this.liste.filter(k => k.olay === olay && this.uygun(k, false)); if (!L.length) return false; const k = pick(L); this.basla(k, { oturan: k.kim.map(h => this.kisi(h)), giden: [] }); for (const p of this.simdi.kisiler) { if (p.state === 'go') { p.path = null; p.state = 'do'; } eylem.ayril(p); } return true; },
+  iptal() { const s = this.simdi; if (!s) return; this.simdi = this.konusan = null; eylem.zaman.length = 0; for (const p of s.kisiler) { p.kon = null; p.es = null; p.yer0 = null; eylem.temizle(p); if (p.act?.konus) { p.t = 1; p.act.d = 0; } else if (p.state === 'do') p.use(p.act.tool); } this.bekle = 4; },
   bitir() {
     const s = this.simdi, k = s.k; this.sira.push([k.id, time.gun]); if (k.olay) this.olay = null; this.sakla(); this.iptal(); this.bekle = 5 + Math.random() * 9;
     if (k.akil.length || k.bag.length) this.haber(k); this.defterYaz();
   },
   sure(s) { return clamp(1.5 + s.length * .056, 2.6, 13); },
-  ileri() { const s = this.simdi; if (s?.faz === 'konus') s.t = s.sure; else if (this.ic) this.ic = null; },
+  ileri() { const s = this.simdi; if (s?.faz === 'konus') s.t = s.t >= s.sure ? 99 : s.sure; else if (this.ic) this.ic = null; },
   step(dt) {
     if (this.olay && (this.olay.t -= dt) < 0) this.olay = null; if (this.ic && (this.ic.t -= dt) < 0) this.ic = null;
     const s = this.simdi; if (!s) { this.konusan = null; if ((this.bekle -= dt) < 0) this.sec(); return; }
     s.t += dt;
-    if (s.faz === 'gel') { if (s.kisiler.every(p => p.state === 'do')) { s.faz = 'konus'; s.t = 0; this.satir(); } else if (s.t > 45) this.iptal(); return; }
+    if (s.faz === 'gel') { if (s.kisiler.every(p => p.state === 'do')) { s.faz = 'konus'; s.t = 0; s.kisiler.forEach((p, i) => { p.yer0 = [p.x, p.z]; p.sira = i; }); this.satir(); } else if (s.t > 45) this.iptal(); return; }
     // çocuk yaklaşırsa büyükler susar
-    if (s.k.tenha) { const m = s.kisiler[0], yakin = !this.tenhaMi(m.x, m.z, 3.4); if (yakin && !s.sus) { s.sus = 1; s.sus_t = 0; s.i--; s.t = 0; this.yaz(this.konusan, 'Sus, çocuk geliyor.', '~'); return; } if (s.sus === 1) { s.sus_t += dt; s.t = 0; if (s.sus_t > 2.8 && this.tenhaMi(m.x, m.z, 4.2)) { s.sus = 0; this.satir(); } else if (s.sus_t > 9) { this.kisi('E').next(); s.sus_t = 3; } return; } }
-    if (s.t > s.sure) { s.t = 0; this.satir(); }
+    if (s.k.tenha) { const m = s.kisiler[0], yakin = !this.tenhaMi(m.x, m.z, 3.4); if (yakin && !s.sus) { s.sus = 1; s.sus_t = 0; s.i--; s.t = 0; this.yaz(this.konusan, 'Sus, çocuk geliyor.', '~'); return; } if (s.sus === 1) { if ((s.sus_n = (s.sus_n || 0) + dt) > 28) return this.iptal(); s.sus_t += dt; s.t = 0; if (s.sus_t > 2.8 && this.tenhaMi(m.x, m.z, 4.2)) { s.sus = 0; this.satir(); } else if (s.sus_t > 9) { this.kisi('E').next(); s.sus_t = 3; } return; } }
+    eylem.anda(s.t); if (s.t > s.sure && (s.t > s.en || s.bek.every(e => e.bitti))) { eylem.kes(s.bek); s.t = 0; this.satir(); }
   },
-  satir() { const s = this.simdi, L = s.k.soz[++s.i]; if (!L) return this.bitir(); this.yaz(this.kisi(L.kim), L.s, s.k.yatak ? '~' : L.hal); s.sure = this.sure(L.s); },
+  // önce sözden önceki işler (">"), sonra söz; sözle birlikte yapılan iş ("=") bitmeden sıradaki söze geçilmez
+  satir() {
+    const s = this.simdi, n = s.i + 1, L = s.k.soz[n], on = L ? L.on : s.k.son; s.bek = []; eylem.zaman.length = 0; for (const p of s.kisiler) if (!p.eq?.length) p.bak = null;
+    if (on && s.onceki !== n) { s.onceki = n; this.konusan = null; s.bek = eylem.baslat(on); s.sure = .2; s.en = 14; return; }
+    if (!L) return this.bitir(); s.i = n; const p = this.kisi(L.kim); this.yaz(p, L.s, s.k.yatak ? '~' : L.hal); s.sure = this.sure(L.s); s.en = s.sure + 11; if (s.yapilan >= n) return; s.yapilan = n; if (L.is) s.bek = eylem.baslat(L.is); if (!L.is?.some(i => i.kim.includes(L.kim))) eylem.oto(p, L.s, L.hal, s.sure);
+    for (const q of s.kisiler) if (q !== p && !q.eq?.length && Math.random() < .6) { const g = pick(KARSILIK[L.hal || ''] || []); if (g) eylem.zaman.push({ t: L.hal === '!' ? .5 : .8 + Math.random() * s.sure * .5, p: q, g: [g] }); }
+  },
   yaz(p, m, hal) { this.konusan = p; this.hal = hal; this.metin = m; if (snd.on) { const f = { rustem: 150, halime: 260, temel: 120, bekir: 105, elif: 380 }[p.id], v = hal === '!' ? .07 : hal === '~' ? .015 : .035; for (let i = 0; i < Math.min(9, m.length / 9); i++) setTimeout(() => snd.tone(f * (.9 + Math.random() * .3), .07, v, 'triangle', f * .9), i * 120); } },
   dusun(p, m) { if (this.simdi || this.ic) return; this.ic = { p, m, t: this.sure(m) }; },
   // konuşurken el kol, dinlerken baş
@@ -120,7 +133,7 @@ const konusma = {
   ciz() {
     const b = this.el; if (!b) return; const s = this.simdi, ic = !s && this.ic, p = ic ? ic.p : s?.faz === 'konus' ? this.konusan : null; if (!p) { if (!b.hidden) b.hidden = true; return; }
     const m = ic ? ic.m : this.metin, c = ic ? 'ic' : this.hal === '!' ? 'bagir' : this.hal === '~' ? 'fisilti' : ''; if (this.son !== p.id + m + c) { this.son = p.id + m + c; b.className = c; b.children[0].textContent = p.name; b.children[1].textContent = m; b.style.setProperty('--r', { rustem: '#3f6d93', halime: '#b0402f', temel: '#a8721a', bekir: '#7c2f2a', elif: '#8a5a12' }[p.id]); b.hidden = false; this.w = b.offsetWidth; this.h = b.offsetHeight; }
-    b.hidden = false; const evde = p.inside && house.cut < .5, [x, y] = evde ? R.toScreen(_t.set(-4.6, HOUSE.eave + 1.6, -4.3)) : R.toScreen(_t.set(p.x, p.y + (p.lie ? .8 : 1.95 * p.s), p.z)), W = innerWidth, dar = W <= 820, ust = dar ? 128 : 12, X = clamp(x, this.w / 2 + 10, W - this.w / 2 - 10), Y = clamp(y - 12, this.h + ust, innerHeight - (dar ? 250 : 90));
+    b.hidden = false; const evde = p.inside && house.cut < .5, [x, y] = evde ? R.toScreen(_t.set(-4.6, HOUSE.eave + 1.6, -4.3)) : R.toScreen(_t.set(p.x, p.y + (p.lie ? .8 : (/^(topla|as)$/.test(p.eq?.[0]?.ad) ? 2.9 : 1.95) * p.s + (p.binek ? .6 : 0)), p.z)), W = innerWidth, dar = W <= 820, ust = dar ? 128 : 12, X = clamp(x, this.w / 2 + 10, W - this.w / 2 - 10), Y = clamp(y - 12, this.h + ust, innerHeight - (dar ? 250 : 90));
     b.style.transform = `translate(${Math.round(X - this.w / 2)}px,${Math.round(Y - this.h)}px)`; b.style.setProperty('--k', Math.round(clamp(x - X + this.w / 2, 14, this.w - 14)) + 'px');
   },
   haber(k) { const n = this.not; n.textContent = ''; for (const [h, s] of k.akil) { const d = document.createElement('div'), b = document.createElement('b'); b.textContent = this.kisi(h).name; d.append(b, ' ' + s); n.append(d); } n.classList.add('on'); clearTimeout(this.nt); this.nt = setTimeout(() => n.classList.remove('on'), 9000); },
@@ -153,14 +166,15 @@ function olurTik(ad) {
 }
 // mevsimine uymayan iş yapılmaz: ocakta biçilmez, buzda çamaşır yıkanmaz, fırtınada dışarı çıkılmaz
 function mevsimlik(o) {
-  const n = o.n, v = iklim.v, ic = inR(HOUSE, o.a[0], o.a[1]); if (/ocağın başında/.test(n) && iklim.T > 17) return false; if (iklim.ortada()) return ic; if (/biçiyor|başak/.test(n)) return [5, 6].includes(iklim.no); if (/çiçek topluyor|çiçekten/.test(n)) return v.otc > .4; if (/elma arıyor/.test(n)) return v.elma > .7;
-  if (/suluyor|ot yoluyor|çapalıyor/.test(n)) return v.bah > .4 && kar.ort < .02; if (/derede|taş sektiriyor|kanalından|ayaklarını/.test(n)) return iklim.buz < .3 && (iklim.T > 6 || /yüzünü|kanal/.test(n)); if (/çamaşırları|yorganı/.test(n)) return iklim.kar < .1 && iklim.T > 2; if (/böceği|gölgesinde/.test(n)) return iklim.T > 14; if (/solucan|kazığı|süpürüyor|kümesin/.test(n)) return kar.ort < .03; if (/bez bebeğine|yontuyor|patates soyuyor|yamıyor|onarıyor|ekmek peynir|ayran|soluklanıyor|dereyi dinliyor/.test(n) && !ic) return iklim.T > 2; return true;
+  const n = o.n, v = iklim.v, ic = inR(HOUSE, o.a[0], o.a[1]); if (/çamaşırları asıyor/.test(n)) return camasir.evde() === 4 && !camasir.kotu() && kar.ort < .06 && iklim.T > 3 && saatte(7, 13.5); if (/ocağın başında/.test(n) && iklim.T > 17) return false; if (iklim.ortada()) return ic; if (/biçiyor|başak/.test(n)) return [5, 6].includes(iklim.no); if (/çiçek topluyor|çiçekten/.test(n)) return v.otc > .4; if (/elma arıyor/.test(n)) return v.elma > .7;
+  if (/suluyor|ot yoluyor|çapalıyor/.test(n)) return v.bah > .4 && kar.ort < .02; if (/derede|taş sektiriyor|kanalından|ayaklarını/.test(n)) return iklim.buz < .3 && (iklim.T > 6 || /yüzünü|kanal/.test(n)); if (/yorganı/.test(n)) return iklim.kar < .1 && iklim.T > 2; if (/böceği|gölgesinde/.test(n)) return iklim.T > 14; if (/solucan|kazığı|süpürüyor|kümesin/.test(n)) return kar.ort < .03; if (/bez bebeğine|yontuyor|patates soyuyor|yamıyor|onarıyor|ekmek peynir|ayran|soluklanıyor|dereyi dinliyor/.test(n) && !ic) return iklim.T > 2; return true;
 }
 function isSec(p, eski) {
-  if (iklim.ortada() && !/yat|uyu|kestir/.test(eski[0].n)) eski = eski.filter(o => inR(HOUSE, o.a[0], o.a[1]));
+  eski = eski.filter(o => !/çamaşırları asıyor/.test(o.n) || mevsimlik(o));
+  if (iklim.ortada() && !/yat|uyu|kestir/.test(eski[0]?.n)) eski = eski.filter(o => inR(HOUSE, o.a[0], o.a[1]));
   if (eski.length === 1 && !aksamMi() && p.id !== 'temel') return eski[0]; if (eski[0] && /yat|uyu|kestir/.test(eski[0].n)) return eski[0]; const h = HARF[p.id], yagar = water.rain > 0;
   const ev = iklim.ortada(), T = iklim.T, kosul = { gün: isDay(), sabah: saatte(5.8, 10.5), öğle: saatte(11, 15.5), akşam: aksamMi(), yağmur: yagar, kuru: !yagar && iklim.kar < .15, karlı: kar.ort > .05 && !ev, soğuk: T < 5 && !ev, sıcak: T > 27, donuk: iklim.sarkit > .4 && !ev, çiçekli: iklim.v.cic > .4 && !yagar, yaprak: iklim.v.dok > .55 && !yagar && kar.ort < .03, ekim: [9, 10].includes(iklim.no) && !yagar, fide: [3, 4].includes(iklim.no) && !yagar, elma: iklim.v.elma > .85 && !yagar, kötü: ev }, H = p.hafiza ??= new Map, n = p.isSay = (p.isSay || 0) + 1, dolu = a => folk.some(q => q !== p && q.act?.a && Math.hypot(q.act.a[0] - a[0], q.act.a[1] - a[1]) < .45);
   const yeni = ISLER.filter(i => i.kim.includes(h) && i.kos.split(' ').every(k => kosul[k])).map(i => { const o = { ...i, ...(i.a ? null : fireSeat(OTUR[h])) }; o.a = o.a.slice(); const tik = i.olur && olurTik(i.olur); o.tick = (q, dt, P) => { tik?.(q, dt); i.tik?.(q, dt, P); if (o.soz && !q.kon && q.t > 1.5) { konusma.dusun(q, o.soz); o.soz = null; } }; if (Math.random() < .5) o.soz = pick(i.ic); return o; });
   const hepsi = eski.filter(o => !(yagar && ISLAK.test(o.n))).concat(yeni).filter(o => !dolu(o.a) && mevsimlik(o)); let en = null, ep = -1;
-  for (const o of hepsi) { const s = Math.min(30, n - (H.get(o.n) ?? -9)), w = Math.random() * s * (o.n === 'balık tutuyor' ? 2.5 : /karlı|sıcak|yaprak|çiçekli|donuk|fide|elma/.test(o.kos || '') ? 2.2 : 1); if (o.n !== p.last && w > ep) { ep = w; en = o; } } en ??= hepsi[0] || yeni.find(o => inR(HOUSE, o.a[0], o.a[1])) || eski[0] || { n: 'evde bekliyor', a: [-4.3 + rr2(1), -2.8], p: 'idle', d: 8 }; H.set(en.n, n); return en;
+  for (const o of hepsi) { const s = Math.min(30, n - (H.get(o.n) ?? -9)), w = Math.random() * s * (o.n === 'çamaşırları asıyor' ? 9 : o.n === 'balık tutuyor' ? 2.5 : /karlı|sıcak|yaprak|çiçekli|donuk|fide|elma/.test(o.kos || '') ? 2.2 : 1); if (o.n !== p.last && w > ep) { ep = w; en = o; } } en ??= hepsi[0] || yeni.find(o => inR(HOUSE, o.a[0], o.a[1])) || eski[0] || { n: 'evde bekliyor', a: [-4.3 + rr2(1), -2.8], p: 'idle', d: 8 }; H.set(en.n, n); return en;
 }

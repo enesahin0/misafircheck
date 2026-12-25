@@ -70,11 +70,11 @@ const iklim = {
   gercekAy() { return (9 + (Date.now() - this.bas0) / 864e5 / 30.44 * 12) % 12; },
   // ayı seç: yıl hızla oraya akar
   git(a) { this.akis = null; this.hedef = a; if (this.kendi || !OLASI[OLASI_AY[a]][this.hava.id]) { this.sec(['kar', 'ayaz', 'acik', 'acik', 'acik', 'acik', 'sicak', 'acik', 'acik', 'acik', 'bulut', 'kar'][a], true); this.kendi = true; } this.kalan = 60; this.doldur = 4.5; this.bas = .5; },
-  sec(id, sessiz) { const h = H_ID[id], eski = this.hava; if (!h) return; if (eski.yag > .3 && !h.yag && this.T > 4 && time.night < .4) this.gok = 1; this.hava = h; this.sonra = 1.2; ui0.wind = h.ruz; ui0.yeni = true; if (!sessiz) { this.kendi = false; this.bas = h.id === 'karbasti' ? .62 : .3; if (h.kar) this.doldur = Math.max(this.doldur, 2.5); if (h.yag) konusma.oldu('yağmur'); } this.sigin(); },
+  sec(id, sessiz) { const h = H_ID[id], eski = this.hava; if (!h) return; if (eski.yag > .3 && !h.yag && this.T > 4 && time.night < .4) this.gok = 1; this.hava = h; this.sonra = 1.2; ui0.wind = h.ruz; ui0.yeni = true; if (!sessiz) { this.kendi = false; this.bas = h.id === 'karbasti' ? .62 : .3; if (h.kar) this.doldur = Math.max(this.doldur, 2.5); if (h.yag) konusma.oldu('yağmur'); else if (konusma.olay?.ad === 'yağmur') konusma.olay = null; } this.sigin(); },
   agir() { const h = this.hava; return !!((h.kar || 0) > .6 || (h.yag || 0) > 1 || h.dolu || h.T < -10); },
   ortada() { return this.agir() || aksamMi() && (this.hava.yag > .3 || this.hava.kar || this.T < 0); },
   // kötü hava bastırınca dışarıda kim varsa eve koşar
-  sigin() { if (!this.ortada() || typeof folk === 'undefined' || !folk.length) return; konusma.iptal(); for (const p of folk) if (!p.inside && !(p.state === 'go' && inR(HOUSE, ...p.act.a)) && p.act?.p !== 'sleep') p.next(); },
+  sigin() { if (!this.ortada() || typeof folk === 'undefined' || !folk.length || camasir.ugrasan()) return; konusma.iptal(); for (const p of folk) if (!p.eq?.length && !p.inside && !(p.state === 'go' && inR(HOUSE, ...p.act.a)) && p.act?.p !== 'sleep') p.next(); },
   // kışın gün kısalır: gerçek saati güneşin saatine çevir
   gunes(h) { const { dog: a, bat: b } = this.v; if (h > a && h < b) return 5.6 + (h - a) / (b - a) * 13.8; const u = 24 - b + a, t = (h >= b ? h - b : h + 24 - b) / u; return (19.4 + t * 10.2) % 24; },
   step(dt) {

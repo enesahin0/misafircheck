@@ -12,7 +12,7 @@
     buildLand(R.scene); buildHouse(R.scene, std); wheel.build(R.scene, std); buildProps(R.scene, std); tree.build(R.scene); buildGrass(R.scene);
     const g = new THREE.BufferGeometry, P = [], I = [], n = water.N; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) P.push(i, j, 0); for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { let w = false; for (const q of [0, 1, n, n + 1]) if (water.b[j * n + i + q] < .7 || water.d[j * n + i + q] > .012) w = true; if (!w) continue; const k = j * n + i; I.push(k, k + n, k + 1, k + 1, k + n, k + n + 1); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const wm = new THREE.Mesh(g, waterMat()); wm.frustumCulled = false; buildFall(R.wet); R.wet.add(wm);
-    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); buildFolk(R.scene, mat({ kar: 'uKarY' })); buildUI(); buildSecici(); sakla(); konusma.arayuz();
+    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); buildFolk(R.scene, mat({ kar: 'uKarY' })); camasir.kur(R.scene, std); buildUI(); buildSecici(); sakla(); konusma.arayuz();
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
     $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
     const frame = now => {
@@ -33,7 +33,7 @@
     water.step(dt); wheel.step(dt); tree.step(dt); field.step(dt);
     const L = dyn.swTop; tree.pull(tree.swing[4], 0, -5 - (folk[4]?.mount ? 7 + Math.abs(phys.vx[dyn.swing.b.ids[0]]) * 2 : 0), 0);
     phys.step(dt); for (let i = 0; i < phys.splashes.length; i += 5) { const [x, y, z, r, v] = phys.splashes.slice(i, i + 5); water.splash(x, z, Math.max(.22, r * 1.8), Math.min(.16, r * v * .28)); fx.splash(x, y, z, Math.min(5, v * r * 6)); } phys.splashes.length = 0;
-    konusma.step(dt); for (const p of folk) p.step(dt); for (const c of critters) { c.ph += dt; c.tick(dt); c.put(); } for (const it of dyn.items) if (it.b && !it.keep || it.name === 'top') { const i = it.b ? it.b.ids[0] : it.p; if (Math.abs(phys.vx[i]) + Math.abs(phys.vz[i]) > .4) field.press(phys.x[i], phys.z[i], .45, 60); }
+    konusma.step(dt); camasir.step(dt); for (const p of folk) p.step(dt); eylem.dunya(dt); for (const c of critters) { c.ph += dt; c.tick(dt); c.put(); } for (const it of dyn.items) if (it.b && !it.keep || it.name === 'top') { const i = it.b ? it.b.ids[0] : it.p; if (Math.abs(phys.vx[i]) + Math.abs(phys.vz[i]) > .4) field.press(phys.x[i], phys.z[i], .45, 60); }
     // duman, ateş, köpük, böcek, yaprak
     smoke -= dt; if (smoke < 0) { smoke = .13; fx.spawn(2, -6.2 + rr2(.1), 8.5, HOUSE.z0 - .02 + rr2(.1), 0, 1, 0, 5.5, .2 + Math.random() * .1); }
     fire.fuel = damp(fire.fuel, iklim.ortada() || water.rain ? 0 : time.night > .3 ? 1 : .35, .25, dt); const fy = landH(FIRE.x, FIRE.z); if (!water.rain && !iklim.ortada()) { for (let i = 0; i < 2; i++) if (Math.random() < dt * 48 * fire.fuel) fx.spawn(3, FIRE.x + rr2(.22), fy + .12 + Math.random() * .3, FIRE.z + rr2(.22), 0, 1 + Math.random() * 1, 0, .25 + Math.random() * .5, .05 + Math.random() * .1, pick([0xffd34d, 0xff9a35, 0xff6a2a, 0xfff0a8])); if (Math.random() < dt * 4 * fire.fuel) fx.spawn(3, FIRE.x, fy + .5, FIRE.z, rr2(.4), 1.6 + Math.random(), rr2(.4), 1.6, .05); if (Math.random() < dt * 5) fx.spawn(2, FIRE.x, fy + .8, FIRE.z, 0, .8, 0, 2.6, .12, 0xb8b0ae); }
@@ -47,7 +47,7 @@
     let near = 0; for (const p of folk) if (Math.hypot(p.x + 4.6, p.z - HOUSE.z1) < 1.3 && p.state === 'go') near = 1; house.door.rotation.y = damp(house.door.rotation.y, near ? 1.75 : 0, 7, dt); snd.step(dt);
   }
 
-  const _v = new V3;
+  const _v = new V3; let icer = 0; // evde konuşulurken çatı kendiliğinden açılır
   function lights() {
     const L = U.uPL.value, C = U.uPC.value, N = time.night, set = (i, x, y, z, r, c, k) => { L[i].set(x, y, z, r); _c1.set(c); C[i].set(_c1.r * k, _c1.g * k, _c1.b * k); };
     set(0, -6.2, HOUSE.floor + .9, HOUSE.z0 + 1.3, 7, 0xff9a4a, (house.cut > .05 ? .95 : 0) * flick(0)); const f = fire.fuel * flick(1, .2); set(1, FIRE.x, landH(FIRE.x, FIRE.z) + .9, FIRE.z, 8, 0xff8a3c, f * (.3 + N * 1.9)); halo.set(1, _v.set(FIRE.x, landH(FIRE.x, FIRE.z) + .5, FIRE.z), 3.4, 0xff8a3c, f * (.1 + N * .28));
@@ -62,7 +62,7 @@
     U.uTime.value = time.t; U.uWind.value.set(wind.dx, wind.dz, clamp(wind.power), clamp(wind.power * 1.1 + .08)); U.uCloud.value = lerp(1, .5, time.night) * (1 - iklim.kap * .8); U.uWet.value = iklim.islak; const p = water.sample(POND.x, POND.z); U.uWaterY.value = damp(U.uWaterY.value, p.y, 2, dt); sky(time.hour, iklim.kap); iklim.uygula();
     this_fall.set(water.outV * 1.25 + .25, water.outLevel, 5.8, Math.max(clamp(water.out / .62, 0, 1.3), iklim.buz > .62 ? .75 : 0)); if (iklim.buz > .62) { this_fall.x = Math.max(this_fall.x, 1); this_fall.y = Math.max(this_fall.y, .02); }
     // çatı kalkar, kameraya bakan duvarlar kesilir
-    const want = ui.roof || (s && s.inside); house.cut = damp(house.cut, want ? 1 : 0, 4, dt); const c = sstep(0, 1, house.cut); house.roof.position.y = c * 9; house.roof.visible = c < .93; const dx = Math.sin(R.yaw), dz = Math.cos(R.yaw), F = HOUSE.floor + .55; for (const [k2, v] of [['S', dz], ['N', -dz], ['E', dx], ['W', -dx]]) { const u = house.walls[k2].material.uniforms.uCut, t = c > .3 && v > .12 ? F : c > .02 ? HOUSE.eave + .1 : 99; u.value = t === 99 ? 99 : damp(Math.min(u.value, 9), t, 7, dt); } house.door.visible = !(c > .3 && dz > .12);
+    const kn = konusma.simdi; if (kn?.faz === 'konus' && kn.kisiler.some(p => p.inside) && !kn.k.yatak) icer = 12; else icer -= dt; const want = ui.roof || (s && s.inside) || icer > 0; house.cut = damp(house.cut, want ? 1 : 0, 4, dt); const c = sstep(0, 1, house.cut); house.roof.position.y = c * 9; house.roof.visible = c < .93; const dx = Math.sin(R.yaw), dz = Math.cos(R.yaw), F = HOUSE.floor + .55; for (const [k2, v] of [['S', dz], ['N', -dz], ['E', dx], ['W', -dx]]) { const u = house.walls[k2].material.uniforms.uCut, t = c > .3 && v > .12 ? F : c > .02 ? HOUSE.eave + .1 : 99; u.value = t === 99 ? 99 : damp(Math.min(u.value, 9), t, 7, dt); } house.door.visible = !(c > .3 && dz > .12);
     for (const p of folk) p.root.visible = !(p.inside && house.cut < .05);
     R.view(); if (s) { const [x, y, z] = R.toScreen(_v.set(s.x, s.y + 1, s.z)), q = devicePixelRatio || 1; U.uFocus.value.set((x * q) / R.rp + 1, R.H - 2 - (y * q) / R.rp, z + 51, 1); } else U.uFocus.value.w = 0;
     water.upload(); dyn.sync(dt); lights(); R.draw(); uiT -= dt; if (uiT < 0) { uiT = .25; refreshUI(); } tag(); konusma.ciz();
