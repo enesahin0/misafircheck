@@ -46,3 +46,5 @@ textarea{width:100%;min-height:72px;resize:vertical;padding:8px 12px;user-select
 #yeni small{display:block;font-size:13px;color:var(--soluk);line-height:1.15}#yeni{width:96px;padding:2px 4px;line-height:1.1}
 .not+.dug,.dug+textarea{margin-top:8px}
 #yeni{position:sticky;right:0;z-index:1}#saat{white-space:nowrap}
+.ana{display:flex;gap:3px;overflow-x:auto;padding:0 0 6px;margin-top:7px;position:relative}.ana button{position:relative;flex:none;width:112px;height:70px;padding:0;background-color:#000;background-size:1800% 100%;box-shadow:none;filter:brightness(.62)}.ana .icinde{filter:none}.ana button:hover{filter:brightness(1.1)}.ana span{position:absolute;left:0;top:0;padding:1px 6px;background:#121118d0;font-size:13px;color:var(--ink)}.ana i{position:absolute;bottom:0;height:7px;background:var(--isik)}
+.ana b{position:absolute;left:0;right:0;bottom:7px;padding:1px 4px;background:#121118c0;font-weight:500;font-size:13px;line-height:1.15;color:var(--ink);text-align:left}

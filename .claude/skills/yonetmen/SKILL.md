@@ -5,7 +5,7 @@ description: Bu depodaki izometrik piksel oyunumuzun sahnelerinden Instagram iç
 
 # Yönetmen
 
-Oyunun kendi motoruyla içerik filmi çekeriz. Film bir plandır (JSON). Aynı plan her makinede aynı videoyu verir. Oyunun kodu başka sohbette gelişir: burada yalnız `karli-kavsak/film/` altına yaz. Motorda ya da sahnede bir eksik görürsen düzeltme, kullanıcıya söyle.
+Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her yer 0. saniyeden başlayan canlı bir akıştır, çekim bu akıştan bir parça alır (`an` nereden, `sure` ne kadar). Film bir plandır (JSON). Aynı plan her makinede aynı videoyu verir. Oyunun kodu başka sohbette gelişir: burada yalnız `karli-kavsak/film/` altına yaz. Motorda ya da sahnede bir eksik görürsen düzeltme, kullanıcıya söyle.
 
 ## Değişmeyen kurallar
 
@@ -32,6 +32,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Film bir plandır (JSON). Aynı p
 - [ ] İlk saniyede bir şey oluyor mu? İlk çekimde karanlıktan açılma en çok 0,7 saniye.
 - [ ] Yazı parlak tabelanın üstüne gelmiyor mu? Gelirse `yer` ya da `bak` değiştir.
 - [ ] Çok karanlık mı? Telefonda sokakta izlenecek. `gok` değerini 0,05 artır ya da `poz` 1,1 yap.
+- [ ] Çekim doğru anı mı alıyor? Her yerin akışı `film/anlar/<sahne>.jpg` içinde, soldan sağa 10 saniyede bir kare (0 ile 170). Önce oradan bak, `an` değerini seç.
 - [ ] İnsanlar yürüyor mu, yoksa o saniyede sahne boş mu? `an` değerini kaydır.
 
 ## Plan
