@@ -142,14 +142,14 @@ class Film {
   sureler() { let a = 0; return this.plan.cekimler.map(c => { const b = a; a += c.sure; return [b, a]; }); }
 }
 FILM.bosPlan = (sahne = 'tesis') => ({ ad: 'Yeni film', boy: '9:16', altyazi: true, cekimler: [FILM.bosCekim(sahne)] });
-FILM.bosCekim = sahne => { const S = SAHNE[sahne], b = XY(...(S.bak || [0, 0]).slice(0, 2)); return { sahne, vakit: S.mode, an: 0, sure: 6, k: [7], bak: b.map(v => +v.toFixed(1)), hiz: 1, isik: {} }; };
+FILM.bosCekim = sahne => { const S = SAHNE[sahne], b = XY(...(S.bak || [0, 0]).slice(0, 2)); return { sahne, vakit: S.mode, an: 0, sure: 15, k: [7], bak: b.map(v => +v.toFixed(1)), hiz: 1, isik: {} }; };
 // Hazır kamera hareketi: başlangıç durur, bitiş hesaplanır
 FILM.hareketKur = (c, ad, R) => { delete c.bak2; const k = (c.k || [7])[0]; c.k = [k];
   if (ad === 'yaklas') c.k = [k, +(k * 1.35).toFixed(2)]; else if (ad === 'uzaklas') c.k = [k, +Math.max(4.5, k / 1.35).toFixed(2)]; else if (ad !== 'sabit') { const m = 60 / k, v = { sagsuz: V.mul(R.right, m * .8), solsuz: V.mul(R.right, -m * .8), yukari: V.mul(R.away, m * 1.3), asagi: V.mul(R.away, -m * 1.3) }[ad]; c.bak2 = [+(c.bak[0] + v[0]).toFixed(1), +(c.bak[1] + v[1]).toFixed(1)]; } };
 // Dışarıdan gelen planı denetler: bilinmeyen sahne ya da sayı olmayan ölçü masayı bozmasın
 FILM.denetle = p => {
   if (!p || !Array.isArray(p.cekimler) || !p.cekimler.length) throw new Error('içinde çekim yok'); const o = { ad: String(p.ad || 'Film').slice(0, 60), boy: FILM.BOY[p.boy] ? p.boy : '9:16', altyazi: p.altyazi !== false }; if (p.bant) o.bant = 1;
-  o.cekimler = p.cekimler.map((c, i) => { if (!SAHNE[c.sahne]) throw new Error(`${i + 1}. çekimin sahnesi yok: ${c.sahne}`); const b = { ...FILM.bosCekim(c.sahne), ...c }; b.sure = clamp(+b.sure || 5, .5, 60); if (b.an !== undefined) b.an = clamp(+b.an || 0, 0, 600); b.k = (Array.isArray(b.k) ? b.k : [7]).slice(0, 2).map(v => clamp(+v || 7, 4.5, 26)); for (const n of ['bak', 'bak2', 'kay']) if (b[n]) b[n] = [0, 1].map(j => clamp(+b[n][j] || 0, -58, 58)); if (!FILM.HIZ.some(h => h[0] === b.hiz)) b.hiz = 1; if (b.vakit && !SAHNE[b.sahne].vakit[b.vakit]) delete b.vakit; if (b.olay && !FILM.OLAY[b.olay]) delete b.olay; for (const n of ['isik', 'isik2']) if (b[n]) b[n] = { ...((FILM.RECETE[b[n].recete] || [])[1]), ...((FILM.MEVSIM[b[n].mevsimAd] || [])[1]), ...((FILM.HAVA[b[n].hava] || [])[1]), ...b[n] }; return b; }); return o;
+  o.cekimler = p.cekimler.map((c, i) => { if (!SAHNE[c.sahne]) throw new Error(`${i + 1}. çekimin sahnesi yok: ${c.sahne}`); const b = { ...FILM.bosCekim(c.sahne), ...c }; b.sure = clamp(+b.sure || 5, .5, 180); if (b.an !== undefined) b.an = clamp(+b.an || 0, 0, 600); b.k = (Array.isArray(b.k) ? b.k : [7]).slice(0, 2).map(v => clamp(+v || 7, 4.5, 26)); for (const n of ['bak', 'bak2', 'kay']) if (b[n]) b[n] = [0, 1].map(j => clamp(+b[n][j] || 0, -58, 58)); if (!FILM.HIZ.some(h => h[0] === b.hiz)) b.hiz = 1; if (b.vakit && !SAHNE[b.sahne].vakit[b.vakit]) delete b.vakit; if (b.olay && !FILM.OLAY[b.olay]) delete b.olay; for (const n of ['isik', 'isik2']) if (b[n]) b[n] = { ...((FILM.RECETE[b[n].recete] || [])[1]), ...((FILM.MEVSIM[b[n].mevsimAd] || [])[1]), ...((FILM.HAVA[b[n].hava] || [])[1]), ...b[n] }; return b; }); return o;
 };
 FILM.ORNEK = () => FILM.denetle({
   ad: 'Saat dört', boy: '9:16', cekimler: [

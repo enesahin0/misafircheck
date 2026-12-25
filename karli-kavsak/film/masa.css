@@ -40,3 +40,9 @@ textarea{width:100%;min-height:72px;resize:vertical;padding:8px 12px;user-select
 .gunluk input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#0d1226 0 18%,#4a4a78 24%,#e08a5a 29%,#cfe0ea 40%,#e9efe9 55%,#f0c67a 72%,#d9683f 79%,#4b3f70 84%,#0d1226 92%)}.gunluk input::-moz-range-track{background:linear-gradient(90deg,#0d1226 0 18%,#4a4a78 24%,#e08a5a 29%,#cfe0ea 40%,#e9efe9 55%,#f0c67a 72%,#d9683f 79%,#4b3f70 84%,#0d1226 92%)}
 .cekim b{display:block;padding:6px;font-weight:500;font-size:14px;line-height:1.1;color:var(--soluk);text-align:left}
 .dug+.dug{margin-top:6px}
+.sure{display:grid;grid-template-columns:64px 1fr 64px;gap:6px;align-items:center;margin-bottom:6px}.sure button{font-size:26px;line-height:1}.sure output{font-size:26px;text-align:center;font-variant-numeric:tabular-nums}
+.dortlu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sec1{display:grid;gap:3px}.sec1 label{color:var(--soluk);font-size:15px}
+.sira{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}.sira button{padding:4px 2px}
+#yeni small{display:block;font-size:13px;color:var(--soluk);line-height:1.15}#yeni{width:96px;padding:2px 4px;line-height:1.1}
+.not+.dug,.dug+textarea{margin-top:8px}
+#yeni{position:sticky;right:0;z-index:1}#saat{white-space:nowrap}

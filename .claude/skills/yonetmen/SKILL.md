@@ -48,7 +48,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Film bir plandır (JSON). Aynı p
 | `boy` | `9:16`, `4:5`, `1:1`, `16:9`, `21:9` |
 | `sahne`, `vakit` | `sahneler/*.js` içindeki ad ve sahnenin kendi hâli (boşsa varsayılan) |
 | `an` | Sahnenin kaçıncı saniyesinden başlasın. Önceki çekimin `an + sure` değeri verilirse olay kesintisiz sürer |
-| `sure`, `hiz` | Saniye; hız 0.25, 0.5, 1, 2, 4 |
+| `sure`, `hiz` | Saniye (en çok 180); hız 0.25, 0.5, 1, 2, 4 |
 | `k` | Yakınlık `[baş, son]`: çok geniş 5, geniş 7, orta 10, yakın 14, detay 20 |
 | `bak`, `bak2` | Kameranın baktığı yer (dünya x, y); `bak2` varsa oraya süzülür |
 | `takip` | `{ "tur": "kisi" ya da "arac", "no": n }`. Numarayı masada dokunarak bul |
@@ -76,4 +76,4 @@ Sahneye ışık koymak: `isiklar: [{ "x": 3, "y": -12, "z": 2.4, "r": 9, "guc": 
 
 ## Masa
 
-`yonetmen.html` aynı planı elle kurdurur: kullanıcı orada ışığı ayarlar, Plan sekmesinden kopyalayıp sohbete yapıştırır. Yapıştırılan planı olduğu gibi al, üstüne çalış.
+`yonetmen.html` aynı planı elle kurdurur: kullanıcı orada ışığı ayarlar, Film sekmesinden kopyalayıp sohbete yapıştırır. Yapıştırılan planı olduğu gibi al, üstüne çalış.
