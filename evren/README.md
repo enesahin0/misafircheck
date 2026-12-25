@@ -9,4 +9,6 @@ Görüntüden bağımsız insan simülasyonu ve onu okumak için `index.html`.
 - `denetle.js <ada sayısı> <gün> <başlangıç>`: tekrar oranı ve mantık hataları
 - `nesil.js <ada sayısı> <gün> <başlangıç>`: evlilik, çocuk, torun ve soyların sürmesi
 
+Adada en çok üç ev olur ve odaların toplamı 12'yi geçmez (`YER`, `cekirdek.js`): bir büyük ev ya da birkaç küçük.
+
 Romantik olaylar yalnızca yetişkinler arasında kurulur; `denetle.js` bunu da sınar.

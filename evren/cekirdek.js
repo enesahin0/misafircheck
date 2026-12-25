@@ -2,6 +2,8 @@
 const GUN = { mevsim: 7, yil: 28 };
 const YAS = { bebek: 3.5, cocuk: 17.5, genc: 24.5, yetiskin: 77 };
 const MEVSIM = ['bahar', 'yaz', 'güz', 'kış'];
+// Adanın yeri sınırlı: en çok üç ev, bütün evlerin odaları toplamı da sabit (bir büyük ev ya da birkaç küçük)
+const YER = { ev: 3, oda: 12 };
 const SAYI = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on', 'on bir', 'on iki', 'on üç', 'on dört', 'on beş'];
 
 // 24 özellik, 0..1. [mizaç | karakter | değer | düşünme]

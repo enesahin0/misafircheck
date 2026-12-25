@@ -61,17 +61,19 @@ class Ada {
   hayalSec(p) { const z = p.oz; return this.z.agir([['kendi evini yapmak', .5 + z.ozgur * .5 + z.para * .4], ['şehirde yaşamak', z.ozgur * z.merak * 1.3], ['kalabalık bir aile kurmak', z.aile * 1.1], ['adada bir iz bırakmak', z.itibar * .9], ['denizi görmek', z.hayal * z.merak * 1.2], ['kimseye muhtaç olmamak', z.gurur * z.hesap * 1.3], ['büyük bir bahçe', .3 + (1 - z.ozgur) * .5], ['bir saz öğrenmek', z.hayal * z.nese], ['affedilmek', p.yara.some(y => y.ad === 'pişmanlık') ? 1.5 : 0]].map(([a, w]) => [a, w * w])); }
   gecmis(p) { const z = this.z, y = z.sec([['açlık', 'Çocukken aç bir kış geçirmiş', { para: .15, hesap: .15 }], ['terk edilme', 'Annesi bir sabah gitmiş, dönmemiş', { kuruntu: .18, aile: .1 }], ['sert ev', 'Babasının eli ağırmış', { hassas: .1, kuruntu: .1 }], ['su', 'Kardeşini bir gölde kaybetmiş', { merhamet: .1 }], ['ihanet', 'En yakın arkadaşı onu dolandırmış', { kuruntu: .2 }], null, null, null]); if (y) { this.yarala(p, y[0], y[2]); p.gecmisi = y[1] + '.'; } }
   basla() {
-    const z = this.z; this.evKur('Taş Ev', null); this.evKur('Dere Evi', null); const yas = (a, b) => -z.a(a, b);
+    const z = this.z; const plan = z.agir([[[8], .35], [[6, 3], .45], [[5, 3, 2], .2]]); plan.forEach((o, i) => this.evKur(['Taş Ev', 'Dere Evi', 'Tepe Evi'][i], null, o)); const iki = plan.length > 1 ? 1 : 0; const yas = (a, b) => -z.a(a, b);
     const A = this.yeniInsan({ cins: 'e', dogum: yas(30, 37), ev: 0, koken: 'kurucu' }), B = this.yeniInsan({ cins: 'k', dogum: yas(30, 35), ev: 0, koken: 'kurucu' }); this.evlendir(A, B); const c = this.yeniInsan({ dogum: yas(5, 9), ana: B.id, baba: A.id, ev: 0, koken: 'kurucu' });
     const D = this.yeniInsan({ dogum: yas(76, 83), ev: 0, koken: 'kurucu' }); if (z.olur(.5)) A.ana = null; const kim = z.olur(.5) ? A : B; D.cins === 'k' ? kim.ana = D.id : kim.baba = kim.ozbaba = D.id; D.omur = this.yas(D) + z.a(9, 24);
-    const F = this.yeniInsan({ cins: 'e', dogum: yas(25, 31), ev: 1, koken: 'kurucu' }), G = this.yeniInsan({ cins: 'k', dogum: yas(25, 30), ev: 1, koken: 'kurucu' }); if (z.olur(.35)) this.evlendir(F, G); else G.ev = 0;
+    const F = this.yeniInsan({ cins: 'e', dogum: yas(25, 31), ev: iki, koken: 'kurucu' }), G = this.yeniInsan({ cins: 'k', dogum: yas(25, 30), ev: plan.length > 2 ? 2 : iki, koken: 'kurucu' }); if (z.olur(.35)) this.evlendir(F, G); else G.ev = 0;
     this.kurucu = this.herkes.map(p => p.id);
     // senin ilk gün koydukların
     const kose = ['kapının önüne', 'göletin kıyısına', 'ağacın altına', 'ocağın yanına', 'pencerenin dibine', 'yolun kenarına', 'kuyunun başına'];
     for (const [ad, i, tip] of z.kar([['raf', 'rafı', 'iç'], ['bank', 'bankı', 'dış'], ['çit', 'çiti', 'dış'], ['masa', 'masayı', 'iç'], ['fener direği', 'fener direğini', 'dış'], ['sandık', 'sandığı', 'iç'], ['tavuk kümesi', 'kümesi', 'dış'], ['merdiven', 'merdiveni', 'iç']]).slice(0, 6)) this.esya({ ad, i, tip, yapan: null, renk: z.sec(['yeşil', 'mavi', 'kırmızı', 'sarı', 'ham tahta', 'beyaz']), yer: z.sec(kose) });
     this.erzak = 6 * 9; this.odun = 16; this.kisSert = z.a(.2, .9); for (const p of this.herkes) for (const q of this.herkes) if (p !== q) { const r = this.r(p, q); r.sevgi = sin(r.sevgi + .1, -1); r.guven = sin(r.guven + .1); }
   }
-  evKur(ad, yapan) { this.ev.push({ id: this.ev.length, ad, yapan: yapan?.id ?? null, gun: this.gun, oda: 3, cati: this.z.a(.6, 1) }); return this.ev.length - 1; }
+  get evler() { return this.ev.filter(e => !e.yok); }
+  get bosYer() { return YER.oda - this.evler.reduce((s, e) => s + e.oda, 0); }
+  evKur(ad, yapan, oda = 3) { this.enEv = Math.max(this.enEv || 0, this.evler.length + 1); this.ev.push({ id: this.ev.length, ad, yapan: yapan?.id ?? null, gun: this.gun, oda, boy: [[this.gun, oda]], yuva: [0, 1, 2].find(y => !this.evler.some(e => e.yuva === y)) ?? 0, cati: this.z.a(.6, 1) }); return this.ev.length - 1; }
   esya(o) { const n = { id: this.nesne.length, gun: this.gun, var: true, saglam: 1, dert: {}, bag: {}, ...o }; this.nesne.push(n); return n; }
   evlendir(a, b) { a.es = b.id; b.es = a.id; const x = this.r(a, b), y = this.r(b, a); for (const r of [x, y]) { r.sevgi = Math.max(r.sevgi, .55); r.cek = Math.max(r.cek, .6); r.guven = Math.max(r.guven, .55); } if (b.ev != null && a.ev == null) a.ev = b.ev; else b.ev = a.ev; a.evGun = b.evGun = this.gun; }
   evde(i) { return this.burada.filter(p => p.ev === i); }
