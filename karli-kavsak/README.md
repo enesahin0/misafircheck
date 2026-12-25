@@ -8,6 +8,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
 | `sahneler.html` | Sekiz yer, sekiz hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı |
+| `arayuz.css`, `arayuz.js` | Dört sayfanın ortak arayüzü: üç simge, menü (M ya da Esc) ve dokunmatik pedallar |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
 | `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, ezilme bölgesi |

@@ -1,38 +1,17 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Karlı kavşak</title>
 <meta name="claude:search" content="Tarayıcıda çalışan izometrik piksel sanatı araba oyunu sahnesi ve küçük oyun motoru. Karlı bir Anadolu kasabasında araba sürülür, frensiz kamyonun kavşakta yaptığı zincirleme kaza izlenir. Gerçek zamanlı farlar, gölgeler, süspansiyon, ezilen araçlar, ateş ve duman vardır. Isometric pixel art car crash physics sandbox.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
-<style>
-:root{color-scheme:dark;--ink:#f2ead8;--gece:#1c2130;--cizgi:#3c4560;--isik:#f3b04b;--kirmizi:#c0342c}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--gece);color:var(--ink);font:16px/1.4 "Pixelify Sans","Trebuchet MS",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;outline:0}
-header{position:absolute;left:16px;top:12px;text-shadow:2px 2px 0 #10131c;pointer-events:none;max-width:calc(100% - 32px)}
-h1{margin:0;font-size:32px;font-weight:600;line-height:1.05}
-#ipucu{margin:4px 0 0;font-size:16px;max-width:44ch}
-nav{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;color:var(--ink);background:var(--gece);border:2px solid #0c0e15;box-shadow:inset 0 0 0 2px var(--cizgi);height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
-button:hover{background:#2a3147}button:active{transform:translateY(2px)}
-button:focus-visible{outline:3px solid var(--isik);outline-offset:1px}
-button[aria-pressed=true]{background:var(--isik);color:#231a0c;box-shadow:none}
-#kamyon{background:var(--kirmizi);box-shadow:inset 0 0 0 2px #e2665a}#kamyon:hover{background:#d5443a}
-.grup{display:flex}.grup button+button{margin-left:-2px}
-#pedal{position:absolute;left:12px;right:12px;bottom:172px;display:none;justify-content:space-between;pointer-events:none}
-#pedal div{display:flex;gap:8px;align-items:flex-end}#pedal button{pointer-events:auto;height:64px;min-width:64px;opacity:.88;touch-action:none}
-@media(pointer:coarse){#pedal{display:flex}#pedal+nav button{padding:0 10px}}
-#hata{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:var(--gece)}#hata[hidden]{display:none}
-@media(max-width:600px){h1{font-size:26px}#ipucu{font-size:14px}nav{gap:6px}nav button{font-size:14px;padding:0 9px}}
-</style></head><body>
+<link rel="stylesheet" href="arayuz.css">
+<style>:root{color-scheme:dark;--ink:#f2ead8;--gece:#1c2130;--cizgi:#3c4560;--isik:#f3b04b;--kirmizi:#c0342c;--koyu:#0c0e15;--ust:#2a3147}#kamyon{background:var(--kirmizi);box-shadow:inset 0 0 0 2px #e2665a}#kamyon:hover{background:#d5443a}</style></head><body>
 <canvas id="c" tabindex="0" aria-label="Karlı kasaba kavşağı, oynanabilir sahne"></canvas>
-<header><h1>Karlı kavşak</h1><p id="ipucu">Kırmızı araba senin. WASD ya da ok tuşlarıyla sür, boşluk el freni, K korna.</p></header>
-<div id="pedal"><div><button data-k="left" aria-label="Sola">Sol</button><button data-k="right" aria-label="Sağa">Sağ</button></div><div><button data-k="down">Fren</button><button data-k="hand">El freni</button><button data-k="up">Gaz</button></div></div>
-<nav><button id="kamyon">Kamyonu yolla</button>
-<div class="grup" id="vakit"><button data-m="aksam" aria-pressed="true">Akşam</button><button data-m="safak" aria-pressed="false">Şafak</button><button data-m="gunduz" aria-pressed="false">Gündüz</button></div>
-<button id="kar" aria-pressed="true">Kar</button><button id="yavas" aria-pressed="false">Ağır çekim</button><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button><button id="ses" aria-pressed="false">Ses</button><button id="bastan">Baştan</button></nav>
+<header><h1>Karlı kavşak</h1><div id="simge"><button id="ses" aria-pressed="false" aria-label="Ses" title="Ses"><svg class="im kapali" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4h-2zM3 3h1v6h-1zM4 2h1v8h-1zM5 1h1v10h-1zM7 4h1v1h-1zM8 5h2v2h-2zM7 7h1v1h-1zM10 4h1v1h-1zM10 7h1v1h-1z"/></svg><svg class="im acik" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4h-2zM3 3h1v6h-1zM4 2h1v8h-1zM5 1h1v10h-1zM7 4h1v4h-1zM9 2h1v1h-1zM10 3h1v6h-1zM9 9h1v1h-1z"/></svg></button><button id="bastan" aria-label="Baştan" title="Baştan (R)"><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h5v2h-5zM1 3h2v6h-2zM3 9h6v2h-6zM9 6h2v3h-2zM8 3h2v1h-2zM7 4h4v1h-4zM10 1h1v3h-1zM9 2h1v2h-1z"/></svg></button><button id="menuAc" aria-label="Menü" title="Menü (M)" aria-controls="menu"><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 2h10v2h-10zM1 5h10v2h-10zM1 8h10v2h-10z"/></svg></button></div><p id="ipucu">Kırmızı araba senin. WASD ya da ok tuşlarıyla sür, boşluk el freni, K korna.</p><div id="hizli"><button id="kamyon">Kamyonu yolla</button></div></header>
+<div id="pedal"><div><button data-k="left" aria-label="Sola"><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 5h1v2h-1zM3 4h1v4h-1zM4 3h1v6h-1zM5 2h1v8h-1zM6 5h5v2h-5z"/></svg></button><button data-k="right" aria-label="Sağa"><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 5h1v2h-1zM8 4h1v4h-1zM7 3h1v6h-1zM6 2h1v8h-1zM1 5h5v2h-5z"/></svg></button></div><div><button class="el" data-k="hand">El freni</button><button data-k="down">Fren</button><button data-k="up">Gaz</button></div></div>
+<nav id="menu" aria-label="Menü" hidden><section><h2>Saat</h2><div class="grup" id="vakit"><button data-m="aksam" aria-pressed="true">Akşam</button><button data-m="safak" aria-pressed="false">Şafak</button><button data-m="gunduz" aria-pressed="false">Gündüz</button></div></section><section><h2>Bu sahnede</h2><div class="grup"><button id="kar" aria-pressed="true">Kar</button><button id="yavas" aria-pressed="false">Ağır çekim</button></div></section><section><h2>Görünüm</h2><div class="grup iki"><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button></div></section></nav>
 <div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
 <script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="sahne.js"></script><script src="oyun.js"></script><script src="motor/ses.js"></script>
+<script src="arayuz.js"></script>
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'); let g;
 try { g = window.OYUN = new Game(cv); } catch (e) { console.error(e); $('hata').hidden = false; }
@@ -41,7 +20,7 @@ if (g) {
   if (matchMedia('(pointer: coarse)').matches) $('ipucu').textContent = 'Kırmızı araba senin. Alttaki pedallarla sür.';
   const map = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand' };
   const drive = () => { if (g.auto) { g.auto = false; $('ipucu').textContent = 'Kaldırımdaki her şey devrilebilir. Kasislerde yaylanmayı, karda kaymayı dene.'; setTimeout(() => $('ipucu').textContent = '', 9000); } };
-  addEventListener('keydown', e => { const k = map[e.code]; if (k) { if (e.target.closest('nav') && k === 'hand') return; e.preventDefault(); g.keys[k] = true; drive(); } else if (!e.repeat && !e.ctrlKey && !e.metaKey) { if (e.code === 'KeyK') g.beep(g.player, 330, .4); if (e.code === 'KeyR') g.reset(); if (e.code === 'KeyC') g.truck(); } });
+  addEventListener('keydown', e => { const k = map[e.code]; if (k) { if (e.target.closest('button') && k === 'hand') return; e.preventDefault(); g.keys[k] = true; drive(); } else if (!e.repeat && !e.ctrlKey && !e.metaKey) { if (e.code === 'KeyK') g.beep(g.player, 330, .4); if (e.code === 'KeyR') g.reset(); if (e.code === 'KeyC') g.truck(); } });
   addEventListener('keyup', e => { const k = map[e.code]; if (k) g.keys[k] = false; }); addEventListener('blur', () => g.keys = {});
   for (const b of document.querySelectorAll('[data-k]')) { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); g.keys[b.dataset.k] = true; drive(); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => g.keys[b.dataset.k] = false; }
   const tog = (i, f) => $(i).onclick = () => { const v = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', v); f(v); cv.focus(); };
