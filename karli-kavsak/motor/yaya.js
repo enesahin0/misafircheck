@@ -91,7 +91,7 @@ const YVAKIT = {
 };
 const yvakit = (k, ad, ek = {}, e = {}) => ({ ...YVAKIT[k], ad: ad || YVAKIT[k].ad, ...ek, e: { ...YVAKIT[k].e, ...e } });
 function yayaSahne(ad, T) {
-  const Y = YAYA; SAHNE[ad] = { yurur: 1, buz: 1, soguk: 1, toz: rgb(150, 150, 158), bak: [0, 0, 1], yari: 3.7, serit: 1.62, tutus: .74, tutusDis: .74, sertYol: 1, esinti: .45, kamHiz: .9, lamba: [.44, .29, .12], gezen: 0, kapali: 1, zoom: 1.5, sinir: [-44, 44, -35, 30], ipucu2: ' WASD ya da tıklama yürütür, E ile iş görürsün.',
+  const Y = YAYA; SAHNE[ad] = { yurur: 1, dik: 1, buz: 1, soguk: 1, toz: rgb(150, 150, 158), bak: [0, 0, 1], yari: 3.7, serit: 1.62, tutus: .74, tutusDis: .74, sertYol: 1, esinti: .45, kamHiz: .9, lamba: [.44, .29, .12], gezen: 0, kapali: 1, zoom: 1.5, sinir: [-44, 44, -35, 30], ipucu2: ' WASD ya da tıklama yürütür, E ile iş görürsün.',
     yol: [[-68, -46], [-30, -46], [0, -46], [30, -46], [68, -46]].map(([x, y]) => [...UV(x, y), 0]),
     boya(u, v, x, y, d, s, g) { const c = this.yer(u, v, x, y, d, s, g); if (!this.karli || Y.icte(x, y) || !c || c.kuru) return c; const iz = this.iz ? this.iz(x, y, d) : .16; return NO.n(x * .8 + 11, y * .8) * .5 + NO.n(x * 2.1, y * 2.1 + 5) * .3 + g * .2 < iz * .86 ? c.map(q => q * .9 + 14) : firca(TONLAR.KR, u, v, g, .3, .8); },
     basla(g) {
