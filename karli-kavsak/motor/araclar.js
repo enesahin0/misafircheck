@@ -54,11 +54,12 @@ function makeVehicle(kind) {
   const d = KATALOG[kind](), s = d.s; for (const v of s.v) v[2] -= d.com; s.o = s.v.map(v => v.slice());
   const big = d.L > 7, r = big ? .58 : d.L > 5 ? .5 : .43, nx = Math.max(4, Math.round(d.L / (r * 1.7))), sph = [];
   const zs = big ? [.95, 1.9, 2.72] : d.L > 5 ? [.75, 1.6] : [.68], hx = d.L / 2 - r + .06, hy = d.W / 2 - r + .03;
-  for (const z of zs) for (let i = 0; i < nx; i++) for (const y of big ? [-hy, 0, hy] : [-hy, hy]) { const x = lerp(-hx, hx, i / (nx - 1)); if (big && y === 0 && i > 0 && i < nx - 1) continue; if (big && z > 2.3 && x > 2.6) continue; sph.push([x, y, z - d.com, r]); }
+  if (!big) for (const z of zs) for (const s of [-1, 1]) for (const y of [-.36, -.12, .12, .36]) sph.push([s * (d.L / 2 - .3), y * d.W, z - d.com, .3]); // burun ve kuyruk: dört küre, direk aralarına gömülebilir
+  for (const z of zs) for (let i = big ? 0 : 1; i < (big ? nx : nx - 1); i++) for (const y of big ? [-hy, 0, hy] : [-hy, hy]) { const x = lerp(-hx, hx, i / (nx - 1)); if (big && y === 0 && i > 0 && i < nx - 1) continue; if (big && z > 2.3 && x > 2.6) continue; sph.push([x, y, z - d.com, r]); }
   if (d.L < 5) for (const x of [-.75, .05]) for (const y of [-.36, .36]) sph.push([x, y, 1.05 - d.com, .36]);
   const xs = Array.isArray(d.wb) ? d.wb : [d.wb, -d.wb], wheels = [];
   xs.forEach((x, i) => { for (const y of [-d.track, d.track]) wheels.push({ x, y, z: d.rest + d.r - d.sag - d.com, r: d.r, steer: i === 0, len: d.rest - d.sag, spin: 0, slip: 0, off: false }); });
-  return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .34, rest: 0, dim: d, crushMax: big ? .6 : 1.15,
+  return new Body({ kind, shape: s, sph, sph0: sph.map(a => a.slice()), m: d.m, size: [d.L, d.W, d.H * .75], mu: .34, rest: 0, dim: { ...d, kus: (d.L < 5 ? .86 : 1.6) - d.com }, sert: big ? 26 : 44, ezSinir: big ? .8 : 1.25,
     vehicle: { wheels, rest: d.rest, sag: d.sag, damp: d.damp, power: d.power, vmax: d.vmax, grip: 1, maxSteer: big ? .55 : .62, steer: 0, steerNow: 0, throttle: 0, brake: 0, hand: 0, wreck: 0, slip: 0, speed: 0 },
     pan: d.mentese ? { kaput: PAN(), bagaj: PAN(), sag: PAN(), sol: PAN() } : null, sinyal: 0, geri: 0, hp: 1, far: [1, 1], lights: true, fire: 0, heat: 0, soot: 0 });
 }

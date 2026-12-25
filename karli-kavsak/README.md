@@ -10,13 +10,14 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `sahneler.html` | Beş yer, beş hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
-| `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, kalıcı ezilme |
+| `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, ezilme bölgesi |
 | `motor/araclar.js` | Araç modelleri ve yay ayarları |
 | `motor/doga.js` | Meşe, sarıçam, ladin, kavak ve on çalı türü |
-| `motor/nesne.js` | Kaya, levha, korkuluk, moloz, koyun, devrilen sokak lambası |
+| `motor/nesne.js` | Kaya, levha, korkuluk, moloz, koyun, devrilen sokak lambası, beton bariyer, kendiliğinden katılaştırma |
 | `motor/yapi.js` | Ev ve karlı çatı |
 | `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
-| `motor/anadolu.js` | İnsan, eşek, at, kerpiç ev, cami, çeşme, balon, peri bacası |
+| `motor/anadolu.js` | İnsan, eşek, at, çeşme, balon, peri bacası |
+| `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
 | `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve beş sahnenin tanımı |
 | `atolye.js` | Deney masalarının kurulumu |
 | `sahne.js`, `oyun.js` | Karlı kavşak ve ortak oyun döngüsü |

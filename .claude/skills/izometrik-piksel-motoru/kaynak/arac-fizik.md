@@ -14,11 +14,29 @@ Açılınca altındaki boşluk koyu görünür, parça ayrı çizilir ve yolda s
 
 ## Çarpışma
 
-- Gövde küre öbeği, çözüm ardışık itme. Ezilme **kalıcıdır**.
-- İzlenesi kaza 8-10 m/s yaklaşma hızıdır. 15 m/s arabayı buruşuk kâğıda çevirir.
-- Arabalar temas halinde 20-30 derece döner, durur, farları yamuk yanmaya devam eder, 1,5 saniye sonra dörtlüler başlar.
-- Patlama yok. Sıra: temas, parçalar, buhar, birkaç saniye sonra alev.
-- Bir gövde .3 saniyede bir kez parça saçar. Bu sınır kalkarsa sürtünme sırasında yüzlerce parça çıkar.
+**Ezilme bölgesi** (`motor/fizik.js`). Gövde küre öbeğidir. Temas kuvveti küreye özgü akma sınırını (`akma`) geçerse küre geri itilir (`ezKure`), komşusunu sürükler, kabuk (`deri`) kürelere göre yeniden giydirilir. Enerjiyi ezilme yer, geri sekme olmaz.
+
+- Bir küre en çok 1,25 m gider (uzun araçta 0,8). Kabin buruna göre 2,1 kat sert, burun ezildikçe sertleşir.
+- Aynı gövdeye n temas varsa her birinin payı `n^-.75`. Bu olmazsa çok temaslı çarpışma taş gibi sert kalır.
+- 11 m/s ile kafa kafaya yaklaşık 0,9 m, ağaca 1 m ezilme doğru görünür. Çarpışma 0,2-0,3 saniye sürer, anlık değildir.
+- Kafa kafaya: iki araba da **aynı yöne** 20-35 derece döner. Bunun için darbeden sonra 0,7 saniye lastik tutuşu üçte bire iner (yalnız yatay darbede; rampadan inişte değil).
+- Ağaç: burun gövdeyi iki yandan sarar, kaput kabarır. Yaprak 1-2 saniye sonra süzülür.
+- Kamyon durmaz, önündekini sürükler. Momentum her zaman korunur: 900 kiloluk kağnıya 15 m/s ile giren araba 8 m/s ile çıkar.
+- Ezilen teker eğilir (`egri`) ya da kilitlenir (`kilit`), motor güç kaybeder (`guc`).
+
+**Olay sırası** (`hit`, oyun.js). Darbe tek an değil bir olaydır (`b.vur`), hız değişimi birikir ve eşikler sırayla geçilir: 1 kırıntı ve ses, 1,6 kapak açılır, 2,4 far camı, 5 ön cam, 7,5 tampon, 13 kaput kopar.
+
+- Ön cam **ileri**, arabanın çarpmadan önceki hızıyla uçar ve yerde kalır.
+- Araba-araba 10-20 tek piksellik kırıntı, kamyonda 40-80 (sarı turuncu dahil).
+- Farlardan biri yanmaya devam eder. Buhar yaklaşık 1 saniye sonra ince sütun olarak başlar, alev daha sonra.
+- Kamera sarsılmaz. Kopan parçada dış çizgi olmaz, yoksa siyah leke gibi durur.
+
+**İç içe geçme yok.**
+
+- Duran her şey: `katila(S)` yükleme sonunda çizimin 0,45-1,5 m bandını tarar, kutusu ya da direği olmayan yere kendiliğinden direk koyar.
+- Küçük eşya: `S.takim(ad, u, v, açı, [[x0,y0,z0,x1,y1,z1,renk]...], {m, pinned, breakV})`. Duba, kar direği böyle; çarpınca savrulur.
+- Canlı: `Senaryo.sakin` insan ve hayvanı gelen araçtan kaçırır, değecekse gövdenin dışına iter, sonra yerine döndürür. Kimse ezilmez.
+- Büyük hareketli (kağnı): `pinned` gövde yolda taşınır, `b.dagit` darbede parçalarını saçar.
 
 ## Devrilen direk
 

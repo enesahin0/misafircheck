@@ -41,9 +41,9 @@ class Renderer {
         gl_Position=vec4(px/uRes*2.-1.,q.z-.0016,1);gl_PointSize=s;vC=aC*(1.+.15*g*aM.w);vN=aN;float f=floor(aM.x/8.);vT=vec2(mod(aM.x+floor(r*8.),8.),f);}`,
       HEAD + `in vec3 vC,vN;flat in vec2 vT;flat in float vK;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uAt;void main(){int t=int(texelFetch(uAt,ivec2(vT*8.)+ivec2(min(gl_PointCoord*8.,7.9)),0).r*255.+.5);if(t==0)discard;
         float k=t==1?.36:t==2?.70:t==3?1.:1.42;k=mix(1.,k,vK);o0=vec4(vC*k,0);o1=vec4(normalize(vN)*.5+.5,3./255.);}`);
-    this.pLeafH = this.prog(HEAD + ATTR + `out float z;void main(){z=aP.z;gl_Position=aM.w>.5?vec4(9,9,9,1):vec4(aP.xy/${WORLD / 2}.,0,1);gl_PointSize=5.;}`, HEAD + `in float z;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;if(dot(p,p)>.25)discard;o=vec4(z+.25,-z+.45,0,1);}`);
-    this.pH = this.prog(HEAD + ATTR + `out float z;void main(){vec3 p=sway();z=p.z;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
-      HEAD + `in float z;out vec4 o;void main(){o=vec4(z,-z,0,1);}`);
+    this.pLeafH = this.prog(HEAD + ATTR + `out float z;void main(){z=aP.z;gl_Position=aM.w>.5?vec4(9,9,9,1):vec4(aP.xy/${WORLD / 2}.,0,1);gl_PointSize=5.;}`, HEAD + `in float z;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;if(dot(p,p)>.25)discard;o=vec4(-99,-99,z+.25,-z+.45);}`);
+    this.pH = this.prog(HEAD + ATTR + `out float z;flat out float k;void main(){vec3 p=sway();z=p.z;k=aM.x;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
+      HEAD + `in float z;flat in float k;out vec4 o;void main(){o=k>39.&&k<41.?vec4(-99,-99,z,-z):vec4(z,-z,-99,-99);}`);
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
         vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
       HEAD + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(.72,.74,.80,.10);o1=vec4(.5,.5,1,0);}`);
@@ -55,11 +55,11 @@ class Renderer {
       HEAD + NOISE + `in vec4 vC;flat in vec3 vS;out vec4 o;void main(){vec2 p=floor(gl_PointCoord*vS.x)/max(vS.x-1.,1.)*2.-1.;float r=length(p);
         if(vS.y>1.5){float a=floor(max(0.,1.-r)*max(0.,1.-r)*7.+.5)/7.;o=vec4(vC.rgb*a*vC.a,0);return;}
         if(vS.y>.5){o=vec4(vC.rgb,1);return;}float e=.72+.34*h1(vec3(floor(atan(p.y,p.x)*1.9),vS.z,1.));if(r>e)discard;o=vec4(vC.rgb*vC.a,vC.a);}`);
-    const SLAB = `uniform sampler2D uH;float slab(vec3 q,float k){vec2 h=texture(uH,q.xy/${WORLD}.+.5).rg;return clamp(min(h.x-q.z,q.z+h.y)*k,0.,1.);}`;
+    const SLAB = `uniform sampler2D uH;float slab(vec3 q,float k){vec4 h=texture(uH,q.xy/${WORLD}.+.5);return clamp(max(min(h.x-q.z,q.z+h.y),min(h.z-q.z,q.z+h.w))*k,0.,1.);}`;
     this.pSun = this.prog(HEAD + FULL, HEAD + NOISE + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uSun,uSunC,uSky,uGnd;uniform float uCloud,uT,uDag;uniform sampler2D uZ;uniform vec4 uKure[8];uniform int uKn;
       void main(){vec3 n=texture(uN,uv).xyz*2.-1.,p=wpos(uv);vec3 q=p+n*.24;
         vec3 l=mix(uGnd,uSky,pow(clamp(.5+.5*n.z,0.,1.),1.6))*(1.-.10*n.y+.05*n.x);
-        float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.785;vec2 d=vec2(cos(a),sin(a))*(i%2==0?.3:.75);vec2 h=texture(uH,(q.xy+d)/${WORLD}.+.5).rg;ao+=clamp((h.x-q.z)*1.2,0.,1.)*clamp(1.4-(-h.y-q.z)*1.1,0.,1.);}
+        float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.785;vec2 d=vec2(cos(a),sin(a))*(i%2==0?.3:.75);vec4 h=texture(uH,(q.xy+d)/${WORLD}.+.5);ao+=max(clamp((h.x-q.z)*1.2,0.,1.)*clamp(1.4-(-h.y-q.z)*1.1,0.,1.),clamp((h.z-q.z)*1.2,0.,1.)*clamp(1.4-(-h.w-q.z)*1.1,0.,1.));}
         l*=1.-.62*ao/8.;
         float nl=dot(n,uSun);if(nl>0.&&uSunC.r+uSunC.b>.01){float occ=0.;float t=.08;for(int i=1;i<62;i++){t+=i<34?.2:.42;vec3 s=q+uSun*t;if(t>17.||occ>.98)break;occ=max(occ,slab(s,7./(1.+t*.35)));}
           if(uDag>.5&&occ<.98){float g=.6;for(int i=0;i<44;i++){g+=.5+g*.055;vec3 s=p+n*.3+uSun*g;float h=texture(uZ,s.xy/${WORLD}.+.5).r;occ=max(occ,clamp((h-s.z)*1.6/(1.+g*.05),0.,1.));if(g>90.||occ>.98||max(abs(s.x),abs(s.y))>63.)break;}}
@@ -97,7 +97,7 @@ class Renderer {
         else if(uView==0){vec2 q=f/uRes-.5;c*=1.-dot(q,q)*uVig;c+=uFl;}
         o=vec4(c,1);}`);
     this.pTrack = this.prog(HEAD + `layout(location=0)in vec3 aP;layout(location=1)in vec4 aC;out vec4 vC;void main(){vC=aC;gl_Position=vec4(aP.xy/${WORLD / 2}.,0,1);}`, HEAD + `in vec4 vC;out vec4 o;void main(){o=vC;}`);
-    this.hStatic = this.tex(HRES, HRES, gl.RG16F, gl.LINEAR); this.hDyn = this.tex(HRES, HRES, gl.RG16F, gl.LINEAR);
+    this.hStatic = this.tex(HRES, HRES, gl.RGBA16F, gl.LINEAR); this.hDyn = this.tex(HRES, HRES, gl.RGBA16F, gl.LINEAR);
     this.fHS = this.fbo([this.hStatic]); this.fHD = this.fbo([this.hDyn]);
     this.empty = gl.createVertexArray();
     this.dyn = this.buffer(null, true); this.dleaf = this.buffer(null, true); this.part = this.partBuffer(); this.soft = this.partBuffer(); this.trk = this.partBuffer();
@@ -143,7 +143,7 @@ class Renderer {
   setStatic(mesh) {
     const gl = this.gl; if (this.stat) this.fill(this.stat, mesh.a, STRIDE, true); else this.stat = this.buffer(new Float32Array(mesh.a));
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST);
-    gl.clearColor(-30, -50, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
+    gl.clearColor(-30, -50, -30, -50); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
   }
   heights(b, t) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
   // Rüzgâr: esinti dalgası geçerken yapraklar BİRLİKTE 1 piksel yatar, sonra döner; arada durur. Damga şekli zamanla değişmez (kaynama yapar).

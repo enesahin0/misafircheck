@@ -17,6 +17,20 @@ const s = ev(m, x, y, 11, 6, { seed: 3, hatil: 1, kar: .9, isik: .5, id: 20 });
 scene.chimneys.push(...s.baca);
 ```
 
+## Anadolu yapıları (`motor/mimari.js`)
+
+`konak`, `tasEv`, `kerpicEv` hepsi `(S, x0, y0, en, boy, {id, seed, duvar, cati, isik, kar})` alır. Ayrıca `serander`, `avluKapi`, `cami(S, x, y, {id, w, H, kar})`. Atölyede "Anadolu evleri" ve "Cami" masaları.
+
+- **Biçimi doku değil çizgi anlatır.** Duvar düz tek renk; üstüne 1 piksel hatıl, köşe direği, söve. Taş yalnız alt katta, birkaç soluk derz ve almaşık köşe taşı.
+- **Konak**: taş alt kat + kireç sıvalı üst kat, üst kat 0,5 m taşar, ortada eliböğründeli cumba ve kendi küçük çatısı. Üst pencereler ince uzun (0,5 x 1,4 m), ikişerli üçerli.
+- **Saçak dar olsun (0,35-0,45 m).** 30 derecelik kamerada geniş saçak üst katı tümden örter.
+- **Kırma çatı**: kiremit sıraları eğim boyunca iner, mahya ve sırt çizgisi açık. Dış çizgi kimliği 8-127; sert siyah çizgi çatıyla duvarı koparır.
+- **Toprak dam**: ince kenar, altında yuvarlak hezen uçları, üstünde loğ taşı ya da serili biber. Kalın dam evi mantar yapar.
+- **Kubbe**: normali yumuşak ver, 24 dilimden her üçüncüsünü koyult. Düz yüzlü kubbe top gibi durur. Altında pencereli sekizgen kasnak.
+- **Revak**: sütun, başlık, kemer ayağı birbirine değmeli; 2 piksel boşluk bile çatıyı havada gösterir.
+- **Minare**: kaide `MAT.ALTKAT` ile ikinci gölge katına yazılır. Yoksa şerefeyle kaide arasındaki gövde kendi gölgesinde kapkara kalır.
+- Yerleşim: konaklar meydanda, taş evler yol boyunda, toprak damlılar yamaçta. Öndeki ev camiyi örtmesin.
+
 ## Yol
 
 - Asfalt yol boyunca uzayan 1 piksellik çizikler, birkaç yuvarlak koyu leke, seyrek açık benek.

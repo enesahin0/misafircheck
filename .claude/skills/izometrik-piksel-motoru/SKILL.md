@@ -15,7 +15,7 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
 4. **Dış çizgi 1 piksel ve gövdenin DIŞINDA.** Araçta sabit koyu (22,24,20), gece gündüz aynı. Kaya, boru, evde kendi renginin koyusu. Bitki, ince levha, direk ve hayvanda hiç yok.
 5. **Üst yüzler açık, yan yüzler çok koyu.** Üst kenar pikseli yaklaşık %17 daha açık. Hacmi bu verir, doku değil.
 6. **Işık kısık.** Lambanın altındaki kar bile en çok (170,150,130) civarı. Sahne patlıyorsa lambayı kıs, ortam ışığını yükselt.
-7. **Az parça.** Kazada 10-20 adet 1 piksellik parça. Yüzlerce parça hemen sahte durur.
+7. **Az parça.** Kazada 10-20 adet 1 piksellik parça (kamyonda 40-80). Yüzlerce parça hemen sahte durur.
 8. **Doku yok denecek kadar az.** Duvar düz renk, zemin 4-5 düz ton ve kısa yatay fırça vuruşu.
 
 ## İş sırası
