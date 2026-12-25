@@ -45,7 +45,7 @@ const unit = {};
 const ugeo = (k, f) => unit[k] || (unit[k] = (g => g.index ? g.toNonIndexed() : g)(f()));
 const _m = new M4, _q = new Quat, _e = new THREE.Euler, _p = new V3, _s = new V3, _nm = new THREE.Matrix3, _c = new THREE.Color, _t = new V3;
 class Geo {
-  constructor() { this.P = []; this.N = []; this.C = []; this.base = null; }
+  constructor() { this.P = []; this.N = []; this.C = []; this.H = []; this.J = []; this.base = null; }
   add(g, m, col, o = {}) {
     if (this.base) m = _m2.multiplyMatrices(this.base, m);
     const p = g.attributes.position, n = g.attributes.normal; _nm.getNormalMatrix(m); _c.set(col);
@@ -60,7 +60,7 @@ class Geo {
         _t.set(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx).normalize();
         for (let k = 0; k < 3; k++) this.N.push(_t.x, _t.y, _t.z);
       }
-      for (let k = 0; k < 3; k++) this.C.push(_c.r * j, _c.g * j, _c.b * j, e);
+      for (let k = 0; k < 3; k++) { this.C.push(_c.r * j, _c.g * j, _c.b * j, e); this.H.push(col); this.J.push(j); }
     }
     return this;
   }
@@ -82,7 +82,7 @@ class Geo {
     if (this.base) [a, b, c] = [a, b, c].map(v => new V3(...v).applyMatrix4(this.base).toArray());
     _c.set(col); const j = 1 + (rnd() - .5) * 2 * (o.jit ?? .05);
     const n = new V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new V3(c[0] - a[0], c[1] - a[1], c[2] - a[2])).normalize();
-    for (const v of [a, b, c]) { this.P.push(...v); this.N.push(n.x, n.y, n.z); this.C.push(_c.r * j, _c.g * j, _c.b * j, o.emi || 0); }
+    for (const v of [a, b, c]) { this.P.push(...v); this.N.push(n.x, n.y, n.z); this.C.push(_c.r * j, _c.g * j, _c.b * j, o.emi || 0); this.H.push(col); this.J.push(j); }
     return this;
   }
   quad(a, b, c, d, col, o) { return this.tri(a, b, c, col, o).tri(a, c, d, col, o); }
@@ -90,7 +90,7 @@ class Geo {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
-    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4));
+    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4)); boya.kaydet(g.attributes.aCol, this.H, this.J);
     return g;
   }
 }

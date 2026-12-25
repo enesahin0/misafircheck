@@ -1,7 +1,8 @@
-// Renk paletleri. Yeşiller (ot, yaprak), maviler (gök, su), gölge ve ışık ayrı ayrı boyanır; ten ve ahşap yerinde kalır.
+// Renk seçenekleri: Bozkır gerçek boya takımıdır (boya.js), ötekiler eski boyanın üstüne ton. Yeşiller (ot, yaprak), maviler (gök, su), gölge ve ışık ayrı ayrı boyanır; ten ve ahşap yerinde kalır.
 // yesil / mavi: [renk kayması (derece), doygunluk, parlaklık], hepsi: [doygunluk, karşıtlık, parlaklık, siyahın yükselmesi]
 const RENK = [
-  { id: 'asil', ad: 'Şimdiki', yesil: [0, 1, 1], mavi: [0, 1, 1], hepsi: [1, 1, 1, 0], golge: 0xffffff, isik: 0xffffff, ui: ['#4a2d26', '#f3dfb4', '#e2c48d', '#2b1c26'] },
+  { id: 'bozkir', ad: 'Bozkır', boya: 1, yesil: [0, 1, 1], mavi: [0, 1, 1], hepsi: [1, 1, 1, 0], golge: 0xffffff, isik: 0xffffff, ui: ['#2f241a', '#e6d5b2', '#b98d54', '#1b140d'] },
+  { id: 'asil', ad: 'Eski', yesil: [0, 1, 1], mavi: [0, 1, 1], hepsi: [1, 1, 1, 0], golge: 0xffffff, isik: 0xffffff, ui: ['#4a2d26', '#f3dfb4', '#e2c48d', '#2b1c26'] },
   { id: 'canli', ad: 'Canlı', yesil: [-4, 1.1, 1.08], mavi: [4, 1.2, 1.05], hepsi: [1.12, 1.08, 1.06, 0], golge: 0xf0ecff, isik: 0xfffbec, ui: ['#7a2438', '#fff0b8', '#ffc861', '#33142b'] },
   { id: 'karanlik', ad: 'Karanlık', yesil: [26, .62, .72], mavi: [12, .7, .5], hepsi: [.9, 1.3, .8, 0], golge: 0xb4c4ec, isik: 0xffe2bd, ui: ['#1f1a24', '#cdb892', '#97805f', '#0f0c14'] },
   { id: 'soluk', ad: 'Soluk', yesil: [-4, .74, 1.12], mavi: [4, .74, 1.12], hepsi: [.76, .82, 1.1, .1], golge: 0xf2ecf8, isik: 0xfffaf0, ui: ['#6d5f57', '#f1e9d8', '#d3c5ab', '#3e3636'] },
@@ -24,6 +25,6 @@ vec3 boya(vec3 c){
   c*=mix(uGo,uIs,smoothstep(.12,.78,l)); float ka=uHe.w*(1.-uNight*.65); return c*(1.-ka)+ka*vec3(1.,.97,1.); }
 `,
   hedef(i) { const r = RENK[i], c = h => { _c1.set(h); return [_c1.r, _c1.g, _c1.b]; }; return [...r.yesil, ...r.mavi, ...r.hepsi, ...c(r.golge), ...c(r.isik)]; },
-  sec(i, aninda) { this.secili = i; const h = document.documentElement.style; ['--wood', '--pap', '--pap2', '--ink'].forEach((k, j) => h.setProperty(k, RENK[i].ui[j])); if (aninda) this.v = this.hedef(i); },
+  sec(i, aninda) { this.secili = i; boya.sec(RENK[i].boya || 0); const h = document.documentElement.style; ['--wood', '--pap', '--pap2', '--ink'].forEach((k, j) => h.setProperty(k, RENK[i].ui[j])); if (aninda) this.v = this.hedef(i); },
   adim(dt) { const h = this.hedef(this.secili), v = this.v ??= h.slice(), u = this.uni; for (let i = 0; i < v.length; i++) v[i] = damp(v[i], h[i], 5, dt); u.uYe.value.fromArray(v, 0); u.uMa.value.fromArray(v, 3); u.uHe.value.fromArray(v, 6); u.uGo.value.fromArray(v, 10); u.uIs.value.fromArray(v, 13); }
 };

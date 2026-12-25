@@ -3,11 +3,11 @@ const U = {
   uTime: { value: 0 }, uPass: { value: 0 }, uSun: { value: new V3(.5, .7, .3) }, uSunC: { value: new V3(1, 1, 1) }, uAmb: { value: new V3(.4, .4, .5) },
   uNight: { value: 0 }, uShadowM: { value: new M4 }, tShadow: { value: null }, uPL: { value: [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: [...Array(8)].map(() => new V3) },
   uWaterY: { value: .3 }, uUpp: { value: .06 }, uWind: { value: new THREE.Vector4(1, 0, 0, .4) }, uCloud: { value: 1 }, uSky0: { value: new V3 }, uSky1: { value: new V3 },
-  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }
+  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni
 };
 const GL_COMMON = `
 uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
-uniform vec4 uPL[8]; uniform vec3 uPC[8]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
+uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 `;
@@ -26,7 +26,7 @@ vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
   float am=floor((N.y*.5+.5)*3.+.35+b*.1)/3.;
   // gölgeler soğuğa, ışık sıcağa kayar; ton basamakları elle seçilmiş palet gibi durur
   vec3 c=a*(uAmb*mix(.72,1.12,am)+uSunC*q);
-  c=mix(c,c*vec3(.86,.92,1.16),(1.-q)*.55);
+  c=mix(c,c*${boyaGL('golge')},(1.-q)*.55);
   vec3 pl=vec3(0);
   for(int i=0;i<8;i++){vec3 v=uPL[i].xyz-P;float r=uPL[i].w,l=length(v);if(l<r){float k=1.-l/r;k=k*k*(.45+.55*max(dot(N,v/l),0.));k=floor(k*6.+.5+b*.5)/6.;pl+=uPC[i]*k;}}
   c+=a*pl*1.5;
@@ -84,7 +84,7 @@ vec3 sky(ivec2 p){
   vec2 q=vec2(float(p.x)+uYaw*260.,float(p.y));
   float st=h21(floor(q)); if(st>.9975) c+=uNight*(.35+.65*step(.4,fract(st*913.+uTime*.25*fract(st*77.))));
   vec2 k=q/vec2(78.,26.)+vec2(uTime*.02,0.); float n=vn(k)*.6+vn(k*2.3+4.)*.28+vn(k*5.1)*.12;
-  float cl=floor(smoothstep(.5,.78,n+b*.05)*3.+.5)/3.; c=mix(c,mix(c,vec3(1.,.96,.93)*mix(1.,.3,uNight)+uSky1*.12,.55),cl*.8);
+  float cl=floor(smoothstep(.5,.78,n+b*.05+${boyaGL('ayar2')}.x)*3.+.5)/3.; c=mix(c,mix(c,${boyaGL('bulut')}*mix(1.,.3,uNight)+uSky1*.12,${boyaGL('ayar1')}.z),cl*.8);
   return c;}
 void main(){
   ivec2 p=ivec2(gl_FragCoord.xy); hi=ivec2(uRes)-1; float d=dz(p); vec4 n=nm(p);
@@ -99,8 +99,8 @@ void main(){
     occ+=max(0.,dot(vn3,v/max(l,1e-3))-.22)*step(l,1.1); }
   float ao=floor(clamp(occ/10.*3.2,0.,1.)*4.+.5)/4.;
   c*=1.-ao*.42*step(.3,n.a);
-  c=mix(c,c*vec3(1.32,1.27,1.16)+.012,ridge*step(.7,n.a)*(1.-far));
-  c=mix(c,c*vec3(.42,.38,.5),far*smoothstep(.2,.9,n.a));
+  c=mix(c,c*${boyaGL('kenar')}+.012,ridge*step(.7,n.a)*(1.-far));
+  c=mix(c,c*${boyaGL('cizgi')},far*smoothstep(.2,.9,n.a));
   o=vec4(c,1.); }`);
     this.final = fsq({ tD: { value: this.D.texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, ...renk.uni }, renk.glsl + `
 uniform sampler2D tD; uniform float uPx,uFlash; uniform vec2 uOff; out vec4 o;
@@ -181,7 +181,7 @@ void main(){
   // kostik ağı
   vec2 cq=vW.xz*1.5; float ca=abs(vn(cq+uTime*.5)-.5)+abs(vn(cq*1.3-uTime*.4+5.)-.5); under*=1.+step(ca,.13)*.38*sh*(1.-uNight)*smoothstep(.04,.3,t2)*smoothstep(1.5,.4,t2);
   float k=floor(clamp(1.-exp(-t2*1.55),0.,1.)*5.+.5+b*.5)/5.;
-  vec3 deep=mix(vec3(.16,.56,.6),vec3(.05,.27,.42),clamp(t2*.75,0.,1.)); vec3 c=mix(under*mix(vec3(1.),vec3(.62,.9,.92),min(k*2.,1.)),deep*L,k*.86);
+  vec3 deep=mix(${boyaGL('su1')},${boyaGL('su2')},clamp(t2*.75,0.,1.)); vec3 c=mix(under*mix(vec3(1.),${boyaGL('suTon')},min(k*2.,1.)),deep*L,k*.86);
   // yansıma
   vec2 off=vec2(N.x*uRight.x+N.z*uRight.z,N.x*uUp.x+N.z*uUp.z)*vec2(16.,34.); ivec2 rp=ivec2(int(uRes.x)-1-p.x-int(round(off.x)),p.y+int(round(off.y+(vW.y-uWaterY)/uUpp)));
   vec4 rc=texelFetch(tM,clamp(rp,ivec2(0),ivec2(uRes)-1),0); vec3 skyc=mix(uSky0,uSky1,.45)*1.02;
@@ -192,7 +192,7 @@ void main(){
   float f=flowN(vW.xz,vF.yz,1.7); c+=L*.13*step(.62,f)*smoothstep(.25,.9,sp);
   float turb=smoothstep(1.15,3.2,sp)*.62+smoothstep(.1,.35,1.-vN.y)*.35; float foam=step(1.-turb,f+.02);
   float sho=th+(vn(vW.xz*3.+uTime*.35)-.5)*.1; foam=max(foam,step(sho,.045+.035*sin(uTime*1.1+vW.x*1.7+vW.z)));
-  c=mix(c,vec3(.93,.98,1.)*(L*.88+.05),foam*.86);
+  c=mix(c,${boyaGL('kopuk')}*(L*.88+.05),foam*.86);
   for(int i=0;i<8;i++){vec3 v=uPL[i].xyz-vW;float r=uPL[i].w*1.1,l=length(v);if(l<r){float kk=1.-l/r;vec3 h2=normalize(v/l-uFwd);c+=uPC[i]*(kk*kk*.12+step(.965,dot(normalize(N+vec3(vn(vW.xz*6.+uTime)-.5,0.,vn(vW.zx*6.-uTime)-.5)*.3),h2))*kk*.75);}}
   o=vec4(c,1.); }`
   });
