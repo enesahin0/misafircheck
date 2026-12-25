@@ -1,0 +1,79 @@
+---
+name: yonetmen
+description: Bu depodaki izometrik piksel oyunumuzun sahnelerinden Instagram için sinematik video üretir. Reels, içerik, bölüm, tanıtım videosu, film planı, çekim, kadraj, mevsim, hava, gece gündüz ya da ışık istendiğinde; "içerik üret", "video çıkar", "yeni bölüm", "takvime ekle" dendiğinde kullan. Oyunun kendisini geliştirmek için değildir.
+---
+
+# Yönetmen
+
+Oyunun kendi motoruyla içerik filmi çekeriz. Film bir plandır (JSON). Aynı plan her makinede aynı videoyu verir. Oyunun kodu başka sohbette gelişir: burada yalnız `karli-kavsak/film/` altına yaz. Motorda ya da sahnede bir eksik görürsen düzeltme, kullanıcıya söyle.
+
+## Değişmeyen kurallar
+
+1. **Açı tek:** hep aynı izometrik bakış. Göz hizası, kabin, başka yön yok, önerme de. Bazen yakına girilir, o kadar.
+2. **Zenginlik havadan ve ışıktan gelir:** mevsim, hava durumu, günün saati, lambalar. Her filmde bunlardan en az biri hikâyenin parçası olsun.
+3. **Loş kal.** Karanlıkta bir iki sıcak ışık, gerisi gölge. Her yeri aydınlatma.
+4. **Az kesme, yavaş kamera.** Çekim 3 ile 7 saniye. Bir çekimde ya kamera ya ışık değişsin, ikisi birden hızlı değişmesin.
+5. İnce ayrıntı ara: çay tepsisi, buğulu cam, köpek, geç yanan pencere.
+6. Gerçek kişi, marka, plaka, yaralı insan yok. Telifli müzik depoya girmez; şarkıyı kullanıcı verir, `--muzik` ile eklenir.
+7. Yazı kısa ve gündelik Türkçe olur: "Saat dört." Büyük laf, ünlem, etiket yığını yok.
+
+## İş sırası
+
+1. `film/icerik/seriler.md` ve `film/icerik/takvim.md` oku. Yeni bölüm hangi seriye giriyor, son bölümde hangi yer ve hava kullanıldı? Üst üste aynı yeri ve aynı havayı verme.
+2. Planı yaz: `film/planlar/<ad>.json`. Adını `film/planlar/liste.json` içine ekle, masada "Hazır filmler" altında görünür.
+3. Önce kare bak: `node film/cek.js film/planlar/<ad>.json --bak --cikti /tmp/x.png`. Bir dakikadan kısa sürer. Kareyi gerçekten aç ve bak.
+4. Düzelt, tekrar bak. En az iki tur. Bakılacaklar aşağıda.
+5. Kullanıcıya önce bu kare tablosunu gönder. Beğenirse videoyu çek: `node film/cek.js film/planlar/<ad>.json --cikti <ad>.mp4`. Bir saniyelik video dört çekirdekte yaklaşık 15 saniye sürer, arkada çalıştır.
+6. Takvimde satırı güncelle. Paylaşımı kullanıcı yapar.
+
+## Bakılacaklar
+
+- [ ] Konu ortadaki üçte ikide mi? Reels üstten yüzde 13, alttan yüzde 20 yeri kapatır.
+- [ ] İlk saniyede bir şey oluyor mu? İlk çekimde karanlıktan açılma en çok 0,7 saniye.
+- [ ] Yazı parlak tabelanın üstüne gelmiyor mu? Gelirse `yer` ya da `bak` değiştir.
+- [ ] Çok karanlık mı? Telefonda sokakta izlenecek. `gok` değerini 0,05 artır ya da `poz` 1,1 yap.
+- [ ] İnsanlar yürüyor mu, yoksa o saniyede sahne boş mu? `an` değerini kaydır.
+
+## Plan
+
+```json
+{ "ad": "Tipide mola", "boy": "9:16", "altyazi": true, "cekimler": [
+  { "sahne": "tesis", "an": 6, "sure": 5, "k": [6.4, 7.2], "bak": [1, -9],
+    "isik": { "mevsimAd": "karakis", "hava": "tipi", "saat": 5.5 },
+    "yazi": [{ "m": "Yol kapanmış.", "t": 1.2, "s": 3, "yer": "ust", "boy": "orta" }], "gir": "karart" } ] }
+```
+
+| Alan | Anlamı |
+|---|---|
+| `boy` | `9:16`, `4:5`, `1:1`, `16:9`, `21:9` |
+| `sahne`, `vakit` | `sahneler/*.js` içindeki ad ve sahnenin kendi hâli (boşsa varsayılan) |
+| `an` | Sahnenin kaçıncı saniyesinden başlasın. Önceki çekimin `an + sure` değeri verilirse olay kesintisiz sürer |
+| `sure`, `hiz` | Saniye; hız 0.25, 0.5, 1, 2, 4 |
+| `k` | Yakınlık `[baş, son]`: çok geniş 5, geniş 7, orta 10, yakın 14, detay 20 |
+| `bak`, `bak2` | Kameranın baktığı yer (dünya x, y); `bak2` varsa oraya süzülür |
+| `takip` | `{ "tur": "kisi" ya da "arac", "no": n }`. Numarayı masada dokunarak bul |
+| `el`, `eg` | Elde kamera titremesi (0 ile 1); `duz` sabit hızda kayar |
+| `gir`, `cik` | `karart` |
+| `yazi` | `m` metin, `t` başlangıç, `s` süre, `yer` ust/orta/alt, `boy` kucuk/orta/buyuk |
+| `isik`, `isik2` | Işık. `isik2` varsa çekim boyunca birinden ötekine kayar |
+| `olay` | `mola`: tesise ikinci otobüs, koşan köpek, tuvalet molası veren araba |
+
+## Işık, mevsim, hava
+
+Üç katman üst üste biner, sonra tek tek ayar yazılabilir:
+
+1. **Saat** `saat`: 0 ile 24. Güneş mevsime göre doğar ve batar (kışın 8.00 ile 17.24, yazın 5.24 ile 20.36), gölge döner, lambalar kendiliğinden yanar. `isik.saat` 5, `isik2.saat` 22 bütün bir günü geçirir.
+2. **Mevsim** `mevsimAd`: taze, cicek, yaz, kurak, guz, dokum, ilkkar, kis, karakis, erime.
+3. **Hava** `hava`: acik, bulutlu, kapali, pus, sisli, yersis, cise, saganak, firtina, sonrasi, ayaz, serpin, lapa, tipi, toz, sicak, ruzgarli.
+
+Hazır ışık `recete` saatin yerine geçer: asil, safak, sabah, ogle, altin, kizil, mavi, gece, ay, tek, kapali, sisli, floresan, bozkir, firtina, siluet.
+
+Tek tek: `gunYon` (0 sağdan, 90 arkadan, 180 soldan), `gunYuk` 4 ile 88, `gun`, `gunSicak` -1 ile 1, `gok`, `gokSicak`, `lamba`, `los` 0 ile 1, `sis`, `yerSis`, `kap` (kapalı gök), `toz`, `bulut`, `simsek`, `kar`, `iri`, `ortu`, `yagmur`, `islak`, `ruzgar`, `yaprak`, `poz`, `kon`, `doy`, `ton`, `vig`, `siyah`, `golge` (yok, mavi, petrol, yesil, mor, kahve).
+
+Sahneye ışık koymak: `isiklar: [{ "x": 3, "y": -12, "z": 2.4, "r": 9, "guc": 1, "renk": "ampul" }]`. Renkler: ampul, mum, floresan, beyaz, ay, neon, kirmizi, yesil, ates, siren, tv.
+
+İyi çalışanlar: güneş arkadan ve alçakta (`gunYon` 60 ile 120, `gunYuk` 10 ile 20). Yağmur sonrası gece neon. Kar yağarken tek sokak lambası. Kapalı havada tek sıcak pencere.
+
+## Masa
+
+`yonetmen.html` aynı planı elle kurdurur: kullanıcı orada ışığı ayarlar, Plan sekmesinden kopyalayıp sohbete yapıştırır. Yapıştırılan planı olduğu gibi al, üstüne çalış.

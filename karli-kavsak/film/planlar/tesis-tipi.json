@@ -1,0 +1,69 @@
+{
+ "ad": "Tipide mola",
+ "boy": "9:16",
+ "cekimler": [
+  {
+   "sahne": "tesis",
+   "an": 6,
+   "sure": 5,
+   "k": [
+    6.4,
+    7.2
+   ],
+   "bak": [
+    1,
+    -9
+   ],
+   "isik": {
+    "mevsimAd": "karakis",
+    "hava": "tipi",
+    "los": 0.1
+   },
+   "gir": "karart",
+   "yazi": [
+    {
+     "m": "Yol kapanmış.",
+     "t": 1.2,
+     "s": 3,
+     "yer": "ust"
+    }
+   ]
+  },
+  {
+   "sahne": "tesis",
+   "an": 24,
+   "sure": 5,
+   "k": [
+    9,
+    10
+   ],
+   "bak": [
+    2,
+    -12.5
+   ],
+   "isik": {
+    "mevsimAd": "karakis",
+    "hava": "lapa"
+   }
+  },
+  {
+   "sahne": "tesis",
+   "an": 36,
+   "sure": 5,
+   "k": [
+    11.5,
+    10
+   ],
+   "bak": [
+    -2,
+    -11.5
+   ],
+   "isik": {
+    "mevsimAd": "karakis",
+    "hava": "lapa",
+    "los": 0.1
+   },
+   "cik": "karart"
+  }
+ ]
+}

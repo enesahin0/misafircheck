@@ -1,0 +1,101 @@
+{
+ "ad": "Köyde dört mevsim",
+ "boy": "9:16",
+ "altyazi": false,
+ "cekimler": [
+  {
+   "sahne": "koy",
+   "an": 8,
+   "sure": 3.2,
+   "k": [
+    6.4,
+    6.7
+   ],
+   "bak": [
+    2,
+    -3
+   ],
+   "isik": {
+    "mevsimAd": "cicek",
+    "saat": 9
+   },
+   "gir": "karart",
+   "yazi": [
+    {
+     "m": "Aynı köy.",
+     "t": 0.6,
+     "s": 2.4,
+     "yer": "ust"
+    }
+   ]
+  },
+  {
+   "sahne": "koy",
+   "an": 11.2,
+   "sure": 3.2,
+   "k": [
+    6.7,
+    7.0
+   ],
+   "bak": [
+    2,
+    -3
+   ],
+   "isik": {
+    "mevsimAd": "kurak",
+    "hava": "sicak",
+    "saat": 13
+   }
+  },
+  {
+   "sahne": "koy",
+   "an": 14.4,
+   "sure": 3.2,
+   "k": [
+    7.0,
+    7.3
+   ],
+   "bak": [
+    2,
+    -3
+   ],
+   "isik": {
+    "mevsimAd": "guz",
+    "hava": "ruzgarli",
+    "saat": 17.2
+   }
+  },
+  {
+   "sahne": "koy",
+   "an": 17.6,
+   "sure": 4.4,
+   "k": [
+    7.3,
+    7.8
+   ],
+   "bak": [
+    2,
+    -3
+   ],
+   "isik": {
+    "mevsimAd": "karakis",
+    "hava": "lapa",
+    "saat": 15.4
+   },
+   "isik2": {
+    "mevsimAd": "karakis",
+    "hava": "lapa",
+    "saat": 17.7
+   },
+   "cik": "karart",
+   "yazi": [
+    {
+     "m": "Dört mevsim.",
+     "t": 1,
+     "s": 2.6,
+     "yer": "ust"
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,8 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
 | `sahneler.html` | On yedi yer, on yedi hikâye. Yol hikâyeleri: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı, uzun yol (bitmez, arabanın içinden de izlenir). Yürünen yerlerin ilki dinlenme tesisi (gece dört, yaya oynanır: perona yanaşan otobüs, cam yıkayanlar, tepsili çaycı, tuvalet sırası). Yürünen yerler: dinlenme tesisi, taşra garı, kışın sahil, araba vapuru, hastane acili, sanayi sitesi, benzinlik ve kantar, otogar |
+| `yonetmen.html` | Yönetmen masası: içerik filmleri için sahne, kadraj, günün saati, mevsim, hava, ışık, yazı. Planı kaydeder, videoyu çeker |
+| `film/` | `film.js` film motoru, `cek.js` plandan mp4, `planlar/` film planları, `icerik/` seriler ve takvim, `olay/` yalnız filmde olan olaylar. Kurallar: `.claude/skills/yonetmen/` |
 | `arayuz.css`, `arayuz.js` | Dört sayfanın ortak arayüzü: üç simge, menü (M ya da Esc) ve dokunmatik pedallar |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |

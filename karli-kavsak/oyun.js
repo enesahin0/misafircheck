@@ -162,6 +162,7 @@ class Game {
         if (b.sinyal && Math.sin(this.t * 8.5) > -.1) for (const s of [-1, 1]) if (b.sinyal === 3 || b.sinyal === (s > 0 ? 1 : 2)) for (const e of [-1, 1]) L.push({ p: b.at([e * (h + .35), s * b.dim.W * .42, .55]), c: V.mul([1.35, .62, -.34], E.lamp < .3 ? .2 : Math.max(.45, lit)), r: E.lamp < .3 ? 1.7 : 2.7, near: .5 }); }
       if (b.fire > .05) { const f = b.fire * (.75 + .25 * Math.sin(this.t * 19) * Math.sin(this.t * 31 + 1) + .15 * this.rnd()); L.push({ p: b.at([h - .7, 0, 1.6]), c: V.mul([1.5, .86, .36], f * lerp(.3, 1, E.lamp)), r: 11, near: 1 }); halo(b.at([h - .7, 0, 1]), 3, [1, .5, .2], .16 * f); }
     }
+    if (this.ekIsik) this.ekIsik(L, halo); // film ışıkçısının elle koyduğu ışıklar
     const fires = this.phys.bodies.filter(b => b.fire > .1).concat(this.scene.fires || []), etki = this.etki || []; for (const e of etki) { e.ciz(this, m, L, soft, halo); if (e.havuz) fires.push(...e.havuz); }
     for (const p of this.parts) parts.push(...p.p, ...p.c, p.em ? 1 : 0, Math.max(1, Math.round(p.s * ppm)), 0, 0);
     // Düz tonlar: yaş basamaklı, duman kütlesi tek leke gibi birleşir. Açık tonlar önce, siyah damar en üstte.
@@ -169,7 +170,7 @@ class Game {
     this.soft.sort((a, b) => (a.k * 9 + (a.t || 0)) - (b.k * 9 + (b.t || 0)));
     for (const p of this.soft) { const age = 1 - p.l / p.m; let c, a = 1; if (p.k === 1) c = ALEV[clamp(Math.floor(age * 3.4 + 2.6 - p.h * 1.9 + this.rnd() * .8), 0, 5)].map(v => v / 255); else { a = p.c ? p.a * (age > .75 ? .35 : age > .45 ? .7 : 1) : age > .88 ? .25 : age > .72 ? .55 : .93; c = p.c || DUMAN[p.t][Math.min(3, age * 4.4 | 0)].map(v => v / 255); const k = E.amb; let r = 0; for (const f of fires) { const q = V.sub(p.p, f.p), d = q[0] * q[0] + q[1] * q[1] + q[2] * q[2]; r += f.fire * .55 / (1 + d * .3 / (f.guc || 1)); } r = Math.min(r, .85); c = [Math.min(1, c[0] * (k + r)), Math.min(1, c[1] * (k + r * .66)), Math.min(1, c[2] * (k + r * .4))]; } soft.push(...p.p, ...c, a, Math.max(1, Math.round((p.k ? p.s : p.s * 2) * ppm)), p.k, p.r); }
     for (const e of etki) if (e.ust) e.ust(this, soft);
-    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow > 1 ? this.snow : this.snow ? 1000 : 0, ust: !this.acikCati, buz: this.buz, yagmur: this.yagis || 0, islak: this.islak || 0, gust: this.gust, akinti: this.akinti, kure: this.kure, leaves: this.yaprak, env: E, ic: this.icK, flash: this.calm ? 0 : this.flash }); this.tracks = [];
+    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow > 1 ? this.snow : this.snow ? 1000 : 0, ust: !this.acikCati, buz: this.buz, yagmur: this.yagis || 0, islak: this.islak || 0, gust: this.gust, akinti: this.akinti, kure: this.kure, leaves: this.yaprak, mevsim: this.mevsim, ortu: this.ortu, tane: this.tane, karRuz: this.karRuz, karIri: this.karIri, karPar: this.karPar, kutu: this.kutu, env: E, ic: this.icK, flash: this.calm ? 0 : this.flash }); this.tracks = [];
   }
   resize() {
     const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }

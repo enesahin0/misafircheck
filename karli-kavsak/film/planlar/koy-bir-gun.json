@@ -1,0 +1,33 @@
+{
+ "ad": "Köyde bir gün",
+ "boy": "9:16",
+ "altyazi": false,
+ "cekimler": [
+  {
+   "sahne": "koy",
+   "an": 6,
+   "sure": 12,
+   "k": [
+    6.4,
+    7.4
+   ],
+   "bak": [
+    2,
+    -3
+   ],
+   "eg": "duz",
+   "isik": {
+    "mevsimAd": "yaz",
+    "saat": 4.6,
+    "ruzgar": 0.4
+   },
+   "isik2": {
+    "mevsimAd": "yaz",
+    "saat": 22.4,
+    "ruzgar": 0.4
+   },
+   "gir": "karart",
+   "cik": "karart"
+  }
+ ]
+}
