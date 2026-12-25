@@ -62,6 +62,10 @@ Tesis elle yazıldı; ondan sonraki yedi yer (gar, sahil, vapur, hastane, sanayi
 
 Araç: `arac(g, tür, x, y, yön, {...})`, `sur(g, b, yol([[x, y, R], ...]), {v, geri, son})`. Dünya duvarı 63,6 metrede: uzun araç kenardan yarı boyu kadar içeride doğar, içerideyken silinir.
 
+### Yolu kesmek
+
+Oyuncu yürüyen aracın önünde durursa `YAYA.kesme` devreye girer: kısa korna ve selektör, camdan laf, uzun korna, sonra şoför iner, konuşur, oyuncuyu kolundan kenara alır ve yoluna gider. Düğme "Yol ver", şoför inince "Özür dile" olur. Sözler araç türüne göre `KES` içinde; ikinci kesişte başka söz söylenir. Sahne kendi tepkisini `kesen(g, D, b, p)` ile ekler (otogarda değnekçi koşar). Kendi sürücüsünü yazan araç `b.yolda = 1` demeli ve `b.bekler` iken durmalı. Oyuncunun tepki beklediği yerde sessizce durmak eksik iştir.
+
 ### Yazı
 
 `pikselYazi` harfi `yayaSahne` içinde dik basılır (`SN.dik`): harf kendi içinde kırılmaz, yalnız harften harfe basamak olur. Harf aralığı küçük yazıda .2828, büyük tabelada .5657. Başka aralıkta piksel ızgarası kayar ve harf bozulur.
