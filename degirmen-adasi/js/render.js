@@ -102,11 +102,11 @@ void main(){
   c=mix(c,c*vec3(1.32,1.27,1.16)+.012,ridge*step(.7,n.a)*(1.-far));
   c=mix(c,c*vec3(.42,.38,.5),far*smoothstep(.2,.9,n.a));
   o=vec4(c,1.); }`);
-    this.final = fsq({ tD: { value: this.D.texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 } }, `
+    this.final = fsq({ tD: { value: this.D.texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, ...renk.uni }, renk.glsl + `
 uniform sampler2D tD; uniform float uPx,uFlash; uniform vec2 uOff; out vec4 o;
 void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); vec3 c=texelFetch(tD,clamp(p,ivec2(0),ivec2(uRes)-1),0).rgb;
   vec2 u=vec2(p)/uRes-.5; float v=dot(u,u); c*=1.-v*.3; c+=uFlash*vec3(.5,.55,.7);
-  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
+  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=boya(c); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
   },
   resize() {
     const w = Math.max(2, innerWidth), h = Math.max(2, innerHeight), dpr = Math.min(devicePixelRatio || 1, 3), cw = Math.round(w * dpr), ch = Math.round(h * dpr);

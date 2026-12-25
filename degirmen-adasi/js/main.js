@@ -3,7 +3,8 @@
   const $ = id => document.getElementById(id), canvas = $('c');
   const ui = { sel: null, wind: .42, rain: false, cloud: 0, roof: false, auto: true };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { const s = JSON.parse(localStorage.getItem('degirmen') || '{}'); if (s.px) R.px = s.px; } catch { }
+  try { const s = JSON.parse(localStorage.getItem('degirmen') || '{}'); if (s.px) R.px = s.px; renk.sec(Math.max(0, RENK.findIndex(r => r.id === s.renk)), true); } catch { renk.sec(0, true); }
+  const sakla = () => { try { localStorage.setItem('degirmen', JSON.stringify({ px: R.px, renk: RENK[renk.secili].id })); } catch { } };
 
   const boot = () => {
     R.init(canvas); R.resize(); phys.init();
@@ -11,7 +12,7 @@
     buildLand(R.scene); buildHouse(R.scene, std); wheel.build(R.scene, std); buildProps(R.scene, std); tree.build(R.scene); buildGrass(R.scene);
     const g = new THREE.BufferGeometry, P = [], I = [], n = water.N; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) P.push(i, j, 0); for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { let w = false; for (const q of [0, 1, n, n + 1]) if (water.b[j * n + i + q] < .7 || water.d[j * n + i + q] > .012) w = true; if (!w) continue; const k = j * n + i; I.push(k, k + n, k + 1, k + 1, k + n, k + n + 1); }
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const wm = new THREE.Mesh(g, waterMat()); wm.frustumCulled = false; buildFall(R.wet); R.wet.add(wm);
-    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); buildFolk(R.scene, std); buildUI(); konusma.arayuz();
+    fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); buildFolk(R.scene, std); buildUI(); buildRenk(); konusma.arayuz();
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
     $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
     const frame = now => {
@@ -63,7 +64,7 @@
     // çatı kalkar, kameraya bakan duvarlar kesilir
     const want = ui.roof || (s && s.inside); house.cut = damp(house.cut, want ? 1 : 0, 4, dt); const c = sstep(0, 1, house.cut); house.roof.position.y = c * 9; house.roof.visible = c < .93; const dx = Math.sin(R.yaw), dz = Math.cos(R.yaw), F = HOUSE.floor + .55; for (const [k2, v] of [['S', dz], ['N', -dz], ['E', dx], ['W', -dx]]) { const u = house.walls[k2].material.uniforms.uCut, t = c > .3 && v > .12 ? F : c > .02 ? HOUSE.eave + .1 : 99; u.value = t === 99 ? 99 : damp(Math.min(u.value, 9), t, 7, dt); } house.door.visible = !(c > .3 && dz > .12);
     for (const p of folk) p.root.visible = !(p.inside && house.cut < .05);
-    R.view(); if (s) { const [x, y, z] = R.toScreen(_v.set(s.x, s.y + 1, s.z)), q = devicePixelRatio || 1; U.uFocus.value.set((x * q) / R.rp + 1, R.H - 2 - (y * q) / R.rp, z + 51, 1); } else U.uFocus.value.w = 0;
+    renk.adim(dt); R.view(); if (s) { const [x, y, z] = R.toScreen(_v.set(s.x, s.y + 1, s.z)), q = devicePixelRatio || 1; U.uFocus.value.set((x * q) / R.rp + 1, R.H - 2 - (y * q) / R.rp, z + 51, 1); } else U.uFocus.value.w = 0;
     water.upload(); dyn.sync(dt); lights(); R.draw(); uiT -= dt; if (uiT < 0) { uiT = .25; refreshUI(); } tag(); konusma.ciz();
   }
 
@@ -75,9 +76,17 @@
     for (const p of folk) { const b = document.createElement('button'); b.type = 'button'; b.className = 'who'; const c = document.createElement('canvas'); c.width = c.height = 14; portrait(c, p.id); const d = document.createElement('span'), n = document.createElement('b'), l = document.createElement('i'); n.textContent = p.name; d.append(n, l); b.append(c, d); b.onclick = () => select(p); $('folk').append(b); p.el = b; p.lab = l; }
     const tog = (id, f) => { const b = $(id); b.onclick = async () => { const v = await f(); b.setAttribute('aria-pressed', !!v); }; };
     tog('rain', () => { ui.rain = !ui.rain; if (ui.rain) konusma.oldu('yağmur'); return ui.rain; }); tog('gate', () => { ui.gate = !ui.gate; if (ui.gate) konusma.oldu('kapak'); return ui.gate; }); tog('roof', () => { ui.roof = !ui.roof; if (ui.roof) konusma.oldu('çatı'); return ui.roof; }); tog('sound', () => snd.toggle()); tog('pause', () => { time.speed = time.speed ? 0 : 1; return !time.speed; });
-    $('wind').oninput = e => ui.wind = +e.target.value; const part = () => isDay() ? 0 : isEve() ? 1 : 2; $('hour').oninput = e => { const a = part(); time.hour = +e.target.value % 24; konusma.oldu('saat'); if (part() !== a) { konusma.iptal(); for (const p of folk) p.next(); } }; $('px').onclick = () => { R.px = R.px >= 5 ? 2 : R.px + 1; try { localStorage.setItem('degirmen', JSON.stringify({ px: R.px })); } catch { } R.resize(); refreshUI(); };
+    $('wind').oninput = e => ui.wind = +e.target.value; const part = () => isDay() ? 0 : isEve() ? 1 : 2; $('hour').oninput = e => { const a = part(); time.hour = +e.target.value % 24; konusma.oldu('saat'); if (part() !== a) { konusma.iptal(); for (const p of folk) p.next(); } }; $('px').onclick = () => { R.px = R.px >= 5 ? 2 : R.px + 1; sakla(); R.resize(); refreshUI(); };
     $('left').onclick = () => turn(1); $('right').onclick = () => turn(-1); $('home').onclick = () => { ui.sel = null; Object.assign(goal, { x: 0, y: 1.7, z: 0, zoom: 27, pitch: .56 }); refreshUI(); };
   }
+  // renk seçici
+  function buildRenk() {
+    const k = $('renkler'), b = $('renk'), ac = v => { k.hidden = !v; if (v) $('hint').classList.add('off'); b.setAttribute('aria-expanded', v); }, yaz = () => { b.lastElementChild.textContent = RENK[renk.secili].ad; [...k.children].forEach((e, i) => e.setAttribute('aria-pressed', i === renk.secili)); };
+    const sec = i => { renk.sec((i + RENK.length) % RENK.length); sakla(); yaz(); };
+    RENK.forEach((r, i) => { const e = document.createElement('button'); e.type = 'button'; const s = document.createElement('i'); for (const c of ORNEK[r.id]) { const q = document.createElement('u'); q.style.background = c; s.append(q); } e.append(s, r.ad); e.onclick = () => sec(i); k.append(e); });
+    b.onclick = () => ac(k.hidden); addEventListener('keydown', e => { if (e.key === 'Escape') ac(false); else if (e.key.toLowerCase() === 't' && !e.target.matches?.('input')) sec(renk.secili + 1); }); canvas.addEventListener('pointerdown', () => ac(false)); yaz();
+  }
+  const ORNEK = { asil: ['#62b4d8', '#7f9a42', '#a9472f', '#f3dfb4'], canli: ['#2fb4ea', '#74c22e', '#e2482a', '#ffe27a'], karanlik: ['#27435a', '#2f4a3e', '#6b2a22', '#d99a4c'], soluk: ['#a9c3c9', '#a5a883', '#b98a7a', '#efe6d4'], guz: ['#86b0b4', '#c9772a', '#8f3a22', '#f2c46c'], masal: ['#c3a4e8', '#8fd8c0', '#f08aa0', '#ffe6ea'] };
   const turn = s => { ui.auto = false; const q = Math.PI / 4; goal.yaw = (Math.round(goal.yaw / q) + s) * q; };
   const PART = [[5, 'gece'], [7, 'şafak'], [11, 'sabah'], [14, 'öğle'], [17, 'ikindi'], [19, 'akşamüstü'], [21.8, 'akşam'], [25, 'gece']];
   function refreshUI() { const h = time.hour, m = Math.floor(h * 60 / 5) * 5; $('clock').textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}, ${PART.find(p => h < p[0])[1]}`; if (document.activeElement !== $('hour')) $('hour').value = h; $('px').lastElementChild.textContent = R.px + '×'; for (const p of folk) { const t = p.label; if (p.lab.textContent !== t) p.lab.textContent = t; p.el.setAttribute('aria-pressed', ui.sel === p); } }

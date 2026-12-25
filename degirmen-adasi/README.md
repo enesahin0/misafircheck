@@ -4,6 +4,7 @@ Tarayıcıda çalışan, döndürülebilir izometrik 3D piksel diorama. Derleme 
 
 | Dosya | İş |
 |---|---|
+| `js/renk.js` | Altı renk paleti (Şimdiki, Canlı, Karanlık, Soluk, Güz, Masal) |
 | `js/render.js` | Piksel hattı: düşük çözünürlük, kontur, ton bantları, su malzemesi |
 | `js/land.js` | Arazi ve sığ su simülasyonu |
 | `js/physics.js` | İp, kumaş, katı cisim çözücüsü |

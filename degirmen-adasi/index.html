@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Değirmen Adası</title>
-<meta name="claude:search" content="Döndürülebilir izometrik 3D piksel diorama oyunu: ortaçağ değirmen evi, dev ağaç, dere, gölet ve şelale. Su, ip, kumaş, ot ve ağaç gerçek zamanlı fizikle hareket eder. Beş ada sakinini takip et, birbirleriyle konuşmalarını oku, kimin ne öğrendiğini deftere bak, nesneleri tutup fırlat, saati, rüzgârı ve yağmuru değiştir. Living pixel art world, cozy sandbox, physics toy.">
+<meta name="claude:search" content="Döndürülebilir izometrik 3D piksel diorama oyunu: ortaçağ değirmen evi, dev ağaç, dere, gölet ve şelale. Su, ip, kumaş, ot ve ağaç gerçek zamanlı fizikle hareket eder. Beş ada sakinini takip et, birbirleriyle konuşmalarını oku, kimin ne öğrendiğini deftere bak, nesneleri tutup fırlat, saati, rüzgârı, yağmuru ve renk paletini değiştir. Living pixel art world, cozy sandbox, physics toy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#2b1c26;--pap:#f3dfb4;--pap2:#e2c48d;--red:#b8432f;--wood:#4a2d26}
@@ -61,17 +61,24 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 #defter summary{cursor:pointer;list-style:none;min-height:40px}#defter summary::-webkit-details-marker{display:none}
 #defter summary b{display:block;font-weight:400;color:var(--red);font-size:17px}#defter summary span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#defter details[open] summary span{display:none}#defter details[open] summary{min-height:0;padding-bottom:4px}
 #cam button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
+#renkler{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:4;display:grid;grid-template-columns:repeat(6,auto);gap:4px;padding:5px;max-width:calc(100vw - 24px)}
+#renkler[hidden]{display:none}
+#renkler button{min-height:44px;padding:6px 10px;display:grid;justify-items:center;gap:4px}#renkler button:hover{background:color-mix(in srgb,var(--wood) 70%,var(--pap))}
+#renkler button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
+#renkler i{display:flex}#renkler u{width:16px;height:18px}
 #hint{padding:6px 12px 8px;background:rgba(43,28,38,.78);position:fixed;left:50%;bottom:92px;transform:translateX(-50%);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
 #hint.off{opacity:0}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
+@media(max-width:940px){#bar label{width:88px}#bar button{padding:0 9px}}
 @media(max-width:820px){
  header{left:14px;top:10px}h1{font-size:26px}#clock{font-size:20px}
  #cam{top:12px;right:12px;padding:2px}#left,#right{display:none}
  #folk{left:0;right:0;top:74px;width:auto;display:flex;overflow-x:auto;gap:6px;padding:2px 14px 6px;scrollbar-width:none}
  .who{flex:none;width:176px;grid-template-columns:36px 1fr}.who canvas{width:36px;height:36px}
  #bar{left:12px;right:12px;bottom:12px;transform:none;display:grid;grid-template-columns:repeat(6,1fr)}#bar label{grid-column:span 3;width:auto;min-height:40px}#bar button{grid-column:span 2;padding:0 4px}
- #hint{bottom:176px;font-size:17px}
- #balon{font-size:19px;max-width:min(300px,calc(100vw - 20px))}#not{left:12px;right:12px;width:auto;bottom:182px}
+ #renkler{left:12px;right:12px;bottom:232px;transform:none;grid-template-columns:repeat(3,1fr)}#bar #renk{grid-column:1/-1}
+ #hint{bottom:228px;font-size:17px}
+ #balon{font-size:19px;max-width:min(300px,calc(100vw - 20px))}#not{left:12px;right:12px;width:auto;bottom:234px}
  #defter{left:12px;right:12px;width:auto;top:70px;bottom:12px}
  #tag span{white-space:normal;width:max-content;max-width:210px;text-align:center}
 }
@@ -100,11 +107,14 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 <button type="button" id="roof" aria-pressed="false">Evin içi</button>
 <button type="button" id="sound" aria-pressed="false">Ses</button>
 <button type="button" id="px">Piksel <span>3×</span></button>
+<button type="button" id="renk" aria-expanded="false" aria-controls="renkler">Renk: <span>Şimdiki</span></button>
 </div>
+<div id="renkler" class="p" role="group" aria-label="Renk paleti" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="js/core.js"></script>
 <script src="js/land.js"></script>
 <script src="js/physics.js"></script>
+<script src="js/renk.js"></script>
 <script src="js/render.js"></script>
 <script src="js/sky.js"></script>
 <script src="js/flora.js"></script>
