@@ -70,3 +70,13 @@ function lastikci(S, x0, y0, x1, y1) {
 function tabelaDirek(S, x, y) { const m = S.m; m.id = 34; m.at(x, y, 0, -Math.PI / 4, t => { for (const a of [-2.4, 2.1]) t.box(a, -.14, -.4, a + .3, .14, 5.2, rgb(82, 86, 94)); t.id = 35; t.box(-3.2, -.24, 4.9, 3.2, .24, 8.4, rgb(34, 44, 62)); t.id = 36; t.box(-2.7, -.2, 3.1, 2.7, .2, 4.7, rgb(24, 22, 26)); t.id = 0; }); for (const a of [-2.25, 2.25]) S.posts.push({ x: x + a * S2, y: y - a * S2, r: .2, h: 7 }); }
 // Ankesörlü telefon: kimsenin aramadığı
 function ankesor(S, x, y) { const m = S.m; m.id = 38; m.box(x - .06, y + .1, 0, x + .06, y + .2, 1.1, rgb(70, 74, 82)); m.box(x - .42, y + .06, 1, x + .42, y + .16, 2.2, rgb(52, 84, 120)); m.box(x - .42, y - .4, 1.9, x + .42, y + .16, 2.2, rgb(60, 96, 136)); m.box(x - .22, y - .08, 1.1, x + .16, y + .06, 1.7, rgb(152, 156, 160)); m.id = 0; m.box(x + .2, y - .12, 1.14, x + .32, y + .02, 1.62, rgb(30, 30, 36)); S.posts.push({ x, y: y + .1, r: .3, h: 2.2 }); }
+// Peron adası: yükseltilmiş kaldırım, sarı siyah kenar, ışıklı numara. Üstünde yürünsün diye yükseklik SN.ust ile bildirilir
+const PERON_H = .16;
+function peron(S, x0, y0, x1, y1, no) {
+  const m = S.m, h = PERON_H; m.id = 42; m.box(x0, y0, -.2, x1, y1, h, rgb(104, 104, 104), { top: rgb(126, 126, 125) }); m.id = 0;
+  for (let i = 0; i < (x1 - x0) / 1.2; i++) { const a = x0 + i * 1.2, b = Math.min(x1, a + 1.2), c = i & 1 ? rgb(52, 52, 56) : rgb(196, 160, 58); m.box(a, y0 - .02, .02, b, y0 + .2, h + .012, c); m.box(a, y1 - .2, .02, b, y1 + .02, h + .012, c); } // kenar
+  for (let i = 1; i < (x1 - x0) / 1.8; i++) m.box(x0 + i * 1.8, y0 + .24, h, x0 + i * 1.8 + .1, y1 - .24, h + .008, rgb(106, 106, 107)); // derz
+  for (const [x, y, t, yanik] of no) { m.id = 43; m.box(x - .07, y - .07, h, x + .07, y + .07, 2.7, rgb(92, 96, 104)); m.box(x - .66, y - .1, 2.7, x + .66, y + .1, 4.3, rgb(34, 62, 110)); pikselYazi(m, (a, z) => [x - .42 + a, y - .22, 4.08 + z], [0, -1, 0], t, .2828, .231, () => [yanik ? rgb(236, 240, 244) : rgb(120, 126, 136), yanik ? .85 : .05]); m.id = 0; S.posts.push({ x, y, r: .14, h: 3 }); }
+}
+// Peronun su musluğu: direk, vana, yere sarılmış hortum
+function suMuslugu(S, x, y) { const m = S.m, z = PERON_H; m.id = 44; m.box(x - .16, y - .16, z, x + .16, y + .16, z + .95, rgb(96, 116, 122)); m.id = 0; m.box(x - .1, y - .3, z + .6, x + .1, y - .16, z + .8, rgb(186, 52, 44)); for (let i = 0; i < 8; i++) { const a = i * .785, b = a + .785; m.beam([x - .7 + Math.cos(a) * .36, y + .1 + Math.sin(a) * .36, z + .06], [x - .7 + Math.cos(b) * .36, y + .1 + Math.sin(b) * .36, z + .06], .07, .07, rgb(54, 112, 78)); } S.posts.push({ x, y, r: .2, h: 1 }); }

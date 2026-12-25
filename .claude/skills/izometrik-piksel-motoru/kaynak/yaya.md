@@ -22,7 +22,21 @@ Oyuncu araba değil insandır. Örnek: dinlenme tesisi, gece dört.
 
 `p.isL = [{git: [x, y], h, sn, poz, esya, soz, f}, {kol: koltuk, ...}]`. Yol `YolAgi` ile bulunur, kapıdan geçer. Pozlar: `cay, cayli, sigara, isin, ahize, cep, ovus, camsil`.
 
+Tuvalet adımı: `{wc: 0 | 1, sn}`. Kişi yürür, varınca sıraya girer, kapı boşalınca girer, çıkınca parasını verip kolonyasını alır. Kapı durumu `D.wc[i] = {sira, ic, kapi, oyn}`. `birak(p)` kişiyi sıradan da çıkarır.
+
+## Yükseltilmiş zemin (peron)
+
+`SN.ust(x, y)` yüksekliği verir, `peron(S, x0, y0, x1, y1, tabelalar)` çizer. İnsan, bank ve yol ağı bu yüksekliği kendisi kullanır. Aracın tekerleği adaya girmemeli: kenar, park etmiş gövdeden en az .3 metre uzakta.
+
+## Birlikte çalışan ekip
+
+Peron görevlisi, iki cam yıkayıcı ve tepsili çaycı ayrı durum makineleridir (`valeIs`, `yikama`, `cayciIs`). Hepsi otobüsün haline (`D.hal`, `D.cagri`) bakar, çağrıda işi bırakıp toparlanır. Ekip birbirini bekletir: köpük, fırçanın geçtiği camda; durulama, fırçanın iki metre arkasında. Camdaki çamur, köpük ve su otobüsün kimliğiyle (`m.id = b.id`) çizilir.
+
 ## Dersler
+
+- Sıraya yürürken değil **varınca** yazılır. Yoksa uzaktan gelen, kapıdakinin yerini tutar ve kimse giremez.
+- Işıksız iş görünmez: yıkama gibi asıl olayın üstüne kendi lambasını koy, ama gövdeyi patlatma.
+- Yakın direk, bayrak ve tabela kapıyı örtmesin. Kamera (-1, -1) yönündedir; o yönde boş bırak.
 
 - **Yazı ve neon panelden en az .1 metre önde** ya da panelle aynı kimlikte olmalı. Yoksa dış çizgi harfi yer.
 - 3x5 harfte M ve W okunmaz: beş piksel genişlik ver.

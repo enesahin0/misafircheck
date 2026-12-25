@@ -29,7 +29,7 @@ Sahne kendi ortamını `sesler(g, S)` içinde kurar. Yol asfaltsa sahneye `sertY
 - Dinleyici kameradır: uzak ses kısılır ve boğuklaşır, soldaki soldan gelir.
 
 - Çarşı sesleri: yağmur, gök gürültüsü, su çarkı, çocuk oyunu, tavla zarı, çay kaşığı, top, kepenk, süpürge, örs, saat kulesi, kedi, ördek, bisiklet zili.
-- Döngüler `SESLER` listesinin **ilk 22**'sidir; yeni döngü eklenince `DONGU` sayısı da artar.
+- Döngüler `SESLER` listesinin **ilk 23**'sidir; yeni döngü eklenince `DONGU` sayısı da artar.
 
 ## Bilinen sınırlar
 
