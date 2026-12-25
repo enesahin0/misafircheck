@@ -5,7 +5,7 @@ HARF.A = '.#.#.#####.##.#'; HARF.M = '#.#####.##.##.#'; const EKLI = { Ç: ['C',
 // P(a, z) -> dünya noktası; her harf 3x5 piksel, nokta ve çengel bir satır dışarı taşar. sec(i) harfin rengini ya da null verir.
 function pikselYazi(m, P, n, metin, pa, pz, sec) {
   // dik: tek piksellik harflerde cephenin yarım piksellik eğimini harf içinde geri alır, harfler kırılmaz
-  const dik = typeof SN !== 'undefined' && SN && SN.dik && pa < .3 && !n[2] ? (n[1] < 0 ? -.5 : .5) * pz : 0;
+  const dik = typeof SN !== 'undefined' && SN && SN.dik && !n[2] && (pa < .3 || pa === .5657) ? (n[1] < 0 ? -.5 : .5) * pz : 0;
   const F = (i, j, c) => { const a = i * pa, z = -j * pz, k = (i - x - 1.5) * dik, l = k + dik; m.quad(P(a, z - pz + k), P(a + pa, z - pz + l), P(a + pa, z + l), P(a, z + k), c[0], { n, emis: c[1], mat: MAT.GOLGESIZ }); }; let x = 0;
   [...metin].forEach((h, k) => { if (h === ' ') { x += 2; return; } const c = sec(k, h), e = EKLI[h], b = HARF[e ? e[0] : h] || ''; const g = b.length / 5 || 3; if (c) { for (let i = 0; i < b.length; i++) if (b[i] === '#') F(x + i % g, (i / g) | 0, c); if (e) { if (e[1] === 1) F(x + 1, -1.5, c); if (e[1] === 2) { F(x, -1.5, c); F(x + 2, -1.5, c); } if (e[1] === 3) { F(x, 0, c); F(x + 1, 0, c); F(x, 1, c); F(x + 1, 1, c); } if (e[2]) F(x + 1, 5, c); } } x += g + 1; }); return x * pa;
 }
