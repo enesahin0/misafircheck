@@ -103,7 +103,7 @@ class Physics {
     c.speed = vf; c.steerNow += clamp(c.steer * c.maxSteer / (1 + Math.abs(vf) * .045) - c.steerNow, -2.6 * dt, 2.6 * dt); c.slip = 0; let on = 0;
     for (const w of c.wheels) {
       w.touch = false; if (w.off) continue; w.spin += vf / w.r * dt;
-      const P = b.at([w.x, w.y, w.z]); if (up[2] < .35) { w.len += (c.rest - w.len) * .1; continue; }
+      const P = b.at([w.x, w.y, w.z]); if (up[2] < .35 || c.yatik) { w.len += (c.rest - w.len) * .1; continue; }
       const gz = this.ground(P[0], P[1]), t = (P[2] - gz) / up[2], comp = c.rest + w.r - t; w.len = clamp(t - w.r, .03, c.rest); if (comp <= 0) continue; on++;
       const r = V.sub(P, b.p), N = clamp(k * comp - d * V.dot(b.velAt(r), up), 0, g4 * 7); const e = .12, nx = (gz - this.ground(P[0] + e, P[1])) / e, ny = (gz - this.ground(P[0], P[1] + e)) / e, n = V.norm([clamp(nx, -.5, .5), clamp(ny, -.5, .5), 1]);
       b.push(V.mul(n, N * dt), r);

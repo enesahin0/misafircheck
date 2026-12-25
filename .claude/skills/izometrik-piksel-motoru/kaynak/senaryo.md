@@ -32,3 +32,7 @@ u ekranda sağa, v uzağa. Köşeler: |u|+|v| 88'i geçen yer boşluktur, kamera
 - **Köy**: evler aynı yöne bakar, aralığı ve boyu değişir. Her evde baca tütmesin (üçte biri yeter). Dam üstü küçük eşya damla aynı kimliği taşısın, yoksa siyah benek olur.
 - **Balon**: ışığı içten ver (`emis`), gölgesini `g.kure` ile düşür. Gövde gölge haritasına girmez.
 - Kaza ve hikâye her başa sarışta aynı aksın diye `reset` rastgeleliği de sıfırlar.
+
+- Sahne sözlüğünde `su` adı göl seviyesidir. Sayaç gibi başka işe kullanma: her şey suda yüzmeye başlar.
+- Olay zinciri olan sahnede durum numarası tut (`this.d`, `this.td`) ve her durumu öncekinin bitişine bağla; sabit saniyelere bağlama. Oyuncu direksiyonu alınca da zincir yürür (tankeri çarpan da patlatır).
+- `yeniS`: hikâye aracı hurdaya çıkınca oyuncuya verilen arabanın yol konumu. Duran trafiğin üstüne denk gelmesin.

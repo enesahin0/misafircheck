@@ -47,3 +47,10 @@ Fizik gövdesi olarak bırakma, arabanın üstüne yaslanır. `broke()` onu fizi
 Işın yaylı, dört teker. Kasiste burun kalkar iner. Tutuş: asfalt .72-.85, buz .24, ot .42-.55.
 
 Dörtlükler `[x, y, z, w]` sırasındadır.
+
+## Devrilme ve basınç
+
+- Uzun aracı devirmek için süspansiyonla kuvvet yarıştırma: boyuna eksendeki dönüş hızını hedefe çek (en çok 2,3 rad/sn), yana 5, yukarı 4,5 m/sn² ver. Yatınca `vehicle.yatik = true` süspansiyonu kapatır; oval gövde için küçük bir tutucu dönüş gerekir, yoksa yuvarlanıp doğrulur.
+- Hikâyede duracağı yer belliyse yavaşlamayı kalan yoldan hesapla: `v² / 2 / kalan`, 2 ile 11 arasında.
+- `ai.run = 1` olan senaryo sürücüsü küçük darbede direksiyonu bırakmaz.
+- Patlama basıncı `Patlama.it`: uzaklığın karesiyle düşer, ağır gövde az savrulur, yakındaki direk ve bariyer kırılır.

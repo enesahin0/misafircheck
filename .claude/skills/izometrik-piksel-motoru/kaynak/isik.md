@@ -46,3 +46,13 @@ Gündüz hepsi üçte bire iner.
 - Sıra: ince açık buhar, yuvarlak gri kütle, rüzgâr altında **neredeyse siyah damar**, yukarı doğru genişleyen sütun.
 - Duman 4 düz tondan oluşur, saydam yığın değildir. Ateş dumanın altını ısıtır.
 - Gündüz yangın zemini çok az ısıtır (gecenin %30'u).
+
+## Patlama (`motor/patlama.js`)
+
+- `const e = g.patla([x, y, z], güç)`; güç 1 varil, 2,5 tanker. Sonra `e.yak(p, boy, süre, duman, {govde, l, isik, yog})` ile yanan gölcük, `paramparca(g, b)` ile aracın yırtılması. Yalnız yangın gerekiyorsa `new Yangin(g)` kurup `g.etki` listesine koy.
+- **Ateş topu tek kütledir.** 60 topun önce hepsinin is katı, sonra hepsinin kızılı, turuncusu, sarısı, kremi çizilir. Toplar tek tek çizilirse balon yığını gibi durur. İçteki katlar aşağı kayar: ateş altta, is üstte.
+- Duman topları ise tek tek, üç tonla çizilir: koyu etek, gövde, açık tepe. Tek ton leke gibi görünür.
+- Öne 8 tane erken kararan top koy. Daha fazlası ateşi örter.
+- Parlama ekranı en çok .13 açar, .1 saniye sürer; asıl etki ışıktır: 60 m menzilli, sonra 1,5/sn hızla söner. Kaynağı yerden 5 m yukarı ve `near` 4,4 al, yoksa aracın kendi gölgesi ekranın yarısını karartır.
+- Dumanın ateşten aldığı ışık .85'te kesilir. Kesilmezse alev hattındaki beyaz buhar lamba gibi yanar.
+- Sıra gerilimi kurar: kıvılcım, sızan iz, yürüyen alev, kısa sessizlik, patlama, savrulan parçalar, kara duman, su ve beyaz buhar.

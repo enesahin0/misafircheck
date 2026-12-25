@@ -7,7 +7,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `atolye.html` | Motor atölyesi: nesne, ağaç, çalı, sürü, çarpışma, lamba, araç ışığı ve yapı masaları |
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
-| `sahneler.html` | Beş yer, beş hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları |
+| `sahneler.html` | Altı yer, altı hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
 | `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, ezilme bölgesi |
@@ -18,7 +18,8 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
 | `motor/anadolu.js` | İnsan, eşek, at, çeşme, balon, peri bacası |
 | `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
-| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve beş sahnenin tanımı |
+| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve altı sahnenin tanımı |
+| `motor/patlama.js` | Patlama, yanan gölcükler, parçalanan araç: `g.patla([x, y, z], güç)`. `oyun.js`'ten sonra yüklenir |
 | `atolye.js` | Deney masalarının kurulumu |
 | `sahne.js`, `oyun.js` | Karlı kavşak ve ortak oyun döngüsü |
 | `bozkir-sahne.js`, `bozkir.js` | Arazi, bitki örtüsü, sürü davranışı |
