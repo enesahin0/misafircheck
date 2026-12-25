@@ -4,7 +4,7 @@
   const R0 = -17, RL = 8.5, RH = 1.9, C0 = -7.6, C1 = -1.2, KZ = [36.8, -6.7], SR = rgb(236, 172, 44), SY = rgb(34, 32, 34);
   const isci = o => ({ ust: rgb(238, 120, 40), alt: rgb(52, 62, 90), bas: SR, ...o });
   SAHNE.rampa = {
-    baslik: 'Rampa', ipucu: 'Uyarıcı var, tabela var, ama gaz kökte. Genç rampayı geç gördü.', mode: 'ogle', toz: rgb(188, 156, 116), bak: [0, 0, 1], yari: 3.6, banket: 1, sev: 5, serit: 1.8, tutus: .85, tutusDis: .55, esinti: .7, kamHiz: 5, sure: 21,
+    baslik: 'Rampa', ipucu: 'Uyarıcı var, tabela var, ama gaz kökte. Genç rampayı geç gördü.', sertYol: 1, mode: 'ogle', toz: rgb(188, 156, 116), bak: [0, 0, 1], yari: 3.6, banket: 1, sev: 5, serit: 1.8, tutus: .85, tutusDis: .55, esinti: .7, kamHiz: 5, sure: 21,
     vakit: { ogle: { ad: 'Öğle sıcağı', e: { sun: [-.52, .22, .66], sunC: [.92, .80, .54], sky: [.46, .47, .52], gnd: [.36, .32, .26], lamp: .05, roof: -1, tint: [1, 1, .99], amb: 1, doy: 1.06, cloud: .35, sis: [.72, .66, .52, .35], sisA: [22, 70, -99, -98] } },
       gece: { ad: 'Gece', e: { sun: [-.5, .5, .6], sunC: [.11, .14, .2], sky: [.33, .36, .50], gnd: [.21, .21, .28], lamp: 1, roof: -1, tint: [1, 1, 1], amb: .32, doy: 1, cloud: .4, sis: [.10, .11, .17, .5], sisA: [20, 60, -99, -98] } } },
     yol: [[-88, 1, .6], [-60, 0, .3], [-20, 0, 0], [20, 0, 0], [60, 0, .3], [88, 1, .8]],
@@ -31,7 +31,8 @@
       for (let i = 0; i < 1500; i++) { const u = 10 + r() * 56, k = (r() * 10 | 0), v = 9.6 + k * 1.6, [x, y] = XY(u, v); if (Math.max(Math.abs(x), Math.abs(y)) > 62 || !S.bos(x, y, .8)) continue; const z = groundH(x, y); leaf(S.leaves, [x, y, z + .5], [0, 0, 1], TON(rgb(84, 116, 48), .8 + r() * .3), 0, 8, .4); leaf(S.leaves, [x, y, z + 1.2], [0, 0, 1], rgb(236, 184, 46), 2, 8, .5); }
       S.ot(9000, (u, v, d, r) => d > 4.6 && !(v < -13 && u < 12) && [v < -15 || v > 9 && u < 6 ? rgb(178, 148, 88) : r() < .5 ? rgb(162, 144, 88) : rgb(112, 122, 68)]);
     },
-    trafik: { tur: ['steysin', 'eski', 'kamyon', 'sedan'], en: 5, hiz: 9, ara: 6, izin: (g, dir) => dir < 0 },
+    trafik: { tur: ['steysin', 'eski', 'kamyon', 'sedan', 'pikap', 'kamyonet', 'panelvan', 'hac'], en: 5, hiz: 9, ara: 6, izin: (g, dir) => dir < 0 },
+    sesler(g, S) { S.ort('ruzgar', .18); S.ort('kir_gunduz', .1); },
     basla(g) {
       const b = this.b = g.player = g.araba('sahin', 30, 1, 20); b.indi = 1; b.ai.f = b => this.sur(g, b); this.gun = 0; this.genc = null; this.ucus = 0; g.dogAt = [99, 5]; const r = rng(3);
       for (let k = 0; k < 3; k++) for (let i = 0; i < 5 - k; i++) for (let j = 0; j < 4 - k; j++) { const [x, y] = XY(KZ[0] + (i + k * .5) * .66 - 1.6, KZ[1] + (j + k * .5) * .66 - .6), S = new Shape(), R = .33, c = rgb(58, 104, 48), d = rgb(88, 138, 62); S.grid([-1, -.4, .4, 1], [-1, 0, 1], [-1, 0, 1], (a, b, w) => { const l = Math.max(.75, Math.hypot(a, b, w)); return [a / l * R * 1.1, b / l * R * 1.05, w / l * R]; }, (f, i) => i % 2 ? d : c); g.esya('karpuz', x, y, S, { yuk: R + k * .54, m: 7, size: [.6, .6, .6], sph: [[0, 0, 0, R]], mu: .5, rest: .25, cizgi: 0, a: r() * 3 }).asleep = true; }

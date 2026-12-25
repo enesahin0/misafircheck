@@ -18,7 +18,8 @@
       for (let i = 0; i < 26; i++) { const u = r() * 90 - 45, v = r() * 56 - 36, [x, y] = XY(u, v); if (S.bos(x, y, 1) && Math.abs(Math.hypot((u + 2) / 24, (v + 14) / 9) - 1) > .16) S.kaya(u, v, .3 + r() * .8, i, rgb(196, 170, 146)); }
       S.ot(7000, (u, v, d, r, x, y) => d > 3 && groundH(x, y) < 5 && NO.n(u * .1, v * .15) > .4 && EGIM(x, y) < .6 && [r() < .5 ? rgb(160, 142, 96) : rgb(120, 114, 74)]);
     },
-    trafik: { tur: ['eski', 'steysin', 'sahin'], en: 2, hiz: 6, ara: 14 },
+    trafik: { tur: ['eski', 'steysin', 'tosbaga', 'pikap', 'kutu', 'panelvan', 'spor', 'kamyonet'], en: 2, hiz: 6, ara: 14 },
+    sesler(g, S) { S.ort('ruzgar', .2); S.ort('kus_aksam', .22); for (const b of this.B) if (b.y > .12 && b.x !== undefined) S.nokta('alev', b.y * .6, [b.x, b.yy], b.k); S.ara('at', 26, XY(0, -4), .4); },
     basla(g) {
       g.player = g.araba('eski', 36, 1, 5, { hiz: 5.5 }); this.B = [[-15, 0, 7.5, 0], [15, -13, 9, 1], [3, 14, 17, 2], [31, 10, 15, 3], [-37, 16, 16, 4]].map(([u, v, z, c], i) => ({ u, v, z, c, f: i * 2.3, y: 0, k: i }));
       for (let i = 0; i < 4; i++) g.kisiEkle(0, 0, { kos: 1, c: [rgb(112, 64, 42), rgb(206, 196, 184), rgb(64, 48, 44), rgb(150, 96, 54)][i], yele: i === 1 ? rgb(176, 164, 152) : undefined, binici: { ust: [rgb(176, 58, 50), rgb(62, 96, 128), rgb(214, 176, 90), rgb(92, 124, 86)][i], alt: rgb(54, 50, 56), bas: rgb(60, 50, 46) } }, { f: at, r: 1, ham: 1, rol: 1, hizli: 7.5, a: -i * .2, y0: (i % 2) * 1.5 });

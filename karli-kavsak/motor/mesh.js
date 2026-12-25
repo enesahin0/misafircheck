@@ -1,7 +1,7 @@
 // Geometri üretimi. Dünya birimi metre, z yukarı.
 // Köşe düzeni: konum3 normal3 renk3 malzeme ışıma salınım kimlik
 const STRIDE = 13;
-const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, KAYA: 9, SU: 10, ALTKAT: 40, GOLGESIZ: 50, GOLGE: 100 };
+const MAT = { DUZ: 0, ZEMIN: 1, TUGLA: 2, CATI: 3, SIVA: 4, TAS: 5, YAPRAK: 6, AHSAP: 7, AMPUL: 8, KAYA: 9, SU: 10, BOYA: 20, ALTKAT: 40, GOLGESIZ: 50, GOLGE: 100 };
 
 function rng(seed) { // tohumlu rastgele: aynı sahne her açılışta aynı kurulur
   let s = seed >>> 0;
@@ -22,7 +22,7 @@ class Mesh {
       n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
       const l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
     }
-    const m = o.mat || 0, e = o.emis || 0, s = o.sway || 0;
+    const m = o.mat || 0, e = o.emis || 0, s = o.sway || 0, u = o.uv; if (u) { const P = [a, b, c, d]; for (const i of [0, 1, 2, 0, 2, 3]) this.vert(P[i], n, col, m, u[i][0], u[i][1]); return; } // boyalı sac: doku konumu ışıma ve salınımın yerine gider
     for (const p of [a, b, c, a, c, d]) this.vert(p, n, col, m, e, s);
   }
   box(x0, y0, z0, x1, y1, z1, c, o) {

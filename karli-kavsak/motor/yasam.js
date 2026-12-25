@@ -79,7 +79,7 @@ class Yasam {
   hal(p, a, dt, x, y) {
     const e = a.ev, r = this.r, t = a.t, E = e && (e.b && !e.b.dead && e.tur !== 'patlama' ? e.b.p : e.p), don = E && Math.atan2(E[1] - y, E[0] - x), biter = t > a.sure, bakE = () => { if (E) { a.h = don; a.bakis = E; a.bt = 1; } };
     switch (a.hal) {
-      case 'irkil': a.poz = 'irkil'; a.egil = -.12; a.hop = t < .16 ? Math.sin(t / .16 * Math.PI) * .16 : 0; a.bakis = E; if (biter) this.gec(p, a.sonra); break;
+      case 'irkil': if (t < dt * 1.5 && a.no % 1 < .4 && !p.ham) this.ses([x, y], 'irkil', a.no, p); a.poz = 'irkil'; a.egil = -.12; a.hop = t < .16 ? Math.sin(t / .16 * Math.PI) * .16 : 0; a.bakis = E; if (biter) this.gec(p, a.sonra); break;
       case 'cok': a.poz = 'ort'; a.cok = 1; a.egil = .22; if (biter) this.gec(p, a.sonra); break;
       case 'yat': a.yat = 1; if (a.sav && t < .45) { a.vx = a.sav[0]; a.vy = a.sav[1]; a.hop = Math.sin(t / .45 * Math.PI) * .5; } if (biter) { a.sav = null; this.gec(p, a.sonra); } break;
       case 'kalk': a.cok = 1 - t / .9; a.poz = t < .5 ? 'egil' : 'bas'; a.egil = .2 * (1 - t); if (t > .9) this.gec(p, a.kizB ? 'kiz' : 'kacis'); break;
@@ -88,7 +88,7 @@ class Yasam {
       case 'yardim': { const b = e.b, k = b && b.surucu && b.surucu[0], q = k ? this.yer(k) : null; bakE(); a.h = undefined; if (!a.git || q && !a.kis) { a.kis = k || null; a.git = q ? [q[0] + (x - q[0]) / (Math.hypot(x - q[0], y - q[1]) || 1) * 1.15, q[1] + (y - q[1]) / (Math.hypot(x - q[0], y - q[1]) || 1) * 1.15] : b && b.vehicle && !(b.fire > .2) ? this.kapi(b, x, y, 1.35) : this.slot(p, e, a.R); a.yon = undefined; } if (this.git(p, ...a.git, 4.4, dt) || t > 20) { a.git = null; this.gir(p, 'ilgi', 3 + r() * 3); } break; }
       case 'ilgi': { const k = a.kis, q = k ? this.yer(k) : E; a.h = Math.atan2(q[1] - y, q[0] - x); a.bakis = q; a.bt = 1; a.poz = k ? (t % 3 < 1.6 ? 'omuz' : 'k2') : t < 1.6 ? 'it' : 'egil'; a.egil = k ? .06 : .24; a.cok = k ? 0 : t < 1.6 ? 0 : .5; if (biter) { a.kis = null; this.gec(p, 'bak'); } break; }
       case 'bak': { bakE(); if (a.pozT === undefined || (a.pozT -= dt) < 0) { a.pozT = 1.6 + r() * 2.6; const L = e.tur === 'su' ? ['iki', 'goster', 'bas', 'el', 'agiz'] : e.tur === 'patlama' ? ['bas', 'agiz', 'goster', 'telefon', 'bas'] : ['bel', 'goster', 'bas', 'kucak', 'telefon', 'agiz', 'k2']; a.bp = p.cocuk ? ['goster', 'iki', 'sarkik'][(r() * 3) | 0] : L[(r() * L.length) | 0]; if (a.bp === 'telefon') a.pozT = 6; } a.poz = a.bp; a.esya = a.bp === 'telefon' ? 'telefon' : a.esya; if (p.cocuk && a.bp === 'iki') a.hop = Math.abs(Math.sin(t * 8)) * .16; if (biter) this.birak(p); break; }
-      case 'kiz': { const b = a.kizB; if (b) { a.h = Math.atan2(b.p[1] - y, b.p[0] - x); a.bakis = b.p; a.bt = 1; } a.poz = t < 2 ? 'yumruk' : 'k2'; a.egil = .08; if (t < dt * 1.5) this.ses([x, y], 'kiz', a.no); if (t > 2.8) { a.kizB = null; this.birak(p); } break; }
+      case 'kiz': { const b = a.kizB; if (b) { a.h = Math.atan2(b.p[1] - y, b.p[0] - x); a.bakis = b.p; a.bt = 1; } a.poz = t < 2 ? 'yumruk' : 'k2'; a.egil = .08; if (t < dt * 1.5) this.ses([x, y], 'kiz', a.no, p); if (t > 2.8) { a.kizB = null; this.birak(p); } break; }
       case 'selam': { const q = a.es && this.yer(a.es); if (q) { a.h = Math.atan2(q[1] - y, q[0] - x); a.bakis = q; a.bt = .5; } a.poz = t < 1 ? 'el' : 'k1'; if (biter) this.birak(p); break; }
       case 'git': if (this.git(p, ...a.git, a.hiz || 1.2, dt) || t > 40) { if (a.sil) p.sil = 1; this.birak(p); } break;
       // kazadan inen sürücü
@@ -140,7 +140,7 @@ class Yasam {
   // ---- araç içindekiler ----
   // Duran arabadan n kişi iner. Kapı açılır, kapanır.
   indir(b, n = 1, o = [], bas = 0) {
-    const L = b.surucu || []; for (let j = 0; j < n; j++) { const i = j + bas; const s0 = i === 0 ? 1 : i === 1 ? -1 : i % 2 ? -1 : 1, x0 = b.dim.L > 5 ? b.dim.L * .25 : i < 2 ? .35 : -.75; let q = null; for (const s of [s0, -s0]) for (const e of [.62, 1]) { const k = b.at([x0, s * (b.dim.W / 2 + e), 0]), z = groundH(k[0], k[1]); if (!q && this.gecer(k[0], k[1], z)) { q = [k[0], k[1], s]; } } if (!q) { const k = b.at([-b.dim.L / 2 - .8, 0, 0]); q = [k[0], k[1], 0]; }
+    const L = b.surucu || []; for (let j = 0; j < n; j++) { const i = j + bas; const s0 = o[j] && o[j].inis || (i === 0 ? 1 : i === 1 ? -1 : i % 2 ? -1 : 1), x0 = b.dim.L > 5 ? b.dim.L * .25 : i < 2 ? .35 : -.75; let q = null; for (const s of [s0, -s0]) for (const e of [.62, 1]) { const k = b.at([x0, s * (b.dim.W / 2 + e), 0]), z = groundH(k[0], k[1]); if (!q && this.gecer(k[0], k[1], z)) { q = [k[0], k[1], s]; } } if (!q) { const k = b.at([-b.dim.L / 2 - .8, 0, 0]); q = [k[0], k[1], 0]; }
       const p = o[j] ? Object.assign(o[j], { x: q[0], y: q[1] }) : this.yeniKisi(q[0], q[1]); if (o[j]) { this.g.kisi.push(p); this.dogur(p); } p.sap = [0, 0]; p.h = Math.atan2(b.M[3], b.M[0]) + q[2] * 1.57; p.ak.c.h = p.h; if (b.pan && q[2]) { const P = b.pan[q[2] > 0 ? 'sol' : 'sag']; P.acik = 1; P.h = 1.05; (this.kapat = this.kapat || []).push([this.g.t + 1.9 + j * .3, P]); } L.push(p); } b.surucu = L; return L;
   }
   surucu(dt) {
@@ -170,16 +170,17 @@ class Yasam {
   oku(p) { const a = p.ak, c = a && a.c; if (!c) return p.o; if (p.ham) { const o = { ...p.o, kos: p.o.kos || c.v > 2.4 ? 1 : 0, bak: c.bas }; if (a.tur === 'kopek' || p.ayak && c.v > .25) { o.adim = a.fz; o.dur = c.v < .12; } if (a.hop) o.hop = a.hop; return o; } return { ...p.o, kol: 0, otur: c.otur ? 1 : 0, adim: c.adim, faz: c.faz, gen: c.gen, kos: c.kos, el: c.el, bak: c.bas, cok: c.cok, egil: c.egil, yat: c.yat > .5 ? c.yat : 0, hop: c.hop > .01 ? c.hop : 0, esya: a.esya, icim: a.esya === 'sigara' && a.poz === 'sigara' && (this.g.t + a.no) % 6 < 1.3 }; }
   yon(p) { return p.ak && !p.ham ? p.ak.c.h : p.ayak && p.hk !== undefined ? p.hk : p.h || 0; }
   ciz(m, soft) { for (const k of this.kus) k.ciz(m); }
-  // ---- sesler: hepsi üretilir. hav: havlama, kiz: bağırış ----
-  ses(x, tur, no = 0) {
-    const g = this.g, s = g.sound; if (tur === 'kiz') this.duy('bagir', x, 1); if (!s || g.t < this.susT || !g.onScreen([x[0], x[1], groundH(x[0], x[1])], 60)) return; this.susT = g.t + .16; const A = s.a, t = A.currentTime, o = A.createOscillator(), f = A.createBiquadFilter(), k = A.createGain(), hv = tur === 'hav', T = hv ? .13 : .34, F = (hv ? 240 : 130) * (1 + (no % 1) * .5); o.type = 'sawtooth'; o.frequency.setValueAtTime(F * 1.5, t); o.frequency.exponentialRampToValueAtTime(F, t + T); f.type = 'bandpass'; f.Q.value = hv ? 1.4 : 3; f.frequency.setValueAtTime(hv ? 900 : 620, t); f.frequency.linearRampToValueAtTime(hv ? 480 : 980, t + T); k.gain.setValueAtTime(.0001, t); k.gain.linearRampToValueAtTime(hv ? .3 : .16, t + .02); k.gain.exponentialRampToValueAtTime(.001, t + T); o.connect(f).connect(k).connect(s.out); o.start(t); o.stop(t + T + .02);
+  // ---- sesler: hav havlama, kiz bağırış, irkil şaşkınlık; çocuk, kadın ve erkek ayrı kayıttan ----
+  ses(x, tur, no = 0, p = null) {
+    const g = this.g, s = g.sound; if (tur === 'kiz') this.duy('bagir', x, 1); if (!s || g.t < this.susT) return; this.susT = g.t + (tur === 'irkil' ? 1.1 : .2); const h = .9 + (no % 1) * .2;
+    if (tur === 'hav') s.cal(['kopek1', 'kopek2', 'kopek3'], { x, v: .42, hiz: h }); else s.cal(p && p.cocuk ? 'cocuk' : p && p.o.etek ? 'saskin' : tur === 'kiz' ? ['adam1', 'adam3'] : ['adam2', 'adam3'], { x, v: p && p.cocuk ? .22 : .34, hiz: h });
   }
   kuslar(u, v, n, o = {}) { const k = new Kuslar(this.g, u, v, n, o, this.r); this.kus.push(k); return k; }
 }
 // Yerde ya da damda yemlenen küçük sürü: araba, koşan insan ya da gürültü yaklaşınca havalanır, döner, geri konar
 class Kuslar {
-  constructor(g, u, v, n, o, r) { const [x, y] = XY(u, v); Object.assign(this, { g, x, y, r, c: o.c || rgb(70, 66, 74), hal: 0, t: 0, R: o.R || 8, h: o.h || 8, z: o.z }); this.b = Array.from({ length: n }, (_, i) => { const a = r() * 6.28, d = Math.sqrt(r()) * (o.yay || 2.6), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d; return { x: X, y: Y, a, z: 0, k: 0, f: r() * 6, g: i * .06 + r() * .12, h: r() * 6.28, s: r() }; }); }
-  urk(x, R = 9) { if (!this.hal && Math.hypot(x[0] - this.x, x[1] - this.y) < R) { this.hal = 1; this.t = 0; this.sure = 9 + this.r() * 8; } }
+  constructor(g, u, v, n, o, r) { const [x, y] = XY(u, v); Object.assign(this, { g, x, y, r, karga: o.karga, c: o.c || rgb(70, 66, 74), hal: 0, t: 0, R: o.R || 8, h: o.h || 8, z: o.z }); this.b = Array.from({ length: n }, (_, i) => { const a = r() * 6.28, d = Math.sqrt(r()) * (o.yay || 2.6), X = x + Math.cos(a) * d, Y = y + Math.sin(a) * d; return { x: X, y: Y, a, z: 0, k: 0, f: r() * 6, g: i * .06 + r() * .12, h: r() * 6.28, s: r() }; }); }
+  urk(x, R = 9) { if (!this.hal && Math.hypot(x[0] - this.x, x[1] - this.y) < R) { this.hal = 1; this.t = 0; this.sure = 9 + this.r() * 8; const s = this.g.sound; if (s) { s.cal('kanat', { x: [this.x, this.y], v: .5 }); if (this.karga) s.cal(['karga1', 'karga2'], { x: [this.x, this.y], v: .5, gec: .25 }); } } }
   adim(dt) {
     const g = this.g; this.t += dt; if (!this.hal) { for (const b of g.phys.bodies) if (b.vehicle && Math.hypot(b.v[0], b.v[1]) > 2) this.urk(b.p, 8.5); for (const p of g.kisi) if (p.ak && !p.tav && p.ak.c.v > 1.7) this.urk([p.x, p.y], 4); } else if (this.t > this.sure && this.t > this.sure + 2.6) { this.hal = 0; }
     for (const b of this.b) { const k = this.hal ? smooth(b.g, b.g + 1.5, this.t) * (1 - smooth(this.sure + b.g, this.sure + 2.3 + b.g, this.t)) : 0; b.a += dt * (this.hal ? .85 : 0); b.k = k; const X = this.x + Math.cos(b.a) * (this.R + b.s * 2.4), Y = this.y + Math.sin(b.a) * (this.R + b.s * 2.4) * .8, z = this.z !== undefined ? this.z : groundH(b.x, b.y); b.X = lerp(b.x, X, k); b.Y = lerp(b.y, Y, k); b.Z = lerp(z, z + this.h + b.s * 2, k); if (k > 0 && b.px !== undefined && Math.hypot(b.X - b.px, b.Y - b.py) > 1e-4) b.h = Math.atan2(b.Y - b.py, b.X - b.px); else if (!k && this.r() < dt * .5) b.h += (this.r() - .5) * 2; b.px = b.X; b.py = b.Y; b.f += dt * 19; }

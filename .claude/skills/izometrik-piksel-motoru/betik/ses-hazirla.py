@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Gerçek ses kayıtlarını indirir, keser, dengeler: karli-kavsak/ses/*.mp3 ve ses/KAYNAKLAR.md
+Kullanım: ses-hazirla.py INDIRME_KLASORU CIKIS_KLASORU [ad ...]   (ffmpeg gerekir)
+Yalnız CC0 kaynak eklenir. B: bigsoundbank.com numarası, O: opengameart.org dosyası (zip içi yol '!' ile)."""
+import subprocess, sys, os, zipfile, urllib.parse
+B = lambda n: ('B', n)
+O = lambda f: ('O', f)
+BANG, KIR, SCR = '25-CC0-bang-sfx.zip!', 'sfx_breaking_and_falling.zip!', 'slightscreams.7z!'
+# ad: ([(kaynak, başlangıç, süre, dB, ek süzgeç, gecikme ms)], ortalama ya da tepe hedefi)
+D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine karıştırır
+ 'motor_benzin': [(B('0966'), 9, 7)], 'motor_dizel': [(B('0967'), 12, 7)], 'motor_kamyon': [(B('1145'), 8, 7)], 'motor_delik': [(B('0675'), 43.1, 2.9)],
+ 'yol_asfalt': [(B('0505'), 6, 12)], 'yol_toprak': [(B('1284'), 9.5, 7.5)], 'ates': [(B('0988'), 4, 14)], 'cesme': [(B('0913'), 10, 12)], 'dalga': [(B('1447'), 0, 16)],
+ 'ruzgar': [(B('0146'), 37, 18, 0, 'lowpass=2400')], 'kir_gunduz': [(B('1911'), 10, 16)], 'kus_aksam': [(B('1859'), 28, 18)], 'gece': [(B('1880'), 0, 16)],
+ 'kalabalik': [(B('0684'), 2, 14, 0, 'lowpass=1500')], 'tavuk': [(B('0282'), 9, 8)], 'alev': [(B('0930'), 8, 3)], 'siren': [(B('2731'), 40, 8.2)],
+}
+T = {  # tek seslikler
+ 'korna1': [(B('0258'), 0, 1.6)], 'korna2': [(B('0257'), 0, .6)], 'korna3': [(B('0969'), 0, 2)], 'korna_kamyon': [(B('2721'), 0, 1.4)],
+ 'fren1': [(B('2368'), 0, 2.2)], 'fren2': [(B('2369'), 0, 2.2)], 'fren3': [(B('2371'), 4.4, 2.2)],
+ 'kapi_ac': [(B('0971'), 1.9, 1.2)], 'kapi_kapa': [(B('0971'), 3.9, 1.1)], 'mars': [(B('0966'), 2.4, 2.2)], 'mars_zor': [(B('0872'), 6.4, 5.4)],
+ 'carpma1': [(O(KIR + 'bfh1_metal_falling_02.ogg'), 0, 1.2, 0), (B('0119'), 0, .5, 2, 'asetrate=30000,aresample=44100'), (B('1777'), 0, 1.6, -9, 'lowpass=3000'), (B('0771'), 0, .8, -5, '', 70), (O(BANG + 'bang_03.ogg'), 0, 1, -2, 'lowpass=900')],
+ 'carpma2': [(O(KIR + 'bfh1_metal_hit_02.ogg'), 0, 1, 0), (B('0119'), 0, .5, 3, 'asetrate=27000,aresample=44100'), (B('1774'), 0, 1.6, -11, 'lowpass=2600'), (O('glass_breaking.wav'), 0, 1.3, -6, '', 50), (O(BANG + 'bang_09.ogg'), 0, 1, -2, 'lowpass=800')],
+ 'tak1': [(O(KIR + 'bfh1_metal_hit_04.ogg'), 0, .8)], 'tak2': [(O(KIR + 'bfh1_metal_falling_03.ogg'), 0, 1)], 'tak3': [(B('0119'), 0, .5)], 'tahta': [(O(KIR + 'bfh1_wood_breaking_02.ogg'), 0, 1), (B('1300'), 0, 1, -3)],
+ 'cam': [(O('glass_breaking.wav'), 0, 1.3), (B('0771'), 6, 1, -4, '', 60)],
+ 'patlama': [(O(BANG + 'fw_04.ogg'), 0, 2.4, 0, 'asetrate=26000,aresample=44100'), (O('Chunky%20Explosion.mp3'), 0, 5.4, 0), (B('3113'), 0, 5, -5, 'lowpass=700', 350)],
+ 'su_buyuk': [(B('1521'), 0, 3, 0), (B('1520'), 0, 3, -4, 'asetrate=30000,aresample=44100', 60)], 'su_kucuk': [(B('1519'), 0, 1.4)],
+ 'karga1': [(B('3464'), 0, 1.6)], 'karga2': [(B('3463'), 0, 1.4)], 'kanat': [(B('1067'), 7.5, 2.6)],
+ 'kopek1': [(B('2954'), 0, .9)], 'kopek2': [(B('2954'), 8, .8)], 'kopek3': [(B('2353'), 0, 1.3)], 'horoz': [(B('0440'), 0, 2.2)], 'tavuk_kac': [(B('1040'), 5, 1.1)],
+ 'koyun1': [(B('2344'), 0, 1)], 'koyun2': [(B('2348'), 0, 1)], 'koyun3': [(B('2349'), 0, 1)], 'at': [(B('0284'), 0, 1.8)],
+ 'saskin': [(B('3534'), 0, 1.6)], 'cocuk': [(B('1681'), 0, 1.8)], 'adam1': [(O(SCR + 'slightscream-10.flac'), 0, .8)], 'adam2': [(O(SCR + 'slightscream-14.flac'), 0, .7)], 'adam3': [(O(SCR + 'slightscream-15.flac'), 0, .9)],
+}
+def bul(src, K):
+    k, a = src; kap, _, ic = a.partition('!'); f = os.path.join(K, (a + '.mp3') if k == 'B' else kap)
+    if not os.path.exists(f):
+        subprocess.run(['curl', '-sfL', '-o', f, ('https://bigsoundbank.com/UPLOAD/mp3/' if k == 'B' else 'https://opengameart.org/sites/default/files/') + (a + '.mp3' if k == 'B' else kap)], check=True)
+    if not ic: return f
+    h = os.path.join(K, 'x_' + kap.rsplit('.', 1)[0])
+    if not os.path.isdir(h):
+        os.makedirs(h)
+        if kap.endswith('.zip'): zipfile.ZipFile(f).extractall(h)
+        else: import py7zr; py7zr.SevenZipFile(f).extractall(h)
+    return next(os.path.join(r, ic) for r, _, L in os.walk(h) if ic in L)
+def olc(f):
+    s = subprocess.run(['ffmpeg', '-i', f, '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return [float(s.split(k + ': ')[1].split(' dB')[0]) for k in ('mean_volume', 'max_volume')]
+def yap(ad, L, dongu, K, C):
+    a, s = ['ffmpeg', '-v', 'error', '-y'], []
+    for i, p in enumerate(L):
+        src, t0, d, db, sz, gec = (list(p) + [0, '', 0][len(p) - 3:])[:6]
+        a += ['-ss', str(t0), '-t', str(d), '-i', bul(src, K)]; f = 'aformat=sample_rates=44100:channel_layouts=mono'
+        if not dongu: f += ',silenceremove=start_periods=1:start_threshold=-45dB'
+        s.append(f'[{i}]{f}{"," + sz if sz else ""},loudnorm=I=-16:TP=-1.5,aresample=44100,volume={db}dB,adelay={gec}[a{i}]' if len(L) > 1 else f'[{i}]{f}{"," + sz if sz else ""}[a{i}]')
+    t = f'{C}/_{ad}.wav'; s.append(''.join(f'[a{i}]' for i in range(len(L))) + f'amix=inputs={len(L)}:normalize=0[o]'); subprocess.run(a + ['-filter_complex', ';'.join(s), '-map', '[o]', t], check=True)
+    ort, tepe = olc(t); kaz = min(-20 - ort, -2 - tepe + (8 if dongu else 0)) if dongu else -1.5 - tepe
+    son = f'volume={kaz}dB,alimiter=limit=0.84:level=0' + ('' if dongu else ',areverse,afade=d=0.12,areverse')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t, '-af', son, '-ar', '32000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '56k' if dongu else '64k', '-map_metadata', '-1', f'{C}/{ad}.mp3'], check=True); os.remove(t)
+if __name__ == '__main__':
+    K, C, sec = sys.argv[1], sys.argv[2], sys.argv[3:]; os.makedirs(C, exist_ok=True); os.makedirs(K, exist_ok=True); H = {**D, **T}
+    from concurrent.futures import ThreadPoolExecutor as P
+    for L in H.values():
+        for p in L: bul(p[0], K)
+    with P(4) as p: list(p.map(lambda ad: yap(ad, H[ad], ad in D, K, C), sec or H))
+    with open(f'{C}/KAYNAKLAR.md', 'w') as f:
+        f.write('# Seslerin kaynağı\n\nHepsi gerçek kayıt ve hepsi CC0 (kamu malı): ticari kullanım, değiştirme ve dağıtma serbest, isim vermek zorunlu değil.\n\n- **BigSoundBank**, kaydeden Joseph Sardin: https://bigsoundbank.com/licenses.html\n- **OpenGameArt**: rubberduck (75 CC0 breaking / falling / hit sfx, 25 CC0 bang / firework SFX), Till Behrend (Glass Break), Joth (Chunky Explosion), qubodup (15 vocal male strain sounds)\n\nDosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).\n\n| Dosya | Kayıtlar |\n|---|---|\n')
+        for ad, L in H.items(): f.write(f'| `{ad}.mp3` | ' + ', '.join(('BigSoundBank ' + p[0][1]) if p[0][0] == 'B' else 'OpenGameArt ' + urllib.parse.unquote(p[0][1].split('!')[-1]) for p in L) + ' |\n')

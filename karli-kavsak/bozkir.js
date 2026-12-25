@@ -13,7 +13,7 @@ class Bozkir extends Game {
     const r = this.rnd, c = this.otlak = [-1, -16]; this.suru = Array.from({ length: 24 }, (_, i) => { const [x, y] = XY(c[0] + (r() - .5) * 17, c[1] + (r() - .5) * 11); return { x, y, h: r() * 6.28, t: r() * 5, mv: 0, a: r() * 9, bas: 1, s: i < 5 ? .68 : 1, kara: i % 9 === 4 }; }); this.gocAt = 34; this.goc = 0;
     const [ox, oy] = this.scene.ocak; this.coban = { x: ox - 1.5, y: oy - .1 }; this.kopek = { x: ox + .4, y: oy - 1.8, h: 2.6, a: 0, mv: 0 }; this.sahin = 0; this.camT = [...XY(1, 4), groundH(...XY(1, 4)) + 1];
   }
-  car(kind, u, dir, speed) { const b = makeVehicle(kind), s = -dir * 1.62, v = yolV(u) + s, [x, y] = XY(u, v), d = V.norm([1, yolD(u), 0]), h = Math.atan2((d[1] - d[0]) * dir, (d[0] + d[1]) * dir); b.p = [x, y, groundH(x, y) + b.dim.com + .05]; b.yaw(h); b.v = V.mul(b.dir([1, 0, 0]), speed); b.ai = { dir, lane: s, cruise: 6.4 + this.rnd() * 1.8 }; b.id = 200 + (this.nid++ % 50); this.phys.bodies.push(b); return b; }
+  car(kind, u, dir, speed, o) { const b = makeVehicle(kind, o), s = -dir * 1.62, v = yolV(u) + s, [x, y] = XY(u, v), d = V.norm([1, yolD(u), 0]), h = Math.atan2((d[1] - d[0]) * dir, (d[0] + d[1]) * dir); b.p = [x, y, groundH(x, y) + b.dim.com + .05]; b.yaw(h); b.v = V.mul(b.dir([1, 0, 0]), speed); b.ai = { dir, lane: s, cruise: 6.4 + this.rnd() * 1.8 }; b.id = 200 + (this.nid++ % 50); this.phys.bodies.push(b); return b; }
   truck() { } launchTruck() { }
   think(b) {
     const c = b.vehicle, a = b.ai, f = b.dir([1, 0, 0]), [u] = UV(b.p[0], b.p[1]), un = u + a.dir * (3.4 + b.dim.L * .3 + Math.abs(c.speed) * .3), T = XY(un, yolV(un) + a.lane); let e = Math.atan2(T[1] - b.p[1], T[0] - b.p[0]) - Math.atan2(f[1], f[0]); e = Math.atan2(Math.sin(e), Math.cos(e)); c.steer = clamp(e * 1.9, -1, 1);
@@ -22,7 +22,7 @@ class Bozkir extends Game {
     const d = want - c.speed; c.throttle = d > .15 ? clamp(d * .5 + .12, 0, 1) : 0; c.brake = d < -.3 ? clamp(-d * .3, .1, 1) : want < .2 ? .5 : 0;
   }
   traffic(dt) {
-    const cars = this.phys.bodies.filter(b => b.vehicle); [1, -1].forEach((dir, i) => { if ((this.spawnAt[i] -= dt) > 0 || cars.length > 4) return; if (cars.some(b => Math.abs(UV(...b.p)[0] + dir * 52) < 14)) return; const k = ['dogan', 'dolmus', 'turuncu', 'sedan', 'kamyon', 'lacivert']; this.car(k[(this.rnd() * k.length) | 0], -dir * 52, dir, 6); this.spawnAt[i] = 16 + this.rnd() * 22; });
+    const cars = this.phys.bodies.filter(b => b.vehicle); [1, -1].forEach((dir, i) => { if ((this.spawnAt[i] -= dt) > 0 || cars.length > 4) return; if (cars.some(b => Math.abs(UV(...b.p)[0] + dir * 52) < 14)) return; const k = ['dogan', 'dolmus', 'turuncu', 'sedan', 'kamyon', 'lacivert', 'pikap', 'kamyonet', 'traktor', 'murat', 'tosbaga', 'kutu']; this.car(k[(this.rnd() * k.length) | 0], -dir * 52, dir, 6, { no: this.trNo = (this.trNo || 3) + 7 }); this.spawnAt[i] = 16 + this.rnd() * 22; });
     this.phys.bodies = this.phys.bodies.filter(b => { if (!b.vehicle) return b.age < 60; const u = UV(...b.p)[0]; if (b === this.player) { if (this.auto && u > 53) { b.gone = 1; this.player = this.car('steysin', -52, 1, 6); return false; } return true; } return !(b.ai && u * b.ai.dir > 54) && !(!b.ai && !b.fire && (b.idle = (b.idle || 0) + dt) > 40 && !this.onScreen(b.p, 40)); });
   }
   people(dt) {
@@ -47,5 +47,6 @@ class Bozkir extends Game {
     const O = this.scene.ocak, f = .85 + .15 * Math.sin(this.t * 13) * Math.sin(this.t * 7.7 + 1) + .08 * this.rnd(), E = this.env; L.push({ p: [O[0], O[1], this.scene.ocakZ + 1], c: V.mul([1.35, .74, .34], f * (.35 + .75 * E.lamp)), r: 10, near: .8 });
   }
   beep() { } // sessizlik
-  startSound() { super.startSound(); const s = this.sound; if (!s || s.ruzgar) return; const n = s.a.createBufferSource(), f = s.a.createBiquadFilter(), g = s.a.createGain(), l = s.a.createOscillator(), lg = s.a.createGain(); n.buffer = s.buf; n.loop = true; f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = .6; g.gain.value = .07; l.frequency.value = .11; lg.gain.value = .04; l.connect(lg).connect(g.gain); n.connect(f).connect(g).connect(s.out); n.start(); l.start(); s.ruzgar = 1; }
+  // Sessiz yamaç: rüzgâr, çeşme, ocak, arada bir koyun ve karga
+  sesler(S) { const w = this.scene.oluk, k = this.suru[(this.t / 9 | 0) % this.suru.length]; S.ort('ruzgar', .34); S.ort(this.mode === 'gece' ? 'gece' : 'kus_aksam', .16); S.nokta('cesme', .5, w); S.ara(['koyun1', 'koyun2', 'koyun3'], 9, [k.x, k.y], .3); S.ara(['karga1', 'karga2'], 45, XY(10, 18), .3); }
 }

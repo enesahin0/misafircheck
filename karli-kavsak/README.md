@@ -1,6 +1,6 @@
 # İzometrik piksel motoru, atölye ve sahneler
 
-Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
+Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin tam hali için klasörde `python3 -m http.server` çalıştırıp `localhost:8000` aç.
 
 | Dosya | İş |
 |---|---|
@@ -21,6 +21,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok.
 | `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve yedi sahnenin tanımı |
 | `motor/yasam.js` | İnsanların, köpeklerin ve kuşların ortak aklı: duyar, irkilir, kaçar, yardıma koşar, sohbet eder. Ayrıntı: skill içindeki `kaynak/yasam.md` |
 | `motor/patlama.js` | Patlama, yanan gölcükler, parçalanan araç: `g.patla([x, y, z], güç)`. `oyun.js`'ten sonra yüklenir |
+| `motor/ses.js`, `ses/` | Gerçek kayıtları çalan ses motoru ve CC0 kayıtlar (`ses/KAYNAKLAR.md`) |
 | `atolye.js` | Deney masalarının kurulumu |
 | `sahne.js`, `oyun.js` | Karlı kavşak ve ortak oyun döngüsü |
 | `bozkir-sahne.js`, `bozkir.js` | Arazi, bitki örtüsü, sürü davranışı |

@@ -54,3 +54,12 @@ Dörtlükler `[x, y, z, w]` sırasındadır.
 - Hikâyede duracağı yer belliyse yavaşlamayı kalan yoldan hesapla: `v² / 2 / kalan`, 2 ile 11 arasında.
 - `ai.run = 1` olan senaryo sürücüsü küçük darbede direksiyonu bırakmaz.
 - Patlama basıncı `Patlama.it`: uzaklığın karesiyle düşer, ağır gövde az savrulur, yakındaki direk ve bariyer kırılır.
+
+## Araç çeşitleri ve boya yaşı
+
+`makeVehicle(tür, {no, yas, renk})`. Türler `KATALOG` içinde, hepsi atölyede "Araçlar" masasında durur.
+
+- **Yaş** (`yas`): 0 yeni ve parlak, 1 kullanılmış ve tozlu, 2 boyası dökülen, 3 hurda. `no` verilirse renk, yaş, yük, tek göz far ve uymayan yedek kapı ondan seçilir; aynı `no` hep aynı aracı verir. `no` yoksa temiz varsayılan görünüm gelir: hikâye araçları böyle sabit kalır.
+- **Doku resim değildir**: `MAT.BOYA + yaş` malzemesi pası, dökülmeyi, tozu gölgelendiricide üretir. Koordinat ezilmemiş sacdan gelir, araç ezilince doku sacla birlikte bükülür.
+- Yeni tür: `KATALOG`'a gövde fonksiyonu ekle, boyanmayacak yüzeye (yük, sürücü) `temiz: 1` ver, yay ayarını yaz, atölyede dört yaşta da bak, sonra trafik listesine kat.
+- Trafikte karışım olsun: hepsi hurda ya da hepsi yeni sokak sahte durur.

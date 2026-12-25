@@ -10,7 +10,7 @@ Ham WebGL2, kitaplık yok, düz `<script>`. Yükleme sırası önemlidir:
 | `motor/fizik.js` | Katı cisim, süspansiyon, `crush` |
 | `motor/araclar.js` | Araç kataloğu, `makeVehicle` |
 | `motor/doga.js`, `nesne.js`, `yapi.js` | Hazır parça kütüphaneleri |
-| `oyun.js` | `Game`: çarpışma sonuçları, ışık listesi, duman, ses, döngü |
+| `oyun.js` | `Game`: çarpışma sonuçları, ışık listesi, duman, döngü (ses: `motor/ses.js`) |
 | `atolye.js` | Deney masaları (`MASA`) |
 
 ## Akış
@@ -28,6 +28,12 @@ G-tampon (renk+parlama, yön+kimlik, derinlik), tepeden yükseklik haritası, g�
 Bir dosyada şunları tanımla: `groundH(x,y)`, `onRoad(x,y)`, `KAR` (tozun rengi), `paintGround()` (1024x1024 RGBA, 8 texel/m), `ESYA`, `GECIT`, `KASIS`, `YOL`, `makeProp` ve `class Scene { m, leaves, boxes, posts, lights, halos, chimneys }`. En kısa örnek `atolye.js`, en dolu örnek `bozkir-sahne.js`.
 
 En hızlı yol artık `senaryo.js` iskeleti: ayrıntısı [senaryo.md](senaryo.md).
+
+## Sahneye araç ve düğme
+
+- `g.araba(tür, s, yön, hız, {no, yas, renk})` yoldaki araç, `g.park(tür, u, v, açı, o)` en yakın boş yere park.
+- `dugme: [{ad, al, ver}]` sahneye özel aç-kapa düğmesi (örnek: Çeşme başı, Çoban). `ver` ekler, `al` kaldırır.
+- `zoom` yalnız 760 pikselden geniş ekranda uygulanır.
 
 ## Bilinen sınırlar
 

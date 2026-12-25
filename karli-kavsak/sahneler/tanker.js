@@ -3,7 +3,7 @@
   const OT = [[58, 62, 46], [66, 71, 50], [75, 80, 55], [85, 88, 60], [97, 96, 66]], KY = [[60, 58, 62], [73, 70, 72], [87, 83, 83], [101, 96, 94], [116, 110, 106]], CK = [[84, 78, 72], [95, 88, 80], [106, 98, 89], [117, 108, 98], [128, 119, 108]];
   const CEP = [20, -1.5, 10.5, 9], cep = (u, v) => Math.hypot((u - CEP[0]) / CEP[2], (v - CEP[1]) / CEP[3]);
   SAHNE.tanker = {
-    baslik: 'Tanker', ipucu: 'Freni boşalan bir akaryakıt tankeri iniyor. Virajın sonunu bekle.', mode: 'gece', toz: rgb(132, 122, 112), bak: [8, 2, 7], yari: 3.4, serit: 1.65, tutus: .8, tutusDis: .55, esinti: .4, kamHiz: 1.3, sure: 58, lamba: [.62, .38, .13], don: 73, yeniS: 74,
+    baslik: 'Tanker', ipucu: 'Freni boşalan bir akaryakıt tankeri iniyor. Virajın sonunu bekle.', sertYol: 1, mode: 'gece', toz: rgb(132, 122, 112), bak: [8, 2, 7], yari: 3.4, serit: 1.65, tutus: .8, tutusDis: .55, esinti: .4, kamHiz: 1.3, sure: 58, lamba: [.62, .38, .13], don: 73, yeniS: 74,
     vakit: { gece: { ad: 'Gece', e: { sun: [-.5, .5, .7], sunC: [.10, .13, .20], sky: [.27, .32, .46], gnd: [.13, .15, .24], lamp: 1, roof: -1, tint: [1, 1, 1], amb: .34, doy: 1.02, cloud: 0, sis: [.08, .10, .17, .7], sisA: [26, 66, -12, 0] } },
       safak: { ad: 'Şafak', e: { sun: [-.62, .34, .52], sunC: [.86, .52, .36], sky: [.60, .57, .68], gnd: [.40, .37, .43], lamp: .35, roof: -1, tint: [1, 1, 1], amb: .5, doy: 1.03, cloud: .2, sis: [.60, .44, .46, .6], sisA: [26, 72, -12, 0] } } },
     yol: [[-74, 49, 17], [-52, 42, 15.8], [-34, 34, 13.8], [-18, 25, 11.7], [-4, 16.2, 9.6], [7.5, 8, 8], [14, -.5, 7], [12.6, -9.5, 6.1], [3, -15, 5], [-13, -18.5, 3.7], [-32, -23, 2.2], [-52, -30, .8], [-76, -40, -1]],
@@ -22,6 +22,7 @@
       for (const [s, e, a] of [[74, -4.6, 'viraj'], [60, -4.6, 'uyari']]) { const q = yolP(ARZ, s, e), [u, v] = UV(q.x, q.y); S.nesne(a, u, v, -Math.PI / 4); }
       this.bar = []; for (let s = 40; s < 76; s += 2.5) this.bar.push(s); for (let s = 119; s < 160; s += 2.5) this.bar.push(s);
     },
+    sesler(g, S) { S.ort('gece', this.d === 4 ? .08 : .3); S.ort('ruzgar', .16); },
     basla(g) {
       for (const s of this.bar) { const q = yolP(ARZ, s, 3.8), S = new Shape(), a = Math.atan2(q.ty, q.tx); S.box(-1.25, -.08, .42, 1.25, .08, .78, rgb(172, 176, 180)); S.box(-1.2, -.1, 0, -1, .1, .7, rgb(96, 98, 104)); g.esya('bariyer', q.x, q.y, S, { a, m: 45, size: [2.5, .3, .8], sph: [[-1, 0, .55, .25], [0, 0, .55, .25], [1, 0, .55, .25]], pinned: true, breakV: 7000, cizgi: 0, mu: .5, rest: .3 }); }
       for (let i = -4; i < 6; i++) { const a = -.25 + i * .3, [x, y] = XY(CEP[0] + Math.cos(a) * 9.4, CEP[1] + Math.sin(a) * 8.2), [x2, y2] = XY(CEP[0] + Math.cos(a + .1) * 9.4, CEP[1] + Math.sin(a + .1) * 8.2); if (a > 1.1) continue; g.phys.bodies.push(betonBariyer(x, y, Math.atan2(y2 - y, x2 - x), 2.5, groundH(x, y))); }
@@ -86,7 +87,7 @@
     sonra(g, dt, t) {
       const T = this.T, r = g.rnd; if (!g.auto && g.player === T && t > 5) { g.auto = true; g.devral(); }
       if (!this.it && t > 7) { this.it = g.araba('itfaiye', ARZ.s1, -1, 11, { hiz: 12, serit: -1.7 }); this.it.ai.dur = 116; this.it.ai.yan = 2.2; this.dud = 0; }
-      const F = this.it; if (!F) return; if (F.ai && (this.dud -= dt) < 0 && t < 22) { this.dud = .9; g.beep(F, (this.sir = !this.sir) ? 520 : 390, .42); }
+      const F = this.it; if (!F) return; // sireni ses motoru çalar
       if (!this.er && Math.abs(F.vehicle.speed) < .4 && t > 9) { this.er = [-1, 1].map((s, i) => { const [u, v] = UV(...F.at([2.6, s * 1.9, 0])); return g.kisiEkle(u, v, { ust: rgb(196, 150, 44), alt: rgb(48, 50, 60), bas: rgb(206, 46, 40) }, { i, rol: 1 }); }); this.er.t = g.t; }
       if (this.er) { let hazir = 0; const q = V.norm([F.p[0] - T.p[0], F.p[1] - T.p[1], 0]); for (const p of this.er) { const x = T.p[0] + q[0] * 10.5 - q[1] * (p.i * 2.4 - 1.2), y = T.p[1] + q[1] * 10.5 + q[0] * (p.i * 2.4 - 1.2); if (g.yuru(p, x, y, 2.8, dt)) { hazir++; p.h = Math.atan2(T.p[1] - p.y, T.p[0] - p.x); p.o.kol = .45; } }
         if (hazir) { this.islak += dt; for (const p of this.er) for (let n = dt * 46; n > r(); n--) { const z0 = groundH(p.x, p.y) + 1.3, dx = T.p[0] - p.x + (r() - .5) * 3, dy = T.p[1] - p.y + (r() - .5) * 3, T0 = 1.05; g.parts.push({ p: [p.x, p.y, z0], v: [dx / T0, dy / T0, (T.p[2] + .4 - z0) / T0 + 4.9 * T0], c: [rgb(188, 208, 220), rgb(150, 176, 194), rgb(222, 234, 240)][r() * 3 | 0], l: T0 * (.9 + r() * .15), s: r() < .3 ? .25 : .15, d: 0 }); }

@@ -4,7 +4,7 @@
   const uz = (u, v) => Math.hypot((u - 38) / (u < 38 ? 1.12 : 2), v < -8 ? (v + 8) / 1.5 : v + 8) - 25.5 - NO.n(u * .09, v * .09) * 6 + 3; // kıyıya uzaklık
   const AHS = rgb(112, 88, 66);
   SAHNE.gol = {
-    baslik: 'Göl dönemeci', ipucu: 'Dönemece fazla hızlı giren biri var. Balıkçı da olanları izliyor.', mode: 'alaca', toz: rgb(150, 138, 118), bak: [10, -1, 1], su: 0, yari: 3.2, sev: 6, serit: 1.6, tutus: .78, tutusDis: .42, esinti: .5, kamHiz: 1.5, sure: 40, hiz: 19, lamba: [.42, .28, .12],
+    baslik: 'Göl dönemeci', ipucu: 'Dönemece fazla hızlı giren biri var. Balıkçı da olanları izliyor.', sertYol: 1, mode: 'alaca', toz: rgb(150, 138, 118), bak: [10, -1, 1], su: 0, yari: 3.2, sev: 6, serit: 1.6, tutus: .78, tutusDis: .42, esinti: .5, kamHiz: 1.5, sure: 40, hiz: 19, lamba: [.42, .28, .12],
     vakit: { alaca: { ad: 'Alacakaranlık', e: { sun: [-.78, .55, .28], sunC: [.92, .50, .34], sky: [.56, .54, .70], gnd: [.36, .34, .40], lamp: .9, roof: -1, tint: [1, 1, 1], amb: .48, doy: 1.02, cloud: .2, gok: [.62, .44, .48], suA: [.07, .16, .30], suB: [.18, .29, .34], sis: [.34, .30, .40, .5], sisA: [20, 70, -99, -98] } },
       ogle: { ad: 'Gündüz', e: { sun: [-.62, .30, .62], sunC: [.86, .78, .60], sky: [.50, .54, .62], gnd: [.34, .33, .30], lamp: .1, roof: -1, tint: [1, 1, 1], amb: .95, doy: 1.05, cloud: .5, gok: [.50, .62, .72], suA: [.10, .25, .32], suB: [.26, .38, .34], sis: [.55, .60, .66, .4], sisA: [24, 74, -99, -98] } } },
     yol: [[-70, 20, 8], [-52, 22, 7.4], [-34, 19, 6.2], [-18, 13, 5], [-5, 6.6, 4.1], [3, 3.6, 3.8], [9.4, 5.4, 3.7], [12, 12, 4], [10, 21, 4.8], [5, 32, 6.2], [2, 44, 8], [6, 78, 10]],
@@ -21,7 +21,8 @@
       const q = yolP(ARZ, 50, 5), [u, v] = UV(q.x, q.y); S.nesne('viraj', u, v, -Math.PI / 4);
     },
     ust(x, y) { const k = SN.sahne && SN.sahne.isk; return k && x > k[0] && x < k[2] && y > k[1] && y < k[3] ? .75 : -99; },
-    trafik: { tur: ['sahin', 'steysin', 'eski', 'lacivert'], en: 4, hiz: 8, ara: 11, izin: (g, dir) => dir < 0 && g.t > 9 },
+    trafik: { tur: ['sahin', 'steysin', 'eski', 'lacivert', 'pikap', 'hac', 'tosbaga', 'suv'], en: 4, hiz: 8, ara: 11, izin: (g, dir) => dir < 0 && g.t > 9 },
+    sesler(g, S) { S.ort('ruzgar', .16); S.ort('dalga', .3); S.ort('kus_aksam', .2); },
     basla(g) {
       for (const s of this.bar) { const q = yolP(ARZ, s, -3.55), S = new Shape(), a = Math.atan2(q.ty, q.tx); S.box(-1.25, -.08, .42, 1.25, .08, .78, rgb(172, 176, 180)); S.box(-1.2, -.1, 0, -1, .1, .7, rgb(96, 98, 104)); g.esya('bariyer', q.x, q.y, S, { a, m: 45, size: [2.5, .3, .8], sph: [[-1, 0, .55, .25], [0, 0, .55, .25], [1, 0, .55, .25]], pinned: true, breakV: 7000, cizgi: 0, mu: .5, rest: .3 }); }
       const b = g.player = g.araba('dogan', 10, 1, 19); b.ai.f = (b, dt) => this.sur(g, b); this.b = b; b.indi = 1; g.dogAt = [99, 6];

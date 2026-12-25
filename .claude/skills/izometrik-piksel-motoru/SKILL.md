@@ -26,6 +26,7 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
    - bina, çatı, pencere, yol, tabela: [kaynak/yapi-yol.md](kaynak/yapi-yol.md)
    - araç, çarpışma, kapak, süspansiyon: [kaynak/arac-fizik.md](kaynak/arac-fizik.md)
    - insan, hayvan, tepki, sohbet: [kaynak/yasam.md](kaynak/yasam.md)
+   - ses, kayıt ekleme, sahnenin ortam sesi: [kaynak/ses.md](kaynak/ses.md)
    - dosyalar, sınıflar: [kaynak/motor.md](kaynak/motor.md)
    - **yeni yer kurmak**, dağ, göl, köy, rampa, balon: [kaynak/senaryo.md](kaynak/senaryo.md)
 2. Yeni nesneyi **önce atölyede** (`atolye.html`) yalın dama zeminde kur. Sahneye ancak orada okunur hale gelince koy.

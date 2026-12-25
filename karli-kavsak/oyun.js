@@ -10,7 +10,7 @@ const QCARP = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], 
 class Game {
   constructor(canvas) {
     this.R = new Renderer(canvas); this.scene = new Scene(); this.R.setGround(paintGround()); this.R.setStatic(this.scene.m); if (this.scene.leaves) this.R.setLeaves(this.scene.leaves); this.toz = KAR; this.gust = 0;
-    this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 1; this.lambaAcik = 1; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
+    this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 1; this.lambaAcik = 1; this.sertYol = 1; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
   }
   reset() {
     const P = this.phys = new Physics(groundH); P.boxes = this.scene.boxes.concat([[-70, -64, -1, -63, 64, 20], [63, -64, -1, 70, 64, 20], [-64, 60, -1, 64, 66, 20], [-64, -56, -1, 64, -50, 20]]); P.posts = this.scene.posts;
@@ -21,7 +21,7 @@ class Game {
     const c = [[rgb(190, 60, 60), rgb(40, 44, 66)], [rgb(214, 170, 70), rgb(60, 60, 70)], [rgb(80, 130, 150), rgb(50, 40, 40)], [rgb(120, 150, 90), rgb(40, 40, 60)], [rgb(170, 110, 150), rgb(36, 36, 44)], [rgb(200, 200, 206), rgb(70, 50, 40)]];
     [[.6, -8], [-16, 5.6], [18, 5.4], [-8, -5.6], [28, -6], [-1, 5.5]].forEach(([x, y], i) => this.peds.push({ x, y, hx: x, hy: y, c: c[i], a: 0, t: i * 3 + 2, s: 1.2, run: 0, i }));
   }
-  addCar(kind, x, dir, speed) { const b = makeVehicle(kind); b.p = [x, dir > 0 ? -1.8 : 1.8, b.dim.com + groundH(x, 0) + .02]; b.yaw(dir > 0 ? 0 : Math.PI); b.v = [dir * speed, 0, 0]; b.ai = { dir, lane: dir > 0 ? -1.8 : 1.8, cruise: 7.5 + this.rnd() * 2.5 }; b.id = 200 + (this.nid++ % 50); this.phys.bodies.push(b); return b; }
+  addCar(kind, x, dir, speed, o) { const b = makeVehicle(kind, o); b.p = [x, dir > 0 ? -1.8 : 1.8, b.dim.com + groundH(x, 0) + .02]; b.yaw(dir > 0 ? 0 : Math.PI); b.v = [dir * speed, 0, 0]; b.ai = { dir, lane: dir > 0 ? -1.8 : 1.8, cruise: 7.5 + this.rnd() * 2.5 }; b.id = 200 + (this.nid++ % 50); this.phys.bodies.push(b); return b; }
   truck() { if (this.truckAt < 1e8) return; this.hold = 11; this.truckAt = this.t + 3; }
   launchTruck() {
     this.truckAt = 1e9; if (this.phys.bodies.filter(b => b.kind === 'kamyon').length > 2) return; const b = makeVehicle('kamyon'); b.p = [9, 55, b.dim.com + .02]; b.yaw(-Math.PI / 2); b.v = [0, -17, 0]; b.ai = { run: true }; b.id = 200 + (this.nid++ % 50); this.phys.bodies.push(b); this.beep(b, 190, 1.4);
@@ -39,7 +39,7 @@ class Game {
   }
   traffic(dt) {
     const cars = this.phys.bodies.filter(b => b.vehicle);
-    [1, -1].forEach((dir, i) => { this.spawnAt[i] -= dt; const x = -dir * 58; if (this.spawnAt[i] > 0 || cars.length > 11) return; if (cars.some(b => Math.abs(b.p[0] - x) < 13 && Math.abs(b.p[1]) < 5)) return; const k = ['taksi', 'sedan', 'lacivert', 'steysin', 'turuncu', 'dolmus', 'dogan']; this.addCar(k[(this.rnd() * k.length) | 0], x, dir, 7); this.spawnAt[i] = 3 + this.rnd() * 4; });
+    [1, -1].forEach((dir, i) => { this.spawnAt[i] -= dt; const x = -dir * 58; if (this.spawnAt[i] > 0 || cars.length > 11) return; if (cars.some(b => Math.abs(b.p[0] - x) < 13 && Math.abs(b.p[1]) < 5)) return; const k = ['taksi', 'sedan', 'lacivert', 'steysin', 'turuncu', 'dolmus', 'dogan', 'kutu', 'hac', 'suv', 'tosbaga', 'pikap', 'panelvan', 'kamyonet', 'murat', 'spor']; this.addCar(k[(this.rnd() * k.length) | 0], x, dir, 7, { no: this.trNo = (this.trNo || 3) + 7 }); this.spawnAt[i] = 3 + this.rnd() * 4; });
     this.phys.bodies = this.phys.bodies.filter(b => { if (b.dead) return false; if (!b.vehicle) return b.age < 60 || b.prop; if (b === this.player) return true; if (b.ai && !b.ai.run && b.p[0] * b.ai.dir > 57) return false; if (b.p[2] < -5) return false; if (!b.ai && !b.fire && (b.idle = (b.idle || 0) + dt) > 30 && !this.onScreen(b.p, 30)) return false; return true; });
   }
   onScreen(p, m = 0) { if (!this.R.snap) return true; const [x, y] = this.R.screen(p); return x > -m && y > -m && x < this.R.W + m && y < this.R.H + m; }
@@ -92,6 +92,7 @@ class Game {
     P.step(dt);
   }
   effects(dt) {
+    for (const b of this.phys.bodies) if (b.vehicle && b.yas > 1 && !b.park && !b.soot && b.suT === undefined && b.hp > .5 && this.onScreen(b.p, 10)) { const e = this.egz = this.egz || rng(5), c = b.vehicle; if (e() < dt * (1.2 + Math.abs(c.throttle) * 7)) { const p = b.at([-b.dim.L / 2 - .1, -b.dim.W * .25, -.2]); this.soft.push({ k: 0, t: 0, c: [.33, .32, .34], a: .3, p, v: [b.v[0] * .3 + e() * .3, b.v[1] * .3 + e() * .3, .5 + e() * .3], s: .12, g: .3, l: 1.1, m: 1.1, r: e() * 99 | 0 }); } } // eski motor ince ince tüter
     this.traffic(dt); const e = (this.ortam || ORTAM)[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = E[k].map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k], e[k], f); E.sun = V.norm(E.sun);
     this.yikik = (this.yikik || []).filter(b => b.t0 === undefined || this.t - b.t0 < 60); for (const b of this.yikik) { const y = b.yik; if (b.t0 === undefined) b.t0 = this.t; y.h += 3.4 * Math.sin(y.a) * dt; y.a += y.h * dt; if (y.a > 1.53) { y.a = 1.53; if (y.h > .6) { y.h *= -.22; this.puff(b.at([0, 0, b.h * .8]), 2, this.toz, .4, .3, .3, .8); } else y.h = 0; } const s = Math.sin(y.a / 2), e = y.eks, p = [e[0] * s, e[1] * s, 0, Math.cos(y.a / 2)], q = y.q; b.q = QCARP(p, q); b.rot(); b.ark = Math.max(0, b.ark - dt); if (b.ark > 0 && this.rnd() < dt * 20) this.burst([b.p[0], b.p[1], b.p[2] + .2], [0, 0, 0], 3, KIVILCIM, 5, .45, 1); }
     this.shake *= Math.exp(-dt * 5); this.flash *= Math.exp(-dt * 9);
@@ -111,10 +112,11 @@ class Game {
     this.parts = this.parts.filter(p => p.l > 0); for (const p of this.soft) { p.l -= dt; for (let i = 0; i < 3; i++) p.p[i] += p.v[i] * dt; p.v[2] *= Math.exp(-dt * .35); p.s = Math.max(.08, p.s + p.g * dt); } this.soft = this.soft.filter(p => p.l > 0);
     if (this.etki && this.etki.length) { for (const e of this.etki) e.adim(dt); this.etki = this.etki.filter(e => !e.bitti); }
     this.people(dt); this.beeps = 0;
-    const p = this.player, tgt = this.auto ? [3, 1.5, 1] : [p.p[0] + p.v[0] * .45, p.p[1] + p.v[1] * .45, 1]; const s = 1 - Math.exp(-dt * (this.auto ? 1 : 2.6)); for (let i = 0; i < 3; i++) this.camT[i] = lerp(this.camT[i], tgt[i], s); const S = this.calm ? 0 : this.shake * .45; this.R.cam = [this.camT[0] + Math.sin(this.t * 71) * S, this.camT[1] + Math.sin(this.t * 57 + 1) * S, this.camT[2]]; if (this.sound) this.engineSound();
+    const p = this.player, tgt = this.auto ? [3, 1.5, 1] : [p.p[0] + p.v[0] * .45, p.p[1] + p.v[1] * .45, 1]; const s = 1 - Math.exp(-dt * (this.auto ? 1 : 2.6)); for (let i = 0; i < 3; i++) this.camT[i] = lerp(this.camT[i], tgt[i], s); const S = this.calm ? 0 : this.shake * .45; this.R.cam = [this.camT[0] + Math.sin(this.t * 71) * S, this.camT[1] + Math.sin(this.t * 57 + 1) * S, this.camT[2]]; if (this.sound) this.sound.adim(dt);
   }
   // Yanma: önce beyaz buhar, tutuşunca 1-2 piksellik közler ve rüzgâr altında siyah damarlı tek kütle duman.
   burn(x, fire, dt, size, thick) {
+    if (fire > .05) { this.atT = this.t; this.atX = x; this.atK = Math.min(.9, fire * .5 + size * .25); }
     const r = this.rnd; if (fire > .04) for (let n = dt * 130 * size * (.4 + fire); n > r(); n--) { const a = (r() + r() - 1) * .8 * size, c = 1 - Math.abs(a) / size; this.soft.push({ k: 1, p: V.add(x, [a * .7 + .1, -a * .7, r() * .25]), v: [.15, -.15, (.8 + r() * 1.9) * (.4 + c) * Math.sqrt(size)], s: r() < .35 ? .24 : .13, g: 0, l: .16 + r() * .3 * (.5 + c), m: .46, h: c + r() * .5, r: 0 }); }
     if (thick && r() < dt * (7 + fire * 13) * thick) { const lee = fire > .15 && r() < .5; this.soft.push({ k: 0, t: fire > .15 ? (lee ? 2 : 1) : 0, p: V.add(x, lee ? [.28 * size, -.28 * size, .5] : [(r() - .7) * .5 * size, (.7 - r()) * .5 * size, .5]), v: [(lee ? .5 : .12 + r() * .2), (lee ? -.45 : -.05 - r() * .1), 2.6 + fire * 2.1], s: (lee ? .3 : .34) * size, g: (lee ? .24 : .36) * size, l: 3.6 + fire * 2.4, m: 3.6 + fire * 2.4, r: r() * 99 | 0 }); }
   }
@@ -137,8 +139,8 @@ class Game {
       if (b.soot) col = shade(col, 1 - b.soot * .8); if (q.pan && b.pan && (b.pan[q.pan].a > .03 || b.pan[q.pan].yok)) { // açık parça: altındaki boşluk koyu, kapak menteşede döner
         const P = b.pan[q.pan], M = b.dim.mentese, kap = q.pan === 'sag' || q.pan === 'sol'; if (kap) { m.quad(p[0], p[1], p[2], p[3], rgb(20, 20, 30)); continue; }
         const L = q.i.map(i => b.shape.v[i]), hx = M[q.pan], hz = .92 - b.dim.com, s = q.pan === 'kaput' ? 1 : -1, A = Math.sin(P.a), C = Math.cos(P.a), B = L.map(v => b.at([v[0], v[1], v[2] - .22])); m.quad(B[0], B[1], B[2], B[3], rgb(26, 26, 34)); if (q.pan === 'kaput') { const e = b.at([1.3, 0, .28]), u = b.dir([.3, 0, 0]), w = b.dir([0, .35, 0]); m.quad(V.sub(V.sub(e, u), w), V.sub(V.add(e, u), w), V.add(V.add(e, u), w), V.add(V.sub(e, u), w), rgb(96, 92, 92)); }
-        if (P.yok) continue; const D = L.map(v => { const dx = Math.abs(v[0] - hx), dz = v[2] - hz; return b.at([hx + s * (dx * C - dz * A), v[1], hz + dx * A + dz * C]); }); m.quad(D[0], D[1], D[2], D[3], col); continue; }
-      m.quad(p[0], p[1], p[2], p[3], col, { emis: e, mat: isikli ? MAT.GOLGESIZ : q.mat || 0 }); }
+        if (P.yok) continue; const D = L.map(v => { const dx = Math.abs(v[0] - hx), dz = v[2] - hz; return b.at([hx + s * (dx * C - dz * A), v[1], hz + dx * A + dz * C]); }); m.quad(D[0], D[1], D[2], D[3], col, q.uv && !(b.soot > .5) ? { uv: q.uv, mat: q.mat } : undefined); continue; }
+      m.quad(p[0], p[1], p[2], p[3], col, q.uv ? b.soot > .5 ? undefined : q : { emis: e, mat: isikli ? MAT.GOLGESIZ : q.mat || 0 }); }
     if (b.pan) for (const [k, s] of [['sag', -1], ['sol', 1]]) { const P = b.pan[k]; if (P.a <= .03 || P.yok) continue; const hx = b.dim.mentese.kapi, y = s * b.dim.W / 2, c = b.dim.com, G = (t, z) => b.at([hx - Math.cos(P.a) * t, y + s * Math.sin(P.a) * t, z - c]); m.quad(G(0, .32), G(.95, .32), G(.95, .9), G(0, .9), b.dim.paint); m.quad(G(.25, .9), G(.95, .9), G(.8, 1.32), G(.45, 1.32), CAM); }
     if (c) for (const w of c.wheels) { if (w.off) continue; const N = 8, s = w.steer ? c.steerNow : 0, cs = Math.cos(s), sn = Math.sin(s), z = w.z - w.len, wd = w.r > .45 ? .17 : .12; const pt = (a, y) => { const u = Math.cos(a) * w.r, v = Math.sin(a) * w.r; return b.at([w.x + u * cs - y * sn, w.y + u * sn + y * cs, z + v]); }; const dk = rgb(26, 26, 30), hb = rgb(116, 118, 124), o = w.y > 0 ? 1 : -1; for (let i = 0; i < N; i++) { const a = i / N * 6.2832, d = (i + 1) / N * 6.2832; m.quad(pt(a, -wd), pt(d, -wd), pt(d, wd), pt(a, wd), dk); const e = pt(0, o * wd), g = b.at([w.x - o * wd * sn, w.y + o * wd * cs, z]); m.quad(g, pt(a, o * wd), pt(d, o * wd), g, ((i + Math.floor(w.spin * 1.27)) & 3) === 0 ? hb : dk); } }
   }
@@ -178,9 +180,6 @@ class Game {
   frame(now) {
     const dt = Math.min(.05, (now - (this.last || now)) / 1000) * this.slow; this.last = now; this.acc = (this.acc || 0) + dt; let n = 0; while (this.acc > 1 / 120 && n++ < 7) { this.step(1 / 120); this.acc -= 1 / 120; } if (n > 7) this.acc = 0; if (dt > 0) this.effects(dt); this.resize(); this.render();
   }
-  // ---- ses: hepsi üretilir, dosya yok ----
-  startSound() { if (this.sound) return; const A = window.AudioContext || window.webkitAudioContext; if (!A) return; const a = new A(), out = a.createGain(); out.gain.value = .5; out.connect(a.destination); const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain(); o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 300; g.gain.value = 0; o.connect(f).connect(g).connect(out); o.start(); const N = a.sampleRate, buf = a.createBuffer(1, N, N), d = buf.getChannelData(0); for (let i = 0; i < N; i++) d[i] = Math.random() * 2 - 1; this.sound = { a, out, o, f, g, buf, last: 0 }; }
-  engineSound() { const s = this.sound, c = this.player.vehicle, t = s.a.currentTime, v = Math.abs(c.speed), r = 46 + (v % 9) * 7 + v * 2.4 + Math.abs(c.throttle) * 14; s.o.frequency.setTargetAtTime(r, t, .06); s.f.frequency.setTargetAtTime(180 + Math.abs(c.throttle) * 420, t, .08); s.g.gain.setTargetAtTime(this.auto ? 0 : .1 + Math.abs(c.throttle) * .1, t, .1); }
-  crash(dv, x, soft) { this.flash = Math.max(this.flash, Math.min(.05, dv * .012)); const s = this.sound; if (!s || s.a.currentTime - s.last < .06) return; const t = s.last = s.a.currentTime, n = s.a.createBufferSource(), f = s.a.createBiquadFilter(), g = s.a.createGain(); n.buffer = s.buf; f.type = 'lowpass'; f.frequency.setValueAtTime(soft ? 700 : 3200, t); f.frequency.exponentialRampToValueAtTime(120, t + .45); g.gain.setValueAtTime(Math.min(.8, dv * .16), t); g.gain.exponentialRampToValueAtTime(.001, t + .5); n.connect(f).connect(g).connect(s.out); n.start(t); n.stop(t + .55); }
-  beep(b, f, l) { const s = this.sound; if (!s || !this.onScreen(b.p, 90)) return; const t = s.a.currentTime; for (const k of [1, 1.26]) { const o = s.a.createOscillator(), g = s.a.createGain(); o.type = 'square'; o.frequency.value = f * k; g.gain.setValueAtTime(.05, t); g.gain.setTargetAtTime(0, t + l, .03); o.connect(g).connect(s.out); o.start(t); o.stop(t + l + .3); } }
+  // ---- ses: motor/ses.js, hepsi gerçek kayıt ----
+  sesler(S) { S.ort('ruzgar', .32); S.ort('kalabalik', .05); }
 }

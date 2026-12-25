@@ -36,8 +36,10 @@
       for (let i = 0; i < 12; i++) { const u = r() * 80 - 40, v = r() * 60 - 36, [x, y] = XY(u, v); if (S.bos(x, y, 1) && Math.hypot(u - MEY[0], v - MEY[1]) > 13 && Math.hypot(u - HAR[0], v - HAR[1]) > 11 && Math.abs(yolda(ARZ, x, y)[0]) > 4) S.kaya(u, v, .4 + r() * .8, i + 5, rgb(140, 128, 112)); }
       S.ot(7000, (u, v, d, r) => d > 2.6 && Math.hypot(u - MEY[0], v - MEY[1]) > 11 && NO.n(u * .11 + 5, v * .16) > .5 && [r() < .5 ? rgb(148, 132, 78) : rgb(104, 104, 58)]);
     },
+    sesler(g, S) { const T = XY(-7, -18.5); S.ort('ruzgar', .12); S.ort(g.mode === 'ikindi' ? 'kus_aksam' : 'gece', .16); S.nokta('tavuk', .22, T); S.nokta('kalabalik', .13, XY(...MEY)); S.nokta('cesme', .5, this.ces); S.ara('horoz', 40, XY(-30, 2), .5); S.ara(['kopek1', 'kopek2'], 50, XY(-29, -19), .3); if (this.kagni && !this.kagni.dag) S.nokta('yol_toprak', .22, g.phys.bodies.find(b => b.kind === 'kagni') ? g.phys.bodies.find(b => b.kind === 'kagni').p : T, 'kagni'); },
     basla(g) {
       g.player = g.araba('eski', ARZ.s0 + 4, 1, 0, { hiz: 0 }); g.player.lights = false; g.player.ai.f = b => { b.vehicle.throttle = 0; b.vehicle.brake = 1; };
+      g.park('traktor', -20.5, -21, .5, { no: 4, yas: 2, bos: 1 }); g.park('hurda', 25, -18, 2.2, { no: 9 }); g.park('kutu', -9, 5, -.4, { no: 6, yas: 2 });
       const K = (u, v, o, e) => g.kisiEkle(u, v, o, e), U = rgb(60, 60, 72), b0 = MEY[0] + 4.6, b1 = MEY[1] + 1.4; this.kagni = { s: 58, f: 0, okz: [], sur: null }; kagniKur(g, this.kagni);
       for (const [d, c, e] of [[-1, rgb(88, 92, 104), rgb(70, 64, 60)], [0, rgb(120, 92, 64), rgb(206, 200, 188)], [1, rgb(66, 82, 76), rgb(60, 56, 60)]]) { const [x, y] = XY(b0, b1); g.kisi.push({ x: x + d, y, h: -Math.PI / 2, o: { otur: 1, ust: c, alt: U, bas: e, kasket: 1 }, cay: d }); }
       K(-1.6, -12.4, { etek: 1, ust: rgb(178, 74, 66), alt: rgb(74, 62, 98), yazma: 1, bas: rgb(232, 222, 204) }, { P: [[-1.7, -12.3, 6, 1.2], [6, -4, 0], [11, -4.6, 4], [6, -4, 0]], hiz: 1, testi: 1 }); K(-3.6, -12.9, { etek: 1, ust: rgb(84, 120, 104), alt: rgb(118, 60, 56), yazma: 1, bas: rgb(226, 190, 96) }, { h: .7 });

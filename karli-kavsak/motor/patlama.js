@@ -60,9 +60,7 @@ class Patlama extends Yangin {
 // Zemine kalıcı leke: ortası dolu, kenarı dağınık kareler
 function isLekesi(g, p, R, c, a) { const r = g.rnd; for (let i = 0, n = Math.min(900, R * R * 16 | 0); i < n; i++) { const q = r() * 6.283, d = Math.pow(r(), .7) * R * (.78 + .22 * Math.sin(q * 3 + p[0]) * Math.sin(q * 5 + p[1])), x = p[0] + Math.cos(q) * d, y = p[1] + Math.sin(q) * d, w = .12 + r() * .3; g.track([x - w, y], [x + w, y], w * .7, [...c, a * (1 - .75 * d / R) * (.3 + r() * .5)]); } }
 Object.assign(Game.prototype, {
-  patla(p, k = 1) { const e = new Patlama(this, p, k); (this.etki = this.etki || []).push(e); return e; },
-  // Boğuk gümbürtü, ardından vadiden iki yankı
-  bum(k) { const s = this.sound; if (!s) return; const A = s.a, t = A.currentTime; for (const [d, v] of [[0, 1], [.55, .3], [1.15, .16]]) { const n = A.createBufferSource(), f = A.createBiquadFilter(), g = A.createGain(), o = A.createOscillator(), h = A.createGain(), T = t + d; n.buffer = s.buf; n.loop = true; f.type = 'lowpass'; f.frequency.setValueAtTime(d ? 420 : 2600, T); f.frequency.exponentialRampToValueAtTime(60, T + 1.5); g.gain.setValueAtTime(.0001, T); g.gain.linearRampToValueAtTime(Math.min(1, .45 * k) * v, T + (d ? .12 : .008)); g.gain.exponentialRampToValueAtTime(.001, T + 2.4); n.connect(f).connect(g).connect(s.out); n.start(T); n.stop(T + 2.5); o.frequency.setValueAtTime(74, T); o.frequency.exponentialRampToValueAtTime(26, T + 1.2); h.gain.setValueAtTime(.8 * v, T); h.gain.exponentialRampToValueAtTime(.001, T + 1.6); o.connect(h).connect(s.out); o.start(T); o.stop(T + 1.7); } }
+  patla(p, k = 1) { const e = new Patlama(this, p, k); (this.etki = this.etki || []).push(e); return e; }
 });
 // Patlayan aracın kendisi: sac içeriden dışa açılır, camlar gider, tekerler kopar, gövde sıçrar ve kapkara kalır
 function paramparca(g, b, zipla = 5.5) {

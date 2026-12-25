@@ -12,13 +12,13 @@ class Renderer {
     const NOISE = `float h1(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(vec3(i,1.)),h1(vec3(i+vec2(1,0),1.)),f.x),mix(h1(vec3(i+vec2(0,1),1.)),h1(vec3(i+1.,1.)),f.x),f.y);}`;
     const ATTR = `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in vec4 aM;uniform float uT;
-      vec3 sway(){vec3 p=aP;float a=sin(uT*1.4+aP.x*.6+aP.y*.35)+.5*sin(uT*3.1+aP.z*1.7+aP.x);p.xy+=vec2(.09,.05)*a*aM.z;return p;}`;
+      vec3 sway(){vec3 p=aP;float a=sin(uT*1.4+aP.x*.6+aP.y*.35)+.5*sin(uT*3.1+aP.z*1.7+aP.x);float k=mod(aM.x,50.);if(k<20.||k>=40.)p.xy+=vec2(.09,.05)*a*aM.z;return p;}`; // 20-39 boyalı sac: aM.yz orada doku konumudur
     const FULL = `out vec2 uv;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
     const WPOS = `uniform sampler2D uD;uniform vec3 uCam;uniform vec2 uHalf;
       vec3 wpos(vec2 u){float d=(texture(uD,u).r*2.-1.)*ZR;vec2 s=(u*2.-1.)*uHalf;return uCam+R*s.x+U*s.y+F*d;}`;
     const PROJ = `uniform vec3 uCam;uniform vec2 uHalf;vec4 proj(vec3 p){vec3 d=p-uCam;return vec4(dot(d,R)/uHalf.x,dot(d,U)/uHalf.y,dot(d,F)/ZR,1);}`;
-    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);}`,
-      HEAD + NOISE + `in vec3 vP,vN,vC;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG,uZ;uniform float uEm,uT,uSnow;uniform vec3 uSuA,uSuB;
+    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;out vec2 vU;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;vU=aM.yz;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);}`,
+      HEAD + NOISE + `in vec3 vP,vN,vC;in vec2 vU;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG,uZ;uniform float uEm,uT,uSnow;uniform vec3 uSuA,uSuB;
       void main(){vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float al=abs(n.x)>abs(n.y)?vP.y:vP.x;vec3 cell=floor(vP*8.+.01);
         if(m==1){c=texture(uG,fract(vP.xy/${WORLD}.+.5)).rgb;if(n.z<.5)c*=.85;}
@@ -33,6 +33,15 @@ class Renderer {
         else if(m==10){ // su: dört düz ton, ekranda yatay uzayan kırıklar, kıyıda köpük; yansıma birleştirmede eklenir
           vec2 q=vec2(dot(vP.xy,R.xy),dot(vP.xy,vec2(-R.y,R.x)));float der=vP.z-texture(uZ,vP.xy/${WORLD}.+.5).r,k=vn(vec2(q.x*.34+uT*.10,q.y*.95-uT*.16))*.6+vn(vec2(q.x*.8-uT*.13,q.y*2.1+uT*.1))*.4;
           c=mix(uSuB,uSuA,smoothstep(.2,3.4,der));c*=k>.66?1.34:k>.52?1.1:k>.36?.94:.8;float kp=.10+.16*vn(q*.55+vec2(uT*.22,uT*.3));if(der<kp)c=vec3(.66,.70,.70);else if(der>kp+.12&&der<kp+.22&&vn(q*1.3)>.45)c=mix(c,vec3(.66,.70,.70),.4);}
+        else if(m>=20&&m<40){ // araç boyası, yaş 0 yeni .. 3 hurda. Doku sacın kendi ölçüsündedir: araçla döner, sacla ezilir. vU.y>5 üst yüz
+          e=0.;float s=floor(vU.x/17.),z=vU.y;bool ust=z>5.;vec2 q=floor(vU*5.+.01)/5.;float a=vn(q*1.5),b=vn(q*3.7+11.),k=h1(vec3(q*5.,s)),t=a*.6+b*.4,g=dot(c,vec3(.3,.59,.11)),r=h1(vec3(s,3.,7.));
+          vec3 pas=mix(vec3(.42,.21,.11),vec3(.27,.14,.09),step(.5,b)),ast=r<.4?vec3(.52,.51,.49):r<.7?vec3(.47,.25,.20):vec3(.40,.44,.38);
+          if(m==20)c*=!ust&&abs(z-.66)<.1?1.16:1.;
+          else if(m==21){if(!ust)c=mix(c,vec3(.44,.37,.29),.6*smoothstep(.95,.2,z)*(.5+a));else c*=.94+.09*step(.5,a);if(k>.972)c=mix(c,ast,.7);}
+          else{bool h=m==23;c=mix(c,vec3(g)*1.04,(h?.42:.3)*step(.42,a));if(!ust)c=mix(c,vec3(.36,.29,.22),.35*smoothstep(.8,.2,z));
+            float d=ust?t-(h?.50:.60):b*.62+(1.-min(z,1.6))*.42-(h?.42:.56);if(d>0.)c=ast*(.86+.2*k);if(d>(h?.05:.07))c=pas*(.8+.5*k);if(d<=0.&&k>(h?.93:.965))c=k>.98?pas:ast;
+            if(!ust&&z>.3&&vn(vec2(q.x*5.,s))>.70&&b>.4)c=mix(c,pas,.42);} // pas akıntısı
+        }
         o0=vec4(c,clamp(e,0.,1.));o1=vec4(n*.5+.5,vM.w/255.);}`);
     // Yaprak damgaları: her nokta 8x8'lik dört tonlu bir sprite'tır, ekran pikseline oturur ve rüzgârda tam piksel oynar.
     this.pLeaf = this.prog(HEAD + NOISE + ATTR + PROJ + `uniform vec2 uRes;uniform float uPpm,uGust;out vec3 vC,vN;flat out vec2 vT;flat out float vK;void main(){vK=aM.w>.5?.62:1.;

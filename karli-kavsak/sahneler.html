@@ -17,7 +17,7 @@ button{font:inherit;color:var(--ink);background:var(--gece);border:2px solid #12
 button:hover{background:#35333f}button:active{transform:translateY(2px)}
 button:focus-visible{outline:3px solid var(--isik);outline-offset:1px}
 button[aria-pressed=true]{background:var(--isik);color:#24160a;box-shadow:none}
-.grup{display:flex}.grup button+button{margin-left:-2px}
+.grup{display:flex}.grup:empty{display:none}.grup button+button{margin-left:-2px}
 #pedal{position:absolute;left:12px;right:12px;bottom:172px;display:none;justify-content:space-between;pointer-events:none}
 #pedal div{display:flex;gap:8px;align-items:flex-end}#pedal button{pointer-events:auto;height:64px;min-width:64px;opacity:.88;touch-action:none}
 @media(pointer:coarse){#pedal{display:flex}#pedal+nav button{padding:0 10px}}
@@ -27,10 +27,10 @@ button[aria-pressed=true]{background:var(--isik);color:#24160a;box-shadow:none}
 <canvas id="c" tabindex="0" aria-label="Seçili sahne, oynanabilir"></canvas>
 <header><h1 id="baslik">Karlı geçit</h1><p id="ipucu"></p></header>
 <div id="pedal"><div><button data-k="left" aria-label="Sola">Sol</button><button data-k="right" aria-label="Sağa">Sağ</button></div><div><button data-k="down">Fren</button><button data-k="hand">El freni</button><button data-k="up">Gaz</button></div></div>
-<nav><div class="grup" id="yer" role="group" aria-label="Sahne"></div><div class="grup" id="vakit" role="group" aria-label="Vakit"></div>
+<nav><div class="grup" id="yer" role="group" aria-label="Sahne"></div><div class="grup" id="vakit" role="group" aria-label="Vakit"></div><div class="grup" id="ek" role="group" aria-label="Sahneye özel"></div>
 <button id="bastan">Baştan</button><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button><button id="ses" aria-pressed="false">Ses</button></nav>
 <div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
-<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/arazi.js"></script><script src="motor/anadolu.js"></script><script src="motor/mimari.js"></script><script src="oyun.js"></script><script src="motor/patlama.js"></script><script src="motor/yasam.js"></script><script src="senaryo.js"></script><script src="sahneler/gecit.js"></script><script src="sahneler/gol.js"></script><script src="sahneler/koy.js"></script><script src="sahneler/rampa.js"></script><script src="sahneler/balon.js"></script><script src="sahneler/tanker.js"></script><script src="sahneler/cesme.js"></script>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/arazi.js"></script><script src="motor/anadolu.js"></script><script src="motor/mimari.js"></script><script src="oyun.js"></script><script src="motor/ses.js"></script><script src="motor/patlama.js"></script><script src="motor/yasam.js"></script><script src="senaryo.js"></script><script src="sahneler/gecit.js"></script><script src="sahneler/gol.js"></script><script src="sahneler/koy.js"></script><script src="sahneler/rampa.js"></script><script src="sahneler/balon.js"></script><script src="sahneler/tanker.js"></script><script src="sahneler/cesme.js"></script>
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'), ilk = location.hash.slice(1); let g;
 try { g = window.OYUN = new Senaryo(cv, SAHNE[ilk] ? ilk : 'gecit'); } catch (e) { console.error(e); $('hata').hidden = false; }
@@ -38,7 +38,7 @@ if (g) {
   g.calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let zam;
   const dokun = matchMedia('(pointer: coarse)').matches, bas = (grup, b) => { for (const c of grup.children) c.setAttribute('aria-pressed', c === b); };
   const dugme = (grup, ad, f) => { const b = document.createElement('button'); b.textContent = ad; b.onclick = () => { f(b); cv.focus(); }; grup.append(b); return b; };
-  const yaz = () => { $('baslik').textContent = SN.baslik; $('ipucu').textContent = SN.ipucu + (dokun ? '' : ' WASD ile araba sende.'); clearTimeout(zam); $('vakit').replaceChildren(); for (const k in SN.vakit) dugme($('vakit'), SN.vakit[k].ad, b => { g.vakitSec(k); bas($('vakit'), b); }).setAttribute('aria-pressed', k === g.mode); };
+  const yaz = () => { $('baslik').textContent = SN.baslik; $('ipucu').textContent = SN.ipucu + (dokun ? '' : ' WASD ile araba sende.'); clearTimeout(zam); $('vakit').replaceChildren(); $('ek').replaceChildren(...(SN.dugme || []).map(d => { const b = document.createElement('button'), y = () => b.setAttribute('aria-pressed', d.al(g)); b.textContent = d.ad; y(); b.onclick = () => { d.ver(g, !d.al(g)); y(); cv.focus(); }; return b; })); for (const k in SN.vakit) dugme($('vakit'), SN.vakit[k].ad, b => { g.vakitSec(k); bas($('vakit'), b); }).setAttribute('aria-pressed', k === g.mode); };
   const git = (ad, b) => { if (ad !== g.ad) g.sec(ad); else g.reset(); history.replaceState(null, '', '#' + ad); bas($('yer'), b); yaz(); };
   for (const ad in SAHNE) { const b = dugme($('yer'), SAHNE[ad].baslik, b => git(ad, b)); b.dataset.ad = ad; b.setAttribute('aria-pressed', ad === g.ad); } yaz();
   const map = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', Space: 'hand' };
@@ -46,7 +46,7 @@ if (g) {
   addEventListener('keydown', e => { const k = map[e.code]; if (k) { if (e.target.closest('nav') && k === 'hand') return; e.preventDefault(); g.keys[k] = true; drive(); } else if (!e.repeat && !e.ctrlKey && !e.metaKey) { if (e.code === 'KeyK') g.beep(g.player, 330, .4); if (e.code === 'KeyR') { g.reset(); yaz(); } const n = +e.key; if (n > 0 && n < 8) $('yer').children[n - 1].click(); } });
   addEventListener('keyup', e => { const k = map[e.code]; if (k) g.keys[k] = false; }); addEventListener('blur', () => g.keys = {});
   for (const b of document.querySelectorAll('[data-k]')) { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); g.keys[b.dataset.k] = true; drive(); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => g.keys[b.dataset.k] = false; }
-  $('ses').onclick = () => { const v = $('ses').getAttribute('aria-pressed') !== 'true'; $('ses').setAttribute('aria-pressed', v); g.startSound(); if (g.sound) v ? g.sound.a.resume() : g.sound.a.suspend(); cv.focus(); };
+  $('ses').onclick = () => { const v = $('ses').getAttribute('aria-pressed') !== 'true'; $('ses').setAttribute('aria-pressed', v); g.sesAc(v); cv.focus(); };
   $('bastan').onclick = () => { g.reset(); yaz(); cv.focus(); };
   const Z = [1, 1.5, 2, 3], zoom = d => { g.zoom = Z[clamp(Z.indexOf(g.zoom) + d, 0, 3)]; }; $('yakin').onclick = () => { if (g.zoom >= 3) g.zoom = 1; else zoom(1); cv.focus(); };
   cv.onwheel = e => { e.preventDefault(); const n = performance.now(); if (n - (zoom.t || 0) > 180) { zoom.t = n; zoom(e.deltaY < 0 ? 1 : -1); } }; cv.onpointerdown = () => cv.focus();

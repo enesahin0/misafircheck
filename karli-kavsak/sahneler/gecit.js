@@ -25,7 +25,8 @@
       for (const [s, e, a] of [[34, -5, 'viraj'], [86, 5.2, 'uyari']]) { const q = yolP(ARZ, s, e), [u, v] = UV(q.x, q.y); S.nesne(a, u, v, -Math.PI / 4); }
       S.ot(900, (u, v, d, r) => d > 4.4 && d < 30 && NO.n(u * .3, v * .3) > .66 && [rgb(120, 98, 70), 1]);
     },
-    trafik: { tur: ['eski', 'sahin', 'steysin', 'dogan', 'eski', 'sedan'], en: 5, hiz: 8.6, ara: 6 },
+    trafik: { tur: ['eski', 'sahin', 'steysin', 'dogan', 'suv', 'sedan', 'pikap', 'kamyonet', 'murat', 'panelvan'], en: 5, hiz: 8.6, ara: 6 },
+    sesler(g, S) { S.ort('ruzgar', .5); S.ara(['karga1', 'karga2'], 34, XY(-14, 18), .35); },
     basla(g) {
       g.araba('eski', 46, 1, 6, { hiz: 7 }); g.araba('otobus', 176, 1, 5, { hiz: 7 }); g.araba('eski', 88, -1, 6, { hiz: 7.5 }); g.player = g.araba('dogan', 24, 1, 7, { hiz: 8.5 }); g.dogAt = [9, 4];
       const E = this.ev; g.kisi.push({ x: E.x0 + 2, y: E.y0 + 1.6, z: E.dam, h: -1.2, o: { ust: rgb(70, 84, 104), bas: rgb(120, 44, 40) }, kur: 1 });

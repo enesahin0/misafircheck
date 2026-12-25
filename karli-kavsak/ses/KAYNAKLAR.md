@@ -1,0 +1,66 @@
+# Seslerin kaynağı
+
+Hepsi gerçek kayıt ve hepsi CC0 (kamu malı): ticari kullanım, değiştirme ve dağıtma serbest, isim vermek zorunlu değil.
+
+- **BigSoundBank**, kaydeden Joseph Sardin: https://bigsoundbank.com/licenses.html
+- **OpenGameArt**: rubberduck (75 CC0 breaking / falling / hit sfx, 25 CC0 bang / firework SFX), Till Behrend (Glass Break), Joth (Chunky Explosion), qubodup (15 vocal male strain sounds)
+
+Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
+
+| Dosya | Kayıtlar |
+|---|---|
+| `motor_benzin.mp3` | BigSoundBank 0966 |
+| `motor_dizel.mp3` | BigSoundBank 0967 |
+| `motor_kamyon.mp3` | BigSoundBank 1145 |
+| `motor_delik.mp3` | BigSoundBank 0675 |
+| `yol_asfalt.mp3` | BigSoundBank 0505 |
+| `yol_toprak.mp3` | BigSoundBank 1284 |
+| `ates.mp3` | BigSoundBank 0988 |
+| `cesme.mp3` | BigSoundBank 0913 |
+| `dalga.mp3` | BigSoundBank 1447 |
+| `ruzgar.mp3` | BigSoundBank 0146 |
+| `kir_gunduz.mp3` | BigSoundBank 1911 |
+| `kus_aksam.mp3` | BigSoundBank 1859 |
+| `gece.mp3` | BigSoundBank 1880 |
+| `kalabalik.mp3` | BigSoundBank 0684 |
+| `tavuk.mp3` | BigSoundBank 0282 |
+| `alev.mp3` | BigSoundBank 0930 |
+| `siren.mp3` | BigSoundBank 2731 |
+| `korna1.mp3` | BigSoundBank 0258 |
+| `korna2.mp3` | BigSoundBank 0257 |
+| `korna3.mp3` | BigSoundBank 0969 |
+| `korna_kamyon.mp3` | BigSoundBank 2721 |
+| `fren1.mp3` | BigSoundBank 2368 |
+| `fren2.mp3` | BigSoundBank 2369 |
+| `fren3.mp3` | BigSoundBank 2371 |
+| `kapi_ac.mp3` | BigSoundBank 0971 |
+| `kapi_kapa.mp3` | BigSoundBank 0971 |
+| `mars.mp3` | BigSoundBank 0966 |
+| `mars_zor.mp3` | BigSoundBank 0872 |
+| `carpma1.mp3` | OpenGameArt bfh1_metal_falling_02.ogg, BigSoundBank 0119, BigSoundBank 1777, BigSoundBank 0771, OpenGameArt bang_03.ogg |
+| `carpma2.mp3` | OpenGameArt bfh1_metal_hit_02.ogg, BigSoundBank 0119, BigSoundBank 1774, OpenGameArt glass_breaking.wav, OpenGameArt bang_09.ogg |
+| `tak1.mp3` | OpenGameArt bfh1_metal_hit_04.ogg |
+| `tak2.mp3` | OpenGameArt bfh1_metal_falling_03.ogg |
+| `tak3.mp3` | BigSoundBank 0119 |
+| `tahta.mp3` | OpenGameArt bfh1_wood_breaking_02.ogg, BigSoundBank 1300 |
+| `cam.mp3` | OpenGameArt glass_breaking.wav, BigSoundBank 0771 |
+| `patlama.mp3` | OpenGameArt fw_04.ogg, OpenGameArt Chunky Explosion.mp3, BigSoundBank 3113 |
+| `su_buyuk.mp3` | BigSoundBank 1521, BigSoundBank 1520 |
+| `su_kucuk.mp3` | BigSoundBank 1519 |
+| `karga1.mp3` | BigSoundBank 3464 |
+| `karga2.mp3` | BigSoundBank 3463 |
+| `kanat.mp3` | BigSoundBank 1067 |
+| `kopek1.mp3` | BigSoundBank 2954 |
+| `kopek2.mp3` | BigSoundBank 2954 |
+| `kopek3.mp3` | BigSoundBank 2353 |
+| `horoz.mp3` | BigSoundBank 0440 |
+| `tavuk_kac.mp3` | BigSoundBank 1040 |
+| `koyun1.mp3` | BigSoundBank 2344 |
+| `koyun2.mp3` | BigSoundBank 2348 |
+| `koyun3.mp3` | BigSoundBank 2349 |
+| `at.mp3` | BigSoundBank 0284 |
+| `saskin.mp3` | BigSoundBank 3534 |
+| `cocuk.mp3` | BigSoundBank 1681 |
+| `adam1.mp3` | OpenGameArt slightscream-10.flac |
+| `adam2.mp3` | OpenGameArt slightscream-14.flac |
+| `adam3.mp3` | OpenGameArt slightscream-15.flac |

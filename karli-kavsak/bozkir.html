@@ -30,7 +30,7 @@ button[aria-pressed=true]{background:var(--isik);color:#231a0c;box-shadow:none}
 <nav><div class="grup" id="vakit"><button data-m="ikindi" aria-pressed="true">İkindi</button><button data-m="gurup" aria-pressed="false">Gurup</button><button data-m="gece" aria-pressed="false">Gece</button></div>
 <button id="suru">Sürüyü yürüt</button><button id="yakin">Yakınlaş</button><button id="katman">Katman: son</button><button id="ses" aria-pressed="false">Ses</button><button id="bastan">Baştan</button></nav>
 <div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
-<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="bozkir-sahne.js"></script><script src="oyun.js"></script><script src="bozkir.js"></script>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="bozkir-sahne.js"></script><script src="oyun.js"></script><script src="motor/ses.js"></script><script src="bozkir.js"></script>
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'); let g;
 try { g = window.OYUN = new Bozkir(cv); } catch (e) { console.error(e); $('hata').hidden = false; }
@@ -43,7 +43,7 @@ if (g) {
   addEventListener('keyup', e => { const k = map[e.code]; if (k) g.keys[k] = false; }); addEventListener('blur', () => g.keys = {});
   for (const b of document.querySelectorAll('[data-k]')) { b.onpointerdown = e => { b.setPointerCapture(e.pointerId); g.keys[b.dataset.k] = true; drive(); }; b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => g.keys[b.dataset.k] = false; }
   const tog = (i, f) => $(i).onclick = () => { const v = $(i).getAttribute('aria-pressed') !== 'true'; $(i).setAttribute('aria-pressed', v); f(v); cv.focus(); };
-  $('suru').onclick = () => { g.gocAt = 0; cv.focus(); }; tog('ses', v => { g.startSound(); if (g.sound) v ? g.sound.a.resume() : g.sound.a.suspend(); });
+  $('suru').onclick = () => { g.gocAt = 0; cv.focus(); }; tog('ses', v => g.sesAc(v));
   $('bastan').onclick = () => { g.reset(); cv.focus(); };
   const Z = [1, 1.5, 2, 3]; const zoom = d => { const i = clamp(Z.indexOf(g.zoom) + d, 0, 3); g.zoom = Z[Math.max(0, i)]; }; $('yakin').onclick = () => { if (g.zoom >= 3) g.zoom = 1; else zoom(1); cv.focus(); };
   cv.onwheel = e => { e.preventDefault(); const n = performance.now(); if (n - (zoom.t || 0) > 180) { zoom.t = n; zoom(e.deltaY < 0 ? 1 : -1); } }; cv.onpointerdown = () => cv.focus();
