@@ -17,7 +17,7 @@ h1{margin:0;padding-top:4px;font-size:32px;font-weight:600;line-height:1.05;text
 #ipucu{margin:0;grid-column:1/-1;max-width:44ch}#ipucu:empty{display:none}
 #simge{display:flex;gap:6px}#simge button{width:44px;height:44px;padding:0;display:grid;place-items:center}
 #ses .kapali{display:block}#ses .acik,#ses[aria-pressed=true] .kapali{display:none}#ses[aria-pressed=true] .acik{display:block}
-#hizli{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#hizli{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}#hizli:empty{display:none}
 #pedal{position:absolute;left:var(--sol);right:var(--sag);bottom:var(--alt);display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #pedal div{display:grid;grid-template-columns:72px 72px;gap:8px}
 #pedal button{pointer-events:auto;height:72px;padding:0;display:grid;place-items:center;opacity:.88;touch-action:none}

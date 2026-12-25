@@ -15,6 +15,7 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
  'yagmur': [(B('1019'), 2, 16)], 'cark': [(B('2768'), 20, 14)], 'oyun': [(B('0370'), 3, 20)],
 }
 T = {  # tek seslikler
+ 'silecek': [(B('3111'), 2.36, 1.5)],  # bir gidiş bir geliş; oyundaki silişle aynı anda çalınır
  'korna1': [(B('0258'), 0, 1.6)], 'korna2': [(B('0257'), 0, .6)], 'korna3': [(B('0969'), 0, 2)], 'korna_kamyon': [(B('2721'), 0, 1.4)],
  'fren1': [(B('2368'), 0, 2.2)], 'fren2': [(B('2369'), 0, 2.2)], 'fren3': [(B('2371'), 4.4, 2.2)],
  'kapi_ac': [(B('0971'), 1.9, 1.2)], 'kapi_kapa': [(B('0971'), 3.9, 1.1)], 'mars': [(B('0966'), 2.4, 2.2)], 'mars_zor': [(B('0872'), 6.4, 5.4)],

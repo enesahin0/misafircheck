@@ -20,6 +20,6 @@ function araziKur(sn) {
 const izgara = (G, x, y) => { const a = clamp((x + 64) * 2, 0, ZN - 1.01), b = clamp((y + 64) * 2, 0, ZN - 1.01), i = a | 0, j = b | 0, f = a - i, g = b - j, k = j * ZN + i; return lerp(lerp(G[k], G[k + 1], f), lerp(G[k + ZN], G[k + ZN + 1], f), g); };
 // Yola işaretli uzaklık (sola artı) ve yol boyu; uzaksa [99, 0]
 const yolda = (A, x, y) => { const i = clamp(Math.round((x + 64) * 2), 0, ZN - 1), j = clamp(Math.round((y + 64) * 2), 0, ZN - 1); if (Math.abs(A.D[j * ZN + i]) > 13) return [99, 0]; return [izgara(A.D, x, y), izgara(A.S, x, y)]; };
-const yolP = (A, s, e = 0) => { const k = clamp(s * 2, 0, A.P.length - 1.01), i = k | 0, f = k - i, a = A.P[i], b = A.P[i + 1], tx = lerp(a.tx, b.tx, f), ty = lerp(a.ty, b.ty, f); return { x: lerp(a.x, b.x, f) - ty * e, y: lerp(a.y, b.y, f) + tx * e, tx, ty, h: Math.atan2(ty, tx) }; };
+const yolP = (A, s, e = 0) => { const k = clamp((s - (A.sB || 0)) * 2, 0, A.P.length - 1.01), i = k | 0, f = k - i, a = A.P[i], b = A.P[i + 1], tx = lerp(a.tx, b.tx, f), ty = lerp(a.ty, b.ty, f); return { x: lerp(a.x, b.x, f) - ty * e, y: lerp(a.y, b.y, f) + tx * e, tx, ty, h: Math.atan2(ty, tx) }; };
 // Beş tonluk fırça: geniş leke + kısa yatay vuruş + az tanecik
 const firca = (T, u, v, g, a = .16, b = .42) => T[clamp(NO.n(u * a + 31, v * b + 7) * 3.1 + NO.n(u * .8, v * 2.6) * 1.9 + g * .5 - .35, 0, 4.99) | 0];

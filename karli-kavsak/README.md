@@ -7,7 +7,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `atolye.html` | Motor atölyesi: nesne, ağaç, çalı, sürü, çarpışma, lamba, araç ışığı ve yapı masaları |
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
-| `sahneler.html` | Sekiz yer, sekiz hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı |
+| `sahneler.html` | Dokuz yer, dokuz hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı, uzun yol (bitmez, arabanın içinden de izlenir) |
 | `arayuz.css`, `arayuz.js` | Dört sayfanın ortak arayüzü: üç simge, menü (M ya da Esc) ve dokunmatik pedallar |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
@@ -19,7 +19,9 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
 | `motor/anadolu.js` | İnsan, eşek, at, çeşme, balon, peri bacası |
 | `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
-| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve sekiz sahnenin tanımı |
+| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve dokuz sahnenin tanımı |
+| `motor/akis.js` | Akan dünya: bitmeyen yol, 16 metrelik dilimler |
+| `motor/cam.js` | Arabanın içinden bakış: ön cam ve silecek, yan cam ve yolcu |
 | `motor/yasam.js` | İnsanların, köpeklerin ve kuşların ortak aklı: duyar, irkilir, kaçar, yardıma koşar, sohbet eder. Ayrıntı: skill içindeki `kaynak/yasam.md` |
 | `motor/gunluk.js` | Günlük hayat: ihtiyaçlar, meslekler, yol bulma, kuyruk, top oyunu, yağmurdan kaçış, kediler |
 | `motor/yapilar.js` | Yapı kitaplığı: dükkânlar, bölge evleri, hamam, han, saat kulesi, değirmenler, köprü, benzinlik |

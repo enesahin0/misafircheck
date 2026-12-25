@@ -9,7 +9,7 @@ const ORTAM = {
 const QCARP = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]]; // x y z w
 class Game {
   constructor(canvas) {
-    this.R = new Renderer(canvas); this.scene = new Scene(); this.R.setGround(paintGround()); this.R.setStatic(this.scene.m); if (this.scene.leaves) this.R.setLeaves(this.scene.leaves); this.toz = KAR; this.gust = 0;
+    this.R = new Renderer(canvas); this.scene = new Scene(); if (typeof SN === 'undefined' || !SN.akis) this.R.setGround(paintGround()); this.R.setStatic(this.scene.m); if (this.scene.leaves) this.R.setLeaves(this.scene.leaves); this.toz = KAR; this.gust = 0;
     this.env = JSON.parse(JSON.stringify(ORTAM.aksam)); this.mode = 'aksam'; this.snow = true; this.zoom = 1; this.lambaAcik = 1; this.sertYol = 1; this.keys = {}; this.rnd = rng(42); this.slow = 1; this.sound = null; this.dynA = new Mesh(); this.reset();
   }
   reset() {

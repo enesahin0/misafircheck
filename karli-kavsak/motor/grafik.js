@@ -7,21 +7,23 @@ class Renderer {
     if (!gl) throw new Error('webgl2');
     if (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('float');
     this.canvas = canvas; this.ppm = PPM; this.setYaw(-Math.PI / 4); this.cam = [0, 0, 0]; this.view = 0; this.W = this.H = 0;
-    const AXES = `uniform vec3 uR,uF,uU;\n#define R uR\n#define F uF\n#define U uU\nconst float ZR=120.;\n`;
+    const AXES = `uniform vec3 uR,uF,uU,uKok,uKay;\n#define R uR\n#define F uF\n#define U uU\nconst float ZR=120.;\n`;
     const HEAD = `#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;${AXES}`;
     const NOISE = `float h1(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
       float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(vec3(i,1.)),h1(vec3(i+vec2(1,0),1.)),f.x),mix(h1(vec3(i+vec2(0,1),1.)),h1(vec3(i+1.,1.)),f.x),f.y);}`;
-    const ATTR = `layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in vec4 aM;uniform float uT;
-      vec3 sway(){vec3 p=aP;float a=sin(uT*1.4+aP.x*.6+aP.y*.35)+.5*sin(uT*3.1+aP.z*1.7+aP.x);float k=mod(aM.x,50.);if(k<20.||k>=40.)p.xy+=vec2(.09,.05)*a*aM.z;return p;}`; // 20-39 boyalı sac: aM.yz orada doku konumudur
+    const ATTR = `layout(location=0)in vec3 aQ;
+#define aP (aQ+uKay)
+layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in vec4 aM;uniform float uT;
+      vec3 sway(){vec3 p=aP;float a=sin(uT*1.4+aQ.x*.6+aQ.y*.35)+.5*sin(uT*3.1+aQ.z*1.7+aQ.x);float k=mod(aM.x,50.);if(k<20.||k>=40.)p.xy+=vec2(.09,.05)*a*aM.z;return p;}`; // 20-39 boyalı sac: aM.yz orada doku konumudur
     const FULL = `out vec2 uv;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;uv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
     const WPOS = `uniform sampler2D uD;uniform vec3 uCam;uniform vec2 uHalf;
       vec3 wpos(vec2 u){float d=(texture(uD,u).r*2.-1.)*ZR;vec2 s=(u*2.-1.)*uHalf;return uCam+R*s.x+U*s.y+F*d;}`;
     const PROJ = `uniform vec3 uCam;uniform vec2 uHalf;vec4 proj(vec3 p){vec3 d=p-uCam;return vec4(dot(d,R)/uHalf.x,dot(d,U)/uHalf.y,dot(d,F)/ZR,1);}`;
-    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;out vec2 vU;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;vU=aM.yz;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);}`,
+    this.pG = this.prog(HEAD + ATTR + PROJ + `out vec3 vP,vN,vC;out vec2 vU;flat out vec4 vM;void main(){vP=sway();vN=aN;vC=aC;vM=aM;vU=aM.yz;if(vM.x>=50.)vM.x-=50.;gl_Position=aM.x>=100.?vec4(9,9,9,1):proj(vP);vP-=uKay;}`,
       HEAD + NOISE + `in vec3 vP,vN,vC;in vec2 vU;flat in vec4 vM;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uG,uZ;uniform float uEm,uT,uSnow;uniform vec3 uSuA,uSuB;
       void main(){vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float al=abs(n.x)>abs(n.y)?vP.y:vP.x;vec3 cell=floor(vP*8.+.01);
-        if(m==1){c=texture(uG,fract(vP.xy/${WORLD}.+.5)).rgb;if(n.z<.5)c*=.85;}
+        if(m==1){c=texture(uG,fract((vP.xy+uKay.xy)/${WORLD}.+.5)).rgb;if(n.z<.5)c*=.85;}
         else if(m==2){float r=floor(vP.z/.3);float b=al/.62+mod(r,2.)*.5;c*=.92+.16*h1(vec3(floor(b),r,3.));if(fract(vP.z/.3)<.22)c*=.9;}
         else if(m==3){float r=fract(vP.z/.34);c*=r<.3?.72:1.;c*=.85+.3*h1(floor(vec3(vP.xy*2.5,r)));
           float s=vn(vP.xy*1.1)*.65+vn(vP.xy*3.3+7.)*.35;if(s<.30+uSnow*.47)c=mix(vec3(.80,.84,.92),vec3(.68,.73,.84),step(.5,vn(vP.xy*2.1+3.)));}
@@ -31,7 +33,7 @@ class Renderer {
         else if(m==8){e*=.35+.65*step(.35,fract(h1(floor(vP*2.))+floor(uT*1.6+h1(floor(vP.yxz*2.))*7.)*.37));}
         else if(m==9){float k=vn(vec2(al,vP.z*1.3)*2.3+vP.xy);c*=k>.62?1.09:k<.34?.88:1.;if(h1(cell)>.94)c*=.8;}
         else if(m==10){ // su: dört düz ton, ekranda yatay uzayan kırıklar, kıyıda köpük; yansıma birleştirmede eklenir
-          vec2 q=vec2(dot(vP.xy,R.xy),dot(vP.xy,vec2(-R.y,R.x)));float der=vP.z-texture(uZ,vP.xy/${WORLD}.+.5).r,k=vn(vec2(q.x*.34+uT*.10,q.y*.95-uT*.16))*.6+vn(vec2(q.x*.8-uT*.13,q.y*2.1+uT*.1))*.4;
+          vec2 q=vec2(dot(vP.xy,R.xy),dot(vP.xy,vec2(-R.y,R.x)));float der=vP.z-texture(uZ,(vP.xy+uKay.xy)/${WORLD}.+.5).r,k=vn(vec2(q.x*.34+uT*.10,q.y*.95-uT*.16))*.6+vn(vec2(q.x*.8-uT*.13,q.y*2.1+uT*.1))*.4;
           c=mix(uSuB,uSuA,smoothstep(.2,3.4,der));c*=k>.66?1.34:k>.52?1.1:k>.36?.94:.8;float kp=.10+.16*vn(q*.55+vec2(uT*.22,uT*.3));if(der<kp)c=vec3(.66,.70,.70);else if(der>kp+.12&&der<kp+.22&&vn(q*1.3)>.45)c=mix(c,vec3(.66,.70,.70),.4);}
         else if(m>=20&&m<40){ // araç boyası, yaş 0 yeni .. 3 hurda. Doku sacın kendi ölçüsündedir: araçla döner, sacla ezilir. vU.y>5 üst yüz
           e=0.;float s=floor(vU.x/17.),z=vU.y;bool ust=z>5.;vec2 q=floor(vU*5.+.01)/5.;float a=vn(q*1.5),b=vn(q*3.7+11.),k=h1(vec3(q*5.,s)),t=a*.6+b*.4,g=dot(c,vec3(.3,.59,.11)),r=h1(vec3(s,3.,7.));
@@ -45,8 +47,8 @@ class Renderer {
         o0=vec4(c,clamp(e,0.,1.));o1=vec4(n*.5+.5,vM.w/255.);}`);
     // Yaprak damgaları: her nokta 8x8'lik dört tonlu bir sprite'tır, ekran pikseline oturur ve rüzgârda tam piksel oynar.
     this.pLeaf = this.prog(HEAD + NOISE + ATTR + PROJ + `uniform vec2 uRes;uniform float uPpm,uGust;out vec3 vC,vN;flat out vec2 vT;flat out float vK;void main(){vK=aM.w>.5?.62:1.;
-        float g=smoothstep(.42,.70,vn(aP.xy*.06-vec2(.30,.10)*uT))*uGust,r=h1(floor(aP*5.));vec4 q=proj(aP);float z=uPpm/5.,s=8.*max(1.,floor(z+.5));vec2 px=(q.xy*.5+.5)*uRes;
-        float w=g*1.25+sin(uT*.7+aP.x*.11+aP.y*.15)*.12-r*.22;px.x+=floor(w*aM.z*z+.5);px=floor(px)+(mod(s,2.)>.5?.5:0.);if(aM.w>.5)px.y+=floor(s*.5);
+        float g=smoothstep(.42,.70,vn(aQ.xy*.06-vec2(.30,.10)*uT))*uGust,r=h1(floor(aQ*5.));vec4 q=proj(aP);float z=uPpm/5.,s=8.*max(1.,floor(z+.5));vec2 px=(q.xy*.5+.5)*uRes;
+        float w=g*1.25+sin(uT*.7+aQ.x*.11+aQ.y*.15)*.12-r*.22;px.x+=floor(w*aM.z*z+.5);px=floor(px)+(mod(s,2.)>.5?.5:0.);if(aM.w>.5)px.y+=floor(s*.5);
         gl_Position=vec4(px/uRes*2.-1.,q.z-.0016,1);gl_PointSize=s;vC=aC*(1.+.15*g*aM.w);vN=aN;float f=floor(aM.x/8.);vT=vec2(mod(aM.x+floor(r*8.),8.),f);}`,
       HEAD + `in vec3 vC,vN;flat in vec2 vT;flat in float vK;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uAt;void main(){int t=int(texelFetch(uAt,ivec2(vT*8.)+ivec2(min(gl_PointCoord*8.,7.9)),0).r*255.+.5);if(t==0)discard;
         float k=t==1?.36:t==2?.70:t==3?1.:1.42;k=mix(1.,k,vK);o0=vec4(vC*k,0);o1=vec4(normalize(vN)*.5+.5,3./255.);}`);
@@ -54,12 +56,12 @@ class Renderer {
     this.pH = this.prog(HEAD + ATTR + `out float z;flat out float k;void main(){vec3 p=sway();z=p.z;k=aM.x;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
       HEAD + `in float z;flat in float k;out vec4 o;void main(){o=k>39.&&k<41.?vec4(-99,-99,z,-z):vec4(z,-z,-99,-99);}`);
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
-        vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
+        vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o-uKok,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
       HEAD + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(.72,.74,.80,.10);o1=vec4(.5,.5,1,0);}`);
     // Yağmur: 1 piksel eninde, 2-4 piksel boyunda çizgi
     this.pRain = this.prog(HEAD + NOISE + PROJ + `uniform float uT;flat out float vA;void main(){int id=gl_VertexID>>1;float i=float(id);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));vec3 b=vec3(76.,76.,24.),v=vec3(-1.6,.5,-15.)*(1.+r.y*.35);
-        vec3 p=r*b+v*uT;vec3 o=uCam-vec3(38.,38.,4.);p=mod(p-o,b)+o;if((gl_VertexID&1)==1)p-=v*(.034+.03*r.z);vA=r.x;gl_Position=proj(p);}`,
-      HEAD + `flat in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(mix(vec3(.50,.56,.66),vec3(.74,.80,.90),vA),.16);o1=vec4(.5,.5,1,0);}`);
+        vec3 p=r*b+v*uT;vec3 o=uCam-vec3(38.,38.,4.);p=mod(p-o-uKok,b)+o;if((gl_VertexID&1)==1)p-=v*(.034+.03*r.z);vA=r.x;gl_Position=proj(p);}`,
+      HEAD + `uniform vec3 uYagR;flat in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(mix(uYagR*.86,uYagR*1.22,vA),.16);o1=vec4(.5,.5,1,0);}`);
     const PV = `layout(location=0)in vec3 aP;layout(location=1)in vec4 aC;layout(location=2)in vec3 aS;out vec4 vC;flat out vec3 vS;`;
     this.pPart = this.prog(HEAD + PROJ + PV + `void main(){vC=aC;vS=aS;gl_Position=proj(aP);gl_PointSize=aS.x;}`,
       HEAD + `in vec4 vC;flat in vec3 vS;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vC;o1=vec4(.4,.4,.95,0);}`);
@@ -77,7 +79,7 @@ class Renderer {
         float nl=dot(n,uSun);if(nl>0.&&uSunC.r+uSunC.b>.01){float occ=0.;float t=.08;for(int i=1;i<62;i++){t+=i<34?.2:.42;vec3 s=q+uSun*t;if(t>17.||occ>.98)break;occ=max(occ,slab(s,7./(1.+t*.35)));}
           if(uDag>.5&&occ<.98){float g=.6;for(int i=0;i<44;i++){g+=.5+g*.055;vec3 s=p+n*.3+uSun*g;float h=texture(uZ,s.xy/${WORLD}.+.5).r;occ=max(occ,clamp((h-s.z)*1.6/(1.+g*.05),0.,1.));if(g>90.||occ>.98||max(abs(s.x),abs(s.y))>63.)break;}}
           for(int i=0;i<uKn;i++){vec3 w=uKure[i].xyz-p;float g=dot(w,uSun);if(g>uKure[i].w*1.1)occ=max(occ,(1.-smoothstep(uKure[i].w-.7,uKure[i].w+.5,length(w-uSun*g)))*.9);}
-          float cl=vn(p.xy*.032+vec2(-.10,.03)*uT+4.)*.72+vn(p.xy*.085-vec2(.13,.0)*uT)*.28;l+=uSunC*nl*(1.-occ)*(1.-uCloud*smoothstep(.50,.63,cl));}
+          p+=uKok;float cl=vn(p.xy*.032+vec2(-.10,.03)*uT+4.)*.72+vn(p.xy*.085-vec2(.13,.0)*uT)*.28;l+=uSunC*nl*(1.-occ)*(1.-uCloud*smoothstep(.50,.63,cl));}
         o=vec4(l,1);}`);
     this.pLight = this.prog(HEAD + FULL, HEAD + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uL,uLD,uLC;uniform vec4 uLP; // menzil, dış kosinüs, iç kosinüs, kaynak payı
       void main(){vec3 p=wpos(uv);vec3 v=uL-p;float d=length(v);if(d>uLP.x)discard;v/=d;vec3 n=texture(uN,uv).xyz*2.-1.;
@@ -97,7 +99,7 @@ class Renderer {
             if(j!=4&&e<w&&w-e<.0065){vec4 g=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=g.rgb*(m*(1.-.7*g.a)+g.a*1.1)*.82;break;}}
           float kp=step(.62,a.g);c=mix(c,y,.52*(1.-kp*.8));}
         // ıslak zemin: koyulur, çukurda su birikir; birikinti gökyüzünü ve arkadaki yapıyı yansıtır, damla halkası yanıp söner
-        if(uIslak>.01&&id==0&&n.z>.96&&d<.9999){vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR);float g=vn(sw.xy*.42)*.62+vn(sw.xy*1.15+9.)*.38,su=n.z>.9975?smoothstep(.60,.66,g+uIslak*.06):0.;vec2 dh=floor(sw.xy*2.5);float dm=step(.988,h1(vec3(dh,floor(uT*5.+h1(vec3(dh,2.))*5.))));
+        if(uIslak>.01&&id==0&&n.z>.96&&d<.9999){vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR)+uKok;float g=vn(sw.xy*.42)*.62+vn(sw.xy*1.15+9.)*.38,su=n.z>.9975?smoothstep(.60,.66,g+uIslak*.06):0.;vec2 dh=floor(sw.xy*2.5);float dm=step(.988,h1(vec3(dh,floor(uT*5.+h1(vec3(dh,2.))*5.))));
           vec3 y=uGok*(.62+.2*step(.5,vn(vec2(sw.x*.5+uT*.1,sw.y*.5))));for(int i=1;i<44;i++){float t=float(i)*.4;vec2 q=uv+vec2(floor(sin(floor(uv.y/uPx.y)*.7+uT*3.)*.8+.5)*uPx.x,t*.866*5.*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;if(e<w&&w-e<.0065&&abs(texture(uN,q).z*2.-1.)<.9){vec4 k=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=k.rgb*(m*(1.-.7*k.a)+k.a*1.2)*.9;break;}}
           c*=1.-.30*uIslak;c=mix(c,y,uIslak*(.10+.42*su));c+=dm*uIslak*vec3(.10,.12,.14)*(.5+su);}
         float hard=0.;vec3 soft=vec3(-1);for(int i=0;i<4;i++){vec2 k=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);vec2 t=uv+k*uPx;int j=int(texture(uN,t).a*255.+.5);float e=texture(uD,t).r;
@@ -162,18 +164,27 @@ class Renderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST);
     gl.clearColor(-30, -50, -30, -50); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
   }
-  heights(b, t) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
+  heights(b, t, x = 0) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t, uKay: [x, 0, 0] }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
   // Rüzgâr: esinti dalgası geçerken yapraklar BİRLİKTE 1 piksel yatar, sonra döner; arada durur. Damga şekli zamanla değişmez (kaynama yapar).
   setLeaves(arr) { // köşe düzeni mesh ile aynı: aM = damga, boy, salınım, köklü mü
     const gl = this.gl; const F = new Float32Array(arr); if (this.leaf) this.fill(this.leaf, F, STRIDE, true); else this.leaf = this.buffer(F); this.atlasTex();
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); this.leafHeights(this.leaf);
   }
   atlasTex() { if (this.atlas) return; const gl = this.gl; this.atlas = this.tex(64, 32, gl.R8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 64, 32, gl.RED, gl.UNSIGNED_BYTE, leafAtlas()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); }
-  leafHeights(b) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pLeafH, {}); this.draw(b, gl.POINTS); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
+  leafHeights(b, x = 0) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pLeafH, { uKay: [x, 0, 0] }); this.draw(b, gl.POINTS); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
   setGround(pixels) {
     const gl = this.gl; if (!this.ground) { this.ground = this.tex(HRES, HRES, gl.RGBA8); this.fGround = this.fbo([this.ground]); }
     gl.bindTexture(gl.TEXTURE_2D, this.ground); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, HRES, HRES, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
   }
+  // Akan dünya (motor/akis.js): zemin dokusu px texel sola kayar, sağdan açılan şerit yazılır
+  zeminKaydir(px, serit) {
+    const gl = this.gl, N = HRES, R = N - px; if (!this.ground2) { this.ground2 = this.tex(N, N, gl.RGBA8); this.fGround2 = this.fbo([this.ground2]); }
+    gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fGround); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fGround2); gl.blitFramebuffer(px, 0, N, N, 0, 0, R, N, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    [this.ground, this.ground2] = [this.ground2, this.ground]; [this.fGround, this.fGround2] = [this.fGround2, this.fGround]; gl.bindTexture(gl.TEXTURE_2D, this.ground); gl.texSubImage2D(gl.TEXTURE_2D, 0, R, 0, px, N, gl.RGBA, gl.UNSIGNED_BYTE, serit);
+  }
+  dilimYap(m, y) { return { m: this.buffer(m), y: this.buffer(y), x: 0 }; }
+  dilimSil(d) { for (const b of [d.m, d.y]) { this.gl.deleteBuffer(b.b); this.gl.deleteVertexArray(b.v); } }
+  dilimGolge() { const gl = this.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST); gl.clearColor(-30, -50, -30, -50); gl.clear(gl.COLOR_BUFFER_BIT); for (const d of this.dilim) { this.heights(d.m, 0, d.x); this.leafHeights(d.y, d.x); } }
   setArazi(Z, n) { // yarım metrelik yükseklik ızgarası: su derinliği ve dağ gölgesi bundan okunur
     const gl = this.gl; if (!this.arz || this.arzN !== n) { if (this.arz) gl.deleteTexture(this.arz); this.arz = this.tex(n, n, gl.R16F, gl.LINEAR); this.arzN = n; }
     gl.bindTexture(gl.TEXTURE_2D, this.arz); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, n, n, gl.RED, gl.FLOAT, Z); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); this.dag = 1;
@@ -194,8 +205,8 @@ class Renderer {
     if (!this.arz) { this.setArazi(new Float32Array(4).fill(-99), 2); this.dag = 0; }
     const gl = this.gl, { W, H, ppm } = this, half = [W / ppm / 2, H / ppm / 2];
     // Kamera piksele oturur, artık kısım büyütmede eklenir: kaydırırken pikseller titremez.
-    const cx = V.dot(this.cam, this.right) * ppm, cy = V.dot(this.cam, this.up) * ppm, sx = Math.floor(cx), sy = Math.floor(cy), a = sx / ppm, b = (sy / ppm - this.cam[2] * .866025) / .5, ax = { uR: this.right, uF: this.fwd, uU: this.up };
-    const cam = this.snap = [this.right[0] * a + this.away[0] * b, this.right[1] * a + this.away[1] * b, this.cam[2]], base = { ...ax, uCam: cam, uHalf: half, uT: s.t };
+    const K = this.kok || [0, 0, 0], C = V.add(this.cam, K), cx = V.dot(C, this.right) * ppm, cy = V.dot(C, this.up) * ppm, sx = Math.floor(cx), sy = Math.floor(cy), a = sx / ppm, b = (sy / ppm - this.cam[2] * .866025) / .5, ax = { uR: this.right, uF: this.fwd, uU: this.up, uKok: K, uKay: [0, 0, 0] };
+    const cam = this.snap = [this.right[0] * a + this.away[0] * b - K[0], this.right[1] * a + this.away[1] * b - K[1], this.cam[2]], base = { ...ax, uCam: cam, uHalf: half, uT: s.t };
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.disable(gl.DEPTH_TEST);
     if (s.tracks.length) { this.fill(this.trk, s.tracks, 10); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fGround); gl.viewport(0, 0, HRES, HRES); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); this.use(this.pTrack, {}); this.draw(this.trk); gl.disable(gl.BLEND); }
     this.fill(this.dyn, s.dyn, STRIDE);
@@ -203,13 +214,13 @@ class Renderer {
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHD); gl.viewport(0, 0, HRES, HRES); this.heights(this.dyn, s.t); if (s.leaves) { this.fill(this.dleaf, s.leaves, STRIDE); this.leafHeights(this.dleaf); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fG); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.clearColor(.1, .1, .14, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.use(this.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat);
-    if (this.leaf) { this.use(this.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.leaf, gl.POINTS); }
+    this.use(this.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat); if (this.dilim) for (const d of this.dilim) { this.use(this.pG, { uKay: [d.x, 0, 0] }); this.draw(d.m); }
+    if (this.leaf) { this.use(this.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.leaf, gl.POINTS); if (this.dilim) for (const d of this.dilim) { this.use(this.pLeaf, { uKay: [d.x, 0, 0] }); this.draw(d.y, gl.POINTS); } }
     if (s.leaves) { this.atlasTex(); this.use(this.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.dleaf, gl.POINTS); }
-    this.use(this.pG, { uEm: 1 }); this.draw(this.dyn);
+    this.use(this.pG, { uEm: 1, uKay: [0, 0, 0] }); this.draw(this.dyn);
     this.fill(this.part, s.parts, 10); this.use(this.pPart, base); this.draw(this.part, gl.POINTS);
     if (s.snow > 0) { this.use(this.pSnow, base); gl.bindVertexArray(this.empty); gl.drawArrays(gl.POINTS, 0, s.snow); }
-    if (s.yagmur > 0) { this.use(this.pRain, base); gl.bindVertexArray(this.empty); gl.drawArrays(gl.LINES, 0, 2 * Math.round(1500 * s.yagmur)); }
+    if (s.yagmur > 0) { this.use(this.pRain, { ...base, uYagR: s.env.yagR || [.60, .66, .76] }); gl.bindVertexArray(this.empty); gl.drawArrays(gl.LINES, 0, 2 * Math.round(1500 * s.yagmur)); }
     gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fL);
     const g = { ...ax, uD: this.tD, uN: this.tN, uH: this.hDyn, uCam: cam, uHalf: half };
     this.use(this.pSun, { ...g, uSun: s.env.sun, uSunC: s.env.sunC, uSky: s.env.sky, uGnd: s.env.gnd, uCloud: s.env.cloud || 0, uT: s.t, uZ: this.arz, uDag: this.dag, uKn: (s.kure || []).length / 4, ...(s.kure && s.kure.length ? { 'uKure[0]': s.kure } : {}) }); this.full();

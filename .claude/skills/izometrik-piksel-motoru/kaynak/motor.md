@@ -38,5 +38,20 @@ En hızlı yol artık `senaryo.js` iskeleti: ayrıntısı [senaryo.md](senaryo.m
 ## Bilinen sınırlar
 
 - Yükseklik haritası tek katmanlıdır. Köprü altı ve saçak altı gölgesi yaklaşıktır; tabanı ve tepesi olan nesne dolu sütun sayılır.
-- Dünya 128x128 m.
+- Sabit sahnede dünya 128x128 m. Daha uzunu için akan dünya (aşağıda).
 - Işık başına bir tam geçiş var. Ekranda 40 ışığı geçme.
+
+## Akan dünya (bitmeyen yol, `motor/akis.js`)
+
+Örnek: `sahneler/yolculuk.js`. Pencere hep 128 m kalır; araç x=8'i geçince her şey 16 m geri alınır, arkadaki dilim silinir, önde yenisi örülür.
+
+- Sahne `akis: { merkez(X), kot(X), ham(X, y, e), boya(X, y, d, s, g, x), *dilim(S, X, r) }` verir. X dünyadaki yer (hep artar), x penceredeki yer. Gürültü ve rastgelelik hep X'e bağlanır, x'e bağlanırsa kayarken görüntü zıplar.
+- Yeni dilim kare aralarında 2 ms'lik parçalarla hazırlanır (`yield` ile bölünür), kayma tek karede olur.
+- `dilim` içinde x 48..64 arasıdır. Sıra: önce direk ve yapı, sonra ot, en son `S.bos` ile ağaç. Tersi olursa ağaç evin içinden çıkar.
+- İnsan ve hayvan `S.canli` listesine işlev olarak konur, dilim sahneye girince çağrılır.
+- Oyuna konumu olan yeni bir şey eklenirse `Akis.tasi` onu da 16 m geri almalıdır.
+- Ard arda giden araçlara `b.ai.kafile = 1` ver, yoksa öndekini duruyor sanıp yavaşlarlar.
+
+## İçeriden bakış (`motor/cam.js`)
+
+`g.icer`: 0 dışarı, 1 ön cam, 2 yan cam. Tek tam ekran geçişi: yolun gerçek kıvrımı (`yolP`), katmanlı tepeler, damga atlası, cam damlaları. Dışarıdaki 5 piksel/metre kuralı burada geçmez. Sisin rengi tepe ile gök arasıdır, düz gök rengi verilirse ufukta göl gibi bant çıkar. Silecek saati `g.silT`; ses de aynı saatten çalınır.
