@@ -586,7 +586,7 @@ kavga çıkaran müşteriyi göndermek
 hanı satın almak isteyen biri
 kaçağa kapıyı açıp açmamak
 parası olmayan yolcu
-hanın adının nereden geldiği
+hanın ününün nerelere kadar gittiği
 memurların sayımı
 başka bir hanla kıyaslanmak
 iş isteyen biri

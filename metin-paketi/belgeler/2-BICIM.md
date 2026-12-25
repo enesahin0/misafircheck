@@ -51,6 +51,7 @@ Etki kısa, somut ve oyunun kullanabileceği gibi olsun: "insanlara güvenmemeyi
 - `{A}` `{B}` `{C}` ... : konuşmadaki kişiler
 - `{X}` : orada olmayan bir erkek, `{Y}` : orada olmayan bir kadın. Sen kullanınca oyun o kişiyi gerçekten yaratır, o yüzden gerçek biriymiş gibi yaz.
 - `{KOY}` : konuşanın kendi köyü ya da memleketi (yalnız han)
+- `{HAN}` : hanın adı. Oyuncu koyar, sen uydurma (yalnız han)
 
 Ek gerekirse yalnız şu altı biçim: `{A'nın}` `{A'ya}` `{A'yı}` `{A'da}` `{A'dan}` `{A'yla}`. Oyun eki isme göre düzeltir. (`{X'in}` yazma, `{X'nın}` yaz.)
 

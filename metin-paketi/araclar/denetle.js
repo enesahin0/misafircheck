@@ -3,7 +3,7 @@
 const { fs, yol, oku, json, yaz, TUR, planYolu, ciktiYolu, paketler, ayristir } = require('./ortak.js');
 const R = require('./kurallar.js'), O = require('../veri/ortak.js'), EYLEM = new Set(O.eylem);
 const kelime = s => (s.match(/[\p{L}{}'’]+/gu) || []).length, sade = s => R.kucuk(s).replace(/\{[^}]*\}/g, '#').replace(/[^\p{L}# ]/gu, ' ').replace(/\s+/g, ' ').trim();
-const EK = "(?:'(?:nın|ya|yı|da|dan|yla))?", YT = new RegExp(`^\\{(?:[A-FXY]|KOY)${EK}\\}$`, 'u');
+const EK = "(?:'(?:nın|ya|yı|da|dan|yla))?", YT = new RegExp(`^\\{(?:[A-FXY]|KOY|HAN)${EK}\\}$`, 'u');
 const BOY = { kısa: [2, 6, 18, 80], orta: [4, 10, 55, 170], uzun: [6, 16, 120, 300], anlatı: [5, 16, 180, 420] };
 const ALAN = { HG: ['ad', 'adım', 'olur', 'aksar'], AG: ['ad', 'adım', 'olur', 'aksar'], HO: ['ad', 'adım', 'olur', 'yol 1', 'yol 2'], AO: ['ad', 'adım', 'olur', 'yol 1', 'yol 2'], HB: ['ad', 'gerçek', 'ilk', 'sonra', 'getirir'] }, SORU = ['soru', 'evet', 'hayır', 'kendi'];
 
@@ -13,11 +13,12 @@ function metinDenet(p, plan, han, H, U) { // bir parçanın bütün metinlerine 
   bak(R.modern, 'bugünün kelimesi'); bak(R.gercekDunya, 'gerçek dünyadan kelime'); bak(R.acik, 'açık sahne'); bak(R.engelli, 'engelliliğe hakaret'); if (cocuk) bak(R.cocukta, 'ÇOCUK VAR, bu kelime geçemez');
   const kf = plan.kufur ?? 1, agir = R.agir.some(r => r.test(ke)), sert = agir || R.sert.some(r => r.test(ke));
   if (plan.kufur !== undefined) { if (kf === 0 && agir) H.push('kart küfür 0 diyor, ağır küfür var'); if (kf === 1 && agir) H.push('kart küfür 1 diyor, ağır küfür var'); if (plan.tur === 'diyalog') { if (kf === 3 && !agir) H.push('kart küfür 3 (en ağır) diyor ama yumuşatılmış, gerçek ağır küfür yok'); if (kf === 2 && !sert) H.push('kart küfür 2 (sert) diyor ama sert küfür yok'); } }
-  for (const m of hepsi.match(/\{[^}]*\}?/gu) || []) if (!YT.test(m)) H.push(`geçersiz yer tutucu ${m}`); else { const a = m.match(/[A-Z]+/)[0]; if (a.length === 1 && 'ABCDEF'.includes(a) && !kisi.has(a) && !(plan.ikinci && a === 'B')) H.push(`${m} kartta yok`); if (a === 'KOY' && !han) H.push('{KOY} yalnız handa kullanılır'); }
+  for (const m of hepsi.match(/\{[^}]*\}?/gu) || []) if (!YT.test(m)) H.push(`geçersiz yer tutucu ${m}`); else { const a = m.match(/[A-Z]+/)[0]; if (a.length === 1 && 'ABCDEF'.includes(a) && !kisi.has(a) && !(plan.ikinci && a === 'B')) H.push(`${m} kartta yok`); if (a.length > 1 && !han) H.push(`{${a}} yalnız handa kullanılır`); }
   if (/—|–/.test(hepsi)) H.push('uzun çizgi var'); if (/[()]/.test(hepsi.replace(/\(yanlış\)/g, ''))) H.push('parantez var'); if (/\p{Extended_Pictographic}/u.test(hepsi)) H.push('emoji var'); if (/\*/.test(hepsi)) H.push('yıldız var');
   if (/[a-zçğıöşü]\*+[a-zçğıöşü]/i.test(hepsi)) H.push('küfür yıldızlanmış, açık yaz');
   for (const { t, m } of p.s) { for (const x of m.matchAll(/([^\s])\s+(["“']?)([A-ZÇĞİÖŞÜ]\p{L}*)/gu)) { if (/[.!?:;"”…]/.test(x[1]) || x[2] || (t === '~' || t === '*' || t === 'adım') && /^[A-FXY]$/.test(x[3])) continue; if (!R.ozelAd.has(x[3]) && !R.ozelKok.test(x[3])) H.push(`uydurulmuş özel ad olabilir: "${x[3]}" (isim için {A}, {X}, {Y} kullan, değilse küçük harfle yaz)`); }
-    if (!han && /Taçkale|Kırkgemi|Sağır Orman|Kurtgeçit|Öteyaka|Körocak|Tozlu'|Eğridere|Suskunlar|Ardıçeli|Teoman|Sungur|Ocak hakkı|Sönmez Han/.test(m)) H.push('adada hanın dünyasından bir ad geçiyor'); }
+    if (!han && /Taçkale|Kırkgemi|Sağır Orman|Kurtgeçit|Öteyaka|Körocak|Tozlu'|Eğridere|Suskunlar|Ardıçeli|Teoman|Sungur|Ocak hakkı/.test(m)) H.push('adada hanın dünyasından bir ad geçiyor'); }
+  if (/\{HAN[^}]*\}\s+han(ı|ın|ında|ından|ına)?(?!\p{L})/iu.test(hepsi)) H.push('{HAN} arkasına "Hanı" ekleme, adı oyuncu koyuyor');
   for (const [r, ad] of R.klise) if (r.test(ke)) U.push(`kalıp: ${ad}`); }
 
 function etkiler(p, plan, H, gerekli) { const T = []; for (const { t, m } of p.s) if (t === '~') { const a = m.match(/^(öğrenir|hatırlar|niyet|söz|sır) ([A-F]): (.{6,})$/u), i = m.match(/^ilişki ([A-F])>([A-F]) ([+-][1-3]): (.{4,})$/u), h = m.match(/^haber: (.{8,})$/u);

@@ -53,7 +53,7 @@ Suskunlar|Tepedeki ocakevi, bir gün kuzeydoğuda|Ocak bekçileri yaşar. Yedi y
     'Kral adına yıllarca amcası Sungur yönetti. Artık yönetmiyor, ama kimse bundan emin değil.',
     'Öteyaka’yla barış var, kâğıt üstünde. Sınırda her yıl biri ölür.',
     'İnsanlar Ocak’a inanır: ilk ateşi yakan, insanı insan etmiştir. Ateşe tükürülmez, ateş başında yalan yemin edilmez. Gerçek dinlerin adı bu evrende geçmez.',
-    'Hanın adı Sönmez Han. Ocağı altmış iki yıldır hiç sönmedi. Söndüğü gece ne olur, kimse bilmiyor.' ],
+    'Hanın adını oyuncu başta kendi koyar. Ocağı altmış iki yıldır hiç sönmedi. Söndüğü gece ne olur, kimse bilmiyor.' ],
   takvim: [
     'Gün, senin telefonundaki günle birlikte akar. Bir hafta bir mevsim, dört hafta bir yıl.',
     'İnsanlar normal ömür yaşar: bir gerçek ayda bir yaş alırlar.',

@@ -30,7 +30,9 @@ Bu listede olmayan bir yer gerekirse adını verme: "bir dağ köyü", "güneyde
 
 ## Han
 
-Adı Sönmez Han. Ocağı altmış iki yıldır sönmemiş. Salonda dokuz masa, taş ocak, tezgâh, ozanın taburesi. Mutfak, kiler, ahır (on iki at), üst katta sekiz oda, yedisi verilir, Dört Numara hep kapalıdır, sebebini soran geçiştirilir. Arkada bahçe: armut ağacı, kuyu, sebze, kümes, çamaşır ipi, küçük hamam. Kapıda duyuru tahtası.
+**Hanın adını oyuncu koyar.** Sen bilmiyorsun, ad uydurma. Gerekirse `{HAN}` yaz, oyun oyuncunun verdiği adı koyar (`{HAN'da}`, `{HAN'nın}` gibi). Ad her şey olabilir: "Kırık Testi" de, "Dedemin Yeri" de. O yüzden ada anlam yükleme, adla şaka yapma, arkasına "Hanı" ekleme. İnsanlar zaten çoğu zaman "burası", "bu han", "sizin han" der, `{HAN}` pakette en çok iki üç kez geçsin.
+
+Ocağı altmış iki yıldır sönmemiş. Salonda dokuz masa, taş ocak, tezgâh, ozanın taburesi. Mutfak, kiler, ahır (on iki at), üst katta sekiz oda, yedisi verilir, Dört Numara hep kapalıdır, sebebini soran geçiştirilir. Arkada bahçe: armut ağacı, kuyu, sebze, kümes, çamaşır ipi, küçük hamam. Kapıda duyuru tahtası.
 
 Çalışan rolleri (hancı, aşçı, garson, seyis...) kişiye değil **role** yazılır. Oyunda aşçı değişebilir. O yüzden "yirmi yıldır buradayım" gibi değişmez geçmiş verme, "bu hafta", "geçen kış" gibi her aşçıya uyacak şeyler söyle. Yolcular için böyle bir sınır yok, onların hayatı tek seferliktir.
 
