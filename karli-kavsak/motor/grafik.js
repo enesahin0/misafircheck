@@ -33,9 +33,9 @@ class Renderer {
         o0=vec4(c,clamp(e,0.,1.));o1=vec4(n*.5+.5,vM.w/255.);}`);
     // Yaprak damgaları: her nokta 8x8'lik dört tonlu bir sprite'tır, ekran pikseline oturur ve rüzgârda tam piksel oynar.
     this.pLeaf = this.prog(HEAD + NOISE + ATTR + PROJ + `uniform vec2 uRes;uniform float uPpm,uGust;out vec3 vC,vN;flat out vec2 vT;flat out float vK;void main(){vK=aM.w>.5?.62:1.;
-        float g=smoothstep(.46,.78,vn(aP.xy*.085-vec2(.62,.22)*uT))*uGust,r=h1(floor(aP*5.));vec4 q=proj(aP);float z=uPpm/5.,s=8.*max(1.,floor(z+.5));vec2 px=(q.xy*.5+.5)*uRes;
-        float w=sin(uT*(1.2+r*.6)+aP.x*.5+aP.y*.7)*.62*(.4+uGust)+g*1.1;px.x+=floor(w*aM.z*z+.5);px=floor(px)+(mod(s,2.)>.5?.5:0.);if(aM.w>.5)px.y+=floor(s*.5);
-        gl_Position=vec4(px/uRes*2.-1.,q.z-.0016,1);gl_PointSize=s;vC=aC*(1.+.15*g*aM.w);vN=aN;float f=floor(aM.x/8.);vT=vec2(mod(aM.x+floor(uT*(.25+r*.5)*(.3+g*2.)*(1.-aM.w)+r*8.),8.),f);}`,
+        float g=smoothstep(.42,.70,vn(aP.xy*.06-vec2(.30,.10)*uT))*uGust,r=h1(floor(aP*5.));vec4 q=proj(aP);float z=uPpm/5.,s=8.*max(1.,floor(z+.5));vec2 px=(q.xy*.5+.5)*uRes;
+        float w=g*1.25+sin(uT*.7+aP.x*.11+aP.y*.15)*.12-r*.22;px.x+=floor(w*aM.z*z+.5);px=floor(px)+(mod(s,2.)>.5?.5:0.);if(aM.w>.5)px.y+=floor(s*.5);
+        gl_Position=vec4(px/uRes*2.-1.,q.z-.0016,1);gl_PointSize=s;vC=aC*(1.+.15*g*aM.w);vN=aN;float f=floor(aM.x/8.);vT=vec2(mod(aM.x+floor(r*8.),8.),f);}`,
       HEAD + `in vec3 vC,vN;flat in vec2 vT;flat in float vK;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;uniform sampler2D uAt;void main(){int t=int(texelFetch(uAt,ivec2(vT*8.)+ivec2(min(gl_PointCoord*8.,7.9)),0).r*255.+.5);if(t==0)discard;
         float k=t==1?.36:t==2?.70:t==3?1.:1.42;k=mix(1.,k,vK);o0=vec4(vC*k,0);o1=vec4(normalize(vN)*.5+.5,3./255.);}`);
     this.pLeafH = this.prog(HEAD + ATTR + `out float z;void main(){z=aP.z;gl_Position=aM.w>.5?vec4(9,9,9,1):vec4(aP.xy/${WORLD / 2}.,0,1);gl_PointSize=5.;}`, HEAD + `in float z;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;if(dot(p,p)>.25)discard;o=vec4(z+.25,-z+.45,0,1);}`);
@@ -134,6 +134,7 @@ class Renderer {
     gl.clearColor(-30, -50, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
   }
   heights(b, t) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
+  // Rüzgâr: esinti dalgası geçerken yapraklar BİRLİKTE 1 piksel yatar, sonra döner; arada durur. Damga şekli zamanla değişmez (kaynama yapar).
   setLeaves(arr) { // köşe düzeni mesh ile aynı: aM = damga, boy, salınım, köklü mü
     const gl = this.gl; this.leaf = this.buffer(new Float32Array(arr)); this.atlasTex();
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); this.leafHeights(this.leaf);

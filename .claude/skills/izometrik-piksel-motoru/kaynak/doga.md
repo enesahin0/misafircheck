@@ -10,6 +10,14 @@ Damga türleri: 0 yaprak kümesi (3-5 piksel), 1 ot, 2 tek yaprak (1-3 piksel), 
 - Bitkiye dış çizgi konmaz.
 - Tepe açık, dip koyu. Aydınlık yükseklikle artar.
 
+## Rüzgâr
+
+Piksel sahnede yaprak **kaynamamalı**. Ağaç çoğu zaman durur; esinti dalgası geçerken yapraklar birlikte 1 piksel yatar, sonra döner.
+
+- Damganın şeklini zamanla değiştirme. `zaman x rüzgâr` çarpımını faz olarak kullanma: rüzgâr değişince faz sıçrar ve oyun uzadıkça kıpırtı büyür.
+- Yaprak başına rastgele salınım verme, dalga komşu yapraklarda aynı olsun.
+- Ölçü: sabit kamerada bir ağaç pikseli saniyede en çok 0,2 kez belirgin renk değiştirsin. Hem 5. hem 90. saniyede ölç.
+
 ## Ağaçlar (`motor/doga.js`)
 
 | Üretici | Boy | Okutan özellik |
