@@ -109,7 +109,9 @@ class Senaryo extends Game {
   // Kişiyi (x, y) noktasına yürütür; varınca true
   yuru(p, x, y, hiz, dt) { const dx = x - p.x, dy = y - p.y, l = Math.hypot(dx, dy); if (l < hiz * dt + .03) { p.o.adim = 0; return true; } let d = Math.atan2(dy, dx) - (p.h || 0); d = Math.atan2(Math.sin(d), Math.cos(d)); p.h = (p.h || 0) + clamp(d, -7 * dt, 7 * dt); p.x += dx / l * hiz * dt; p.y += dy / l * hiz * dt; p.faz = (p.faz || 0) + hiz * dt * 4.2; p.o.adim = p.ham ? p.faz : Math.sin(p.faz); return false; }
   frame(now) { if (this.auto && SN.agir) this.slow = SN.agir(this) || 1; else this.slow = 1; super.frame(now); }
-  render() { if (this.icer && typeof camHazirla === 'function') { this.tracks.length = 0; return this.R.camCiz(camHazirla(this, this.icer)); } super.render(); }
-  resize() { super.resize(); if (this.icer) { const c = this.R.canvas; this.R.resize(Math.max(1, Math.round(Math.min(c.width / 300, c.height / 168)))); return; } const h = this.R.canvas.height, k = Math.ceil(h / 262); if (h > this.R.canvas.width && this.R.K < k) this.R.resize(k); } // dik ekranda haritanın köşesi görünmesin
+  // İçeriden bakışta aynı dünya çizilir, yalnız kamera değişir (motor/cam.js); kendi arabamız çizilmez
+  render() { this.icK = this.icer ? icBakis(this) : null; const p = this.player, l = p.lights; if (this.icer && this.env.lamp < .6) p.lights = false; super.render(); p.lights = l; }
+  onScreen(p, m = 0) { const I = this.icK; if (!I) return super.onScreen(p, m); if (p === this.player.p) return false; const d = V.dot(V.sub(p, I.goz), I.ileri); return d > -4 && d < 118; }
+  resize() { super.resize(); const h = this.R.canvas.height, k = Math.ceil(h / 262); if (h > this.R.canvas.width && this.R.K < k) this.R.resize(k); } // dik ekranda haritanın köşesi görünmesin
   sesler(S) { if (SN.sesler) SN.sesler(this, S); else S.ort('ruzgar', .3); }
 }

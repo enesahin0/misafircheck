@@ -54,4 +54,11 @@ En hızlı yol artık `senaryo.js` iskeleti: ayrıntısı [senaryo.md](senaryo.m
 
 ## İçeriden bakış (`motor/cam.js`)
 
-`g.icer`: 0 dışarı, 1 ön cam, 2 yan cam. Tek tam ekran geçişi: yolun gerçek kıvrımı (`yolP`), katmanlı tepeler, damga atlası, cam damlaları. Dışarıdaki 5 piksel/metre kuralı burada geçmez. Sisin rengi tepe ile gök arasıdır, düz gök rengi verilirse ufukta göl gibi bant çıkar. Silecek saati `g.silT`; ses de aynı saatten çalınır.
+`g.icer = 1` kamerayı arabanın içine alır. Ayrı resim çizilmez: `grafik.js` içindeki gölgelendiriciler `#define PERS` ile ikinci kez derlenir, aynı dünya aynı iri pikselle perspektiften çizilir. Piksel boyu dışarıyla aynı kalmalı; ayrı çözünürlük verilirse görüntü netleşir ve tarz bozulur.
+
+- Kamera ölçüleri `ICO` içinde: 47 derece görüş, 2,35 sinema oranı, ufuk %40, göz 1,35 m. Dik telefonda bant kareye yakındır.
+- Derinlik perspektifte de metreyle doğrusal yazılır (`gl_FragDepth`), kontur ve ışık kuralları bu yüzden değişmeden çalışır.
+- Zemin dokusu uzakta bakış yönünde 9 örnekle ortalanır, yoksa kaynar.
+- Sis düz renge değil `uzak()` tepelerine erir. Düz gök rengi verilirse ufukta göl gibi bant çıkar.
+- İçerideyken pencere daha geride tutulur (`Akis.adim`, x -20), önümüzde en az 84 m dünya olur; `icSis` bundan önce kapanmalı.
+- `kabin()` damla, silecek, torpido, direksiyon ve aynayı çizer. Silecek saati `g.silT`; ses de aynı saatten çalınır.

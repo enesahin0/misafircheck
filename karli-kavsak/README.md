@@ -21,7 +21,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
 | `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve dokuz sahnenin tanımı |
 | `motor/akis.js` | Akan dünya: bitmeyen yol, 16 metrelik dilimler |
-| `motor/cam.js` | Arabanın içinden bakış: ön cam ve silecek, yan cam ve yolcu |
+| `motor/cam.js` | Arabanın içinden bakış: aynı dünya, ön cam kamerası, silecek ve kabin |
 | `motor/yasam.js` | İnsanların, köpeklerin ve kuşların ortak aklı: duyar, irkilir, kaçar, yardıma koşar, sohbet eder. Ayrıntı: skill içindeki `kaynak/yasam.md` |
 | `motor/gunluk.js` | Günlük hayat: ihtiyaçlar, meslekler, yol bulma, kuyruk, top oyunu, yağmurdan kaçış, kediler |
 | `motor/yapilar.js` | Yapı kitaplığı: dükkânlar, bölge evleri, hamam, han, saat kulesi, değirmenler, köprü, benzinlik |

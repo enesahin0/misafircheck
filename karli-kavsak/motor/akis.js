@@ -37,5 +37,5 @@ class Akis {
   canla(g, s, x) { for (const f of s.canli || []) f(g, x); }
   esle(g) { const c = g.scene; for (const k of ['boxes', 'posts', 'lights', 'halos', 'chimneys']) c[k] = this.D.flatMap(s => s[k]); g.phys.boxes = c.boxes.concat([[-70, -70, -60, -63.6, 70, 90], [63.6, -70, -60, 70, 70, 90], [-70, 63.6, -60, 70, 70, 90], [-70, -70, -60, 70, -63.6, 90]]); g.phys.posts = c.posts; g.phys.bodies = g.phys.bodies.filter(b => b.p[0] > -55 || b === g.player); g.kisi = g.kisi.filter(p => p.x > -61); if (g.yasam) g.yasam.kus = g.yasam.kus.filter(s => s.x > -61); }
   // Kare başına: odak pencerenin ortasını geçince kaydır; arada yeni dilimi hazırla
-  adim(g) { const x = g.auto || g.player.gone ? g.kt[0] : g.player.p[0]; if (x > 8) this.kay(g); else this.calis(g.dilimMs || 2.2); }
+  adim(g) { const x = g.icer ? g.player.p[0] : g.auto || g.player.gone ? g.kt[0] : g.player.p[0]; if (x > (g.icer ? -20 : 8)) this.kay(g); else this.calis(g.dilimMs || 2.2); }
 }
