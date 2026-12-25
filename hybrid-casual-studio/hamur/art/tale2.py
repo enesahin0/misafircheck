@@ -3,7 +3,8 @@ python tale2.py lamps florist ... -> s_01.png .. s_17.png"""
 import json
 from tale import *
 import tale, stall
-from folk import FOLK
+from folk import FOLK,one
+FOLK['nina']=one('young','f','#eeb590','#4a2a1c','h_tail','shirt','#fbf3e4',low=('l_pants','#4f8f5a'),shoe='#c0504a',neck='#e2333b',mood='kind')
 HOLD={1:[(1.10,-.45,-.95),(.80,-.92,-.75),(.72,-1.10,-.66)]}; HOLDL={-1:[(-1.10,-.45,-.95),(-.80,-.92,-.75),(-.72,-1.10,-.66)]}
 WAVE={1:[(1.36,-.10,-.62),(1.62,-.22,.30),(1.62,-.26,.62)]}; WAVEL={-1:[(-1.36,-.10,-.62),(-1.62,-.22,.30),(-1.62,-.26,.62)]}; UP={**WAVE,**WAVEL}
 TABLE={-1:[(-1.12,-.62,-.90),(-.72,-1.42,-1.02),(-.62,-1.66,-.99)],1:[(1.12,-.62,-.90),(.74,-1.42,-1.02),(.64,-1.66,-.99)]}
@@ -37,7 +38,7 @@ def flags(a,b,sag=.7,n=10):
     for i,p in enumerate(P_[1::2]): shape2d(mat(('#ee5f7c','#ffd23f','#58b368','#4a90d9','#f79646')[i%5],.7),[(-.30,0),(.30,0),(0,-.62)],.03,.01,(p[0],p[1],p[2]),(math.pi/2,0,0))
 def neighbour(x,wallc,aw,door,kind,night_=0):
     """another shop of the street, x = its middle"""
-    wl=mat(wallc,.8); trim=mat('#fffaf0',.45); c1=mat(aw,.4,coat=.5); dr=mat(door,.4,coat=.5); glass=mat('#ffe6b0' if kind else '#8fd0ee',.15,coat=1,emit=.55); wood=mat('#c98544',.6,bump=('wood',1,.12)); gold=mat('#e9b13a',.25,1)
+    wl=brick(wallc); trim=mat('#fffaf0',.45); c1=mat(aw,.4,coat=.5); dr=mat(door,.4,coat=.5); glass=mat('#ffe6b0' if kind else '#8fd0ee',.15,coat=1,emit=.55); wood=mat('#c98544',.6,bump=('wood',1,.12)); gold=mat('#e9b13a',.25,1)
     box(wl,(x,1.2,2.6),(10.4,2,13),.15); box(dr,(x,.9,9.3),(11.0,2.8,.6),.2); box(trim,(x,.1,8.85),(10.7,.5,.3),.1)
     for q in (-3,0,3): box(trim,(x+q,.15,7.0),(1.9,.2,2.5),.08); box(mat('#8fd0ee',.2,coat=1),(x+q,.05,7.0),(1.55,.12,2.15),.05); box(trim,(x+q,0,7.0),(.1,.12,2.2),.03); box(dr,(x+q,-.1,5.65),(2.0,.5,.35),.08)
     box(trim,(x+1.75,.12,-.6),(6.2,.25,5.0),.12); box(glass,(x+1.75,.0,-.6),(5.7,.12,4.5),.05); box(trim,(x+1.75,-.06,-.6),(.14,.12,4.5),.04); box(wood,(x+1.75,-.35,-3.15),(6.5,.9,.3),.08); box(dr,(x-3.35,.1,-.75),(2.9,.35,6.4),.12); box(glass,(x-3.35,-.06,.2),(2.0,.12,3.7),.05); cyl(gold,(x-4.5,-.3,-1.2),.08,.9,.03)
@@ -78,7 +79,7 @@ def florist():
     note('land',new(lambda:[bucket(x,y,GROUND+.02,c,1.0) for x,y,c in ((-1.3,-2.5,'#ff8fb4'),(.35,-2.6,'#ffd23f'),(2.0,-2.5,'#b68af0'),(3.7,-2.6,'#ffffff'))]))
     a=folk('rose',(-2.55,-5.0),10,HOLD); give(a,'flower',PINK,'c1'); folk('max',(.9,-6.4),-10,WAVE); cam(); check(); render('s_02.png')
 def park():
-    day(); note('land',new(lambda:(box(mat('#a9e0f7',1,emit=.55),(0,40,10),(120,.2,60),0),box(mat('#a8d98a',.95),(0,4,-4.05),(80,60,.3),0),stall.houses(30,1.2,GROUND,x0=-15,n=8),tree(-4.6,3.5,1.25),tree(4.9,5,1.35,'#8fcf72'),blob([((x,-1.5+.5*math.sin(x),-3.93),(1.6,1.1,.05)) for x in np.arange(-12,13,1.6)],mat('#f0d9b8',.9),.06,4))))
+    day(); note('land',new(lambda:(box(mat('#a9e0f7',1,emit=.55),(0,40,10),(120,.2,60),0),box(mat('#a8d98a',.95),(0,4,-4.05),(80,60,.3),0),stall.houses(30,1.2,GROUND,x0=-15,n=8),tree(-4.6,3.5,1.25),tree(4.9,5,1.35,'#8fcf72'),london.tower(.25,37,GROUND,1.02),london.phonebox(4.6,-.4,GROUND,1.0),blob([((x,-1.5+.5*math.sin(x),-3.93),(1.6,1.1,.05)) for x in np.arange(-12,13,1.6)],mat('#f0d9b8',.9),.06,4))))
     def bench():
         w=mat('#d98a4a',.55,bump=('wood',1,.1)); g=mat('#3f8f5a',.5,.2)
         for i in range(3): box(w,(-1.0,-1.75-.32*i,-2.72),(4.6,.27,.13),.04)
@@ -114,7 +115,7 @@ def post():
         for q in (-.3,.3): tube(k_,[(2.46,y+q*.3,Z+2.18),(2.6,y+q,Z+2.18),(3.45,y+q,Z+2.18)],.05); tube(k_,[(3.0,y+q*.6,Z+.93),(3.36,y+q,Z+2.18)],.04) # the rack that carries the box
         box(mat('#d9a066',.8),(2.99,y,Z+2.55),(.95,.95,.65),.08); [box(mat(c,.7),(2.79+i*.2,y-.05*i,Z+2.98),(.10,.62,.42),.02,(0,.12*i-.1,0)) for i,c in enumerate(('#fffaf0','#ffd9e4','#d9efff'))]
     note('things',new(bike)); a=folk('henry',(.6,-4.6),-6,HOLD); h=spot(a,(.72,-1.15,-.66)); note('letter',new(lambda:(box(mat('#fffaf0',.7),(h.x+.02,h.y-.12,h.z+.38),(.95,.05,.62),.02,(math.radians(-10),0,.05)),box(mat('#e8505b',.5),(h.x+.02,h.y-.16,h.z+.38),(.2,.03,.2),.05,(math.radians(-10),0,.05)))))
-    chef((-2.5,-4.7),12,CLAP); cam(); check('letter'); render('s_06.png')
+    chef((-2.5,-4.7),12,CLAP); note('things',new(lambda:london.postbox(4.15,-3.0,GROUND+.03,1.22))); cam(); check('letter'); render('s_06.png')
 def kitchen(old=0,table_=1):
     """the room of the first cookie (tale.first), as a place for other scenes"""
     set_(); world('#ffffff','#f3dcc2',.55); area((-7,-9,10),(0,0,0),1700,3.5,'#ffe6bd'); area((7,-9,4),(0,0,0),420,6,'#ffe4d6'); blue=mat('#a5dcf2',.75); red=mat('#e2333b',.35,coat=.6); wood=mat('#d99a5c',.5,bump=('wood',.8,.10)); trim=mat('#fffaf0',.4,coat=.3)
@@ -218,6 +219,71 @@ def hat():
     m_=[('l_pants','#3b3f55'),('l_shoes','#4a322a'),('hands',SK),('shirt','#a9d4f5'),('skinb',SK),('cardi','#c8873f'),'x_cheek','x_old']+face('glad','#3f7fc0','#d5cdc4')+['c_hair',('h_crop','#e4ddd4'),('a_beret','#a83a48')]; person('master',m_,(1.9,-4.2),.88,-8,WAVE); cam(); check(); render('s_16.png')
 def again_():
     tale.child=lambda l: parts('zoe',l); tale.render=lambda n: render('s_17.png'); tale.window()
-SC=dict(lamps=lamps,florist=florist,park=park,dinner=dinner,books=books,post=post,rain=rain,music=music,chest=chest,gran=gran,school=school,birthday=birthday,ready=ready_,giant=giant,feast=feast,hat=hat,again=again_)
+# ---------- after the feast: the way to Rome ----------
+def pizza(at,r,rot=(0,0,0),parent=None,seed=1):
+    """dough with a brown edge, tomato, cheese, basil: lies flat, looks up"""
+    e=empty(at,rot,r,parent); q=np.random.default_rng(seed); C=Point(0,0).buffer(1,64); solid(bakedm(),C,.20,.09,e); torus(bakedm(),(0,0,.16),.86,.14,(0,0,0),e); slab(mat('#e2452f',.4,coat=.5),C.buffer(-.20),.16,.24,.03,e)
+    P=[]
+    for _ in range(900):
+        p=q.uniform(-.7,.7,2)
+        if np.hypot(*p)<.62 and len(P)<11 and all(np.hypot(*(p-o))>.30 for o in P): P.append(p)
+    for i,p in enumerate(P):
+        if i%3<2: blob([((p[0]+.05*math.cos(a),p[1]+.05*math.sin(a),.25),(.13,.12,.045)) for a in (0,2,4)],mat('#fff6df',.45,coat=.4),.02,5,None,e)
+        else: [sphere(mat('#3f9a4a',.6),(p[0]+s*.08,p[1],.29),(.12,.065,.025),(0,0,s*.5),e,seg=16) for s in (-1,1)]
+    return e
+def cypress(x,y,k=1): tube(mat('#8a5a34',.8),[(x,y,GROUND),(x,y,GROUND+1.2*k)],.14*k); blob([((x,y,GROUND+z*k),(r*k,r*k,.95*k)) for z,r in ((1.6,.62),(2.8,.72),(4.0,.62),(5.1,.42),(6.0,.22))],mat('#4f8a4a',.85),.08*k,8)
+def pizzeria(dusty=1):
+    """the shop in Rome: warm plaster, green shutters, a round oven behind the glass"""
+    wl=mat('#f2b36e',.85,bump=('n',2.2,.25)); trim=mat('#fff3df',.5); gr=mat('#4f9a5a',.5,coat=.3); wood=mat('#a5683a',.6,bump=('wood',1,.12)); roof=mat('#c8623c',.7); glass=mat('#ffd9a0',.2,coat=1,emit=.45)
+    box(mat('#a9dff7',1,emit=.55),(0,22,8),(80,.2,40),0); box(wl,(0,1.2,2.6),(10.4,2,13),.15); box(roof,(0,.8,9.35),(11.4,3.0,.4),.1); [cyl(roof,(q,-.75,9.35),.30,.8,.05,(math.pi/2,0,0)) for q in np.arange(-5.4,5.5,.6)]
+    for s,c in ((-1,'#e58f5e'),(1,'#f6d08a')): box(mat(c,.85),(s*9.6,2.4,3),(7.4,3,13.8),.1)
+    for q in (-3,0,3): box(trim,(q,.15,7.0),(1.5,.2,2.5),.08); box(mat('#8fd0ee',.2,coat=1),(q,.05,7.0),(1.2,.12,2.2),.05); [box(gr,(q+s*1.02,-.02,7.0),(.62,.16,2.5),.05) for s in (-1,1)]; [box(mat('#3f8248',.6),(q+s*1.02,-.12,6.05+i*.38),(.48,.05,.08),.02) for s in (-1,1) for i in range(6)]
+    # an arch with the oven behind it, and the door
+    A_=Polygon([(-2.6,-3.0),(2.6,-3.0),(2.6,.2)]+[(2.6*math.cos(a),.2+1.75*math.sin(a)) for a in np.linspace(0,math.pi,30)]+[(-2.6,.2)]); q=empty((-1.75,.15,0),(math.pi/2,0,0)); slab(trim,A_.buffer(.24),0,.22,.06,q); slab(glass,A_,.10,.26,.03,q)
+    o=empty((-1.75,-.12,-2.9),(0,0,0)); blob([((0,.15,.75),(1.55,.22,1.35))],mat('#e6b48c',.8),.05,8,None,o); slab(mat('#7a3d28',.8),affinity.scale(Point(0,0).buffer(1,40),.72,.62),0,.12,.03,empty((0,-.06,.85),(math.pi/2,0,0),1,o)); slab(mat('#3a1c14',.9),affinity.scale(Point(0,0).buffer(1,40),.58,.48),0,.15,.02,empty((0,-.08,.85),(math.pi/2,0,0),1,o)); box(wood,(-1.75,-.35,-3.12),(5.9,.9,.28),.08)
+    box(gr,(3.35,.1,-.75),(2.7,.35,6.4),.12); box(glass,(3.35,-.06,.3),(1.8,.12,3.5),.05); cyl(mat('#e9b13a',.25,1),(2.35,-.3,-1.2),.08,.9,.03)
+    for i in range(11): c=gr if i%2==0 else trim; u=-4.75+i*.95; box(c,(u,-1.15,3.05),(.95,3.0,.16),.05,(math.radians(24),0,0)); cyl(c,(u,-2.52,2.32),.475,.14,.05,(math.pi/2,0,0))
+    e=empty((0,-.15,4.55),(math.radians(4),0,0)); box(wood,(0,0,0),(4.6,.35,1.6),.3,parent=e); [pizza((u,-.2,0),.60,(math.pi/2,0,0),e,i+3) for i,u in enumerate((-1.45,0,1.45))]
+    if dusty: d=mat('#e9e2d8',.9); [tube(d,[(x0+dx*t,-.45,z0+dz*t+.25*4*t*(t-1)) for t in np.linspace(0,1,8)],.02) for x0,z0,dx,dz in ((-4.2,1.6,1.3,.3),(-4.3,.9,1.5,1.0))]
+    ground(); [ (lathe(mat('#d2794a',.7),[(0,0),(.50,0),(.70,1.05),(.60,1.1),(0,1.0)],(x,-1.3,-3.9)),blob([((x+.4*math.cos(a),-1.3+.3*math.sin(a),-2.45+.35*(i%3)),(.34,.3,.40)) for i,a in enumerate(np.linspace(0,6.28,9))],mat('#6fae5a',.8),.05,5),[sphere(mat('#ffd23f',.4),(x+.45*math.cos(a),-1.65,-2.2+.5*math.sin(a)),.15) for a in (.4,1.7,2.9,4.4)]) for x in (-4.6,)]
+def postcard():
+    s=reset(1000,1400,int(os.environ.get('SPP','44')),False); s.view_settings.look='None'; light(1.0); s.render.resolution_percentage=int(100*RES); W_=mat('#d99a5c',.55,bump=('wood',.7,.12))
+    for i in range(7): box(W_,(-7.2+i*2.4,0,-.2),(2.36,24,.3),.04)
+    paper=mat('#fffdf6',.7); P_=empty((-.1,1.9,0),(0,0,math.radians(5))); box(paper,(0,0,.06),(8.0,5.6,.10),.04,parent=P_); F=empty((0,0,.12),(0,0,0),1,P_); S=lambda c,p,z=0,t=.05: slab(mat(c,.7),(Polygon(p) if isinstance(p,list) else p).intersection(sbox(-3.7,-2.5,3.7,2.5)),z,z+t,.012,F)
+    S('#9fdcf5',sbox(-3.7,-2.5,3.7,2.5)); S('#ffe08a',Point(2.35,1.45).buffer(.62,40),.05); S('#8fc46a',affinity.scale(Point(-1.5,-3.6).buffer(1,60),5.4,2.3),.05); S('#a9d47e',affinity.scale(Point(2.6,-3.8).buffer(1,60),4.2,2.2),.09)
+    # the round arena with its rows of arches
+    g=affinity.scale(Point(0,0).buffer(1,60),2.35,1.9).intersection(sbox(-3,-1.2,3,3)); w=Polygon([(-2.3,-1.65),(2.3,-1.65),(2.3,.35),(1.2,.35),(.9,.95),(-2.3,.95)]); S('#eec08c',w,.13,.10)
+    for r_,(z,n) in enumerate(((-1.35,7),(-.55,7),(.25,5))):
+        for i in range(n): x=-1.95+i*.65; S('#b5764a',sbox(x-.17,z,x+.17,z+.30).union(Point(x,z+.30).buffer(.17,16)),.23,.03)
+    for x in (-3.15,3.1): S('#5e9a52',affinity.scale(Point(x,-.55).buffer(1,40),.28,1.15),.16,.06); S('#8a5a34',sbox(x-.05,-1.95,x+.05,-1.55),.13,.05)
+    # the stamp, the lines of the second card, a small pizza drawn by hand
+    C=empty((.5,-3.5,0),(0,0,math.radians(-7))); box(paper,(0,0,.20),(7.2,4.5,.10),.04,parent=C); ink=mat('#7a5a4a',.8); tube(mat('#d9c0a8',.8),[(.35,1.9,.27),(.35,-1.9,.27)],.018,parent=C)
+    for i,l in enumerate((2.9,3.1,2.7,3.0,1.8)): tube(ink,[(-3.2+l*t,1.45-.55*i+.06*math.sin(t*26+i),.27) for t in np.linspace(0,1,50)],.026,parent=C)
+    for i,l in enumerate((2.3,2.0)): tube(ink,[(.85+l*t,-.75-.55*i+.05*math.sin(t*24),.27) for t in np.linspace(0,1,40)],.026,parent=C)
+    G=empty((2.55,1.15,.26),(0,0,.06),1,C); box(mat('#4f9a5a',.7),(0,0,0),(1.35,1.6,.04),.02,parent=G); box(mat('#fff3df',.7),(0,0,.02),(1.12,1.36,.04),.02,parent=G); pizza((0,0,.05),.46,(0,0,0),G,2); [torus(mat('#b9342f',.7),(1.35,1.25,.33),r_,.022,parent=C) for r_ in (.62,.48)]
+    camera((0,-9,20),(0,-.7,0),ortho=12.6); render('s_18.png')
+def rome():
+    day(); note('shop',new(pizzeria)); folk('nina',(.7,-4.7),-4,{1:[(1.12,-.45,-.95),(.86,-.98,-.80),(.78,-1.16,-.70)],-1:WAVEL[-1]}) if 0 else None
+    a=person('nina',parts('nina','glad'),(.55,-4.7),.88,-4,WAVEL)
+    def broom(): tube(mat('#c98544',.6),[(3.75,-3.3,GROUND+.75),(3.95,-2.75,1.3)],.07); blob([((3.72+u*.16,-3.34,GROUND+.42),(.13,.17,.40)) for u in (-2,-1,0,1,2)],mat('#e8c06a',.9),.04,5)
+    note('broom',new(broom)); cam(); check('broom'); render('s_19.png')
+def farewell():
+    """on the platform: the train waits, Zoe has the key, the chef waves"""
+    day(); br=brick('#e3a88a'); t=mat('#fff3df',.5); g=mat('#2f7f78',.35,coat=.8); gl=mat('#ffe9b8',.2,coat=1,emit=.5); gold=mat('#e9b13a',.3,.6); d=mat('#2b2f3d',.6)
+    def hall():
+        box(br,(0,8,6),(44,.5,24),.02); [ (slab(t,(lambda A:A.buffer(.35).difference(A))(affinity.scale(Point(0,0).buffer(1,60),2.6,3.4)),0,.3,.05,empty((x,7.7,7.2),(math.pi/2,0,0))),slab(mat('#cfeffb',.4,emit=.55),affinity.scale(Point(0,0).buffer(1,60),2.6,3.4),0,.1,.02,empty((x,7.7,7.2),(math.pi/2,0,0)))) for x in (-6.3,6.3)]
+        cyl(gold,(0,7.4,6.1),1.55,.3,.08,(math.pi/2,0,0)); cyl(mat('#fffaf0',.4,emit=.3),(0,7.25,6.1),1.35,.2,.05,(math.pi/2,0,0)); [sphere(d,(1.1*math.sin(a),7.12,6.1+1.1*math.cos(a)),.07) for a in np.arange(12)*.5236]; [tube(d,[(0,7.08,6.1),p],.07) for p in ((.6,7.08,6.45),(0,7.08,7.0))]
+        box(mat('#d8c6b2',.9),(0,-10,-4.05),(60,24,.3),0); [box(mat(('#efe0cc','#e6d3bc')[(i+j)%2],.8),(-15+i*2.2,-1.0-j*2.2,-3.95),(2.16,2.16,.12),.03) for i in range(15) for j in range(8)]; box(mat('#ffd23f',.7),(0,.35,-3.93),(60,.45,.12),.02); box(d,(0,3.6,-4.4),(60,5,.4),0)
+    note('shop',new(hall))
+    def train():
+        box(g,(0,2.6,-.35),(40,3.2,6.0),.5); box(mat('#fff3df',.4,coat=.5),(0,2.6,-1.55),(40.1,3.26,.28),.05); box(mat('#3a4a5a',.5),(0,2.6,2.85),(40,2.9,.7),.3)
+        for x in (-6.6,-3.4,3.9,7.1): box(t,(x,.98,.65),(2.6,.12,2.4),.15); box(gl,(x,.90,.65),(2.25,.12,2.05),.12)
+        box(mat('#256a64',.4,coat=.7),(.25,.94,-.55),(2.2,.14,5.2),.12); box(gl,(.25,.84,.75),(1.5,.12,2.0),.12); cyl(gold,(1.05,.75,-.9),.07,.7,.03)
+    note('train',new(train))
+    you=person('you',[('l_pants','#3f5f94'),('l_shoes','#8a4a2c'),('hands',KID),('b_torso','#fbf6ec'),('b_head',KID),('b_short','#6b3d20'),'c_hat'],(-2.35,-5.6),.84,0,WAVEL,back=True)
+    def case_(): r=mat('#c8743a',.55,coat=.4); box(r,(-.62,-6.3,GROUND+.92),(1.5,.62,1.65),.16); [box(mat('#7a4320',.6),(-.62+s*.42,-6.31,GROUND+.92),(.16,.68,1.68),.04) for s in (-1,1)]; tube(mat('#7a4320',.6),[(-.92,-6.3,GROUND+1.72),(-.92,-6.3,GROUND+2.0),(-.32,-6.3,GROUND+2.0),(-.32,-6.3,GROUND+1.72)],.07); slab(mat('#ee5f7c',.4),centre('heart',outline('heart')),0,.06,.02,empty((-.62,-6.62,GROUND+.95),(math.pi/2,0,0),.20))
+    note('case',new(case_)); chef((3.45,-3.9),-10,WAVE); z=folk('zoe',(1.35,-5.6),-8,HOLD); h=spot(z,(.72,-1.15,-.66)); K=empty((h.x,h.y-.10,h.z+.75),(math.pi/2,-math.pi/2,0),.34); G=mat('#ffc23a',.3,.35,coat=1); note('key',new(lambda:(torus(G,(1.35,0,0),.50,.15,parent=K),tube(G,[(.85,0,0),(-1.5,0,0)],.15,parent=K),[box(G,(x,-.32,0),(.26,.52,.24),.05,parent=K) for x in (-1.0,-1.4)])))
+    cam(); check('key'); render('s_20.png')
+SC=dict(postcard=postcard,rome=rome,farewell=farewell,lamps=lamps,florist=florist,park=park,dinner=dinner,books=books,post=post,rain=rain,music=music,chest=chest,gran=gran,school=school,birthday=birthday,ready=ready_,giant=giant,feast=feast,hat=hat,again=again_)
 if __name__=='__main__':
     for a in sys.argv[1:]: SC[a]()

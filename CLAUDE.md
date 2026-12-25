@@ -5,5 +5,7 @@
 3. Hikâye evrenseldir: her milletten insan kendini bulur. Tipler karışıktır; gülünç klişe ve ülke kostümü olmaz.
 4. Büyük bayramlar oyunda vardır: Halloween, Thanksgiving, Christmas, New Year, Valentine's Day, Easter, Mother's Day, yaz şenliği.
 5. Yeni bir özellik eklenmeden önce sorulur: oyuncuyu geri getiriyor mu, ya da kazanca yardım ediyor mu?
+6. Oyunun adı **Dough Tycoon**. Şehir şehir ilerler: **1 Londra (kurabiye), 2 Roma (pizza), 3 Paris (kruvasan)**. Her bölüm 7–8 saat sürer, öncekinin devamıdır ve kendi hikâyesi, kişileri, yerleri, geliştirmeleri vardır. Şehir tatlıca hissedilir; bayrak ve klişe yoktur.
+7. **Para düzeni havada kalmaz.** Her alınan şey bir işe yarar, her hedef sıradaki yeniliğe götürür, para bölüm bitmeden yığılmaz. Değişiklikten sonra `tests/hamur-chapter.test.ts` geçmelidir.
 
-Oyunun kuralları `hybrid-casual-studio/16_TEZGAH_DENEMESI.md` ve `17_MAHALLE_MOTORU.md`, durum `hybrid-casual-studio/STATUS.md` dosyasında.
+Oyunun kuralları `hybrid-casual-studio/16_TEZGAH_DENEMESI.md` ve `17_MAHALLE_MOTORU.md`, şehir ve para planı `18_BOLUM_PLANI.md`, durum `hybrid-casual-studio/STATUS.md` dosyasında.

@@ -3,6 +3,7 @@ Nothing is placed by eye: stand/person set things down on their lowest point, cl
 python tale.py street window first dark key home -> in_1 .. in_6.png (key needs in_3.png)"""
 import crowd
 from bake import *
+import london; from london import brick
 from crowd import P
 from mathutils.bvhtree import BVHTree
 SPP=int(os.environ.get('SPP','40')); RES=float(os.environ.get('RES','1')); GROUND=-3.9
@@ -100,7 +101,7 @@ def tree(x,y,k=1,c='#7cc66a'): tube(mat('#8a5a34',.8),[(x,y,GROUND),(x,y,GROUND+
 # ---------- the shop from outside ----------
 def front(dark=0):
     """the shop seen from the street, y=0 is its wall, the ground is at -3.9"""
-    box(mat('#4a5a9c' if dark else '#a9e0f7',1,emit=.35 if dark else .55),(0,22,8),(60,.2,40),0); wall_=mat('#fbd9c0',.8); trim=mat('#fffaf0',.45); red=mat('#e2333b',.4,coat=.5); wood=mat('#c98544',.6,bump=('wood',1,.12)); glass=mat('#26305a' if dark else '#ffe6b0',.15,coat=1,emit=0 if dark else .55); gold=mat('#e9b13a',.25,1)
+    box(mat('#4a5a9c' if dark else '#a9e0f7',1,emit=.35 if dark else .55),(0,22,8),(60,.2,40),0); wall_=brick('#eeb79b'); trim=mat('#fffaf0',.45); red=mat('#e2333b',.4,coat=.5); wood=mat('#c98544',.6,bump=('wood',1,.12)); glass=mat('#26305a' if dark else '#ffe6b0',.15,coat=1,emit=0 if dark else .55); gold=mat('#e9b13a',.25,1)
     for x in (-9.6,9.6):
         box(mat('#bfe3d2' if x<0 else '#cfc4f2',.8),(x,2.4,3),(7.4,3,13.8),.1)
         for z in (0,5.2): box(trim,(x*.86,.95,z),(2.0,.2,2.6),.08); box(mat('#26305a',.2,coat=1) if dark else mat('#8fd0ee',.2,coat=1),(x*.86,.86,z),(1.6,.12,2.2),.05)
@@ -134,6 +135,32 @@ def street():
     c=person('girl',girl('glad'),(3.0,-5.2),.62,-12,{-1:[(-1.10,-.45,-.95),(-.80,-.92,-.75),(-.72,-1.10,-.66)]}); hold_(c,(-.72,-1.15,-.66),'star','#ffc93e',.36,'c2',lift=.12)
     tree(-7.6,-4.5,1.15); clash(('granny','master'),('master','girl'),('granny','shop'),('master','shop'),('girl','shop'))
     eye((0,-34,5.6),(0,0,1.35),14.4); render('in_1.png')
+# ---------- 0: where it is: London ----------
+def london_():
+    set_(); world('#fff4e2','#f2cfae',.60); area((-22,-26,26),(0,6,0),21000,4,'#ffe0ae'); area((18,-20,12),(0,8,0),2500,9,'#ffe4e8'); L=london; W_=mat('#fffaf0',.45); red=mat('#e2333b',.4,coat=.5)
+    box(mat('#a9e0f7',1,emit=.55),(0,75,20),(220,.2,120),0); [blob([((x+dx*k,70,z+dz*k),r*k) for dx,dz,r in ((0,0,1.6),(-1.8,-.3,1.1),(1.9,-.2,1.2),(.7,.7,1.2))],mat('#ffffff',1,emit=.55),.2,8) for x,z,k in ((-10,23,1.5),(9,28,1.2),(1,18.5,.9))]
+    box(mat('#8fcf72',.95),(0,48,-1),(120,34,2),.1); box(mat('#74c4e8',.12,coat=1,bump=('n',1.4,.35)),(0,20,-1.2),(120,24,.4),0); box(mat('#d9c0a0',.9),(0,0,-.6),(120,16,1.2),.05)
+    # the far bank: the clock tower, the wheel, houses and trees between them
+    L.tower(6.4,42,0,1.0); L.wheel(-6.9,42,0,6.6); q=np.random.default_rng(4)
+    for i in range(9):
+        x=-15+i*3.6
+        if 3.0<x<8.4: continue
+        h=q.uniform(3.6,5.4); box(brick(('#e3a07f','#f0d2a4','#cf8f78','#ead9c2')[i%4]),(x,45,h/2),(3.4,2.4,h),.06); box(mat('#5f7396',.6),(x,45,h+.3),(3.7,2.8,.6),.2); [box(mat('#bfe9fb',.3,emit=.2),(x+a,43.7,1.2+b*1.5),(.62,.1,.9),.05) for a in (-.95,0,.95) for b in range(int(h/1.7))]
+    [blob([((x,39.5+q.uniform(-1,1),q.uniform(.7,1.0)),q.uniform(.9,1.3)) for _ in range(1)],mat(('#6fbf5a','#7cc66a')[i%2],.85),.08,8) for i,x in enumerate(np.arange(-14,15,1.9)) if not 3.6<x<7.6]
+    # the bridge with a bus
+    st=mat('#efdcc0',.7); box(st,(0,21,3.0),(80,4.6,.7),.1); [box(st,(0,21+s*2.2,3.75),(80,.3,.9),.08) for s in (-1,1)]; g=Polygon([(-40,0),(40,0),(40,3.8),(-40,3.8)])
+    for c in range(-3,4): g=g.difference(affinity.scale(Point(c*9.0,0).buffer(1,40),3.7,2.75))
+    slab(st,g,-1.9,1.9,.08,empty((0,21,-1.0),(math.pi/2,0,0))); L.bus(-3.2,20.6,3.36,.92); L.cab(5.6,20.4,3.36,.86); [ (tube(mat('#3a3f5c',.4),[(x,18.75,3.9),(x,18.75,6.4)],.08),sphere(mat('#ffe9b0',.4,emit=2),(x,18.75,6.6),.30)) for x in (-9.4,1.6,9.4)]
+    # the little street on this side; the one with the red stripes is the bakery
+    for x,c,a,h in ((-5.0,'#cfe6c4','#58b368',5.0),(0,'#eeb79b','#e2333b',5.8),(5.0,'#cfc4f2','#4a90d9',4.8)):
+        w=mat(a,.45,coat=.4); box(brick(c,.8,.62,.26),(x,2,h/2),(4.7,3.4,h),.08); box(w,(x,2,h+.2),(5.0,3.8,.45),.15); L.chimney(x-1.25,2.4,h+.4,.62); L.chimney(x+1.35,2.4,h+.4,.62)
+        for d in (-1.35,0,1.35): box(W_,(x+d,.26,h-1.15),(.98,.12,1.25),.05); box(mat('#9fdcf5',.2,coat=1,emit=.2),(x+d,.2,h-1.15),(.78,.10,1.05),.03); box(W_,(x+d,.16,h-1.15),(.05,.06,1.05),.01)
+        box(W_,(x-.65,.24,1.35),(2.7,.14,1.95),.05); box(mat('#ffe2a0',.3,emit=.9),(x-.65,.18,1.35),(2.45,.1,1.7),.03); box(w,(x+1.55,.2,1.2),(1.15,.2,2.4),.06); box(mat('#ffe2a0',.3,emit=.7),(x+1.55,.08,1.55),(.75,.08,1.2),.03)
+        [ (box(w if i%2==0 else W_,(x-2.1+i*.525,-.42,2.72),(.525,1.35,.09),.03,(math.radians(26),0,0)),cyl(w if i%2==0 else W_,(x-2.1+i*.525,-1.02,2.38),.262,.08,.03,(math.pi/2,0,0))) for i in range(9)]
+    q_=empty((0,.1,3.35),(math.pi/2,0,0)); box(mat('#c98544',.6),(0,0,0),(1.9,.62,.2),.1,parent=q_); [ (cyl(bakedm(),(u,0,.16),.23,.12,.05,parent=q_),[sphere(mat('#4a2212',.3),(u+.12*math.cos(a),.12*math.sin(a),.23),.04,parent=q_) for a in (0,1.6,3.1,4.7)]) for u in (-.6,0,.6)]
+    L.smoke(1.35,2.4,7.6,.75); L.phonebox(-2.55,-1.75,0,.52); L.postbox(2.55,-1.75,0,.56); [ (lathe(mat('#c0504a',.6),[(0,0),(.22,0),(.30,.42),(0,.40)],(x,-.75,0)),blob([((x,-.75,.72),.34)],mat('#5fae58',.8),.05,6)) for x in (-7.0,7.0)]
+    # a short lens, a little from above, so that near and far both fit
+    c=camera((0,-30,17),(0,12,6.6)); c.data.sensor_fit='VERTICAL'; c.data.sensor_height=36; c.data.lens=36*42/24.5; c.data.clip_end=400; render('in_0.png')
 # ---------- 2: the child at the window ----------
 def window():
     set_(); world('#ffffff','#f0d9c0',.62); area((-6,-10,9),(0,0,0),1300,4,'#ffe9c4'); area((5,-9,3),(0,0,-1),350,5,'#ffe4d6'); area((-5,14,14),(0,6,0),2600,4,'#fff0d0')
@@ -153,7 +180,7 @@ def window():
         note('plates',new(lambda: lathe(white,[(0,0),(.52,0),(.42,.08),(.12,.18),(.12,.34),(.3,.42),(1.08,.46),(1.13,.55),(1.08,.53),(0,.50)],(x,-1.35,T0))))
         for i,dx in enumerate((-.42,.42,0)): stand(k,c,(x+dx,-1.05-.32*(i==2),T0+.545),.40,'on')
     note('back',new(lambda: (box(mat('#bfe9ff',1,emit=.8),(0,40,10),(90,.2,60),0), box(mat('#f1dcc6',.85),(0,14.8,-4.05),(50,28,.3),0))))
-    import stall; stall.houses(24,1.15,GROUND,x0=-13,n=7); tree(-5.2,9,1.1); tree(5.6,12,1.2)
+    import stall; stall.houses(24,1.15,GROUND,x0=-13,n=7); tree(-5.2,9,1.1); london.bus(1.9,18.5,GROUND+.1,1.0); london.phonebox(4.1,10.5,GROUND+.1,.92)
     p=person('child',child('glad'),(0,1.62),.86,0,{s:[(s*1.32,-.40,-.55),(s*1.34,-.86,.02),(s*1.30,-1.02,.34)] for s in (-1,1)},nod=4)
     clash(('child','shop'),('on','child'),('plates','shop')); eye((0,-22,2.2),(0,0,.75),12.2); render('in_2.png')
 # ---------- 3: the first cookie, made together ----------
@@ -217,4 +244,4 @@ def home():
     h=spot(b,(-1.55,-.02,.24)); gold=mat('#ffc23a',.3,.35,coat=1); K=empty((h.x,h.y-.02,h.z+1.02),(math.pi/2,-math.pi/2,0),.42); note('key',new(lambda:(torus(gold,(1.35,0,0),.50,.13,parent=K),tube(gold,[(.85,0,0),(-1.7,0,0)],.13,parent=K),[box(gold,(x,-.32,0),(.24,.52,.2),.05,parent=K) for x in (-1.15,-1.55)])))
     sweep(a); sweep(b); tree(7.4,-5.5,1.1); clash(('master','you'),('master','shop'),('you','shop')); eye((0,-34,5.6),(0,0,1.35),14.4); render('in_6.png')
 if __name__=='__main__':
-    for a in sys.argv[1:]: {'street':street,'window':window,'first':first,'dark':dark,'key':key,'home':home}[a]()
+    for a in sys.argv[1:]: {'london':london_,'street':street,'window':window,'first':first,'dark':dark,'key':key,'home':home}[a]()

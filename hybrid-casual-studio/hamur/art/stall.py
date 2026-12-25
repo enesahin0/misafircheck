@@ -1,5 +1,6 @@
 """The stall of Cookie Mood: the wall with the door the guests come through (st_wall) and the counter with the sloping case (st_case); the deep room (st_room, st_open). The pictures of the story are in tale.py. python stall.py room open case"""
 from bake import *
+import london; from london import brick
 def wall():
     s=reset(900,1300,int(os.environ.get('SPP','40')),False); world('#ffffff','#e9dccb',.75); area((-5,-9,9),(0,0,3),900,4,'#fff0d8'); area((6,-8,5),(0,0,3),380,5,'#ffe9e0')
     blue=mat('#a5dcf2',.7); trim=mat('#fffaf0',.4,coat=.3); red=mat('#e2333b',.35,coat=.6); wood=mat('#c98544',.5,bump=('wood',3,.15)); gold=mat('#e9b13a',.2,1)
@@ -41,7 +42,7 @@ def tree(x,y,z,k=1):
 def houses(y,k=1,z=-3.9,cols=('#ffd9a8','#f7b7c2','#fff0c9','#bfe3d2','#cfc4f2'),x0=-14,n=7,lit=0):
     """the other side of the street"""
     for i in range(n):
-        x=x0+i*4.2*k; h=(7.5+1.8*((i*7)%3))*k; box(mat(cols[i%5],.8),(x,y,z+h/2),(4.0*k,2,h),.12); box(mat('#e2736a' if i%2 else '#7f9bd0',.7),(x,y-.1,z+h+.3*k),(4.4*k,2.5,.6*k),.2)
+        x=x0+i*4.2*k; h=(7.5+1.8*((i*7)%3))*k; box(brick(cols[i%5],.8,1.1*k,.45*k),(x,y,z+h/2),(4.0*k,2,h),.12); london.chimney(x+(-1 if i%2 else 1)*.95*k,y,z+h+.55*k,.8*k); box(mat('#c9705c' if i%2 else '#6f83a8',.7),(x,y-.1,z+h+.3*k),(4.4*k,2.5,.6*k),.2)
         for a in (-1,1):
             for b in range(2): box(mat('#fff8e8',.5),(x+a*.95*k,y-1.02,z+(3.9+b*2.4)*k),(1.15*k,.12,1.5*k),.06); box(mat('#ffd86b',.5,emit=1.5) if lit else mat('#8fd0ee',.2,coat=.6),(x+a*.95*k,y-1.09,z+(3.9+b*2.4)*k),(.9*k,.08,1.25*k),.04)
         box(mat(('#c0504a','#4f9a8c','#c98544')[i%3],.5),(x+.6*k,y-1.02,z+1.25*k),(1.3*k,.14,2.5*k),.08)
@@ -74,7 +75,7 @@ def room(open_=0,name='st_room'):
     box(trim,(wx,wy-.45,z0-.1),(ww+.7,.8,.16),.06)
     for i,c in enumerate(('#ff8fb4','#ffd23f','#ff8fb4')):
         px=wx-1.5+i*1.5; lathe(mat('#e2333b',.4,coat=.4),[(0,0),(.22,0),(.30,.42),(.26,.44),(0,.4)],(px,wy-.55,z0)); blob([((px+.2*math.cos(a),wy-.55+.15*math.sin(a),z0+.62+.08*(k%2)),.16) for k,a in enumerate(np.arange(6)*1.05)],mat('#6fbf5a',.8),.03,4); [sphere(mat(c,.6),(px+.22*math.cos(a),wy-.72,z0+.72+.16*math.sin(a)),.09) for a in (0.3,1.5,2.7,4.4)]
-    box(mat('#bfe9ff',1,emit=1.0),(0,60,10),(120,.2,60),0); box(mat('#d8d2c6',.9),(0,38,-4.15),(90,34,.2),0); area((0,24,16),(0,42,1),16000,10,'#fff2dc'); houses(42,1.25); tree(-6.5,31,-3.9,1.1); tree(6.6,33,-3.9,1.2)
+    box(mat('#bfe9ff',1,emit=1.0),(0,60,10),(120,.2,60),0); box(mat('#d8d2c6',.9),(0,38,-4.15),(90,34,.2),0); area((0,24,16),(0,42,1),16000,10,'#fff2dc'); houses(42,1.25); tree(-6.5,31,-3.9,1.1); london.bus(-2.7,37,-3.95,.88); london.phonebox(4.95,31,-3.95,.95)
     # the door in its frame
     for x in (-1.62,1.62): box(red,(dx+x,wy-.12,-.2),(.26,.5,7.5),.08)
     box(red,(dx,wy-.12,3.5),(3.56,.56,.34),.08); leaf(red,gold,dx,wy,open_)

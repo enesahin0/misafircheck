@@ -84,7 +84,7 @@ def base(): [box(mat(('#ee5f7c','#ffd23f','#7cc66a','#8f9bff')[i%4],.7),(-5+i*1.
 def snow():
     # the street in the window and in the glass of the door, white all over
     w=mat('#fbfdff',.9,sss=.05); box(w,(0,34,-4.02),(90,30,.16),.05); q=np.random.default_rng(3); blob([((x,29+q.uniform(-1,3),-3.95),(q.uniform(1.3,2.3),1.1,q.uniform(1.75,2.5))) for x in np.arange(-14,15,1.5)],w,.06,6)
-    for x,y,k in ((-6.5,31,1.1),(6.6,33,1.2)): blob([((x+a*k,y-.9,-3.9+z*k),(r*k,.7*k,r*.55*k)) for a,z,r in ((0,4.6,1.0),(-.8,3.8,.8),(.8,3.7,.8),(-.3,3.2,.7),(.9,2.7,.6))],w,.06,6)
+    for x,y,k in ((-6.5,31,1.1),): blob([((x+a*k,y-.9,-3.9+z*k),(r*k,.7*k,r*.55*k)) for a,z,r in ((0,4.6,1.0),(-.8,3.8,.8),(.8,3.7,.8),(-.3,3.2,.7),(.9,2.7,.6))],w,.06,6)
     for x in (wx for wx in (-3.75,-2.25,-.75)): blob([((x+d,FAR-.75,-1.22),(.34,.18,.10)) for d in (-.4,0,.4)],w,.02,5)
 def fir(a,b,sag,n): P=[np.array(a)*(1-t)+np.array(b)*t-np.array((0,0,sag*4*t*(1-t))) for t in np.linspace(0,1,n)]; q=np.random.default_rng(1); blob([((p[0]+q.uniform(-.05,.05),p[1]+q.uniform(-.05,.05),p[2]+q.uniform(-.09,.09)),(.20,.16,.20)) for p in P],mat('#3f9a5a',.9),.035,4); return P
 def branch(x,y,z,c='#ffb3cd',k=1):
@@ -102,8 +102,17 @@ def lunar():
 def sakura():
     garland((-5.4,WY-.85,5.25),(5.4,WY-.85,5.25),.55,17,lambda i,p: ([sphere(mat(('#ffb3cd','#ffd3e1','#ff94b8')[i%3],.5),(p[0]+.17*math.cos(a),p[1]-.06,p[2]-.14+.17*math.sin(a)),(.135,.07,.135)) for a in np.arange(5)*1.257],sphere(mat('#ffe27a',.6),(p[0],p[1]-.13,p[2]-.14),.07))); vase(.15,16.6,'#fffaf0'); branch(.15,16.6,FL+1.0)
 def petal():
-    for x,y,k in ((-6.5,31,1.1),(6.6,33,1.2)): blob([((x+a*k,y-1.1,-3.9+z*k),(r*k,.8*k,r*.9*k)) for a,z,r in ((0,4.4,1.05),(-.8,3.6,.9),(.8,3.5,.9),(-.2,3.0,.85),(.9,2.6,.7),(-.9,2.7,.7))],mat('#ffb9d0',.9),.06,8)
-A=dict(none=none,base=base,snow=snow,lunar=lunar,sakura=sakura,petal=petal,lights=lights,plant=plant,rug=rug,teddy=teddy,neon=neon,clock=cuckoo,aqua=aqua,train=train,world=world,spooky=spooky,harvest=harvest,party=party,eggs=eggs,bloom=bloom,pine=pine,hearts=hearts,lanterns=lanterns)
+    for x,y,k in ((-6.5,31,1.1),): blob([((x+a*k,y-1.1,-3.9+z*k),(r*k,.8*k,r*.9*k)) for a,z,r in ((0,4.4,1.05),(-.8,3.6,.9),(.8,3.5,.9),(-.2,3.0,.85),(.9,2.6,.7),(-.9,2.7,.7))],mat('#ffb9d0',.9),.06,8)
+def boxes():
+    # the day's deliveries, tied up, on the floor beside the way to the counter
+    r=mat('#e2333b',.5); w=mat('#fff3df',.7)
+    for x,y,z,a,k in ((4.55,8.0,FL,4,1.0),(4.65,8.1,FL+.92,-7,.86),(4.5,8.0,FL+1.71,9,.66)):
+        e=empty((x,y,z),(0,0,math.radians(a)),k); box(w,(0,0,.44),(1.5,1.5,.86),.05,parent=e); box(r,(0,0,.80),(1.58,1.58,.22),.05,parent=e); box(mat('#ffc93e',.5),(0,0,.46),(.20,1.60,.94),.02,parent=e); q=empty((0,-.77,.36),(math.pi/2,0,0),.20,e); slab(mat('#ee5f7c',.4),centre('heart',outline('heart')),0,.10,.03,empty((.46,0,0),(0,0,0),1,empty((0,0,0),(0,0,0),1,q)))
+    b=mat('#ffc93e',.5); [torus(b,(4.5+s*.17,8.0,FL+2.42),.15,.05,(math.pi/2,0,s*.4)) for s in (-1,1)]
+def award():
+    # the five stars of the city, on the shelf
+    g=mat('#efb52e',.25,.6); x,y,z=3.35,WY-.36,5.73; cyl(mat('#7a4320',.5),(x,y,z+.13),.40,.26,.05); lathe(g,[(0,0),(.26,.0),(.09,.12),(.08,.42),(.30,.62),(.40,1.0),(.36,1.0),(.24,.68),(0,.6)],(x,y,z+.26)); [torus(g,(x+s*.42,y,z+1.02),.15,.04,(math.pi/2,0,0)) for s in (-1,1)]; slab(mat('#e2333b',.4,coat=.6),centre('star',outline('star')),0,.10,.03,empty((x,y-.36,z+1.0),(math.pi/2,0,0),.17))
+A=dict(boxes=boxes,award=award,none=none,base=base,snow=snow,lunar=lunar,sakura=sakura,petal=petal,lights=lights,plant=plant,rug=rug,teddy=teddy,neon=neon,clock=cuckoo,aqua=aqua,train=train,world=world,spooky=spooky,harvest=harvest,party=party,eggs=eggs,bloom=bloom,pine=pine,hearts=hearts,lanterns=lanterns)
 if __name__=='__main__':
     for n in sys.argv[1:]:
         # the room is built as always; its render call is caught, the new piece comes in, and everything else only cuts it out

@@ -36,6 +36,18 @@ def letterE(size):
     a=glyph('E',size).bounds; w,h=a[2]-a[0]+.10,size+.06; x0,y0=-w/2,-h/2; bar=h*.245; gap=(h-3*bar)/2; g=Polygon([(x0+.05,y0+h),(x0+w,y0+h-.03),(x0+w-.02,y0+h-bar-.02),(x0+w*.50,y0+h-bar),(x0+w*.50,y0+2*bar-bar+gap+bar),(x0+w*.88,y0+bar+gap+bar-.01),(x0+w*.88,y0+bar+gap+.01),(x0+w*.50,y0+bar+gap),(x0+w*.50,y0+bar),(x0+w-.02,y0+bar+.02),(x0+w-.03,y0+.02),(x0,y0)])
     return g.buffer(-.03).buffer(.06,16).buffer(-.03,16)
 def logo(whole=True):
+    """DOUGH over TYCOON; the two O are what the chapter bakes: cookies in London, pizzas in Rome. whole=False: they are left out, the game puts the living ones there"""
+    L=[]; yl=mat(SUN,.18,coat=1); wt=mat('#ffffff',.18,coat=1,sss=.05); G=[glyph(c,1.72).buffer(.055,16) for c in 'DOUGH']; sp=.17; W=sum(g.bounds[2]-g.bounds[0] for g in G)+sp*4; x=-W/2
+    for g in G: w=g.bounds[2]-g.bounds[0]; cx=x+w/2; h=affinity.translate(affinity.rotate(g,math.degrees(-.05*cx),origin=(0,0)),cx-(g.bounds[0]+g.bounds[2])/2,1.62-.028*cx*cx); L.append(h); puff(wt,h,.62,1.10,.13); x+=w+sp
+    for ch,cx,y,r in LINE:
+        g=glyph(ch,1.66).buffer(.055,16); g=affinity.translate(affinity.rotate(affinity.translate(g,-(g.bounds[0]+g.bounds[2])/2,0),r,origin=(0,0)),cx,y); L.append(g); puff(yl,g,.62,1.16,.15)
+    n0=set(bpy.data.objects); L.append(cookieO(*O1[:2],O1[2],'happy',0,.06)); L.append(cookieO(*O2[:2],O2[2],'wink',1,-.06))
+    for o in list(bpy.data.objects):
+        if not whole and o not in n0: bpy.data.objects.remove(o)
+    print([[round(v,2) for v in g.bounds] for g in L]); U=unary_union(L); b=U.buffer(.40,24).buffer(-.10,24); b=Polygon(b.exterior) if b.geom_type=='Polygon' else b
+    slab(mat('#a5141c',.3,coat=.8),b.buffer(.03),0,.34,.10); slab(mat(RED,.18,coat=1),b,.22,.60,.15)
+LINE=(('T',-4.34,-.98,5),('Y',-3.00,-.86,3),('C',-1.55,-.78,2),('N',4.09,-.92,-5)); O1=(.22,-.76,.96); O2=(2.22,-.80,.96)
+def mood(whole=True):
     """whole=False: the cookies are left out; the game puts the living ones there, with a soft shadow of their own"""
     L=[]; lay=[]
     def word(t,size,y,k,m,sp):
@@ -68,7 +80,7 @@ def rndbtn(k):
     e=empty((0,0,.47),(0,0,0),.62); n0=set(bpy.data.objects); icon2('gear') if k=='gear' else icon('shop')
     for o in bpy.data.objects:
         if o not in n0 and o.parent is None: o.parent=e
-N=dict(title=(lambda:logo(False),11.0,7.0,110),logo=(logo,11.0,7.0,110),play_tr=(lambda:bigbtn('BAŞLA'),7.0,2.7,130),play_en=(lambda:bigbtn('PLAY'),7.0,2.7,130),rnd_gear=(lambda:rndbtn('gear'),2.6,2.5,130),rnd_shop=(lambda:rndbtn('shop'),2.6,2.5,130))
+N=dict(mood=(mood,11.0,7.0,110),title=(lambda:logo(False),11.0,7.0,110),logo=(logo,11.0,7.0,110),play_tr=(lambda:bigbtn('BAŞLA'),7.0,2.7,130),play_en=(lambda:bigbtn('PLAY'),7.0,2.7,130),rnd_gear=(lambda:rndbtn('gear'),2.6,2.5,130),rnd_shop=(lambda:rndbtn('shop'),2.6,2.5,130))
 if __name__=='__main__':
     for a in sys.argv[1:]:
         if a=='faces': [sheet('cf_'+p,lambda:part(p,0,-.02,.985,1.16),2.9,2.9,unit=110,spp=30,shadow=False) for p in PARTS]

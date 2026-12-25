@@ -1,6 +1,6 @@
 {
   "appId": "com.cookiemood.game",
-  "appName": "Cookie Mood",
+  "appName": "Dough Tycoon",
   "webDir": "dist",
   "backgroundColor": "#f3c994",
   "android": { "allowMixedContent": false }

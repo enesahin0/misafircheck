@@ -1,4 +1,4 @@
-# Cookie Mood: sokak motoru, hikâye ve mevsimler (24 Aralık 2026)
+# Dough Tycoon (eski adı Cookie Mood): sokak motoru, hikâye ve mevsimler (24 Aralık 2026)
 
 Hedef oyuncu ABD ve Avrupa'dır; asıl dil İngilizcedir (`/CLAUDE.md`). Motor cihazda çalışır, internet ya da canlı yapay zekâ istemez. Bütün kartlar önceden yazılıdır.
 
@@ -12,8 +12,8 @@ Hedef oyuncu ABD ve Avrupa'dır; asıl dil İngilizcedir (`/CLAUDE.md`). Motor c
 ## Motorun kuralları (`hamur/src/life.ts`)
 - Aynı kart arka arkaya gelmez, dinlenme süresi vardır, çok görülen seyrekleşir.
 - Yapılamayacak şey istenmez. Kalabalık günden sonra yine kalabalık kart gelmez.
-- Neşe her satılan kurabiyenin yıldızından gelir; süsler her gün birer neşe ekler. Neşe yeni sahneyi açar (17 sahne, 4 bölüm). İki sahne arasında en az iki gün vardır.
-- Benzetim: iyi oynayan 35. gün, zayıf oynayan 80. gün civarında hikâyeyi bitirir. Sonrasında kartlar, siparişler, mevsimler ve albüm sürer.
+- Neşe her satılan kurabiyenin yıldızından gelir; süsler her gün birer neşe ekler. Neşe yeni sahneyi açar (20 sahne; son üçü Roma yolu, `18_BOLUM_PLANI.md`). İki sahne arasında en az iki gün vardır.
+- Benzetim: yeni süreler `18_BOLUM_PLANI.md` dosyasında. Sonrasında kartlar, siparişler, mevsimler ve albüm sürer.
 
 ## Mevsimler (`hamur/src/season.ts`)
 Gerçek takvime bakar, her yıl kendiliğinden gelir.

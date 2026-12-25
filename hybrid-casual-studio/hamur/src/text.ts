@@ -4,7 +4,7 @@ const T = {
 };
 export type Lang = 'tr' | 'en';
 /** the same in every language */
-export const NAME = 'Cookie Mood';
+export const NAME = 'Dough Tycoon';
 export let lang: Lang = (new URLSearchParams(globalThis.location?.search).get('lang') ?? navigator.language).toLowerCase().startsWith('tr') ? 'tr' : 'en';
 /** the words of the chosen language; changes in place, so everybody who imported it sees the new ones */
 export const t = { ...T[lang] };

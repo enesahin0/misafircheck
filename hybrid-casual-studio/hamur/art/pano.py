@@ -18,7 +18,7 @@ def shop(state):
 GREY=lambda c,k=.62: '#%02x%02x%02x'%tuple(int(v*(1-k)+ (sum(int(c[i:i+2],16) for i in (1,3,5))/3*.82)*k) for v in (int(c[i:i+2],16) for i in (1,3,5)))
 def shut(kind):
     """closed for a long time: pale colours, boards on the window"""
-    wall_,aw,door=(('#d8efd0','#58b368','#3f8f5a') if kind=='flowers' else ('#cfc4f2','#4a90d9','#3b5b85')); x=0; wl=mat(GREY(wall_),.9); trim=mat('#d9d2c6',.7); c1=mat(GREY(aw),.8); dr=mat(GREY(door),.8); glass=mat('#5a6478',.4); wood=mat('#8d745c',.85,bump=('wood',1,.2))
+    wall_,aw,door=(('#d8efd0','#58b368','#3f8f5a') if kind=='flowers' else ('#cfc4f2','#4a90d9','#3b5b85')); x=0; wl=brick(GREY(wall_),.9); trim=mat('#d9d2c6',.7); c1=mat(GREY(aw),.8); dr=mat(GREY(door),.8); glass=mat('#5a6478',.4); wood=mat('#8d745c',.85,bump=('wood',1,.2))
     box(wl,(x,1.2,2.6),(10.4,2,13),.15); box(dr,(x,.9,9.3),(11.0,2.8,.6),.2); box(trim,(x,.1,8.85),(10.7,.5,.3),.1)
     for q in (-3,0,3): box(trim,(q,.15,7.0),(1.9,.2,2.5),.08); box(glass,(q,.05,7.0),(1.55,.12,2.15),.05); box(trim,(q,0,7.0),(.1,.12,2.2),.03); box(dr,(q,-.1,5.65),(2.0,.5,.35),.08)
     box(trim,(1.75,.12,-.6),(6.2,.25,5.0),.12); box(glass,(1.75,.0,-.6),(5.7,.12,4.5),.05); box(wood,(1.75,-.35,-3.15),(6.5,.9,.3),.08); box(dr,(-3.35,.1,-.75),(2.9,.35,6.4),.12); box(glass,(-3.35,-.06,.2),(2.0,.12,3.7),.05)
@@ -46,6 +46,8 @@ def main(state):
     world('#ffffff','#efcfb2',.55); [area((x-9,-16,15),(x,-2,-1),4200,3.2,'#ffe6bd') for x in (-20,0,20)]; [area((x+9,-14,6),(x,0,0),500,7,'#ffe9dc') for x in (-14,14)]
     box(mat('#bfd9e6' if old else '#a9e0f7',1,emit=.55),(0,24,8),(120,.2,60),0); box(mat('#c9a88d',.9),(0,-9,-4.06),(90,46,.3),0); q=np.random.default_rng(5); [box(mat(('#f3dfca','#ecd3ba','#f7e6d3')[q.integers(3)],.8),(x+(j%2)*.9,-4.5-j*1.5 if -33.7<x<-17 else -.95-j*1.5,-3.96),(1.76,1.46,.12),.05) for j in range(5) for x in np.arange(-30.6,30.7,1.8)]
     at(-2*STEP,lambda:parkland(old)); at(-STEP,(lambda:shut('flowers')) if old else (lambda:neighbour(0,'#d8efd0','#58b368','#3f8f5a','flowers'))); at(0,shop(state)); at(STEP,(lambda:shut('books')) if old else (lambda:neighbour(0,'#cfc4f2','#4a90d9','#3b5b85','books'))); at(2*STEP,lambda:square(old))
+    london.tower(-26.4,12,-.6,.5); london.wheel(24.6,14,GROUND+1.2,5.4)
+    if not old: london.phonebox(-17.35,-2.5,GROUND+.03,.92); london.postbox(16.95,-2.6,GROUND+.03,.92)
     if not old:
         [lamp(x,-3.6,.4) for x in (-5.6,5.6)]
         folk('ben',(-24.6,-4.6),6,WAVE); folk('max',(-21.6,-5.0),-6,UP); folk('rose',(-14.0,-4.6),8,WAVEL); [bucket(x,-2.6,GROUND+.03,c,.95) for x,c in ((-11.6,'#ff8fb4'),(-10.2,'#ffd23f'),(-8.8,'#b68af0'))]; chef((1.4,-4.6),0,WAVEL); folk('mia',(-1.0,-5.0),4,UP); folk('arthur',(8.7,-4.6),8,WAVEL); folk('zoe',(11.6,-5.0),-6,UP)

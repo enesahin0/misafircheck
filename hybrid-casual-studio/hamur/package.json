@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Cookie Mood as a phone app; the packages themselves live in ../node_modules",
+  "description": "Dough Tycoon as a phone app; the packages themselves live in ../node_modules",
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0"
