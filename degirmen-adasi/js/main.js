@@ -17,10 +17,11 @@
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const wm = new THREE.Mesh(g, waterMat()); wm.frustumCulled = false; buildFall(R.wet); R.wet.add(wm);
     fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); geldi = donus(); buildFolk(R.scene, mat({ kar: 'uKarY' })); camasir.kur(R.scene, std); buildUI(); buildSecici(); sakla(); konusma.arayuz(); halk.ui = ui; halk.degis = kartlar; omur.canli = canliHaber; el.bekleyen(); sakliyor.ömür(); if (geldi) kart(geldi);
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
-    $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
+    $('load').remove(); let last = performance.now(), acc = 0, slow = 0, sonAyar = last + 4000;
     const frame = now => {
       requestAnimationFrame(frame); const real = Math.min(.1, (now - last) / 1000); last = now; acc += real; let k = 0; while (acc >= 1 / 60 && k < 3) { sim(1 / 60); acc -= 1 / 60; k++; } if (acc > .05) acc = 0;
-      present(real); slow = lerp(slow, real, .02); if (R.reflect !== false && now > 9000 && slow > .045) R.reflect = false; // zayıf cihazda yansımayı kapat
+      present(real); slow = lerp(slow, real, .02); if (!tz.eski && !tz.piksel) { if (now > sonAyar && slow > .027 && !document.hidden) { sonAyar = now + 2500; slow = .02; if (R.kal > .52) { R.kal *= .84; R.resize(); } else if (R.reflect !== false) R.reflect = false; } } // yavaş cihazda iç çözünürlük kendiliğinden iner
+      else if (R.reflect !== false && now > 9000 && slow > .045) R.reflect = false; // zayıf cihazda yansımayı kapat
     };
     window.__game = { goal, sim, present, ui, select, kart, pickAt, setHour: h => { time.canli = false; time.hour = h; } }; requestAnimationFrame(frame);
   };
@@ -95,16 +96,18 @@
   // mevsim, hava ve boya seçicileri
   let secYaz = () => { };
   function buildSecici() {
-    const P = { mevsim: $('mevsimler'), havab: $('havalar'), birak: $('birakilar') }, ac = id => { for (const k in P) { P[k].hidden = k !== id || !P[k].hidden; $(k).setAttribute('aria-expanded', !P[k].hidden); } if (id && !el.secili) $('hint').classList.add('off'); };
+    const P = { mevsim: $('mevsimler'), havab: $('havalar'), birak: $('birakilar'), gorunum: $('gorunumler') }, ac = id => { for (const k in P) { P[k].hidden = k !== id || !P[k].hidden; $(k).setAttribute('aria-expanded', !P[k].hidden); } if (id && !el.secili) $('hint').classList.add('off'); };
     const dugme = (kap, ad, not, f, cls) => { const e = document.createElement('button'); e.type = 'button'; if (cls) e.className = cls; const b = document.createElement('b'); b.textContent = ad; e.append(b); if (not) { const i = document.createElement('i'); i.textContent = not; e.append(i); } e.onclick = () => { f(); sakla(); secYaz(); if (innerWidth <= 980) ac(); }; kap.append(e); return e; };
+    const yaz0 = (id, t) => { $(id).lastElementChild.textContent = t; };
     const ay = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1].map(a => [a, dugme(P.mevsim, AY.ad[a], AY.not[a], () => iklim.git(a))]), izle = dugme(P.mevsim, 'Yılı izle', 'iki dakika sürer', () => { iklim.akis = 'izle'; iklim.kendi = true; iklim.kalan = 6; }, 'genis'), ger = dugme(P.mevsim, 'Kendi zamanında', 'bir hafta bir mevsim', () => { const a = iklim.gercekAy(); iklim.git(Math.round(a) % 12); iklim.hedef = null; iklim.akis = 'gercek'; }, 'genis');
+    for (const t of TARZ) dugme(P.gorunum, t.ad, t.not, () => { sakliyor.ömür(); sakla(); tarzSec(t.id); }).setAttribute('aria-pressed', t === tz); yaz0('gorunum', tz.ad); if (!tz.eski) { document.body.classList.add('yeni'); for (const k of ['renk', 'px']) $(k).hidden = true; }
     const kendi = dugme(P.havab, 'Kendi hâline bırak', 'mevsimine göre değişsin', () => { iklim.kendi = true; iklim.kalan = 0; }, 'tum'), hv = HAVA.map(h => [h.id, dugme(P.havab, h.ad, '', () => iklim.sec(h.id))]);
     const bas = (e, v) => { if (e.getAttribute('aria-pressed') !== String(!!v)) e.setAttribute('aria-pressed', !!v); }, yaz = (id, t) => { const l = $(id).lastElementChild; if (l.textContent !== t) l.textContent = t; };
     for (const [n, ad] of [[5, '5 yıl sonrası'], [20, '20 yıl sonrası']]) dugme(P.mevsim, ad, 'torunlara göz at', () => { if (!omur.yedek) konusma.sy0 = konusma.sira.slice(); konusma.iptal(); const L = omur.ileri(n); halk.esle(true); kart({ bas: `${n === 5 ? 'Beş' : 'Yirmi'} yıl sonra`, alt: 'Bu bir bakış, kaydedilmez. Bugüne dönünce ada bıraktığın gibi durur.', L }); }, 'ileri');
     const don = dugme(P.mevsim, 'Bugüne dön', 'ileri sarmayı bırak', () => { konusma.iptal(); omur.geri(); if (konusma.sy0) konusma.sira = konusma.sy0; konusma.sy0 = null; halk.esle(true); }, 'tum');
     for (const [t, ad] of Object.entries(ELLER)) dugme(P.birak, buyukHarf(ad), '', () => { el.secili = t; const h = $('hint'); h.textContent = `${buyukHarf(ek.i(ad))} nereye bırakayım? Adada bir yere dokun.`; h.classList.remove('off'); if (innerWidth <= 980) menu(false); }); kapa = () => ac(); let mv = innerWidth > 980; try { const s = localStorage.getItem('degirmen-menu'); if (s && innerWidth > 980) mv = s === '1'; } catch { } $('menub').onclick = () => { const v = !document.body.classList.contains('menu'); menu(v); try { localStorage.setItem('degirmen-menu', v ? '1' : '0'); } catch { } }; menu(mv);
     secYaz = () => { don.hidden = !omur.yedek; yaz('mevsim', AY.ad[iklim.no]); yaz('havab', iklim.hava.ad); yaz('renk', RENK[renk.secili].ad); for (const [a, e] of ay) bas(e, a === (iklim.hedef ?? iklim.no)); bas(izle, iklim.akis === 'izle'); bas(ger, iklim.akis === 'gercek'); bas(kendi, iklim.kendi); for (const [h, e] of hv) bas(e, h === iklim.hava.id); };
-    for (const k in P) $(k).onclick = () => ac(k); const boyaD = () => { renk.sec(1 - renk.secili); sakla(); secYaz(); for (const p of folk) portrait(p.el.querySelector('canvas'), p); }; $('renk').onclick = boyaD;
+    for (const k in P) $(k).onclick = () => ac(k); const boyaD = () => { if (!tz.eski) return; renk.sec(1 - renk.secili); sakla(); secYaz(); for (const p of folk) portrait(p.el.querySelector('canvas'), p); }; $('renk').onclick = boyaD;
     addEventListener('keydown', e => { if (e.key === 'Escape') ac(); else if (!e.target.matches?.('input') && e.key.toLowerCase() === 't') boyaD(); else if (e.key.toLowerCase() === 'm') ac('mevsim'); else if (e.key.toLowerCase() === 'h') ac('havab'); }); canvas.addEventListener('pointerdown', () => ac()); secYaz();
   }
   const turn = s => { ui.auto = false; const q = Math.PI / 4; goal.yaw = (Math.round(goal.yaw / q) + s) * q; };

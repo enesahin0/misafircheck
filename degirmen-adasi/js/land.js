@@ -17,7 +17,9 @@ function carve(h, x, z, line, w) {
   }
   return h;
 }
-function landH(x, z) {
+// küp küp tarzında yükseklik blok blok; suyun yatağı her tarzda aynı kalır
+const landH = tz.kup ? (x, z) => { const a = (Math.floor(x * 2) + .5) / 2, b = (Math.floor(z * 2) + .5) / 2, h = landH0(a, b); return h < .3 ? Math.floor(h * 2) / 2 : Math.round(h * 2) / 2; } : landH0;
+function landH0(x, z) {
   let h = .62 + (noise2(x * .28 + 7, z * .28 + 3) - .5) * .42 + (noise2(x * .9, z * .9) - .5) * .08;
   const hs = 1 - sstep(0, 5.2, Math.hypot((x - 1.8) * .8, z + 13)); h += hs * 2.5;          // kaynak tepesi
   h += (1 - sstep(.5, 4.2, Math.hypot(x - TREE.x, z - TREE.z))) * .6;                        // ağacın höyüğü
@@ -37,7 +39,7 @@ const water = {
     for (const k of ['b', 'd', 'fx', 'fz', 'vx', 'vz', 'surf']) this[k] = new Float32Array(c);
     this.data = new Float32Array(c * 4);
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const k = j * n + i, x = this.wx(i), z = this.wx(j); this.b[k] = landH(x, z);
+      const k = j * n + i, x = this.wx(i), z = this.wx(j); this.b[k] = landH0(x, z);
       const e = Math.hypot((x - POND.x) / POND.rx, (z - POND.z) / POND.rz);
       if (e < 1.35 || (z > -2 && x > 0 && x < 3.4 && z < 5) || (x > 8 && z > 4 && z < 8)) this.d[k] = Math.max(0, .3 - this.b[k]);
     }

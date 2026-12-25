@@ -34,6 +34,8 @@ const MEVSIM_BOYA = [{
   ekin: [null, null, [.33, .355, .175], [.30, .315, .17]], yaprak1: [[.27, .325, .12], [.19, .205, .08], [.36, .20, .085], null], yaprak2: [[.52, .56, .24], [.40, .385, .145], [.62, .41, .15], null], yaprakSari: [[.62, .62, .3], [.48, .44, .17], [.78, .55, .21], null], bulut: [null, null, null, [.60, .64, .68]], golge: [null, null, null, [.86, .92, 1.03]], su1: [[.33, .37, .31], null, null, null]
 }];
 
+tz.boyat?.(MEVSIM_BOYA);
+
 // Karın derinliği adanın her hücresinde ayrı tutulur: birikir, savrulur, ezilir, erir
 const kar = {
   N: 130, ort: 0, ust: 0, satir: 0, adam: 0, init() {

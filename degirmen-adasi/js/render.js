@@ -4,25 +4,25 @@ const U = {
   uNight: { value: 0 }, uShadowM: { value: new M4 }, tShadow: { value: null }, uPL: { value: [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: [...Array(8)].map(() => new V3) },
   uWaterY: { value: .3 }, uUpp: { value: .06 }, uWind: { value: new THREE.Vector4(1, 0, 0, .4) }, uCloud: { value: 1 }, uSky0: { value: new V3 }, uSky1: { value: new V3 },
   tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni,
-  tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }
+  tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }, uGen0: { value: 1 }, uGen: { value: 1 }, uYakin: { value: 1 }
 };
 const GL_COMMON = `
-uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
+uniform float uGen0,uGen,uYakin; uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
 uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
 uniform highp sampler2D tKar; uniform float uKar,uKarY,uKir,uBuz,uSarkit,uCamur,uKap,uIsi,uGok; uniform vec4 uYap,uOt,uDok,uSis,uYagis; uniform vec2 uKay; uniform vec3 uSimsek,uDelik,uKam;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 vec4 karT(vec2 p){vec2 q=clamp((p+13.)*5.-.5,0.,128.99);ivec2 i=ivec2(q);vec2 f=q-vec2(i);return mix(mix(texelFetch(tKar,i,0),texelFetch(tKar,i+ivec2(1,0),0),f.x),mix(texelFetch(tKar,i+ivec2(0,1),0),texelFetch(tKar,i+ivec2(1,1),0),f.x),f.y);}
-`;
+${GLT.ortak}`;
 const GL_LIGHT = `
 uniform highp sampler2D tShadow;
-float bayer(){ivec2 p=ivec2(gl_FragCoord.xy)&3;int b=(p.x^p.y)*4+p.y;b=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+((p.y>>1)&1);return (float(b)+.5)/16.;}
-float shadow(vec3 P,vec3 N,float bias){
+${GLT.bayer || `float bayer(){ivec2 p=ivec2(gl_FragCoord.xy)&3;int b=(p.x^p.y)*4+p.y;b=((p.x^p.y)&1)*8+(p.y&1)*4+(((p.x^p.y)>>1)&1)*2+((p.y>>1)&1);return (float(b)+.5)/16.;}`}
+${GLT.golge || `float shadow(vec3 P,vec3 N,float bias){
   vec4 s=uShadowM*vec4(P+N*bias,1.);vec3 q=s.xyz*.5+.5;
   if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;
-  return texture(tShadow,q.xy).r<q.z-.0012?0.:1.;}
+  return texture(tShadow,q.xy).r<q.z-.0012?0.:1.;}`}
 float cloudSh(vec2 p){float n=vn((p-uWind.xy*uTime*.55)/7.)*.65+vn((p-uWind.xy*uTime*.6)/3.1+9.)*.35;return 1.-uCloud*smoothstep(.52,.6,n)*.5;}
-vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
+${GLT.isik || `vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
   float b=bayer()-.5,d=max(dot(N,uSun),0.);
   if(d>0.)d*=shadow(P,N,bias)*cloudSh(P.xz);
   float q=clamp(floor(d*4.+.5+b*.3)/4.,0.,1.);
@@ -35,7 +35,7 @@ vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
   c+=a*pl*1.5;
   float e=emi>.75?1.:(emi>.25?uNight:0.);
   return mix(c,a*(emi>.75?1.25:1.35),e);
-}`;
+}`}`;
 // eşyanın, damın, dalın üstünde kar ve kırağı; evin içine girmez
 const GL_KAR = `
 float gKar=0.;
@@ -57,11 +57,12 @@ ${vb}
 vW=wp.xyz; vL=p; vN=wn; vC=col; gl_Position=projectionMatrix*viewMatrix*wp; }`,
     fragmentShader: GL_COMMON + GL_LIGHT + GL_KAR + `in vec3 vW,vN,vL; in vec4 vC; flat in vec3 vR; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
 ${fd}
-void main(){ vec3 N=normalize(vN),P=vW; vec4 C=vC; float edge=1.,bias=${bias};
+void main(){ vec3 N=normalize(vN),P=vW; vec4 C=vC; float edge=1.,bias=${bias},doku=1.;
 ${two ? 'if(!gl_FrontFacing) N=-N;' : ''}
 ${fb}
 if(uPass==1){ o0=vec4(1.); return; }
 if(uPass==2 && vW.y<uWaterY) discard;
+${GLT.doku}
 ${kar ? `if(C.a<.2) { karla(C.rgb,N,P,${kar}); if(gKar>1.) edge=.12; }` : ''}
 o0=vec4(light(C.rgb,N,P,C.a,bias),1.); o1=vec4(N*.5+.5,edge); }`
   });
@@ -85,6 +86,7 @@ const R = {
     this.S = new THREE.WebGLRenderTarget(1536, 1536, near); this.S.depthTexture = new THREE.DepthTexture(1536, 1536, THREE.UnsignedIntType);
     this.dummy = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); this.dummy.needsUpdate = true; U.tShadow.value = this.dummy;
     this.fsScene = new THREE.Scene; this.fsCam = new THREE.Camera; this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null); this.quad.frustumCulled = false; this.fsScene.add(this.quad);
+    if (!tz.eski) return this.kurTarz(half, near);
     this.edge = fsq({ tC: { value: this.A.texture[0] }, tN: { value: this.A.texture[1] }, tD: { value: this.A.depthTexture }, uYaw: { value: 0 } }, `
 uniform sampler2D tC,tN; uniform highp sampler2D tD; uniform float uYaw; out vec4 o;
 const float RG=109.; ivec2 hi;
@@ -131,11 +133,24 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
     f=clamp(floor(f*9.+.5+b*.9)/9.,0.,.86); c=mix(c,fc,f); }
   float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.1); c=c/(1.+max(vec3(0.),c-.82)*.55); o=vec4(c,1.); }`);
   },
+  // tarzların ortak hattı: kenar + ortam gölgesi -> düzleştir -> su, parçacık -> parıltı -> (fırça) -> son
+  kurTarz(half, near) {
+    const lin = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: half, depthBuffer: false }, Z = { value: this.A.depthTexture }; if (!tz.piksel) { this.D.dispose(); this.D = new THREE.WebGLRenderTarget(4, 4, lin); }
+    this.B = [0, 1].map(() => new THREE.WebGLRenderTarget(4, 4, lin)); if (tz.son === 'yagli') this.E = new THREE.WebGLRenderTarget(4, 4, lin);
+    this.edge = fsq({ tC: { value: this.A.texture[0] }, tN: { value: this.A.texture[1] }, tD: Z, uYaw: { value: 0 } }, GLT.kenar());
+    this.birles = fsq({ tC: { value: this.C.texture }, tZ: Z }, GLT.birles);
+    this.parla = [[this.D, 1 / 4, 1 / 4, .72], [this.B[0], 1, 0, 0], [this.B[1], 0, 1, 0]].map(([t, x, y, e]) => fsq({ tK: { value: t.texture }, uYon: { value: new THREE.Vector2(x, y) }, uEsik: { value: e } }, GLT.parla));
+    if (this.E) this.firca = fsq({ tK: { value: this.D.texture } }, GLT.firca);
+    this.final = fsq({ tD: { value: (this.E || this.D).texture }, tB: { value: this.B[0].texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, uOdak: { value: 0 }, tZ: Z }, GLT.son());
+  },
+  kal: 1,
   resize() {
     const w = Math.max(2, innerWidth), h = Math.max(2, innerHeight), dpr = Math.min(devicePixelRatio || 1, 3), cw = Math.round(w * dpr), ch = Math.round(h * dpr);
-    const px = Math.max(1, Math.round(this.px * dpr * (Math.min(w, h) < 520 ? .67 : 1)));
+    const dar = Math.min(w, h) < 520; let px = Math.max(1, Math.round(this.px * dpr * (dar ? .67 : 1)));
+    // yumuşak tarzlarda iç çözünürlük: telefonda ekranın 1,3 katı, büyük ekranda en çok 1,1 milyon nokta; yavaş cihazda kendiliğinden iner (kal)
+    if (tz.piksel) px = Math.max(1, Math.round(1.5 * dpr)); else if (!tz.eski) px = Math.max(1, dpr / (dar ? 1.3 : 1.15), Math.sqrt(cw * ch / 1.1e6)) / this.kal;
     this.gl.setSize(cw, ch, false); this.rp = px; this.W = Math.ceil(cw / px) + 3; this.H = Math.ceil(ch / px) + 3; this.cssPx = px / dpr;
-    for (const t of [this.A, this.C, this.D, this.M]) t.setSize(this.W, this.H); U.uRes.value.set(this.W, this.H);
+    for (const t of [this.A, this.C, this.D, this.M, this.E]) t?.setSize(this.W, this.H); if (this.B) for (const t of this.B) t.setSize(Math.ceil(this.W / 4), Math.ceil(this.H / 4)); U.uRes.value.set(this.W, this.H); U.uGen0.value = U.uGen.value = 1 / this.cssPx;
   },
   view() {                             // kamerayı piksel ızgarasına kilitle, kalanı son geçişte kaydır
     const c = this.cam, upp = this.zoom / Math.min(this.H, this.W * .78), cp = Math.cos(this.pitch), sp = Math.sin(this.pitch);
@@ -156,26 +171,31 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
   pass(m, target) { this.quad.material = m; this.gl.setRenderTarget(target); this.gl.render(this.fsScene, this.fsCam); },
   draw() {
     const g = this.gl, { cam, sun, refl } = this, L = U.uSun.value;
+    // yeni tarzlarda yük bölünür: gölge bir karede, su yansıması öbüründe çizilir
+    const sira = tz.eski || (this.say = (this.say || 0) + 1) < 8 ? 2 : this.say % 2;
+    if (sira) {
     // gölge
     sun.position.copy(L).multiplyScalar(42).add(_t.set(0, 0, 0)); sun.up.set(0, 1, 0); sun.lookAt(0, 0, 0); sun.updateMatrixWorld(true);
     const r = U.uRight.value.clone(), u = U.uUp.value.clone(), f = U.uFwd.value.clone(), e = sun.matrixWorld.elements;
     U.uRight.value.set(e[0], e[1], e[2]); U.uUp.value.set(e[4], e[5], e[6]); U.uFwd.value.set(-e[8], -e[9], -e[10]);
-    U.uPass.value = 1; U.tShadow.value = this.dummy; g.setRenderTarget(this.S); g.clear(); g.render(this.scene, sun);
+    U.uPass.value = 1; U.tShadow.value = this.dummy; g.setRenderTarget(this.S); g.clear(); for (const o of this.golgesiz) o.visible = false; g.render(this.scene, sun); for (const o of this.golgesiz) o.visible = true;
     U.uShadowM.value.multiplyMatrices(sun.projectionMatrix, sun.matrixWorldInverse); U.tShadow.value = this.S.depthTexture;
     U.uRight.value.copy(r); U.uUp.value.copy(u); U.uFwd.value.copy(f);
+    }
     // ana görüntü
     U.uPass.value = 0; g.setRenderTarget(this.A); g.clear(); g.render(this.scene, cam);
     // gölet yansıması: dünyayı su düzleminde ters çevir
-    if (this.reflect !== false) {
+    if (this.reflect !== false && sira !== 1) {
       const y = U.uWaterY.value; refl.matrixWorldInverse.copy(cam.matrixWorldInverse).multiply(_m.set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1)); refl.matrixWorld.copy(refl.matrixWorldInverse).invert();
       refl.projectionMatrix.copy(cam.projectionMatrix); refl.projectionMatrix.elements[0] *= -1; refl.projectionMatrix.elements[12] *= -1; refl.projectionMatrixInverse.copy(refl.projectionMatrix).invert();
       U.uPass.value = 2; g.setRenderTarget(this.M); g.clear(); for (const o of this.noRefl) o.visible = false; g.render(this.scene, refl); for (const o of this.noRefl) o.visible = true;
     }
-    U.uPass.value = 0; this.pass(this.edge, this.C); this.pass(this.edge, this.D);
+    U.uPass.value = 0; this.pass(this.edge, this.C); this.pass(this.birles || this.edge, this.D);
     g.setRenderTarget(this.D); g.render(this.wet, cam); g.render(this.fx, cam);
-    this.final.uniforms.uPx.value = this.rp; this.pass(this.final, null);
+    if (tz.isilti) { this.pass(this.parla[0], this.B[0]); this.pass(this.parla[1], this.B[1]); this.pass(this.parla[2], this.B[0]); } if (this.firca) this.pass(this.firca, this.E);
+    this.final.uniforms.uPx.value = this.rp; U.uYakin.value = clamp(14 / this.zoom, .8, 1.9); this.pass(this.final, null);
   },
-  noRefl: []
+  noRefl: [], golgesiz: []
 };
 
 // Su yüzeyi malzemesi: kırılma, yansıma, köpük, akış çizgileri, kostik
@@ -202,17 +222,17 @@ void main(){
   vec3 under=texelFetch(tC,clamp(rf,ivec2(0),ivec2(uRes)-1),0).rgb;
   float sh=shadow(vW,vec3(0,1,0),.05)*cloudSh(vW.xz); vec3 L=uAmb*1.05+uSunC*max(uSun.y,0.)*(.35+.65*sh);
   // kostik ağı
-  vec2 cq=vW.xz*1.5; float ca=abs(vn(cq+uTime*.5)-.5)+abs(vn(cq*1.3-uTime*.4+5.)-.5); under*=1.+step(ca,.13)*.38*sh*(1.-uNight)*smoothstep(.04,.3,t2)*smoothstep(1.5,.4,t2);
-  float k=floor(clamp(1.-exp(-t2*1.55),0.,1.)*5.+.5+b*.5)/5.;
+  vec2 cq=vW.xz*1.5; float ca=abs(vn(cq+uTime*.5)-.5)+abs(vn(cq*1.3-uTime*.4+5.)-.5); under*=1.+${tz.isik === 'duz' ? '0.' : 'step(ca,.13)'}*.38*sh*(1.-uNight)*smoothstep(.04,.3,t2)*smoothstep(1.5,.4,t2);
+  float k=clamp(1.-exp(-t2*1.55),0.,1.); k=${tz.eski || tz.piksel ? 'floor(k*5.+.5+b*.5)/5.' : 'k'};
   vec3 deep=mix(${boyaGL('su1')},${boyaGL('su2')},clamp(t2*.75,0.,1.)); vec3 c=mix(under*mix(vec3(1.),${boyaGL('suTon')},min(k*2.,1.)),deep*L,k*.86);
   // yansıma
   vec2 off=vec2(N.x*uRight.x+N.z*uRight.z,N.x*uUp.x+N.z*uUp.z)*vec2(16.,34.); ivec2 rp=ivec2(int(uRes.x)-1-p.x-int(round(off.x)),p.y+int(round(off.y+(vW.y-uWaterY)/uUpp)));
   vec4 rc=texelFetch(tM,clamp(rp,ivec2(0),ivec2(uRes)-1),0); vec3 skyc=mix(uSky0,uSky1,.45)*1.02;
-  float fr=.24+.5*pow(1.-max(dot(N,-uFwd),0.),2.5); fr=floor(fr*8.+.5+b*.8)/8.; fr*=smoothstep(.02,.2,th); c=mix(c,mix(skyc,rc.rgb,rc.a),fr);
+  float fr=.24+.5*pow(1.-max(dot(N,-uFwd),0.),2.5); ${tz.eski || tz.piksel ? 'fr=floor(fr*8.+.5+b*.8)/8.;' : ''} fr*=smoothstep(.02,.2,th); c=mix(c,mix(skyc,rc.rgb,rc.a),fr);
   // güneş / ay pırıltısı
   vec3 H=normalize(uSun-uFwd); float sg=dot(normalize(N+vec3(vn(vW.xz*5.+uTime)-.5,0.,vn(vW.zx*5.-uTime*.8)-.5)*.22),H); c+=uSunC*step(.9935,sg)*sh*1.1;
   // akış çizgileri ve köpük: hız, sığlık ve temas
-  float f=flowN(vW.xz,vF.yz,1.7); c+=L*.13*step(.62,f)*smoothstep(.25,.9,sp);
+  float f=flowN(vW.xz,vF.yz,1.7); c+=L*${tz.isik === 'duz' ? '.07' : '.13'}*step(.62,f)*smoothstep(.25,.9,sp);
   float turb=smoothstep(1.15,3.2,sp)*.62+smoothstep(.1,.35,1.-vN.y)*.35; float foam=step(1.-turb,f+.02);
   float sho=th+(vn(vW.xz*3.+uTime*.35)-.5)*.1; foam=max(foam,step(sho,.045+.035*sin(uTime*1.1+vW.x*1.7+vW.z)));
   c=mix(c,${boyaGL('kopuk')}*(L*.88+.05),foam*.86);

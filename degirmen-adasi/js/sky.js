@@ -11,7 +11,7 @@ const DAY2 = [
 const _c1 = new THREE.Color, _c2 = new THREE.Color;
 function sky(saat, cloudy) {
   const hour = iklim.gunes(saat), I = iklim, kis = I.w[3], yaz = I.w[1], gz = (hour > 5.6 && hour < 19.4) ? 1 : .25;
-  const boz = boya.takim, DAY = boz ? DAY2 : DAY1;
+  const boz = boya.takim, DAY = GUNLER[tz.gun] || (boz ? DAY2 : DAY1);
   let i = 0; while (i < DAY.length - 2 && DAY[i + 1][0] <= hour) i++; const a = DAY[i], b = DAY[i + 1], t = (hour - a[0]) / (b[0] - a[0]);
   ['uSunC', 'uAmb', 'uSky0', 'uSky1'].forEach((k, j) => { _c1.set(a[j + 1]).lerp(_c2.set(b[j + 1]), t); if (cloudy) { const g = (_c1.r + _c1.g + _c1.b) / 3; _c1.lerp(boz ? _c2.setRGB(g * .9, g * .9, g * .88) : _c2.setRGB(g * .8, g * .9, g * 1.05), cloudy * .7); if (!j) _c1.multiplyScalar(1 - cloudy * .55); if (j > 1) _c1.multiplyScalar(1 - cloudy * .25); } if (kis && !j) { _c1.r *= 1 - .07 * kis; _c1.b *= 1 + .1 * kis; } if (yaz && !j) { _c1.r *= 1 + .05 * yaz; _c1.b *= 1 - .05 * yaz; }
     if (j > 1 && I.T < -3) _c1.lerp(_c2.setRGB(j > 2 ? .74 : .55, j > 2 ? .79 : .63, j > 2 ? .83 : .72), clamp((-I.T - 3) / 9) * .6 * gz * (1 - I.kap * .7));

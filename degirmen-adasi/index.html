@@ -76,6 +76,7 @@ body:not(.menu) #alt{bottom:18px}
 .secici b{display:block;font-weight:400}.secici i{display:block;font-style:normal;font-size:16px;line-height:1.05;opacity:.8}
 .secici button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
 .secici .genis{grid-column:span 2}.secici .tum{grid-column:1/-1}
+.yeni canvas#c{image-rendering:auto}.yeni header{text-shadow:0 0 3px var(--ink),0 0 7px var(--ink),0 1px 14px var(--ink)}
 #hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
 #hint.off{opacity:0}#alt:has(#soz:not([hidden])) #hint{display:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
@@ -121,13 +122,16 @@ body:not(.menu) #alt{bottom:18px}
 <button type="button" id="sound" aria-pressed="false">Ses</button>
 <button type="button" id="px">Piksel <span>3×</span></button>
 <button type="button" id="renk">Boya: <span>Bozkır</span></button>
+<button type="button" id="gorunum" class="uc" aria-expanded="false" aria-controls="gorunumler">Görünüm: <span></span></button>
 <button type="button" id="birak" class="uc" aria-expanded="false" aria-controls="birakilar">Bir şey bırak</button>
 </div>
 <div id="birakilar" class="p secici" role="group" aria-label="Bir şey bırak" hidden></div>
 <div id="mevsimler" class="p secici" role="group" aria-label="Mevsim" hidden></div>
+<div id="gorunumler" class="p secici" role="group" aria-label="Görünüm" hidden></div>
 <div id="havalar" class="p secici" role="group" aria-label="Hava" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="js/boya.js"></script>
+<script src="js/tarz.js"></script>
 <script src="js/core.js"></script>
 <script src="js/land.js"></script>
 <script src="js/physics.js"></script>

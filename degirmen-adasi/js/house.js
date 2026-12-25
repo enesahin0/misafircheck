@@ -68,7 +68,7 @@ function buildHouse(scene, std) {
   const dx = -4.6, dz = z1 - .35; Rf.box(dx, E + 1, dz, 1.25, 1.35, 1.5, CO.plaster, { jit: .02 }); Rf.box(dx, E + 1, dz + .76, .62, .7, .05, CO.glass, { emi: .5, jit: 0 }); Rf.box(dx, E + 1, dz + .79, .06, .7, .05, CO.wood); Rf.box(dx, E + 1, dz + .79, .62, .06, .05, CO.wood); for (const s of [-1, 1]) { Rf.box(dx + s * .58, E + 1, dz + .74, .14, 1.35, .12, CO.wood); Rf.box(dx + s * .38, E + 1, dz + .79, .12, .74, .07, CO.wood); }
   for (const s of [-1, 1]) for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) Rf.box(dx + s * (.92 - j * .24), E + 1.42 + j * .27, dz + .92 - i * .33, .36, .08, .31, pick([CO.roof, CO.roof2, CO.roof3]), { rz: -s * .84, jit: .1 }); Rf.box(dx, E + 2.38, dz + .1, .2, .14, 2, CO.roof3);
   Rf.tri([dx - .62, E + 1.65, dz + .75], [dx + .62, E + 1.65, dz + .75], [dx, E + 2.32, dz + .75], CO.plaster);
-  house.roof = new THREE.Group; house.roof.add(new THREE.Mesh(Rf.build(), std)); scene.add(house.roof);
+  house.roof = new THREE.Group; house.roof.add(new THREE.Mesh((tz.kup ? kuple(Rf, .25) : Rf).build(), std)); scene.add(house.roof);
   { const Sk = new Geo, y0 = E - .4; for (const s of [1, -1]) for (let i = 0; i < 46; i++) { const a = hash2(i, s + 3), l = .16 + a * a * .62, x = lerp(RX0 + .1, RX1 - .1, (i + hash2(s, i) * .8) / 46); Sk.cyl(x, y0 - l / 2, mz + s * (hd - .03), .004, .032 + a * .035, l, 0xffffff, { seg: 5, jit: 0 }); } const m = new THREE.Mesh(Sk.build(), mat({ kar: '', vb: `p.y=${y0.toFixed(3)}+(p.y-${y0.toFixed(3)})*uSarkit; wp=modelMatrix*vec4(p,1.);`, fb: `if(uSarkit<.06) discard; C=vec4(mix(${boyaGL('buz')},${boyaGL('buz2')},step(.5,vn(vW.xz*9.+vW.y*5.))),0.); edge=.35;` })); house.roof.add(m); }
   // içerisi
   const I = new Geo, f = F + .03;

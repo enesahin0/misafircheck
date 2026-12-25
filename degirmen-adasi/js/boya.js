@@ -40,6 +40,6 @@ const boya = {
   },
   yaz(o) { const a = o.a.array, c = new THREE.Color; let son = -1; for (let i = 0; i < o.H.length; i++) { if (o.H[i] !== son) c.set(this.hex(son = o.H[i])); const e = o.J ? o.J[i] : 1; a[i * 4] = c.r * e; a[i * 4 + 1] = c.g * e; a[i * 4 + 2] = c.b * e; } o.a.needsUpdate = true; },
   // köşe rengini hangi boyadan aldığını hatırlat; takım değişince yeniden boyanır
-  kaydet(a, H, J) { const o = { a, H: Uint32Array.from(H), J: J && Float32Array.from(J) }; this.kay.push(o); if (this.takim) this.yaz(o); },
+  kaydet(a, H, J) { const o = { a, H: Uint32Array.from(H), J: J && Float32Array.from(J) }; this.kay.push(o); if (this.takim || !tz.eski) this.yaz(o); },
   sec(t) { if (t === this.takim) return; this.takim = t; Object.values(BOYA).forEach((v, i) => this.uni.uB.value[i].set(...v[t])); for (const o of this.kay) this.yaz(o); }
 };
