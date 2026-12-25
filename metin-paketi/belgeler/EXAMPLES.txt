@@ -1,0 +1,153 @@
+# Examples of the taste. The events, images and sentences here are never used again.
+# Inn, short, warm. A server, B a traveler in mourning.
+
+@ORNEK-1
+A: There are two plates out and only one of you. Shall I clear one away and give you a bit more room?
+B: Leave it, if you don't mind. For three days on the road I told her about the soup here, and she kept saying that when we got in she'd be the one to pick the table.
+* {A} fills the second plate too and lays a spoon beside it.
+A: Then they'd better both be hot.
+~ remembers B: that the server filled the second plate as well
+~ bond B>A +2: understood without having to ask
+
+# Inn, medium, funny. A egg seller, B cook.
+
+@ORNEK-2
+B: Half of these are last week's. I put them in water and four of them floated, and one of those was about to make it ashore.
+A: My hens grew up beside a stream. Their eggs know how to swim.
+B: I've been cracking eggs a good long while and I've never met a floating one that was telling the truth. Take the four home and I'll pay you for the six.
+A: Pay me for the six, and I'll carry the four back and show them to the hens so they can be ashamed of themselves.
+B: Eight coppers.
+A: Eleven. Two of them I carried the whole way inside my shirt so they wouldn't crack. There's labor in those.
+B: Nine and a bowl of soup, and sit down while you eat it. I can't stand people who haggle on their feet.
+A: Is there egg in the soup?
+B: Last week's, from you. That's why I'm not having any.
+~ bond A>B +1: couldn't fool the cook but enjoyed trying
+~ learns A: that this cook tests every egg in water
+
+# Inn, long, between painful and warm. A old farmer, B young server, C cook.
+
+@ORNEK-3
+A: Three years ago the flood took our field. Everybody ran uphill, and I couldn't leave the ox, so I put my arms round his neck and hung on. The water carried the pair of us all the way down to the lower village. I haven't put him to the plow since, and the neighbors say I've lost my mind.
+B: In our village he'd have been slaughtered. You don't give winter straw to an animal that doesn't work, my father always said that, and I thought it was simply true.
+A: So did I, son. Right up until we were out of the water I thought so too.
+B: But doesn't it make you angry, him lying there all day? You're out working and he's just watching you do it.
+A: I do get angry. Some mornings I go in to shout at him. Then he turns his head, and there's a tear in his ear on this side, from my fingernails, and after I've seen that I can't seem to find the rest of the sentence.
+C: Is he outside now, this ox? In this cold? You should have put him in the stable. Up you get, boy, take him an armful of straw and put it on my account.
+B: For an ox that doesn't work?
+C: Have a think about what you've done since this morning, and then take it to him.
+~ learns B: that you can owe something to an animal that doesn't work, and that his father may not be right about everything
+~ bond A>C +2: thought of his animal
+
+# Inn, tale, turning dark. A old lighthouse keeper, B young traveler, C kitchen hand.
+
+@ORNEK-4
+A: You're asking about the sea, and I can't tell you about the sea, I can only tell you about the lamp. Thirty years I went up the same stairs, a hundred and ninety-two of them. The first few years I counted. After that my knees did it for me.
+B: Didn't you go mad, always in the one place? Two nights at an inn and the walls start walking toward me.
+A: Of course I did. First you look around for somebody to talk to, then you talk to the gull, and somewhere in the third winter the gull starts answering. That was the winter they fetched me down and I stayed with my sister for two months. She'd put out the candle at night and I couldn't sleep, so I'd get up and light it again. I kept thinking there was some ship out there in the dark, looking for me.
+C: And was there? A ship like that? Or did it only feel that way?
+A: There was one. I had a fever, and I'd sat down in the middle of the stairs, just to get my breath back, I told myself. When I woke up it was pitch black outside. I ran up and lit it and burned my hand doing it, you can still see where. In the morning there were planks coming in on the tide, and a chest with the lid nailed shut. The clerk came out and wrote storm on his paper, and I pressed my thumb on it because I can't sign. There wasn't a leaf moving that night.
+* {C} puts down the plate and forgets which cloth is for what.
+B: Who else have you told?
+A: I was going to tell my sister once. I had my mouth open, and she started in about the neighbor's goose, and by the time she'd finished with the goose I'd gone off the idea. Eat your soup, it's gone cold on you. I'm just going out to have a look at the sky.
+~ secret A: that a ship went down the night he lit the lamp late, and the paper says storm
+~ remembers C: that he said there was no storm that night
+
+# Inn, a series of three, swearing. A young field hand from Dustwick, B weaver from Crownhold.
+# 1/3, one day
+
+@ORNEK-5
+A: Shift your arse and make some fucking room, my legs are hanging off me.
+B: Were you speaking to me?
+A: Well, who else is sitting there? Seven hours I've walked, with the rain coming down on me like it had a grudge, and now I'm supposed to stand here like a fucking hat rack as well?
+B: There was a place. If you'd asked for it I would have given it to you. Now there isn't one.
+A: What did I say? Where I come from a man walks in, says exactly that, everybody shuffles along and nobody pulls a face about it.
+B: Then I take it that where you come from nobody has ever told anybody anything.
+* {B} puts a bag on the empty seat. {A} stands by the hearth, trying to work out which part of it was wrong.
+~ bond B>A -2: came at a complete stranger like that
+~ remembers A: that for the first time in his life somebody minded
+
+# 2/3, the next day
+
+@ORNEK-6
+A: I've been turning it over since yesterday. Which bit was it that made you angry, the start or the end? Whichever it was, I won't say that bit again.
+B: Neither, really. My father used to come through the door shouting like that. There were four of us children, and from the sound of him we could tell how many cups he'd had. You opened your mouth and I was back behind that door.
+A: Mine talked like that as well, only he did it while he was lifting us onto his shoulders. I thought that was what it sounded like when somebody was fond of you. You're the first person who's ever told me it was anything bad, I swear.
+B: Perhaps in your house it wasn't. But you don't know what house the other person comes from.
+A: How would I? It's not written on your forehead. What am I meant to do, go round asking everybody about their father?
+B: You ask whether the seat is taken. That's all there is to it.
+~ remembers A: how the weaver's father used to shout
+~ bond B>A +1: came back and asked
+
+# 3/3, a season later
+
+@ORNEK-7
+A: Is this seat taken?
+B: It isn't. Well, look at you, you learned it.
+A: I did, but it wasn't free. I went home and said "if it's no trouble" to my mother, and she thought I had a fever and put a vinegar cloth on my head. My uncle wouldn't greet me for two days. Too grand for us now, he said.
+B: So what did you do, go back to the old way?
+A: I talk village in the village and road on the road. Only the other day some fellow at the market shouted at my mother, and out of my mouth came every single thing my father ever said, one after the other, I didn't know I had them all. The man ran for it. My mother was proud of me, and I didn't know which part of it I was meant to be pleased about.
+B: I'm sitting here thinking about what I'd have said to him. Come on, sit down, your legs must be hanging off you.
+~ learns A: that the same words can mean love in one house and fear in another
+~ bond B>A +2: has changed, and made her laugh telling it
+
+# Island, medium, warm. A grandfather, B his six-year-old grandchild.
+
+@ORNEK-8
+B: Grandpa, does the sea have another side?
+A: It does, that's where I came from. Two days in a boat, and one of those I spent being sick.
+B: And is there a child over there looking at the sea and asking if it has another side?
+A: I should think so. With a scraped knee, and half a slice of bread left lying about somewhere.
+B: I didn't leave mine, I gave it to the goat. So then he gave his to his goat. Grandpa, can goats swim?
+A: Not ours. Ours looks at the water and yells at it.
+B: Then tomorrow we'll take her down to the jetty and she can yell there. If he hears it he'll know we've got a goat.
+~ intends B: to take the goat down to the jetty tomorrow
+~ remembers A: that the child wonders about somebody on the other side
+
+# Island, medium, funny. A and B, married for years. Subject: a fence that wasn't there yesterday.
+
+@ORNEK-9
+A: That fence wasn't there yesterday. I went out for the eggs and very nearly took my knee off on it.
+B: I like it. The goat can't get at the beans anymore. Try and count how many beans we ate last summer.
+A: The goat can't get in and neither can I. Ten years I've been cutting that corner to get down to the well, my feet do it by themselves. Now every morning I'll walk up to the fence, stand there and walk back again, and the goat will be on the other side watching me do it.
+B: We'll take a board out and you'll have a gate.
+A: If I've got a gate, the goat's got a gate.
+B: The goat doesn't know how to open one. That's about all there is between the two of you.
+A: You didn't talk like that on our wedding day.
+B: On our wedding day we didn't have a goat.
+~ intends B: to take a board out of the fence and make a gate
+~ bond A>B +1: teased him, but was also the one who thought of the gate
+
+# Chore
+
+@ORNEK-10
+name: Tying a snapped rope with a sock
+steps: walk well; pull rope; drop bucket; look well; sit doorstep; tie rope; pull bucket
+result: {A} lost the bucket on the third pull and was left holding the rope. The thing to do was ask for a new one, but {A} had asked for one yesterday. So a sock went onto the end of the rope, and up came the bucket, with water in it, and in the water a good handful of wool.
+fails: The knot came undone halfway up. {A} looked down the well for a while, then walked back in one sock and said nothing about it to anyone.
+says: Don't snap, don't you snap, nearly there, I'll knit you a new one.
+~ intends A: to buy rope at the market
+
+# Event, the player is asked
+
+@ORNEK-11
+name: The empty purse of the man in the fur
+steps: B: sit table; B: eat goose; A: place bill; B: search purse; C: rise table; A: listen B
+result: The man in the fur ate both legs of the goose, had the oldest wine opened and stood a round for the next table. When the bill came he took out a story in place of a purse. His ship had gone down, the fur was hired, and for three days everybody had believed in him so firmly that he'd begun to believe it a little himself. At the next table {C} got up and tried to pay back the wine, and didn't have enough on them either.
+way 1: {B} washed dishes for two weeks. Without the fur nobody recognized him, which he found restful, and when he left he asked if he could keep the apron.
+way 2: {B} left the fur on the counter in the night and was gone. In the morning its real owner came in and asked {A} about him.
+ask: The man hasn't got a coin on him. Shall we keep the fur?
+yes: The fur went up on the wall. A month later its owner walked in and said the inn was hiding stolen goods.
+no: The man left with his fur. That winter a letter came, with the money for the goose in it, and enough on top for one more leg.
+own: The innkeeper didn't touch the fur. Years ago, somewhere else, the innkeeper had sat at a table just like that.
+~ remembers A: the man who came in a hired fur
+~ bond C>B +1: was embarrassed but couldn't be angry
+
+# News, the first link of a chain
+
+@ORNEK-12
+name: The pumpkin at Crookbrook
+truth: A pumpkin that two men can barely lift has grown in a villager's field. It lay in the shade, so one side of it is still green.
+first: We've got a pumpkin in our village, you'd have to come and see it because you won't believe me otherwise. Two of them tried to lift it yesterday and one put his back out, so now they've got the pumpkin to carry and him as well. The owner sleeps out there beside it so nobody comes and cuts the stalk in the night.
+later: They say there's a pumpkin at Crookbrook as big as a house. A man was caught underneath it, and you can hear his voice coming from inside.
+brings: People on their way to see the pumpkin stop at the inn, and behind them comes a swindler selling its seeds.
+~ news: a gigantic pumpkin has grown at Crookbrook

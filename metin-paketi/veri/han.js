@@ -1,1131 +1,1131 @@
 const { L } = require('./ortak.js');
 const G = (g, o, t) => ({ g, ...o, t: L(t) });
-// rol | sınıf | K, E ya da * (ikisi de)
+// role | class | F, M or * (either)
 exports.rol = L(`
-hancı|han|*
-aşçı|han|*
-aşçı yamağı|han|*
-garson|han|*
-garson|han|*
-temizlikçi|han|*
-seyis|han|*
-ozan|han|*
-eğlence kızı|han|K
-her akşam aynı sandalyede oturan yaşlı içkici|han|*
-çiftçi|toprak|*
-ırgat|toprak|*
-çoban|toprak|*
-bağcı|toprak|*
-değirmenci|toprak|*
-sütçü|toprak|K
-yumurtacı|toprak|*
-bahçıvan|toprak|*
-arıcı|toprak|*
-toprak ağası|toprak|*
-topraksız köylü|toprak|*
-muhtar|toprak|*
-demirci|zanaat|*
-nalbant|zanaat|*
-marangoz|zanaat|*
-taş ustası|zanaat|*
-çömlekçi|zanaat|*
-dokumacı|zanaat|*
-terzi|zanaat|*
-kunduracı|zanaat|*
-derici|zanaat|*
-fıçıcı|zanaat|*
-mum ustası|zanaat|*
-fırıncı|zanaat|*
-kasap|zanaat|*
-boyacı|zanaat|*
-kuyumcu|zanaat|*
-camcı|zanaat|*
-saz ustası|zanaat|*
-araba ustası|zanaat|*
-çilingir|zanaat|*
-çırak|zanaat|*
-kalfa|zanaat|*
-oduncu|orman|*
-kömürcü|orman|*
-avcı|orman|*
-kürk tuzakçısı|orman|*
-ormanda tek başına yaşayan|orman|*
-ot toplayan|orman|*
-madenci|maden|*
-maden ustabaşısı|maden|*
-madenci eşi|maden|K
-taş ocağı işçisi|maden|*
-balıkçı|deniz|*
-gemici|deniz|*
-emekli kaptan|deniz|*
-gemi marangozu|deniz|*
-fener bekçisi|deniz|*
-tuzcu|deniz|*
-tüccar|yol|*
-çerçi|yol|*
-kervancı|yol|*
-arabacı|yol|*
-haberci|yol|*
-postacı|yol|*
-kiralık koruma|yol|*
-at tüccarı|yol|*
-kumaş tüccarı|yol|*
-baharatçı|yol|*
-gezgin berber|yol|*
-cambaz|sahne|*
-gezgin tiyatrocu|sahne|*
-kukla oynatıcısı|sahne|*
-falcı|sahne|*
-masalcı|sahne|*
-ayı oynatmaktan vazgeçmiş gezgin|sahne|*
-dansçı|sahne|*
-şair|sahne|*
-asker|asker|*
-yaşlı asker|asker|*
-asker kaçağı|asker|*
-sakat dönmüş asker|asker|*
-yüzbaşı|asker|*
-sınır nöbetçisi|asker|*
-paralı asker|asker|*
-okçu|asker|*
-asker yazıcısı|asker|*
-düşmüş şövalye|asker|*
-ordu aşçısı|asker|*
-hekim|bilgi|*
-gezgin şifacı|bilgi|*
-ebe|bilgi|K
-kâtip|bilgi|*
-öğretmen|bilgi|*
-öğrenci|bilgi|*
-harita çizen|bilgi|*
-kitapçı|bilgi|*
-yıldızlara bakan|bilgi|*
-arzuhalci|bilgi|*
-her şeyi bildiğini sanan|bilgi|*
-ocak bekçisi|inanç|*
-yeminini bozmuş ocak bekçisi|inanç|*
-ocak yolcusu|inanç|*
-yas tutan|inanç|*
-mezarcı|inanç|*
-adak adamış biri|inanç|*
-vergi memuru|devlet|*
-yargıç|devlet|*
-gardiyan|devlet|*
-mahkûm|devlet|*
-saray hizmetkârı|devlet|*
-elçi|devlet|*
-kol gezen muhafız|devlet|*
-köprü bekçisi|devlet|*
-sınır memuru|devlet|*
-cellat|devlet|*
-casus|devlet|*
-soylu|soylu|*
-soylunun küçük evladı|soylu|*
-çökmüş zengin|soylu|*
-kâhya|soylu|*
-oda hizmetçisi|soylu|*
-soylunun koruması|soylu|*
-kılık değiştirmiş önemli biri|soylu|*
-hırsız|karanlık|*
-yankesici|karanlık|*
-dolandırıcı|karanlık|*
-zarcı|karanlık|*
-eşkıya|karanlık|*
-kaçakçı|karanlık|*
-tefeci|karanlık|*
-at hırsızı|karanlık|*
-sahte hekim|karanlık|*
-sahte ocak yolcusu|karanlık|*
-tetikçi|karanlık|*
-hapisten yeni çıkmış|karanlık|*
-eski eşkıya, artık değil|karanlık|*
-dilenci|kıyı|*
-sahte dilenci|kıyı|*
-evsiz|kıyı|*
-göçmen|kıyı|*
-yangında her şeyini yitirmiş|kıyı|*
-dul|kıyı|*
-kardeşini arayan|kıyı|*
-evden kaçmış genç yetişkin|kıyı|*
-hayatını anlatmayan yabancı|kıyı|*
-çamaşırcı|kıyı|K
-çöpçü, eskici|kıyı|*
-sağır ya da dilsiz biri|kıyı|*
-kör biri|kıyı|*
-yeni evli|aile|*
-nişanlı|aile|*
-çocuklu yolcu|aile|*
-torununu görmeye giden|aile|*
-hamile yolcu|aile|K
-gelin adayı aramaya çıkmış anne|aile|K
-kızını evlendirmeye götüren baba|aile|E
-ikizlerden biri|aile|*
-ömrünün son yolculuğuna çıkmış|aile|*`).map(x => { const [ad, s, c] = x.split('|'); return { ad, s, c }; });
-exports.ahlak = [['iyi yürekli', 24], ['sıradan, herkes gibi', 34], ['çıkarını bilir', 16], ['kötü niyetli', 9], ['kötü görünür, iyidir', 9], ['iyi görünür, değildir', 8]];
-exports.yore = [['Taçkale', 14], ['Kırkgemi', 14], ['dağlı', 10], ['Sağır Orman', 9], ['Tozlu', 9], ['Eğridere', 14], ['Körocak', 9], ['Kurtgeçit', 8], ['yol insanı', 9], ['Öteyaka', 4]];
+innkeeper|inn|*
+cook|inn|*
+kitchen hand|inn|*
+server|inn|*
+server|inn|*
+cleaner|inn|*
+stablehand|inn|*
+bard|inn|*
+hostess|inn|F
+old drunk who sits in the same chair every night|inn|*
+farmer|soil|*
+field hand|soil|*
+shepherd|soil|*
+vine grower|soil|*
+miller|soil|*
+milkmaid|soil|F
+egg seller|soil|*
+gardener|soil|*
+beekeeper|soil|*
+landowner|soil|*
+landless peasant|soil|*
+village head|soil|*
+blacksmith|craft|*
+farrier|craft|*
+carpenter|craft|*
+stonemason|craft|*
+potter|craft|*
+weaver|craft|*
+tailor|craft|*
+shoemaker|craft|*
+tanner|craft|*
+cooper|craft|*
+candlemaker|craft|*
+baker|craft|*
+butcher|craft|*
+dyer|craft|*
+goldsmith|craft|*
+glazier|craft|*
+instrument maker|craft|*
+wheelwright|craft|*
+locksmith|craft|*
+apprentice|craft|*
+journeyman|craft|*
+woodcutter|forest|*
+charcoal burner|forest|*
+hunter|forest|*
+fur trapper|forest|*
+hermit of the woods|forest|*
+herb gatherer|forest|*
+miner|mine|*
+mine foreman|mine|*
+miner's wife|mine|F
+quarry worker|mine|*
+fisher|sea|*
+sailor|sea|*
+retired ship's captain|sea|*
+shipwright|sea|*
+lighthouse keeper|sea|*
+salt maker|sea|*
+merchant|road|*
+peddler|road|*
+caravan driver|road|*
+carter|road|*
+messenger|road|*
+letter carrier|road|*
+hired guard|road|*
+horse dealer|road|*
+cloth merchant|road|*
+spice seller|road|*
+traveling barber|road|*
+acrobat|stage|*
+traveling actor|stage|*
+puppeteer|stage|*
+fortune-teller|stage|*
+storyteller|stage|*
+wanderer who gave up keeping a dancing bear|stage|*
+dancer|stage|*
+poet|stage|*
+soldier|soldier|*
+old soldier|soldier|*
+deserter|soldier|*
+soldier who came home maimed|soldier|*
+captain|soldier|*
+border sentry|soldier|*
+sellsword|soldier|*
+archer|soldier|*
+recruiting clerk|soldier|*
+fallen knight|soldier|*
+army cook|soldier|*
+physician|learning|*
+traveling healer|learning|*
+midwife|learning|F
+scribe|learning|*
+teacher|learning|*
+student|learning|*
+mapmaker|learning|*
+bookseller|learning|*
+stargazer|learning|*
+petition writer|learning|*
+one who thinks they know everything|learning|*
+hearth keeper|faith|*
+hearth keeper who broke the vow|faith|*
+pilgrim to the Hearth|faith|*
+mourner|faith|*
+gravedigger|faith|*
+one fulfilling a vow|faith|*
+tax collector|state|*
+judge|state|*
+jailer|state|*
+prisoner|state|*
+palace servant|state|*
+envoy|state|*
+patrol guard|state|*
+bridge keeper|state|*
+border clerk|state|*
+executioner|state|*
+spy|state|*
+noble|noble|*
+noble family's youngest|noble|*
+ruined rich man or woman|noble|*
+steward|noble|*
+chambermaid or valet|noble|*
+noble's bodyguard|noble|*
+someone important in disguise|noble|*
+thief|shadow|*
+pickpocket|shadow|*
+swindler|shadow|*
+dice player|shadow|*
+bandit|shadow|*
+smuggler|shadow|*
+moneylender|shadow|*
+horse thief|shadow|*
+fake physician|shadow|*
+fake pilgrim|shadow|*
+killer for hire|shadow|*
+fresh out of prison|shadow|*
+former bandit, not anymore|shadow|*
+beggar|margin|*
+false beggar|margin|*
+homeless wanderer|margin|*
+migrant|margin|*
+one who lost everything in a fire|margin|*
+widowed traveler|margin|*
+one searching for a lost brother or sister|margin|*
+young adult who ran away from home|margin|*
+stranger who won't talk about themselves|margin|*
+washerwoman|margin|F
+ragpicker|margin|*
+deaf or mute traveler|margin|*
+blind traveler|margin|*
+newlywed|family|*
+engaged to be married|family|*
+parent traveling with children|family|*
+on the way to see a grandchild|family|*
+pregnant traveler|family|F
+mother looking for a bride for her son|family|F
+father taking his grown daughter to her wedding|family|M
+one of a pair of twins|family|*
+on the last journey of their life|family|*`).map(x => { const [ad, s, c] = x.split('|'); return { ad, s, c }; });
+exports.ahlak = [['good-hearted', 24], ['ordinary', 34], ['looks after number one', 16], ['ill-meaning', 9], ['seems bad, is good', 9], ['seems good, is not', 8]];
+exports.yore = [['Crownhold', 14], ['Saltmere', 14], ['the mountains', 10], ['the Hushwood', 9], ['Dustwick', 9], ['Crookbrook', 14], ['Blackpit', 9], ['Wolfgate', 8], ['the road', 9], ['the Farside', 4]];
 exports.iliski = {
-  karma: ['ilk kez karşılaşıyorlar', 'ilk kez karşılaşıyorlar', 'ilk kez karşılaşıyorlar', 'handa tanıştılar', 'eski dost', 'yol arkadaşı', 'biri öbürünün müşterisi', 'aynı işi yapan iki rakip', 'biri öbürüne borçlu', 'eski düşman', 'uzak akraba', 'komşu köylerden', 'yıllar sonra karşılaşıyorlar', 'biri öbürünü tanıdı, belli etmiyor'],
-  calisan: ['yıllardır aynı handa çalışıyorlar', 'biri yeni başladı', 'iyi geçinirler', 'bugün araları limoni', 'biri öbürüne işi öğretiyor', 'kardeş gibiler', 'birbirlerine güvenmiyorlar'],
-  cift: ['yeni evliler', 'yirmi yıllık karı koca', 'gizli sevgililer', 'eski sevgililer', 'nişanlılar', 'biri öbürüne tutkun, öbürü bilmiyor', 'ayrılmak üzere olan karı koca', 'yaşlı çift'],
-  aile: ['baba ile yetişkin oğul', 'anne ile yetişkin kız', 'iki kardeş', 'dede ile yetişkin torun', 'kayınvalide ile gelin', 'amca ile yeğen', 'üvey kardeşler', 'baba ile yetişkin kız'],
-  cocuklu: ['anne ile çocuğu', 'baba ile çocuğu', 'dede ile torunu', 'nine ile torunu', 'yolcu çocuk ile han çalışanı', 'çırak çocuk ile ustası', 'kardeşler, biri çocuk', 'çocuk ile tanımadığı bir yolcu'] };
-const S = ['salon'], M = ['mutfak', 'kiler'], A = ['ahır'], B = ['bahçe', 'kuyu başı'], O = ['oda', 'üst kat koridoru'], K = ['kapı önü'], H = ['hamam'], HER = ['salon', 'salon', 'salon', 'salon', 'mutfak', 'bahçe', 'ahır', 'kapı önü', 'oda'];
+  karma: ['meeting for the first time', 'meeting for the first time', 'meeting for the first time', 'got to know each other at the inn', 'old friends', 'traveling companions', 'one is the other\'s customer', 'rivals in the same trade', 'one owes the other money', 'old enemies', 'distant relatives', 'from neighboring villages', 'meeting again after years', 'one has recognized the other and hides it'],
+  calisan: ['have worked at the same inn a good while', 'one has just started', 'get along well', 'on frosty terms today', 'one is teaching the other the job', 'like brother and sister', 'don\'t trust each other'],
+  cift: ['newlyweds', 'married twenty years', 'secret lovers', 'former lovers', 'engaged', 'one is in love, the other has no idea', 'a married couple about to part', 'an old couple'],
+  aile: ['father and grown son', 'mother and grown daughter', 'two siblings', 'grandfather and grown grandchild', 'mother-in-law and daughter-in-law', 'uncle and grown nephew or niece', 'stepsiblings', 'father and grown daughter'],
+  cocuklu: ['mother and her child', 'father and his child', 'grandfather and grandchild', 'grandmother and grandchild', 'a traveler\'s child and someone who works at the inn', 'a child apprentice and the master', 'siblings, one still a child', 'a child and a traveler they don\'t know'] };
+const S = ['common room'], M = ['kitchen', 'cellar'], B = ['garden', 'by the well'], HER = ['common room', 'common room', 'common room', 'common room', 'kitchen', 'garden', 'stable', 'front door', 'guest room'];
 exports.konu = [
-G('yemek', { yer: ['salon', 'salon', 'mutfak'], c: 1 }, `
-çorbanın tuzu
-herkesin annesinin yaptığı ama kimsenin tutturamadığı yemek
-son kalan et parçası
-hiç yemediği bir yemeği ilk kez tatmak
-ekmeğin bayat mı taze mi olduğu
-yolda ne yenir, neyle doyulur
-bir tabağı geri göndermek
-aç gelip aç olduğunu saklamak
-yemeğe başlamadan önce yapılan âdet
-mantarlı yemeğe güvenmemek
-sofraya fazladan tabak koymak
-kendine bir yemeği yasaklamış biri
-kıtlık zamanı ne yediklerini anlatmak
-hangi memleketin peyniri daha iyi
-çok yiyen birinin herkesi şaşırtması`),
-G('içki ve kahve', { yer: S, kucuk: 0 }, `
-şarabın sulandırılıp sulandırılmadığı
-içince değişen biri
-içkiyi bırakmaya çalışan biri
-bira köpüğü üstüne ciddi bir tartışma
-kahvenin yeni bir şey olması, alışamamak
-çayı kaç şekerle, neyle içtikleri
-ilk sarhoşluğu anlatmak
-kadeh kaldırırken kimin adını anmak
-bir fıçının dibini görmek
-içki borcu
-ayıkken söyleyemediğini içince söylemek
-tek başına içenin masasına oturmak`),
-G('oda ve uyku', { yer: ['oda', 'üst kat koridoru', 'salon'], c: 1 }, `
-oda kalmamış, ne yapılacak
-horlayan oda arkadaşı
-yastığın altında bulunan şey
-gece duyulan bir ses
-oda fiyatı pazarlığı
-aynı odayı paylaşmak zorunda kalan iki yabancı
-hep aynı odayı isteyen müşteri
-kapalı duran, kimseye verilmeyen oda
-rüya anlatmak
-uyuyamayan birinin gece yarısı aşağı inmesi
-battaniye yetmemesi
-penceresi yola bakan oda ile bahçeye bakan oda
-sabah uyandırılmayı istemek`),
-G('yol', { yer: ['salon', 'kapı önü', 'ahır'], c: 1 }, `
-hangi yol daha güvenli
-çamura saplanan araba
-yolda kaybolmak
-yıkılan köprü yüzünden uzayan yol
-kaç gündür yolda oldukları
-yol arkadaşının birden ortadan kaybolması
-yolda rastlanan tuhaf bir şey
-yanlış levha
-nereye gittiğini söylemek istemeyen yolcu
-yolda ölen biri ve ona kazılan mezar
-ayakları su toplamış yaya
-gece mi yola çıkmalı, sabah mı
-ilk kez köyünden çıkan biri
-her yıl aynı yolu yapan biri
-varılacak yerin artık orada olmaması
-dönüş yolunun daha uzun gelmesi`),
-G('hayvanlar', { yer: ['ahır', 'ahır', 'bahçe', 'kapı önü'], c: 1 }, `
-topallayan at
-sahibini kaybetmiş köpek
-at satın alırken nereye bakılır
-hanın kedisi
-inatçı katır
-atını satmak zorunda kalan biri
-bir hayvanın yasını tutmak
-kurt sesi
-tavuğun yumurtlamaması
-hayvanın insandan önce sezmesi
-yaşlı atı kesmek mi, bakmak mı
-nal düşmesi
-huysuz atın yalnız bir kişiye sakin durması
-kuşun içeri girmesi
-sürüden bir koyunun eksik çıkması`),
-G('para ve borç', { yer: S }, `
-veresiye istemek
-hesabı kimin ödeyeceği
-eksik para üstü
-sahte para
-borcunu yıllar sonra ödemeye gelen biri
-faizle borç almanın sonu
-kesesini çaldıran biri
-bir eşyayı rehin bırakmak
-fiyatların yükselmesi
-küçük bir servet bulmak
-miras kavgası
-bahşişin az ya da çok olması
-parasını nerede sakladığını ağzından kaçırmak
-emeğinin karşılığını alamayan işçi
-zenginken yoksullaşmak
-herkese yemek ısmarlayan yabancı`),
-G('iş ve zanaat', { yer: ['salon', 'salon', 'kapı önü'], c: 1 }, `
-işin en zor kısmı
-usta ile çırak arasındaki kırgınlık
-baba mesleğini istememek
-yaptığı işin kimse tarafından görülmemesi
-kendi yaptığı bir eşyaya yıllar sonra rastlamak
-kötü iş yapan rakibin daha çok kazanması
-işten kalma bir sakatlık
-meslek sırrını sormak
-kadın diye, genç diye, yabancı diye iş verilmemesi
-son işini yapıp bırakmak
-bir işi reddetmek
-yanlış ölçü
-işinin kokusunun üstüne sinmesi
-eli titremeye başlayan usta
-gece rüyasında bile çalışmak
-siparişin sahibi gelmemesi`),
-G('toprak ve hasat', { yer: ['salon', 'salon', 'kapı önü', 'bahçe'], rolS: ['toprak'], c: 1 }, `
-yağmur yağmaması
-tarlayı ağaya kaptırmak
-hasatta yardımlaşma
-tohumluk buğdayı yemek zorunda kalmak
-sınır taşının yerinin değişmesi
-çekirge, dolu, don
-toprağı bırakıp gitmek
-yeni bir tohum denemek
-öküzün ölmesi
-tarlada bulunan eski bir şey
-ağacın kimin olduğu
-verginin hasattan çok olması
-şehirlinin köyü, köylünün şehri anlamaması
-su sırası kavgası`),
-G('orman', { yer: S, rolS: ['orman'], c: 1 }, `
-ormanda kaybolmak ve ormanın kuralları
-avda vurulan hayvana üzülmek
-yaralı bir hayvanı iyileştirmek
-ormanda yaşayan birinden söz etmek
-ağacın hangi yönünde yosun olur
-zehirli bitkiler
-kesilmemesi gereken ağaç
-geceyi ormanda geçirmek
-tuzağa yanlış hayvanın düşmesi
-ormanın sessizliği
-kömür ocağının başında aylarca yalnız kalmak
-ormanda insan izi bulmak`),
-G('maden', { yer: S, rolS: ['maden'] }, `
-göçükten sağ çıkmak
-göçükte kalan arkadaş
-madenin havası, öksürük
-karanlıkta zamanı anlamak
-yevmiyenin kesilmesi
-işi bırakıp yürüyen madenciler
-yer altında duyulan sesler
-oğlunun madene inmesini istememek
-ilk inişi anlatmak
-küçük bir altın damarı söylentisi`),
-G('deniz', { yer: S, rolS: ['deniz'], c: 1 }, `
-denizi hiç görmemiş birine denizi anlatmak
-fırtınada atılan yük
-batan gemi
-uzak ülkelerin âdetleri
-kıyıda bekleyenler
-balığın kokusu
-karada uyuyamamak
-gemide yapılan hırsızlığın cezası
-harita ve yıldızla yön bulmak
-denizde ölene ne yapılır
-bir limanda bırakılan sevgili
-yüzme bilmeyen gemici`),
-G('asker ve savaş', { yer: ['salon', 'salon', 'ahır', 'kapı önü'], rolS: ['asker'], ton: ['gündelik', 'komik', 'acı', 'karanlık', 'sıcak'] }, `
-eve dönmek ve kimsenin onu tanımaması
-savaşı anlatmak istememek
-savaşı fazla anlatmak
-düşman askeriyle paylaşılan bir an
-asker yazılmak
-kaçmak mı, kalmak mı
-ölen arkadaşın eşyasını ailesine götürmek
-emre uymamak
-nöbette uyumak
-savaştan zengin olanlar
-ordunun köyden geçmesi
-kolunu, bacağını yitirmiş birinin şakaları
-komutanın hatası
-savaşın neden çıktığını kimsenin bilmemesi
-askerden mektup gelmemesi
-barıştan sonra işsiz kalan asker
-aynı cephede karşı karşıya durmuş iki kişinin bir masada buluşması`),
-G('saray ve yönetim', { yer: S }, `
-kralı hiç görmemiş insanların kralı tarif etmesi
-yeni bir ferman
-vergiyi kimin ödediği, kimin ödemediği
-sarayda çalışmanın nasıl bir şey olduğu
-rüşvet
-adil bir yargıç
-haksız bir hüküm
-isyan lafı edenin susturulması
-soylunun köylüyle aynı masaya oturması
-krala yazılan dilekçe
-eski kral mı iyiydi, yenisi mi
-tahta kimin oturacağı üstüne iddia
-kapıdaki muhafızın düşündükleri
-bir memurun utandığı görevi
-saraydan kovulmak`),
-G('suç', { yer: S, ton: ['gündelik', 'komik', 'karanlık', 'acı'] }, `
-masada eksilen kese
-hırsızın neden çaldığını anlatması
-çalıntı malı satmaya çalışmak
-eski suç ortağıyla karşılaşmak
-aranan birine benzetilmek
-aranan birini tanımak
-eşkıyaya haraç vermek
-eşkıya hakkında anlatılan iyi bir hikâye
-dolandırıldığını anlamak
-dolandırıcının dolandırılması
-hileli zar
-idam seyretmiş birinin suskunluğu
-hapiste geçen yıllar
-suçu başkasının üstlenmesi
-bir cinayetin kimin işi olduğu
-namuslu yaşamaya çalışan eski suçlu
-kaçak mal taşımak
-kötü bir teklifi geri çevirmek`),
-G('kavga ve gerginlik', { yer: ['salon', 'salon', 'kapı önü', 'ahır'], sert: 1, ton: ['gündelik', 'komik', 'karanlık', 'acı'] }, `
-yer kapma
-yan bakma
-dökülen içki
-memleketine laf edilmesi
-annesine, babasına laf edilmesi
-türkünün yarıda kesilmesi
-oyunda hile suçlaması
-sıra bekletilmek
-eski bir hesabın açılması
-sarhoşun sataşması
-birinin sırtına vurulan şaka
-bıçağın masaya konması
-iki kişiyi ayırmaya çalışmak
-kavgadan sonra kırılanları toplamak
-dayak yiyenin ertesi sabahı
-kavga etmemeyi seçmek
-sövgünün dozu
-özür beklemek`),
-G('gönül işleri', { yer: ['salon', 'bahçe', 'kapı önü', 'ahır'], kadro: 'cift', kucuk: 0 }, `
-ilk görüşte beğenmek
-beğendiğini söyleyememek
-beğendiğini yanlış kişiye söylemek
-istenmediğini anlamak
-yolcuya gönül vermek
-bekleyen bir nişanlı
-başkasıyla evlenmek zorunda kalmak
-eski sevgiliyi yeni eşiyle görmek
-aldatıldığını öğrenmek
-aldattığını saklamak
-birlikte kaçma planı
-kavgadan sonra ilk konuşma
-evlilik teklifi
-evliliğin yirminci yılında hâlâ öğrenilen bir huy
-sevdiğini uğurlamak
-aynı kişiyi seven iki arkadaş
-sevgisini iş yaparak gösteren biri
-yaşlılıkta gelen sevda
-söylenen küçük bir yalanın büyümesi`),
-G('eğlence kızları ve masaları', { yer: S, kadro: 'eglence', kucuk: 0 }, `
-masada yalnızca konuşmak isteyen müşteri
-sohbetin de bir bedeli olduğu
-haddini aşan müşterinin yerine oturtulması
-dans etmeyi öğretmek
-biriktirilen para ve ne için biriktirildiği
-memlekete yazılan mektupta ne iş yaptığını saklamak
-müşterinin anlattığı sırrın ağırlığı
-iki eğlence kızının birbirini kollaması
-bu işi bırakmayı düşünmek
-işini küçümseyene verilen cevap
-bir müşterinin saygısı
-yorgun bir gecenin sonu
-elbisenin yaması
-eski bir tanıdığın onu burada görmesi`),
-G('aile', { yer: HER, kadro: 'aile' }, `
-babanın hiç söylemediği şey
-kardeşler arasında kayırma
-evden kaçış ve dönüş
-yaşlı anaya babaya kimin bakacağı
-gelin ile kaynana
-ölmüş ananın yemeği, sözü, türküsü
-üvey olmak
-kardeşinin borcunu ödemek
-miras kalan tek eşya
-yıllar sonra barışmak
-ailenin istemediği evlilik
-babasının suçunu öğrenmek
-aile mesleğinin son kişisi olmak
-birlikte çıkılan ilk yolculuk`),
-G('çocuklarla', { yer: ['salon', 'bahçe', 'ahır', 'mutfak'], kadro: 'cocuklu', c: 1, cocukSart: 1, ton: ['sıcak', 'gündelik', 'komik'] }, `
-çocuğun bitmeyen soruları
-kaybolan oyuncak
-atı sevmek istemek
-gece karanlığından korkmak
-yemek beğenmemek
-çocuğun duyduğu bir sözü yanlış yerde tekrarlaması
-dökülen süt
-masal istemek
-ilk düşen diş
-yıldızları saymak
-bir hayvanı saklayıp eve götürmek istemek
-çocuğun büyükleri utandıran dürüstlüğü
-yolculuktan sıkılmak
-bir ustanın yanında ilk iş
-kardeşiyle paylaşmak
-harf öğrenmek
-kar topu
-kaybolup bulunan çocuk`),
-G('yas ve ölüm', { yer: ['salon', 'bahçe', 'oda', 'kapı önü'], ton: ['acı', 'sıcak', 'karanlık'] }, `
-ölen birinin adını ilk kez anmak
-mezar yerini bilmemek
-ölenin eşyalarını ne yapacağını bilmemek
-yasın bitmesinden utanmak
-yas tutamadığını itiraf etmek
-son sözler
-handa ölen bir yolcu
-ölümü çocuğa nasıl söylemeli diye danışmak
-yıllar sonra aynı yere gelmek
-kendi ölümünü hesaplayan hasta
-geç kalınmış bir cenaze
-ölen birinin borcunu ödemek
-kimsenin ağlamadığı bir cenaze`),
-G('hastalık ve beden', { yer: ['salon', 'oda', 'mutfak'], rolS: ['bilgi', 'han', 'kıyı'], c: 1 }, `
-çekilecek diş
-ateşli bir yolcu
-bulaşıcı mı değil mi
-işe yarayan kocakarı ilacı
-işe yaramayan pahalı ilaç
-yarayı dikmek
-yaşlanan gözler
-sakatlığa alışmak
-hekime inanmamak
-doğum için sıcak su
-bir hastayı handa istemeyenler
-baş ağrısına bulunan elli çare
-nasır, bel, diz`),
-G('hava ve mevsim', { yer: HER, c: 1 }, `
-kar yolu kapattı
-yağmurda mahsur kalmak
-sıcaktan uyuyamamak
-fırtınanın geleceğini kimin bileceği
-ilk kar
-bahar temizliği
-sisin içinde yön bulmak
-yıldırım düşen ağaç
-kışın uzun sürmesi
-rüzgârın huyu
-gölgede yer kapmak
-buz tutan kuyu`),
-G('söylentiler ve tuhaf şeyler', { yer: ['salon', 'salon', 'ahır'], soylenti: 1 }, `
-ormanda yürüyen ışık
-geleceği bildiği söylenen biri
-el sürünce iyileştiren çocuk
-hanın hayaleti
-konuşan kuyu
-ejderha öldürdüğünü söyleyen şövalye
-ay tutulmasının neye yorulduğu
-lanetli bir eşya
-kralın aslında öldüğü
-eski yıkıntıda gömülü hazine
-kurt adam sanılan yalnız adam
-madende duyulan vuruşlar
-rüyanın çıkması
-fala inanmamak ama yine de dinlemek
-büyücü diye kovulan kadın
-göğe bakıp görülen tuhaf bir şey`),
-G('inanç ve âdet', { yer: ['salon', 'kapı önü', 'mutfak'], c: 1 }, `
-ocağa tükürmemek
-eşikte durmamak
-Ocak Gecesi hazırlığı
-Ad Gecesi kimin adını söyleyeceği
-adağını yerine getirmek
-yeminini bozmak
-yedi yıl susan bekçiler
-inancını yitirmek
-başka bir yerin âdetine gülmek ve utanmak
-uğur getiren eşya
-kötü rüyayı suya anlatmak
-misafir olmanın kuralları`),
-G('müzik, masal, oyun', { yer: S, c: 1 }, `
-herkesin başka sözle bildiği türkü
-istenmeyen türküyü istemek
-masalın sonunu beğenmemek
-ozanla dinleyicinin atışması
-kendi hikâyesini türküde duymak
-bilek güreşi
-satranç gibi ağır bir oyun
-taş oyununda öğretilen bir numara
-bilmece
-sesi güzel birinin söylemekten çekinmesi
-sazın telinin kopması
-yalan söyleme yarışması
-dans etmeyi bilmemek`),
-G('han çalışanları arasında', { yer: ['mutfak', 'mutfak', 'kiler', 'bahçe', 'ahır', 'salon'], kadro: 'calisan' }, `
-bugün kimin geç kaldığı
-kırılan tabağın sahibi
-bahşişi bölüşmek
-zor müşteriyi birbirine atmak
-hancının bugünkü huysuzluğu
-işe yeni başlayana oyun oynamak
-izin istemek
-ayaküstü yenen yemek
-gizli gizli ağlayan arkadaş
-ücretin gecikmesi
-biri gitmeyi düşünüyor
-sabah hazırlığı
-gece kapanış sohbeti
-bulaşık sırası
-müşterileri adıyla değil huyuyla anmak
-hanın eski günleri
-hastalanan arkadaşın işini yapmak
-kapıda bekleyen eski bir çalışan
-kilerde sayım
-aynı lafı her gün söyleyen müşteri`),
-G('hancının işi', { yer: S, kadro: 'han' }, `
-müşterinin hesabı beğenmemesi
-kavga çıkaran müşteriyi göndermek
-hanı satın almak isteyen biri
-kaçağa kapıyı açıp açmamak
-parası olmayan yolcu
-hanın ününün nerelere kadar gittiği
-memurların sayımı
-başka bir hanla kıyaslanmak
-iş isteyen biri
-unutulan eşya
-kapanış saati
-salonun bir iş için istenmesi
-hanın eski sahibini soran yabancı
-yangın korkusu
-kalabalıkta herkese yetişmek`),
-G('temizlik, çamaşır, hamam', { yer: ['hamam', 'bahçe', 'kuyu başı', 'üst kat koridoru'], ton: ['gündelik', 'komik', 'sıcak', 'acı'] }, `
-çıkmayan leke
-çamaşırda bulunan şey
-aylardır yıkanmamış yolcu
-sabunun azlığı
-çamurlu çizmeyle içeri girmek
-kuyu başında dedikodu
-yırtığı görmezden gelmek
-yıkanırken çalınan kıyafet
-kimin süpürdüğünü kimsenin bilmemesi
-yatağa dökülen şarap
-bit telaşı`),
-G('geçmiş ve pişmanlık', { yer: ['salon', 'salon', 'bahçe', 'ahır'] }, `
-yapmadığı bir şeyin pişmanlığı
-yaptığı bir şeyin pişmanlığı
-gençliğinde olmak istediği kişi
-adını değiştirmek
-eski evinin önünden geçmek
-birine yaptığı haksızlığı düzeltmeye çalışmak
-geri dönemeyeceği bir yer
-affetmediği biri
-kimseye anlatmadığı bir kahramanlık
-korkaklığını itiraf etmek
-yıllar sonra cevabı bulunan soru
-bir gün geri döneceğim diye verilmiş söz`),
-G('hayaller', { yer: ['salon', 'bahçe', 'kapı önü'], c: 1, ton: ['sıcak', 'gündelik', 'komik', 'acı'] }, `
-bir gün açacağı dükkân
-görmek istediği yer
-hayalini küçümseyen biri
-hayaline kavuşup sevinememek
-kendi evinin planını çizmek
-zengin olsa ne yapacağı
-okumayı öğrenmek istemek
-adının anılmasını istemek
-hiç hayali olmadığını söyleyen biri
-vazgeçilmiş bir hayalin yeniden açılması`),
-G('yabancılar ve önyargı', { yer: S, ton: ['gündelik', 'acı', 'sıcak', 'karanlık', 'komik'] }, `
-Öteyakalı olduğu anlaşılan biri
-şivesine gülünmesi
-dağlılar hakkında söylenenler
-yabancının âdetini yanlış anlamak
-ilk kez başka memleketten biriyle konuşmak
-yoksul görünüşlünün hor görülmesi
-zengin görünüşlüden nefret edilmesi
-eşkıya sanılan namuslu biri
-kitap okuyanla alay etmek
-sakatlığa bakmamaya çalışırken daha çok bakmak
-savaştan sonra eski düşmanla komşu olmak`),
-G('dostluk', { yer: HER, c: 1, ton: ['sıcak', 'gündelik', 'komik', 'acı'] }, `
-yıllardır görmediği dostu tanıyamamak
-dostunun kötü yola girmesi
-dostuna acı gerçeği söylemek
-dostundan borç istemek
-küs iki dostu barıştırmak
-yolda kurulan dostluk
-dostunun başarısını kıskanmak
-aynı şakaya kırk yıl gülmek
-iyilik yapıp saklamak
-bir dostu uğurlamak
-yaşlı ile gencin dostluğu
-hiç konuşmadan oturabilen iki kişi`),
-G('mektup ve haber', { yer: ['salon', 'kapı önü'], ton: ['gündelik', 'sıcak', 'acı', 'komik'] }, `
-okuma bilmeyene mektup okumak
-mektupta yazanı yumuşatarak okumak
-gelmeyen mektup
-yanlış kişiye gelen mektup
-birine mektup yazdırmak
-eski tarihli bir haber
-haberi getiren kişiye kızmak
-haberin ağızdan ağıza değişmesi
-duyuru tahtasındaki kâğıt
-sevindirici haberi verecek kimse bulamamak`),
-G('bahçe ve ağaçlar', { yer: B, c: 1, ton: ['sıcak', 'gündelik', 'komik', 'acı'] }, `
-meyvesini vermeyen ağaç
-domatesi kimin yediği
-gölgede uyuyakalan yolcu
-ağaca kazınmış isimler
-fide dikmek ve büyüdüğünü görememek
-kuyunun suyu
-arı sokması
-ilk filiz
-çiçeğe ad vermek
-bahçedeki yeni bir şeyi beğenmemek
-yaprak süpürmenin boşuna olduğu`)];
-// Gündelik işler: yapan | yer | işler
+G('food', { yer: ['common room', 'common room', 'kitchen'], c: 1 }, `
+too much salt in the soup
+the dish everyone's mother made and nobody can get right
+the last piece of meat
+tasting something for the first time
+whether the bread is stale or fresh
+what to eat on the road
+sending a plate back
+arriving hungry and hiding it
+a custom before the meal
+not trusting the mushroom dish
+setting an extra plate
+someone who has sworn off a certain food
+what people ate in the famine
+whose region has the better cheese
+someone who eats an astonishing amount`),
+G('drink and coffee', { yer: S }, `
+whether the wine has been watered
+someone who changes when they drink
+someone trying to give up drink
+a serious argument about beer foam
+coffee being new, and not getting used to it
+how they take their tea
+the first time they got drunk
+whose name to raise a glass to
+reaching the bottom of the barrel
+a drinking debt
+saying drunk what they can't say sober
+sitting down with someone who drinks alone`),
+G('rooms and sleep', { yer: ['guest room', 'upstairs hallway', 'common room'], c: 1 }, `
+no rooms left, what now
+a roommate who snores
+something found under the pillow
+a noise in the night
+haggling over the room price
+two strangers forced to share a room
+a guest who always wants the same room
+the locked room nobody is ever given
+telling a dream
+someone who can't sleep and comes down at midnight
+not enough blankets
+the room facing the road and the room facing the garden
+asking to be woken early`),
+G('the road', { yer: ['common room', 'front door', 'stable'], c: 1 }, `
+which road is safer
+a cart stuck in the mud
+getting lost
+the long way round because of a broken bridge
+how many days they have been traveling
+a companion who suddenly disappeared
+something strange seen on the road
+a wrong signpost
+a traveler who won't say where they are going
+someone who died on the way and the grave they dug
+blistered feet
+leaving at night or in the morning
+someone out of their village for the first time
+someone who makes the same journey every year
+a destination that isn't there anymore
+the way home feeling longer`),
+G('animals', { yer: ['stable', 'stable', 'garden', 'front door'], c: 1 }, `
+a lame horse
+a dog that lost its owner
+what to look for when buying a horse
+the inn's cat
+a stubborn mule
+someone who has to sell their horse
+grieving for an animal
+wolves howling
+a hen that won't lay
+animals sensing things before people do
+whether to keep an old horse or put it down
+a thrown horseshoe
+a difficult horse that is calm with only one person
+a bird that got inside
+one sheep short in the count`),
+G('money and debt', { yer: S }, `
+asking to pay later
+who pays the bill
+being short-changed
+a false coin
+someone who comes to repay a debt years later
+where borrowing at interest ends
+someone whose purse was stolen
+leaving something as a pledge
+prices going up
+finding a small fortune
+a fight over an inheritance
+a tip that is too small or too large
+letting slip where they keep their money
+a worker who was never paid
+being rich once and poor now
+a stranger who buys everyone dinner`),
+G('work and craft', { yer: ['common room', 'common room', 'front door'], c: 1 }, `
+the hardest part of the job
+bad blood between master and apprentice
+not wanting the father's trade
+doing work nobody sees
+coming across something they made years ago
+a worse craftsman who earns more
+an injury from the work
+asking for a trade secret
+being refused work for being a woman, or young, or a foreigner
+finishing the last job and giving it up
+turning down a job
+a wrong measurement
+the smell of the trade that won't wash off
+a master whose hands have begun to shake
+working even in one's dreams
+an order nobody came to collect`),
+G('land and harvest', { yer: ['common room', 'common room', 'front door', 'garden'], rolS: ['soil'], c: 1 }, `
+no rain
+losing the field to the landowner
+neighbors helping at harvest
+having to eat the seed grain
+a boundary stone that moved
+locusts, hail, frost
+leaving the land for good
+trying a new kind of seed
+the death of the ox
+something old turned up by the plow
+whose tree it is
+a tax bigger than the harvest
+city people not understanding the village, and the other way round
+a fight over whose turn it is for the water`),
+G('the forest', { yer: S, rolS: ['forest'], c: 1 }, `
+getting lost in the woods and the rules of the woods
+feeling sorry for an animal they shot
+nursing a wounded animal
+talking about someone who lives in the forest
+which side of the tree the moss grows on
+poisonous plants
+the tree that must not be cut
+spending a night in the woods
+the wrong animal in the trap
+how quiet the forest is
+months alone beside a charcoal kiln
+finding a human footprint in the forest`),
+G('the mine', { yer: S, rolS: ['mine'] }, `
+getting out of a cave-in alive
+the friend who didn't get out
+the air down there, and the cough
+telling time in the dark
+wages being cut
+miners who put down their tools and walked out
+sounds heard underground
+not wanting a son to go down
+the first time down
+a rumor of a small vein of gold`),
+G('the sea', { yer: S, rolS: ['sea'], c: 1 }, `
+describing the sea to someone who has never seen it
+cargo thrown overboard in a storm
+a sunken ship
+customs of faraway countries
+the ones who wait on shore
+the smell of fish
+not being able to sleep on land
+the punishment for stealing on a ship
+finding the way by chart and stars
+what is done with those who die at sea
+someone left behind in a port
+a sailor who can't swim`),
+G('soldiers and war', { yer: ['common room', 'common room', 'stable', 'front door'], rolS: ['soldier'] }, `
+coming home and not being recognized
+not wanting to talk about the war
+talking about the war too much
+a moment shared with an enemy soldier
+signing up
+whether to run or stay
+taking a dead friend's things to the family
+disobeying an order
+falling asleep on watch
+people who got rich from the war
+an army passing through the village
+the jokes of someone who lost an arm or a leg
+the commander's mistake
+nobody knowing why the war started
+no letters from a soldier
+soldiers without work now that there is peace
+two people who once faced each other across a battlefield sharing a table`),
+G('palace and power', { yer: S }, `
+people who have never seen the king describing him
+a new decree
+who pays the taxes and who doesn't
+what it is like to work in the palace
+bribes
+an honest judge
+an unjust sentence
+someone who talks rebellion being hushed
+a noble sitting at a peasant's table
+a petition to the king
+whether the old king was better or the new one
+a bet on who will take the throne
+what the guard at the door thinks
+an official ashamed of his duty
+being thrown out of the palace`),
+G('crime', { yer: S, ton: ['everyday', 'funny', 'dark', 'painful'] }, `
+a purse gone from the table
+a thief explaining why they steal
+trying to sell stolen goods
+running into an old accomplice
+being mistaken for a wanted person
+recognizing a wanted person
+paying bandits to be left alone
+a good story told about a bandit
+realizing they have been swindled
+a swindler getting swindled
+loaded dice
+the silence of someone who watched a hanging
+years spent in prison
+someone else taking the blame
+who was behind a murder
+an old criminal trying to live honestly
+carrying contraband
+turning down a crooked offer`),
+G('fights and tension', { yer: ['common room', 'common room', 'front door', 'stable'], sert: 1, ton: ['everyday', 'funny', 'dark', 'painful'] }, `
+taking someone's seat
+a look that was taken the wrong way
+a spilled drink
+an insult to someone's home
+an insult to someone's mother or father
+a song cut short
+being accused of cheating
+being made to wait
+an old score reopened
+a drunk picking on people
+a slap on the back that went too far
+a knife laid on the table
+trying to pull two people apart
+picking up the broken pieces after a fight
+the morning after a beating
+choosing not to fight
+how far an insult may go
+waiting for an apology`),
+G('matters of the heart', { yer: ['common room', 'garden', 'front door', 'stable'], kadro: 'cift' }, `
+liking someone at first sight
+not being able to say it
+telling the wrong person
+realizing they are not wanted
+falling for someone who is only passing through
+someone waiting for them back home
+having to marry somebody else
+seeing an old love with a new husband or wife
+finding out they were cheated on
+hiding that they have cheated
+a plan to run away together
+the first words after a quarrel
+a marriage proposal
+a habit still being discovered after twenty years of marriage
+seeing off the one they love
+two friends in love with the same person
+someone who shows love by doing chores
+love that comes in old age
+a small lie to a loved one that keeps growing`),
+G('the hostesses and their tables', { yer: S, kadro: 'eglence' }, `
+a customer who only wants to talk
+that good company has its price
+putting a customer who goes too far in his place
+teaching someone to dance
+the money put aside, and what it is for
+hiding what she does for a living in letters home
+the weight of a secret a customer told her
+two hostesses looking out for each other
+thinking of giving up this work
+an answer to someone who looks down on her
+a customer who shows respect
+the end of a long night
+a mend in the dress
+an old acquaintance finding her here`),
+G('family', { yer: HER, kadro: 'aile' }, `
+what the father never said
+one child being favored over another
+running away from home and coming back
+who will look after the old parents
+the new bride and the mother-in-law
+the dead mother's cooking, sayings, songs
+being the stepchild
+paying a brother's debts
+the only thing they inherited
+making peace after years
+a marriage the family doesn't want
+finding out what the father did
+being the last of the family trade
+the first journey they have taken together`),
+G('with children', { yer: ['common room', 'garden', 'stable', 'kitchen'], kadro: 'cocuklu', c: 1, ton: ['warm', 'everyday', 'funny'] }, `
+a child's endless questions
+a lost toy
+wanting to pet the horse
+being afraid of the dark
+not liking the food
+a child repeating a word in the wrong place
+spilled milk
+asking for a story
+the first tooth to fall out
+counting the stars
+wanting to hide an animal and take it home
+a child's honesty embarrassing the grown-ups
+being bored of traveling
+the first day helping a craftsman
+sharing with a brother or sister
+learning letters
+a snowball
+a lost child who has been found`),
+G('grief and death', { yer: ['common room', 'garden', 'guest room', 'front door'], ton: ['painful', 'warm', 'dark'] }, `
+saying the dead person's name for the first time
+not knowing where the grave is
+not knowing what to do with their things
+being ashamed that the grieving is over
+admitting they can't grieve
+last words
+a traveler who died at the inn
+asking how to tell a child about a death
+coming back to the same place years later
+a sick person working out how long they have
+a funeral reached too late
+paying a dead person's debt
+a funeral where nobody cried`),
+G('illness and the body', { yer: ['common room', 'guest room', 'kitchen'], rolS: ['learning', 'inn', 'margin'], c: 1 }, `
+a tooth that has to come out
+a traveler with a fever
+whether it is catching or not
+an old wives' remedy that works
+an expensive medicine that doesn't
+stitching a wound
+eyes growing old
+getting used to a disability
+not trusting physicians
+hot water for a birth
+people who don't want a sick person at the inn
+forty cures for a headache
+corns, backs and knees`),
+G('weather and seasons', { yer: HER, c: 1 }, `
+the road closed by snow
+stranded by rain
+too hot to sleep
+who can tell a storm is coming
+the first snow
+spring cleaning
+finding the way in fog
+a tree struck by lightning
+a winter that won't end
+the temper of the wind
+a place in the shade
+a frozen well`),
+G('rumors and strange things', { yer: ['common room', 'common room', 'stable'], soylenti: 1 }, `
+a light that walks in the forest
+someone said to know the future
+a child whose touch heals
+the ghost of the inn
+a well that talks
+a knight who says he killed a dragon
+what an eclipse means
+a cursed object
+that the king is really dead
+treasure buried in the old ruin
+a lonely man taken for a werewolf
+knocking heard in the mine
+a dream that came true
+not believing in fortunes but listening anyway
+a woman driven out as a witch
+something odd seen in the sky`),
+G('beliefs and customs', { yer: ['common room', 'front door', 'kitchen'], c: 1 }, `
+never spitting in the hearth
+not standing on the threshold
+getting ready for Hearthnight
+whose name to say on Naming Night
+keeping a vow
+breaking an oath
+the keepers who stay silent for seven years
+losing one's faith
+laughing at another place's custom, then feeling ashamed
+a lucky charm
+telling a bad dream to running water
+the rules of being a guest`),
+G('music, tales and games', { yer: S, c: 1 }, `
+a song everyone knows with different words
+asking for a song nobody wants to hear
+not liking how the story ends
+the bard and a listener trading barbs
+hearing your own story in a song
+arm wrestling
+a slow, serious board game
+a trick taught over a game of stones
+a riddle
+someone with a fine voice who is too shy to sing
+a string that snaps
+a lying contest
+not knowing how to dance`),
+G('among the inn staff', { yer: ['kitchen', 'kitchen', 'cellar', 'garden', 'stable', 'common room'], kadro: 'calisan' }, `
+who was late today
+who broke the plate
+sharing out the tips
+passing a difficult customer to each other
+the innkeeper's mood today
+playing a prank on the new one
+asking for time off
+a meal eaten standing up
+a workmate who cries in secret
+wages that come late
+someone thinking of leaving
+getting ready in the morning
+closing-time talk
+whose turn it is to wash up
+naming customers by their habits
+what the inn was like in the old days
+covering for a sick workmate
+a former worker waiting at the door
+counting stock in the cellar
+a customer who says the same thing every day`),
+G('the innkeeper\'s business', { yer: S, kadro: 'han' }, `
+a customer who disputes the bill
+sending away someone who starts fights
+someone who wants to buy the inn
+whether to open the door to a fugitive
+a traveler with no money
+how far the inn's name has spread
+officials coming to count things
+being compared to another inn
+someone looking for work
+something left behind
+closing time
+someone wanting the whole common room for an occasion
+a stranger asking about the inn's former owner
+fear of fire
+keeping up with everyone on a crowded night`),
+G('cleaning, laundry, the bathhouse', { yer: ['bathhouse', 'garden', 'by the well', 'upstairs hallway'], ton: ['everyday', 'funny', 'warm', 'painful'] }, `
+a stain that won't come out
+something found in the laundry
+a traveler who hasn't washed in months
+running short of soap
+walking in with muddy boots
+gossip at the well
+pretending not to see a tear in someone's clothes
+clothes stolen during a bath
+nobody knowing who does the sweeping
+wine spilled in the bed
+a lice scare`),
+G('the past and regret', { yer: ['common room', 'common room', 'garden', 'stable'] }, `
+regretting something they never did
+regretting something they did
+who they wanted to be when young
+changing one's name
+walking past the old house
+trying to put right a wrong done to someone
+a place they can't go back to
+someone they never forgave
+a brave thing they never told anyone about
+admitting cowardice
+a question answered years later
+a promise to come back one day`),
+G('dreams for the future', { yer: ['common room', 'garden', 'front door'], c: 1, ton: ['warm', 'everyday', 'funny', 'painful'] }, `
+the shop they'll open one day
+a place they want to see
+someone who belittles their dream
+getting what they dreamed of and not being happy
+drawing the plan of their own house
+what they'd do if they were rich
+wanting to learn to read
+wanting to be remembered
+someone who says they have no dreams at all
+an abandoned dream coming up again`),
+G('strangers and prejudice', { yer: S }, `
+someone found out to be from the Farside
+being laughed at for an accent
+what people say about mountain folk
+misreading a foreigner's custom
+talking to someone from another country for the first time
+someone looked down on for looking poor
+someone hated for looking rich
+an honest person taken for a bandit
+making fun of someone who reads books
+trying so hard not to look at a disability that one stares
+living next door to an old enemy after the war`),
+G('friendship', { yer: HER, c: 1, ton: ['warm', 'everyday', 'funny', 'painful'] }, `
+not recognizing a friend after years
+a friend who has gone wrong
+telling a friend a hard truth
+borrowing from a friend
+getting two friends to make up
+a friendship made on the road
+being jealous of a friend's success
+laughing at the same joke for forty years
+doing a favor and hiding it
+seeing a friend off
+a friendship between old and young
+two people who can sit together without talking`),
+G('letters and news', { yer: ['common room', 'front door'], ton: ['everyday', 'warm', 'painful', 'funny'] }, `
+reading a letter to someone who can't read
+softening what the letter says while reading it aloud
+a letter that never came
+a letter that reached the wrong person
+having a letter written
+news that is long out of date
+being angry at the one who brings the news
+news changing from mouth to mouth
+a paper on the notice board
+having good news and nobody to tell`),
+G('garden and trees', { yer: B, c: 1, ton: ['warm', 'everyday', 'funny', 'painful'] }, `
+a tree that won't bear fruit
+who ate the tomatoes
+a traveler asleep in the shade
+names carved into the tree
+planting a seedling and not being there to see it grow
+the taste of the well water
+a bee sting
+the first shoot
+naming a flower
+not liking something new in the garden
+how pointless it is to sweep up leaves`)];
+// Everyday chores: who | where | what
 exports.is = [
-['aşçı', 'mutfak', `hamur yoğurmak
-ekmek pişirmek
-çorba kaynatmak
-et doğramak
-balık ayıklamak
-soğan soymak
-tencere ovmak
-turşu kurmak
-peynir mayalamak
-reçel kaynatmak
-baharat dövmek
-ocağa odun atmak
-kilerden erzak çıkarmak
-yemeğin tadına bakmak
-sebze ayıklamak
-tavuk yolmak
-et tütsülemek
-yağ eritmek
-kazan taşımak
-mercimek ayıklamak
-yumurta kırmak
-bıçak bilemek
-çalışanlara sofra kurmak
-artan yemeği ayırmak`],
-['garson', 'salon', `sipariş almak
-tepsi taşımak
-masayı silmek
-bardak dizmek
-dökülen içkiyi temizlemek
-hesap toplamak
-mum yakmak
-yeni geleni karşılamak
-masaları birleştirmek
-boş tabakları toplamak
-sarhoşu oturtmak
-bir kavgayı lafla dağıtmak
-sandalye düzeltmek
-şarap doldurmak
-unutulan eşyayı sahibine yetiştirmek
-kilerden fıçı yuvarlamak
-veresiye defterine yazdırmak
-kapıyı kapatıp soğuğu kesmek`],
-['temizlikçi', 'üst kat', `oda süpürmek
-çarşaf değiştirmek
-yastık havalandırmak
-merdiven silmek
-cam silmek
-yatak altından eşya çıkarmak
-mum artıklarını toplamak
-kapı kolunu parlatmak
-kova taşımak
-döşek dövmek
-unutulan eşyayı sandığa koymak
-toz almak
-halı çırpmak
-fare deliğini tıkamak`],
-['seyis', 'ahır', `at tımarlamak
-yem vermek
-saman taşımak
-nal kontrol etmek
-eyer onarmak
-atı yürütmek
-su doldurmak
-ahırı süpürmek
-huysuz atı sakinleştirmek
-araba yıkamak
-tekerlek yağlamak
-gelen atı içeri almak
-giden atı eyerlemek
-samanlıktan yolcu uyandırmak
-fener asmak
-doğum yapan kısrağın başında beklemek`],
-['hancı', 'salon', `kasayı saymak
-fıçıyı yoklamak
-hanın kapısını açmak
-ocağı beslemek
-müşteri selamlamak
-oda anahtarı vermek
-veresiye defterine bakmak
-kırık sandalyeyi onarmak
-tabelayı düzeltmek
-sorun çıkaranı kapıya götürmek
-tedarikçiyle pazarlık etmek
-gece mumları söndürmek
-duyuru tahtasına kâğıt asmak
-bir yolcunun derdini dinlemek
-bahçeyi dolaşmak
-çalışanların ücretini vermek`],
-['ozan', 'salon', `saz akort etmek
-türkü söylemek
-yeni bir türkü denemek
-kopan teli değiştirmek
-istek almak
-şapka dolaştırmak
-masadan masaya dolaşmak
-sessizce söz yazmak
-dansa ritim tutmak
-sesini dinlendirmek için ıhlamur içmek`],
-['eğlence kızı', 'salon', `müşteriyle sohbet etmek
-dans etmek
-türküye eşlik etmek
-dertli birini dinlemek
-elbise yamamak
-saç taramak
-oyuna katılmak
-haddini aşanı uzaklaştırmak
-parasını saymak
-arkadaşının saçını örmek
-bahçede ayaklarını dinlendirmek
-aynanın karşısında prova yapmak`],
-['yaşlı içkici', 'salon', `sandalyesine yerleşmek
-kapıya bakmak
-kadehini doldurtmak
-kendi kendine konuşmak
-masada uyuyakalmak
-eski parasını saymak
-bir gence öğüt vermek
-pencereden havaya bakmak
-ekmeğini bölmek`],
-['yolcu', 'salon', `ocak başında ısınmak
-çizmelerini kurutmak
-çorba içmek
-ekmeğini suya bandırmak
-heybesini karıştırmak
-harita açmak
-mektup yazmak
-masada uyuklamak
-zar oynamak
-taş oyunu oynamak
-bilek güreşi yapmak
-arkadaşını beklemek
-yarasını sarmak
-kesesini saymak
-kahve içmek
-su istemek
-duyuru tahtasını okumak
-yan masaya laf atmak
-yemeğini paylaşmak
-türküye katılmak
-ayağını ovmak
-eşyasının başında nöbet tutmak
-oda pazarlığı yapmak
-şapkasını kurutmak`],
-['yolcu', 'bahçe', `kuyudan su içmek
-yüzünü yıkamak
-gölgede uyumak
-çamaşır yıkamak
-armut koparmak
-yıldızlara bakmak
-atını sulamak
-çiçek koklamak
-kedi sevmek
-nefes almaya çıkmak
-yağmuru izlemek
-taş sektirmek
-ağaca adını kazımak
-bankta mektup okumak`],
-['yolcu', 'oda', `yatağı yoklamak
-pencereyi açmak
-eşyasını yerleştirmek
-kapıyı içeriden tutmak
-çorap yamamak
-günlük tutmak
-mum yakıp sessizce oturmak
-uyuyamayıp dolaşmak
-sabah toplanmak
-yastığın altına bir şey saklamak
-gömlek kurutmak`],
-['yolcu', 'kapı önü', `yük indirmek
-yük bağlamak
-vedalaşmak
-yol sormak
-havaya bakmak
-araba beklemek
-tekerlek değiştirmek
-kapıda bekleyen köpeği beslemek
-çizmesinin çamurunu kazımak
-yola çıkmak`],
-['bir han çalışanı', 'bahçe', `sebze sulamak
-domates toplamak
-ot yolmak
-yumurta toplamak
-tavuk yemlemek
-çamaşır asmak
-çamaşır toplamak
-odun kırmak
-odun istiflemek
-yaprak süpürmek
-kuyudan su çekmek
-çit onarmak
-fide dikmek
-kümesi temizlemek
-kar kürümek
-buzlu yola kül dökmek
-hamamın suyunu ısıtmak
-arı kovanına bakmak
-armutları sepete dizmek
-kompost çukurunu karıştırmak`],
-['bir zanaatçı', 'kapı önü', `kopan kayışı dikmek
-tabelayı boyamak
-çatıya kiremit koymak
-kapı menteşesini değiştirmek
-at nallamak
-fıçı çemberlemek
-sandalye yapmak
-bıçak bileyip satmak
-baca temizlemek
-pencere camı takmak
-yol levhasını doğrultmak
-sergi açıp mal göstermek`]].map(([kim, yer, t]) => ({ kim, yer, t: L(t) }));
-// Handa olan olaylar (sonucu sabit değil)
+['cook', 'kitchen', `kneading dough
+baking bread
+simmering soup
+cutting up meat
+gutting fish
+peeling onions
+scrubbing pots
+putting up pickles
+setting cheese
+boiling jam
+pounding spices
+feeding the kitchen fire
+fetching supplies from the cellar
+tasting the food
+picking over greens
+plucking a chicken
+smoking meat
+rendering fat
+carrying a cauldron
+sorting lentils
+cracking eggs
+sharpening knives
+setting the staff table
+putting leftovers aside`],
+['server', 'common room', `taking an order
+carrying a tray
+wiping a table
+lining up glasses
+mopping up a spilled drink
+collecting the bill
+lighting candles
+greeting a new arrival
+pushing tables together
+clearing empty plates
+getting a drunk to sit down
+talking a fight down
+straightening chairs
+pouring wine
+running after someone with something they forgot
+rolling a barrel up from the cellar
+having a debt written down
+shutting the door against the cold`],
+['cleaner', 'upstairs', `sweeping a room
+changing sheets
+airing pillows
+washing the stairs
+cleaning a window
+finding things under a bed
+collecting candle stubs
+polishing a door handle
+carrying buckets
+beating a mattress
+putting a forgotten thing in the chest
+dusting
+shaking out a rug
+blocking a mouse hole`],
+['stablehand', 'stable', `grooming a horse
+feeding the horses
+carrying straw
+checking a hoof
+mending a saddle
+walking a horse
+filling the trough
+sweeping the stable
+calming a difficult horse
+washing a cart
+greasing a wheel
+bringing in a new horse
+saddling a departing horse
+waking a traveler in the hayloft
+hanging a lantern
+sitting up with a mare in foal`],
+['innkeeper', 'common room', `counting the takings
+checking a barrel
+opening up the inn
+tending the hearth
+greeting customers
+handing over a room key
+going through the debt book
+mending a broken chair
+straightening the sign
+walking a troublemaker to the door
+haggling with a supplier
+putting out the candles at night
+pinning a paper on the notice board
+hearing out a traveler's troubles
+walking round the garden
+paying the staff`],
+['bard', 'common room', `tuning the lute
+singing a song
+trying out a new song
+replacing a broken string
+taking a request
+passing the hat
+going from table to table
+quietly writing lyrics
+keeping time for the dancers
+drinking linden tea to rest the voice`],
+['hostess', 'common room', `chatting with a customer
+dancing
+joining in a song
+listening to someone's troubles
+mending a dress
+combing her hair
+joining a game
+seeing off someone who goes too far
+counting her money
+braiding a friend's hair
+resting her feet in the garden
+practicing a dance step alone`],
+['old drunk', 'common room', `settling into the chair
+watching the door
+getting the cup refilled
+talking to nobody in particular
+falling asleep at the table
+counting old coins
+giving a young person advice
+looking at the weather through the window
+breaking the bread in two`],
+['traveler', 'common room', `warming up by the hearth
+drying boots
+eating soup
+dipping bread in broth
+digging through a saddlebag
+unfolding a map
+writing a letter
+dozing at the table
+playing dice
+playing a game of stones
+arm wrestling
+waiting for a friend
+bandaging a wound
+counting the coins in a purse
+drinking coffee
+asking for water
+reading the notice board
+chatting up the next table
+sharing a meal
+joining in a song
+rubbing a sore foot
+guarding their baggage
+haggling over a room
+drying a hat`],
+['traveler', 'garden', `drinking from the well
+washing their face
+sleeping in the shade
+washing clothes
+picking a pear
+looking at the stars
+watering a horse
+smelling a flower
+petting the cat
+stepping out for air
+watching the rain
+skipping stones
+carving a name in the tree
+reading a letter on the bench`],
+['traveler', 'guest room', `testing the bed
+opening the window
+unpacking
+wedging the door shut from inside
+darning a sock
+keeping a diary
+lighting a candle and sitting quietly
+pacing, unable to sleep
+packing in the morning
+hiding something under the pillow
+hanging a shirt to dry`],
+['traveler', 'front door', `unloading
+tying down a load
+saying goodbye
+asking the way
+looking at the sky
+waiting for a cart
+changing a wheel
+feeding the dog at the door
+scraping mud off boots
+setting off`],
+['one of the inn staff', 'garden', `watering vegetables
+picking tomatoes
+weeding
+collecting eggs
+feeding the chickens
+hanging out washing
+taking in washing
+chopping wood
+stacking wood
+sweeping leaves
+drawing water from the well
+mending the fence
+planting seedlings
+cleaning the coop
+shoveling snow
+scattering ash on ice
+heating water for the bathhouse
+checking the beehive
+laying pears in a basket
+turning the compost`],
+['a craftsman', 'front door', `sewing up a broken strap
+painting the sign
+laying a roof tile
+changing a door hinge
+shoeing a horse
+hooping a barrel
+making a chair
+sharpening and selling knives
+cleaning the chimney
+fitting a windowpane
+straightening the signpost
+setting out wares`]].map(([kim, yer, t]) => ({ kim, yer, t: L(t) }));
+// Events at the inn (outcome is never fixed)
 exports.olay = L(`
-aranan biri handa saklanır, muhafızlar kapıdadır
-kar üç gün yolu kapatır
-iki düşman aile aynı gece aynı salonda
-bir doğum başlar
-yaşlı bir yolcu uyanmaz
-kasadaki para eksik çıkar
-ocak neredeyse söner
-küçük bir yangın çıkar
-kavga büyür, masa kırılır
-yargıç salonda mahkeme kurar
-bir düğün alayı mahsur kalır
-kılık değiştirmiş önemli biri tanınır
-vergi memuru fıçıları sayar
-bir yolcu parasını ödeyemez, çalışmayı önerir
-kervan bütün odaları kapatır
-ozanla başka bir ozan atışır
-bir sandık sahipsiz kalır
-sahipsiz sandığın sahibi gelir
-hanın kedisi kaybolur
-kuyunun suyu bulanır
-kilerde fare istilası
-bir müşteri zehirlendiğini sanır
-sahte hekim iş tutar
-asker toplayanlar gelir
-yaralı bir asker kapıya düşer
-bir anne oğlunu sorar
-nişanlısından kaçan biri sığınır
-kovalayan nişanlı gelir
-iki yolcu aynı eşyanın kendisinin olduğunu söyler
-zar masasında büyük kayıp
-bir hırsız suçüstü yakalanır
-yanlış kişi hırsız sanılır
-eşkıya haraç ister
-eşkıya kimseye dokunmadan yemek yer
-falcının dediği çıkar
-fırtına çatıyı uçurur
-ahırda bir at doğurur
-bir at çalınır
-gizli bir mektup düşer, biri bulur
-yıllar önce kaybolmuş biri çıkagelir
-bir çalışan işi bırakır
-yeni bir çalışan denenir
-hanın yemeği bir soyluya beğendirilmeye çalışılır
-bir kervancı hastalanır, bulaşmasından korkulur
-gezgin tiyatro salonda oyun kurar
-oyunun içinde bir gerçek söylenir
-sarhoş biri herkesin sırrını söyler
-bir çift barışır
-bir çift ayrılır
-borcunu ödemeye gelen biri
-bir çocuk kaybolur ve sağ salim bulunur
-elçi ile köylü aynı masada kalır
-kitap yüzünden aranan bir yolcu
-bahçede eski bir şey bulunur
-kapalı odadan ses gelir
-ordunun öncüleri yer ayırtır
-kralın geçeceği söylenir, geçmez
-kralın geçmeyeceği söylenir, geçer
-hanı satın alma teklifi
-rakip han dedikodu yayar
-bir yolcu ömür boyu yemeğinin parasını peşin verir
-Ocak Gecesi kutlaması
-Ad Gecesi, adlar söylenir
-Uzun Sofra kurulur
-Eşik Günü kapılar boyanır
-herkesin sustuğu bir akşam
-bir şaka fazla ileri gider
-dilenci sanılan biri zengin çıkar
-zengin sanılan biri beş parasız çıkar
-mahkûm ile muhafızı yemek yer
-mahkûm kaçar
-mahkûm kaçabilecekken kaçmaz
-bir köpek kapıdan ayrılmaz
-kara haber gelir
-müjde gelir
-kıtlıkta kapıya yığılanlar
-göçmen aileler bahçede geceler
-su baskını kileri vurur
-bir çalışan hastalanır
-bir çalışanın akrabası gelir
-bir çalışanın sırrı sezilir
-salonda karanlık, bütün mumlar biter
-fazla pişen yemek komşulara dağıtılır
-bir yolcu hanın adını kötüler
-bir ressam hanı çizer
-bilek güreşinde beklenmedik kazanan
-müşteriler greve giden madencilerle ekmeğini böler
-bir silah yemekte masaya konur
-gece yarısı üç kez çalınan kapı
-bir yolcu kendi mezar taşını taşıyordur
-kaçak mal kilerde bulunur
-bir rüya yüzünden yola çıkmayan yolcu
-iki yalancı birbirine yakalanır
-hanın eski sahibinin torunu gelir
-sabah odasında olmayan yolcu
-salonda unutulan bir defter
-bir müzik aleti kırılır
-bir hediye yanlış kişiye verilir
-çalınan şey geri konur
-komşu köyler arasında yumurta savaşı
-bir kuş içeri girer, uğur mu değil mi tartışılır
-dondurucu gecede kapıya bırakılan köpek yavruları
-eski bir asker komutanını tanır`);
-// Dışarıdan haber zincirleri: kaynak | tohum
+a wanted person hides at the inn while guards stand at the door
+snow closes the road for three days
+two feuding families in the same room on the same night
+a birth begins
+an old traveler doesn't wake up
+the takings come up short
+the hearth almost goes out
+a small fire breaks out
+a fight gets out of hand and a table is smashed
+a judge holds court in the common room
+a wedding party is stranded
+someone important in disguise is recognized
+the tax collector counts the barrels
+a traveler who can't pay offers to work
+a caravan takes every room
+the bard and a rival bard compete
+a chest nobody claims
+the owner of the unclaimed chest arrives
+the inn's cat goes missing
+the well water turns cloudy
+mice overrun the cellar
+a customer thinks they have been poisoned
+a fake physician goes into business
+recruiters arrive
+a wounded soldier collapses at the door
+a mother asks after her son
+someone fleeing their betrothed takes shelter
+the abandoned betrothed arrives
+two travelers claim the same object
+a big loss at dice
+a thief is caught in the act
+the wrong person is taken for a thief
+bandits demand protection money
+a bandit eats supper and harms nobody
+what the fortune-teller said comes true
+a storm takes part of the roof
+a foal is born in the stable
+a horse is stolen
+a secret letter is dropped and somebody finds it
+someone missing for years turns up
+one of the staff quits
+a new worker is tried out
+the inn tries to impress a noble with its food
+a caravan driver falls ill and people fear it is catching
+traveling actors put on a play in the common room
+a truth is spoken inside the play
+a drunk tells everybody's secrets
+a couple makes up
+a couple parts
+someone comes to repay a debt
+a child goes missing and is found safe
+an envoy and a peasant end up at the same table
+a traveler wanted because of a book
+something old is dug up in the garden
+a sound comes from the locked room
+an army's vanguard reserves beds
+the king is said to be passing, and doesn't
+the king is said not to be passing, and does
+an offer to buy the inn
+a rival inn spreads gossip
+a traveler pays for a lifetime of meals in advance
+Hearthnight is celebrated
+Naming Night, the names are spoken
+the Long Table is laid
+Threshold Day, the doors are painted
+an evening when everybody falls silent
+a joke goes too far
+someone taken for a beggar turns out to be rich
+someone taken for rich turns out to be penniless
+a prisoner and the guard have supper
+a prisoner escapes
+a prisoner could escape and doesn't
+a dog won't leave the doorstep
+terrible news arrives
+wonderful news arrives
+hungry people crowd the door in the famine
+migrant families spend the night in the garden
+a flood gets into the cellar
+one of the staff falls ill
+a relative of one of the staff comes
+a staff member's secret is sensed
+every candle runs out and the room goes dark
+too much food is cooked and shared with the neighbors
+a traveler badmouths the inn
+a painter draws the inn
+an unlikely winner at arm wrestling
+customers share their bread with striking miners
+a weapon is laid on the table during supper
+three knocks after midnight
+a traveler is hauling their own gravestone
+contraband is found in the cellar
+a traveler won't set out because of a dream
+two liars catch each other
+the former owner's grandchild turns up
+a traveler is gone in the morning
+a notebook is left in the common room
+an instrument is broken
+a gift goes to the wrong person
+something stolen is put back
+an egg fight between two villages
+a bird gets in and they argue whether it is lucky
+puppies left at the door on a freezing night
+an old soldier recognizes his commander`);
+// News from outside: source | seed
 exports.haber = L(`
-Taçkale|kral bir ay görünmüyor
-Taçkale|yeni bir vergi
-Taçkale|sarayda bir zehirlenme şüphesi
-Taçkale|kraliçenin kaybolan yüzüğü
-Taçkale|büyük kütüphanede yangın
-Taçkale|bir yargıcın görevden alınması
-Taçkale|ekmek fiyatına isyan
-Taçkale|bir kule yıkılır
-Taçkale|soylular arasında düello
-Taçkale|saray aşçısı aranıyor
-Taçkale|kralın evleneceği söylenen kişi
-Taçkale|idam edilecek birinin affı
-Taçkale|yabancı elçinin getirdiği garip hediye
-Taçkale|turnuva
-Taçkale|bir dilencinin prens çıkması
-Taçkale|loncaların kavgası
-Taçkale|çan çalması gereken saatte çalmıyor
-Taçkale|gece bekçilerinin gördüğü şey
-Kırkgemi|kayıp gemi geri döndü, mürettebatı yok
-Kırkgemi|tuz tekeli
-Kırkgemi|uzak ülkeden gelen tuhaf bir meyve
-Kırkgemi|limana vuran balina
-Kırkgemi|korsan söylentisi
-Kırkgemi|zar evine baskın
-Kırkgemi|fener bekçisinin ortadan kaybolması
-Kırkgemi|bir tüccarın batması
-Kırkgemi|yeni bir hastalık şüphesiyle bekletilen gemi
-Kırkgemi|rıhtım işçilerinin iş bırakması
-Kırkgemi|denizden çıkan heykel
-Kırkgemi|en zengin tüccarın evlenmesi
-Kırkgemi|sahte harita satan biri
-Kırkgemi|büyük fırtına
-Sağır Orman|avcılar ayak izi buldu, neye ait olduğu bilinmiyor
-Sağır Orman|eşkıya tahsildarın yolunu kesti
-Sağır Orman|kaybolan bir oduncu
-Sağır Orman|geceleri yürüyen ışık
-Sağır Orman|kurtlar köye indi
-Sağır Orman|ormanda kurulan gizli köy
-Sağır Orman|büyük yangın
-Sağır Orman|kesilen kutsal ağaç
-Sağır Orman|ormandan çıkan ve konuşmayan biri
-Sağır Orman|hazine arayanlar
-Sağır Orman|avcılarla kömürcülerin kavgası
-Kurtgeçit|sınırda vurulan nöbetçi
-Kurtgeçit|barış görüşmesi
-Kurtgeçit|asker toplanacağı söylentisi
-Kurtgeçit|kaçak geçiren bir çete
-Kurtgeçit|sınırın iki yanından bir çiftin evlenmesi
-Kurtgeçit|geçidi kapatan çığ
-Kurtgeçit|komutanın emre uymaması
-Kurtgeçit|esir değişimi
-Kurtgeçit|kaleye sığınan Öteyakalı köylüler
-Kurtgeçit|iki taraf askerlerinin top oynaması
-Geçsu|köprünün yeniden yapılması
-Geçsu|nehrin taşması
-Geçsu|tarlada bulunan eski savaş eşyası
-Geçsu|yıkık köprüde duyulan sesler
-Geçsu|kayıkçının ücreti iki katına çıkarması
-Geçsu|nehirden çıkan sandık
-Körocak|madende göçük
-Körocak|madencilerin yürüyüşü
-Körocak|yeni bir damar bulundu
-Körocak|madende çocuk çalıştırılmasına karşı çıkan ustabaşı
-Körocak|öksürük hastalığı
-Körocak|maden sahibinin kaçması
-Körocak|duvardan gelen vuruşlar
-Körocak|yer altında bulunan eski oda
-Tozlu|ağa ile köylülerin davası
-Tozlu|köyün kuyusunun kuruması
-Tozlu|köye yağan garip renkli yağmur
-Tozlu|yüz yaşındaki kadının evlenmesi
-Tozlu|köyler arası güreşte kavga
-Tozlu|tarlaya çöken çekirge
-Eğridere|değirmenin yanması
-Eğridere|iki komşunun on yıllık davası
-Eğridere|kasapta bulunan altın yüzük
-Eğridere|köyün delisi bilinen adamın haklı çıkması
-Eğridere|düğünde kaybolan gelin
-Eğridere|rekor büyüklükte kabak
-Eğridere|muhtarın eşeğinin çalınması
-Eğridere|kuyudan konuşan ses
-Suskunlar|bekçilerin sessizliğini bozması
-Suskunlar|ocağın renginin değişmesi
-Suskunlar|yeni başrahip seçimi
-Suskunlar|bekçiliğe kabul edilen tartışmalı biri
-Suskunlar|adak paralarının kaybolması
-Yollar|köprü bekçisinin rüşveti
-Yollar|kervan soygunu
-Yollar|yolda kurulan sahte denetim noktası
-Yollar|gezici hastalık, köyler kapılarını kapatıyor
-Yollar|herkese iyilik yapıp ad vermeyen biri
-Yollar|yol kesen kimsesiz askerler
-Yollar|gezgin tiyatronun yasaklanan oyunu
-Yollar|bir falcının tutan üç kehaneti
-Yollar|kaybolan haberci
-Yollar|iki hanın müşteri kavgası
-Yollar|sahte para dolaşıyor
-Yollar|göç eden aileler
-Öteyaka|Öteyaka'da taht kavgası
-Öteyaka|Öteyaka'da kıtlık
-Öteyaka|Öteyakalı bir hekimin salgını durdurması
-Öteyaka|Öteyaka'nın bizi nasıl anlattığı
-Öteyaka|kaçıp gelen bir Öteyakalı soylu`).map(x => x.split('|'));
-exports.asama = ['ilk duyuluş', 'büyüyor', 'doruk', 'sonuç', 'aylar sonra yankısı'];
+Crownhold|the king has not been seen for a month
+Crownhold|a new tax
+Crownhold|suspicion of a poisoning at the palace
+Crownhold|the queen's lost ring
+Crownhold|a fire in the great library
+Crownhold|a judge removed from office
+Crownhold|a riot over the price of bread
+Crownhold|a tower collapses
+Crownhold|a duel between nobles
+Crownhold|the palace is looking for a cook
+Crownhold|whom the king is said to be marrying
+Crownhold|a pardon for someone about to be executed
+Crownhold|the foreign envoy's odd gift
+Crownhold|a tournament
+Crownhold|a beggar turns out to be a prince
+Crownhold|a quarrel between the guilds
+Crownhold|the great bell rings at the wrong hour
+Crownhold|what the night watch saw
+Saltmere|a missing ship came back without its crew
+Saltmere|one man controls all the salt
+Saltmere|a strange fruit from a faraway country
+Saltmere|a whale washed up in the harbor
+Saltmere|talk of pirates
+Saltmere|a raid on the dice houses
+Saltmere|the lighthouse keeper has disappeared
+Saltmere|a merchant goes bankrupt
+Saltmere|a ship held off shore for fear of disease
+Saltmere|the dockers stop work
+Saltmere|a statue pulled out of the sea
+Saltmere|the richest merchant marries
+Saltmere|someone selling false maps
+Saltmere|the great storm
+the Hushwood|hunters found tracks nobody can name
+the Hushwood|bandits stopped the tax wagon
+the Hushwood|a woodcutter who vanished
+the Hushwood|the light that walks at night
+the Hushwood|wolves came down to the village
+the Hushwood|a secret village in the forest
+the Hushwood|the great fire
+the Hushwood|a sacred tree cut down
+the Hushwood|someone came out of the forest and does not speak
+the Hushwood|treasure hunters
+the Hushwood|hunters and charcoal burners at odds
+Wolfgate|a sentry shot at the border
+Wolfgate|peace talks
+Wolfgate|word that soldiers will be called up
+Wolfgate|a gang taking people across the border
+Wolfgate|a couple from both sides of the border marry
+Wolfgate|an avalanche closes the pass
+Wolfgate|the commander disobeys an order
+Wolfgate|an exchange of prisoners
+Wolfgate|Farside villagers take refuge in the fort
+Wolfgate|soldiers of both sides play ball together
+Fordwater|the bridge is to be rebuilt
+Fordwater|the river floods
+Fordwater|old war gear found in a field
+Fordwater|voices heard at the ruined bridge
+Fordwater|the ferryman doubles his price
+Fordwater|a chest pulled from the river
+Blackpit|a cave-in at the mine
+Blackpit|the miners' march
+Blackpit|a new vein is found
+Blackpit|a foreman who refuses to let children work underground
+Blackpit|the coughing sickness
+Blackpit|the mine owner runs off
+Blackpit|knocking from inside the wall
+Blackpit|an old chamber found underground
+Dustwick|the landowner and the villagers go to court
+Dustwick|the village well runs dry
+Dustwick|strangely colored rain on the village
+Dustwick|a hundred-year-old woman gets married
+Dustwick|a wrestling match between villages ends in a brawl
+Dustwick|locusts on the fields
+Crookbrook|the mill burns down
+Crookbrook|two neighbors and their ten-year lawsuit
+Crookbrook|a gold ring found at the butcher's
+Crookbrook|the man they called the village fool turns out to be right
+Crookbrook|a bride who vanished at her wedding
+Crookbrook|a pumpkin of record size
+Crookbrook|the village head's donkey is stolen
+Crookbrook|a voice that speaks from the well
+the Silents|the keepers break their silence
+the Silents|the flame of the Hearth changes color
+the Silents|a new high keeper is chosen
+the Silents|a much-disputed new keeper
+the Silents|the offering money goes missing
+the roads|the bridge keeper's bribes
+the roads|a caravan robbed
+the roads|a false checkpoint on the road
+the roads|a sickness going round, villages shutting their gates
+the roads|someone who helps everybody and gives no name
+the roads|masterless soldiers holding up travelers
+the roads|the traveling actors' banned play
+the roads|a fortune-teller whose three predictions came true
+the roads|a messenger who vanished
+the roads|two inns fighting over customers
+the roads|false coins going round
+the roads|families on the move
+the Farside|a struggle for the throne in the Farside
+the Farside|famine in the Farside
+the Farside|a Farside physician stops an epidemic
+the Farside|what they say about us in the Farside
+the Farside|a Farside noble who fled to us`).map(x => x.split('|'));
+exports.asama = ['first heard', 'growing', 'at its height', 'outcome', 'echo, months later'];
 exports.kivilcim = L(`
-veresiye defteri
-boş bir şarap fıçısı
-ocaktaki kor
-kapıdaki zil
-duyuru tahtasındaki yırtık kâğıt
-bardağın dibindeki tortu
-mum isi
-masaya kazınmış bir isim
-eyer kokusu
-koridordaki ayak sesi
-zar sesi
-kırık saz teli
-tezgâhtaki çentik
-unutulmuş bir şemsiye
-yol tozu
-dışarıda kişneyen at
-süpürülmüş bir köşe
-Dört Numara'nın kapısı
-armut ağacı
-mühür kırığı
-paslı bir miğfer
-yarısı içilmiş kadeh
-kapı aralığından giren soğuk
-bir çuval mercimek
-nal izi`);
+the debt book
+an empty wine barrel
+an ember in the hearth
+the bell over the door
+a torn paper on the notice board
+dregs at the bottom of the cup
+candle soot
+a name carved into the table
+the smell of saddle leather
+footsteps in the hallway
+the rattle of dice
+a broken lute string
+a notch in the counter
+a forgotten umbrella
+road dust
+a horse neighing outside
+a freshly swept corner
+the door of Room Four
+the pear tree
+a broken seal
+a rusty helmet
+a cup left half full
+a draft under the door
+a sack of lentils
+a hoofprint`);

@@ -2,6 +2,8 @@
 
 Bu klasör öbür bilgisayardaki Claude'a verilecek. İçinde ne yazacağı, nasıl yazacağı ve kendi kendini nasıl denetleyeceği var.
 
+Önce her şey İngilizce yazılır, sonra sırayla Türkçe, İspanyolca, Fransızca, Almanca, Portekizce, İtalyanca ve Japoncaya uyarlanır.
+
 ## Hazırlık
 
 1. **Claude Code** kurulu ve giriş yapılmış olsun. Terminalde `claude update` ile güncelle.
@@ -35,8 +37,8 @@ ultracode: devam, KOMUT.md
 
 ## Kontrol
 
-İlk dalga bitince `cikti/DENEME.txt` çıkar, 30 örnek vardır. Beğenmezsen `Esc` ile durdur, neyi beğenmediğini yaz.
+İlk dalga bitince `cikti/DENEME.txt` çıkar, 30 örnek vardır, her birinin altında Türkçesi yazar. Beğenmezsen `Esc` ile durdur, neyi beğenmediğini yaz.
 
 ## Bitince
 
-Klasörde `TESLIM.zip` oluşur. Onu buraya geri getir. Yarıda görmek istersen "şimdiye kadarkini ver" yaz, `ARA-TESLIM.zip` yapar.
+Her dil bittikçe klasörde ayrı bir dosya oluşur: `TESLIM-en.zip`, `TESLIM-tr.zip`... Beklemeden getirebilirsin. Hepsi bitince `TESLIM.zip` çıkar, içinde bütün diller vardır. Yarıda görmek istersen "şimdiye kadarkini ver" yaz, `ARA-TESLIM.zip` yapar.
