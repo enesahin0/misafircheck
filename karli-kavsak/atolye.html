@@ -29,7 +29,7 @@ button[aria-pressed=true]{background:var(--isik);color:#231a0c;box-shadow:none}
 <header><h1 id="ad">Motor atölyesi</h1><p id="ipucu"></p></header>
 <nav><div class="grup" id="masa"></div><button id="don" aria-pressed="true">Döndür</button><button id="katman">Katman: son</button><button id="bastan">Baştan</button></nav>
 <div id="hata" hidden>Bu sayfa WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
-<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/anadolu.js"></script><script src="motor/mimari.js"></script><script src="oyun.js"></script><script src="motor/patlama.js"></script><script src="atolye.js"></script>
+<script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/anadolu.js"></script><script src="motor/mimari.js"></script><script src="oyun.js"></script><script src="motor/patlama.js"></script><script src="motor/yasam.js"></script><script src="atolye.js"></script>
 <script>{
 const $ = i => document.getElementById(i), cv = $('c'); let g;
 try { g = window.OYUN = new Atolye(cv); } catch (e) { console.error(e); $('hata').hidden = false; }

@@ -36,6 +36,14 @@ function kamyon(cab, box, stripe) {
   return { s, L, W, H: 3.3, m: 7800, com: 1.05, wb: [2.95, -2.1, -3.05], track: 1.02, r: .5, sag: .22, damp: .15, rest: .54, power: 3.6, vmax: 25 };
 }
 // Akaryakıt tankeri: kamyon şasisi üstünde oval tank. Kare kesit elipse yuvarlanır, bölme halkaları ve üst geçit okunur.
+function cip(boya, branda) { // arazi cipi: açık çamurluk, dik ızgara, bez tente, arkada yedek teker
+  const s = new Shape(), K = shade(boya, .72), C = rgb(120, 126, 118);
+  s.grid([-1.72, -.7, .3, 1.7], [-.62, -.2, .2, .62], [.46, .72, 1.02], (x, y, w) => [x, y * (x > .3 ? .8 : 1.12), w], (f, i, j) => f === 'alt' ? ALTI : f === 'on' ? (j === 1 ? (i === 1 ? K : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : PLASTIK) : f === 'arka' ? (j === 0 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : K) : f === 'ust' ? { c: shade(boya, 1.1), pan: i === 2 ? 'kaput' : 0 } : j ? boya : K);
+  for (const y of [-1, 1]) { s.box(.62, y * .62 - .14, .84, 1.72, y * .62 + .14, .94, K); s.box(-1.6, y * .7 - .1, .84, -.6, y * .7 + .1, .94, K); }
+  s.grid([-1.66, -.75, .1, .3], [-.68, 0, .68], [1.02, 1.12, 1.52, 1.72], (x, y, w) => [x + (x > .2 ? -(w - 1.02) * .2 : 0), y * (w > 1.6 ? .9 : 1), w], (f, i, j) => f === 'ust' ? shade(branda, 1.15) : f === 'alt' ? null : f === 'on' ? (j === 1 ? { c: CAM, tag: 'yansi' } : boya) : (f === 'sag' || f === 'sol') && j === 1 && i < 2 ? CAM : branda);
+  s.box(-1.92, -.32, .66, -1.72, .32, 1.28, ALTI);
+  return { s, L: 3.6, W: 1.6, H: 1.72, paint: boya, mentese: { kaput: .3, bagaj: -1.6, kapi: .3 }, m: 1200, com: .6, wb: 1.12, track: .64, r: .37, sag: .17, damp: .2, rest: .44, power: 6, vmax: 26 };
+}
 function tanker(cab, tank, serit) {
   const t = kamyon(cab, tank, serit), s = t.s, G = rgb(58, 60, 68), n = 10, X = [-4.05, -3.9, -3.2, -2.5, -1.8, -1.1, -.4, .3, 1, 1.5, 1.65]; s.v.length = s.q.length = 0; const tam = kamyon(cab, tank, serit).s;
   { const ilk = tam.q.findIndex(q => q.i.some(i => tam.v[i][0] > 1.9 && tam.v[i][2] > 1.5)), kab = tam.q.filter((q, k) => q.i.every(i => tam.v[i][0] > 1.9)), sas = tam.q.slice(0, 6), al = q => ({ ...q, i: q.i.map(i => s.v.push(tam.v[i].slice()) - 1) }); for (const q of sas.concat(kab)) s.q.push(al(q)); }
@@ -59,6 +67,7 @@ function otobus(a, b) { // şehirler arası: camlar gece içeriden yanar
 }
 const KATALOG = {
   sahin: () => saloon(rgb(236, 234, 226), { roof: rgb(34, 36, 42) }), eski: () => minibus(rgb(214, 204, 178), rgb(64, 138, 142)), otobus: () => otobus(rgb(232, 228, 218), rgb(150, 44, 46)),
+  toros: () => saloon(rgb(226, 224, 214), { L: 4.3 }), murat: () => saloon(rgb(206, 204, 196), { L: 4.15, h: 1.38 }), cip: () => cip(rgb(84, 92, 62), rgb(62, 68, 50)),
   beyaz: () => saloon(rgb(246, 226, 202)), dolu: () => saloon(rgb(238, 236, 230), { taksi: 1 }),
   dogan: () => saloon(rgb(226, 82, 72)), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: () => saloon(rgb(206, 212, 220)), lacivert: () => saloon(rgb(58, 92, 138), { L: 4.4 }),
   steysin: () => saloon(rgb(74, 116, 84), { wagon: 1, port: 1, L: 4.4, m: 1300 }), turuncu: () => saloon(rgb(222, 104, 38), { L: 3.9, wagon: 1, m: 950, h: 1.46 }),

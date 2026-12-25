@@ -21,7 +21,8 @@
     trafik: { tur: ['eski', 'steysin', 'sahin'], en: 2, hiz: 6, ara: 14 },
     basla(g) {
       g.player = g.araba('eski', 36, 1, 5, { hiz: 5.5 }); this.B = [[-15, 0, 7.5, 0], [15, -13, 9, 1], [3, 14, 17, 2], [31, 10, 15, 3], [-37, 16, 16, 4]].map(([u, v, z, c], i) => ({ u, v, z, c, f: i * 2.3, y: 0, k: i }));
-      for (let i = 0; i < 4; i++) g.kisiEkle(0, 0, { kos: 1, c: [rgb(112, 64, 42), rgb(206, 196, 184), rgb(64, 48, 44), rgb(150, 96, 54)][i], yele: i === 1 ? rgb(176, 164, 152) : undefined, binici: { ust: [rgb(176, 58, 50), rgb(62, 96, 128), rgb(214, 176, 90), rgb(92, 124, 86)][i], alt: rgb(54, 50, 56), bas: rgb(60, 50, 46) } }, { f: at, r: 1, ham: 1, hizli: 7.5, a: -i * .2, y0: (i % 2) * 1.5 });
+      for (let i = 0; i < 4; i++) g.kisiEkle(0, 0, { kos: 1, c: [rgb(112, 64, 42), rgb(206, 196, 184), rgb(64, 48, 44), rgb(150, 96, 54)][i], yele: i === 1 ? rgb(176, 164, 152) : undefined, binici: { ust: [rgb(176, 58, 50), rgb(62, 96, 128), rgb(214, 176, 90), rgb(92, 124, 86)][i], alt: rgb(54, 50, 56), bas: rgb(60, 50, 46) } }, { f: at, r: 1, ham: 1, rol: 1, hizli: 7.5, a: -i * .2, y0: (i % 2) * 1.5 });
+      g.yasam.kopek(-11.5, -4.4); g.yasam.kuslar(5, -7, 9, { c: rgb(196, 176, 160), h: 9, R: 10 }); g.yasam.kuslar(-20, -20, 7, { c: rgb(84, 72, 76) }); for (const [u, v, o, h] of [[12, -2.6, { ust: rgb(84, 134, 112), alt: rgb(70, 74, 92) }, 2], [13.4, -2.2, { ust: rgb(206, 92, 84), alt: rgb(90, 84, 80), etek: 1 }, 1.6], [14.2, -3.4, { ust: rgb(236, 196, 92), alt: rgb(54, 66, 98) }, 2.2]]) g.kisiEkle(u, v, o, { h });
       g.kisiEkle(-8, -2.6, { ust: rgb(60, 110, 128), alt: rgb(60, 60, 74), kol: .5 }, { h: 1.6 }); g.kisiEkle(-6.8, -2.9, { ust: rgb(212, 108, 74), alt: rgb(74, 66, 90), etek: 1 }, { h: 1.2, sal: 1 }); g.kisiEkle(-9.4, -3, { ust: rgb(226, 196, 92), alt: rgb(56, 66, 86) }, { h: .4 });
     },
     yasa(g, dt) {
