@@ -7,7 +7,7 @@ function pikselYazi(m, P, n, metin, pa, pz, sec) {
   const F = (i, j, c) => { const a = i * pa, z = -j * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c[0], { n, emis: c[1], mat: MAT.GOLGESIZ }); }; let x = 0;
   [...metin].forEach((h, k) => { if (h === ' ') { x += 2; return; } const c = sec(k, h), e = EKLI[h], b = HARF[e ? e[0] : h] || ''; const g = b.length / 5 || 3; if (c) { for (let i = 0; i < b.length; i++) if (b[i] === '#') F(x + i % g, (i / g) | 0, c); if (e) { if (e[1] === 1) F(x + 1, -1.5, c); if (e[1] === 2) { F(x, -1.5, c); F(x + 2, -1.5, c); } if (e[1] === 3) { F(x, 0, c); F(x + 1, 0, c); F(x, 1, c); F(x + 1, 1, c); } if (e[2]) F(x + 1, 5, c); } } x += g + 1; }); return x * pa;
 }
-const yaziEni = s => [...s].reduce((a, h) => a + (h === ' ' ? 2 : h === 'W' ? 6 : 4), -1);
+const yaziEni = s => [...s].reduce((a, h) => a + (h === ' ' ? 2 : h === 'W' || h === 'ᴍ' ? 6 : 4), -1);
 // Büyük neon: 5x7, tek harf tek tüp
 const NEON = { U: '#...##...##...##...##...##...#.###.', M: '#...###.###.#.##.#.##...##...##...#', T: '#####..#....#....#....#....#....#..' };
 function neonHarf(m, P, n, h, pa, pz, c, e) { const b = NEON[h]; for (let i = 0; i < 35; i++) if (b[i] === '#') { const a = (i % 5) * pa, z = -((i / 5) | 0) * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); } }
