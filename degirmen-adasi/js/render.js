@@ -141,7 +141,7 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
     this.birles = fsq({ tC: { value: this.C.texture }, tZ: Z }, GLT.birles);
     this.parla = [[this.D, 1 / 4, 1 / 4, .72], [this.B[0], 1, 0, 0], [this.B[1], 0, 1, 0]].map(([t, x, y, e]) => fsq({ tK: { value: t.texture }, uYon: { value: new THREE.Vector2(x, y) }, uEsik: { value: e } }, GLT.parla));
     if (this.E) this.firca = fsq({ tK: { value: this.D.texture } }, GLT.firca);
-    this.final = fsq({ tD: { value: (this.E || this.D).texture }, tB: { value: this.B[0].texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, uOdak: { value: 0 }, tZ: Z }, GLT.son());
+    this.final = fsq({ tD: { value: (this.E || this.D).texture }, tB: { value: this.B[0].texture }, uPx: { value: 3 }, uOff: { value: this.off }, uFlash: { value: 0 }, tZ: Z }, GLT.son());
   },
   kal: 1,
   resize() {
@@ -201,6 +201,18 @@ void main(){ vec2 q=gl_FragCoord.xy/uPx+uOff+1.; ivec2 p=ivec2(floor(q)); if(uIs
 };
 
 // Su yüzeyi malzemesi: kırılma, yansıma, köpük, akış çizgileri, kostik
+// Kendiliğinden kalite: oyun gerçekten yavaşsa çözünürlük bir kademe iner; inmek hızlandırmadıysa (telefon 30 kareye kilitli olabilir) netlik geri verilir
+const kalite = {
+  kare: [], bekle: 5, once: 0, dur: false, hiz: 0,
+  adim(real) {
+    if (document.hidden || real > .25) { this.kare.length = 0; return; } if ((this.bekle -= real) > 0) return; const K = this.kare; K.push(real); if (K.length < 75) return;
+    const m = K.sort((a, b) => a - b)[K.length >> 1]; K.length = 0; this.hiz = Math.round(1 / m); if (tz.eski || tz.piksel) { if (m > .045) R.reflect = false; return; } if (this.dur) return;
+    const kur = k => { R.kal = k; R.resize(); this.bekle = .6; };
+    if (this.once && m > this.once * .92) { this.dur = true; this.once = 0; kur(Math.min(1, R.kal / .85)); if (m > .045) R.reflect = false; return; }
+    this.once = 0; if (m > .037) { if (R.kal > .73) { this.once = m; kur(R.kal * .85); } else { R.reflect = false; this.dur = true; } }
+  }
+};
+
 function waterMat() {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { ...U, tC: { value: R.C.texture }, tD: { value: R.A.depthTexture }, tM: { value: R.M.texture } },

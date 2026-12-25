@@ -129,7 +129,7 @@ void main(){ ivec2 p=ivec2(gl_FragCoord.xy); float an=vn(vec2(p)/uGen0*.02)*3.1;
  for(int q=0;q<4;q++){ vec2 a=(q==0?e:q==1?vec2(-e.y,e.x):q==2?-e:vec2(e.y,-e.x)),b=vec2(-a.y,a.x); vec3 m=vec3(0.),s=vec3(0.); for(int j=0;j<4;j++)for(int i=0;i<3;i++){ vec3 c=g(p+ivec2(round((a*float(j)*1.5+b*(float(i)-.5)*1.4)*uGen*.8*clamp(uYakin,.8,1.3)))); m+=c; s+=c*c; } m/=12.; s=abs(s/12.-m*m); float v=s.r+s.g+s.b; if(v<vm){vm=v;en=m;} }
  o=vec4(en,1.); }`;
 GLT.son = () => `
-uniform sampler2D tD,tB; uniform highp sampler2D tZ; uniform float uPx,uFlash,uOdak; uniform vec2 uOff; out vec4 o;
+uniform sampler2D tD,tB; uniform highp sampler2D tZ; uniform float uPx,uFlash; uniform vec2 uOff; out vec4 o;
 vec3 al(vec2 q){return textureLod(tD,clamp(q,vec2(1.),uRes-1.)/uRes,0.).rgb;}
 float lu(vec3 c){return dot(c,vec3(.3,.59,.11));}
 ${tz.piksel ? '' : `vec3 fx(vec2 q){ vec3 m=al(q); float a=lu(al(q+vec2(-.7,-.7))),b=lu(al(q+vec2(.7,-.7))),c=lu(al(q+vec2(-.7,.7))),d=lu(al(q+vec2(.7,.7))),e=lu(m),mn=min(e,min(min(a,b),min(c,d))),mx=max(e,max(max(a,b),max(c,d))); if(mx-mn<.03) return m;
@@ -139,7 +139,7 @@ ${tz.piksel ? 'vec3 c=texelFetch(tD,clamp(ivec2(floor(q)),ivec2(0),ivec2(uRes)-1
  vec3 bl=vec3(0.); for(int i=0;i<8;i++){ float a=float(i)*2.4; bl+=al(q+wb/uGen0+vec2(cos(a),sin(a))*(2.+float(i)*.7)/uGen0); } bl/=8.; float ek=lu(bl)-lu(c); c=mix(c,bl,.42); c*=1.-clamp(ek,0.,.2)*1.6; c=mix(c,vec3(lu(c)),-.18);
  float kg=vn(kq*.9)*.5+vn(kq*1.9)*.3+vn(kq*.37)*.2, lk=vn(kq*.022+3.)*.6+vn(kq*.055)*.4; vec3 kag=vec3(.975,.955,.915); c=pow(max(c,vec3(0.)),vec3(.86)); c=mix(c,kag,(lk-.3)*.34*(1.-uNight*.5)+.04); c*=1.-(1.-lu(c))*(kg-.42)*.34;
  vec2 ke=abs(u)*2.; float kn=max(ke.x*ke.x*ke.x*ke.x*.9,ke.y*ke.y*ke.y*ke.y)+(vn(kq*.016+5.)-.5)*.3+(vn(kq*.05)-.5)*.07; c=mix(c,kag*(.985+.03*kg),smoothstep(.72,.86,kn)); c=mix(c,c*.86,smoothstep(.62,.73,kn)*smoothstep(.8,.73,kn));` : 'vec3 c=fx(q);'}
-${tz.dof ? `{ float D=(z*109.-51.-uOdak),co=clamp(abs(D)/9.-.16,0.,1.)*${nf(tz.dof)}*(z>.9995?.0:1.)+smoothstep(.22,.5,abs(u.y))*${nf(tz.dof * .8)}; float R=co*uGen0*2.3*uYakin; if(R>.4){ vec3 s=c; float w=1.; for(int i=0;i<20;i++){ float t=float(i)*2.39996+ign(gl_FragCoord.xy)*.9,f=sqrt((float(i)+.6)/20.); vec3 k=al(q+vec2(cos(t),sin(t))*f*R); float kw=1.+lu(k)*lu(k)*1.5; s+=k*kw; w+=kw; } c=mix(c,s/w,clamp(R-.4,0.,1.)); } }` : ''}
+${tz.dof ? `{ float R=smoothstep(.33,.52,abs(u.y))*${nf(tz.dof)}*uGen0*2.2*clamp((1./uYakin-.62)*1.9,0.,1.); if(R>.35){ vec3 s=c; float w=1.; for(int i=0;i<10;i++){ float t=float(i)*2.39996,f=sqrt((float(i)+.6)/10.); vec3 k=al(q+vec2(cos(t),sin(t))*f*R); s+=k; w+=1.; } c=mix(c,s/w,clamp((R-.35)*1.5,0.,1.)); } }` : ''} // minyatür etkisi: yalnız ekranın en üstü ve altı hafif yumuşar, yakında hiç yok
 ${tz.son === 'yagli' ? `{ vec2 w=q/uGen0; mat2 m1=mat2(.92,.39,-.39,.92),m2=mat2(.36,.93,-.93,.36); w+=vec2(vn(w*.03),vn(w*.03+9.))*9.; float h1=vn(m1*w*vec2(.045,.42)),h2=vn(m2*w*vec2(.045,.42)),h=mix(h1,h2,smoothstep(.42,.58,vn(w*.022+4.))),l=lu(al(q+vec2(1.2,1.2)))-lu(al(q-vec2(1.2,1.2))); c*=1.+(h-.5)*(z>.9995?.13:.22); c+=clamp(-l,-.12,.12)*.32; vec2 kv=gl_FragCoord.xy/uPx*uGen0*1.5; c*=.985+.03*sin(kv.x)*sin(kv.y); }` : ''}
 ${tz.isilti ? `c+=textureLod(tB,clamp(q/uRes,0.,1.),0.).rgb*${nf(tz.isilti)}*(.55+.75*uNight);` : ''}
  c+=uFlash*vec3(.5,.55,.7);
