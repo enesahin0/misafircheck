@@ -4,8 +4,7 @@ Tarayıcıda çalışan, döndürülebilir izometrik 3D piksel diorama. Derleme 
 
 | Dosya | İş |
 |---|---|
-| `js/boya.js` | Boya takımları: her malzemenin fırça rengi (Eski ve Bozkır) |
-| `js/renk.js` | Boya seçici: Bozkır, Eski |
+| `js/boya.js` | Boya takımı: her malzemenin fırça rengi |
 | `js/mevsim.js` | On iki ay, on beş çeşit hava: sıcaklık, biriken ve eriyen kar, buz, yaprak, çiçek, sis, şimşek |
 | `js/render.js` | Piksel hattı: düşük çözünürlük, kontur, ton bantları, su malzemesi |
 | `js/land.js` | Arazi ve sığ su simülasyonu |
