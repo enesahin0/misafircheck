@@ -13,8 +13,11 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
  'ruzgar': [(B('0146'), 37, 18, 0, 'lowpass=2400')], 'kir_gunduz': [(B('1911'), 10, 16)], 'kus_aksam': [(B('1859'), 28, 18)], 'gece': [(B('1880'), 0, 16)],
  'kalabalik': [(B('0684'), 2, 14, 0, 'lowpass=1500')], 'tavuk': [(B('0282'), 9, 8)], 'alev': [(B('0930'), 8, 3)], 'siren': [(B('2731'), 40, 8.2)],
  'yagmur': [(B('1019'), 2, 16)], 'cark': [(B('2768'), 20, 14)], 'oyun': [(B('0370'), 3, 20)],
+ 'florasan': [(B('2120'), 1, 8)], 'direk_ruzgar': [(B('2443'), 8, 20)],  # rüzgârda uğuldayan direkler
 }
 T = {  # tek seslikler
+ 'hava_fren': [(B('1490'), 0, .9)], 'adim1': [(B('3216'), 2.24, .5)], 'adim2': [(B('3216'), 3, .5)], 'adim3': [(B('3216'), 4.28, .5)], 'adim4': [(B('3216'), 5.08, .5)],
+ 'cakmak': [(B('2131'), 0, .7)], 'oksuruk1': [(B('2181'), 0, .98)], 'oksuruk2': [(B('2189'), 0, 1.4)], 'para': [(B('0339'), 0, .8)],
  'silecek': [(B('3111'), 2.36, 1.5)],  # bir gidiş bir geliş; oyundaki silişle aynı anda çalınır
  'korna1': [(B('0258'), 0, 1.6)], 'korna2': [(B('0257'), 0, .6)], 'korna3': [(B('0969'), 0, 2)], 'korna_kamyon': [(B('2721'), 0, 1.4)],
  'fren1': [(B('2368'), 0, 2.2)], 'fren2': [(B('2369'), 0, 2.2)], 'fren3': [(B('2371'), 4.4, 2.2)],

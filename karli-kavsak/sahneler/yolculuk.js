@@ -1,17 +1,12 @@
 // 9. Uzun yol: yağmurlu bozkır sabahı. Üç araba bitmeyen, kıvrılan bir yolda ard arda gider; dünya altlarından akar (motor/akis.js).
 {
   const OT = [[116, 101, 76], [131, 115, 87], [145, 128, 98], [157, 140, 109], [171, 154, 122]], ZEY = [[108, 102, 78], [121, 115, 88], [134, 127, 98], [146, 139, 108], [159, 151, 119]], CAMUR = [[92, 80, 64], [104, 91, 73], [116, 102, 82], [128, 113, 92], [141, 126, 104]], TARLA = [[88, 74, 60], [101, 86, 70], [114, 98, 80], [126, 110, 90], [139, 122, 101]];
-  const YAS = [[70, 74, 79], [79, 83, 88], [88, 92, 97], [98, 102, 106], [111, 115, 118]], GOV = rgb(70, 62, 58);
+  const YAS = [[70, 74, 79], [79, 83, 88], [88, 92, 97], [98, 102, 106], [111, 115, 118]];
   const YR = 2.8; // yolun yarı genişliği (m)
   const mr = X => 14 * Math.sin(X / 46) + 2.4 * Math.sin(X / 21 + 1.3), kot = X => 2.6 * Math.sin(X / 45) + 1.1 * Math.sin(X / 26 + 2);
   const ham = (X, y, e) => { const g = NO.n(X * .017 + 40, y * .02 + 9), k = NO.n(X * .045, y * .05 + 30), U = kot(X); return e > 0 ? U + smooth(5, 46, e) * (4 + 15 * g) + (k - .5) * 3.4 * smooth(5, 18, e) + sirt(X * .021 + 7, y * .028) * 5 * smooth(16, 48, e) : U + smooth(6, 40, -e) * lerp(-5 - 3 * g, 5 + 7 * g, smooth(.36, .58, NO.n(X * .0125 + 3, 71))) + (k - .5) * 2.6 * smooth(5, 18, -e); };
   const yerZ = (X, y) => { const e = y - mr(X), k = (mr(X + .5) - mr(X - .5)), d = Math.abs(e) / Math.hypot(1, k), z = ham(X, y, e); return lerp(kot(X), z, smooth(YR + .6, YR + 7, d)); };
   const tar = (X, y) => NO.n(X * .022 + 90, y * .03 + 50) > .77; // sürülmüş tarla
-  // Yapraksız ağaç: gövde üçe dörde ayrılır, uçlar ince ince dağılır; yağmurda gövde koyu
-  const ciplak = (m, L, h, r, o = {}) => {
-    const G = o.govde || GOV, dal = (a, y, u, R, n) => { const b = [a[0] + y[0] * u, a[1] + y[1] * u, a[2] + y[2] * u]; m.beam(a, b, R, R * .62, TON(G, n > 1 ? 1 : 1.18)); if (!n) return; const k = n > 1 ? 3 : 2 + (r() < .5 ? 1 : 0); for (let i = 0; i < k; i++) { const q = r() * 6.283, s = .42 + r() * .5; dal(b, V.norm([y[0] + Math.cos(q) * s, y[1] + Math.sin(q) * s, y[2] * .9 + .12]), u * (.6 + r() * .22), R * .56, n - 1); } };
-    if (o.kavak) { m.beam([0, 0, -.2], [0, 0, h], .15, .04, TON(G, 1.35)); for (let i = 0; i < 26; i++) { const z = h * (.18 + .78 * i / 26), q = i * 2.4 + r(), u = h * .11 * (1.15 - z / h) + .25; m.beam([0, 0, z], [Math.cos(q) * u * .55, Math.sin(q) * u * .55, z + u * 1.7], .05, .03, TON(G, 1.25)); } return; }
-    dal([0, 0, -.2], V.norm([(r() - .5) * .2, (r() - .5) * .2, 1]), h * .36, h * .034, 3); };
   const surer = (e, a, b) => smooth(a, a + 3, e) * (1 - smooth(b - 3, b, e));
   const ARA = g => !g.icer ? 21 : g.mode === 'sis' ? 20 : g.mode === 'gece' ? 30 : 46; // öndeki araba kaç metre ileride
   const VS = { roof: -1, tint: [1, 1, 1], cloud: 0, vig: .34, yagR: [.62, .65, .67] };

@@ -89,7 +89,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float k=t==1?.36:t==2?.70:t==3?1.:1.42;k=mix(1.,k,vK);o0=vec4(vC*k,0);o1=vec4(normalize(vN)*.5+.5,3./255.);}`);
     this.pLeafH = this.prog(HEAD + ATTR + `out float z;void main(){z=aP.z;gl_Position=aM.w>.5?vec4(9,9,9,1):vec4(aP.xy/${WORLD / 2}.,0,1);gl_PointSize=5.;}`, HEAD + `in float z;out vec4 o;void main(){vec2 p=gl_PointCoord-.5;if(dot(p,p)>.25)discard;o=vec4(-99,-99,z+.25,-z+.45);}`);
     this.pH = this.prog(HEAD + ATTR + `out float z;flat out float k;void main(){vec3 p=sway();z=p.z;k=aM.x;gl_Position=aM.x>=50.&&aM.x<100.?vec4(9,9,9,1):vec4(p.xy/${WORLD / 2}.,0,1);}`,
-      HEAD + `in float z;flat in float k;out vec4 o;void main(){o=k>39.&&k<41.?vec4(-99,-99,z,-z):vec4(z,-z,-99,-99);}`);
+      HEAD + `in float z;flat in float k;out vec4 o;uniform float uAlt;void main(){o=uAlt>.5||k>39.&&k<41.?vec4(-99,-99,z,-z):vec4(z,-z,-99,-99);}`);
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
         vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o-uKok,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
       HEAD + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(.72,.74,.80,.10);o1=vec4(.5,.5,1,0);}`);
@@ -135,7 +135,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(.27,L/44.);
         for(int i=0;i<46;i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
         o=vec4(uLC*a*(1.-occ),1);}`);
-    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak;
+    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;
 #ifdef PERS
       uniform vec3 uTepe;
       // Sisin ardındaki dünya: gök ve üç kat tepe. Yön dünyaya bağlıdır, araba dönünce kayar.
@@ -165,7 +165,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
 #else
         if(uIslak>.01&&id==0&&n.z>.96&&d<.9999){vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR)+uKok;float g=vn(sw.xy*.42)*.62+vn(sw.xy*1.15+9.)*.38,su=n.z>.9975?smoothstep(.60,.66,g+uIslak*.06):0.;vec2 dh=floor(sw.xy*2.5);float dm=step(.988,h1(vec3(dh,floor(uT*5.+h1(vec3(dh,2.))*5.))));
           vec3 y=uGok*(.62+.2*step(.5,vn(vec2(sw.x*.5+uT*.1,sw.y*.5))));for(int i=1;i<44;i++){float t=float(i)*.4;vec2 q=uv+vec2(floor(sin(floor(uv.y/uPx.y)*.7+uT*3.)*.8+.5)*uPx.x,t*.866*5.*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;if(e<w&&w-e<.0065&&abs(texture(uN,q).z*2.-1.)<.9){vec4 k=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=k.rgb*(m*(1.-.7*k.a)+k.a*1.2)*.9;break;}}
-          c*=1.-.30*uIslak;c=mix(c,y,uIslak*(.10+.42*su));c+=dm*uIslak*vec3(.10,.12,.14)*(.5+su);}
+          c*=1.-.30*uIslak;c=mix(c,y,uIslak*(.10+.42*su));c+=dm*(1.-uBuz)*uIslak*vec3(.10,.12,.14)*(.5+su);}
 #endif
         float hard=0.;vec3 soft=vec3(-1);for(int i=0;i<4;i++){vec2 k=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);vec2 t=uv+k*uPx;int j=int(texture(uN,t).a*255.+.5);float e=texture(uD,t).r;
           if(j!=id&&j>7&&e<d-.00002){if(j>=128)hard=1.;else soft=texture(uA,t).rgb*max(texture(uLt,t).rgb,vec3(0))*.6;}}
@@ -230,7 +230,9 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHS); gl.viewport(0, 0, HRES, HRES); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST);
     gl.clearColor(-30, -50, -30, -50); gl.clear(gl.COLOR_BUFFER_BIT); this.heights(this.stat, 0);
   }
-  heights(b, t, x = 0) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t, uKay: [x, 0, 0] }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
+  // Kalkabilen kat (çatı, duvarın üst yarısı): S.ustM. Gölgesi hep ikinci kata yazılır, altındaki oda aydınlık kalır; s.ust 0 iken çizilmez.
+  setUst(mesh) { if (!mesh && !this.ust) return; const F = new Float32Array(mesh ? mesh.a : []); if (this.ust) this.fill(this.ust, F, STRIDE, true); else this.ust = this.buffer(F); }
+  heights(b, t, x = 0, alt = 0) { const gl = this.gl; gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE); this.use(this.pH, { uT: t, uKay: [x, 0, 0], uAlt: alt }); this.draw(b); gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND); }
   // Rüzgâr: esinti dalgası geçerken yapraklar BİRLİKTE 1 piksel yatar, sonra döner; arada durur. Damga şekli zamanla değişmez (kaynama yapar).
   setLeaves(arr) { // köşe düzeni mesh ile aynı: aM = damga, boy, salınım, köklü mü
     const gl = this.gl; const F = new Float32Array(arr); if (this.leaf) this.fill(this.leaf, F, STRIDE, true); else this.leaf = this.buffer(F); this.atlasTex();
@@ -277,10 +279,10 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     if (s.tracks.length) { this.fill(this.trk, s.tracks, 10); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fGround); gl.viewport(0, 0, HRES, HRES); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); this.use(this.pTrack, {}); this.draw(this.trk); gl.disable(gl.BLEND); }
     this.fill(this.dyn, s.dyn, STRIDE);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.fHS); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fHD); gl.blitFramebuffer(0, 0, HRES, HRES, 0, 0, HRES, HRES, gl.COLOR_BUFFER_BIT, gl.NEAREST);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHD); gl.viewport(0, 0, HRES, HRES); this.heights(this.dyn, s.t); if (s.leaves) { this.fill(this.dleaf, s.leaves, STRIDE); this.leafHeights(this.dleaf); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fHD); gl.viewport(0, 0, HRES, HRES); this.heights(this.dyn, s.t); if (s.ust && this.ust) this.heights(this.ust, s.t, 0, 1); if (s.leaves) { this.fill(this.dleaf, s.leaves, STRIDE); this.leafHeights(this.dleaf); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.fG); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.clearColor(.1, .1, .14, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    this.use(Q.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat); if (this.dilim) for (const d of this.dilim) { this.use(Q.pG, { uKay: [d.x, 0, 0] }); this.draw(d.m); }
+    this.use(Q.pG, { ...base, uG: this.ground, uZ: this.arz, uSuA: s.env.suA || [.10, .16, .20], uSuB: s.env.suB || [.24, .30, .26], uEm: s.env.lamp, uSnow: s.env.roof }); this.draw(this.stat); if (s.ust && this.ust) this.draw(this.ust); if (this.dilim) for (const d of this.dilim) { this.use(Q.pG, { uKay: [d.x, 0, 0] }); this.draw(d.m); }
     if (this.leaf) { this.use(Q.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.leaf, gl.POINTS); if (this.dilim) for (const d of this.dilim) { this.use(Q.pLeaf, { uKay: [d.x, 0, 0] }); this.draw(d.y, gl.POINTS); } }
     if (s.leaves) { this.atlasTex(); this.use(Q.pLeaf, { ...base, uAt: this.atlas, uRes: [W, H], uPpm: ppm, uGust: s.gust || 0 }); this.draw(this.dleaf, gl.POINTS); }
     this.use(Q.pG, { uEm: I && s.env.lamp < .8 ? .4 : 1, uKay: [0, 0, 0] }); this.draw(this.dyn);
@@ -299,7 +301,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.compFbo());
-    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
+    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uBuz: s.buz || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
     if (this.view === 0) {
       gl.bindTexture(gl.TEXTURE_2D, null); for (let i = 0; i < 4; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fC); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

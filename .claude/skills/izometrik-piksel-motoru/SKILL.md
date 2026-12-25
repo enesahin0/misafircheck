@@ -26,6 +26,7 @@ Motor `karli-kavsak/` klasöründe. Tarz, bir geliştiricinin herkese açık den
    - bina, çatı, pencere, yol, tabela: [kaynak/yapi-yol.md](kaynak/yapi-yol.md)
    - araç, çarpışma, kapak, süspansiyon: [kaynak/arac-fizik.md](kaynak/arac-fizik.md)
    - insan, hayvan, tepki, sohbet: [kaynak/yasam.md](kaynak/yasam.md)
+   - oyuncunun **yürüdüğü** sahne, içine girilen bina, adım listesi, altyazı: [kaynak/yaya.md](kaynak/yaya.md)
    - ses, kayıt ekleme, sahnenin ortam sesi: [kaynak/ses.md](kaynak/ses.md)
    - dosyalar, sınıflar: [kaynak/motor.md](kaynak/motor.md)
    - **yeni yer kurmak**, dağ, göl, köy, rampa, balon: [kaynak/senaryo.md](kaynak/senaryo.md)

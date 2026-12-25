@@ -29,6 +29,17 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `yagmur.mp3` | BigSoundBank 1019 |
 | `cark.mp3` | BigSoundBank 2768 |
 | `oyun.mp3` | BigSoundBank 0370 |
+| `florasan.mp3` | BigSoundBank 2120 |
+| `direk_ruzgar.mp3` | BigSoundBank 2443 |
+| `hava_fren.mp3` | BigSoundBank 1490 |
+| `adim1.mp3` | BigSoundBank 3216 |
+| `adim2.mp3` | BigSoundBank 3216 |
+| `adim3.mp3` | BigSoundBank 3216 |
+| `adim4.mp3` | BigSoundBank 3216 |
+| `cakmak.mp3` | BigSoundBank 2131 |
+| `oksuruk1.mp3` | BigSoundBank 2181 |
+| `oksuruk2.mp3` | BigSoundBank 2189 |
+| `para.mp3` | BigSoundBank 0339 |
 | `silecek.mp3` | BigSoundBank 3111 |
 | `korna1.mp3` | BigSoundBank 0258 |
 | `korna2.mp3` | BigSoundBank 0257 |

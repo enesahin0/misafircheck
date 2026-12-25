@@ -46,3 +46,8 @@ function cali(L, tip, r, k = 1) {
 }
 // Üretilmiş bitkiyi x,y,z noktasına a dönüşüyle ekler.
 function dik(hedef, L, x, y, z, a = 0) { const c = Math.cos(a), s = Math.sin(a); for (let i = 0; i < L.length; i += STRIDE) hedef.push(x + L[i] * c - L[i + 1] * s, y + L[i] * s + L[i + 1] * c, z + L[i + 2], L[i + 3] * c - L[i + 4] * s, L[i + 3] * s + L[i + 4] * c, L[i + 5], L[i + 6], L[i + 7], L[i + 8], L[i + 9], L[i + 10], L[i + 11], L[i + 12]); }
+// Yapraksız ağaç: gövde üçe dörde ayrılır, uçlar ince ince dağılır; yağmurda gövde koyu
+function ciplak(m, L, h, r, o = {}) {
+    const G = o.govde || rgb(70, 62, 58), dal = (a, y, u, R, n) => { const b = [a[0] + y[0] * u, a[1] + y[1] * u, a[2] + y[2] * u]; m.beam(a, b, R, R * .62, TON(G, n > 1 ? 1 : 1.18)); if (!n) return; const k = n > 1 ? 3 : 2 + (r() < .5 ? 1 : 0); for (let i = 0; i < k; i++) { const q = r() * 6.283, s = .42 + r() * .5; dal(b, V.norm([y[0] + Math.cos(q) * s, y[1] + Math.sin(q) * s, y[2] * .9 + .12]), u * (.6 + r() * .22), R * .56, n - 1); } };
+    if (o.kavak) { m.beam([0, 0, -.2], [0, 0, h], .15, .04, TON(G, 1.35)); for (let i = 0; i < 26; i++) { const z = h * (.18 + .78 * i / 26), q = i * 2.4 + r(), u = h * .11 * (1.15 - z / h) + .25; m.beam([0, 0, z], [Math.cos(q) * u * .55, Math.sin(q) * u * .55, z + u * 1.7], .05, .03, TON(G, 1.25)); } return; }
+    dal([0, 0, -.2], V.norm([(r() - .5) * .2, (r() - .5) * .2, 1]), h * .36, h * .034, 3); }

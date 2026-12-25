@@ -105,7 +105,7 @@ class Yasam {
   kapi(b, x, y, k = 1.35, on) { if (on) { for (const l of [[b.dim.L / 2 + k, 0], [b.dim.L / 2 + .6, b.dim.W / 2 + .8], [b.dim.L / 2 + .6, -b.dim.W / 2 - .8], [0, b.dim.W / 2 + k]]) { const q = b.at([...l, 0]), z = groundH(q[0], q[1]); if (this.gecer(q[0], q[1], z)) return [q[0], q[1]]; } } const l = b.inv([x - b.p[0], y - b.p[1], 0]), s = l[1] < 0 ? -1 : 1, q = b.at([clamp(l[0], -1, 1), s * (b.dim.W / 2 + k - .5), 0]); return [q[0], q[1]]; }
   // ---- olay yokken: bakmak, konuşmak, oyalanmak ----
   bosta(p, a, dt, x, y) {
-    if (p.gn && this.gunBosta(p, a, dt, x, y)) return;
+    if (p.gn && this.gunBosta(p, a, dt, x, y)) return; if (p.poz0 !== undefined) { a.poz = p.poz0; a.cok = p.pcok || 0; a.egil = p.pegil || 0; a.hop = p.phop || 0; }
     const g = this.g, r = this.r, dur = a.c.v < .12, ser = (p.o.kol || 0) > .3 || p.tan || p.dirgen; a.sel += dt; if (p.rol || p.z !== undefined) { if (!a.bakis && (a.ara -= dt) < 0) { a.ara = 3 + r() * 5; const b = this.aracYakin(x, y, 18); if (b) { a.bakB = b; a.bt = 2.5; } } return; }
     if ((a.ara -= dt) < 0) {
       a.ara = 2 + r() * 4; const b = this.aracYakin(x, y, 17); if (b && r() < .75) { a.bakB = b; a.bt = 1.8 + r() * 2; if (dur && (p.cocuk ? r() < .75 : r() < .22) && a.sel > 9) { a.sel = 0; a.hobi = p.cocuk ? 'iki' : 'el'; a.hobiT = 1.6; } }
