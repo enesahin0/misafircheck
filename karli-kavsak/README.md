@@ -7,7 +7,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `atolye.html` | Motor atölyesi: nesne, ağaç, çalı, sürü, çarpışma, lamba, araç ışığı ve yapı masaları |
 | `index.html` | Karlı kavşak: kaza, yangın, gece ışığı |
 | `bozkir.html` | Bozkır yamacı: sürü, çoban, rüzgâr, seyrek trafik |
-| `sahneler.html` | Yedi yer, yedi hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı |
+| `sahneler.html` | Sekiz yer, sekiz hikâye: karlı geçit, göl dönemeci, eski köy, rampa, peri bacaları, patlayan tanker, çeşme başı, kasaba çarşısı |
 | `motor/mesh.js` | Örgü, ezilebilir gövde, yaprak ve ot damgaları, yontulmuş kaya |
 | `motor/grafik.js` | Çizim: G-tampon, gölgeli ışıklar, bulut gölgesi, kontur, piksel ölçekleme |
 | `motor/fizik.js` | Katı cisim çözücü, süspansiyon, lastik sürtünmesi, ezilme bölgesi |
@@ -18,8 +18,10 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `motor/arazi.js` | Yükseklik ızgarası, eğri yol, gürültü, asfalt ve fırça tonları |
 | `motor/anadolu.js` | İnsan, eşek, at, çeşme, balon, peri bacası |
 | `motor/mimari.js` | Konak, taş ev, toprak damlı ev, serander, avlu kapısı, cami |
-| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve yedi sahnenin tanımı |
+| `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve sekiz sahnenin tanımı |
 | `motor/yasam.js` | İnsanların, köpeklerin ve kuşların ortak aklı: duyar, irkilir, kaçar, yardıma koşar, sohbet eder. Ayrıntı: skill içindeki `kaynak/yasam.md` |
+| `motor/gunluk.js` | Günlük hayat: ihtiyaçlar, meslekler, yol bulma, kuyruk, top oyunu, yağmurdan kaçış, kediler |
+| `motor/yapilar.js` | Yapı kitaplığı: dükkânlar, bölge evleri, hamam, han, saat kulesi, değirmenler, köprü, benzinlik |
 | `motor/patlama.js` | Patlama, yanan gölcükler, parçalanan araç: `g.patla([x, y, z], güç)`. `oyun.js`'ten sonra yüklenir |
 | `motor/ses.js`, `ses/` | Gerçek kayıtları çalan ses motoru ve CC0 kayıtlar (`ses/KAYNAKLAR.md`) |
 | `atolye.js` | Deney masalarının kurulumu |

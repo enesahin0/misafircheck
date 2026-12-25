@@ -93,7 +93,7 @@ class Game {
   }
   effects(dt) {
     for (const b of this.phys.bodies) if (b.vehicle && b.yas > 1 && !b.park && !b.soot && b.suT === undefined && b.hp > .5 && this.onScreen(b.p, 10)) { const e = this.egz = this.egz || rng(5), c = b.vehicle; if (e() < dt * (1.2 + Math.abs(c.throttle) * 7)) { const p = b.at([-b.dim.L / 2 - .1, -b.dim.W * .25, -.2]); this.soft.push({ k: 0, t: 0, c: [.33, .32, .34], a: .3, p, v: [b.v[0] * .3 + e() * .3, b.v[1] * .3 + e() * .3, .5 + e() * .3], s: .12, g: .3, l: 1.1, m: 1.1, r: e() * 99 | 0 }); } } // eski motor ince ince tüter
-    this.traffic(dt); const e = (this.ortam || ORTAM)[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = E[k].map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k], e[k], f); E.sun = V.norm(E.sun);
+    this.traffic(dt); const e = (this.ortam || ORTAM)[this.mode], E = this.env, f = 1 - Math.exp(-dt * 1.3); for (const k in e) if (Array.isArray(e[k])) E[k] = (E[k] || e[k]).map((v, i) => lerp(v, e[k][i], f)); else E[k] = lerp(E[k] === undefined ? e[k] : E[k], e[k], f); E.sun = V.norm(E.sun);
     this.yikik = (this.yikik || []).filter(b => b.t0 === undefined || this.t - b.t0 < 60); for (const b of this.yikik) { const y = b.yik; if (b.t0 === undefined) b.t0 = this.t; y.h += 3.4 * Math.sin(y.a) * dt; y.a += y.h * dt; if (y.a > 1.53) { y.a = 1.53; if (y.h > .6) { y.h *= -.22; this.puff(b.at([0, 0, b.h * .8]), 2, this.toz, .4, .3, .3, .8); } else y.h = 0; } const s = Math.sin(y.a / 2), e = y.eks, p = [e[0] * s, e[1] * s, 0, Math.cos(y.a / 2)], q = y.q; b.q = QCARP(p, q); b.rot(); b.ark = Math.max(0, b.ark - dt); if (b.ark > 0 && this.rnd() < dt * 20) this.burst([b.p[0], b.p[1], b.p[2] + .2], [0, 0, 0], 3, KIVILCIM, 5, .45, 1); }
     this.shake *= Math.exp(-dt * 5); this.flash *= Math.exp(-dt * 9);
     for (const b of this.phys.bodies) {
@@ -169,7 +169,7 @@ class Game {
     this.soft.sort((a, b) => (a.k * 9 + (a.t || 0)) - (b.k * 9 + (b.t || 0)));
     for (const p of this.soft) { const age = 1 - p.l / p.m; let c, a = 1; if (p.k === 1) c = ALEV[clamp(Math.floor(age * 3.4 + 2.6 - p.h * 1.9 + this.rnd() * .8), 0, 5)].map(v => v / 255); else { a = p.c ? p.a * (age > .75 ? .35 : age > .45 ? .7 : 1) : age > .88 ? .25 : age > .72 ? .55 : .93; c = p.c || DUMAN[p.t][Math.min(3, age * 4.4 | 0)].map(v => v / 255); const k = E.amb; let r = 0; for (const f of fires) { const q = V.sub(p.p, f.p), d = q[0] * q[0] + q[1] * q[1] + q[2] * q[2]; r += f.fire * .55 / (1 + d * .3 / (f.guc || 1)); } r = Math.min(r, .85); c = [Math.min(1, c[0] * (k + r)), Math.min(1, c[1] * (k + r * .66)), Math.min(1, c[2] * (k + r * .4))]; } soft.push(...p.p, ...c, a, Math.max(1, Math.round((p.k ? p.s : p.s * 2) * ppm)), p.k, p.r); }
     for (const e of etki) if (e.ust) e.ust(this, soft);
-    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1000 : 0, gust: this.gust, kure: this.kure, leaves: this.yaprak, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
+    R.frame({ t: this.t, dyn: m.a, parts, soft, lights: L, tracks: this.tracks, snow: this.snow ? 1000 : 0, yagmur: this.yagis || 0, islak: this.islak || 0, gust: this.gust, kure: this.kure, leaves: this.yaprak, env: E, flash: this.calm ? 0 : this.flash }); this.tracks = [];
   }
   resize() {
     const c = this.R.canvas, d = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * d)), h = Math.max(1, Math.round(c.clientHeight * d)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }

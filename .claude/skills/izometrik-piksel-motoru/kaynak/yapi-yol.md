@@ -44,3 +44,19 @@ En ince parça **.2 m** (1 piksel); daha incesi kaybolur ve titrer. İnce nesned
 - Levha önü renkli, arkası gri. Üçgen kırmızı, içi tek iki beyaz piksel.
 - Korkuluk: üst sıra beyaz, altı koyu.
 - Ölçü sınaması: nesneyi atölyede tam tur döndür. Her açıdan okunuyorsa tamam.
+
+## Yapı kitaplığı (`motor/yapilar.js`)
+
+Hepsi `(S, x0, y0, en, boy, {...})` ya da nokta ister. Görünen cepheler yalnız **-y** (`yon: 0`) ve **-x** (`yon: 1`); kapı ve vitrin oraya konur.
+
+| Tür | Yapılar |
+|---|---|
+| Çarşı | `dukkan` (firin, kahve, bakkal, berber, manav, kasap, kumas, bakirci, eczane), `seyyar`, `bufe`, `kahveMasa`, `bank`, `durak`, `direkHat` |
+| Bölge evleri | `cantiEv` (Karadeniz), `mardinEv`, `egeEv`, `apartman`, `gecekondu` |
+| Anıt | `hamam`, `han`, `saatKulesi`, `kumbet`, `konakResmi`, `kale` |
+| Çalışan | `suDegirmeni`, `yelDegirmeni`, `benzinlik`, `ahir`, `kopru`, `sadirvan`, `cardak`, `kumes`, `haliAski` |
+
+- Dönen, sallanan, yanan her şey `yapiCanli` içinde her kare çizilir; duvar bir kez çizilir. Cephe yardımcısı `yuzey(m, yon, x, y)` canlı çizimde `U.m` değiştirilerek kullanılır.
+- Tabela tentenin üstünde kalmalı, yoksa kamera açısından görünmez.
+- Kepenk metal grisi olmalı: dükkânın rengiyle aynı olunca kapalı olduğu seçilmez.
+- Kahvenin, dükkânın önüne (ekranda alt tarafına) ağaç koyma, içini kapatır.

@@ -35,3 +35,27 @@ Ezilip duran arabadan sürücü iner. Sahnede hikâye kendi indiriyorsa `b.indi 
 - Yokuşta başlayan araba zemine paralel doğmalı, yoksa burnunu vurur (`cesme.js`, `A`).
 - Park eden araç: `b.park = 1` fren lambasını söndürür.
 - Kavakta `seyrek: 1` boşluklu, uzun gövdeli bozkır kavağı verir.
+
+## Günlük hayat (`motor/gunluk.js`)
+
+Yalnız `SN.gunluk` yazılı sahnede çalışır. Olay tepkileri (`yasam.js`) her zaman üstündür: kişi korkunca işini bırakır, sakinleşince ihtiyacına döner.
+
+```js
+gunluk: { nufus: g => 24, gezi: [[x, y], ..], gecit: [yol boyu yeri, ..], saha: [x0, y0, x1, y1],
+  zemin: (x, y) => 1,                       // yürüme bedeli: kaldırım 1, çim 1.8
+  isler: [{ is: 'simitci', saat: [6, 20.5] }, { is: 'halici', dur: [x, y, yön], yer: [x, y] }] }
+```
+
+- **İhtiyaç:** açlık, alışveriş, susuzluk, yorgunluk, sohbet, ev, bakım. En yükseği ve yakını kazanır.
+- **Yer:** `yerEkle(S, tür, [x, y], yön)`: `dukkan, vitrin, kahve, bank, cesme, kopru, durak, sacak`. Çoğunu yapılar kendisi ekler.
+- **İş:** `simitci, supurgeci, hamal, postaci, bekci, balikci, ucurtma, halici, yemci`. Esnaf ve garsonu dükkân kurar.
+- **Saat:** `vakit.x.saat`; dükkân ona göre kepenk açar, gece bekçi çıkar.
+- **Yağmur:** `vakit.x.yagmur: 1`. Şemsiyesi olan açar, olmayan saçak altına ya da eve koşar, yer ıslanır.
+- **Haber:** kazayı gören sohbette anlatır, duyan gidip bakar.
+
+Dersler:
+
+- Karede en çok iki yol aranır. Varan kişi vardığını hatırlamalı (`n.vd`), yoksa birkaç kişi bütün hakkı yer ve kalanlar donar.
+- Kişi yerinden oynamıyorsa .8 saniye yana yürür (`n.yanT`).
+- Kenara itilen kişi duvara değse bile kendi yerine dönebilmeli (`sakin`).
+- Ekran dışındaki kişi çizilmez, ama yaşamaya devam eder.

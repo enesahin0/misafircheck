@@ -56,6 +56,10 @@ class Renderer {
     this.pSnow = this.prog(HEAD + NOISE + PROJ + `uniform float uT;void main(){float i=float(gl_VertexID);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));
         vec3 b=vec3(70.,70.,22.);vec3 p=r*b+vec3(1.1,-.5,-1.)*uT*(1.6+r.y*1.2)+vec3(sin(uT*1.3+i),cos(uT+i*2.),0)*.35;vec3 o=uCam-vec3(35.,35.,3.);p=mod(p-o,b)+o;gl_Position=p.z<uCam.z+.1?vec4(9,9,9,1):proj(p);gl_PointSize=r.x>.93?2.:1.;}`,
       HEAD + `layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(.72,.74,.80,.10);o1=vec4(.5,.5,1,0);}`);
+    // Yağmur: 1 piksel eninde, 2-4 piksel boyunda çizgi
+    this.pRain = this.prog(HEAD + NOISE + PROJ + `uniform float uT;flat out float vA;void main(){int id=gl_VertexID>>1;float i=float(id);vec3 r=vec3(h1(vec3(i,1.,2.)),h1(vec3(i,5.,3.)),h1(vec3(i,9.,4.)));vec3 b=vec3(76.,76.,24.),v=vec3(-1.6,.5,-15.)*(1.+r.y*.35);
+        vec3 p=r*b+v*uT;vec3 o=uCam-vec3(38.,38.,4.);p=mod(p-o,b)+o;if((gl_VertexID&1)==1)p-=v*(.034+.03*r.z);vA=r.x;gl_Position=proj(p);}`,
+      HEAD + `flat in float vA;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vec4(mix(vec3(.50,.56,.66),vec3(.74,.80,.90),vA),.16);o1=vec4(.5,.5,1,0);}`);
     const PV = `layout(location=0)in vec3 aP;layout(location=1)in vec4 aC;layout(location=2)in vec3 aS;out vec4 vC;flat out vec3 vS;`;
     this.pPart = this.prog(HEAD + PROJ + PV + `void main(){vC=aC;vS=aS;gl_Position=proj(aP);gl_PointSize=aS.x;}`,
       HEAD + `in vec4 vC;flat in vec3 vS;layout(location=0)out vec4 o0;layout(location=1)out vec4 o1;void main(){o0=vC;o1=vec4(.4,.4,.95,0);}`);
@@ -82,7 +86,7 @@ class Renderer {
         vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(.27,L/44.);
         for(int i=0;i<46;i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
         o=vec4(uLC*a*(1.-occ),1);}`);
-    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT;
+    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak;
       void main(){vec4 a=texture(uA,uv),n=texture(uN,uv);vec3 l=texture(uLt,uv).rgb;float d=texture(uD,uv).r;int id=int(n.a*255.+.5);
         l=max(l,vec3(.015));l/=max(1.,max(l.r,l.g)/1.9);vec3 c=a.rgb*(l*(1.-.7*a.a)+a.a*.95)+a.rgb*a.rgb*a.a*.75;
         // üst kenar pikseli açık: gökyüzünü gören sırt parlar
@@ -92,6 +96,10 @@ class Renderer {
           for(int i=1;i<64;i++){float t=float(i)*.4;vec2 q=uv+vec2(dl*min(1.,t*.25)*uPx.x,t*.866*5.*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;vec4 k=texture(uN,q);int j=int(k.a*255.+.5);
             if(j!=4&&e<w&&w-e<.0065){vec4 g=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=g.rgb*(m*(1.-.7*g.a)+g.a*1.1)*.82;break;}}
           float kp=step(.62,a.g);c=mix(c,y,.52*(1.-kp*.8));}
+        // ıslak zemin: koyulur, çukurda su birikir; birikinti gökyüzünü ve arkadaki yapıyı yansıtır, damla halkası yanıp söner
+        if(uIslak>.01&&id==0&&n.z>.96&&d<.9999){vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR);float g=vn(sw.xy*.42)*.62+vn(sw.xy*1.15+9.)*.38,su=n.z>.9975?smoothstep(.60,.66,g+uIslak*.06):0.;vec2 dh=floor(sw.xy*2.5);float dm=step(.988,h1(vec3(dh,floor(uT*5.+h1(vec3(dh,2.))*5.))));
+          vec3 y=uGok*(.62+.2*step(.5,vn(vec2(sw.x*.5+uT*.1,sw.y*.5))));for(int i=1;i<44;i++){float t=float(i)*.4;vec2 q=uv+vec2(floor(sin(floor(uv.y/uPx.y)*.7+uT*3.)*.8+.5)*uPx.x,t*.866*5.*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;if(e<w&&w-e<.0065&&abs(texture(uN,q).z*2.-1.)<.9){vec4 k=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=k.rgb*(m*(1.-.7*k.a)+k.a*1.2)*.9;break;}}
+          c*=1.-.30*uIslak;c=mix(c,y,uIslak*(.10+.42*su));c+=dm*uIslak*vec3(.10,.12,.14)*(.5+su);}
         float hard=0.;vec3 soft=vec3(-1);for(int i=0;i<4;i++){vec2 k=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);vec2 t=uv+k*uPx;int j=int(texture(uN,t).a*255.+.5);float e=texture(uD,t).r;
           if(j!=id&&j>7&&e<d-.00002){if(j>=128)hard=1.;else soft=texture(uA,t).rgb*max(texture(uLt,t).rgb,vec3(0))*.6;}}
         if(soft.r>=0.)c=min(c,soft);c=mix(c,vec3(.088,.094,.08),hard);
@@ -201,6 +209,7 @@ class Renderer {
     this.use(this.pG, { uEm: 1 }); this.draw(this.dyn);
     this.fill(this.part, s.parts, 10); this.use(this.pPart, base); this.draw(this.part, gl.POINTS);
     if (s.snow > 0) { this.use(this.pSnow, base); gl.bindVertexArray(this.empty); gl.drawArrays(gl.POINTS, 0, s.snow); }
+    if (s.yagmur > 0) { this.use(this.pRain, base); gl.bindVertexArray(this.empty); gl.drawArrays(gl.LINES, 0, 2 * Math.round(1500 * s.yagmur)); }
     gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fL);
     const g = { ...ax, uD: this.tD, uN: this.tN, uH: this.hDyn, uCam: cam, uHalf: half };
     this.use(this.pSun, { ...g, uSun: s.env.sun, uSunC: s.env.sunC, uSky: s.env.sky, uGnd: s.env.gnd, uCloud: s.env.cloud || 0, uT: s.t, uZ: this.arz, uDag: this.dag, uKn: (s.kure || []).length / 4, ...(s.kure && s.kure.length ? { 'uKure[0]': s.kure } : {}) }); this.full();
@@ -213,7 +222,7 @@ class Renderer {
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.compFbo());
-    this.use(this.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: s.env.sisA || [0, 1, -99, -98] }); this.full();
+    this.use(this.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: s.env.sisA || [0, 1, -99, -98] }); this.full();
     if (this.view === 0) {
       gl.bindTexture(gl.TEXTURE_2D, null); for (let i = 0; i < 4; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fC); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);

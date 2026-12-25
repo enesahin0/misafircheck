@@ -28,6 +28,9 @@ Sahne kendi ortamını `sesler(g, S)` içinde kurar. Yol asfaltsa sahneye `sertY
 - Darbe katmanları (`carp`): hafifte tıkırtı, 2,4 üstünde sac, 4 üstünde cam.
 - Dinleyici kameradır: uzak ses kısılır ve boğuklaşır, soldaki soldan gelir.
 
+- Çarşı sesleri: yağmur, gök gürültüsü, su çarkı, çocuk oyunu, tavla zarı, çay kaşığı, top, kepenk, süpürge, örs, saat kulesi, kedi, ördek, bisiklet zili.
+- Döngüler `SESLER` listesinin **ilk 20**'sidir; yeni döngü eklenince `DONGU` sayısı da artar.
+
 ## Bilinen sınırlar
 
 - Ses ancak tıklamayla başlar: `g.sesAc(true)`.
