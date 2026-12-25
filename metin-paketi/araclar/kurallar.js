@@ -1,0 +1,15 @@
+// Denetleyicinin kelime listeleri. \b Türkçe harflerde çalışmadığı için sınırı kendimiz kuruyoruz.
+const H = 'a-zçğıöşüâîûA-ZÇĞİÖŞÜ', kel = (l, ek) => new RegExp(`(?<![${H}])(?:${l.trim().split(/\s*\|\s*/).join('|')})${ek ? `[${H}]*` : ''}(?![${H}])`, 'iu');
+exports.kucuk = s => s.toLocaleLowerCase('tr');
+exports.modern = [kel('okey|oke|süper|stres|stresli|stresliyim|normalde|proje|sistem|analiz|motivasyon|travma|polis|doktor|telefon|internet|plastik|tren|otobüs|kamyon|motor|elektrik|televizyon|radyo|bilgisayar|dakika|dakikada|saniye|psikoloji|psikolojik|empati|trend|market|kredi|banka|fotoğraf|video|mesaj|tamamdır|problem|partner|enerjik|negatif|pozitif'), kel('problem|telefon|elektrik|doktor|polis|psikolog|fotoğraf', 1)];
+exports.gercekDunya = [kel('allah|inşallah|maşallah|vallahi|valla|billahi|estağfurullah|elhamdülillah|bismillah|cami|camii|kilise|sinagog|papaz|imam|hoca efendi|kur.an-ı|incil|tevrat|isa|musa|muhammed|peygamber|müslüman|hristiyan|hıristiyan|yahudi|türk|türkçe|kürt|arap|rum|ermeni|yunan|roma|osmanlı|ingiliz|fransız|çinli|hintli|çingene|istanbul|ankara|izmir|anadolu|avrupa|asya|afrika|amerika|ramazan|cuma namazı|namaz|ezan'), kel('allah|osmanlı|istanbul|müslüman|hristiyan|yahudi|çingene', 1)];
+// açık cinsel içerik (küfür değil, sahne)
+exports.acik = [kel('seviştiler|sevişiyor|sevişiyorlar|sevişirken|sevişmek|sevişelim|sevişti|orgazm')];
+// çocuk varken hiçbiri geçmez
+exports.cocukta = [kel('öpüş|seviş|sevgili|nişanl|evlenece|evlenelim|evleneyim|aşık|âşık|sevdalan|soyundu|soyunup|soyunuyor|eğlence kız|kahpe|orospu|sik(?!ke|let)|amın|yarrak|göt(?!ür)|pezevenk|gavat|fahişe|beşik kertme|gelin ol|gelin al|kucağına otur', 1)];
+exports.sert = [kel('siktir|sik(?!ke|let)|amın|amına|amk|orospu|yarrak|yarrağ|göt(?!ür)|pezevenk|kahpe|gavat|piç|şerefsiz|namussuz|puşt|ibne|kaltak|yavşak|taşak|taşağ|ananı(?!n)|avradını|sülaleni', 1), kel('bok|boktan|boku|bokunu|boka|bok gibi|it|itin|iti|itoğlu|kıç|kıçını|kıçına|kıçın|sıçayım|sıçtı|sıçtın|sıçarım|dürzü|deyyus|hergele|köpek soyu')];
+exports.agir = [kel('siktir|siktiğim|siktim|sikeyim|sikerim|sikiş|sikik|sik(?!ke|let)|amına|amını|amın|orospu|yarrak|yarrağ|göt(?!ür)|taşağ|taşak|ananı(?!n)|avradını|sülaleni|sıçayım|sıçarım|puşt|kaltak', 1)];
+exports.engelli = [kel('spastik|mongol|gerizekalı|geri zekalı|özürlü')];
+exports.klise = [[/hayat işte|hayat böyle/iu, 'hayat işte'], [/kim bilir/iu, 'kim bilir'], [/insan bazen/iu, 'insan bazen'], [/biliyor musun/iu, 'biliyor musun'], [/bak sana bir şey (diyeyim|söyleyeyim)/iu, 'bak sana bir şey diyeyim'], [/omuz(larını|unu)? silk/iu, 'omuz silkmek'], [/içini çek|iç çek|iç geçir/iu, 'iç çekmek'], [/değil,? (asıl|aslında)/iu, 'değil, asıl'], [/sessizlik (çök|ol)/iu, 'sessizlik çökmek']];
+exports.ozelAd = new Set('Orman Orman'.split(' ').concat('Taçkale Kırkgemi Sağır Kurtgeçit Öteyaka Geçsu Körocak Tozlu Eğridere Suskunlar Ardıçeli Teoman Alpar Sungur Kral Kraliçe Ocak Gecesi Gecesinde Eşik Günü Gününde Uzun Sofra Ad Sönmez Han Dört Numara Naip Gelmeyen Ulak'.split(' ')));
+exports.ozelKok = /^(Taçkale|Kırkgemi|Kurtgeçit|Öteyaka|Körocak|Tozlu|Eğridere|Suskunlar|Ardıçeli|Kral|Naip|Ocağ|Numara|Sofra|Gece)/;

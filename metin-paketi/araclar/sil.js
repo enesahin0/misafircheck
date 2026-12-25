@@ -1,0 +1,2 @@
+// node araclar/sil.js HD-0001 [HD-0002 ...] : paketi yeniden yazılsın diye kenara alır (cikti/eski içine)
+const { fs, yol, ciktiYolu, path } = require('./ortak.js'); for (const p of process.argv.slice(2)) { const y = /^[HA][DGOB]-\d{4}$/.test(p) && ciktiYolu(p); if (!y || !fs.existsSync(y)) { console.log(p + ': yok'); continue; } fs.mkdirSync(yol('cikti', 'eski'), { recursive: true }); fs.renameSync(y, yol('cikti', 'eski', `${p}-${fs.readdirSync(yol('cikti', 'eski')).length}.txt`)); console.log(p + ': kenara alındı'); }

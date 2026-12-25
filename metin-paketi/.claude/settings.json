@@ -1,0 +1,13 @@
+{
+  "ultracode": true,
+  "workflowSizeGuideline": "unrestricted",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit(/cikti/**)",
+      "Bash(node araclar/*)",
+      "PowerShell(node araclar/*)",
+      "Workflow"
+    ]
+  }
+}
