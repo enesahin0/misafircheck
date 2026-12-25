@@ -5,7 +5,7 @@ const yapi = {
   m: {}, imza: {}, scene: null, std: null,
   // çalışırken parça kur; eskisini belleğinden de sil
   koy(ad, imza, f, mal) { if (this.imza[ad] === imza) return; this.imza[ad] = imza; this.sil(ad); if (!f) return; const G = new Geo; f(G); if (!G.P.length) return; const m = this.m[ad] = new THREE.Mesh(G.build(), mal || this.std); this.scene.add(m); return m; },
-  sil(ad) { const m = this.m[ad]; if (!m) return; this.scene.remove(m); boya.kay = boya.kay.filter(o => o.a !== m.geometry.attributes.aCol); m.geometry.dispose(); delete this.m[ad]; },
+  sil(ad) { const m = this.m[ad]; if (!m) return; this.scene.remove(m); m.geometry.dispose(); delete this.m[ad]; },
   kur(scene, std) { this.scene = scene; this.std = std; this.esle(); },
   asama() { const y = omur.S.yapi; return y ? clamp((omur.S.t - y.t) / (y.bit - y.t)) : 0; },
   esle() {
@@ -44,7 +44,7 @@ const el = {
   },
   // e için sahnedeki parça
   parca(e) { if (e.m) return; Object.defineProperty(e, 'm', { value: new THREE.Group, writable: true, configurable: true, enumerable: false }); const put = (f, g) => { const G = new Geo; f(G); const m = new THREE.Mesh(G.build(), yapi.std); g.add(m); return m; }; put(this.geo[e.tur], e.m); if (e.tur === 'fırıldak') { e.m.per = put(this.geo.pervane, e.m); e.m.per.position.set(0, 1.55, .1); } e.m.rotation.y = e.a; yapi.scene.add(e.m); },
-  at(e) { if (!e.m) return; yapi.scene.remove(e.m); e.m.traverse(q => { if (q.geometry) { boya.kay = boya.kay.filter(o => o.a !== q.geometry.attributes.aCol); q.geometry.dispose(); } }); e.m = null; },
+  at(e) { if (!e.m) return; yapi.scene.remove(e.m); e.m.traverse(q => { if (q.geometry) q.geometry.dispose(); }); e.m = null; },
   esle() { const L = omur.S.el; for (const e of this.eski || []) if (!L.includes(e)) this.at(e); for (const e of L) this.parca(e); this.eski = L.slice(); },
   uygun(x, z) { if (Math.max(Math.abs(x), Math.abs(z)) > 12) return 'Kenara çok yakın, düşer.'; if (inR(HOUSE, x, z, .5)) return 'Evin içine olmaz, dışarıya bir yere dokun.'; if (water.sample(x, z).d > .05 || landH(x, z) < .3) return 'Orası su. Kuru bir yere dokun.'; if (kapaliYer(x, z) || inR(FIELD, x, z)) return 'Orası dolu. Yanına bir yere dokun.'; if (omur.S.el.some(e => Math.hypot(e.x - x, e.z - z) < 1.2)) return 'Orada zaten bir şey var.'; return ''; },
   yeni(tur, x, z) {

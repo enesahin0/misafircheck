@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Döndürülebilir izometrik 3D piksel diorama oyunu: ortaçağ değirmen evi, dev ağaç, dere, gölet ve şelale. Su, ip, kumaş, ot ve ağaç gerçek zamanlı fizikle hareket eder. Beş ada sakinini takip et, birbirleriyle konuşmalarını oku, kimin ne öğrendiğini deftere bak, nesneleri tutup fırlat, on iki ayı ve on beş çeşit havayı (kar, tipi, fırtına, dolu, kırağı, sis) seç. Living pixel art world, cozy sandbox, physics toy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Pixelify+Sans:wght@400..700&display=swap">
 <style>
-:root{color-scheme:dark;--ink:#2b1c26;--pap:#f3dfb4;--pap2:#e2c48d;--red:#b8432f;--wood:#4a2d26}
+:root{color-scheme:dark;--ink:#1b140d;--pap:#e6d5b2;--pap2:#b98d54;--red:#b8432f;--wood:#2f241a}
 *{box-sizing:border-box;min-width:0}
 html,body{touch-action:pan-x pan-y;height:100%;margin:0;overflow:hidden;background:#231f3c;color:var(--pap);font:19px/1.15 "Jersey 15","Pixelify Sans",ui-monospace,monospace}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .p{background:var(--wood);box-shadow:0 -3px 0 #7b4d38,0 3px 0 #2a1719,-3px 0 0 #63392d,3px 0 0 #371f1f}
-header{position:fixed;left:18px;top:16px;pointer-events:none;text-shadow:2px 2px 0 var(--ink)}
+header{position:fixed;left:18px;top:16px;pointer-events:none;text-shadow:0 0 3px var(--ink),0 0 7px var(--ink),0 1px 14px var(--ink)}
 h1{font-family:"Pixelify Sans",monospace;font-size:34px;line-height:1.05;margin:0;font-weight:600}
 #clock{margin:2px 0 0;font-size:23px;color:#ffe9b8}
 #hava{margin:0;font-size:20px}
@@ -76,7 +76,6 @@ body:not(.menu) #alt{bottom:18px}
 .secici b{display:block;font-weight:400}.secici i{display:block;font-style:normal;font-size:16px;line-height:1.05;opacity:.8}
 .secici button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
 .secici .genis{grid-column:span 2}.secici .tum{grid-column:1/-1}
-.yeni canvas#c{image-rendering:auto}.yeni header{text-shadow:0 0 3px var(--ink),0 0 7px var(--ink),0 1px 14px var(--ink)}
 #hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
 #hint.off{opacity:0}#alt:has(#soz:not([hidden])) #hint{display:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
@@ -87,9 +86,9 @@ body:not(.menu) #alt{bottom:18px}
  #folk{left:0;right:0;top:86px;width:auto;display:flex;overflow-x:auto;gap:6px;padding:2px 14px 6px;scrollbar-width:none}
  .who{flex:none;width:176px;grid-template-columns:36px 1fr}.who canvas{width:36px;height:36px}
  #bar{left:12px;right:12px;bottom:12px;transform:none;display:grid;grid-template-columns:repeat(6,1fr)}#bar label{grid-column:span 3;width:auto;min-height:40px}#bar button{grid-column:span 2;padding:0 4px}
- #bar .sec{grid-column:span 3}.secici{left:12px;right:12px;width:auto;bottom:280px;transform:none;grid-template-columns:repeat(3,1fr);max-height:calc(100vh - 380px)}.secici button{padding:4px 5px;font-size:18px}.secici .genis{grid-column:auto}.secici .genis:last-child{grid-column:span 2}.secici i{font-size:15px}
+ #bar .sec{grid-column:span 3}.secici{left:12px;right:12px;width:auto;bottom:220px;transform:none;grid-template-columns:repeat(3,1fr);max-height:calc(100vh - 320px)}.secici button{padding:4px 5px;font-size:18px}.secici .genis{grid-column:auto}.secici .genis:last-child{grid-column:span 2}.secici i{font-size:15px}
  #hint{font-size:17px}
- #alt{left:12px;right:12px;width:auto;transform:none;bottom:274px}body:not(.menu) #alt{bottom:12px}#bar .uc{grid-column:1/-1}#cam button{padding:0 8px}
+ #alt{left:12px;right:12px;width:auto;transform:none;bottom:214px}body:not(.menu) #alt{bottom:12px}#bar .uc{grid-column:span 4}#cam button{padding:0 8px}
  #balon{font-size:18px}
  #defter{left:12px;right:12px;width:auto;top:70px;bottom:12px}
  #tag span{white-space:normal;width:max-content;max-width:210px;text-align:center}
@@ -120,22 +119,16 @@ body:not(.menu) #alt{bottom:18px}
 <button type="button" id="gate" aria-pressed="false">Su kapağı</button>
 <button type="button" id="roof" aria-pressed="false">Evin içi</button>
 <button type="button" id="sound" aria-pressed="false">Ses</button>
-<button type="button" id="px">Piksel <span>3×</span></button>
-<button type="button" id="renk">Boya: <span>Bozkır</span></button>
-<button type="button" id="gorunum" class="uc" aria-expanded="false" aria-controls="gorunumler">Görünüm: <span></span></button>
 <button type="button" id="birak" class="uc" aria-expanded="false" aria-controls="birakilar">Bir şey bırak</button>
 </div>
 <div id="birakilar" class="p secici" role="group" aria-label="Bir şey bırak" hidden></div>
 <div id="mevsimler" class="p secici" role="group" aria-label="Mevsim" hidden></div>
-<div id="gorunumler" class="p secici" role="group" aria-label="Görünüm" hidden></div>
 <div id="havalar" class="p secici" role="group" aria-label="Hava" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script src="js/boya.js"></script>
-<script src="js/tarz.js"></script>
 <script src="js/core.js"></script>
 <script src="js/land.js"></script>
 <script src="js/physics.js"></script>
-<script src="js/renk.js"></script>
 <script src="js/mevsim.js"></script>
 <script src="js/render.js"></script>
 <script src="js/sky.js"></script>

@@ -24,17 +24,13 @@ const H_ID = Object.fromEntries(HAVA.map(h => [h.id, h]));
 const OLASI = [{ acik: 2, bulut: 2, kar: 3, yogunkar: 2, tipi: 1.2, ayaz: 2, sis: 1, kiragi: 1, karbasti: .6 }, { bulut: 2, yagmur: 2, cise: 2, sis: 2, kiragi: 2, acik: 2, kar: .5 }, { acik: 4, cise: 2, yagmur: 2, bulut: 1, saganak: .7, firtina: .5, dolu: .5 }, { acik: 6, sicak: 3, firtina: .7, saganak: .5, bulut: 1 }, { acik: 3, bulut: 2, yagmur: 3, sis: 2, cise: 2, saganak: 1, firtina: .8, kiragi: .7 }], OLASI_AY = [0, 0, 1, 2, 2, 3, 3, 3, 4, 4, 1, 0];
 
 // Mevsimin değiştirdiği boyalar: [ilkbahar, yaz, güz, kış]; null olan takımın kendi boyasında kalır
-const MEVSIM_BOYA = [{
+const MEVSIM_BOYA = {
   otKoyu: [[.21, .45, .22], null, [.36, .33, .18], [.36, .34, .25]], otAcik: [[.47, .68, .28], [.55, .60, .28], [.62, .52, .26], [.54, .50, .36]], otKuru: [[.66, .76, .36], [.73, .66, .34], [.73, .59, .3], [.64, .58, .44]],
   saz1: [null, null, [.42, .34, .18], [.44, .38, .26]], saz2: [null, null, [.68, .55, .28], [.64, .55, .37]], cali1: [[.27, .47, .24], null, [.44, .24, .14], [.32, .26, .19]], cali2: [[.46, .64, .3], null, [.72, .42, .2], [.46, .38, .28]],
   ekin: [null, null, [.40, .48, .22], [.38, .44, .24]], yaprak1: [[.42, .6, .26], null, [.62, .25, .12], null], yaprak2: [[.68, .78, .36], null, [.88, .50, .17], null], yaprakSari: [[.76, .82, .4], [.62, .66, .26], [.95, .72, .24], null], golge: [null, null, null, [.80, .90, 1.2]]
-}, {
-  otKoyu: [[.215, .27, .125], [.33, .27, .155], null, [.27, .225, .165]], otAcik: [[.42, .465, .22], [.60, .50, .30], null, [.45, .38, .28]], otKuru: [[.55, .56, .30], [.72, .61, .39], null, [.58, .5, .38]],
-  saz1: [[.21, .27, .13], [.25, .26, .13], null, null], saz2: [[.45, .50, .25], [.50, .46, .25], null, null], cali1: [[.2, .26, .105], [.2, .2, .09], [.30, .17, .09], [.21, .165, .12]], cali2: [[.42, .48, .21], [.4, .37, .17], [.52, .31, .15], [.35, .285, .205]], caliCicek: [[.84, .73, .68], null, null, null],
-  ekin: [null, null, [.33, .355, .175], [.30, .315, .17]], yaprak1: [[.27, .325, .12], [.19, .205, .08], [.36, .20, .085], null], yaprak2: [[.52, .56, .24], [.40, .385, .145], [.62, .41, .15], null], yaprakSari: [[.62, .62, .3], [.48, .44, .17], [.78, .55, .21], null], bulut: [null, null, null, [.60, .64, .68]], golge: [null, null, null, [.86, .92, 1.03]], su1: [[.33, .37, .31], null, null, null]
-}];
+};
 
-tz.boyat?.(MEVSIM_BOYA);
+for (const k in MEVSIM_BOYA) { if (k !== 'golge') { BOYA[k] = otla(k, karis(BOYA[k]), 1); MEVSIM_BOYA[k] = MEVSIM_BOYA[k].map((v, i) => v && otla(k, karis(v), i === 3 ? .35 : 1)); } }
 
 // Karın derinliği adanın her hücresinde ayrı tutulur: birikir, savrulur, ezilir, erir
 const kar = {
@@ -94,7 +90,7 @@ const iklim = {
     this.cakis = Math.max(0, this.cakis - dt); this.parla = Math.max(0, this.parla - dt * 3.2); if (h.sim && this.kap > .7) { this.sonra -= dt; if (this.sonra < 0) { this.sonra = 2.6 + Math.random() * 6; this.cakis = .3; this.parla = 1; this.cx = Math.random() < .5 ? .08 + Math.random() * .2 : .72 + Math.random() * .2; this.cs = Math.random() * 90; this.gurle = .25 + Math.random() * 1.1; if (dog) dog.scare = 1; } } if (this.gurle > 0 && (this.gurle -= dt) <= 0) snd.gok();
     if (this.dolu > .2) for (let i = 0; i < 4; i++) if (Math.random() < this.dolu) fx.spawn(10, rr2(12.6), 9 + Math.random() * 3, rr2(12.6), wind.dx * 1.5, -9, wind.dz * 1.5, 3.4, .05 + Math.random() * .06, 0xf2f6fa);
   },
-  boyat() { const M = MEVSIM_BOYA[boya.takim], w = this.w, uB = boya.uni.uB.value; for (const k in M) { const b = BOYA[k][boya.takim], o = uB[B_ID[k]]; let x = 0, y = 0, z = 0; for (let i = 0; i < 4; i++) { const c = M[k][i] || b; x += c[0] * w[i]; y += c[1] * w[i]; z += c[2] * w[i]; } o.set(x, y, z); } },
+  boyat() { const M = MEVSIM_BOYA, w = this.w, uB = boya.uni.uB.value; for (const k in M) { const b = BOYA[k], o = uB[B_ID[k]]; let x = 0, y = 0, z = 0; for (let i = 0; i < 4; i++) { const c = M[k][i] || b; x += c[0] * w[i]; y += c[1] * w[i]; z += c[2] * w[i]; } o.set(x, y, z); } },
   uygula() {
     const v = this.v, u = (k, ...a) => a.length > 1 ? U[k].value.set(...a) : U[k].value = a[0]; this.boyat(); u('uKar', kar.ust); u('uKarY', clamp(this.kar * .7) * .75); u('uKir', this.kir); u('uBuz', this.buz); u('uSarkit', this.sarkit); u('uCamur', v.camur * (1 - this.buz)); u('uKap', this.kap); u('uIsi', this.isi * (1 - time.night)); u('uGok', this.gok * (1 - time.night) * (1 - this.kap));
     u('uYap', v.yap, v.cic, this.w[2], this.w[0]); u('uOt', v.ot, v.otc, v.bug, v.bugy); const p = v.cic; u('uDok', lerp(.66, .92, p), lerp(.38, .80, p), lerp(.15, .78, p), v.dok); u('uSis', this.sis, this.tipi, this.kar, this.yagmur); u('uYagis', this.yagmur, this.kar, this.kt, this.tipi); u('uKay', this.kx % 26, this.kz % 26); u('uSimsek', this.cx || 0, this.cs || 0, this.cakis);

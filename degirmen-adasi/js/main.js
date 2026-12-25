@@ -2,9 +2,9 @@
 {
   const $ = id => document.getElementById(id), canvas = $('c');
   const ui = { sel: null, wind: .42, roof: false };
-  try { const s = JSON.parse(localStorage.getItem('degirmen') || '{}'); if (s.px) R.px = s.px; renk.sec(Math.max(0, RENK.findIndex(r => r.id === s.renk))); iklim.bas0 = s.bas0 || Date.now(); if (s.ay !== undefined && s.ay !== null) { iklim.akis = null; iklim.ay = s.ay; } } catch { renk.sec(0); iklim.bas0 = Date.now(); }
+  try { const s = JSON.parse(localStorage.getItem('degirmen') || '{}'); iklim.bas0 = s.bas0 || Date.now(); if (s.ay !== undefined && s.ay !== null) { iklim.akis = null; iklim.ay = s.ay; } } catch { iklim.bas0 = Date.now(); }
   { let s = null; try { s = JSON.parse(localStorage.getItem('degirmen-omur') || 'null'); } catch { } omur.kur(s, iklim.bas0); }
-  const sakla = () => { try { localStorage.setItem('degirmen', JSON.stringify({ px: R.px, renk: RENK[renk.secili].id, bas0: iklim.bas0, ay: iklim.akis ? null : iklim.hedef ?? iklim.no })); } catch { } };
+  const sakla = () => { try { localStorage.setItem('degirmen', JSON.stringify({ bas0: iklim.bas0, ay: iklim.akis ? null : iklim.hedef ?? iklim.no })); } catch { } };
 
   const saatNe = () => { const d = new Date; return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; }; time.canli = true; time.hour = saatNe(); let geldi = null;
 
@@ -16,10 +16,10 @@
     g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const wm = new THREE.Mesh(g, waterMat()); wm.frustumCulled = false; buildFall(R.wet); R.wet.add(wm);
     fx.init(R.fx); halo.init(R.fx); dyn.build(R.scene, std); konusma.kur(ui); geldi = donus(); buildFolk(R.scene, mat({ kar: 'uKarY' })); camasir.kur(R.scene, std); buildUI(); buildSecici(); sakla(); konusma.arayuz(); halk.ui = ui; halk.degis = kartlar; omur.canli = canliHaber; el.bekleyen(); sakliyor.ömür(); if (geldi) kart(geldi);
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
-    $('load').remove(); let last = performance.now(), acc = 0;
+    $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
     const frame = now => {
       requestAnimationFrame(frame); const real = Math.min(.1, (now - last) / 1000); last = now; acc += real; let k = 0; while (acc >= 1 / 60 && k < 3) { sim(1 / 60); acc -= 1 / 60; k++; } if (acc > .05) acc = 0;
-      present(real); kalite.adim(real);
+      present(real); slow = lerp(slow, real, .02); if (now > 9000 && slow > .045) R.reflect = false; // zayıf cihazda yansımayı kapat
     };
     window.__game = { goal, sim, present, ui, select, kart, pickAt, setHour: h => { time.canli = false; time.hour = h; } }; requestAnimationFrame(frame);
   };
@@ -89,29 +89,27 @@
     addEventListener('visibilitychange', () => { sakliyor.ömür(); omurT = 0; }); addEventListener('pagehide', () => sakliyor.ömür());
     const tog = (id, f) => { const b = $(id); b.onclick = async () => { const v = await f(); b.setAttribute('aria-pressed', !!v); }; };
     tog('gate', () => { ui.gate = !ui.gate; if (ui.gate) konusma.oldu('kapak'); return ui.gate; }); tog('roof', () => { ui.roof = !ui.roof; if (ui.roof) konusma.oldu('çatı'); return ui.roof; }); tog('sound', () => snd.toggle()); $('simdi').onclick = () => { const a = part(); time.canli = true; time.hour = saatNe(); gecis(a); refreshUI(); };
-    $('wind').oninput = e => ui.wind = +e.target.value; $('hour').oninput = e => { const a = part(); time.canli = false; time.hour = +e.target.value % 24; konusma.oldu('saat'); gecis(a); }; $('px').onclick = () => { R.px = R.px >= 5 ? 2 : R.px + 1; sakla(); R.resize(); refreshUI(); };
+    $('wind').oninput = e => ui.wind = +e.target.value; $('hour').oninput = e => { const a = part(); time.canli = false; time.hour = +e.target.value % 24; konusma.oldu('saat'); gecis(a); };
     $('left').onclick = () => turn(1); $('right').onclick = () => turn(-1); $('home').onclick = () => { ui.sel = null; Object.assign(goal, { x: 0, y: 1.7, z: 0, zoom: 27, pitch: .56 }); refreshUI(); };
   }
   // mevsim, hava ve boya seçicileri
   let secYaz = () => { };
   function buildSecici() {
-    const P = { mevsim: $('mevsimler'), havab: $('havalar'), birak: $('birakilar'), gorunum: $('gorunumler') }, ac = id => { for (const k in P) { P[k].hidden = k !== id || !P[k].hidden; $(k).setAttribute('aria-expanded', !P[k].hidden); } if (id && !el.secili) $('hint').classList.add('off'); };
+    const P = { mevsim: $('mevsimler'), havab: $('havalar'), birak: $('birakilar') }, ac = id => { for (const k in P) { P[k].hidden = k !== id || !P[k].hidden; $(k).setAttribute('aria-expanded', !P[k].hidden); } if (id && !el.secili) $('hint').classList.add('off'); };
     const dugme = (kap, ad, not, f, cls) => { const e = document.createElement('button'); e.type = 'button'; if (cls) e.className = cls; const b = document.createElement('b'); b.textContent = ad; e.append(b); if (not) { const i = document.createElement('i'); i.textContent = not; e.append(i); } e.onclick = () => { f(); sakla(); secYaz(); if (innerWidth <= 980) ac(); }; kap.append(e); return e; };
-    const yaz0 = (id, t) => { $(id).lastElementChild.textContent = t; };
     const ay = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1].map(a => [a, dugme(P.mevsim, AY.ad[a], AY.not[a], () => iklim.git(a))]), izle = dugme(P.mevsim, 'Yılı izle', 'iki dakika sürer', () => { iklim.akis = 'izle'; iklim.kendi = true; iklim.kalan = 6; }, 'genis'), ger = dugme(P.mevsim, 'Kendi zamanında', 'bir hafta bir mevsim', () => { const a = iklim.gercekAy(); iklim.git(Math.round(a) % 12); iklim.hedef = null; iklim.akis = 'gercek'; }, 'genis');
-    for (const t of TARZ) dugme(P.gorunum, t.ad, t.not, () => { sakliyor.ömür(); sakla(); tarzSec(t.id); }).setAttribute('aria-pressed', t === tz); yaz0('gorunum', tz.ad); const hizY = P.gorunum.querySelector('[aria-pressed=true] i'); setInterval(() => { if (!P.gorunum.hidden && kalite.hiz) hizY.textContent = `${kalite.hiz} kare/sn, netlik %${Math.round(R.kal * 100)}`; }, 500); if (!tz.eski) { document.body.classList.add('yeni'); for (const k of ['renk', 'px']) $(k).hidden = true; }
     const kendi = dugme(P.havab, 'Kendi hâline bırak', 'mevsimine göre değişsin', () => { iklim.kendi = true; iklim.kalan = 0; }, 'tum'), hv = HAVA.map(h => [h.id, dugme(P.havab, h.ad, '', () => iklim.sec(h.id))]);
     const bas = (e, v) => { if (e.getAttribute('aria-pressed') !== String(!!v)) e.setAttribute('aria-pressed', !!v); }, yaz = (id, t) => { const l = $(id).lastElementChild; if (l.textContent !== t) l.textContent = t; };
     for (const [n, ad] of [[5, '5 yıl sonrası'], [20, '20 yıl sonrası']]) dugme(P.mevsim, ad, 'torunlara göz at', () => { if (!omur.yedek) konusma.sy0 = konusma.sira.slice(); konusma.iptal(); const L = omur.ileri(n); halk.esle(true); kart({ bas: `${n === 5 ? 'Beş' : 'Yirmi'} yıl sonra`, alt: 'Bu bir bakış, kaydedilmez. Bugüne dönünce ada bıraktığın gibi durur.', L }); }, 'ileri');
     const don = dugme(P.mevsim, 'Bugüne dön', 'ileri sarmayı bırak', () => { konusma.iptal(); omur.geri(); if (konusma.sy0) konusma.sira = konusma.sy0; konusma.sy0 = null; halk.esle(true); }, 'tum');
     for (const [t, ad] of Object.entries(ELLER)) dugme(P.birak, buyukHarf(ad), '', () => { el.secili = t; const h = $('hint'); h.textContent = `${buyukHarf(ek.i(ad))} nereye bırakayım? Adada bir yere dokun.`; h.classList.remove('off'); if (innerWidth <= 980) menu(false); }); kapa = () => ac(); let mv = innerWidth > 980; try { const s = localStorage.getItem('degirmen-menu'); if (s && innerWidth > 980) mv = s === '1'; } catch { } $('menub').onclick = () => { const v = !document.body.classList.contains('menu'); menu(v); try { localStorage.setItem('degirmen-menu', v ? '1' : '0'); } catch { } }; menu(mv);
-    secYaz = () => { don.hidden = !omur.yedek; yaz('mevsim', AY.ad[iklim.no]); yaz('havab', iklim.hava.ad); yaz('renk', RENK[renk.secili].ad); for (const [a, e] of ay) bas(e, a === (iklim.hedef ?? iklim.no)); bas(izle, iklim.akis === 'izle'); bas(ger, iklim.akis === 'gercek'); bas(kendi, iklim.kendi); for (const [h, e] of hv) bas(e, h === iklim.hava.id); };
-    for (const k in P) $(k).onclick = () => ac(k); const boyaD = () => { if (!tz.eski) return; renk.sec(1 - renk.secili); sakla(); secYaz(); for (const p of folk) portrait(p.el.querySelector('canvas'), p); }; $('renk').onclick = boyaD;
-    addEventListener('keydown', e => { if (e.key === 'Escape') ac(); else if (!e.target.matches?.('input') && e.key.toLowerCase() === 't') boyaD(); else if (e.key.toLowerCase() === 'm') ac('mevsim'); else if (e.key.toLowerCase() === 'h') ac('havab'); }); canvas.addEventListener('pointerdown', () => ac()); secYaz();
+    secYaz = () => { don.hidden = !omur.yedek; yaz('mevsim', AY.ad[iklim.no]); yaz('havab', iklim.hava.ad); for (const [a, e] of ay) bas(e, a === (iklim.hedef ?? iklim.no)); bas(izle, iklim.akis === 'izle'); bas(ger, iklim.akis === 'gercek'); bas(kendi, iklim.kendi); for (const [h, e] of hv) bas(e, h === iklim.hava.id); };
+    for (const k in P) $(k).onclick = () => ac(k);
+    addEventListener('keydown', e => { if (e.key === 'Escape') ac(); else if (e.key.toLowerCase() === 'm') ac('mevsim'); else if (e.key.toLowerCase() === 'h') ac('havab'); }); canvas.addEventListener('pointerdown', () => ac()); secYaz();
   }
   const turn = s => { const q = Math.PI / 4; goal.yaw = (Math.round(goal.yaw / q) + s) * q; };
   const PART = [[5, 'gece'], [7, 'şafak'], [11, 'sabah'], [14, 'öğle'], [17, 'ikindi'], [19, 'akşamüstü'], [21.8, 'akşam'], [25, 'gece']];
-  function refreshUI() { if (ui.sel?.gizli && !ui.sel.ev) ui.sel = null; const h = time.hour, m = Math.floor(h * 60 / 5) * 5; $('clock').textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}, ${PART.find(p => h < p[0])[1]}`; $('hava').textContent = iklim.yazi() + (omur.yedek ? `, ${Math.round(omur.kay / YIL)} yıl sonrası` : ''); $('simdi').setAttribute('aria-pressed', !!time.canli); secYaz(); if (document.activeElement !== $('hour')) $('hour').value = h; $('px').lastElementChild.textContent = R.px + '×'; for (const p of folk) { if (!p.lab) continue; const t = p.label; if (p.lab.textContent !== t) p.lab.textContent = t; p.el.setAttribute('aria-pressed', ui.sel === p); } }
+  function refreshUI() { if (ui.sel?.gizli && !ui.sel.ev) ui.sel = null; const h = time.hour, m = Math.floor(h * 60 / 5) * 5; $('clock').textContent = `${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}, ${PART.find(p => h < p[0])[1]}`; $('hava').textContent = iklim.yazi() + (omur.yedek ? `, ${Math.round(omur.kay / YIL)} yıl sonrası` : ''); $('simdi').setAttribute('aria-pressed', !!time.canli); secYaz(); if (document.activeElement !== $('hour')) $('hour').value = h; for (const p of folk) { if (!p.lab) continue; const t = p.label; if (p.lab.textContent !== t) p.lab.textContent = t; p.el.setAttribute('aria-pressed', ui.sel === p); } }
   function tag() { const s = ui.sel, t = $('tag'); if (!s || konusma.konusan === s) { t.hidden = true; return; } t.hidden = false; const [x, y] = R.toScreen(_v.set(s.x, s.y + (s.lie ? .7 : 1.95 * s.s), s.z)); t.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; const l = s.name + ': ' + s.label; if (t.firstElementChild.textContent !== l) t.firstElementChild.textContent = l; }
 
   // ---- fare / dokunma ----

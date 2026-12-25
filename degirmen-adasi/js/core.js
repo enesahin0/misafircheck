@@ -4,6 +4,8 @@ const V3 = THREE.Vector3, Quat = THREE.Quaternion, M4 = THREE.Matrix4;
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+// sıraya bağlı sabit saçılım: rnd() sırasını bozmadan 0-1 arası sayı
+const saci = (i, s = 0) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
 const damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt));
 const angDiff = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
 let _seed = 20117;
@@ -49,7 +51,7 @@ class Geo {
   add(g, m, col, o = {}) {
     if (this.base) m = _m2.multiplyMatrices(this.base, m);
     const p = g.attributes.position, n = g.attributes.normal; _nm.getNormalMatrix(m); _c.set(col);
-    const j = 1 + (rnd() - .5) * 2 * (o.jit ?? .07) * (tz.jit ?? 1), e = o.emi || 0;
+    const j = 1 + (rnd() - .5) * 2 * (o.jit ?? .07) * .5, e = o.emi || 0;
     for (let i = 0; i < p.count; i += 3) {
       const fx = [];
       for (let k = 0; k < 3; k++) { _t.fromBufferAttribute(p, i + k).applyMatrix4(m); fx.push(_t.x, _t.y, _t.z); }
@@ -65,14 +67,14 @@ class Geo {
     return this;
   }
   mat(x, y, z, sx, sy, sz, o) { return _m.compose(_p.set(x, y, z), o.q || _q.setFromEuler(_e.set(o.rx || 0, o.ry || 0, o.rz || 0, 'YXZ')), _s.set(sx, sy, sz)); }
-  box(x, y, z, sx, sy, sz, col, o = {}) { const pr = tz.pah && Math.min(tz.pah, Math.min(sx, sy, sz) * .24); if (pr > .012) return this.add(pahKutu(sx, sy, sz, pr), this.mat(x, y, z, 1, 1, 1, o), col, { ...o, smooth: 1 }); return this.add(ugeo('b', () => new THREE.BoxGeometry(1, 1, 1)), this.mat(x, y, z, sx, sy, sz, o), col, o); }
+  box(x, y, z, sx, sy, sz, col, o = {}) { return this.add(ugeo('b', () => new THREE.BoxGeometry(1, 1, 1)), this.mat(x, y, z, sx, sy, sz, o), col, o); }
   // dikey silindir / koni, merkez (x,y,z)
   cyl(x, y, z, r0, r1, h, col, o = {}) {
-    const R = Math.max(r0, r1); if (tz.kup) return this.box(x, y, z, R * 1.7, h, R * 1.7 * (o.sz || 1), col, o); if (tz.puruz) o = { ...o, smooth: 1 };
-    const s = tz.puruz ? Math.max(o.seg || 8, R > .09 ? 14 : 9) : o.seg || 8, k = 'c' + s + '_' + (r0 / R).toFixed(2) + '_' + (r1 / R).toFixed(2) + (o.open ? 'o' : '');
+    const R = Math.max(r0, r1);
+    const s = o.seg || 8, k = 'c' + s + '_' + (r0 / R).toFixed(2) + '_' + (r1 / R).toFixed(2) + (o.open ? 'o' : '');
     return this.add(ugeo(k, () => new THREE.CylinderGeometry(r1 / R, r0 / R, 1, s, 1, !!o.open)), this.mat(x, y, z, R, h, R * (o.sz || 1), o), col, o);
   }
-  ball(x, y, z, r, col, o = {}) { if (tz.kup) return this.box(x, y, z, r * 1.62 * (o.sx || 1), r * 1.62 * (o.sy || 1), r * 1.62 * (o.sz || 1), col, o); if (tz.puruz) o = { ...o, d: r > .22 ? 3 : r > .07 ? 2 : 1, smooth: 1 }; return this.add(ugeo('i' + (o.d ?? 1), () => new THREE.IcosahedronGeometry(1, o.d ?? 1)), this.mat(x, y, z, r * (o.sx || 1), r * (o.sy || 1), r * (o.sz || 1), o), col, o); }
+  ball(x, y, z, r, col, o = {}) { return this.add(ugeo('i' + (o.d ?? 1), () => new THREE.IcosahedronGeometry(1, o.d ?? 1)), this.mat(x, y, z, r * (o.sx || 1), r * (o.sy || 1), r * (o.sz || 1), o), col, o); }
   // iki nokta arasında kiriş ya da sırık
   beam(a, b, w, col, o = {}) {
     const d = new V3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length(), q = new Quat().setFromUnitVectors(new V3(0, 1, 0), d.normalize());
@@ -86,14 +88,12 @@ class Geo {
     for (const v of [a, b, c]) { this.P.push(...v); this.N.push(n.x, n.y, n.z); this.C.push(_c.r * j, _c.g * j, _c.b * j, o.emi || 0); this.H.push(col); this.J.push(j); }
     return this;
   }
-  // görünen yüzleriyle tek küp: x ızgara sırası, yuz: [+x, -x, +y, -y, +z, -z]
-  kup(x, s, col, o) { const [a, b, c] = x.map(v => v * s), d = a + s, e = b + s, f = c + s, Y = [[[d, b, f], [d, b, c], [d, e, c], [d, e, f]], [[a, b, c], [a, b, f], [a, e, f], [a, e, c]], [[a, e, f], [d, e, f], [d, e, c], [a, e, c]], [[a, b, c], [d, b, c], [d, b, f], [a, b, f]], [[a, b, f], [d, b, f], [d, e, f], [a, e, f]], [[d, b, c], [a, b, c], [a, e, c], [d, e, c]]]; o.yuz.forEach((v, i) => v && this.quad(...Y[i], col, { emi: o.emi, jit: .04 })); return this; }
   quad(a, b, c, d, col, o) { return this.tri(a, b, c, col, o).tri(a, c, d, col, o); }
   build() {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
-    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4)); boya.kaydet(g.attributes.aCol, this.H, this.J);
+    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4)); boya.sur(g.attributes.aCol, this.H, this.J);
     return g;
   }
 }
