@@ -157,5 +157,5 @@ const OKUL_EV = (() => {
       const r = R + (i ? .04 : 0) - dik * .06 + (i ? hop * .5 : 0), h = q + PI - kos * yon * PI / 2, f = t * 11.5 + n; m.at(KOPEK[0] + Math.cos(q) * r, KOPEK[1] + Math.sin(q) * r, i ? hop : 0, h, w => kopek(w, { ...C, kos: Math.max(kos, .0), f, egil: eg * (1 - dik), dik, kuy: kuy + n, bas: kos * yon * (i ? .35 : -.2) + Math.sin(t * 2.3 + n) * .12 * (1 - kos) }));
     });
   }
-  return { zemin, icte, kur(S) { const i = S.m.a.length; yanDuvar(S); depo(S); ogretmen(S); koridor(S); soldur(S.m.a, i, .7, .48); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
+  return { zemin, icte, yolOrta, kur(S) { const i = S.m.a.length; yanDuvar(S); depo(S); ogretmen(S); koridor(S); soldur(S.m.a, i, .7, .48); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
 })();

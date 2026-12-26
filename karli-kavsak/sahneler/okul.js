@@ -25,11 +25,22 @@
   });
   // Öğretmen: haki kazak, içinden gömlek yakası, sakal, alnı açılmış saç
   const HOCA = { ust: rgb(98, 82, 54), alt: rgb(44, 40, 44), bas: rgb(44, 34, 30) };
-  const hoca = (m, x, y, h, o) => m.at(x, y, 0, h, t => { insan(t, { ...HOCA, sakal: rgb(50, 38, 32), ...o }); const z = o.otur ? .45 : .74, e = o.egil || 0; t.at(e * 1.25, 0, 0, o.bak || 0, q => { q.yumru(-.215, -.19, z + .64, -.04, .19, z + 1.02, HOCA.bas); q.yumru(-.17, -.17, z + .58, .15, .17, z + .65, rgb(176, 172, 160)); }); });
+  const hoca = (m, x, y, h, o) => m.at(x, y, 0, h, t => { insan(t, { ...HOCA, sakal: rgb(50, 38, 32), ...o }); const z = o.otur ? .45 : .74, e = o.egil || 0; t.at(e * 1.25, 0, 0, o.bak || 0, q => { q.yumru(-.215, -.19, z + .64, -.04, .19, z + 1.02, HOCA.bas); q.yumru(-.17, -.17, z + .58, .15, .17, z + .65, rgb(176, 172, 160)); q.yumru(.02, -.135, z + .74, .225, .135, z + .985, TEN); }); });
 
   // Tahtadaki el yazısı: harfler tek piksellik kalem çizgisi. Her harf dik durur, satır duvarla birlikte iner
-  const EL = { P: '###.|#..#|#..#|###.|#...|#...', e: '...|...|.#.|###|#..|.##', r: '..|..|##|#.|#.|#.', s: '...|...|.##|#..|..#|##.', p: '...|...|##.|#.#|#.#|##.|#..|#..', k: '#..|#..|#.#|##.|##.|#.#', t: '...|.#.|###|.#.|.#.|.##', i: '#|.|#|#|#|#', 'ı': '.|.|#|#|#|#', f: '.#|#.|##|#.|#.|#.', g: '...|...|.##|#.#|#.#|.##|..#|##.', 'ö': '#.#|...|.#.|#.#|#.#|.#.', z: '...|...|###|..#|.#.|###', h: '#..|#..|##.|#.#|#.#|#.#', a: '...|...|.##|#.#|#.#|.##' };
+  const EL = { P: '###.|#..#|#..#|###.|#...|#...', e: '...|...|.#.|###|#..|.##', r: '..|..|##|#.|#.|#.', s: '...|...|.##|#..|..#|##.', p: '...|...|##.|#.#|#.#|##.|#..|#..', k: '#..|#..|#.#|##.|##.|#.#', t: '...|.#.|###|.#.|.#.|.##', i: '#|.|#|#|#|#', f: '.#|#.|##|#.|#.|#.' };
 
+  // küçük el yazısı: tahtanın alt satırları
+  const EK = { K: '#.#|#.#|##.|#.#|#.#', N: '#.#|###|###|###|#.#', U: '#.#|#.#|#.#|#.#|###', a: '...|...|.##|#.#|###', 'ç': '...|...|###|#..|###|.#.', 'ı': '.|.|#|#|#', i: '#|.|#|#|#', 'ş': '...|...|.##|.#.|##.|.#.', o: '...|...|###|#.#|###', k: '#..|#..|#.#|##.|#.#', t: '#.|##|#.|#.|##', s: '...|...|.##|.#.|##.', f: '##|#.|##|#.|#.', u: '...|...|#.#|#.#|###', z: '...|...|##.|.#.|.##', g: '...|...|###|#.#|###|..#|##.' };
+  // Yazı, kalemin gezdiği sırayla bir nokta dizisidir: [sütun, satır, eğim]. Tahta duvarla birlikte iner, harfler dik durur
+  const TAH = { T1: 1.98, TN: -2.68, TZ: [.98, 2.68], Y0: 1.8, Z0: 2.52, YZ: 1 / (PPM * 2 * Math.SQRT1_2), ZZ: 1 / (PPM * 2 * .866025) };
+  const yazi = (H, t, x, y) => { const P = []; for (const h of t) { if (h === ' ') { x += 1; continue; } const G = H[h].split('|'); for (let i = 0; i < G[0].length; i++) G.forEach((q, j) => { if (q[i] === '#') P.push([x + i, y + j, i]); }); x += G[0].length + 1; } return P; };
+  const duz = (a, b, y) => Array.from({ length: b - a + 1 }, (_, i) => [a + i, y, -1e-9]);
+  const kalem = ([x, y]) => [TAH.Y0 - (x + .5) * TAH.YZ, TAH.Z0 - (y + .5) * TAH.ZZ]; // noktanın duvardaki yeri: y, z
+  const nokta = (m, P, n = P.length, c = rgb(96, 90, 92)) => { const { Y0, Z0, YZ, ZZ } = TAH; for (let j = 0; j < n; j++) { const [x, y, d0] = P[j], a = Y0 - x * YZ, b = a - YZ, q = Z0 - y * ZZ, k = d0 * ZZ / 2, l = d0 < 0 ? 0 : (d0 + 1) * ZZ / 2; m.quad([AX - .1, a, q - ZZ + k], [AX - .1, b, q - ZZ + l], [AX - .1, b, q + l], [AX - .1, a, q + k], c, { n: [-1, 0, 0], mat: MAT.GOLGESIZ }); } };
+  const BASLIK = [...yazi(EL, 'Perspektif', 3, -1), ...duz(1, 40, 7)], KACIS = yazi(EK, 'Kaçış Noktası', 1, 9), UFUK = yazi(EK, 'Ufuk çizgisi', 1, 16);
+
+  const oyun = () => typeof FILM !== 'undefined' && FILM.OLAY[FILM.olay] && FILM.OLAY[FILM.olay].sahne === 'okul' ? FILM.OLAY[FILM.olay] : null; // filmde hocanın ve sınıfın oynadığı olay
   yayaSahne('okul', {
     yogun: 2,
     baslik: 'Köy okulu', ipucu: 'Dışarısı kar, içerisi ders.', mode: 'kis', sinir: [W.x0 + .5, W.x1 - .5, W.y0 + .5, W.y1 - .5], kamS: [-6, 6, -6, 6], esinti: 0, soguk: 0, buz: 0,
@@ -65,11 +76,8 @@
       F(1.02, 1.36, 1.55, 2.55, .03, rgb(178, 146, 78)); F(1.44, 1.66, 2.05, 2.55, .04, rgb(58, 104, 62)); F(1.48, 1.62, 2.2, 2.34, .05, rgb(120, 176, 200)); F(1.42, 1.66, 1.56, 1.88, .04, KAGIT); F(1.5, 1.6, 1.64, 1.78, .05, rgb(120, 118, 114));
 
       // ---- tahta duvarı (y azaldıkça sağa gider) ----
-      const YZ = 1 / (PPM * 2 * Math.SQRT1_2), ZZ = 1 / (PPM * 2 * .866025), T1 = 1.98, TN = -2.68, TZ = [.98, 2.68]; m.id = 30; m.box(AX - .07, TN, TZ[0], AX, T1, TZ[1], rgb(150, 148, 148)); m.id = 0; G(TN + .08, T1 - .08, TZ[0] + .07, TZ[1] - .07, .08, rgb(196, 188, 180)); G(TN + .5, TN + .62, .93, 1.01, .16, rgb(196, 180, 40)); m.box(AX - .16, TN + .1, .92, AX - .05, T1 - .1, .97, rgb(150, 148, 148));
+      const { T1, TN, TZ } = TAH; m.id = 30; m.box(AX - .07, TN, TZ[0], AX, T1, TZ[1], rgb(150, 148, 148)); m.id = 0; G(TN + .08, T1 - .08, TZ[0] + .07, TZ[1] - .07, .08, rgb(196, 188, 180)); G(TN + .5, TN + .62, .93, 1.01, .16, rgb(196, 180, 40)); m.box(AX - .16, TN + .1, .92, AX - .05, T1 - .1, .97, rgb(150, 148, 148));
       G(1.12, 1.3, TZ[0] + .1, TZ[1] - .1, .085, rgb(222, 214, 202)); // tahtanın üstündeki pencere parıltısı
-      { const Y0 = 1.8, Z0 = TZ[1] - .16, C = rgb(96, 90, 92), im = (x, y, z, d0 = 0, c = C) => { const a = Y0 - x * YZ, b = a - YZ, q = Z0 - y * ZZ, k = d0 * ZZ / 2, l = d0 < 0 ? 0 : (d0 + 1) * ZZ / 2; m.quad([AX - .1, a, q - ZZ + k], [AX - .1, b, q - ZZ + l], [AX - .1, b, q + l], [AX - .1, a, q + k], c, { n: [-1, 0, 0], mat: MAT.GOLGESIZ }); }, duz = (a, b, y, c) => { for (let x = a; x <= b; x++) im(x, y, 0, -1e-9, c); };
-        const yazi = (t, x, y) => { for (const h of t) { const G = EL[h].split('|'); G.forEach((q, j) => [...q].forEach((v, i) => { if (v === '#') im(x + i, y + j, 0, i); })); x += G[0].length + 1; } }; yazi('Perspektif', 3, 0); duz(1, 39, 9);
-        duz(4, 16, 11); for (let i = 0; i < 3; i++) { im(4 + i, 12 + i, 0, 0); im(16 - i, 12 + i, 0, 0); } duz(7, 13, 15); duz(1, 19, 17); duz(7, 13, 19); im(6, 20, 0, 0); im(14, 20, 0, 0); duz(5, 15, 21); yazi('göz', 22, 12); yazi('hizası', 35, 12); }
       // üstünde renkli kartlar; ortada bayrak, Atatürk ve Gençliğe Hitabe çerçevesi
       const kart = (y, c) => { G(y - .36, y, 2.74, 3.1, .04, rgb(...c)); G(y - .27, y - .09, 2.84, 3.02, .05, TON(rgb(...c), 1.5)); }; [[214, 112, 40], [226, 138, 40], [186, 44, 36], [220, 134, 140]].forEach((c, i) => kart(1.98 - i * .4, c)); [[36, 124, 56], [168, 200, 140], [44, 140, 190]].forEach((c, i) => kart(-1.42 - i * .42, c));
       m.id = 32; m.box(AX - .06, -1.3, 2.74, AX, .3, 3.42, rgb(96, 90, 84)); m.id = 0; G(-.2, .22, 2.8, 3.36, .08, KAGIT); G(-.12, .16, 3.14, 3.34, .09, rgb(190, 26, 34)); G(-.02, .06, 3.2, 3.28, .1, rgb(236, 230, 224)); G(-.76, -.26, 2.8, 3.36, .08, rgb(120, 44, 38)); G(-.62, -.4, 2.8, 3.14, .09, rgb(34, 32, 40)); G(-.58, -.44, 3.12, 3.28, .1, rgb(206, 166, 136)); G(-1.24, -.82, 2.8, 3.36, .08, KAGIT); G(-1.24, -.82, 3.16, 3.36, .09, rgb(70, 140, 190)); for (const [a, b] of [[-.16, .18], [-1.2, -.86]]) for (const z of [2.84, 2.96, 3.06]) G(a, b, z, z + .05, .1, rgb(150, 146, 140));
@@ -103,7 +111,7 @@
     },
     oyuncu: () => ({ x: 3.4, y: -3, h: PI }), kurD(g, D) { D.ben.gizli = 1; }, olay() { },
     kam: () => [-.3, .2, 1],
-    sesler() { },
+    sesler(g, S) { const F = oyun(); if (F && F.sesler) F.sesler(g, S); },
     ciz(g, m, soft, L) {
       const t = g.t;
       // ışık: iki pencereden içeri düşen kar aydınlığı, camın önünde süzülen ince huzme
@@ -121,7 +129,7 @@
       cam([-17.3, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); cam([-13.9, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); // kütüphane
       cam([-6, -17.4, 2.3], [.12, .9, -.16], [1, .8, .8, 2, 2], 9, K2); // yandaki oda
       L.push({ p: [7.7, AY - .6, 2.1], c: [.225, .225, .214], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.075, .075, .075], r: 5, near: 1 }, { p: [12.9, 2.6, 2.6], c: [.060, .064, .071], r: 3.4, near: .8 }, { p: [-8.8, -.4, 2.6], c: [.098, .101, .109], r: 6, near: 1 }, { p: [-10, -8.2, 2.6], c: [.068, .071, .083], r: 8, near: 1 }, { p: [-12, -16.2, 2.6], c: [.098, .101, .112], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.045, .048, .054], r: 4.6, near: 1 });
-      OKUL_EV.kopekler(m, t);
+      OKUL_EV.kopekler(m, t); const F = oyun(); if (F) return F.ciz(g, m, soft, L); nokta(m, BASLIK); nokta(m, KACIS); nokta(m, UFUK);
       // öğretmen: tahtaya yazar, sınıfa döner
       const e = t % 46, yaz = e < 24, w = Math.min(1, Math.max(0, e < 24 ? e / 1.2 : (e - 24) / 1.2)), don = w * w * (3 - 2 * w), h = yaz ? PI * (1 - don) : PI * don, kal = Math.sin(t * 5.2) * .5 + Math.sin(t * 8.7) * .5, sat = (e % 6) / 6;
       hoca(m, 4.3, -1.15, h, { el: yaz && w >= 1 ? [[.46, -.2 - sat * .22 + kal * .02, .84 + kal * .04, .22, -.46, .52], [.04, .33, .04]] : [[.3, -.16 + Math.sin(t * 1.3) * .05, .3 + Math.sin(t * 1.9) * .05, .02, -.44, .24], [.04, .33, .04]], bak: yaz ? .06 : Math.sin(t * .5) * .35, egil: .03 });
@@ -133,5 +141,5 @@
       }
     }
   });
-  YAYA.okul = { OGR, SIRA, hoca, ogrenci };
+  YAYA.okul = { OGR, SIRA, hoca, ogrenci, TAH, EK, yazi, duz, kalem, nokta, BASLIK, KACIS, UFUK };
 }

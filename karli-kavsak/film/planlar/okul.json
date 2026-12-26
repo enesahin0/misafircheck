@@ -1,0 +1,8 @@
+{
+ "ad": "Perspektif dersi",
+ "boy": "9:16",
+ "altyazi": false,
+ "cekimler": [
+  { "sahne": "okul", "vakit": "kis", "olay": "ders", "an": 0, "sure": 62.5, "k": [4.5], "bak": [0.8, 1.35], "isik": {}, "gir": "karart", "cik": "karart" }
+ ]
+}
