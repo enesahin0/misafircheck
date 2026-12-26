@@ -24,6 +24,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 3. Önce kare bak: `node film/cek.js film/planlar/<ad>.json --bak --cikti /tmp/x.png`. Bir dakikadan kısa sürer. Kareyi gerçekten aç ve bak.
 4. Düzelt, tekrar bak. En az iki tur. Bakılacaklar aşağıda.
 5. Kullanıcıya önce bu kare tablosunu gönder. Beğenirse videoyu çek: `node film/cek.js film/planlar/<ad>.json --cikti <ad>.mp4`. Bir saniyelik video dört çekirdekte yaklaşık 15 saniye sürer, arkada çalıştır.
+   Yalnız ses değişecekse görüntüyü yeniden çekme: `--yalnizses eski.mp4` 20 saniyede sesi baştan kurar. `--muzikses .5` müzik, `--ortamses 1` ortam; `--dokum` hangi sesin ne zaman çaldığını yazar. Karışım kendiliğinden -14 LUFS olur.
 6. Takvimde satırı güncelle. Paylaşımı kullanıcı yapar.
 
 ## Bakılacaklar
