@@ -24,6 +24,7 @@ Kütüphanesiz WebGL2. Dosyayı tarayıcıda açmak yeterli, kurulum yok. Sesin 
 | `senaryo.js`, `sahneler/*.js` | Ortak sahne iskeleti (trafik, su, kamera, insanlar) ve on yedi sahnenin tanımı |
 | `motor/yaya.js` | Yürünen sahnelerin ortak iskeleti `yayaSahne(ad, {...})`: adım listeleri, pozlar, konuşma, kapı, koltuk, kamera, araç sürme |
 | `motor/gar.js`, `deniz.js`, `vapur.js`, `hastane.js`, `sanayi.js`, `kantar.js`, `otogar.js` | O yerlerin yapı ve eşya kitaplıkları |
+| `motor/koreo.js` | Koreografi: kalabalık salonda kimseye değmeyen yollar, önceden hesaplanan yürüyüşler |
 | `motor/tesis.js` | Yol üstü tesisi: çatısı açılan lokanta, neon ve piksel yazı, tuvalet, lastikçi, tabela direği, ankesör, peron |
 | `motor/akis.js` | Akan dünya: bitmeyen yol, 16 metrelik dilimler |
 | `motor/cam.js` | Arabanın içinden bakış: aynı dünya, ön cam kamerası, silecek ve kabin |
