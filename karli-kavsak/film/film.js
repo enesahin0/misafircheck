@@ -1,6 +1,7 @@
 // Film çekirdeği: aynı oyun, aynı motor; kamera, ışık, mevsim ve kurgu yönetmende.
 // Aynı dosya hem masada (yonetmen.html) hem kayıtta (cek.js) çalışır: masada ne görünüyorsa videoda o çıkar.
 const FILM = { OLAY: {}, olay: '' };
+FILM.K = 4.5; // değişmeyen stil: dikey karede 240 piksel genişlik. Küçük mekân için bu değil, sahnenin `yogun` değeri artar
 FILM.BOY = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080], '21:9': [2560, 1080] };
 // Açı tektir ve değişmez: 30 derece yukarıdan, -45 yönünden. Yönetmen yalnız kadrajı, kaymayı ve ışığı seçer.
 // Kadraj: bir oyun pikselinin videoda kaç piksel kapladığı. Büyüdükçe yaklaşır, detay artmaz.
@@ -143,7 +144,7 @@ class Film {
   sureler() { let a = 0; return this.plan.cekimler.map(c => { const b = a; a += c.sure; return [b, a]; }); }
 }
 FILM.bosPlan = (sahne = 'tesis') => ({ ad: 'Yeni film', boy: '9:16', altyazi: true, cekimler: [FILM.bosCekim(sahne)] });
-FILM.bosCekim = sahne => { const S = SAHNE[sahne], b = XY(...(S.bak || [0, 0]).slice(0, 2)); return { sahne, vakit: S.mode, an: 0, sure: 15, k: [7], bak: b.map(v => +v.toFixed(1)), hiz: 1, isik: {} }; };
+FILM.bosCekim = sahne => { const S = SAHNE[sahne], b = XY(...(S.bak || [0, 0]).slice(0, 2)); return { sahne, vakit: S.mode, an: 0, sure: 15, k: [FILM.K], bak: b.map(v => +v.toFixed(1)), hiz: 1, isik: {} }; };
 // Hazır kamera hareketi: başlangıç durur, bitiş hesaplanır
 FILM.hareketKur = (c, ad, R) => { delete c.bak2; const k = (c.k || [7])[0]; c.k = [k];
   if (ad === 'yaklas') c.k = [k, +(k * 1.35).toFixed(2)]; else if (ad === 'uzaklas') c.k = [k, +Math.max(4.5, k / 1.35).toFixed(2)]; else if (ad !== 'sabit') { const m = 60 / k, v = { sagsuz: V.mul(R.right, m * .8), solsuz: V.mul(R.right, -m * .8), yukari: V.mul(R.away, m * 1.3), asagi: V.mul(R.away, -m * 1.3) }[ad]; c.bak2 = [+(c.bak[0] + v[0]).toFixed(1), +(c.bak[1] + v[1]).toFixed(1)]; } };

@@ -9,6 +9,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 
 ## Değişmeyen kurallar
 
+0. **Her film aynı ayarda:** `k: [4.5]`, dikey karede 240 piksel genişlik. Küçük mekân yakından çekilmez, sahnesine `yogun: 2` yazılır. `cek.js` başka `k` görürse çekmez; `--serbest` yalnız kullanıcı açıkça yakın çekim isterse. Stilin tamamı depo kökündeki `CLAUDE.md` içinde.
 1. **Açı tek:** hep aynı izometrik bakış. Göz hizası, kabin, başka yön yok, önerme de. Film baştan sona **tek geniş plan** çekilir: kesme ve yakınlaşma yalnız kullanıcı isterse.
 2. **Zenginlik havadan ve ışıktan gelir:** mevsim, hava durumu, günün saati, lambalar. Her filmde bunlardan en az biri hikâyenin parçası olsun.
 3. **Loş kal.** Karanlıkta bir iki sıcak ışık, gerisi gölge. Her yeri aydınlatma.
@@ -51,7 +52,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 
 ```json
 { "ad": "Tipide mola", "boy": "9:16", "altyazi": true, "cekimler": [
-  { "sahne": "tesis", "an": 6, "sure": 5, "k": [6.4, 7.2], "bak": [1, -9],
+  { "sahne": "tesis", "an": 6, "sure": 5, "k": [4.5], "bak": [1, -9],
     "isik": { "mevsimAd": "karakis", "hava": "tipi", "saat": 5.5 },
     "yazi": [{ "m": "Yol kapanmış.", "t": 1.2, "s": 3, "yer": "ust", "boy": "orta" }], "gir": "karart" } ] }
 ```
@@ -62,7 +63,7 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 | `sahne`, `vakit` | `sahneler/*.js` içindeki ad ve sahnenin kendi hâli (boşsa varsayılan) |
 | `an` | Sahnenin kaçıncı saniyesinden başlasın. Önceki çekimin `an + sure` değeri verilirse olay kesintisiz sürer |
 | `sure`, `hiz` | Saniye (en çok 180); hız 0.25, 0.5, 1, 2, 4 |
-| `k` | Yakınlık `[baş, son]`: çok geniş 5, geniş 7, orta 10, yakın 14, detay 20 |
+| `k` | Bir pikselin ekrandaki boyu. Hep `[4.5]` |
 | `bak`, `bak2` | Kameranın baktığı yer (dünya x, y); `bak2` varsa oraya süzülür |
 | `takip` | `{ "tur": "kisi" ya da "arac", "no": n }`. Numarayı masada dokunarak bul |
 | `el`, `eg` | Elde kamera titremesi (0 ile 1); `duz` sabit hızda kayar |

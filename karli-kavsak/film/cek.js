@@ -3,12 +3,15 @@
 //   node film/cek.js film/planlar/x.json                 -> x.mp4 (1080 genişlik, 30 kare, oyunun kendi sesiyle)
 //   node film/cek.js film/planlar/x.json --bak           -> x.png (her çekimin başı, ortası, sonu; önce buna bak)
 //   --cikti yol  --isci 3  --muzik sarki.mp3 --muzikbas 50 --muzikses .8  --sessiz
+//   --serbest (piksel boyu denetimini kapatır; yalnız kullanıcı yakın çekim isterse)
 //   --sarkionde (şarkı hiç kısılmaz, ortam altında kalır)
 //   --ortamses 1 (oyunun sesleri)   --radyo (şarkı eski radyodan gelir)   --dokum (hangi ses ne zaman, ne kadar)   --yalnizses eski.mp4 (görüntü aynı kalır, ses baştan kurulur)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), { spawn, spawnSync, execFileSync } = require('child_process');
 const A = process.argv.slice(2), dosya = A[0], sec = (n, v) => { const i = A.indexOf('--' + n); return i < 0 ? v : A[i + 1]; }, var_ = n => A.includes('--' + n), KOK = path.resolve(__dirname, '..'), FPS = 30;
 if (!dosya || !fs.existsSync(dosya)) { console.error('Plan dosyası yok. Kullanım: node film/cek.js film/planlar/x.json [--bak]'); process.exit(1); }
 const plan = JSON.parse(fs.readFileSync(dosya, 'utf8')), cikti = path.resolve(sec('cikti', path.basename(dosya, '.json') + (var_('bak') ? '.png' : '.mp4'))), gec = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cek-')), TUR = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf' };
+const bozuk = plan.cekimler.map((c, i) => [i + 1, c.k || [4.5]]).filter(([, k]) => k.some(v => v !== 4.5)); // her içerik aynı piksel boyunda: 1080 / 4,5 = 240 piksel
+if (bozuk.length && !var_('serbest')) { console.error(bozuk.map(([i, k]) => `${i}. çekim k = ${k.join(', ')}, olması gereken 4.5 (240 piksel genişlik).`).join('\n') + '\nKüçük mekânda k yerine sahneye yogun: 2 yaz. Kullanıcı yakın çekim istediyse --serbest ekle.'); process.exit(1); }
 const boru = {}, clampDb = v => Math.max(-20, Math.min(20, v)).toFixed(2); let ses = null;
 const sun = http.createServer((q, y) => {
   const u = new URL(q.url, 'http://x'); if (q.method === 'POST') { const L = []; q.on('data', d => L.push(d)).on('end', async () => { const b = Buffer.concat(L), k = u.searchParams.get('p'); if (k === 'ses') ses = b; else if (!boru[k].stdin.write(b)) await new Promise(r => boru[k].stdin.once('drain', r)); y.end('ok'); }); return; }
