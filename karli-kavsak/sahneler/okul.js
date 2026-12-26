@@ -19,13 +19,13 @@
   const ogrenci = (m, K, z, h, o) => m.at(K.x, K.y, z, h, t => {
     const T = t.T, n = t.a.length, e = o.egil || 0, zz = .45, hz = zz - Math.max(0, e) * .16, B = K.bas; insan(t, { ust: K.ust, alt: K.alt, bas: B, otur: 1, yazma: K.t === 's', ...o });
     t.at(e * 1.25, 0, 0, o.bak || 0, q => {
-      if (K.t === 's') { q.box(-.25, -.22, hz + .5, .12, .22, hz + .66, TON(B, .92)); return; } q.box(-.215, -.185, hz + .74, -.06, .185, hz + 1, B); // ense
-      if (K.t === 'u') { q.box(-.27, -.2, hz + .2, -.13, .2, hz + .98, B); q.box(-.29, -.12, hz + .3, -.26, .12, hz + .8, TON(B, 1.35)); } if (K.t === 'a') { q.box(-.36, -.07, hz + .3, -.22, .07, hz + .92, B); q.box(-.34, -.09, hz + .84, -.2, .09, hz + .95, rgb(196, 60, 66)); } if (K.t === 't') q.box(-.2, -.1, hz + 1.04, 0, .1, hz + 1.2, B); });
+      if (K.t === 's') { q.halka([[.36, -.16, .05, .06], [.44, -.13, .1, .16], [.54, -.07, .16, .215], [.66, -.06, .17, .22]].map(([t, x, a, b]) => [hz + t, x, 0, a, b]), TON(B, .92)); return; } q.yumru(-.215, -.185, hz + .74, -.06, .185, hz + 1, B); // ense
+      if (K.t === 'u') { q.sac(-.28, hz + .22, hz + 1, .2, B); q.yumru(-.31, -.06, hz + .5, -.24, .07, hz + .86, TON(B, 1.25)); } if (K.t === 'a') { q.sac(-.36, hz + .32, hz + .94, .085, B); q.yumru(-.34, -.09, hz + .84, -.2, .09, hz + .95, rgb(196, 60, 66)); } if (K.t === 't') q.yumru(-.2, -.1, hz + 1.04, 0, .1, hz + 1.2, B); });
     for (let j = n; j < t.a.length; j += STRIDE) for (let i = 0; i < 3; i++) t.a[j + i] = T[i] + (t.a[j + i] - T[i]) * K.k; // çocuk boyu
   });
   // Öğretmen: haki kazak, içinden gömlek yakası, sakal, alnı açılmış saç
   const HOCA = { ust: rgb(98, 82, 54), alt: rgb(44, 40, 44), bas: rgb(44, 34, 30) };
-  const hoca = (m, x, y, h, o) => m.at(x, y, 0, h, t => { insan(t, { ...HOCA, sakal: rgb(50, 38, 32), ...o }); const z = o.otur ? .45 : .74, e = o.egil || 0; t.at(e * 1.25, 0, 0, o.bak || 0, q => { q.box(-.215, -.19, z + .64, -.04, .19, z + 1.02, HOCA.bas); q.box(-.17, -.17, z + .58, .15, .17, z + .65, rgb(176, 172, 160)); }); });
+  const hoca = (m, x, y, h, o) => m.at(x, y, 0, h, t => { insan(t, { ...HOCA, sakal: rgb(50, 38, 32), ...o }); const z = o.otur ? .45 : .74, e = o.egil || 0; t.at(e * 1.25, 0, 0, o.bak || 0, q => { q.yumru(-.215, -.19, z + .64, -.04, .19, z + 1.02, HOCA.bas); q.yumru(-.17, -.17, z + .58, .15, .17, z + .65, rgb(176, 172, 160)); }); });
 
   // Tahtadaki el yazısı: harfler tek piksellik kalem çizgisi. Her harf dik durur, satır duvarla birlikte iner
   const EL = { P: '###.|#..#|#..#|###.|#...|#...', e: '...|...|.#.|###|#..|.##', r: '..|..|##|#.|#.|#.', s: '...|...|.##|#..|..#|##.', p: '...|...|##.|#.#|#.#|##.|#..|#..', k: '#..|#..|#.#|##.|##.|#.#', t: '...|.#.|###|.#.|.#.|.##', i: '#|.|#|#|#|#', 'ı': '.|.|#|#|#|#', f: '.#|#.|##|#.|#.|#.', g: '...|...|.##|#.#|#.#|.##|..#|##.', 'ö': '#.#|...|.#.|#.#|#.#|.#.', z: '...|...|###|..#|.#.|###', h: '#..|#..|##.|#.#|#.#|#.#', a: '...|...|.##|#.#|#.#|.##' };
@@ -101,7 +101,7 @@
         if (q() < .5) { const s = q() < .5 ? -1 : 1, c = rgb(...[[40, 40, 48], [36, 44, 70], [110, 34, 44]][(q() * 3) | 0]); t.box(-.86, s * .76 - .1, 0, -.56, s * .76 + .14, .42, c); t.box(-.9, s * .76 - .04, .08, -.86, s * .76 + .1, .28, TON(c, 1.4)); }
         S.boxes.push([x - .92, y - w, -1, x + .33, y + w, .9]);
       }));
-      m.at(-3.7, 2.24, 0, 0, t => { const B = rgb(64, 160, 176), M = rgb(122, 66, 130); t.box(-.16, -.16, .7, .1, .16, 1.12, B); t.box(-.2, -.12, .74, -.15, .12, .92, M); t.box(-.12, -.08, 1.12, .04, .08, 1.18, TON(B, .7)); }); // turkuaz mor çanta
+      m.at(-3.7, 2.24, 0, 0, t => { const B = rgb(64, 160, 176), M = rgb(122, 66, 130); t.yumru(-.17, -.17, .7, .11, .17, 1.14, B); t.box(-.2, -.12, .74, -.15, .12, .92, M); t.box(-.12, -.08, 1.12, .04, .08, 1.18, TON(B, .7)); }); // turkuaz mor çanta
     },
     oyuncu: () => ({ x: 3.4, y: -3, h: PI }), kurD(g, D) { D.ben.gizli = 1; }, olay() { },
     kam: () => [-.3, .2, 1],

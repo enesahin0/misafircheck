@@ -34,6 +34,19 @@ class Mesh {
     this.quad(p(0, 1, 0), p(0, 0, 0), p(0, 0, 1), p(0, 1, 1), c, o);
     this.quad(p(1, 0, 0), p(1, 1, 0), p(1, 1, 1), p(1, 0, 1), c, o);
   }
+  // Üst üste oval halkalardan yuvarlak gövde. H: [z, x ortası, y ortası, x yarıçapı, y yarıçapı] aşağıdan yukarı
+  halka(H, c, o = {}, N = 10) {
+    const P = H.map(([z, x, y, a, b]) => Array.from({ length: N }, (_, i) => { const t = (i + .5) / N * 2 * Math.PI, C = Math.cos(t), S = Math.sin(t); return [x + a * Math.sign(C) * Math.abs(C) ** .86, y + b * Math.sign(S) * Math.abs(S) ** .86, z]; }));
+    for (let k = 1; k < P.length; k++) for (let i = 0; i < N; i++) { const j = (i + 1) % N; this.quad(P[k - 1][i], P[k - 1][j], P[k][j], P[k][i], c, o); }
+    const e = P.length - 1, u = P[e]; for (let i = 1; i < N - 1; i += 2) this.quad(u[0], u[i], u[i + 1], u[Math.min(i + 2, N - 1)], c, { ...o, n: [0, 0, 1] });
+  }
+  // Omuza dökülen saç: tepede başa oturur, uçta incelir. x0 ense, z0 ucu, z1 tepesi
+  sac(x0, z0, z1, g, c) { const h = z1 - z0; this.halka([[0, .05, .035, .45], [.12, .06, .06, .74], [.4, .07, .08, .96], [.66, .1, .1, 1], [.84, .13, .1, .84], [1, .17, .05, .4]].map(([t, x, a, b]) => [z0 + h * t, x0 + x, 0, a, g * b]), c); }
+  // Kutuyla aynı ölçüde ama köşesiz: sık pikselli sahnede oval, ötekinde bildiğimiz kutu
+  yumru(x0, y0, z0, x1, y1, z1, c, o) {
+    if (!Mesh.sik) return this.box(x0, y0, z0, x1, y1, z1, c, o);
+    const x = (x0 + x1) / 2, y = (y0 + y1) / 2, a = (x1 - x0) / 2 * 1.06, b = (y1 - y0) / 2 * 1.06, h = z1 - z0; this.halka([[0, .62], [.14, .9], [.34, 1], [.64, 1], [.86, .84], [1, .5]].map(([t, r]) => [z0 + h * t, x, y, a * r, b * r]), c, o);
+  }
   beam(a, b, r0, r1, c, o) { // iki nokta arasında incelen dört köşeli çubuk (dallar)
     let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; const l = Math.hypot(...d) || 1; d = d.map(v => v / l);
     const h = Math.abs(d[2]) > .9 ? [1, 0, 0] : [0, 0, 1];
