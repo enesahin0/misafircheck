@@ -126,7 +126,7 @@
       sis: { ad: 'Sis', islak: .4, e: { ...VS, sun: [-.42, .3, .85], sunC: [.03, .04, .06], sky: [.22, .24, .29], gnd: [.14, .15, .18], lamp: 1, amb: .4, doy: .8, sis: [.165, .18, .21, .97], sisA: [-22, 22, -99, -98] } },
       kar: { ad: 'Kar', kar: 1600, islak: .2, e: { ...VS, roof: 1, sun: [-.42, .3, .85], sunC: [.08, .10, .16], sky: [.23, .27, .39], gnd: [.15, .17, .24], lamp: 1, amb: .36, doy: .96, sis: [.10, .12, .18, .92], sisA: [14, 50, -99, -98] } },
       safak: { ad: 'Şafak', islak: .3, e: { ...VS, sun: [-.75, -.45, .22], sunC: [.40, .25, .20], sky: [.60, .66, .80], gnd: [.38, .38, .44], lamp: .45, amb: .7, doy: .82, sis: [.46, .45, .50, .85], sisA: [8, 58, -99, -98] } },
-      guz: { ad: 'Sonbahar', kurgu: 'guz', dokul: 14, islak: .12, e: { ...VS, sun: [-.66, .50, .24], sunC: [.30, .165, .10], sky: [.355, .38, .50], gnd: [.23, .21, .245], lamp: 1, amb: .52, doy: .98, sis: [.33, .285, .32, .85], sisA: [16, 60, -99, -98] } },
+      guz: { ad: 'Sonbahar', kurgu: 'guz', dokul: 14, islak: .12, e: { ...VS, dip: .12, sun: [-.66, .50, .24], sunC: [.30, .165, .10], sky: [.355, .38, .50], gnd: [.23, .21, .245], lamp: 1, amb: .52, doy: .98, sis: [.33, .285, .32, .85], sisA: [16, 60, -99, -98] } },
       yaz: { ad: 'Yaz akşamı', kurgu: 'yaz', islak: 0, e: { ...VS, sun: [-.62, .55, .30], sunC: [.40, .19, .12], sky: [.42, .43, .58], gnd: [.27, .24, .29], lamp: 1, amb: .6, doy: 1.05, sis: [.50, .32, .33, .8], sisA: [18, 62, -99, -98] } }
     },
     trafik: { tur: ['kamyon', 'kamyon', 'tanker', 'eski', 'otobus', 'kamyonet', 'kamyon'], en: 9, hiz: 17, ara: 30, izin: (g, dir) => { const D = SN.D; return dir > 0 || D && (D.hal === 'bos' || D.hal === 'park' && (g.auto ? D.son - g.t > 14 : !D.cagri)); } },
