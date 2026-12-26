@@ -29,11 +29,11 @@ function cayPencere(S, x0, x1, y) {
   for (let i = 0; i < 6; i++) m.box(x0 + 1.1 + i * .2, y - .72, 1.06, x0 + 1.2 + i * .2, y - .62, 1.24, i < 4 ? rgb(206, 92, 34) : rgb(180, 196, 200)); S.boxes.push([x0 - .1, y - .82, -1, x1 + .1, y, 1.1]);
 }
 // Yemek tabelası: üst üste üç ışıklı kutu, damın köşesinde demir ayak üstünde
-const YEMEK = [['ADANA', [176, 40, 32], [255, 236, 196]], ['ET ŞİŞ', [206, 132, 40], [58, 24, 16]], ['ÇORBA', [46, 98, 74], [246, 240, 214]]];
+const YEMEK = [['ADANA', [16, 16, 19], [244, 244, 240]], ['ET ŞİŞ', [164, 26, 26], [244, 244, 240]], ['ÇORBA', [16, 16, 19], [244, 244, 240]]];
 function yemekTabela(S, x, y, z) {
-  const u = S.ustM; u.id = 0; for (const a of [.4, 4.9]) u.box(x + a, y + .16, z - .6, x + a + .1, y + .26, z + 4.4, rgb(54, 56, 64)); u.id = 49; for (let i = 0; i < 3; i++) u.box(x, y, z + i * 1.5, x + 5.4, y + .16, z + i * 1.5 + 1.42, rgb(70, 72, 80)); u.id = 0;
+  const u = S.ustM; u.id = 0; for (const a of [.4, 5.4]) u.box(x + a, y + .16, z - .6, x + a + .1, y + .26, z + 4.4, rgb(54, 56, 64)); u.id = 49; for (let i = 0; i < 3; i++) u.box(x, y, z + i * 1.5, x + 5.9, y + .16, z + i * 1.5 + 1.42, rgb(70, 72, 80)); u.id = 0;
 }
-function yemekIsik(m, x, y, z, k) { YEMEK.forEach(([ad, z0, yz], i) => { const b = z + (2 - i) * 1.5; m.quad([x + .1, y - .02, b + .1], [x + 5.3, y - .02, b + .1], [x + 5.3, y - .02, b + 1.34], [x + .1, y - .02, b + 1.34], rgb(...z0), { n: [0, -1, 0], emis: .5 * k, mat: MAT.GOLGESIZ }); const e = inceEn(ad) * .165; inceYazi(m, (a, q) => [x + 2.7 - e / 2 + a, y - .06, b + 1.17 + q], [0, -1, 0], ad, .165, .135, rgb(...yz), .9 * k); }); }
+function yemekIsik(m, x, y, z, k) { YEMEK.forEach(([ad, z0, yz], i) => { const b = z + (2 - i) * 1.5; m.quad([x + .1, y - .02, b + .1], [x + 5.8, y - .02, b + .1], [x + 5.8, y - .02, b + 1.34], [x + .1, y - .02, b + 1.34], rgb(...z0), { n: [0, -1, 0], emis: .5 * k, mat: MAT.GOLGESIZ }); const e = inceEn(ad) * .165; inceYazi(m, (a, q) => [x + 2.95 - e / 2 + a, y - .06, b + 1.17 + q], [0, -1, 0], ad, .165, .135, rgb(...yz), .9 * k); }); }
 
 const BEYAZP = rgb(214, 206, 188), FORMIKA = rgb(176, 168, 146);
 function plastikSandalye(m, x, y, h, c = BEYAZP) { m.id = 0; m.at(x, y, 0, h, t => { for (const a of [-.17, .13]) for (const b of [-.19, .14]) t.box(a, b, 0, a + .05, b + .05, .42, TON(c, .7)); t.box(-.2, -.22, .4, .22, .22, .47, c); t.box(-.26, -.22, .47, -.19, .22, .92, TON(c, .94)); }); }
