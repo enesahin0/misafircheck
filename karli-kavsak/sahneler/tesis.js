@@ -49,7 +49,7 @@
   // ---- sefer: otobüs, kaptan, muavin, yolcular ----
   const sefer = (g, D, x) => {
     for (const p of D.yolcu || []) if (p !== D.kalan) p.sil = 1; g.kisi = g.kisi.filter(p => !p.sil); D.hal = 'gelis'; D.yem = 0; D.binen = 0; D.sira = 0; D.inT = 0; D.inen = 0; D.cagri = 0; D.takoz = 0; D.wc = D.wc && D.kalan ? D.wc : [{ sira: [], ic: null }, { sira: [], ic: null }]; D.yk = { f: 'bekle', kir: Array(11).fill(1), kop: Array(11).fill(0), su: Array(11).fill(0), arka: [1, 0, 0], gol: 0, uyan: {} };
-    const X = Math.max(8, x), b = D.oto = YAYA.arac(g, 'otobus', X, -25.4, PI, { no: 5 + D.kac, yeni: 1, isik: 1 }); D.kac++; b.far = [1, 1]; b.yolda = 1; YAYA.sur(g, b, GIR(X), { v: x > 30 ? 11 : 8, v0: x > 30 ? 11 : 8, son: b => { D.hal = 'park'; D.t0 = g.t; b.sinyal = 0; D.isik = g.t + 2.5; b.park = 1; b.yolda = 0; if (g.sound) { g.sound.cal('hava_fren', { x: b.p, v: .8 }); g.sound.cal('hava_kapi', { x: b.p, v: .6, gec: 2.6 }); } } });
+    const X = Math.max(8, x), b = D.oto = YAYA.arac(g, 'otobus', X, -25.4, PI, { no: 5 + D.kac, yeni: 1, isik: 1 }); D.kac++; b.far = [1, 1]; b.yolda = 1; YAYA.sur(g, b, GIR(X), { v: x > 30 ? 11 : 8, v0: x > 30 ? 11 : 8, son: b => { D.hal = 'park'; D.t0 = g.t; b.sinyal = 0; D.isik = g.t + 2.5; b.park = 1; b.yolda = 0; if (g.sound) { g.sound.cal('hava_fren', { x: b.p, v: .6 }); g.sound.cal('hava_kapi', { x: b.p, v: .26, gec: 3.1 }); } } });
     D.yolcu = YOLCU.filter(y => !(y.ben && D.kalan)).map((y, i) => { const p = kisi(g, 0, -40, y.o, { gizli: 1, hiz: y.hiz, tip: y, asa: y.e, ...(y.cocuk ? { cocuk: 1, f: kucukF(.74) } : {}) }); if (y.ben) D.ben = p; return p; }); D.muavin = kisi(g, 0, -40, { ust: [178, 182, 190], alt: [44, 46, 58], bas: [40, 34, 32] }, { gizli: 1, hiz: 1.5 }); D.sofor = kisi(g, 0, -40, { ust: [58, 66, 96], alt: [42, 44, 56], bas: [120, 114, 110], sakal: 0 }, { gizli: 1, hiz: 1.15 }); D.yolcu.push(D.muavin, D.sofor); const Y = D.yolcu.filter(p => p !== D.muavin && p !== D.sofor); D.sirali = [D.muavin, ...Y.slice(0, 3), D.sofor, ...Y.slice(3)];
   };
   const KAPI = b => { const q = b.at([b.dim.kapi || 3.95, -b.dim.W / 2 - .55, 0]); return [q[0], q[1]]; };
@@ -218,8 +218,8 @@
       // yıkama: hortum, suyun saca vuruşu, köpüklü sünger, sonra damlayan su
       if (Y && D.yik) { const b = D.oto, H = D.yik[0], F = D.yik[1]; if (Y.jet) { S.nokta('hortum', .25, [H.x, H.y, 1]); S.nokta('yagmur_sac', .13, [H.x + 2.4, H.y, 1.4], 'k'); } if (Y.ov) { S.nokta('sunger', .42, [F.x + .5, F.y, 1.4]); S.ara('supurge', 1.5, [F.x, F.y, 1.6], .13); } if (b && D.hal === 'park' && !Y.jet && Y.su && Y.su.some(v => v > .1)) S.nokta('damla', .16, [b.p[0], b.p[1], .3]); }
       if (gz) S.nokta('ates', .10, VARIL);
-      // otobüs: dönerken kısa kısa fren havası, durunca motor birkaç saniye rölantide kalır (uzun hava boşalması ve kapı: sefer)
-      const B0 = D.oto, C0 = B0 && B0.vehicle; if (C0 && D.hal === 'gelis') { const w = C0.speed, o = B0.hizO === undefined ? w : B0.hizO; B0.hizO = w; for (const [e, v] of [[7.2, .32], [3.9, .6]]) if (o >= e && w < e) S.cal('hava_kisa', { x: B0.p, v }); }
+      // otobüs durunca motor birkaç saniye rölantide kalır (havası ve kapısı: sefer)
+      const B0 = D.oto;
       if (B0 && D.hal === 'park' && g.t < D.t0 + 2.4) S.don('m' + B0.id, 'motor_kamyon', .30, { x: B0.p, hiz: .92 });
       // köpekler: otobüse havlar, biri başlar öteki karşılık verir; sonra arada bir
       if (D.hal !== D.halK) { if (D.hal === 'gelis') D.hav = [[g.t + 2.6, 'it', 'havla1', .5], [g.t + 4.7, 'kopek', 'havla3', .46], [g.t + 6.1, 'it', 'havla5', .42], [g.t + 13.5, 'kopek', 'havla2', .3]]; D.halK = D.hal; }

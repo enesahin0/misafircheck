@@ -4,6 +4,7 @@ Hepsi gerçek kayıt ve hepsi CC0 (kamu malı): ticari kullanım, değiştirme v
 
 - **BigSoundBank**, kaydeden Joseph Sardin: https://bigsoundbank.com/licenses.html
 - **OpenGameArt**: rubberduck (75 CC0 breaking / falling / hit sfx, 25 CC0 bang / firework SFX), Till Behrend (Glass Break), Joth (Chunky Explosion), qubodup (15 vocal male strain sounds)
+- **Freesound**, CC0: kyles (bus coach ext pull up brake air release idle) https://freesound.org/s/454420/
 
 Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 
@@ -61,9 +62,8 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `horultu.mp3` | BigSoundBank 0170 |
 | `salon.mp3` | BigSoundBank 2562 |
 | `sifon.mp3` | BigSoundBank 0838 |
-| `hava_fren.mp3` | BigSoundBank 0138, BigSoundBank 0138, BigSoundBank 1490 |
-| `hava_kisa.mp3` | BigSoundBank 0138 |
-| `hava_kapi.mp3` | BigSoundBank 0138, BigSoundBank 1491 |
+| `hava_fren.mp3` | Freesound 454420 |
+| `hava_kapi.mp3` | Freesound 454420 |
 | `havla1.mp3` | BigSoundBank 2954 |
 | `havla2.mp3` | BigSoundBank 2353 |
 | `havla3.mp3` | BigSoundBank 0288 |

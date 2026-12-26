@@ -5,6 +5,7 @@ Yalnız CC0 kaynak eklenir. B: bigsoundbank.com numarası, O: opengameart.org do
 import subprocess, sys, os, zipfile, urllib.parse
 B = lambda n: ('B', n)
 O = lambda f: ('O', f)
+F = lambda f: ('F', f)  # Freesound önizlemesi: 'ses_kullanıcı' numaraları. Yalnız sayfasında CC0 yazan kayıt alınır
 BANG, KIR, SCR = '25-CC0-bang-sfx.zip!', 'sfx_breaking_and_falling.zip!', 'slightscreams.7z!'
 # ad: ([(kaynak, başlangıç, süre, dB, ek süzgeç, gecikme ms)], ortalama ya da tepe hedefi)
 D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine karıştırır
@@ -24,7 +25,7 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
 }
 T = {  # tek seslikler
  'sifon': [(B('0838'), 0, 5)], # havalı fren: önce kısa "hşş", sonra uzun "hşşşş"; altında valfin tok vuruşu
- 'hava_fren': [(B('0138'), 2.24, .6, -3, 'asetrate=27342,aresample=44100'), (B('0138'), 4.6, .75, 0, 'asetrate=18522,aresample=44100', 950), (B('1490'), 0, .9, -13, '', 900)], 'hava_kisa': [(B('0138'), .1, .7, 0, 'asetrate=24255,aresample=44100')], 'hava_kapi': [(B('0138'), 6.36, .6, 0, 'asetrate=21168,aresample=44100'), (B('1491'), .15, .8, -12, 'lowpass=900', 350)],
+ 'hava_fren': [(F('454420_612689'), 4.3, 3.6, 0, 'afade=t=in:d=0.05,afade=t=out:st=1.5:d=2')], 'hava_kapi': [(F('454420_612689'), 10.9, 1.7, 0, 'afade=t=out:st=0.9:d=0.8')],
  'havla1': [(B('2954'), 0, 2.3)], 'havla2': [(B('2353'), .6, 2.4)], 'havla3': [(B('0288'), .9, 2.6)], 'havla4': [(B('2954'), 7.8, 1.6)], 'havla5': [(B('2353'), 5, 1.4)], 'adim1': [(B('3216'), 2.24, .5)], 'adim2': [(B('3216'), 3, .5)], 'adim3': [(B('3216'), 4.28, .5)], 'adim4': [(B('3216'), 5.08, .5)],
  'cakmak': [(B('2131'), 0, .7)], 'oksuruk1': [(B('2181'), 0, .98)], 'oksuruk2': [(B('2189'), 0, 1.4)], 'para': [(B('0339'), 0, .8)],
  'silecek': [(B('3111'), 2.36, 1.5)],  # bir gidiş bir geliş; oyundaki silişle aynı anda çalınır
@@ -50,9 +51,9 @@ T = {  # tek seslikler
  'geri_bip': [(B('1298'), 0, 4)], 'bip': [(B('1616'), 0, .5)], 'oto_kapi': [(B('1803'), 0, 3.6)], 'fis': [(B('3264'), 0, 1.2)], 'bebek': [(B('0233'), 4, 3.4)], 'kaynak_kisa': [(B('0952'), .4, 1.6, 0, 'dynaudnorm=f=150:g=5')], 'oksuruk3': [(B('0654'), 0, 1.4)], 'halat': [(B('0554'), 3, 1.6)],
 }
 def bul(src, K):
-    k, a = src; kap, _, ic = a.partition('!'); f = os.path.join(K, (a + '.mp3') if k == 'B' else kap)
+    k, a = src; kap, _, ic = a.partition('!'); f = os.path.join(K, (a + '.mp3') if k in 'BF' else kap)
     if not os.path.exists(f):
-        subprocess.run(['curl', '-sfL', '-o', f, ('https://bigsoundbank.com/UPLOAD/mp3/' if k == 'B' else 'https://opengameart.org/sites/default/files/') + (a + '.mp3' if k == 'B' else kap)], check=True)
+        subprocess.run(['curl', '-sfL', '-o', f, 'https://bigsoundbank.com/UPLOAD/mp3/' + a + '.mp3' if k == 'B' else f'https://cdn.freesound.org/previews/{int(a.split("_")[0]) // 1000}/{a}-hq.mp3' if k == 'F' else 'https://opengameart.org/sites/default/files/' + kap], check=True)
     if not ic: return f
     h = os.path.join(K, 'x_' + kap.rsplit('.', 1)[0])
     if not os.path.isdir(h):
@@ -81,5 +82,5 @@ if __name__ == '__main__':
         for p in L: bul(p[0], K)
     with P(4) as p: list(p.map(lambda ad: yap(ad, H[ad], ad in D, K, C), sec or H))
     with open(f'{C}/KAYNAKLAR.md', 'w') as f:
-        f.write('# Seslerin kaynağı\n\nHepsi gerçek kayıt ve hepsi CC0 (kamu malı): ticari kullanım, değiştirme ve dağıtma serbest, isim vermek zorunlu değil.\n\n- **BigSoundBank**, kaydeden Joseph Sardin: https://bigsoundbank.com/licenses.html\n- **OpenGameArt**: rubberduck (75 CC0 breaking / falling / hit sfx, 25 CC0 bang / firework SFX), Till Behrend (Glass Break), Joth (Chunky Explosion), qubodup (15 vocal male strain sounds)\n\nDosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).\n\n| Dosya | Kayıtlar |\n|---|---|\n')
-        for ad, L in H.items(): f.write(f'| `{ad}.mp3` | ' + ', '.join(('BigSoundBank ' + p[0][1]) if p[0][0] == 'B' else 'OpenGameArt ' + urllib.parse.unquote(p[0][1].split('!')[-1]) for p in L) + ' |\n')
+        f.write('# Seslerin kaynağı\n\nHepsi gerçek kayıt ve hepsi CC0 (kamu malı): ticari kullanım, değiştirme ve dağıtma serbest, isim vermek zorunlu değil.\n\n- **BigSoundBank**, kaydeden Joseph Sardin: https://bigsoundbank.com/licenses.html\n- **OpenGameArt**: rubberduck (75 CC0 breaking / falling / hit sfx, 25 CC0 bang / firework SFX), Till Behrend (Glass Break), Joth (Chunky Explosion), qubodup (15 vocal male strain sounds)\n- **Freesound**, CC0: kyles (bus coach ext pull up brake air release idle) https://freesound.org/s/454420/\n\nDosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).\n\n| Dosya | Kayıtlar |\n|---|---|\n')
+        for ad, L in H.items(): f.write(f'| `{ad}.mp3` | ' + ', '.join(('BigSoundBank ' + p[0][1]) if p[0][0] == 'B' else ('Freesound ' + p[0][1].split('_')[0]) if p[0][0] == 'F' else 'OpenGameArt ' + urllib.parse.unquote(p[0][1].split('!')[-1]) for p in L) + ' |\n')
