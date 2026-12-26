@@ -13,9 +13,6 @@
     [4, 1, [82, 54, 44], KOYU, 'e'], [4, -1, [58, 84, 116], KOYU, 'e'], [5, 1, [98, 62, 98], KES, 'u'], [5, -1, [120, 112, 72], KES, 'u'], [6, 1, [126, 98, 70], R3(142, 106, 74), 's'], [6, -1, [150, 36, 62], KES, 'a'], [7, 1, [168, 170, 172], KOYU, 'e'], [7, -1, [112, 138, 176], KOYU, 'e'],
     [8, 1, [150, 92, 118], KOYU, 'u'], [8, -1, [52, 48, 56], KOYU, 'u'], [9, 1, [46, 42, 50], KES, 'a'], [9, -1, [36, 122, 74], KOYU, 'a'], [10, 1, [140, 176, 136], KOYU, 'e'], [10, -1, [74, 60, 66], KOYU, 'a'], [11, 1, [70, 66, 74], R3(40, 38, 48), 's']
   ].map(([s, y, u, c, t], i) => { const r = rng(i * 37 + 5); return { x: SIRA[s][0] - .56 + (r() - .5) * .06, y: SIRA[s][1] + y * .31 + (r() - .5) * .06, ust: TON(rgb(...u), 1.3), alt: rgb(...PANT[(r() * 5) | 0]), bas: c, t, n: r() * 40, i, k: BOY * (.96 + r() * .08) }; });
-  // Alttaki sınıfın çocukları: küçük sınıf, tahtaları koridor duvarında, yüzleri +y yönünde
-  const OGR2 = [[0, 1, [150, 44, 50], KOYU, 'a'], [0, -1, [62, 96, 138], KOYU, 'e'], [1, 1, [196, 170, 90], KES, 'u'], [1, -1, [70, 128, 96], KOYU, 'e'], [2, -1, [168, 170, 172], KOYU, 'e'], [3, 1, [112, 72, 120], KOYU, 'u'], [3, -1, [184, 104, 60], KOYU, 'e'], [4, 1, [58, 66, 90], KOYU, 'e'], [4, -1, [180, 92, 116], KES, 't'], [5, 1, [90, 130, 150], KOYU, 'e'], [6, 1, [150, 150, 96], KOYU, 'e'], [6, -1, [90, 60, 70], KES, 'a']]
-    .map(([s, y, u, c, t], i) => { const r = rng(i * 53 + 11), A = OKUL_EV.ALT_SIRA[s]; return { x: A[0] - y * .31 + (r() - .5) * .06, y: A[1] - .56 + (r() - .5) * .06, ust: TON(rgb(...u), 1.3), alt: rgb(...PANT[(r() * 5) | 0]), bas: c, t, n: r() * 40, i: i + 40, k: .8 * (.96 + r() * .08), h: PI / 2 }; });
 
   // ince tahta: yalnız kameraya bakan yüzü çizilir, üst kenarı noktalı parlamasın
   const levha = (t, x, a, b, z0, z1, c) => { t.quad([x, b, z0], [x, a, z0], [x, a, z1], [x, b, z1], c, { n: [-1, 0, 0] }); t.quad([x + .05, a, z0], [x + .05, b, z0], [x + .05, b, z1], [x + .05, a, z1], c, { n: [1, 0, 0] }); };
@@ -95,13 +92,13 @@
       // yer karosu: her karo kendi tonunda, arası derz
       { const kr2 = rng(31), q = .5; for (let x = W.x0; x < AX - .01; x += q) for (let y = W.y0; y < AY - .01; y += q) { const n = NO.n(x * .8, y * .8 + 9), c = 118 + (n - .5) * 22 + kr2() * 9, e = .035; m.quad([x + e, y + e, .012], [Math.min(AX, x + q - e), y + e, .012], [Math.min(AX, x + q - e), y + q - e, .012], [x + e, y + q - e, .012], rgb(c, c * .87, c * .74), { n: [0, 0, 1], mat: MAT.GOLGESIZ }); } }
       // sıralar: ahşap tabla, önünde yükselen tahta, arkasında oturağı; siyah demir ayak
-      const sira = (x, y, h, i) => m.at(x, y, 0, h, t => {
+      SIRA.forEach(([x, y], i) => m.at(x, y, 0, 0, t => {
         const q = rng(i * 19 + 3), w = .64, C = TON(AHS, .94 + q() * .14); t.box(-.26, -w, .64, .28, w, .7, C, { top: TON(AHS2, .95 + q() * .12) }); levha(t, .3, -w, w, .3, .8, TON(C, .9)); t.box(-.8, -w, .32, -.44, w, .39, C, { top: TON(AHS2, .8) }); levha(t, -.9, -w, w, .5, .78, TON(C, 1.05)); t.id = 0;
         for (const s of [-1, 1]) { const b = s * (w - .06); t.box(-.2, b - .03, 0, -.14, b + .03, .64, DEMIR); t.box(.2, b - .03, 0, .26, b + .03, .64, DEMIR); t.box(-.9, b - .03, 0, -.84, b + .03, .72, DEMIR); t.box(-.86, b - .03, .06, .24, b + .03, .12, DEMIR); }
         for (const s of [-1, 1]) { const k = s * .32 + (q() - .5) * .1; t.box(-.2, k - .14, .7, .06, k + .14, .72, KAGIT); if (q() < .5) t.box(-.12, k - .06, .72, 0, k + .08, .73, rgb(150, 150, 156)); if (q() < .6) t.box(.12, k - .1, .7, .2, k + .1, .75, rgb(...[[214, 60, 110], [60, 130, 180], [226, 180, 60], [196, 60, 50], [90, 160, 110]][(q() * 5) | 0])); }
         if (q() < .5) { const s = q() < .5 ? -1 : 1, c = rgb(...[[40, 40, 48], [36, 44, 70], [110, 34, 44]][(q() * 3) | 0]); t.box(-.86, s * .76 - .1, 0, -.56, s * .76 + .14, .42, c); t.box(-.9, s * .76 - .04, .08, -.86, s * .76 + .1, .28, TON(c, 1.4)); }
-        S.boxes.push(h ? [x - w, y - .92, -1, x + w, y + .33, .9] : [x - .92, y - w, -1, x + .33, y + w, .9]);
-      }); SIRA.forEach(([x, y], i) => sira(x, y, 0, i)); OKUL_EV.ALT_SIRA.forEach(([x, y], i) => sira(x, y, PI / 2, i + 20));
+        S.boxes.push([x - .92, y - w, -1, x + .33, y + w, .9]);
+      }));
       m.at(-3.7, 2.24, 0, 0, t => { const B = rgb(64, 160, 176), M = rgb(122, 66, 130); t.yumru(-.17, -.17, .7, .11, .17, 1.14, B); t.box(-.2, -.12, .74, -.15, .12, .92, M); t.box(-.12, -.08, 1.12, .04, .08, 1.18, TON(B, .7)); }); // turkuaz mor çanta
     },
     oyuncu: () => ({ x: 3.4, y: -3, h: PI }), kurD(g, D) { D.ben.gizli = 1; }, olay() { },
@@ -117,18 +114,16 @@
       // dışarının kapalı gök aydınlığı: ışıklar çatı hizasından öteye bakar, içeri girmez
       L.push({ p: [3, AY + 1, 15], d: V.norm([.12, .55, -.83]), o: .6, i: .88, c: [.27, .295, .35], r: 38, near: 3 }, { p: [14, AY + 2, 17], d: V.norm([.2, .62, -.76]), o: .6, i: .88, c: [.23, .25, .305], r: 40, near: 3 });
       // malzeme odası: jaluziden sızan ışık. öğretmen odası: kendi penceresi. koridor: tek sönük tavan lambası, kapıdan taşan ışık. alt odalar neredeyse karanlık
-      L.push({ p: [7.5, AY - .5, 2.1], c: [.44, .42, .37], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.2, .18, .155], r: 5, near: 1 }, { p: [-9, AY + 1, 4.2], d: V.norm([.05, -.8, -.6]), o: .55, i: .85, c: [.5, .5, .5], r: 13, near: 1.6 }, { p: [-7.6, -1.2, 2.9], c: [.2, .17, .13], r: 5, near: 1 }, { p: [-1.5, -8, 3.4], c: [.26, .235, .19], r: 7.5, near: 1 }, { p: [3.8, -4.4, 1.8], c: [.24, .2, .15], r: 4, near: .8 }, { p: [-12.6, -17.2, 3.1], c: [.30, .285, .25], r: 6.6, near: 1 }, { p: [-10.2, -15.2, 3], c: [.2, .185, .155], r: 4.6, near: 1 }, { p: [-5.4, -15.4, 3], c: [.26, .23, .185], r: 4.6, near: 1 });
+      L.push({ p: [7.5, AY - .5, 2.1], c: [.44, .42, .37], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.2, .18, .155], r: 5, near: 1 }, { p: [-9, AY + 1, 4.2], d: V.norm([.05, -.8, -.6]), o: .55, i: .85, c: [.5, .5, .5], r: 13, near: 1.6 }, { p: [-7.6, -1.2, 2.9], c: [.2, .17, .13], r: 5, near: 1 }, { p: [-1.5, -8, 3.4], c: [.26, .235, .19], r: 7.5, near: 1 }, { p: [3.8, -4.4, 1.8], c: [.24, .2, .15], r: 4, near: .8 }, { p: [-12.6, -16.5, 1.7], c: [.46, .385, .25], r: 4.4, near: .8 }, { p: [-12.5, -19.2, 1.7], c: [.40, .335, .22], r: 4, near: .8 }, { p: [-12, -16.6, 3.3], c: [.17, .155, .13], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.13, .115, .095], r: 4.6, near: 1 });
       OKUL_EV.kopekler(m, t);
       // öğretmen: tahtaya yazar, sınıfa döner
       const e = t % 46, yaz = e < 24, w = Math.min(1, Math.max(0, e < 24 ? e / 1.2 : (e - 24) / 1.2)), don = w * w * (3 - 2 * w), h = yaz ? PI * (1 - don) : PI * don, kal = Math.sin(t * 5.2) * .5 + Math.sin(t * 8.7) * .5, sat = (e % 6) / 6;
-      // alt sınıfın öğretmeni: tahtanın solunda, bir eli sayılarda, arada sınıfa döner
-      { const u = t * .32, e = .5 + .5 * Math.sin(u) * Math.min(1, Math.abs(Math.sin(u)) * 2.2); m.at(-14.75, -14.45, 0, lerp(-PI / 2 + .25, -.1, e), q => { insan(q, { ...HOCA, k: .95, ust: rgb(112, 52, 62), alt: rgb(52, 48, 56), el: [[.22 + .1 * e, -.24, .1 + .5 * e, .1, -.4, .4], [.24, .16, .06]] }); q.yumru(-.2, -.18, 1.38, -.02, .18, 1.72, rgb(66, 42, 32)); q.sac(-.2, 1.18, 1.62, .17, rgb(66, 42, 32)); }); }
       hoca(m, 4.3, -1.15, h, { el: yaz && w >= 1 ? [[.46, -.2 - sat * .22 + kal * .02, .84 + kal * .04, .22, -.46, .52], [.04, .33, .04]] : [[.3, -.16 + Math.sin(t * 1.3) * .05, .3 + Math.sin(t * 1.9) * .05, .02, -.44, .24], [.04, .33, .04]], bak: yaz ? .06 : Math.sin(t * .5) * .35, egil: .03 });
       // öğrenciler: kimi yazar, kimi dinler, biri parmak kaldırır
-      for (const K of OGR.concat(OGR2)) {
+      for (const K of OGR) {
         const T = t + K.n, per = 8 + K.n * .17, s = Math.floor(T / per), u = (T % per) / per, H = NOH(s, K.i * 7 + 2), H0 = NOH(s - 1, K.i * 7 + 2), k = Math.min(1, u * per / .9), kk = k * k * (3 - 2 * k), yazar = q => q < .56 ? 1 : 0, y = lerp(yazar(H0), yazar(H), kk), bakis = q => q < .56 ? (q - .28) * .3 : (q - .78) * 2.4;
         const sag = [lerp(.34, .42, y), -.14 + (y > .5 ? Math.sin(T * 6) * .025 : 0), lerp(.36, .4, y), .06, -.42, .3], sol = H > .86 && y < .5 ? [.3, .1, .56, .2, .34, .3] : [.36, .2, .37, .04, .42, .28];
-        ogrenci(m, K, 0, K.h || 0, { el: [sag, sol], bak: lerp(bakis(H0), bakis(H), kk) + Math.sin(T * .6) * .05, egil: lerp(.04, .15, y) });
+        ogrenci(m, K, 0, 0, { el: [sag, sol], bak: lerp(bakis(H0), bakis(H), kk) + Math.sin(T * .6) * .05, egil: lerp(.04, .15, y) });
       }
     }
   });
