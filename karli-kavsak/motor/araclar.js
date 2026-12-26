@@ -58,26 +58,29 @@ function itfaiye() { // kamyondan: yanlarda kepenkli dolaplar, üstte merdiven v
   for (const y of [-1, 1]) for (const x of [-3.3, -1.7, -.1]) { const a = y * 1.2, b = y * 1.24; s.box(x - .62, Math.min(a, b), 1.72, x + .62, Math.max(a, b), 2.6, rgb(150, 154, 160)); s.box(x - .62, Math.min(a, b) - .005, 1.72, x + .62, Math.max(a, b) + .005, 1.86, rgb(92, 96, 104)); }
   for (const y of [-.62, -.02]) s.box(-3.9, y, 3.02, 2.9, y + .14, 3.2, G); for (let x = -3.6; x < 2.8; x += .8) s.box(x, -.5, 3.04, x + .2, 0, 3.16, G); s.box(-3.4, .45, 2.9, -2.4, 1, 3.24, rgb(214, 176, 84)); return { ...t, m: 8200 };
 }
+// Çamurluk boşluğu: tekerin arkasında gövdeye açılmış koyu yarım daire; teker bunun önünde görünür
+function camurluk(s, xs, W, r, alt) { const c = rgb(15, 15, 19), R = r + .09, N = 7; for (const y of [-1, 1]) for (const x of xs) { const A = Math.asin((r - alt) / R), P = i => { const a = -A + (Math.PI + 2 * A) * i / N; return s.v.push([x + Math.cos(a) * R, y * (W + .012), r + Math.sin(a) * R]) - 1; }, o = s.v.push([x, y * (W + .012), r]) - 1, K = [...Array(N + 1).keys()].map(P); for (let i = 0; i < N; i++) s.q.push({ i: y > 0 ? [o, K[i + 1], K[i], o] : [o, K[i], K[i + 1], o], c, temiz: 1 }); s.q.push({ i: y > 0 ? [o, K[0], K[N], o] : [o, K[N], K[0], o], c, temiz: 1 }); } }
 function otobus(a, b) { // şehirler arası: camlar gece içeriden yanar
   const L = 10.6, W = 2.4, h = L / 2, s = new Shape(), n = 11;
   s.grid(seq(-h, h, n), [-1.2, -.45, .45, 1.2], [0, .2, .42, .74, 1], (x, y, w) => [x - (x === h ? Math.max(0, w - .3) * .5 : 0), y * (w > .8 ? .93 : 1), lerp(.42, 3.15, w)],
     (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i % 4 === 2 ? shade(a, .86) : a) : (f === 'sag' || f === 'sol') ? (j === 2 ? { c: i % 2 ? rgb(255, 214, 140) : rgb(238, 190, 118), tag: 'ic' } : j === 1 ? b : j === 0 ? shade(a, .62) : a)
       : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 2 || j === 1 && i === 1 ? { c: CAM2, tag: 'cam' } : j === 3 && i === 1 ? { c: rgb(255, 206, 110), tag: 'tabela' } : b) : (j === 1 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : j === 2 ? { c: CAM, tag: 'cam' } : a));
-  return { s, L, W, H: 3.15, m: 9500, com: 1.05, wb: [3.3, -2.6, -3.5], track: 1.02, r: .48, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27 };
+  camurluk(s, [3.3, -2.6, -3.5], 1.2, .48, .42);
+  return { s, L, W, H: 3.15, m: 9500, com: 1.05, wb: [3.3, -2.6, -3.5], track: 1.08, jant: 1, r: .48, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27 };
 }
 // Yeni model yolcu otobüsü: beyaz gövde, boydan koyu cam, siyah kocaman ön cam, kulak gibi sarkan aynalar. Yazısını sahne koyar (yanYazi)
 function yeniOtobus(a = rgb(224, 226, 230)) {
   const L = 12.2, W = 2.5, h = L / 2, s = new Shape(), KOYU = rgb(26, 32, 44), KOYU2 = rgb(34, 42, 58), SIYAH = rgb(20, 21, 27), G = TON(a, .8), xs = [-h, -5.3, -4.2, -3.1, -2, -.9, .2, 1.3, 2.4, 3.3, 3.95, 5.1, h];
-  const zs = [0, .16, .30, .41, .86, 1];
-  s.grid(xs, [-W / 2, -.5, .5, W / 2], zs, (x, y, w) => { const e = x === 3.3 || x === 3.95 ? -(w - .41) * 1.5 * (w > .3 ? 1 : 0) : 0, on = x === h ? Math.max(0, w - .3) * 1.05 : 0; return [x + e - on, y * (w > .9 ? .9 : 1) * (x === h && Math.abs(y) > 1 ? .93 : 1), lerp(.36, 3.5 - (x === h ? .12 : 0), w)]; },
+  const zs = [0, .16, .30, .515, .875, 1];
+  s.grid(xs, [-W / 2, -.5, .5, W / 2], zs, (x, y, w) => { const e = x === 3.3 || x === 3.95 ? -(w - .515) * 1.5 * (w > .3 ? 1 : 0) : 0, on = x === h ? Math.max(0, w - .3) * 1.05 : 0; return [x + e - on, y * (w > .9 ? .9 : 1) * (x === h && Math.abs(y) > 1 ? .93 : 1), lerp(.36, 3.5 - (x === h ? .12 : 0), w)]; },
     (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i > 10 ? SIYAH : i % 4 === 2 ? TON(a, .95) : a)
       : f === 'sag' || f === 'sol' ? (i === 11 ? (j > 1 ? SIYAH : a) : i === 10 ? (j > 3 ? a : j > (f === 'sag' ? 0 : 2) ? KOYU2 : a) : i === 9 ? a : j === 3 ? (i % 3 === 1 ? KOYU2 : KOYU) : j === 0 ? G : a)
         : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : a) : j === 1 ? (i === 1 ? a : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 4 && i === 1 ? { c: rgb(255, 206, 110), tag: 'tabela' } : j === 2 ? SIYAH : KOYU)
           : (j === 0 ? PLASTIK : j === 1 ? (i === 1 ? G : { c: rgb(226, 40, 34), tag: 'stop' }) : j === 3 ? KOYU : a));
   s.box(-3.4, -.75, 3.48, -.8, .75, 3.72, TON(a, .82), { top: TON(a, .9) }); s.box(1, -.4, 3.48, 1.9, .4, 3.6, TON(a, .8));
   for (const y of [-1, 1]) { s.box(5.3, y > 0 ? 1.05 : -1.42, 3.0, 5.95, y > 0 ? 1.42 : -1.05, 3.12, a); s.box(5.9, y > 0 ? 1.2 : -1.44, 2.3, 6.12, y > 0 ? 1.44 : -1.2, 3.08, SIYAH); }
-  for (const q of s.q) q.temiz = 1;
-  return { s, L, W, H: 3.5, m: 9500, com: 1.1, wb: [3.05, -2.9, -3.95], track: 1.06, r: .5, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27, yeni: 1, kapi: 4.5 };
+  camurluk(s, [3.05, -2.9, -3.95], W / 2, .47, .36); for (const q of s.q) q.temiz = 1;
+  return { s, L, W, H: 3.5, m: 9500, com: 1.1, wb: [3.05, -2.9, -3.95], track: 1.13, jant: 1, r: .47, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27, yeni: 1, kapi: 4.5 };
 }
 const TAHTA = rgb(134, 100, 66), YUKLER = [null, [rgb(206, 172, 96), .62], [rgb(150, 106, 66), .4], [rgb(92, 104, 78), .5], [rgb(176, 78, 60), .34]]; // saman, kasa, branda, tuğla
 function pikap(paint, o = {}) { // önde kabin, arkada açık kasa; kasada yük
