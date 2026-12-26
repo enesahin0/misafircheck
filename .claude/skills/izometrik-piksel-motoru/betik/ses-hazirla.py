@@ -16,6 +16,9 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
  'florasan': [(B('2120'), 1, 8)], 'direk_ruzgar': [(B('2443'), 8, 20)], 'hortum': [(B('0702'), 10, 12)],  # rüzgârda uğuldayan direkler
  'loko': [(B('0369'), 5, 14)], 'ray': [(B('0900'), 5, 9)], 'deniz': [(B('0698'), 20, 18)], 'deniz_sakin': [(B('0915'), 30, 18)], 'marti': [(B('2573'), 10, 20)], 'gemi': [(B('0695'), 20, 14)], 'pat_pat': [(B('0586'), 3, 16)],
  'kaynak': [(B('0950'), 4, 12, 0, 'dynaudnorm=f=150:g=5')], 'taslama': [(B('1118'), 6, 12)], 'saat': [(B('1567'), 2, 14)], 'havalandirma': [(B('0032'), .6, 7)], 'kizartma': [(B('0145'), .3, 4.6)], 'yagmur_sac': [(B('1291'), 10, 18)], 'soba': [(B('0933'), 20, 18, 0, 'dynaudnorm=f=150:g=5')],
+ # dinlenme tesisi: cırcır böcekleri, çay başı sohbeti, çatal bıçak, sünger, su damlası, neon, uzak yol, soluyan köpek
+ 'circir': [(B('1020'), 0, 12)], 'bocek': [(B('3090'), 0, 16)], 'sohbet': [(B('3094'), 24, 20, 0, 'highpass=160,lowpass=2100')], 'catal': [(B('1193'), 44, 17, 0, 'dynaudnorm=f=200:g=7')], 'sunger': [(B('0778'), 0, 9)],
+ 'damla': [(B('1384'), 3, 16)], 'neon': [(B('2118'), .5, 8)], 'otoyol': [(B('0122'), 8, 18, 0, 'lowpass=1100')], 'nefes': [(B('1547'), 3, 11)],
  'gicirti': [(B('3323'), 1, 16)], 'horultu': [(B('0170'), 4, 24)], 'salon': [(B('2562'), 60, 18, 0, 'lowpass=2600')],
 }
 T = {  # tek seslikler
@@ -38,6 +41,8 @@ T = {  # tek seslikler
  'gok1': [(B('2718'), 0, 12)], 'gok2': [(B('3115'), 0, 12)], 'zar1': [(B('0581'), 4, .9)], 'zar2': [(B('0582'), 4.7, 1)], 'top1': [(B('1044'), 2.1, .5)], 'top2': [(B('1045'), 2.9, .5)],
  'kedi1': [(B('0098'), 0, .8)], 'kedi2': [(B('0903'), 2.4, .9)], 'supurge': [(B('0163'), 5.8, 1.7)], 'kepenk': [(B('0918'), 4, 2.6)], 'can': [(B('0830'), 14.85, 2.6)], 'bisiklet': [(B('1042'), 0, 1.4)], 'ordek': [(B('0276'), .1, 2)], 'ors': [(B('3589'), 13, 1.4)], 'bardak': [(B('0410'), 0, 1.5)],
  'tren_duduk': [(B('2846'), 0, 4)], 'tren_buhar': [(B('0228'), 0, 5)], 'tren_buhar2': [(B('0227'), 0, 3.6)], 'tren_kapi': [(B('3343'), 0, 2.4)], 'vapur_dudugu': [(B('0262'), 0, 6)], 'sis_dudugu': [(B('1048'), 0, 3.4)], 'ambulans': [(B('1463'), 2, 7)],
+ 'cay_doldur': [(B('1155'), 1, 4.2)], 'karistir1': [(B('0410'), 5.5, 2)], 'karistir2': [(B('0410'), 24.3, 2.2)], 'karistir3': [(B('0410'), 14.6, 1.8)], 'neon_tik': [(B('2144'), 0, 1)], 'kopek_uzak': [(B('2352'), 0, 5.6, 0, 'lowpass=1500')], 'bardak_koy': [(B('1205'), 6.1, 1.2)],
+ 'yuru1': [(B('1117'), 71.78, .42)], 'yuru2': [(B('1117'), 45.94, .42)], 'yuru3': [(B('1117'), 19.64, .42)], 'yuru4': [(B('1117'), 82.86, .42)], 'yuru5': [(B('1117'), 76.26, .42)], 'yuru6': [(B('1117'), 43.54, .42)],
  'cekic': [(B('0005'), 1, 2.4)], 'bijon': [(B('0964'), 1, 1.8)], 'kepenk_in': [(B('2475'), .4, 7)], 'anons': [(B('0088'), 0, 3)], 'dukkan_can': [(B('3588'), 0, 2.4)], 'korna_otobus': [(B('3594'), 0, 1.6)], 'zincir': [(B('0359'), 0, 2.6)], 'bavul': [(B('0802'), 1, 1.6)], 'iskele': [(B('1841'), 0, 1)],
  'geri_bip': [(B('1298'), 0, 4)], 'bip': [(B('1616'), 0, .5)], 'oto_kapi': [(B('1803'), 0, 3.6)], 'fis': [(B('3264'), 0, 1.2)], 'bebek': [(B('0233'), 4, 3.4)], 'kaynak_kisa': [(B('0952'), .4, 1.6, 0, 'dynaudnorm=f=150:g=5')], 'oksuruk3': [(B('0654'), 0, 1.4)], 'halat': [(B('0554'), 3, 1.6)],
 }
@@ -69,7 +74,7 @@ def yap(ad, L, dongu, K, C):
 if __name__ == '__main__':
     K, C, sec = sys.argv[1], sys.argv[2], sys.argv[3:]; os.makedirs(C, exist_ok=True); os.makedirs(K, exist_ok=True); H = {**D, **T}
     from concurrent.futures import ThreadPoolExecutor as P
-    for L in H.values():
+    for L in ([H[a] for a in sec] or H.values()):
         for p in L: bul(p[0], K)
     with P(4) as p: list(p.map(lambda ad: yap(ad, H[ad], ad in D, K, C), sec or H))
     with open(f'{C}/KAYNAKLAR.md', 'w') as f:
