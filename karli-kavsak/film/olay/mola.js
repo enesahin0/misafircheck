@@ -29,13 +29,13 @@
     const it = D.it, a = it.ak; if (E.kov !== 3) { a.dinT = 99; it.o.yat = 0; } if (!E.kov) { it.takip = { x: -9.4, y: -18.6 }; if (b.p[0] < -14 && b.p[1] > -24.4) { const [x, y] = g.yasam.yer(it); it.x = x; it.y = y; it.sap = [0, 0]; it.takip = null; E.kov = 1; E.dv = 0; } }
     else if (E.kov === 1) yanda(g, it, b, dt, E, b.p[1] > -16.6 ? 5.1 : 2.6); if (E.kov === 1 && !b.L) E.kov = 2; if (E.kov === 2 && E.n > 1) { E.kov = 3; it.takip = E.y[1]; }
   };
-  const PARK = [-11.6, -3.3], araba = (g, D, E, dt) => {
+  const PARK = [17, -8.6], araba = (g, D, E, dt) => {
     if (!E.o && g.t > ARABA_T) {
       const o = E.o = YAYA.arac(g, 'toros', 44, -25.4, PI, { no: 12, yas: 1, isik: 1, renk: rgb(214, 206, 184) }); o.far = [1, 1];
-      YAYA.sur(g, o, YAYA.yol([[44, -25.4], [-20.8, -25.4, 7], [-20.8, -3.3, 6.5], PARK]), { v: 13, v0: 13, son: b => { b.park = 1; b.lights = true; b.sinyal = 0; E.op = g.t; } });
+      YAYA.sur(g, o, YAYA.yol([[44, -25.4], [17, -25.4, 7], PARK]), { v: 13, v0: 13, son: b => { b.park = 1; b.lights = true; b.sinyal = 0; E.op = g.t; } });
       E.a = TS.kisi(g, 0, -40, { ust: [196, 74, 58], alt: [54, 60, 80], bas: [48, 40, 36] }, { gizli: 1, hiz: 2.1 });
     }
-    const o = E.o, p = E.a; if (!o) return; if (o.L && !E.git) { o.sinyal = o.p[1] < -24.5 && o.p[0] > -8 ? 2 : 0; if (o.p[0] < 6) o.vm = 5.6; }
+    const o = E.o, p = E.a; if (!o) return; if (o.L && !E.git) { o.sinyal = o.p[1] < -24.5 && o.p[0] < 38 ? 2 : 0; if (o.p[0] < 30) o.vm = 5.6; }
     for (const W of D.wc) if (p.wcH === 'sira' && W.sira.includes(p)) { if (W.ic && W.ic.wcT > g.t + .5 && W.ic.wcH === 'ic') W.ic.wcT = g.t + .5; const i = W.sira.indexOf(p); if (i > 0 && (E.sk = (E.sk || 0) + dt) > 1) { W.sira.splice(i, 1); W.sira.unshift(p); } } // sırada kısa bekleyiş
     if (p.wcH === 'kol') p.wcT = Math.min(p.wcT, g.t + .01); if (p.wcH === 'ode' && p.wcT) p.wcT = Math.min(p.wcT, g.t + 1);
     const K = q => { const e = o.at([.35, -o.dim.W / 2 - q, 0]); return [e[0], e[1]]; };
@@ -43,7 +43,7 @@
     if (E.in && !E.ind && g.t > E.in + .6) { const k = K(.45); E.ind = 1; p.gizli = 0; p.x = k[0]; p.y = k[1]; p.h = -PI / 2; Object.assign(p.ak.c, { x: p.x, y: p.y, h: p.h, v: 0 }); g.soz('Çalıştır dursun, iki dakika!'); p.isL = [{ git: K(1.15), sn: .25 }, { git: [-14.8, -4.6], sn: 0 }, { wc: 1, sn: 5.5 }, { git: K(1.1), h: PI / 2, sn: .5, hiz: 2.5, f: () => { E.bin = g.t; sesl(g, 'oto_kapi', o.p, .35); } }, { git: K(.45), hiz: .9, sn: .15, f: () => { p.gizli = 1; p.isL = null; E.bit = g.t; } }]; }
     const ac = E.bin ? (E.bit ? clamp(1 - (g.t - E.bit - .2) * 3.2, 0, 1) : clamp((g.t - E.bin) * 3, 0, 1)) : E.in ? clamp((g.t - E.in) * 3, 0, 1) * clamp(1 - (g.t - E.in - 2.1) * 3, 0, 1) : 0; if (o.pan && o.pan.sag) { o.pan.sag.a = ac * 1.05; o.pan.sag.v = 0; o.pan.sag.h = ac * 1.05; }
     if (o.park && (E.eg = (E.eg || 0) - dt) < 0) { E.eg = .16; g.soft.push({ k: 0, p: o.at([-o.dim.L / 2 - .15, -.4, -.25]), v: [-.45, -.12, .28], c: [.50, .52, .58], s: .12, g: .34, a: .34, l: 1.6, m: 1.8, r: 3 }); }
-    if (E.bit && !E.git && g.t > E.bit + 1.3) { E.git = g.t; o.sinyal = 0; g.soz('Oh be. Bas gidelim.'); YAYA.sur(g, o, YAYA.yol([PARK, [22.6, -3.3, 6.5], [22.6, -25.4, 7], [-62, -25.4]]), { v: 6.4, son: b => { b.dead = true; } }); }
+    if (E.bit && !E.git && g.t > E.bit + 1.3) { E.git = g.t; o.sinyal = 0; g.soz('Oh be. Bas gidelim.'); YAYA.sur(g, o, YAYA.yol([PARK, [17, -3.6, 2.7], [22.6, -3.6, 2.7], [22.6, -25.4, 7], [-62, -25.4]]), { v: 6.4, son: b => { b.dead = true; } }); }
     if (E.git) { o.sinyal = 0; if (o.p[1] < -24.5) o.vm = 14; const it = D.it, a = it.ak; if (!E.kov2 && g.t > E.git + 1.2) { E.kov2 = 1; it.takip = null; const [x, y] = g.yasam.yer(it); it.x = x; it.y = y; it.sap = [0, 0]; it.o.yat = 0; E.dv = 0; } if (E.kov2 === 1) { if (o.p[1] < -23.6 || o.dead) { E.kov2 = 2; a.dinT = 999; a.gun = 99; } else yanda(g, it, o, dt, E, o.p[0] < 1.5 ? -2 : o.p[0] < 15.5 && o.p[1] > -4 ? -.25 : -2.6, o.p[0] > 1.5 && o.p[0] < 15.5 && o.p[1] > -4 ? -3.8 : .2); } }
   };
   const basla = T0.basla, yasa = T0.yasa, izin = T0.trafik.izin; T0.trafik.izin = (g, dir) => FILM.olay === 'mola' && dir < 0 && g.t > 14 ? false : izin(g, dir);

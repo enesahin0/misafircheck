@@ -1,0 +1,107 @@
+{
+ "ad": "Yaz akşamı mola",
+ "boy": "9:16",
+ "altyazi": true,
+ "cekimler": [
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 0,
+   "sure": 11,
+   "k": [
+    4.8
+   ],
+   "bak": [
+    -2.8,
+    0.2
+   ],
+   "isik": {},
+   "gir": "karart"
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 11.5,
+   "sure": 8,
+   "k": [
+    7
+   ],
+   "bak": [
+    -3.2,
+    1.8
+   ],
+   "isik": {}
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 22,
+   "sure": 9,
+   "k": [
+    9
+   ],
+   "bak": [
+    -9,
+    -0.4
+   ],
+   "isik": {}
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 39.5,
+   "sure": 10,
+   "k": [
+    8.5
+   ],
+   "bak": [
+    4.2,
+    3.2
+   ],
+   "isik": {}
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 50,
+   "sure": 6,
+   "k": [
+    14
+   ],
+   "bak": [
+    -11,
+    6
+   ],
+   "isik": {}
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 57.5,
+   "sure": 8,
+   "k": [
+    9
+   ],
+   "bak": [
+    -9,
+    -0.4
+   ],
+   "isik": {}
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "yaz",
+   "an": 69,
+   "sure": 8,
+   "k": [
+    4.8
+   ],
+   "bak": [
+    -2.8,
+    0.2
+   ],
+   "isik": {},
+   "cik": "karart"
+  }
+ ]
+}

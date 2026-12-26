@@ -65,6 +65,20 @@ function otobus(a, b) { // şehirler arası: camlar gece içeriden yanar
       : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 2 || j === 1 && i === 1 ? { c: CAM2, tag: 'cam' } : j === 3 && i === 1 ? { c: rgb(255, 206, 110), tag: 'tabela' } : b) : (j === 1 && i !== 1 ? { c: rgb(226, 40, 34), tag: 'stop' } : j === 2 ? { c: CAM, tag: 'cam' } : a));
   return { s, L, W, H: 3.15, m: 9500, com: 1.05, wb: [3.3, -2.6, -3.5], track: 1.02, r: .48, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27 };
 }
+// Yeni model yolcu otobüsü: beyaz gövde, boydan koyu cam, siyah kocaman ön cam, kulak gibi sarkan aynalar. Yazısını sahne koyar (yanYazi)
+function yeniOtobus(a = rgb(224, 226, 230)) {
+  const L = 12.2, W = 2.5, h = L / 2, s = new Shape(), KOYU = rgb(26, 32, 44), KOYU2 = rgb(34, 42, 58), SIYAH = rgb(20, 21, 27), G = TON(a, .8), xs = [-h, -5.3, -4.2, -3.1, -2, -.9, .2, 1.3, 2.4, 3.3, 3.95, 5.1, h];
+  const zs = [0, .16, .30, .41, .86, 1];
+  s.grid(xs, [-W / 2, -.5, .5, W / 2], zs, (x, y, w) => { const e = x === 3.3 || x === 3.95 ? -(w - .41) * 1.5 * (w > .3 ? 1 : 0) : 0, on = x === h ? Math.max(0, w - .3) * 1.05 : 0; return [x + e - on, y * (w > .9 ? .9 : 1) * (x === h && Math.abs(y) > 1 ? .93 : 1), lerp(.36, 3.5 - (x === h ? .12 : 0), w)]; },
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i > 10 ? SIYAH : i % 4 === 2 ? TON(a, .95) : a)
+      : f === 'sag' || f === 'sol' ? (i === 11 ? (j > 1 ? SIYAH : a) : i === 10 ? (j > 3 ? a : j > (f === 'sag' ? 0 : 2) ? KOYU2 : a) : i === 9 ? a : j === 3 ? (i % 3 === 1 ? KOYU2 : KOYU) : j === 0 ? G : a)
+        : f === 'on' ? (j === 0 ? (i === 1 ? PLASTIK : a) : j === 1 ? (i === 1 ? a : { c: rgb(255, 244, 214), tag: i ? 'farL' : 'farR' }) : j === 4 && i === 1 ? { c: rgb(255, 206, 110), tag: 'tabela' } : j === 2 ? SIYAH : KOYU)
+          : (j === 0 ? PLASTIK : j === 1 ? (i === 1 ? G : { c: rgb(226, 40, 34), tag: 'stop' }) : j === 3 ? KOYU : a));
+  s.box(-3.4, -.75, 3.48, -.8, .75, 3.72, TON(a, .82), { top: TON(a, .9) }); s.box(1, -.4, 3.48, 1.9, .4, 3.6, TON(a, .8));
+  for (const y of [-1, 1]) { s.box(5.3, y > 0 ? 1.05 : -1.42, 3.0, 5.95, y > 0 ? 1.42 : -1.05, 3.12, a); s.box(5.9, y > 0 ? 1.2 : -1.44, 2.3, 6.12, y > 0 ? 1.44 : -1.2, 3.08, SIYAH); }
+  for (const q of s.q) q.temiz = 1;
+  return { s, L, W, H: 3.5, m: 9500, com: 1.1, wb: [3.05, -2.9, -3.95], track: 1.06, r: .5, sag: .2, damp: .17, rest: .5, power: 3.8, vmax: 27, yeni: 1, kapi: 4.5 };
+}
 const TAHTA = rgb(134, 100, 66), YUKLER = [null, [rgb(206, 172, 96), .62], [rgb(150, 106, 66), .4], [rgb(92, 104, 78), .5], [rgb(176, 78, 60), .34]]; // saman, kasa, branda, tuğla
 function pikap(paint, o = {}) { // önde kabin, arkada açık kasa; kasada yük
   const t = saloon(paint, { L: 4.9, W: 1.76, h: 1.72, bel: .96, top: h => [[-h, .94], [.9, 1], [1.5, .96], [h, .86]], cam: [-.3, 1.02, -.22, .52], m: 1550, r: .38, power: 5.4, ...o }), s = t.s, K = TON(paint, .5);
@@ -89,7 +103,7 @@ function traktor(c, o = {}) { // iri arka teker, çamurluklar, gölgelik, üstü
 const ESK = [[214, 204, 178], [172, 64, 50], [78, 112, 134], [94, 120, 86], [198, 152, 64], [222, 214, 200], [124, 78, 54], [66, 88, 122], [160, 164, 162], [202, 122, 70]].map(c => rgb(...c)), YNI = [[238, 238, 240], [40, 42, 50], [158, 162, 168], [184, 34, 36], [44, 78, 142], [96, 100, 110], [208, 212, 216], [150, 96, 44]].map(c => rgb(...c));
 const YAS = { sedan: [0, 0, 1], lacivert: [0, 0, 1], beyaz: [0, 1], dolu: [0], suv: [0, 0, 1], spor: [0], hac: [0, 1, 1], sahin: [0, 1, 1, 2], dogan: [1, 1, 2], toros: [1, 1, 2, 2], murat: [1, 2, 2, 3], cip: [1, 2], steysin: [1, 2, 2], eski: [2, 2, 3], turuncu: [1, 1, 2], tosbaga: [2, 0, 1, 2], kutu: [2, 2, 3], pikap: [2, 1, 2, 3], kamyonet: [2, 2, 3], traktor: [2, 1, 2, 3], panelvan: [1, 0, 2], taksi: [0, 1], dolmus: [1, 1, 2], kamyon: [1, 1, 2], otobus: [0, 1], tanker: [1], itfaiye: [0], hurda: [3] }, YENI = new Set(['sedan', 'lacivert', 'beyaz', 'suv', 'spor', 'hac', 'panelvan']), SABIT = new Set(['taksi', 'dolu', 'tanker', 'itfaiye', 'cip', 'otobus', 'kamyon']);
 const KATALOG = {
-  sahin: (c = rgb(236, 234, 226)) => saloon(c, { roof: rgb(34, 36, 42) }), eski: (c = rgb(214, 204, 178), r) => minibus(c, r ? ESK[(r() * ESK.length) | 0] : rgb(64, 138, 142)), otobus: (c, r, o) => otobus(o && o.a || rgb(232, 228, 218), o && o.b || rgb(150, 44, 46)),
+  sahin: (c = rgb(236, 234, 226)) => saloon(c, { roof: rgb(34, 36, 42) }), eski: (c = rgb(214, 204, 178), r) => minibus(c, r ? ESK[(r() * ESK.length) | 0] : rgb(64, 138, 142)), otobus: (c, r, o) => o && o.yeni ? yeniOtobus(o.a) : otobus(o && o.a || rgb(232, 228, 218), o && o.b || rgb(150, 44, 46)),
   toros: (c = rgb(226, 224, 214)) => saloon(c, { L: 4.3, etek: rgb(64, 62, 64), tampon: rgb(70, 70, 74) }), murat: (c = rgb(206, 204, 196)) => saloon(c, { L: 4.15, h: 1.38, tampon: rgb(92, 92, 96) }), cip: () => cip(rgb(84, 92, 62), rgb(62, 68, 50)),
   beyaz: (c = rgb(246, 226, 202)) => saloon(c), dolu: () => saloon(rgb(238, 236, 230), { taksi: 1 }),
   dogan: (c = rgb(226, 82, 72)) => saloon(c), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: (c = rgb(206, 212, 220)) => saloon(c), lacivert: (c = rgb(58, 92, 138)) => saloon(c, { L: 4.4 }),

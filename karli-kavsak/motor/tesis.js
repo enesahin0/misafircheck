@@ -14,8 +14,26 @@ function pikselYazi(m, P0, n, metin, pa, pz, sec) {
 }
 const yaziEni = s => [...s].reduce((a, h) => a + (h === ' ' ? 2 : h === 'W' || h === 'ᴍ' ? 6 : 4), -1);
 // Büyük neon: 5x7, tek harf tek tüp
-const NEON = { U: '#...##...##...##...##...##...#.###.', M: '#...###.###.#.##.#.##...##...##...#', T: '#####..#....#....#....#....#....#..' };
-function neonHarf(m, P0, n, h, pa, pz, c, e) { const b = NEON[h], [ka, kz] = HUCRE(P0, pa, pz), P = (a, z) => P0(a * ka - (ka - 1) * pa * 2.5, z * kz + (kz - 1) * pz * 3.5); for (let i = 0; i < 35; i++) if (b[i] === '#') { const a = (i % 5) * pa, z = -((i / 5) | 0) * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); } }
+const NEON = { U: '#...##...##...##...##...##...#.###.', M: '#...###.###.#.##.#.##...##...##...#', T: '#####..#....#....#....#....#....#..',
+  A: '.###.#...##...#######...##...##...#', B: '####.#...##...#####.#...##...#####.', C: '.###.#...##....#....#....#...#.###.', D: '####.#...##...##...##...##...#####.', E: '######....#....####.#....#....#####', G: '.###.#...##....#.####...##...#.####', I: '.###...#....#....#....#....#...###.', L: '#....#....#....#....#....#....#####', N: '#...###..###..##.#.##..###..###...#', O: '.###.#...##...##...##...##...#.###.', R: '####.#...##...#####.#.#..#..#.#...#', S: '.#####....#.....###.....#....#####.', V: '#...##...##...##...#.#.#..#.#...#..' };
+const NEKLI = { Ş: 'S', Ç: 'C', İ: 'I' }; // çengel ve nokta neonHarf'ta eklenir
+function neonHarf(m, P0, n, h, pa, pz, c, e) { const b = NEON[NEKLI[h] || h], [ka, kz] = HUCRE(P0, pa, pz), P = (a, z) => P0(a * ka - (ka - 1) * pa * 2.5, z * kz + (kz - 1) * pz * 3.5); for (let i = 0; i < 35; i++) if (b[i] === '#') { const a = (i % 5) * pa, z = -((i / 5) | 0) * pz; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); }
+  if (NEKLI[h]) { const z = h === 'İ' ? pz * 2 : -pz * 7, a = pa * 2; m.quad(P(a, z - pz), P(a + pa, z - pz), P(a + pa, z), P(a, z), c, { n, emis: e, mat: MAT.GOLGESIZ }); if (h !== 'İ') m.quad(P(a - pa, z - pz * 2), P(a + pa, z - pz * 2), P(a + pa, z - pz), P(a - pa, z - pz), c, { n, emis: e, mat: MAT.GOLGESIZ }); } }
+// 5x7 harflerle ince yazı: P0(a, z), a harf boyunca ilerler
+const inceEn = s => [...s].reduce((a, h) => a + (h === ' ' ? 3 : 6), -1);
+function inceYazi(m, P0, n, metin, pa, pz, c, e) { let x = 0; for (const h of metin) { if (h === ' ') { x += 3; continue; } const o = x; neonHarf(m, (a, z) => P0(o * pa + a, z), n, h, pa, pz, c, e); x += 6; } }
+// Çay ocağı penceresi: cepheden dışarı taşan tezgâh, semaver, dizili bardak. Çaycı tepsisini buradan doldurur
+function cayPencere(S, x0, x1, y) {
+  const m = S.m; m.id = 47; m.box(x0, y - .72, 0, x1, y - .22, .98, rgb(124, 40, 36)); m.box(x0 - .08, y - .82, .98, x1 + .08, y - .16, 1.06, rgb(182, 178, 168)); m.id = 0; for (let i = 0; i < (x1 - x0) / .5; i++) m.box(x0 + .06 + i * .5, y - .74, .12, x0 + .3 + i * .5, y - .72, .86, rgb(160, 58, 48));
+  m.id = 48; silindir(m, x0 + .5, y - .5, 1.06, 1.62, .24, .28, rgb(196, 158, 74), 8); silindir(m, x0 + .5, y - .5, 1.62, 1.92, .15, .12, rgb(206, 208, 212), 6); m.id = 0; m.box(x0 + .45, y - .84, 1.18, x0 + .55, y - .74, 1.28, rgb(230, 200, 110));
+  for (let i = 0; i < 6; i++) m.box(x0 + 1.1 + i * .2, y - .72, 1.06, x0 + 1.2 + i * .2, y - .62, 1.24, i < 4 ? rgb(206, 92, 34) : rgb(180, 196, 200)); S.boxes.push([x0 - .1, y - .82, -1, x1 + .1, y, 1.1]);
+}
+// Yemek tabelası: üst üste üç ışıklı kutu, damın köşesinde demir ayak üstünde
+const YEMEK = [['ADANA', [176, 40, 32], [255, 236, 196]], ['ET ŞİŞ', [206, 132, 40], [58, 24, 16]], ['ÇORBA', [46, 98, 74], [246, 240, 214]]];
+function yemekTabela(S, x, y, z) {
+  const u = S.ustM; u.id = 0; for (const a of [.4, 4.9]) u.box(x + a, y + .16, z - .6, x + a + .1, y + .26, z + 4.4, rgb(54, 56, 64)); u.id = 49; for (let i = 0; i < 3; i++) u.box(x, y, z + i * 1.5, x + 5.4, y + .16, z + i * 1.5 + 1.42, rgb(70, 72, 80)); u.id = 0;
+}
+function yemekIsik(m, x, y, z, k) { YEMEK.forEach(([ad, z0, yz], i) => { const b = z + (2 - i) * 1.5; m.quad([x + .1, y - .02, b + .1], [x + 5.3, y - .02, b + .1], [x + 5.3, y - .02, b + 1.34], [x + .1, y - .02, b + 1.34], rgb(...z0), { n: [0, -1, 0], emis: .5 * k, mat: MAT.GOLGESIZ }); const e = inceEn(ad) * .165; inceYazi(m, (a, q) => [x + 2.7 - e / 2 + a, y - .06, b + 1.17 + q], [0, -1, 0], ad, .165, .135, rgb(...yz), .9 * k); }); }
 
 const BEYAZP = rgb(214, 206, 188), FORMIKA = rgb(176, 168, 146);
 function plastikSandalye(m, x, y, h, c = BEYAZP) { m.id = 0; m.at(x, y, 0, h, t => { for (const a of [-.17, .13]) for (const b of [-.19, .14]) t.box(a, b, 0, a + .05, b + .05, .42, TON(c, .7)); t.box(-.2, -.22, .4, .22, .22, .47, c); t.box(-.26, -.22, .47, -.19, .22, .92, TON(c, .94)); }); }
@@ -31,8 +49,8 @@ function lokanta(S, B) {
   const m = S.m, u = S.ustM = S.ustM || new Mesh(), { x0, x1, y0, y1, h } = B, K = .22, D = rgb(186, 182, 166), A = rgb(92, 116, 104), KR = rgb(150, 152, 150), kapi = B.kapi || 1.25, xs = B.dikme, E = .72, L = 2.72; m.id = 10;
   const parca = (M, a, b, c, d, z0, z1, C, o) => M.box(a, c, z0, b, d, z1, C, o);
   // alt duvar: dışı boya çizgili, üstü mermer denizlik
-  for (const [a, b] of [[x0, -kapi], [kapi, x1]]) { parca(m, a, b, y0 - K, y0, -.3, E - .08, A); parca(m, a, b, y0 - K - .08, y0 + .06, E - .08, E, rgb(178, 176, 168)); S.boxes.push([a, y0 - K, -1, b, y0, h]); }
-  parca(m, x0 - K, x0, y0 - K, y1 + K, -.3, E - .08, A); parca(m, x0 - K - .06, x0 + .06, y0 - K, y1 + K, E - .08, E, rgb(178, 176, 168)); S.boxes.push([x0 - K, y0 - K, -1, x0, y1 + K, h]);
+  for (const [a, b] of [[x0, -kapi], [kapi, x1]]) { parca(m, a, b, y0 - K, y0, -.3, E - .08, A); parca(m, a, b, y0 - K - .08, y0 + .06, E - .08, E, rgb(132, 130, 124)); S.boxes.push([a, y0 - K, -1, b, y0, h]); }
+  parca(m, x0 - K, x0, y0 - K, y1 + K, -.3, E - .08, A); parca(m, x0 - K - .06, x0 + .06, y0 - K, y1 + K, E - .08, E, rgb(132, 130, 124)); S.boxes.push([x0 - K, y0 - K, -1, x0, y1 + K, h]);
   // arka ve sağ duvar hep durur; iç yüzleri iki renk yağlıboya
   m.id = 11; parca(m, x0 - K, x1 + K, y1, y1 + K, -.3, h, D); parca(m, x1, x1 + K, y0 - K, y1 + K, -.3, h, TON(D, .96)); S.boxes.push([x0 - K, y1, -1, x1 + K, y1 + K, h], [x1, y0 - K, -1, x1 + K, y1 + K, h]); m.id = 0; duzOn(m, y1)(x0, x1, 0, 1.25, .02, rgb(104, 128, 112)); duzYan(m, x1)(y0, y1, 0, 1.25, .02, rgb(104, 128, 112)); duzOn(m, y1)(x0, x1, 1.25, 1.36, .03, rgb(84, 74, 62)); duzYan(m, x1)(y0, y1, 1.25, 1.36, .03, rgb(84, 74, 62));
   // üst: dikmeler, kayıtlar, lento, tabela kuşağı, dam
@@ -84,4 +102,4 @@ function peron(S, x0, y0, x1, y1, no) {
   for (const [x, y, t, yanik] of no) { m.id = 43; m.box(x - .07, y - .07, h, x + .07, y + .07, 2.7, rgb(92, 96, 104)); m.box(x - .66, y - .1, 2.7, x + .66, y + .1, 4.3, rgb(34, 62, 110)); pikselYazi(m, (a, z) => [x - .42 + a, y - .22, 4.08 + z], [0, -1, 0], t, .2828, .231, () => [yanik ? rgb(236, 240, 244) : rgb(120, 126, 136), yanik ? .85 : .05]); m.id = 0; S.posts.push({ x, y, r: .14, h: 3 }); }
 }
 // Peronun su musluğu: direk, vana, yere sarılmış hortum
-function suMuslugu(S, x, y) { const m = S.m, z = PERON_H; m.id = 44; m.box(x - .16, y - .16, z, x + .16, y + .16, z + .95, rgb(96, 116, 122)); m.id = 0; m.box(x - .1, y - .3, z + .6, x + .1, y - .16, z + .8, rgb(186, 52, 44)); for (let i = 0; i < 8; i++) { const a = i * .785, b = a + .785; m.beam([x - .7 + Math.cos(a) * .36, y + .1 + Math.sin(a) * .36, z + .06], [x - .7 + Math.cos(b) * .36, y + .1 + Math.sin(b) * .36, z + .06], .07, .07, rgb(54, 112, 78)); } S.posts.push({ x, y, r: .2, h: 1 }); }
+function suMuslugu(S, x, y, z = PERON_H) { const m = S.m; m.id = 44; m.box(x - .16, y - .16, z, x + .16, y + .16, z + .95, rgb(96, 116, 122)); m.id = 0; m.box(x - .1, y - .3, z + .6, x + .1, y - .16, z + .8, rgb(186, 52, 44)); for (let i = 0; i < 8; i++) { const a = i * .785, b = a + .785; m.beam([x - .7 + Math.cos(a) * .36, y + .1 + Math.sin(a) * .36, z + .06], [x - .7 + Math.cos(b) * .36, y + .1 + Math.sin(b) * .36, z + .06], .07, .07, rgb(54, 112, 78)); } S.posts.push({ x, y, r: .2, h: 1 }); }
