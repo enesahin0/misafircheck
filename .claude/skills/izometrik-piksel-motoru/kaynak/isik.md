@@ -61,3 +61,7 @@ Gündüz hepsi üçte bire iner.
 
 Gece ortam ışığı her yerde aynı değildir. `Renderer.isikAlani` çevredeki lambaları toplar (en güçlü 32), `pSun` ortam ışığını lambalara uzaklığın karesiyle söndürür; lambasız yer koyu ve hafif mavi kalır, sis de aynı oranda kararır. Gece lambasının kendi eğrisi de böyledir: dibi parlak, ucu yumuşak.
 Kendiliğinden çalışır: gündüz, kuvvetli güneş ya da ay altında ve lambasız sahnede etkisizdir. Ortamda `uzak: 0` kapatır, `dip` en karanlık yerin parlaklığıdır (.215).
+
+## Camdan vuran ışık
+
+Lambası sönük odada ışığı pencere verir. `L.push({ p, d, r, c, cam: [eksen, yarımEn, yarımBoy, enGöz, boyGöz] })`: `p` camın ortası, `d` ışığın gittiği birim yön, `eksen` 0 ise cam x duvarında, 1 ise y duvarında. Cam ve kayıtları yere, masaya, rafa kendi şekliyle düşer. Cam kadrajın dışındaki duvarda da olabilir. Yanına aynı renkte, çok kısık bir nokta ışık koy ki odanın gerisi seçilsin. Örnek: `sahneler/okul.js`.

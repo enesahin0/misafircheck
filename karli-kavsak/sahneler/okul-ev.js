@@ -3,7 +3,7 @@
 const OKUL_EV = (() => {
   const PI = Math.PI, AY = 4, AX = 5, H = 3.2, GS = { mat: MAT.GOLGESIZ }, KAR = rgb(214, 224, 244), DEMIR = rgb(30, 28, 30), KAGIT = rgb(184, 180, 172), TEPE = rgb(74, 62, 52);
   const DEPO = { x1: 11.5, y0: -.5 }, KOR = [-13.4, -4.22], BOL = -8.8, SOL = -24, ALT = -26, DUV = AY + 4.9, KOPEK = [16.6, 18.3];
-  const icte = (x, y) => y < AY && x < DEPO.x1 + .25;
+  const icte = (x, y) => y < AY; // bina iki yana da kadrajın dışına uzar
   const yolOrta = x => 14.7 + Math.sin(x * .21 + 1) * .3 + Math.sin(x * .53) * .12;
   // Dışarının zemini: kar, ortasından geçen çiğnenmiş toprak yol, iki teker izi
   const zemin = (x, y, g) => {
@@ -22,6 +22,12 @@ const OKUL_EV = (() => {
   const kapi = (m, a, b, y, id, K) => { m.id = id; for (const [p, q, z0, z1] of [[a - .1, a, 0, 2.3], [b, b + .1, 0, 2.3], [a - .1, b + .1, 2.2, 2.32]]) m.box(p, y - .2, z0, q, y, z1, TON(K, .8)); m.id = id + 1; m.box(a, y - .14, 0, b, y - .06, 2.2, K); m.id = 0; const Q = duzOn(m, y - .14); for (const [z0, z1] of [[.25, .95], [1.15, 1.95]]) Q(a + .16, b - .16, z0, z1, .02, TON(K, .82)); Q(a + .08, a + .2, 1, 1.12, .05, rgb(190, 184, 170)); };
   const sandalye = (m, x, y, h, C, id) => m.at(x, y, 0, h, t => { t.id = id; t.box(-.22, -.22, .42, .22, .22, .48, C, { top: TON(C, 1.2) }); t.box(-.24, -.21, .5, -.18, .21, .94, C); t.id = 0; for (const a of [-.2, .16]) for (const b of [-.2, .16]) t.box(a, b, 0, a + .04, b + .04, .42, DEMIR); });
 
+  // Dış duvar iki yana sürer: solda öğretmen odasının, sağda bir sonraki odanın duvarı. Oda bölmesi duvara değdiği yerde kesik görünür
+  function yanDuvar(S) {
+    const m = S.m, F = duzOn(m, AY), X = DEPO.x1 + .25, A = rgb(104, 74, 50), U = rgb(150, 130, 102);
+    for (const [a, b, i] of [[-24, -5.7, 87], [X, 30, 88]]) { m.id = i; m.box(a, AY, -.3, b, AY + .25, H, TEPE, GS); m.id = 0; S.boxes.push([a, AY, -1, b, AY + .3, H]); F(a, b, 0, 1.3, .01, A); F(a, b, 1.3, H, .01, U); F(a, b, 0, .12, .03, TON(A, .6)); }
+    F(-5.95, -5.7, .3, H, .05, TEPE);
+  }
   // ---- malzeme odası: jaluziden sızan ışık, tıkış tıkış raflar. Sınıf duvarı önünü örttüğünden eşya sağa ve yukarı dizilir ----
   function depo(S) {
     const m = S.m, F = duzOn(m, AY), X = DEPO.x1, G = duzYan(m, X), r = rng(77), SIVA = rgb(120, 104, 84), MET = rgb(128, 130, 128), KRT = rgb(136, 104, 72);
@@ -94,7 +100,7 @@ const OKUL_EV = (() => {
     [[-12.5, -16.5], [-12.4, -19.2]].forEach(([x, y], n) => {
       const L = 1.5, w = .5, C = rgb(108, 72, 46); m.id = 80 + n; m.box(x - L, y - w, .7, x + L, y + w, .77, C, { top: rgb(112, 82, 58) }); m.id = 0; m.box(x - L + .1, y - w + .06, .6, x + L - .1, y + w - .06, .7, TON(C, .7)); for (const a of [-L + .08, L - .16]) for (const b of [-w + .06, w - .14]) m.box(x + a, y + b, 0, x + a + .08, y + b + .08, .7, TON(C, .8));
       for (const q of [-1, 0, 1]) { sandalye(m, x + q * .95 + (r() - .5) * .12, y + .62 + r() * .1, -PI / 2 + (r() - .5) * .16, rgb(112, 76, 48), 84); sandalye(m, x + q * .95 + (r() - .5) * .12, y - .62 - r() * .1, PI / 2 + (r() - .5) * .16, rgb(112, 76, 48), 85); }
-      const lx = x - .1; m.box(lx - .09, y - .07, .77, lx + .09, y + .07, .8, rgb(150, 116, 56)); m.beam([lx, y, .8], [lx, y, 1.08], .02, .02, rgb(170, 134, 66)); m.id = 86; m.yumru(lx - .24, y - .1, 1.06, lx + .24, y + .1, 1.2, rgb(48, 104, 74)); m.id = 0; m.box(lx - .2, y - .115, 1.05, lx + .2, y - .095, 1.08, rgb(255, 226, 160), { emis: .9 });
+      const lx = x - .1; m.box(lx - .09, y - .07, .77, lx + .09, y + .07, .8, rgb(150, 116, 56)); m.beam([lx, y, .8], [lx, y, 1.08], .02, .02, rgb(170, 134, 66)); m.id = 86; m.yumru(lx - .24, y - .1, 1.06, lx + .24, y + .1, 1.2, rgb(48, 104, 74)); m.id = 0; m.box(lx - .2, y - .115, 1.05, lx + .2, y - .095, 1.08, rgb(120, 108, 84));
       m.box(x + .5, y - .22, .77, x + .8, y + .04, .83, rgb(120, 44, 40)); m.box(x + .53, y - .2, .83, x + .79, y + .02, .88, rgb(54, 78, 104)); if (!n) { m.box(x - .92, y - .3, .77, x - .7, y + .02, .79, KAGIT); m.box(x - .69, y - .3, .77, x - .47, y + .02, .79, KAGIT); } S.boxes.push([x - L, y - w, -1, x + L, y + w, .8]);
     });
   }
@@ -127,7 +133,7 @@ const OKUL_EV = (() => {
     }); agac(9, 17.3, 4.9, 7); agac(17, 11.6, 4.8, 12); S.boxes.push([8.8, 17.1, -1, 9.2, 17.5, 3], [16.8, 11.4, -1, 17.2, 11.8, 3]);
     // yol boyunca kuru ot, karlı çalı, taş
     for (let i = 0; i < 22; i++) { const x = lerp(-4, 27, r()), yn = r() < .5 ? -1 : 1, Y = yolOrta(x) + yn * (1.9 + r() * 1.5); if (Math.hypot(x - KOPEK[0], Y - KOPEK[1]) < 2.4) continue; const C = r() < .5 ? rgb(112, 96, 74) : rgb(92, 78, 62); for (let j = 0; j < 6; j++) { const a = r() * 6.283, k = .06 + r() * .14; m.beam([x + Math.cos(a) * .05, Y + Math.sin(a) * .05, 0], [x + Math.cos(a) * k, Y + Math.sin(a) * k, .2 + r() * .3], .018, .012, C, GS); } }
-    for (const [x, Y, k, q] of [[4.4, 18.1, 2.1, 31], [21.4, 17.8, 2.4, 44], [6, 11.3, 1.7, 52], [22.6, 11.6, 2, 63]]) agac(x, Y, k, q); agac(14.6, 6.3, 3, 71, .015); // yol kenarında fidanlar
+    for (const [x, Y, k, q] of [[4.4, 18.1, 2.1, 31], [21.4, 17.8, 2.4, 44], [6, 11.3, 1.7, 52], [22.6, 11.6, 2, 63]]) agac(x, Y, k, q); // yol kenarında fidanlar
   }
 
   // ---- iki köpek: kovalaşır, karşı karşıya eğilir, ayağa kalkıp güreşir ----
@@ -149,5 +155,5 @@ const OKUL_EV = (() => {
       const r = R + (i ? .04 : 0) - dik * .06 + (i ? hop * .5 : 0), h = q + PI - kos * yon * PI / 2, f = t * 11.5 + n; m.at(KOPEK[0] + Math.cos(q) * r, KOPEK[1] + Math.sin(q) * r, i ? hop : 0, h, w => kopek(w, { ...C, kos: Math.max(kos, .0), f, egil: eg * (1 - dik), dik, kuy: kuy + n, bas: kos * yon * (i ? .35 : -.2) + Math.sin(t * 2.3 + n) * .12 * (1 - kos) }));
     });
   }
-  return { zemin, icte, kur(S) { depo(S); ogretmen(S); koridor(S); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
+  return { zemin, icte, kur(S) { yanDuvar(S); depo(S); ogretmen(S); koridor(S); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
 })();

@@ -151,6 +151,14 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(${GA > 46 ? '.09' : '.27'},L/${GA - 2}.);
         for(int i=0;i<${GA};i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
         o=vec4(uLC*a*(1.-occ),0);}`);
+    // Pencere ışığı: koşut gelen gün ışığı, camın ve kayıtlarının gölgesini yere, masaya, rafa düşürür. l.cam = [eksen (0 x duvarı, 1 y duvarı), yarım en, yarım boy, en göz, boy göz]
+    this.pCam = this.prog(HEAD + FULL, HEAD + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uL,uLD,uLC;uniform vec4 uLP,uPn;uniform float uEks;
+      float kayit(float a,float w,float n,float y){float g=2.*w/n,k=(a+w)/g,j=floor(k+.5);if(j<.5||j>n-.5)return 1.;return smoothstep(.035-y*.5,.035+y,abs(k-j)*g);}
+      void main(){vec3 p=wpos(uv),n=texture(uN,uv).xyz*2.-1.;float dn=uEks<.5?uLD.x:uLD.y,s=(uEks<.5?p.x-uL.x:p.y-uL.y)/dn;if(s<.05||s>uLP.x)discard;
+        vec3 h=p-uLD*s-uL;float a=uEks<.5?h.y:h.x,y=.02+s*.012,m=smoothstep(-y,y,uPn.x-abs(a))*smoothstep(-y,y,uPn.y-abs(h.z));if(m<.01)discard;m*=kayit(a,uPn.x,uPn.z,y)*kayit(h.z,uPn.y,uPn.w,y);
+        float nl=clamp(dot(n,-uLD)*1.5+.35,0.,1.),x=s/uLP.x,q0=m*nl*(1.-x*x);if(q0<.003)discard;vec3 q=p+n*.24;float occ=0.,st=max(.09,s/70.);
+        for(int i=0;i<72;i++){float t=(float(i)+.5)*st;if(t>s-uLP.w||occ>.98)break;occ=max(occ,slab(q-uLD*t,7./(1.+t*.3)));}
+        o=vec4(uLC*q0*(1.-occ),0);}`);
     this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;
 #ifdef PERS
       uniform vec3 uTepe;
@@ -318,6 +326,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
       if (I && V.dot(V.sub(l.p, cam), I.ileri) < -l.r) continue; const [x, y] = I ? [W / 2, H / 2] : this.screen(l.p), r = I ? 9999 : lr * ppm, x0 = Math.max(0, Math.floor(x - r)), y0 = Math.max(0, Math.floor(y - r)), x1 = Math.min(W, Math.ceil(x + r)), y1 = Math.min(H, Math.ceil(y + r));
       if (x1 <= x0 || y1 <= y0) continue; this.nLights++;
       gl.scissor(x0, y0, x1 - x0, y1 - y0);
+      if (l.cam) { this.use(Q.pCam, { ...g, uL: l.p, uLD: l.d, uLC: l.c, uLP: [l.r, 0, 0, l.near || .3], uPn: l.cam.slice(1), uEks: l.cam[0] }); this.full(); continue; }
       this.use(Q.pLight, { ...g, uSon: yum, uL: l.p, uLD: l.d || [0, 0, -1], uLC: I && l.r === 19 ? [l.c[0] * .8, l.c[1] * .84, l.c[1] * .52] : l.c, uLP: [I && l.r === 19 ? 34 : lr, l.d ? l.o : -1, l.d ? l.i : 0, l.near || .5] }); this.full();
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);

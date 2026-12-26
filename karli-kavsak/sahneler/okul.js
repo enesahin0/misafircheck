@@ -113,8 +113,14 @@
       }
       // dışarının kapalı gök aydınlığı: ışıklar çatı hizasından öteye bakar, içeri girmez
       L.push({ p: [3, AY + 1, 15], d: V.norm([.12, .55, -.83]), o: .6, i: .88, c: [.27, .295, .35], r: 38, near: 3 }, { p: [14, AY + 2, 17], d: V.norm([.2, .62, -.76]), o: .6, i: .88, c: [.23, .25, .305], r: 40, near: 3 });
-      // malzeme odası: jaluziden sızan ışık. öğretmen odası: kendi penceresi. koridor: tek sönük tavan lambası, kapıdan taşan ışık. alt odalar neredeyse karanlık
-      L.push({ p: [7.5, AY - .5, 2.1], c: [.44, .42, .37], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.2, .18, .155], r: 5, near: 1 }, { p: [-9, AY + 1, 4.2], d: V.norm([.05, -.8, -.6]), o: .55, i: .85, c: [.5, .5, .5], r: 13, near: 1.6 }, { p: [-7.6, -1.2, 2.9], c: [.2, .17, .13], r: 5, near: 1 }, { p: [-1.5, -8, 3.4], c: [.26, .235, .19], r: 7.5, near: 1 }, { p: [3.8, -4.4, 1.8], c: [.24, .2, .15], r: 4, near: .8 }, { p: [-12.6, -16.5, 1.7], c: [.46, .385, .25], r: 4.4, near: .8 }, { p: [-12.5, -19.2, 1.7], c: [.40, .335, .22], r: 4, near: .8 }, { p: [-12, -16.6, 3.3], c: [.17, .155, .13], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.13, .115, .095], r: 4.6, near: 1 });
+      // sınıf dışındaki odaların lambası sönük: yalnız pencerelerinden vuran kış ışığı ve onun sekmesi. Pencerelerin çoğu kadrajın dışında kalan duvardadır
+      const cam = (p, d, k, r, c) => L.push({ p, d: V.norm(d), cam: k, r, c }), K1 = [.80, .82, .85], K2 = [.46, .48, .52], KT = [.92, .95, 1];
+      cam([7.52, AY, 1.86], [.55, -.75, -.4], [1, .68, .92, 6, 1], 8, [.62, .62, .60]); // malzeme odası: jaluzi dilimleri
+      cam([-11.7, AY, 1.95], [.28, -.87, -.33], [1, .8, .85, 2, 2], 12, K1); cam([-9.3, AY, 1.95], [.28, -.87, -.36], [1, .8, .85, 2, 2], 12, K1); // öğretmen odası
+      cam([-19.4, -8.3, 1.95], [.95, .06, -.2], [0, 1.5, .9, 3, 2], 16, K2); // koridorun ucundaki pencere
+      cam([-17.3, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); cam([-13.9, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); // kütüphane
+      cam([-6, -17.4, 2.3], [.12, .9, -.16], [1, .8, .8, 2, 2], 9, K2); // yandaki oda
+      L.push({ p: [7.7, AY - .6, 2.1], c: [.30, .30, .285], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.10, .10, .10], r: 5, near: 1 }, { p: [12.9, 2.6, 2.6], c: [.08, .085, .095], r: 3.4, near: .8 }, { p: [-8.8, -.4, 2.6], c: [.13, .135, .145], r: 6, near: 1 }, { p: [-10, -8.2, 2.6], c: [.09, .095, .11], r: 8, near: 1 }, { p: [-12, -16.2, 2.6], c: [.13, .135, .15], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.06, .064, .072], r: 4.6, near: 1 });
       OKUL_EV.kopekler(m, t);
       // öğretmen: tahtaya yazar, sınıfa döner
       const e = t % 46, yaz = e < 24, w = Math.min(1, Math.max(0, e < 24 ? e / 1.2 : (e - 24) / 1.2)), don = w * w * (3 - 2 * w), h = yaz ? PI * (1 - don) : PI * don, kal = Math.sin(t * 5.2) * .5 + Math.sin(t * 8.7) * .5, sat = (e % 6) / 6;
