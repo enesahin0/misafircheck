@@ -123,6 +123,6 @@
       sinif(m, t, HP); tebesir(m, soft, t, g.R.ppm); araba(m, soft, t, g.R.ppm);
     },
     // Tek ses Toros'un: çok alçaktan gelir, sessizliğin ortasında en yüksek yerine varır, söner. Konuşma başlamadan biter
-    sesler(g, S) { const t = g.t, u = clamp((t - 17.6) / 9, 0, 1), v = Math.sin(u * PI) ** 2, pan = lerp(.6, -.6, u); if (v < .002) return; S.don('toros', 'motor_benzin', .3 * v, { pan, hiz: .84 - .05 * u, boga: 900 + 900 * v }); S.don('toros_yol', 'yol_toprak', .1 * v, { pan, hiz: .72, boga: 1400 }); }
+    sesler(g, S) { const t = g.t, u = clamp((t - 17.6) / 9, 0, 1), v = Math.sin(u * PI) ** 2, pan = lerp(.6, -.6, u); if (v < .002) return; S.don('toros', 'motor_benzin', .1 * v, { pan, hiz: .84 - .05 * u, boga: 900 + 900 * v }); S.don('toros_yol', 'yol_toprak', .035 * v, { pan, hiz: .72, boga: 1400 }); }
   };
 }
