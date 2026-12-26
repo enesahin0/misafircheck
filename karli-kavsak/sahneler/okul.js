@@ -33,7 +33,7 @@
   yayaSahne('okul', {
     yogun: 2,
     baslik: 'Köy okulu', ipucu: 'Dışarısı kar, içerisi ders.', mode: 'kis', sinir: [W.x0 + .5, W.x1 - .5, W.y0 + .5, W.y1 - .5], kamS: [-6, 6, -6, 6], esinti: 0, soguk: 0, buz: 0,
-    vakit: { kis: { ad: 'Kış günü', e: { ...YVS, sun: [-.66, -.34, .5], sunC: [.26, .25, .245], sky: [.44, .425, .415], gnd: [.40, .375, .36], lamp: 1, amb: 1, uzak: 0, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .3 } } },
+    vakit: { kis: { ad: 'Kış günü', e: { ...YVS, sun: [-.66, -.34, .5], sunC: [.26, .25, .245], sky: [.335, .325, .325], gnd: [.30, .285, .28], lamp: 1, amb: 1, uzak: 0, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .3 } } },
     ham: () => 0,
     yer(u, v, x, y, d, s, g) {
       if (x > W.x0 && x < AX && y > W.y0 && y < AY) { const n = NO.n(x * .8, y * .8 + 9), c = 96 + (n - .5) * 16; return [c, c * .87, c * .74]; } // kirli bej karo
@@ -112,15 +112,15 @@
         for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const u = i / 8, q = lerp(a + .2, b - .2, j / 3); soft.push(q + u * .1, AY - .15 - u * 3.3, lerp(2.2, .75, u), .95, .9, .8, .045 * (1 - u * .8), Math.round((.7 + u * .7) * g.R.ppm) | 1, 2, 0); }
       }
       // dışarının kapalı gök aydınlığı: ışıklar çatı hizasından öteye bakar, içeri girmez
-      L.push({ p: [3, AY + 1, 15], d: V.norm([.12, .55, -.83]), o: .6, i: .88, c: [.27, .295, .35], r: 38, near: 3 }, { p: [14, AY + 2, 17], d: V.norm([.2, .62, -.76]), o: .6, i: .88, c: [.23, .25, .305], r: 40, near: 3 });
+      L.push({ p: [3, AY + 1, 15], d: V.norm([.12, .55, -.83]), o: .6, i: .88, c: [.25, .275, .33], r: 38, near: 3 }, { p: [14, AY + 2, 17], d: V.norm([.2, .62, -.76]), o: .6, i: .88, c: [.21, .23, .285], r: 40, near: 3 });
       // sınıf dışındaki odaların lambası sönük: yalnız pencerelerinden vuran kış ışığı ve onun sekmesi. Pencerelerin çoğu kadrajın dışında kalan duvardadır
-      const cam = (p, d, k, r, c) => L.push({ p, d: V.norm(d), cam: k, r, c }), K1 = [.80, .82, .85], K2 = [.46, .48, .52], KT = [.92, .95, 1];
+      const cam = (p, d, k, r, c) => L.push({ p, d: V.norm(d), cam: k, r, c }), K1 = [.74, .76, .79], K2 = [.42, .44, .48], KT = [.84, .87, .92];
       cam([7.52, AY, 1.86], [.55, -.75, -.4], [1, .68, .92, 6, 1], 8, [.62, .62, .60]); // malzeme odası: jaluzi dilimleri
       cam([-11.7, AY, 1.95], [.28, -.87, -.33], [1, .8, .85, 2, 2], 12, K1); cam([-9.3, AY, 1.95], [.28, -.87, -.36], [1, .8, .85, 2, 2], 12, K1); // öğretmen odası
       cam([-19.4, -8.3, 1.95], [.95, .06, -.2], [0, 1.5, .9, 3, 2], 16, K2); // koridorun ucundaki pencere
       cam([-17.3, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); cam([-13.9, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); // kütüphane
       cam([-6, -17.4, 2.3], [.12, .9, -.16], [1, .8, .8, 2, 2], 9, K2); // yandaki oda
-      L.push({ p: [7.7, AY - .6, 2.1], c: [.30, .30, .285], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.10, .10, .10], r: 5, near: 1 }, { p: [12.9, 2.6, 2.6], c: [.08, .085, .095], r: 3.4, near: .8 }, { p: [-8.8, -.4, 2.6], c: [.13, .135, .145], r: 6, near: 1 }, { p: [-10, -8.2, 2.6], c: [.09, .095, .11], r: 8, near: 1 }, { p: [-12, -16.2, 2.6], c: [.13, .135, .15], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.06, .064, .072], r: 4.6, near: 1 });
+      L.push({ p: [7.7, AY - .6, 2.1], c: [.225, .225, .214], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.075, .075, .075], r: 5, near: 1 }, { p: [12.9, 2.6, 2.6], c: [.060, .064, .071], r: 3.4, near: .8 }, { p: [-8.8, -.4, 2.6], c: [.098, .101, .109], r: 6, near: 1 }, { p: [-10, -8.2, 2.6], c: [.068, .071, .083], r: 8, near: 1 }, { p: [-12, -16.2, 2.6], c: [.098, .101, .112], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.045, .048, .054], r: 4.6, near: 1 });
       OKUL_EV.kopekler(m, t);
       // öğretmen: tahtaya yazar, sınıfa döner
       const e = t % 46, yaz = e < 24, w = Math.min(1, Math.max(0, e < 24 ? e / 1.2 : (e - 24) / 1.2)), don = w * w * (3 - 2 * w), h = yaz ? PI * (1 - don) : PI * don, kal = Math.sin(t * 5.2) * .5 + Math.sin(t * 8.7) * .5, sat = (e % 6) / 6;
