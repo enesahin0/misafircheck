@@ -4,7 +4,7 @@ const HARF = { A: '.#.#.####.##.#', B: '##.#.###.#.###.', C: '.###..#..#...##', 
 HARF.A = '.#.#.#####.##.#'; HARF.M = '#.#####.##.##.#'; const EKLI = { Ç: ['C', 0, 1], Ş: ['S', 0, 1], İ: ['I', 1, 0], Ö: ['O', 2, 0], Ü: ['U', 2, 0], '°': ['', 3, 0] };
 // P(a, z) -> dünya noktası; her harf 3x5 piksel, nokta ve çengel bir satır dışarı taşar. sec(i) harfin rengini ya da null verir.
 // Harf hücresi tam sayı piksele oturur: yazı ortasından çok az büyür ya da küçülür, çizgiler eşit kalınlıkta çıkar
-const HUCRE = (P, pa, pz) => { const o = P(0, 0), a = P(1, 0), b = P(0, 1), x = Math.abs((a[0] - o[0]) * .70711 - (a[1] - o[1]) * .70711) * pa * PPM, z = Math.abs((b[0] - o[0]) * .35355 + (b[1] - o[1]) * .35355 + (b[2] - o[2]) * .86603) * pz * PPM, k = v => v < .75 ? 1 : Math.max(1, Math.round(v)) / v; return [k(x), k(z)]; };
+const HUCRE = (P, pa, pz) => { const PP = PPM * (typeof SN !== 'undefined' && SN && SN.yogun || 1), o = P(0, 0), a = P(1, 0), b = P(0, 1), x = Math.abs((a[0] - o[0]) * .70711 - (a[1] - o[1]) * .70711) * pa * PP, z = Math.abs((b[0] - o[0]) * .35355 + (b[1] - o[1]) * .35355 + (b[2] - o[2]) * .86603) * pz * PP, k = v => v < .75 ? 1 : Math.max(1, Math.round(v)) / v; return [k(x), k(z)]; };
 function pikselYazi(m, P0, n, metin, pa, pz, sec) {
   const [ka, kz] = HUCRE(P0, pa, pz), en = yaziEni(metin) * pa, P = (a, z) => P0(a * ka - (ka - 1) * en / 2, z * kz + (kz - 1) * pz * 2.5);
   // dik: tek piksellik harflerde cephenin yarım piksellik eğimini harf içinde geri alır, harfler kırılmaz

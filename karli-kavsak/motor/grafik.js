@@ -1,6 +1,6 @@
 // Çizim motoru: düşük çözünürlüklü G-tampon -> ışık birikimi -> kontur + ton -> tam sayı büyütme.
 // Gölge: sahnenin tepeden "alt/üst yükseklik" haritası çıkarılır, her ışık bu haritada ışın yürütür.
-const WORLD = 128, HRES = 1024, PPM = 60 / 7, KAT = PPM / 5; // metre başına piksel SABİT: yakınlaşınca detay artmaz, aynı pikseller büyür. KAT: ilk ölçüye (5 px/m) oranı; alan olarak 3 kat piksel
+const WORLD = 128, HRES = 1024, PPM = 60 / 7, KAT = PPM / 5; // metre başına piksel SABİT: yakınlaşınca detay artmaz, aynı pikseller büyür. KAT: ilk ölçüye (5 px/m) oranı; alan olarak 3 kat piksel. Küçük iç mekân ekrana sığsın diye yakından çekilir ve kareler irileşir; sahnenin `yogun: 2` değeri orada pikseli ikiye böler
 class Renderer {
   constructor(canvas) {
     const gl = this.gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });

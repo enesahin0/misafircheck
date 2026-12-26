@@ -27,15 +27,16 @@
   const HOCA = { ust: rgb(98, 82, 54), alt: rgb(44, 40, 44), bas: rgb(44, 34, 30) };
   const hoca = (m, x, y, h, o) => m.at(x, y, 0, h, t => { insan(t, { ...HOCA, sakal: rgb(50, 38, 32), ...o }); const z = o.otur ? .45 : .74, e = o.egil || 0; t.at(e * 1.25, 0, 0, o.bak || 0, q => { q.box(-.215, -.19, z + .64, -.04, .19, z + 1.02, HOCA.bas); q.box(-.17, -.17, z + .58, .15, .17, z + .65, rgb(176, 172, 160)); }); });
 
-  // Tahtadaki el yazısı: Perspektif, altı çizili; göz hizası çizgisi, üstünde ve altında birer kesik piramit. Bir im bir piksel
-  const YAZI = ['.##........................', '.#.#.....#..#..#.#.........', '.##.##.##.#.##.#.##.##.....', '.#..#..#.#..#..##.#.#......', '...........................', '#################..........', '...........#######.........', '...........#.....#..###.##.', '............#...#.##.......', '......##################...', '............#...#..........', '...........#######.........'];
+  // Tahtadaki el yazısı: harfler tek piksellik kalem çizgisi. Her harf dik durur, satır duvarla birlikte iner
+  const EL = { P: '###.|#..#|#..#|###.|#...|#...', e: '...|...|.#.|###|#..|.##', r: '..|..|##|#.|#.|#.', s: '...|...|.##|#..|..#|##.', p: '...|...|##.|#.#|#.#|##.|#..|#..', k: '#..|#..|#.#|##.|##.|#.#', t: '...|.#.|###|.#.|.#.|.##', i: '#|.|#|#|#|#', 'ı': '.|.|#|#|#|#', f: '.#|#.|##|#.|#.|#.', g: '...|...|.##|#.#|#.#|.##|..#|##.', 'ö': '#.#|...|.#.|#.#|#.#|.#.', z: '...|...|###|..#|.#.|###', h: '#..|#..|##.|#.#|#.#|#.#', a: '...|...|.##|#.#|#.#|.##' };
 
   yayaSahne('okul', {
+    yogun: 2,
     baslik: 'Köy okulu', ipucu: 'Dışarısı kar, içerisi ders.', mode: 'kis', sinir: [W.x0 + .5, W.x1 - .5, W.y0 + .5, W.y1 - .5], kamS: [-6, 6, -6, 6], esinti: 0, soguk: 0, buz: 0,
     vakit: { kis: { ad: 'Kış günü', e: { ...YVS, sun: [-.66, -.34, .5], sunC: [.26, .25, .245], sky: [.44, .425, .415], gnd: [.40, .375, .36], lamp: 1, amb: 1, uzak: 0, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .3 } } },
     ham: () => 0,
     yer(u, v, x, y, d, s, g) {
-      if (x > W.x0 && x < AX && y > W.y0 && y < AY) { const q = .5, a = ((x % q) + q) % q, b = ((y % q) + q) % q, n = NO.n(x * .8, y * .8 + 9), c = 116 + (n - .5) * 20 + g * 5 - (a < .1 || b < .1 ? 13 : 0); return [c, c * .87, c * .74]; } // kirli bej karo
+      if (x > W.x0 && x < AX && y > W.y0 && y < AY) { const n = NO.n(x * .8, y * .8 + 9), c = 96 + (n - .5) * 16; return [c, c * .87, c * .74]; } // kirli bej karo
       const u1 = Math.max(W.x0 - x, x - AX, 0), v1 = Math.max(W.y0 - y, y - AY, 0), uz = Math.hypot(u1, v1), arka = Math.max(x - AX, y - AY) > 0 ? 1 : .5, f = arka * Math.max(0, 1 - uz / 17) ** 1.3, n = NO.n(x * .35 + 4, y * .35), q = f * (238 + (n - .5) * 60 + (NO.n(x * 1.3, y * 1.3 + 7) > .6 ? 12 : 0) + g * 5); // bahçede kar, uzaklaştıkça karanlık
       return [Math.min(255, 5 + q * .86), Math.min(255, 6 + q * .92), Math.min(255, 9 + q * 1.04)];
     },
@@ -65,9 +66,11 @@
       F(1.02, 1.36, 1.55, 2.55, .03, rgb(178, 146, 78)); F(1.44, 1.66, 2.05, 2.55, .04, rgb(58, 104, 62)); F(1.48, 1.62, 2.2, 2.34, .05, rgb(120, 176, 200)); F(1.42, 1.66, 1.56, 1.88, .04, KAGIT); F(1.5, 1.6, 1.64, 1.78, .05, rgb(120, 118, 114));
 
       // ---- tahta duvarı (y azaldıkça sağa gider) ----
-      const YZ = .165, ZZ = .1347, T1 = 1.98, TN = -2.68, TZ = [.98, 2.68]; m.id = 30; m.box(AX - .07, TN, TZ[0], AX, T1, TZ[1], rgb(150, 148, 148)); m.id = 0; G(TN + .08, T1 - .08, TZ[0] + .07, TZ[1] - .07, .08, rgb(196, 188, 180)); G(TN + .5, TN + .62, .93, 1.01, .16, rgb(196, 180, 40)); m.box(AX - .16, TN + .1, .92, AX - .05, T1 - .1, .97, rgb(150, 148, 148));
+      const YZ = 1 / (PPM * 2 * Math.SQRT1_2), ZZ = 1 / (PPM * 2 * .866025), T1 = 1.98, TN = -2.68, TZ = [.98, 2.68]; m.id = 30; m.box(AX - .07, TN, TZ[0], AX, T1, TZ[1], rgb(150, 148, 148)); m.id = 0; G(TN + .08, T1 - .08, TZ[0] + .07, TZ[1] - .07, .08, rgb(196, 188, 180)); G(TN + .5, TN + .62, .93, 1.01, .16, rgb(196, 180, 40)); m.box(AX - .16, TN + .1, .92, AX - .05, T1 - .1, .97, rgb(150, 148, 148));
       G(1.12, 1.3, TZ[0] + .1, TZ[1] - .1, .085, rgb(222, 214, 202)); // tahtanın üstündeki pencere parıltısı
-      YAZI.forEach((s, j) => { for (let i = 0; i < s.length; i++) if (s[i] === '#') { const y = 1.86 - i * YZ, z = TZ[1] - .1 - j * ZZ * .97; m.quad([AX - .1, y, z - ZZ], [AX - .1, y - YZ, z - ZZ], [AX - .1, y - YZ, z], [AX - .1, y, z], rgb(128, 122, 120), { n: [-1, 0, 0] }); } });
+      { const Y0 = 1.8, Z0 = TZ[1] - .16, C = rgb(96, 90, 92), im = (x, y, z, d0 = 0, c = C) => { const a = Y0 - x * YZ, b = a - YZ, q = Z0 - y * ZZ, k = d0 * ZZ / 2, l = d0 < 0 ? 0 : (d0 + 1) * ZZ / 2; m.quad([AX - .1, a, q - ZZ + k], [AX - .1, b, q - ZZ + l], [AX - .1, b, q + l], [AX - .1, a, q + k], c, { n: [-1, 0, 0], mat: MAT.GOLGESIZ }); }, duz = (a, b, y, c) => { for (let x = a; x <= b; x++) im(x, y, 0, -1e-9, c); };
+        const yazi = (t, x, y) => { for (const h of t) { const G = EL[h].split('|'); G.forEach((q, j) => [...q].forEach((v, i) => { if (v === '#') im(x + i, y + j, 0, i); })); x += G[0].length + 1; } }; yazi('Perspektif', 3, 0); duz(1, 39, 9);
+        duz(12, 24, 11); for (let i = 0; i < 3; i++) { im(12 + i, 12 + i, 0, 0); im(24 - i, 12 + i, 0, 0); } duz(15, 21, 15); duz(6, 32, 17); duz(15, 21, 19); im(14, 20, 0, 0); im(22, 20, 0, 0); im(13, 21, 0, 0); im(23, 21, 0, 0); duz(12, 24, 22); yazi('göz', 33, 10); yazi('hizası', 29, 18); }
       // üstünde renkli kartlar; ortada bayrak, Atatürk ve Gençliğe Hitabe çerçevesi
       const kart = (y, c) => { G(y - .36, y, 2.74, 3.1, .04, rgb(...c)); G(y - .27, y - .09, 2.84, 3.02, .05, TON(rgb(...c), 1.5)); }; [[214, 112, 40], [226, 138, 40], [186, 44, 36], [220, 134, 140]].forEach((c, i) => kart(1.98 - i * .4, c)); [[36, 124, 56], [168, 200, 140], [44, 140, 190]].forEach((c, i) => kart(-1.42 - i * .42, c));
       m.id = 32; m.box(AX - .06, -1.3, 2.74, AX, .3, 3.42, rgb(96, 90, 84)); m.id = 0; G(-.2, .22, 2.8, 3.36, .08, KAGIT); G(-.12, .16, 3.14, 3.34, .09, rgb(190, 26, 34)); G(-.02, .06, 3.2, 3.28, .1, rgb(236, 230, 224)); G(-.76, -.26, 2.8, 3.36, .08, rgb(120, 44, 38)); G(-.62, -.4, 2.8, 3.14, .09, rgb(34, 32, 40)); G(-.58, -.44, 3.12, 3.28, .1, rgb(206, 166, 136)); G(-1.24, -.82, 2.8, 3.36, .08, KAGIT); G(-1.24, -.82, 3.16, 3.36, .09, rgb(70, 140, 190)); for (const [a, b] of [[-.16, .18], [-1.2, -.86]]) for (const z of [2.84, 2.96, 3.06]) G(a, b, z, z + .05, .1, rgb(150, 146, 140));
@@ -88,6 +91,8 @@
 
       // bahçe: pencereden görünen alçak duvar, üstünde demir parmaklık, arkada mavi branda
       { const y = AY + 4.9, X0 = -14, X1 = 24, B = rgb(112, 106, 100), D = rgb(40, 42, 48), KAR = rgb(206, 220, 246); m.id = 110; m.box(X0, y, 0, X1, y + .3, .95, B, { top: KAR }); m.id = 0; for (let x = X0 + .1; x < X1; x += .47) m.box(x, y + .1, .95, x + .09, y + .2, 2, D); for (const z of [1.2, 1.86]) m.box(X0, y + .1, z, X1, y + .2, z + .1, D); m.id = 111; { const a = 2.6, b = 6.4, q = y + 1.8, N = V.norm([0, -.55, 1]); m.box(a + .2, q + .2, 0, b - .2, q + 2.2, .8, rgb(70, 66, 64)); m.quad([a, q, .8], [b, q, .8], [b, q + 1.3, 1.7], [a, q + 1.3, 1.7], rgb(38, 66, 106), { n: N }); m.quad([a, q + .75, 1.36], [b - .5, q + .75, 1.36], [b - .5, q + 1.3, 1.74], [a, q + 1.3, 1.74], TON(KAR, .72), { n: N }); m.quad([a, q + 1.3, 1.7], [a, q, .8], [a, q, .75], [a, q + 2.6, .8], rgb(32, 54, 88), { n: [-1, 0, 0] }); } m.id = 0; }
+      // yer karosu: her karo kendi tonunda, arası derz
+      { const kr2 = rng(31), q = .5; for (let x = W.x0; x < AX - .01; x += q) for (let y = W.y0; y < AY - .01; y += q) { const n = NO.n(x * .8, y * .8 + 9), c = 118 + (n - .5) * 22 + kr2() * 9, e = .035; m.quad([x + e, y + e, .012], [Math.min(AX, x + q - e), y + e, .012], [Math.min(AX, x + q - e), y + q - e, .012], [x + e, y + q - e, .012], rgb(c, c * .87, c * .74), { n: [0, 0, 1], mat: MAT.GOLGESIZ }); } }
       // sıralar: ahşap tabla, önünde yükselen tahta, arkasında oturağı; siyah demir ayak
       SIRA.forEach(([x, y], i) => m.at(x, y, 0, 0, t => {
         const q = rng(i * 19 + 3), w = .64, C = TON(AHS, .94 + q() * .14); t.box(-.26, -w, .64, .28, w, .7, C, { top: TON(AHS2, .95 + q() * .12) }); levha(t, .3, -w, w, .3, .8, TON(C, .9)); t.box(-.8, -w, .32, -.44, w, .39, C, { top: TON(AHS2, .8) }); levha(t, -.9, -w, w, .5, .78, TON(C, 1.05)); t.id = 0;
@@ -106,7 +111,7 @@
       // ışık: iki pencereden içeri düşen kar aydınlığı, camın önünde süzülen ince huzme
       for (const [a, b] of CAM) {
         const x = (a + b) / 2; L.push({ p: [x, AY + 1.5, 3.5], d: V.norm([.04, -1, -.62]), o: .6, i: .86, c: [.66, .64, .60], r: 11.5, near: 1.6 }, { p: [x, AY - .9, 1.9], c: [.17, .165, .16], r: 3.6, near: 1 });
-        for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const u = i / 8, q = lerp(a + .2, b - .2, j / 3); soft.push(q + u * .1, AY - .15 - u * 3.3, lerp(2.2, .75, u), .95, .9, .8, .045 * (1 - u * .8), Math.round((.7 + u * .7) * 8.57) | 1, 2, 0); }
+        for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const u = i / 8, q = lerp(a + .2, b - .2, j / 3); soft.push(q + u * .1, AY - .15 - u * 3.3, lerp(2.2, .75, u), .95, .9, .8, .045 * (1 - u * .8), Math.round((.7 + u * .7) * g.R.ppm) | 1, 2, 0); }
       }
       L.push({ p: [0, AY + .8, 15], d: V.norm([.05, .52, -.85]), o: .66, i: .9, c: [.52, .56, .64], r: 30, near: 3 }); // bahçedeki kar aydınlığı
       // öğretmen: tahtaya yazar, sınıfa döner
