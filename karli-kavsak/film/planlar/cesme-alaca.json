@@ -1,0 +1,45 @@
+{
+ "ad": "Alacakaranlıkta çeşme",
+ "boy": "9:16",
+ "altyazi": false,
+ "cekimler": [
+  {
+   "sahne": "cesme",
+   "olay": "alaca",
+   "an": 4,
+   "sure": 52.9,
+   "k": [
+    5.3
+   ],
+   "bak": [
+    4.6,
+    6.15
+   ],
+   "isik": {
+    "gunYon": 52,
+    "gunYuk": 9,
+    "gun": 0.3,
+    "gunSicak": 0.95,
+    "gok": 0.31,
+    "gokSicak": -0.5,
+    "lamba": 1.15,
+    "sis": 0.1,
+    "kon": 1.06,
+    "doy": 1.0,
+    "golge": "petrol",
+    "bulut": 0,
+    "ruzgar": 0.5,
+    "ufuk": [
+     0.54,
+     0.31,
+     0.27,
+     0.74,
+     18,
+     56
+    ],
+    "poz": 1.08
+   },
+   "cik": "karart"
+  }
+ ]
+}

@@ -141,12 +141,13 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
           for(int i=0;i<uKn;i++){vec3 w=uKure[i].xyz-p;float g=dot(w,uSun);if(g>uKure[i].w*1.1)occ=max(occ,(1.-smoothstep(uKure[i].w-.7,uKure[i].w+.5,length(w-uSun*g)))*.9);}
           p+=uKok;float cl=vn(p.xy*.032+vec2(-.10,.03)*uT+4.)*.72+vn(p.xy*.085-vec2(.13,.0)*uT)*.28;l+=uSunC*nl*(1.-occ)*(1.-uCloud*smoothstep(.50,.63,cl));}
         o=vec4(l,1);}`);
+    const GA = window.GOLGE_ADIM || 46; // far gölgesinin adım sayısı: kayıtta sıklaşır, uzun insan gölgesi taraklanmaz
     this.pLight = this.prog(HEAD + FULL, HEAD + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uL,uLD,uLC;uniform vec4 uLP; // menzil, dış kosinüs, iç kosinüs, kaynak payı
       void main(){vec3 p=wpos(uv);vec3 v=uL-p;float d=length(v);if(d>uLP.x)discard;v/=d;vec3 n=texture(uN,uv).xyz*2.-1.;
         float c=dot(-v,uLD),s=uLP.y<-.99?1.:smoothstep(uLP.y,uLP.z,c);if(s<=0.)discard;
         float nl=clamp(dot(n,v)*1.5+.35,0.,1.);float f=1.-d*d/(uLP.x*uLP.x);float a=f*s*nl;if(a<.003)discard;
-        vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(.27,L/44.);
-        for(int i=0;i<46;i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
+        vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(${GA > 46 ? '.09' : '.27'},L/${GA - 2}.);
+        for(int i=0;i<${GA};i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
         o=vec4(uLC*a*(1.-occ),1);}`);
     this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;
 #ifdef PERS
