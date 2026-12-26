@@ -7,7 +7,7 @@ const OKUL_EV = (() => {
   const yolOrta = x => 14.7 + Math.sin(x * .21 + 1) * .3 + Math.sin(x * .53) * .12;
   // Dışarının zemini: kar, ortasından geçen çiğnenmiş toprak yol, iki teker izi
   const zemin = (x, y, g) => {
-    if (icte(x, y)) return y < KOR[0] - .22 ? [92, 80, 68] : y < KOR[1] ? [78, 74, 67] : x > AX ? [68, 61, 53] : [76, 54, 38]; // derz rengi, karonun az koyusu
+    if (icte(x, y)) return y < KOR[0] - .22 ? [56, 51, 46] : y < KOR[1] ? [51, 50, 47] : x > AX ? [38, 36, 33] : x < -5.7 ? [38, 32, 27] : [76, 54, 38]; // derz rengi, karonun az koyusu
     const n = NO.n(x * .35 + 4, y * .35), k = NO.n(x * 1.3, y * 1.3 + 7), f = clamp(1 - (y - 18.5) / 11, .3, 1), q = 226 + (n - .5) * 44 + (k > .62 ? 14 : 0) + g * 5; let c = [q * .88, q * .94, q * 1.06];
     const d = y - yolOrta(x), a = Math.abs(d) + (NO.n(x * .9 + 30, y * .9) - .5) * .5; if (a < 1.65) {
       const iz = Math.abs(Math.abs(d + (NO.n(x * .5, 3) - .5) * .16) - .72), u = NO.n(x * 1.7 + 9, y * 3.4), cam = [104, 88, 74], cig = [168, 166, 170]; let w = iz < .2 ? 1 : iz < .34 ? .6 : u > .6 ? .5 : .12; if (a > 1.35) w *= .4;
@@ -28,6 +28,8 @@ const OKUL_EV = (() => {
     for (const [a, b, i] of [[-24, -5.7, 87], [X, 30, 88]]) { m.id = i; m.box(a, AY, -.3, b, AY + .25, H, TEPE, GS); m.id = 0; S.boxes.push([a, AY, -1, b, AY + .3, H]); F(a, b, 0, 1.3, .01, A); F(a, b, 1.3, H, .01, U); F(a, b, 0, .12, .03, TON(A, .6)); }
     F(-5.95, -5.7, .3, H, .05, TEPE);
   }
+  // Sınıf dışındaki odalar geri plandadır: renkleri soluk ve koyu. k parlaklık, g griye çekilme payı. Duvarın üst kesiti olduğu gibi kalır
+  const soldur = (a, i, k, g) => { for (; i < a.length; i += STRIDE) { if (a[i + 5] > .5 && a[i + 2] > H - .01) continue; const y = a[i + 6] * .3 + a[i + 7] * .59 + a[i + 8] * .11; for (let j = 6; j < 9; j++) a[i + j] = lerp(a[i + j], y, g) * k; a[i + 10] *= .7; } };
   // ---- malzeme odası: jaluziden sızan ışık, tıkış tıkış raflar. Sınıf duvarı önünü örttüğünden eşya sağa ve yukarı dizilir ----
   function depo(S) {
     const m = S.m, F = duzOn(m, AY), X = DEPO.x1, G = duzYan(m, X), r = rng(77), SIVA = rgb(120, 104, 84), MET = rgb(128, 130, 128), KRT = rgb(136, 104, 72);
@@ -155,5 +157,5 @@ const OKUL_EV = (() => {
       const r = R + (i ? .04 : 0) - dik * .06 + (i ? hop * .5 : 0), h = q + PI - kos * yon * PI / 2, f = t * 11.5 + n; m.at(KOPEK[0] + Math.cos(q) * r, KOPEK[1] + Math.sin(q) * r, i ? hop : 0, h, w => kopek(w, { ...C, kos: Math.max(kos, .0), f, egil: eg * (1 - dik), dik, kuy: kuy + n, bas: kos * yon * (i ? .35 : -.2) + Math.sin(t * 2.3 + n) * .12 * (1 - kos) }));
     });
   }
-  return { zemin, icte, kur(S) { yanDuvar(S); depo(S); ogretmen(S); koridor(S); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
+  return { zemin, icte, kur(S) { const i = S.m.a.length; yanDuvar(S); depo(S); ogretmen(S); koridor(S); soldur(S.m.a, i, .7, .48); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
 })();
