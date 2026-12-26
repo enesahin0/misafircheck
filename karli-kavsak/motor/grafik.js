@@ -131,24 +131,26 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         if(vS.y>1.5){float a=floor(max(0.,1.-r)*max(0.,1.-r)*7.+.5)/7.;o=vec4(vC.rgb*a*vC.a,0);return;}
         if(vS.y>.5){o=vec4(vC.rgb,1);return;}float e=.72+.34*h1(vec3(floor(atan(p.y,p.x)*1.9),vS.z,1.));if(r>e)discard;o=vec4(vC.rgb*vC.a,vC.a);}`);
     const SLAB = `uniform sampler2D uH;float slab(vec3 q,float k){vec4 h=texture(uH,q.xy/${WORLD}.+.5);return clamp(max(min(h.x-q.z,q.z+h.y),min(h.z-q.z,q.z+h.w))*k,0.,1.);}`;
-    this.pSun = this.prog(HEAD + FULL, HEAD + NOISE + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uSun,uSunC,uSky,uGnd;uniform float uCloud,uT,uDag;uniform sampler2D uZ;uniform vec4 uKure[8];uniform int uKn;
+    this.pSun = this.prog(HEAD + FULL, HEAD + NOISE + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uSun,uSunC,uSky,uGnd;uniform float uCloud,uT,uDag;uniform sampler2D uZ;uniform vec4 uKure[8];uniform int uKn;uniform vec4 uIs[32];uniform float uIsG[32];uniform int uIsN;uniform vec2 uIsK;
       void main(){vec3 n=texture(uN,uv).xyz*2.-1.,p=wpos(uv);vec3 q=p+n*.24;
         vec3 l=mix(uGnd,uSky,pow(clamp(.5+.5*n.z,0.,1.),1.6))*(1.-.10*n.y+.05*n.x);
         float ao=0.;for(int i=0;i<8;i++){float a=float(i)*.785;vec2 d=vec2(cos(a),sin(a))*(i%2==0?.3:.75);vec4 h=texture(uH,(q.xy+d)/${WORLD}.+.5);ao+=max(clamp((h.x-q.z)*1.2,0.,1.)*clamp(1.4-(-h.y-q.z)*1.1,0.,1.),clamp((h.z-q.z)*1.2,0.,1.)*clamp(1.4-(-h.w-q.z)*1.1,0.,1.));}
         l*=1.-.62*ao/8.;
+        // Gece ortam ışığı her yerde aynı değildir: çevredeki lambalardan seken ışık uzaklığın karesiyle söner, lambasız yer karanlıkta kalır
+        float yk=1.;vec3 yr=vec3(1);if(uIsK.x>.003){float e=0.;for(int i=0;i<uIsN;i++){vec3 v=uIs[i].xyz-p;float R2=uIs[i].w*uIs[i].w;e+=uIsG[i]*R2/(R2+dot(v,v));}e=1.-exp(-e*e*1.5);yk=mix(1.,mix(uIsK.y,1.06,e),uIsK.x);yr=mix(vec3(1),mix(vec3(.80,.98,1.24),vec3(1),e),uIsK.x*(1.-uIsK.y));}
         float nl=dot(n,uSun);if(nl>0.&&uSunC.r+uSunC.b>.01){float occ=0.;float t=.08;for(int i=1;i<62;i++){t+=i<34?.2:.42;vec3 s=q+uSun*t;if(t>17.||occ>.98)break;occ=max(occ,slab(s,7./(1.+t*.35)));}
           if(uDag>.5&&occ<.98){float g=.6;for(int i=0;i<44;i++){g+=.5+g*.055;vec3 s=p+n*.3+uSun*g;float h=texture(uZ,s.xy/${WORLD}.+.5).r;occ=max(occ,clamp((h-s.z)*1.6/(1.+g*.05),0.,1.));if(g>90.||occ>.98||max(abs(s.x),abs(s.y))>63.)break;}}
           for(int i=0;i<uKn;i++){vec3 w=uKure[i].xyz-p;float g=dot(w,uSun);if(g>uKure[i].w*1.1)occ=max(occ,(1.-smoothstep(uKure[i].w-.7,uKure[i].w+.5,length(w-uSun*g)))*.9);}
           p+=uKok;float cl=vn(p.xy*.032+vec2(-.10,.03)*uT+4.)*.72+vn(p.xy*.085-vec2(.13,.0)*uT)*.28;l+=uSunC*nl*(1.-occ)*(1.-uCloud*smoothstep(.50,.63,cl));}
-        o=vec4(l,1);}`);
+        o=vec4(l*yk*yr,yk);}`);
     const GA = window.GOLGE_ADIM || 46; // far gölgesinin adım sayısı: kayıtta sıklaşır, uzun insan gölgesi taraklanmaz
-    this.pLight = this.prog(HEAD + FULL, HEAD + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uL,uLD,uLC;uniform vec4 uLP; // menzil, dış kosinüs, iç kosinüs, kaynak payı
+    this.pLight = this.prog(HEAD + FULL, HEAD + WPOS + SLAB + `in vec2 uv;out vec4 o;uniform sampler2D uN;uniform vec3 uL,uLD,uLC;uniform vec4 uLP;uniform float uSon; // menzil, dış kosinüs, iç kosinüs, kaynak payı
       void main(){vec3 p=wpos(uv);vec3 v=uL-p;float d=length(v);if(d>uLP.x)discard;v/=d;vec3 n=texture(uN,uv).xyz*2.-1.;
         float c=dot(-v,uLD),s=uLP.y<-.99?1.:smoothstep(uLP.y,uLP.z,c);if(s<=0.)discard;
-        float nl=clamp(dot(n,v)*1.5+.35,0.,1.);float f=1.-d*d/(uLP.x*uLP.x);float a=f*s*nl;if(a<.003)discard;
+        float nl=clamp(dot(n,v)*1.5+.35,0.,1.);float x2=d*d/(uLP.x*uLP.x),f=mix(1.-x2,1.62*(1.-x2)*(1.-x2)/(1.+3.2*x2),uSon);float a=f*s*nl;if(a<.003)discard;
         vec3 q=p+n*.24;vec3 w=uL-q;float L=length(w);w/=L;float occ=0.,st=max(${GA > 46 ? '.09' : '.27'},L/${GA - 2}.);
         for(int i=0;i<${GA};i++){float t=(float(i)+.5)*st;if(t>L-uLP.w||occ>.98)break;occ=max(occ,slab(q+w*t,7./(1.+t*.3)));}
-        o=vec4(uLC*a*(1.-occ),1);}`);
+        o=vec4(uLC*a*(1.-occ),0);}`);
     this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;
 #ifdef PERS
       uniform vec3 uTepe;
@@ -158,7 +160,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
           if(e<h){float n=vn(vec2(a*46.+f*9.,e*150.))*.65+vn(vec2(a*150.,e*330.+f))*.35,k=i==0?.74:i==1?.48:.26;vec3 t=uTepe*(.80+.44*floor(n*4.)/3.);k=min(.96,k+.40*smoothstep(h*.35,h,e)*(1.-f*.2));c=mix(t,uSis.rgb,floor(k*18.+h1(vec3(px,2.)))/18.);}}
         return c;}
 #endif
-      void main(){vec4 a=texture(uA,uv),n=texture(uN,uv);vec3 l=texture(uLt,uv).rgb;float d=texture(uD,uv).r;int id=int(n.a*255.+.5);
+      void main(){vec4 a=texture(uA,uv),n=texture(uN,uv),l4=texture(uLt,uv);vec3 l=l4.rgb;float d=texture(uD,uv).r;int id=int(n.a*255.+.5);
         l=max(l,vec3(.015));l/=max(1.,max(l.r,l.g)/1.9);vec3 c=a.rgb*(l*(1.-.7*a.a)+a.a*.95)+a.rgb*a.rgb*a.a*.75;
         // üst kenar pikseli açık: gökyüzünü gören sırt parlar
         if(id>7&&n.z>.62){vec2 t=uv+vec2(0,uPx.y);int j=int(texture(uN,t).a*255.+.5);if(j!=id&&texture(uD,t).r>d+.00002)c*=1.17;}
@@ -190,7 +192,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
 #ifdef PERS
         if(d>.99999)c=uzak(uv);else{float uz=(d*2.-1.)*ZR,k=smoothstep(uSisA.x,uSisA.y,uz);k*=.5+.5*k;c=mix(c,uzak(uv),floor(k*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
 #else
-        if(d>.99999)c=uSis.rgb*.5;else if(uSis.w>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float uz=dot(w.xy,vec2(-R.y,R.x)),k=max(smoothstep(uSisA.x,uSisA.y,uz)*.8,1.-smoothstep(uSisA.z,uSisA.w,w.z));if(uSisD>0.)k=clamp(k*(1.+uSisD*((vn(w.xy*.055-vec2(.16,.07)*uT)*.65+vn(w.xy*.15-vec2(.30,.10)*uT+5.)*.35)*2.-1.)),0.,1.);c=mix(c,uSis.rgb,floor(k*uSis.w*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
+        if(d>.99999)c=uSis.rgb*.5*l4.a;else if(uSis.w>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float uz=dot(w.xy,vec2(-R.y,R.x)),k=max(smoothstep(uSisA.x,uSisA.y,uz)*.8,1.-smoothstep(uSisA.z,uSisA.w,w.z));if(uSisD>0.)k=clamp(k*(1.+uSisD*((vn(w.xy*.055-vec2(.16,.07)*uT)*.65+vn(w.xy*.15-vec2(.30,.10)*uT+5.)*.35)*2.-1.)),0.,1.);c=mix(c,uSis.rgb*l4.a,floor(k*uSis.w*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
 #endif
         c*=uTint;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));
         if(uPoz!=vec3(1,1,0)||uGol!=vec3(0)){c*=uPoz.x;float y=dot(c,vec3(.3,.59,.11));c+=uGol*(1.-smoothstep(0.,.42,y))*(.25+y*2.);c=max(vec3(0),(c-.20)*uPoz.y+.20);c=c*(1.-uPoz.z)+uPoz.z;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));} // film ayarı: pozlama, kontrast, siyah tabanı, gölge rengi
@@ -218,7 +220,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
   use(P, vals) {
     const gl = this.gl; gl.useProgram(P.p); let unit = 0;
     for (const k in vals) { const e = P.u[k]; if (!e) continue; const [l, t] = e, v = vals[k];
-      if (t === gl.FLOAT) gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v); else if (t === gl.INT) gl.uniform1i(l, v);
+      if (t === gl.FLOAT) v.length ? gl.uniform1fv(l, v) : gl.uniform1f(l, v); else if (t === gl.FLOAT_VEC2) gl.uniform2fv(l, v); else if (t === gl.FLOAT_VEC3) gl.uniform3fv(l, v); else if (t === gl.FLOAT_VEC4) gl.uniform4fv(l, v); else if (t === gl.INT) gl.uniform1i(l, v);
       else if (t === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(l, unit++); } }
   }
   tex(w, h, fmt, filter) {
@@ -308,13 +310,15 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     if (s.yagmur > 0) { this.use(Q.pRain, { ...base, uRuz: s.karRuz || 0, uYagR: s.env.yagR || [.60, .66, .76], uKutu: s.kutu || [0, 0, 0] }); gl.bindVertexArray(this.empty); gl.drawArrays(gl.LINES, 0, 2 * Math.round((I ? 420 : 1500) * s.yagmur)); }
     gl.disable(gl.DEPTH_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fL);
     const g = { ...ax, uD: this.tD, uN: this.tN, uH: this.hDyn, uCam: cam, uHalf: half };
-    this.use(Q.pSun, { ...g, uSun: s.env.sun, uSunC: s.env.sunC, uSky: s.env.sky, uGnd: s.env.gnd, uCloud: s.env.cloud || 0, uT: s.t, uZ: this.arz, uDag: this.dag, uKn: (s.kure || []).length / 4, ...(s.kure && s.kure.length ? { 'uKure[0]': s.kure } : {}) }); this.full();
+    const IS = this.isikAlani(s, I ? cam : V.add(V.mul(this.right, a), V.mul(this.away, b)));
+    this.use(Q.pSun, { ...g, ...IS, uSun: s.env.sun, uSunC: s.env.sunC, uSky: s.env.sky, uGnd: s.env.gnd, uCloud: s.env.cloud || 0, uT: s.t, uZ: this.arz, uDag: this.dag, uKn: (s.kure || []).length / 4, ...(s.kure && s.kure.length ? { 'uKure[0]': s.kure } : {}) }); this.full();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.enable(gl.SCISSOR_TEST); this.nLights = 0;
     for (const l of s.lights) {
-      if (I && V.dot(V.sub(l.p, cam), I.ileri) < -l.r) continue; const [x, y] = I ? [W / 2, H / 2] : this.screen(l.p), r = I ? 9999 : l.r * ppm, x0 = Math.max(0, Math.floor(x - r)), y0 = Math.max(0, Math.floor(y - r)), x1 = Math.min(W, Math.ceil(x + r)), y1 = Math.min(H, Math.ceil(y + r));
+      const yum = l.d && l.d[2] > -.5 ? 0 : IS.uIsK[0], lr = l.r * (1 + .2 * yum); // gece lambası: dibi parlak, uzağa doğru yumuşak söner
+      if (I && V.dot(V.sub(l.p, cam), I.ileri) < -l.r) continue; const [x, y] = I ? [W / 2, H / 2] : this.screen(l.p), r = I ? 9999 : lr * ppm, x0 = Math.max(0, Math.floor(x - r)), y0 = Math.max(0, Math.floor(y - r)), x1 = Math.min(W, Math.ceil(x + r)), y1 = Math.min(H, Math.ceil(y + r));
       if (x1 <= x0 || y1 <= y0) continue; this.nLights++;
       gl.scissor(x0, y0, x1 - x0, y1 - y0);
-      this.use(Q.pLight, { ...g, uL: l.p, uLD: l.d || [0, 0, -1], uLC: I && l.r === 19 ? [l.c[0] * .8, l.c[1] * .84, l.c[1] * .52] : l.c, uLP: [I && l.r === 19 ? 34 : l.r, l.d ? l.o : -1, l.d ? l.i : 0, l.near || .5] }); this.full();
+      this.use(Q.pLight, { ...g, uSon: yum, uL: l.p, uLD: l.d || [0, 0, -1], uLC: I && l.r === 19 ? [l.c[0] * .8, l.c[1] * .84, l.c[1] * .52] : l.c, uLP: [I && l.r === 19 ? 34 : lr, l.d ? l.o : -1, l.d ? l.i : 0, l.near || .5] }); this.full();
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.compFbo());
@@ -327,6 +331,13 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     if (I) this.kabin(I);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.use(this.pOut, { ...ax, uS: I ? this.tK : this.tC, uH: this.hDyn, uRes: [this.canvas.width, this.canvas.height], uIn: [W, H], uOff: I ? [0, 0] : [cx - sx, cy - sy], uK: this.filmK || this.K, uFilm: this.filmK ? 1 : 0, uFl: s.flash || 0, uVig: s.env.vig === undefined ? .22 : s.env.vig, uView: this.view }); this.full();
+  }
+  // Çevredeki lambaların ortam ışığına payı. Ortamda `uzak: 0` yazarsa kapanır. uIsK: [ne kadar gece, lambasız yerin payı]; gündüz, güneş ya da güçlü ay altında ve lambasız sahnede etkisi yoktur.
+  isikAlani(s, c) {
+    const E = s.env, G = (E.sunC[0] * .3 + E.sunC[1] * .59 + E.sunC[2] * .11), Y = E.sky[0] * .3 + E.sky[1] * .59 + E.sky[2] * .11, gece = (E.uzak === undefined ? 1 : E.uzak) * clamp((E.lamp - .3) / .5, 0, 1) * clamp((.72 - Y) / .2, 0, 1) * clamp((.36 - G) / .09, 0, 1), L = []; if (gece < .01) return { uIsN: 0, uIsK: [0, 1] };
+    for (const l of s.lights) { if (l.r < 5 || l.d && l.d[2] > -.5) continue; const g = Math.max(0, l.c[0] * .3 + l.c[1] * .59 + l.c[2] * .11); if (g > .03) L.push([l.p, l.r, g]); }
+    let top = 0; for (const l of L) top += l[2]; if (L.length > 32) { const n = l => l[2] * l[1] * l[1] / (l[1] * l[1] + (l[0][0] - c[0]) ** 2 + (l[0][1] - c[1]) ** 2); L.sort((a, b) => n(b) - n(a)); L.length = 32; }
+    return L.length ? { 'uIs[0]': L.flatMap(l => [...l[0], l[1] * .62]), 'uIsG[0]': L.map(l => l[2]), uIsN: L.length, uIsK: [gece * Math.min(1, top), clamp((E.dip || .215) / Math.max(Y, .01), .3, 1)] } : { uIsN: 0, uIsK: [0, 1] };
   }
   compFbo() { // birleştirme derinliği okur, bu yüzden derinliksiz ayrı hedef gerekir
     if (this.cW !== this.tC) { if (this.fc) this.gl.deleteFramebuffer(this.fc); this.fc = this.fbo([this.tC]); this.cW = this.tC; } return this.fc;

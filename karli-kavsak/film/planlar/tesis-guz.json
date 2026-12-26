@@ -1,0 +1,121 @@
+{
+ "ad": "Son sefer, sonbahar",
+ "boy": "9:16",
+ "altyazi": true,
+ "cekimler": [
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 0,
+   "sure": 11,
+   "k": [
+    4.5
+   ],
+   "bak": [
+    -1.3,
+    -1.3
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   },
+   "gir": "karart"
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 11.5,
+   "sure": 8,
+   "k": [
+    7
+   ],
+   "bak": [
+    -3.2,
+    1.8
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   }
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 22,
+   "sure": 9,
+   "k": [
+    9
+   ],
+   "bak": [
+    -9,
+    -0.4
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   }
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 39.5,
+   "sure": 10,
+   "k": [
+    8.5
+   ],
+   "bak": [
+    4.2,
+    3.2
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   }
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 50,
+   "sure": 6,
+   "k": [
+    14
+   ],
+   "bak": [
+    -11,
+    6
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   }
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 57.5,
+   "sure": 8,
+   "k": [
+    9
+   ],
+   "bak": [
+    -9,
+    -0.4
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   }
+  },
+  {
+   "sahne": "tesis",
+   "vakit": "guz",
+   "an": 69,
+   "sure": 8,
+   "k": [
+    4.5
+   ],
+   "bak": [
+    -1.3,
+    -1.3
+   ],
+   "isik": {
+    "ruzgar": 0.7
+   },
+   "cik": "karart"
+  }
+ ]
+}

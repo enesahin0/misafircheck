@@ -56,3 +56,8 @@ Gündüz hepsi üçte bire iner.
 - Parlama ekranı en çok .13 açar, .1 saniye sürer; asıl etki ışıktır: 60 m menzilli, sonra 1,5/sn hızla söner. Kaynağı yerden 5 m yukarı ve `near` 4,4 al, yoksa aracın kendi gölgesi ekranın yarısını karartır.
 - Dumanın ateşten aldığı ışık .85'te kesilir. Kesilmezse alev hattındaki beyaz buhar lamba gibi yanar.
 - Sıra gerilimi kurar: kıvılcım, sızan iz, yürüyen alev, kısa sessizlik, patlama, savrulan parçalar, kara duman, su ve beyaz buhar.
+
+## Uzaklıkla sönen gece ışığı
+
+Gece ortam ışığı her yerde aynı değildir. `Renderer.isikAlani` çevredeki lambaları toplar (en güçlü 32), `pSun` ortam ışığını lambalara uzaklığın karesiyle söndürür; lambasız yer koyu ve hafif mavi kalır, sis de aynı oranda kararır. Gece lambasının kendi eğrisi de böyledir: dibi parlak, ucu yumuşak.
+Kendiliğinden çalışır: gündüz, kuvvetli güneş ya da ay altında ve lambasız sahnede etkisizdir. Ortamda `uzak: 0` kapatır, `dip` en karanlık yerin parlaklığıdır (.215).

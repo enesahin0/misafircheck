@@ -46,6 +46,8 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `kizartma.mp3` | BigSoundBank 0145 |
 | `yagmur_sac.mp3` | BigSoundBank 1291 |
 | `soba.mp3` | BigSoundBank 0933 |
+| `agac_ruzgar.mp3` | BigSoundBank 0904 |
+| `radyo.mp3` | BigSoundBank 2512 |
 | `circir.mp3` | BigSoundBank 1020 |
 | `bocek.mp3` | BigSoundBank 3090 |
 | `sohbet.mp3` | BigSoundBank 3094 |
@@ -59,7 +61,14 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `horultu.mp3` | BigSoundBank 0170 |
 | `salon.mp3` | BigSoundBank 2562 |
 | `sifon.mp3` | BigSoundBank 0838 |
-| `hava_fren.mp3` | BigSoundBank 1490 |
+| `hava_fren.mp3` | BigSoundBank 0138, BigSoundBank 0138, BigSoundBank 1490 |
+| `hava_kisa.mp3` | BigSoundBank 0138 |
+| `hava_kapi.mp3` | BigSoundBank 0138, BigSoundBank 1491 |
+| `havla1.mp3` | BigSoundBank 2954 |
+| `havla2.mp3` | BigSoundBank 2353 |
+| `havla3.mp3` | BigSoundBank 0288 |
+| `havla4.mp3` | BigSoundBank 2954 |
+| `havla5.mp3` | BigSoundBank 2353 |
 | `adim1.mp3` | BigSoundBank 3216 |
 | `adim2.mp3` | BigSoundBank 3216 |
 | `adim3.mp3` | BigSoundBank 3216 |

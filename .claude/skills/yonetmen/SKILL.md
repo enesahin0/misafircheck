@@ -79,3 +79,5 @@ Sahneye ışık koymak: `isiklar: [{ "x": 3, "y": -12, "z": 2.4, "r": 9, "guc": 
 ## Masa
 
 `yonetmen.html` aynı planı elle kurdurur: kullanıcı orada ışığı ayarlar, Film sekmesinden kopyalayıp sohbete yapıştırır. Yapıştırılan planı olduğu gibi al, üstüne çalış.
+
+Şarkı eski radyodan gelsin istenirse `cek.js` satırına `--radyo` ekle (dar bant, tek kanal, hafif cızırtı). Tesisin sonbahar hâli `"vakit": "guz"`, örnek plan `tesis-guz.json`.

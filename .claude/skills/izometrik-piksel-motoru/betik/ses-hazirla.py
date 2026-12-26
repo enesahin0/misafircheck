@@ -17,12 +17,15 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
  'loko': [(B('0369'), 5, 14)], 'ray': [(B('0900'), 5, 9)], 'deniz': [(B('0698'), 20, 18)], 'deniz_sakin': [(B('0915'), 30, 18)], 'marti': [(B('2573'), 10, 20)], 'gemi': [(B('0695'), 20, 14)], 'pat_pat': [(B('0586'), 3, 16)],
  'kaynak': [(B('0950'), 4, 12, 0, 'dynaudnorm=f=150:g=5')], 'taslama': [(B('1118'), 6, 12)], 'saat': [(B('1567'), 2, 14)], 'havalandirma': [(B('0032'), .6, 7)], 'kizartma': [(B('0145'), .3, 4.6)], 'yagmur_sac': [(B('1291'), 10, 18)], 'soba': [(B('0933'), 20, 18, 0, 'dynaudnorm=f=150:g=5')],
  # dinlenme tesisi: cırcır böcekleri, çay başı sohbeti, çatal bıçak, sünger, su damlası, neon, uzak yol, soluyan köpek
+ 'agac_ruzgar': [(B('0904'), 30, 18)], 'radyo': [(B('2512'), .5, 6)],
  'circir': [(B('1020'), 0, 12)], 'bocek': [(B('3090'), 0, 16)], 'sohbet': [(B('3094'), 24, 20, 0, 'highpass=160,lowpass=2100')], 'catal': [(B('1193'), 44, 17, 0, 'dynaudnorm=f=200:g=7')], 'sunger': [(B('0778'), 0, 9)],
  'damla': [(B('1384'), 3, 16)], 'neon': [(B('2118'), .5, 8)], 'otoyol': [(B('0122'), 8, 18, 0, 'lowpass=1100')], 'nefes': [(B('1547'), 3, 11)],
  'gicirti': [(B('3323'), 1, 16)], 'horultu': [(B('0170'), 4, 24)], 'salon': [(B('2562'), 60, 18, 0, 'lowpass=2600')],
 }
 T = {  # tek seslikler
- 'sifon': [(B('0838'), 0, 5)], 'hava_fren': [(B('1490'), 0, .9)], 'adim1': [(B('3216'), 2.24, .5)], 'adim2': [(B('3216'), 3, .5)], 'adim3': [(B('3216'), 4.28, .5)], 'adim4': [(B('3216'), 5.08, .5)],
+ 'sifon': [(B('0838'), 0, 5)], # havalı fren: önce kısa "hşş", sonra uzun "hşşşş"; altında valfin tok vuruşu
+ 'hava_fren': [(B('0138'), 2.24, .6, -3, 'asetrate=27342,aresample=44100'), (B('0138'), 4.6, .75, 0, 'asetrate=18522,aresample=44100', 950), (B('1490'), 0, .9, -13, '', 900)], 'hava_kisa': [(B('0138'), .1, .7, 0, 'asetrate=24255,aresample=44100')], 'hava_kapi': [(B('0138'), 6.36, .6, 0, 'asetrate=21168,aresample=44100'), (B('1491'), .15, .8, -12, 'lowpass=900', 350)],
+ 'havla1': [(B('2954'), 0, 2.3)], 'havla2': [(B('2353'), .6, 2.4)], 'havla3': [(B('0288'), .9, 2.6)], 'havla4': [(B('2954'), 7.8, 1.6)], 'havla5': [(B('2353'), 5, 1.4)], 'adim1': [(B('3216'), 2.24, .5)], 'adim2': [(B('3216'), 3, .5)], 'adim3': [(B('3216'), 4.28, .5)], 'adim4': [(B('3216'), 5.08, .5)],
  'cakmak': [(B('2131'), 0, .7)], 'oksuruk1': [(B('2181'), 0, .98)], 'oksuruk2': [(B('2189'), 0, 1.4)], 'para': [(B('0339'), 0, .8)],
  'silecek': [(B('3111'), 2.36, 1.5)],  # bir gidiş bir geliş; oyundaki silişle aynı anda çalınır
  'korna1': [(B('0258'), 0, 1.6)], 'korna2': [(B('0257'), 0, .6)], 'korna3': [(B('0969'), 0, 2)], 'korna_kamyon': [(B('2721'), 0, 1.4)],
