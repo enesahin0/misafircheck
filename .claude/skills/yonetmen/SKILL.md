@@ -9,10 +9,10 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 
 ## Değişmeyen kurallar
 
-1. **Açı tek:** hep aynı izometrik bakış. Göz hizası, kabin, başka yön yok, önerme de. Bazen yakına girilir, o kadar.
+1. **Açı tek:** hep aynı izometrik bakış. Göz hizası, kabin, başka yön yok, önerme de. Film baştan sona **tek geniş plan** çekilir: kesme ve yakınlaşma yalnız kullanıcı isterse.
 2. **Zenginlik havadan ve ışıktan gelir:** mevsim, hava durumu, günün saati, lambalar. Her filmde bunlardan en az biri hikâyenin parçası olsun.
 3. **Loş kal.** Karanlıkta bir iki sıcak ışık, gerisi gölge. Her yeri aydınlatma.
-4. **Az kesme, yavaş kamera.** Çekim 3 ile 7 saniye. Bir çekimde ya kamera ya ışık değişsin, ikisi birden hızlı değişmesin.
+4. **Kamera sakin.** Kesmeli film istenirse çekim 3 ile 7 saniye. Bir çekimde ya kamera ya ışık değişsin, ikisi birden hızlı değişmesin.
 5. İnce ayrıntı ara: çay tepsisi, buğulu cam, köpek, geç yanan pencere.
 6. Gerçek kişi, marka, plaka, yaralı insan yok. Telifli müzik depoya girmez; şarkıyı kullanıcı verir, `--muzik` ile eklenir.
 7. Yazı kısa ve gündelik Türkçe olur: "Saat dört." Büyük laf, ünlem, etiket yığını yok.
@@ -25,7 +25,18 @@ Oyunun kendi motoruyla içerik filmi çekeriz. Hazır bir ana video yoktur: her 
 4. Düzelt, tekrar bak. En az iki tur. Bakılacaklar aşağıda.
 5. Kullanıcıya önce bu kare tablosunu gönder. Beğenirse videoyu çek: `node film/cek.js film/planlar/<ad>.json --cikti <ad>.mp4`. Bir saniyelik video dört çekirdekte yaklaşık 15 saniye sürer, arkada çalıştır.
    Yalnız ses değişecekse görüntüyü yeniden çekme: `--yalnizses eski.mp4` 20 saniyede sesi baştan kurar. `--muzikses .5` müzik, `--ortamses 1` ortam; `--dokum` hangi sesin ne zaman çaldığını yazar. Karışım kendiliğinden -14 LUFS olur.
-6. Takvimde satırı güncelle. Paylaşımı kullanıcı yapar.
+6. **Teslim her zaman üç parçadır: video, kapak, açıklama.** Kullanıcı ayrıca istemez, video bitince üçü birlikte gider (aşağıda).
+7. Takvimde satırı güncelle. Paylaşımı kullanıcı yapar.
+
+## Teslim: video + kapak + açıklama
+
+**Kapak:** `node film/kapak.js film.mp4@72 "mustafa/keserli/geceler" kapak.png`. Düzen sabittir, değiştirme: solda logo, sağda üç satır ince yazı, altta karartı.
+- Kare filmin en okunur anından: konu aydınlıkta ve yüzü bize dönük, tabela tam yazılı. Logo ve yazı y 1316 ile 1600 arasında, konu bunun üstünde kalmalı.
+- Cümle üç satır, satır başına bir iki kelime, hepsi küçük harf, noktasız. Kullanıcı cümle verdiyse aynen o. Vermediyse sen yaz ve değiştirilebileceğini söyle. Örnekler: "dinlenme / tesisi / soğuğu", "bir zamanlar / anadoluda / dersin".
+
+**Açıklama:** kopyalanacak kod bloğu içinde. En çok iki kısa satır, küçük harf, sade ve karanlık; kapak cümlesini tekrar etmez, videoyu anlatmaz, his bırakır. Altına `📍 yer`, sonra en çok dört etiket (`#pixelart #anatoliapix` ve konuya ait bir iki tane). Bir öneri, altına bir iki seçenek. Emoji ve ünlem yığını yok. Kullanıcı uzun ve süslü olanı beğenmedi.
+- Örnek: "son şarkı derdi, / kimse kalkmazdı."
+- Videoda telifli şarkı varsa Instagram'ın sesi kısabileceğini tek cümleyle hatırlat.
 
 ## Bakılacaklar
 
