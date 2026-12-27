@@ -13,7 +13,7 @@
     B: { gomlek: BEYAZ, alt: TON(BEYAZ, .96), bas: c3(34, 28, 30), on: TON(BEYAZ, .9), basEk: (q, h) => { for (const s of [-1, 1]) q.box(.17, s * .075 - .04, h + .77, .2, s * .075 + .04, h + .82, c3(196, 204, 214), { emis: .1 }); } },
     L: { gomlek: c3(214, 204, 184), yelek: c3(56, 48, 48), alt: c3(74, 96, 138), bas: c3(74, 50, 38), sapka: ['kovboy', c3(150, 136, 122), 1.08], on: c3(214, 204, 184), ek: (t, z, X, Y) => { t.halka([[z + .44, X(.5), Y(.5), .16, .19], [z + .6, X(.6), Y(.6), .13, .14]], c3(196, 74, 44)); t.box(X(.4) + .14, Y(.4) - .1, z + .34, X(.4) + .225, Y(.4) + .1, z + .54, c3(206, 82, 48)); t.halka([[z - .04, X(0), Y(0), .19, .24], [z + .04, X(0), Y(0), .19, .24]], c3(70, 46, 36)); t.box(X(0) + .17, Y(0) - .05, z - .04, X(0) + .21, Y(0) + .05, z + .04, ALTIN); } }
   };
-  let A = null; const akis = () => A || (A = { M: Y(2.02, .8, PI), H: Y(-.34, 1.62, -.42), B: Y(1.46, 2.94, -.04), L: Y(-.4, 3.12, -PI / 2 - .1) });
+  let A = null; const akis = () => A || (A = { M: Y(2.02, .8, PI), H: Y(-1.06, .74, .02), B: Y(1.46, 2.94, -.04), L: Y(-.4, 3.12, -PI / 2 - .1) });
   const ciz = (g, m) => { const t = Math.min(g.t, SON - 1), R = akis(); cizK(m, R.M, KD.M, t, { P: [[0, 'yazar']], otur: 1, egil: .08, bak: -.25 }); cizK(m, R.H, KD.H, t, { P: [[0, 'anlat']], egil: .04, bak: 0 }); cizK(m, R.B, KD.B, t, { P: [[0, 'muhur']], egil: .3, bak: 0 }); cizK(m, R.L, KD.L, t, { P: [[0, 'kemer']], yan: .04, bak: -.2 }); };
   FILM.OLAY.telgraf = { sahne: 'telgraf', ad: 'Telgrafhane', not: 'Dört kişi yerinde', kur() { }, ciz, sesler() { }, akis };
 }
