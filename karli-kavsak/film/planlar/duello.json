@@ -1,0 +1,8 @@
+{
+  "ad": "Düello",
+  "boy": "9:16",
+  "altyazi": false,
+  "cekimler": [
+    { "sahne": "duello", "vakit": "gun", "olay": "duello", "an": 0, "sure": 75.6, "k": [4.5], "bak": [1.4, 0.35], "isik": {}, "gir": "karart", "cik": "karart" }
+  ]
+}

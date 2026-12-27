@@ -117,6 +117,9 @@
     fener(S, X, b - .02, 2.75, .8, 5); { const u = -6.3, v = 3.45; m.box(u - .7, v - .28, 0, u + .7, v + .28, .5, AH2, { top: AH3 }); m.quad([u - .6, v - .2, .53], [u + .6, v - .2, .53], [u + .6, v + .2, .53], [u - .6, v + .2, .53], rgb(60, 72, 104), { n: [0, 0, 1], emis: .1, ...GS }); } // yalak
     for (const [x, y] of [[-6.05, 2.6]]) m.yumru(x - .3, y - .25, 0, x + .3, y + .25, .36, SAMAN); sandik(m, -6.5, 5, 0, .7, .75, AH);
   }
+  function siper(S) { // sokağın bu yanındaki iki fıçı: kırmızı ceketli bunların ardında bekler
+    const m = S.m, r = rng(23); fici(m, .15, -2.85, 1.02); fici(m, .75, -3.3, 1.1); m.yumru(.4, -3.6, .92, 1.15, -2.95, 1.2, SAMAN); for (let i = 0; i < 14; i++) { const x = .4 + r() * .7, y = -3.55 + r() * .6, z = 1 + r() * .2; m.beam([x, y, z], [x + (r() - .5) * .3, y + (r() - .5) * .3, z - r() * .3], .016, .012, TON(SAMAN, .8 + r() * .5), GS); }
+  }
   function makine(S) { // fotoğrafçının sandık makinesi: ahşap ayak, dört kıvrık bacak, öne bakan yuvarlak ağız
     const [x, y] = YER.fotograf; S.m.at(x, y, 0, -.6, t => { const C = rgb(116, 64, 42); for (const [a, b] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) { t.beam([a * .1, b * .1, .62], [a * .24, b * .24, .4], .035, .03, DEMIR); t.beam([a * .24, b * .24, .4], [a * .3, b * .3, 0], .03, .035, DEMIR); } t.box(-.15, -.15, .6, .15, .15, .8, DEMIR); t.box(-.09, -.09, .8, .09, .09, 1.3, AH2); t.box(-.26, -.36, 1.28, .26, .36, 1.98, C, { top: TON(C, 1.2) }); t.beam([.26, 0, 1.62], [.46, 0, 1.62], .19, .19, rgb(30, 24, 24)); }); S.posts.push({ x, y, r: .3, h: 1.6 }); }
 
@@ -146,7 +149,7 @@
       const T = firca(TOZ, u, v, g, .2, .7), O0 = firca(OTLU, u, v, g, .3, 1), O = E ? O0.map((c, i) => lerp(c, E[i], te)) : O0, iz = Math.abs(y) < 9 ? Math.abs(yl - .75) < .14 || y > 3 && Math.abs(yx - .75) < .14 : y > 3 && Math.abs(yx - .75) < .14, q = (iz ? .93 : 1) * (k > .66 ? 1.04 : 1); return T.map((c, i) => lerp(c, O[i], ot) * q);
     },
     kur(S) {
-      const m = S.m, r = rng(77); FEN.length = DUM.length = 0; kilise(S); dukkanlar(S); ahir(S); evler(S); kuzey(S); mezarlik(S); direkler(S); makine(S);
+      const m = S.m, r = rng(77); FEN.length = DUM.length = 0; kilise(S); dukkanlar(S); ahir(S); evler(S); kuzey(S); mezarlik(S); direkler(S); siper(S); makine(S);
       const BR = [YER.kilise[0] + YER.kiliseYer[0] - 3.4, YER.kiliseYer[1] - .6, 22, YER.kiliseYer[1] + 5.6], yolda = (x, y) => Math.abs(y + .3) < 4.6 || y > 0 && Math.abs(x - YER.yanYol - Math.max(0, y - 9) * .12) < 4.6, ev = (x, y, e = .4) => x > 13.4 && x < 19 && y > 12.6 && y < 18.4 || x > -10.8 - e && x < 4.4 + e && y > 4.2 && y < 11.8 + e || x > BR[0] - e && x < BR[2] && y > BR[1] - e && y < BR[3] + e || x > -8.4 - e && x < 3.2 + e && y > -12.3 - e && y < -6.2, bos = (x, y, e) => !yolda(x, y) && !ev(x, y, e);
       // tek tek ot sapları: yol kenarında seyrek, uzakta sık
       const OT = [[126, 108, 66], [150, 128, 80], [104, 98, 58], [172, 146, 92], [92, 88, 54]].map(c => rgb(...c)); S.ot(26000, (u, v, d, r, x, y) => { if (u < -16 || u > 17 || v < -33 || v > 44 || !bos(x, y, -.1)) return 0; const k = NO.n(x * .28 + 3, y * .28); return r() < .12 + smooth(.38, .7, k) * .8 ? [SEC(r, OT), r() < .5 ? 1 : 2] : 0; }, 9);
