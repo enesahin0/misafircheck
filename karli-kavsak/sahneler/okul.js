@@ -129,7 +129,7 @@
       cam([-17.3, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); cam([-13.9, -20.8, 2.1], [.32, .88, -.13], [1, .9, .95, 2, 2], 14, KT); // kütüphane
       cam([-6, -17.4, 2.3], [.12, .9, -.16], [1, .8, .8, 2, 2], 9, K2); // yandaki oda
       L.push({ p: [7.7, AY - .6, 2.1], c: [.225, .225, .214], r: 4.6, near: .8 }, { p: [9.6, 1.2, 3.4], c: [.075, .075, .075], r: 5, near: 1 }, { p: [12.9, 2.6, 2.6], c: [.060, .064, .071], r: 3.4, near: .8 }, { p: [-8.8, -.4, 2.6], c: [.098, .101, .109], r: 6, near: 1 }, { p: [-10, -8.2, 2.6], c: [.068, .071, .083], r: 8, near: 1 }, { p: [-12, -16.2, 2.6], c: [.098, .101, .112], r: 7, near: 1 }, { p: [-5.4, -15.4, 3], c: [.045, .048, .054], r: 4.6, near: 1 });
-      OKUL_EV.kopekler(m, t); const F = oyun(); if (F) return F.ciz(g, m, soft, L); nokta(m, BASLIK); nokta(m, KACIS); nokta(m, UFUK);
+      const F = oyun(); if (F) return F.ciz(g, m, soft, L); nokta(m, BASLIK); nokta(m, KACIS); nokta(m, UFUK);
       // öğretmen: tahtaya yazar, sınıfa döner
       const e = t % 46, yaz = e < 24, w = Math.min(1, Math.max(0, e < 24 ? e / 1.2 : (e - 24) / 1.2)), don = w * w * (3 - 2 * w), h = yaz ? PI * (1 - don) : PI * don, kal = Math.sin(t * 5.2) * .5 + Math.sin(t * 8.7) * .5, sat = (e % 6) / 6;
       hoca(m, 4.3, -1.15, h, { el: yaz && w >= 1 ? [[.46, -.2 - sat * .22 + kal * .02, .84 + kal * .04, .22, -.46, .52], [.04, .33, .04]] : [[.3, -.16 + Math.sin(t * 1.3) * .05, .3 + Math.sin(t * 1.9) * .05, .02, -.44, .24], [.04, .33, .04]], bak: yaz ? .06 : Math.sin(t * .5) * .35, egil: .03 });

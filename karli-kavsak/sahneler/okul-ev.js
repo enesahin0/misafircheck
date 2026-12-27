@@ -1,8 +1,8 @@
 // Köy okulunun sınıf dışında kalan yeri: sağ üstte malzeme odası, solda öğretmen odası, altta koridor, sağ altta öteki odalar.
-// Bahçede taş duvar, arkasında karlı köy yolu, iki ağaç, yol kenarında oynayan iki köpek. okul.js bunu çağırır.
+// Bahçede taş duvar, arkasında karlı köy yolu, iki ağaç. okul.js bunu çağırır.
 const OKUL_EV = (() => {
   const PI = Math.PI, AY = 4, AX = 5, H = 3.2, GS = { mat: MAT.GOLGESIZ }, KAR = rgb(214, 224, 244), DEMIR = rgb(30, 28, 30), KAGIT = rgb(184, 180, 172), TEPE = rgb(74, 62, 52);
-  const DEPO = { x1: 11.5, y0: -.5 }, KOR = [-13.4, -4.22], BOL = -8.8, SOL = -24, ALT = -26, DUV = AY + 4.9, KOPEK = [16.6, 18.3];
+  const DEPO = { x1: 11.5, y0: -.5 }, KOR = [-13.4, -4.22], BOL = -8.8, SOL = -24, ALT = -26, DUV = AY + 4.9, ACIK = [16.6, 18.3];
   const icte = (x, y) => y < AY; // bina iki yana da kadrajın dışına uzar
   const yolOrta = x => 14.7 + Math.sin(x * .21 + 1) * .3 + Math.sin(x * .53) * .12;
   // Dışarının zemini: kar, ortasından geçen çiğnenmiş toprak yol, iki teker izi
@@ -134,28 +134,9 @@ const OKUL_EV = (() => {
       dal([0, 0, -.1], V.norm([(q() - .5) * .14, (q() - .5) * .14, 1]), h * .33, h * .032, 4); for (let i = 0; i < 5; i++) { const e = i * 1.257; t.beam([Math.cos(e) * h * .07, Math.sin(e) * h * .07, -.05], [0, 0, h * .09], h * .012, h * .024, TON(Gv, .85)); } t.yumru(-.5, -.45, -.12, .5, .45, .12, KAR, GS);
     }); agac(9, 17.3, 4.9, 7); agac(17, 11.6, 4.8, 12); S.boxes.push([8.8, 17.1, -1, 9.2, 17.5, 3], [16.8, 11.4, -1, 17.2, 11.8, 3]);
     // yol boyunca kuru ot, karlı çalı, taş
-    for (let i = 0; i < 22; i++) { const x = lerp(-4, 27, r()), yn = r() < .5 ? -1 : 1, Y = yolOrta(x) + yn * (1.9 + r() * 1.5); if (Math.hypot(x - KOPEK[0], Y - KOPEK[1]) < 2.4) continue; const C = r() < .5 ? rgb(112, 96, 74) : rgb(92, 78, 62); for (let j = 0; j < 6; j++) { const a = r() * 6.283, k = .06 + r() * .14; m.beam([x + Math.cos(a) * .05, Y + Math.sin(a) * .05, 0], [x + Math.cos(a) * k, Y + Math.sin(a) * k, .2 + r() * .3], .018, .012, C, GS); } }
+    for (let i = 0; i < 22; i++) { const x = lerp(-4, 27, r()), yn = r() < .5 ? -1 : 1, Y = yolOrta(x) + yn * (1.9 + r() * 1.5); if (Math.hypot(x - ACIK[0], Y - ACIK[1]) < 2.4) continue; const C = r() < .5 ? rgb(112, 96, 74) : rgb(92, 78, 62); for (let j = 0; j < 6; j++) { const a = r() * 6.283, k = .06 + r() * .14; m.beam([x + Math.cos(a) * .05, Y + Math.sin(a) * .05, 0], [x + Math.cos(a) * k, Y + Math.sin(a) * k, .2 + r() * .3], .018, .012, C, GS); } }
     for (const [x, Y, k, q] of [[4.4, 18.1, 2.1, 31], [21.4, 17.8, 2.4, 44], [6, 11.3, 1.7, 52], [22.6, 11.6, 2, 63]]) agac(x, Y, k, q); // yol kenarında fidanlar
   }
 
-  // ---- iki köpek: kovalaşır, karşı karşıya eğilir, ayağa kalkıp güreşir ----
-  // o: kos (adım açıklığı), f (adım fazı), egil (ön yere iner), dik (arka ayak üstü), kuy (kuyruk), bas
-  function kopek(m, o) {
-    const C = o.c, K = o.maske, e = o.egil || 0, d = o.dik || 0, b = Math.abs(Math.sin(o.f)) * .07 * o.kos, A = [-.34 + d * .06, 0, .5 + b + e * .03 - d * .1], B = [.3 - d * .3, 0, .52 + b - e * .27 + d * .5], N = [B[0] + .17 - d * .02, 0, B[2] + .2 - e * .02 + d * .06], sal = Math.sin(o.kuy) * .16; m.id = 0;
-    m.beam(A, B, .13, .15, C); m.yumru(A[0] - .17, -.155, A[2] - .16, A[0] + .15, .155, A[2] + .15, C); m.yumru(B[0] - .17, -.17, B[2] - .19, B[0] + .18, .17, B[2] + .17, C); if (o.gogus) m.yumru(B[0] - .02, -.1, B[2] - .2, B[0] + .2, .1, B[2] + .04, o.gogus);
-    for (const [s, p] of [[-1, 0], [1, 2.6]]) { const g = Math.sin(o.f + p) * .24 * o.kos; m.beam([A[0] - .02, s * .1, A[2] - .06], [A[0] - .1 + g * .5, s * .11, A[2] * .5], .07, .05, TON(C, .86)); m.beam([A[0] - .1 + g * .5, s * .11, A[2] * .5], [A[0] - .03 + g, s * .11, Math.max(0, Math.cos(o.f + p)) * .1 * o.kos], .045, .04, TON(C, .8)); }
-    for (const [s, p] of [[-1, 3.1], [1, .7]]) { const g = Math.sin(o.f + p) * .26 * o.kos, u = d > .05 ? [B[0] + .3 + Math.sin(o.kuy * .7 + p) * .07, s * .1, B[2] - .02 + Math.sin(o.kuy * .9 + p) * .1] : [B[0] + g + e * .26, s * .11, Math.max(0, Math.cos(o.f + p)) * .1 * o.kos], q = [lerp(B[0], u[0], .5) - .04 + d * .06, s * .11, lerp(B[2] - .08, u[2], d > .05 ? .7 : .5)]; const W = d > .05 ? u.map((v, i) => lerp([B[0], s * .11, 0][i], v, Math.min(1, d * 2))) : u; m.beam([B[0], s * .1, B[2] - .06], q, .06, .045, TON(C, .92)); m.beam(q, W, .043, .038, o.pati || TON(C, .86)); }
-    m.beam([A[0] - .12, 0, A[2] + .06], [A[0] - .3, sal * .6, A[2] + .24], .045, .04, C); m.beam([A[0] - .3, sal * .6, A[2] + .24], [A[0] - .26, sal * 1.2, A[2] + .42], .045, .03, TON(C, 1.1));
-    m.beam([B[0] + .06, 0, B[2] + .06], N, .1, .09, C); m.at(N[0], 0, 0, o.bas || 0, t => { const z = N[2]; t.yumru(-.12, -.13, z - .1, .16, .13, z + .15, C); t.beam([.1, 0, z], [.29, 0, z - .03], .065, .05, K); for (const s of [-1, 1]) t.beam([-.03, s * .1, z + .1], [-.07, s * .17, z + .02], .045, .03, K); });
-  }
-  const yum = u => { const q = clamp(u, 0, 1); return q * q * (3 - 2 * q); }, arasi = (a, b, g, t) => yum((t - a) / g) * (1 - yum((t - b) / g));
-  function kopekler(m, t) {
-    const P = 19, T = t % P, tur = Math.floor(t / P), kos = arasi(.2, 6.4, 1.1, T) + arasi(13.2, 17.6, 1, T), hizI = (a, b, g) => { const u = clamp((T - a) / g, 0, 1), v = clamp((T - b) / g, 0, 1), I = q => q * q * q - q * q * q * q / 2; return g * I(u) + Math.max(0, T - a - g) - (g * I(v) + Math.max(0, T - b - g)); }; // açının integrali: hız yumuşak artar, azalır
-    const yol = 1.75 * (hizI(.2, 6.4, 1.1) - .9 * hizI(13.2, 17.6, 1)), tam = 1.75 * ((6.2) - .9 * 4.4), a = yol + tur * tam, yon = T < 10 ? 1 : -1, R = lerp(.6, 1.2, kos), fark = PI - kos * 1.5 * yon;
-    const eg1 = arasi(7.2, 9.2, .45, T), eg2 = arasi(11.4, 12.7, .4, T), dik = arasi(9.7, 11.1, .4, T), kuy = t * 13, hop = arasi(7.6, 8.8, .3, T) * Math.abs(Math.sin(t * 7)) * .16;
-    [[a, { c: rgb(196, 164, 118), maske: rgb(60, 48, 42), gogus: rgb(214, 190, 150) }, eg1, 0], [a + fark, { c: rgb(70, 58, 54), maske: rgb(46, 38, 38), gogus: rgb(206, 200, 192), pati: rgb(196, 190, 182) }, eg2, 1.4]].forEach(([q, C, eg, n], i) => {
-      const r = R + (i ? .04 : 0) - dik * .06 + (i ? hop * .5 : 0), h = q + PI - kos * yon * PI / 2, f = t * 11.5 + n; m.at(KOPEK[0] + Math.cos(q) * r, KOPEK[1] + Math.sin(q) * r, i ? hop : 0, h, w => kopek(w, { ...C, kos: Math.max(kos, .0), f, egil: eg * (1 - dik), dik, kuy: kuy + n, bas: kos * yon * (i ? .35 : -.2) + Math.sin(t * 2.3 + n) * .12 * (1 - kos) }));
-    });
-  }
-  return { zemin, icte, yolOrta, kur(S) { const i = S.m.a.length; yanDuvar(S); depo(S); ogretmen(S); koridor(S); soldur(S.m.a, i, .7, .48); bahce(S); }, kopekler, DEPO, KOPEK, KOR };
+  return { zemin, icte, yolOrta, kur(S) { const i = S.m.a.length; yanDuvar(S); depo(S); ogretmen(S); koridor(S); soldur(S.m.a, i, .7, .48); bahce(S); }, DEPO, KOR };
 })();
