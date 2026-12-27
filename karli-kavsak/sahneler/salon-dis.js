@@ -135,7 +135,7 @@ const SALON_DIS = (() => {
   }
   const YOL = (x, y) => { const n = q => (NO.n(q * .25, 3) - .5) * .9, a = Math.abs(Math.abs(y - 9.7 - n(x)) - .62) < .1 && y > 7.5, b = Math.abs(Math.abs(y + 10.2 - n(x + 40)) - .62) < .1, c = Math.abs(Math.abs(x + 11.2 - n(y + 80)) - .62) < .1; return a || b || c; };
   return {
-    fenerler, dumanlar, atlar, otelCanli,
+    fenerler, dumanlar, atlar, otelCanli, p: { atY, cati, fici, sandik, teker, odun, HR, izz },
     zemin(x, y, g) { // tozlu toprak, tekerlek izleri, salonun önünde tahta kaldırım
       const n = NO.n(x * .35 + 5, y * .35), k = NO.n(x * 1.3, y * 1.3 + 7), t = .8 + (n - .5) * .46 + (k > .62 ? .07 : k < .36 ? -.06 : 0) - (YOL(x, y) ? .16 : 0) + g * .03; if (x > -6.5 && x < 5 && y > -6.4 && y < 5.2) { const q = x < -4.95 ? y : x, w = ((q % .34) + .34) % .34, e = (w < .06 ? .62 : .88 + NOH(Math.floor(q / .34) & 255, 7) * .2); return [92 * e, 70 * e, 58 * e]; } return [112 * t, 92 * t, 82 * t];
     },
