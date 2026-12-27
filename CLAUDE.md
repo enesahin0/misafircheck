@@ -6,7 +6,7 @@ Kullanıcının kalıcı kararı: **her içerik aynı stilde ve aynı ayarda ç�
 2. **Küçük mekân** (oda, salon, sınıf) kareyi doldursun diye sahneye `yogun: 2` yazılır; `k` yine 4,5 kalır. Örnek: `sahneler/gazino.js`, `sahneler/okul.js`.
 3. **İnsanlar yuvarlak hatlı:** `yogun` sahnede baş, saç, omuz ve çanta kutu değil `m.yumru`, `m.halka`, `m.sac` ile kurulur.
 4. **Açı tek:** hep aynı izometrik bakış, baştan sona tek geniş plan. Yakınlaşma ve kesme yok.
-5. **Işık loş:** karanlık içinde birkaç sıcak ışık, uzaklaştıkça söner.
+5. **Işık loş:** karanlık içinde birkaç sıcak ışık, uzaklaştıkça söner. Ana mekân aydınlık, çevresi karanlık ve soluk; geçiş keskin değil yumuşak: ışık kenardan dışarı taşar, uzaklaştıkça kararır (`odak`, `odakM`; örnek `sahneler/salon.js`).
 6. **Referans verildiyse ona sadık kal,** kafadan nesne ekleme.
 7. **Sıra:** önce durağan görsel, onaydan sonra video. Video her zaman üçlü gider: video, kapak, açıklama.
 
