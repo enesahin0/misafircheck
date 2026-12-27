@@ -159,5 +159,5 @@
     // yüzler okunsun: ana kişinin üstünde çok kısık, sıcak dolgu; açılan kapıdan görünen sokağa solgun ışık
     L.push({ p: [E.x - .7, E.y - .8, 2.3], c: [.20, .155, .11], r: 3, near: .9 }, { p: [1.5, 6.6, 2.4], c: [.17, .18, .23], r: 3.4, near: .8 });
   };
-  FILM.OLAY.salon = { sahne: 'salon', ad: 'Salon', not: '3 grup girer, 11 şişe, 16 masadan kalkar, 24 yerine oturur, 41 taburedeki savrulur, 45 düşer, 50 kapıdan sokağa, 57 son yudum', kur() { }, ciz, sesler() { }, akis, yer, cuce, OTUR, BARDA };
+  FILM.OLAY.salon = { sahne: 'salon', ad: 'Salon', not: '3 grup girer, 11 şişe, 16 masadan kalkar, 24 yerine oturur, 41 taburedeki savrulur, 45 düşer, 50 kapıdan sokağa, 57 son yudum', kur() { }, ciz, sesler() { }, akis, yer, cuce, OTUR, BARDA, p: { D, SAPKA, kisi, cizK, el, iz1, sesli, devir, c3 } };
 }

@@ -1,12 +1,13 @@
 // Düello: kasaba sokağı, güneşli gün. Yerleşim kullanıcının verdiği sahneden çözüldü (kroki: YER).
-// Sokak x boyunca uzanır: sağ üst uçta beyaz kilise ile gri ev, sol alt uçta ahşap kapı, rüzgâr gülü, atlar. Sol üst kenar CITY MARSHALL ile GENERAL MERCHANDISE.
-// Kameraya yakın kenardaki verandalı evin gövdesi alçak kesiktir: yoksa sokağın önünü kapatır.
+// Sokak x boyunca uzanır, sağ uçta kadrajdan çıkar; ortası düello için boştur. Üst sıra: ahır, CITY MARSHALL, GENERAL MERCHANDISE, beyaz kilise. Alt sıra: verandalı ev, gri ev. Sol uçta ahşap kapı, rüzgâr gülü, atlar.
+// Kameraya yakın sıradaki evlerin gövdesi alçak kesiktir: yoksa sokağın önünü kapatır.
 {
   const PI = Math.PI, GS = { mat: MAT.GOLGESIZ }, YG = 1.5, { atY, cati, fici, sandik, teker, odun, HR, izz } = SALON_DIS.p;
   const YER = {
-    kilise: [6.5, 0, 14.5, 5], kuleTaban: [5.9, 1.5, 7.9, 3.5], sundurma: [4.3, 1.1, 5.9, 3.9], merdiven: [2.7, 1.3, 4.3, 3.7], gri: [7.2, -5.6, 13, -.5],
-    general: [-1.2, 6, 4.2, 11], marshall: [-5.9, 6, -1.5, 11], ahir: [-10.4, 6.6, -5.7, 11.6], veranda: [-5.5, -6.4, 1.5, -4.7], ev: [-5.5, -8.7, 1.5, -6.4],
-    kapi: [-8.5, -4.2, .5], gul: [-9.7, 4.3], atlar: [[-7.1, 1.7], [-6.9, 3.6]], fotograf: [-3.7, -3.2]
+    kilise: [6.5, 0, 14.5, 5], kuleTaban: [5.9, 1.5, 7.9, 3.5], sundurma: [4.3, 1.1, 5.9, 3.9], merdiven: [2.7, 1.3, 4.3, 3.7], gri: [1.9, -7.7, 6.3, -4.7], kiliseYer: [4.9, 1.2], // kilise -x'e bakar kurulur, x ile y yer değiştirip buraya oturur
+   
+    general: [-1.2, 6, 4.2, 11], marshall: [-5.9, 6, -1.5, 11], ahir: [-10.4, 6.6, -5.7, 11.6], veranda: [-5.5, -6.4, 1.5, -4.7], ev: [-5.5, -8.2, 1.5, -6.4],
+    kapi: [-8.5, -4.2, .5], gul: [-9.4, 3.7], atlar: [[-7.1, 1.7], [-6.9, 3.6]], fotograf: [-2.9, -3.5]
   };
   const BEYAZ = rgb(196, 190, 176), GRI = rgb(140, 138, 126), KAHVE = rgb(118, 84, 60), KOYU = rgb(92, 68, 54), KUM = rgb(166, 128, 94), AH = rgb(128, 98, 72), AH2 = rgb(88, 66, 52), AH3 = rgb(160, 124, 88), DEMIR = rgb(50, 50, 56), CAM = rgb(58, 62, 66), SAMAN = rgb(188, 154, 88), IC = rgb(34, 28, 28);
   const DAR = { M: '#...###.###.#.##...##...#', N: '#..###.######.###..#', H: '#.##.#####.##.#', A: '.#.#.#####.##.#', R: '##.#.###.#.##.#', S: '.###...#...###.', D: '##.#.##.##.###.', I: '#####' }, HF = h => DAR[h] || HR(h); // dar tabela harfleri
@@ -21,7 +22,7 @@
   const alinlik = (m, x, y0, y1, z, H, C) => { const c = (y0 + y1) / 2, n = Math.ceil(H / .3); m.quad([x, y1, z], [x, y0, z], [x, c, z + H], [x, c, z + H], C, { n: [-1, 0, 0] }); for (let i = 0; i < n; i++) { const q = i * .3 / H, w = (y1 - y0) / 2 * (1 - q); if (w > .1) duzYan(m, x)(c - w, c + w, z + i * .3, z + i * .3 + .085, .014, TON(C, .72)); } };
 
   function kilise(S) {
-    const m = S.m, r = rng(12), [x0, y0, x1, y1] = YER.kilise, G = duzYan(m, x0), F = duzOn(m, y0), h = 4.3, P = rgb(214, 208, 194), CT = rgb(126, 116, 100);
+    const m = S.m, n0 = m.a.length, b0 = S.boxes.length, l0 = S.lights.length, r = rng(12), [x0, y0, x1, y1] = YER.kilise, G = duzYan(m, x0), F = duzOn(m, y0), h = 4.3, P = rgb(214, 208, 194), CT = rgb(126, 116, 100);
     kutle(S, m, 10, x0, y0, x1, y1, h, BEYAZ); kapla(G, y0, y1, 0, h, BEYAZ, r); kapla(F, x0, x1, 0, h, TON(BEYAZ, .94), r); alinlik(m, x0 - .01, y0, y1, h, 2.5, BEYAZ); besik(m, x0, x1, y0, y1, h, 2.5, CT, r, { id: 11, P });
     for (const y of [y0 + .1, y1 - .1]) G(y - .1, y + .1, 0, h, .04, P); pencere(G, .76, 1.75, .74, 1.7, P, { perde: 1 }); pencere(G, 4.24, 1.75, .74, 1.7, P, { perde: 1 });
     { // çan kulesi: gövde, açık köşk, çan, kırma külah
@@ -42,14 +43,14 @@
       const n = 5; for (let i = 0; i < n; i++) { const x = lerp(M[2], M[0], i / n), z = Z * (1 - (i + 1) / (n + 1)); m.box(lerp(M[2], M[0], (i + 1) / n), M[1], 0, x, M[3], z, TON(GRI, .82), { top: TON(GRI, 1.16) }); } S.boxes.push([M[0], M[1], -1, M[2], M[3], .5]);
       for (const y of [M[1] - .06, M[3] + .06]) { m.beam([a + .1, y, Z + .92], [M[0], y, .98], .055, .055, P); m.beam([a + .1, y, Z + .12], [M[0], y, .16], .035, .035, P); m.box(M[0] - .09, y - .09, 0, M[0] + .09, y + .09, 1.12, P); for (let i = 1; i < 7; i++) { const x = lerp(a + .1, M[0], i / 7), z = lerp(Z, .06, i / 7); m.beam([x, y, z], [x, y, z + .88], .028, .028, P, GS); } }
     }
-    // fıçılar, üstünde saman balyası, saksı çalısı, odun
-    for (const [x, y, k] of [[5.75, 4.55, 1.12], [5.7, 5.25, 1.12], [5.05, 5.1, 1.02]]) fici(m, x, y, k); m.yumru(5.42, 4.25, .88, 6.08, 5.5, 1.3, SAMAN); odun(m, 5.4, 6.05, 5, 3, .7);
+    const [DX, DY] = YER.kiliseYer, a = m.a; for (let i = n0; i < a.length; i += STRIDE) { [a[i], a[i + 1]] = [a[i + 1] + DX, a[i] + DY]; [a[i + 3], a[i + 4]] = [a[i + 4], a[i + 3]]; }
+    for (let i = b0; i < S.boxes.length; i++) { const [x, y, z, X, Y, Z] = S.boxes[i]; S.boxes[i] = [y + DX, x + DY, z, Y + DX, X + DY, Z]; } for (let i = l0; i < S.lights.length; i++) { const q = S.lights[i].p; q.splice(0, 2, q[1] + DX, q[0] + DY); }
+    for (const [x, y, k] of [[4.85, 5.35, 1.02], [5.5, 5.75, 1.12], [4.95, 6.15, 1.12]]) fici(m, x, y, k); m.yumru(4.6, 5.5, .9, 5.8, 6.4, 1.3, SAMAN); // fıçılar, üstünde saman balyası
   }
-  function gri(S) {
-    const m = S.m, r = rng(33), [x0, y0, x1, y1] = YER.gri, G = duzYan(m, x0), h = 5.7, P = rgb(104, 98, 84), K = TON(GRI, .62); kutle(S, m, 20, x0, y0, x1, y1, h, GRI); kapla(G, y0, y1, 0, h, GRI, r); kapla(duzOn(m, y0), x0, x1, 0, h, TON(GRI, .9), r);
-    m.id = 21; { const c = (y0 + y1) / 2; cati(m, [x0 - .3, y0 - .3, h - .05], [x0 - .3, y1 + .3, h - .05], [x0 + 2.9, y1 + .3, h + 1.7], [x0 + 2.9, y0 - .3, h + 1.7], rgb(112, 102, 90), r); cati(m, [x1 + .3, y0 - .3, h - .05], [x1 + .3, y1 + .3, h - .05], [x0 + 2.9, y1 + .3, h + 1.7], [x0 + 2.9, y0 - .3, h + 1.7], rgb(112, 102, 90), r, { ara: 1 }); } m.id = 0; m.box(x0 - .34, y0 - .3, h - .16, x0 - .26, y1 + .3, h - .02, TON(GRI, 1.15));
-    for (const y of [-1.65, -4.1]) pencere(G, y, 3.55, .74, 1.4, P, { perde: 1 }); G(-3.36, -2.34, 0, 2.5, .03, P); G(-3.24, -2.46, .3, 2.36, .045, TON(P, .8)); G(-3.12, -2.58, 1.2, 2.2, .055, CAM, .02); G(-2.88, -2.82, 1.2, 2.2, .06, TON(P, .8)); G(-3.12, -2.58, 1.66, 1.73, .06, TON(P, .8)); G(y1 - .16, y1, 0, h, .04, TON(GRI, 1.15));
-    m.box(6.3, -5.4, 0, x0, -2.2, .34, K, { top: TON(GRI, .92) }); m.box(5.9, -4.6, 0, 6.3, -2.6, .17, K, { top: TON(GRI, .92) }); odun(m, 6.45, -5.3, 4, 2, .6); m.yumru(5.95, -1.5, 0, 6.5, -.95, .42, SAMAN);
+  function gri(S) { // verandalı evin yanındaki gri ev: kapısı sokağa bakar, gövdesi alçak kesik
+    const m = S.m, r = rng(33), E = YER.gri, w = .16, zk = .74, K = TON(GRI, .62), P = rgb(104, 98, 84); m.id = 20; m.box(E[0], E[1], 0, E[2], E[3], .08, K, { top: TON(GRI, .6) }); m.id = 0; for (let v = E[1]; v < E[3]; v += .34) m.quad([E[0], v, .1], [E[2], v, .1], [E[2], v + .08, .1], [E[0], v + .08, .1], TON(GRI, .44), { n: [0, 0, 1], ...GS });
+    m.id = 21; for (const [a, b, c, d] of [[E[0], E[1], E[2], E[1] + w], [E[0], E[1], E[0] + w, E[3]], [E[2] - w, E[1], E[2], E[3]], [E[0], E[3] - w, 3.6, E[3]], [4.6, E[3] - w, E[2], E[3]]]) { m.box(a, b, 0, c, d, zk, GRI, { top: TON(GRI, 1.2) }); S.boxes.push([a, b, -1, c, d, zk]); } m.id = 0; kapla(duzOn(m, E[1]), E[0], E[2], 0, zk, GRI, r); kapla(duzYan(m, E[0]), E[1], E[3], 0, zk, GRI, r); for (const x of [3.6, 4.6]) m.box(x - .08, E[3] - .2, 0, x + .08, E[3] + .04, zk + .12, P);
+    m.box(2.7, E[3], 0, 5.5, E[3] + .8, .3, K, { top: TON(GRI, .92) }); m.box(3.3, E[3] + .8, 0, 4.9, E[3] + 1.15, .15, K, { top: TON(GRI, .92) }); odun(m, 5.7, E[3] + .1, 4, 2, .6);
   }
   // iki katlı kasaba evi, yüzü -y. Üst kat duvarı düz alınlı
   function cephe(S, k, o) {
@@ -60,7 +61,7 @@
   const tabela = (m, x, y, z0, z1, w, L, c = [68, 50, 40], yz = [236, 206, 150]) => { const F = duzOn(m, y - .07); m.box(x - w / 2, y - .07, z0, x + w / 2, y, z1, rgb(...c), GS); const k = TON(rgb(...yz), .66); F(x - w / 2, x + w / 2, z1 - .07, z1, .01, k); F(x - w / 2, x + w / 2, z0, z0 + .07, .01, k); const n = L.length, H = (z1 - z0 - .14) / n; L.forEach((t, i) => yaz(F, x, z1 - .07 - i * H - (H - 5 * PZ) / 2, t, rgb(...yz), .02)); };
   function dukkanlar(S) {
     cephe(S, 'marshall', { id: 30, h: 7, c: KOYU, P: rgb(122, 94, 72), ek(m, F, Y, r, { x0, x1, y0 }) {
-      const c = (x0 + x1) / 2; for (const s of [-1, 1]) pencere(F, c + s * 1.1, 3.75, .62, 1.35, rgb(116, 90, 68)); tabela(m, c, y0 - .02, 5.45, 6.75, 3.5, ['CITY', 'MARSHALL'], [58, 44, 38]);
+      const c = (x0 + x1) / 2; for (const s of [-1, 1]) pencere(F, c + s * 1.1, 3.75, .62, 1.35, rgb(116, 90, 68)); tabela(m, c + .32, y0 - .02, 5.45, 6.75, 3.5, ['CITY', 'MARSHALL'], [58, 44, 38]);
       m.id = 31; m.box(x0, y0 - 1.5, 2.72, x1, y0, 2.8, AH2, GS); m.id = 32; cati(m, [x0 - .1, y0 - 1.6, 2.8], [x1, y0 - 1.6, 2.8], [x1, y0, 3.2], [x0 - .1, y0, 3.2], rgb(110, 90, 74), r, { mat: GS }); m.id = 0; m.box(x0, y0 - 1.5, 0, x1, y0, .16, AH2, { top: TON(AH, .9) }); for (const x of [x0 + .1, c - .7, c + .8, x1 - .1]) m.box(x - .07, y0 - 1.46, .16, x + .07, y0 - 1.32, 2.72, AH);
       F(c - .52, c + .52, .16, 2.4, .03, AH2); F(c - .42, c + .42, .16, 2.3, .05, rgb(70, 52, 44)); F(c - .3, c + .3, 1.3, 2.1, .06, CAM, .02); for (const s of [-1, 1]) pencere(F, c + s * 1.4, 1, .8, 1.1, rgb(116, 90, 68)); m.box(x0 + .3, y0 - .55, .16, x0 + 1.4, y0 - .15, .6, AH); m.box(x0 + .3, y0 - .2, .6, x0 + 1.4, y0 - .12, 1.05, AH);
     } });
@@ -93,7 +94,7 @@ m.at(-6.5, -5.5, 0, 1.2, t => { const c = rgb(150, 108, 72); t.box(-1, -.34, 0, 
     const m = S.m, [X, a, b] = YER.kapi, K = duzYan(m, X - .08); for (const y of [a, b]) { m.beam([X, y, 0], [X, y, 4.6], .1, .085, AH3); } for (const [z, e] of [[4.35, .6], [3.15, .6]]) m.beam([X, a - e, z], [X, b + e, z], .07, .07, AH3); for (const s of [[a, 1], [b, -1]]) m.beam([X, s[0], 2.45], [X, s[0] + s[1] * .7, 3.1], .05, .05, AH3);
     for (const [y0, y1, z0, z1] of [[a + .5, b - .5, 3.4, 4.05], [a + 1, b - 1, 2.35, 2.85]]) { m.box(X - .05, y0, z0, X + .05, y1, z1, rgb(118, 82, 58)); duzYan(m, X - .05)(y0, y1, (z0 + z1) / 2 - .03, (z0 + z1) / 2 + .04, .02, rgb(84, 58, 46)); for (const y of [y0 + .2, y1 - .2]) m.beam([X, y, z1], [X, y, z1 + .32], .015, .015, DEMIR, GS); }
     const [x, y] = YER.gul, H = 7.6, g = z => lerp(1.15, .34, z / H); for (const s of [-1, 1]) for (const t of [-1, 1]) m.beam([x + s * 1.15, y + t * 1.15, 0], [x + s * .34, y + t * .34, H], .075, .06, AH2); const Z = [.2, 2.9, 5.2, 6.9]; for (let i = 0; i < Z.length; i++) { const p = g(Z[i]); for (const s of [-1, 1]) { m.beam([x - p, y + s * p, Z[i]], [x + p, y + s * p, Z[i]], .045, .045, AH2); m.beam([x + s * p, y - p, Z[i]], [x + s * p, y + p, Z[i]], .045, .045, AH2); } if (i < Z.length - 1) { const q = g(Z[i + 1]); for (const s of [-1, 1]) { m.beam([x - p, y + s * p, Z[i]], [x + q, y + s * q, Z[i + 1]], .03, .03, AH2); m.beam([x + p, y + s * p, Z[i]], [x - q, y + s * q, Z[i + 1]], .03, .03, AH2); m.beam([x + s * p, y - p, Z[i]], [x + s * q, y + q, Z[i + 1]], .03, .03, AH2); m.beam([x + s * p, y + p, Z[i]], [x + s * q, y - q, Z[i + 1]], .03, .03, AH2); } } } m.box(x - .5, y - .5, H - .08, x + .5, y + .5, H, AH); S.boxes.push([x - .9, y - .9, -1, x + .9, y + .9, 6]);
-    const cit = (P, n) => { for (let k = 0; k < P.length - 1; k++) { const [c, d] = P[k], [e, f] = P[k + 1]; for (let i = 0; i <= n; i++) m.box(lerp(c, e, i / n) - .07, lerp(d, f, i / n) - .07, 0, lerp(c, e, i / n) + .07, lerp(d, f, i / n) + .07, 1.2, AH); for (const z of [.35, .7, 1.05]) m.beam([c, d, z], [e, f, z], .04, .04, AH2); } }; cit([[X, a - .3], [X, a - 8.5]], 4); cit([[X, b + .3], [X - .1, 2.9]], 1);
+    const cit = (P, n) => { for (let k = 0; k < P.length - 1; k++) { const [c, d] = P[k], [e, f] = P[k + 1]; for (let i = 0; i <= n; i++) m.box(lerp(c, e, i / n) - .07, lerp(d, f, i / n) - .07, 0, lerp(c, e, i / n) + .07, lerp(d, f, i / n) + .07, 1.2, AH); for (const z of [.35, .7, 1.05]) m.beam([c, d, z], [e, f, z], .04, .04, AH2); } }; cit([[X, a - .3], [X, a - 8.5]], 4); cit([[X, b + .3], [X - .1, 2.4]], 1);
     { const q = -5.55; for (const y of [1.7, 3]) m.beam([q, y, 0], [q, y, 1.05], .07, .06, AH2); m.beam([q, 1.5, 1], [q, 3.2, 1], .07, .07, KUM); } for (const [x, y] of [[-6.05, 2.15]]) m.yumru(x - .3, y - .25, 0, x + .3, y + .25, .36, SAMAN); sandik(m, -6.5, 5, 0, .7, .75, AH);
   }
   function makine(S) { // fotoğrafçının sandık makinesi: ahşap ayak, dört kıvrık bacak, öne bakan yuvarlak ağız
@@ -107,26 +108,26 @@ m.at(-6.5, -5.5, 0, 1.2, t => { const c = rgb(150, 108, 72); t.box(-1, -.34, 0, 
     const [x, y] = YER.gul, z = 8.7, N = V.norm([-.86, -.5, 0]), U = [N[1], -N[0], 0], a0 = t * .55 + Math.sin(t * .23) * .5, C = [x + N[0] * .3, y + N[1] * .3, z], P = (a, q) => [C[0] + U[0] * Math.cos(a) * q, C[1] + U[1] * Math.cos(a) * q, C[2] + Math.sin(a) * q], K = rgb(48, 44, 44); m.id = 0; m.beam([x, y, 7.6], [x, y, z], .07, .06, AH2); m.beam([x, y, z], C, .08, .08, K);
     for (let i = 0; i < 12; i++) { const a = a0 + i / 12 * 2 * PI, w = .16; m.quad(P(a - w * .55, .72), P(a + w * .55, .72), P(a + w, 1.42), P(a - w, 1.42), TON(K, i & 1 ? 1.25 : 1), { n: N, ...GS }); m.beam(P(a, .1), P(a, .8), .02, .02, K, GS); m.beam(P(a, .72), P(a + PI / 6, .72), .022, .022, K, GS); } };
 
-  const TOZ = [[164, 144, 118], [172, 152, 125], [180, 160, 132], [187, 167, 139], [194, 174, 146]], OTLU = [[130, 114, 84], [138, 122, 90], [146, 129, 96], [153, 136, 102], [160, 143, 109]], TEPE = [[132, 112, 86], [140, 120, 93], [148, 127, 100], [156, 135, 107], [163, 142, 114]];
+  const TOZ = [[164, 144, 118], [172, 152, 125], [180, 160, 132], [187, 167, 139], [194, 174, 146]], OTLU = [[118, 104, 74], [126, 111, 79], [133, 117, 84], [140, 123, 90], [147, 130, 96]], TEPE = [[116, 98, 72], [124, 106, 78], [131, 112, 84], [138, 118, 90], [145, 125, 96]];
   YAYA.duello = { YER, atlar, gul };
   yayaSahne('duello', {
     yogun: YG, baslik: 'Düello', ipucu: 'Rüzgâr gülü döner, sokak susar.', mode: 'gun', sinir: [-12, 7, -4.5, 4.2], kamS: [-6, 6, -6, 6], toz: rgb(188, 158, 122), esinti: .5, soguk: 0, buz: 0,
-    vakit: { gun: { ad: 'Gün ışığı', e: { ...YVS, roof: -1, sun: V.norm([-.5, .3, .82]), sunC: [.92, .78, .58], sky: [.42, .42, .45], gnd: [.32, .28, .24], lamp: .3, amb: .6, doy: .98, cloud: .5, sis: [.46, .40, .34, .35], sisA: [20, 70, -99, -98], vig: .42 } } },
+    vakit: { gun: { ad: 'Gün ışığı', e: { ...YVS, roof: -1, sun: V.norm([-.42, -.5, .8]), sunC: [.92, .78, .58], sky: [.42, .42, .45], gnd: [.32, .28, .24], lamp: .3, amb: .6, doy: .98, cloud: .5, sis: [.46, .40, .34, .35], sisA: [20, 70, -99, -98], vig: .42 } } },
     ham(u, v) { return smooth(15, 36, v + NO.n(u * .1, 3) * 6) * 7 * (.7 + .6 * NO.n(u * .06 + 4, v * .05)) + smooth(-13, -30, u) * smooth(-14, 4, v) * 3.4 - smooth(-19, -40, v) * 3; },
     yer(u, v, x, y, d, s, g) {
-      const n = NO.n(x * .3 + 5, y * .3), k = NO.n(x * 1.1, y * 1.1 + 7), yl = Math.abs(y + 1.1 + (x < -9 ? Math.sin((x + 9) * .12) * 5 : 0)), kas = smooth(-12.5, -8.5, x) * smooth(-9.6, -5.4, y + (n - .5) * 3) * (1 - smooth(8, 12, x)), ot = smooth(3.4, 6, yl + (n - .5) * 3) * (1 - kas); if (v > 15) return firca(TEPE, u, v, g, .2, .8);
-      const T = firca(TOZ, u, v, g, .2, .7), O = firca(OTLU, u, v, g, .3, 1), iz = Math.abs(y) < 9 ? Math.min(Math.abs(yl - .75), 9) < .14 : 0, q = (iz ? .93 : 1) * (k > .66 ? 1.04 : 1); return T.map((c, i) => lerp(c, O[i], ot) * q);
+      const n = NO.n(x * .3 + 5, y * .3), k = NO.n(x * 1.1, y * 1.1 + 7), yl = Math.abs(y + 1.1 + (x < -9 ? Math.sin((x + 9) * .12) * 5 : 0)), kas = smooth(-12.5, -8.5, x) * smooth(-9.6, -5.4, y + (n - .5) * 3) * (1 - smooth(8.5, 12.5, x)) * (1 - smooth(5, 9, y + (n - .5) * 3)), ot = smooth(3.9, 5.4, yl + (n - .5) * 2.4) * (1 - kas), te = smooth(12, 19, v + (n - .5) * 9), E = te > 0 ? firca(TEPE, u, v, g, .2, .8) : 0;
+      const T = firca(TOZ, u, v, g, .2, .7), O0 = firca(OTLU, u, v, g, .3, 1), O = E ? O0.map((c, i) => lerp(c, E[i], te)) : O0, iz = Math.abs(y) < 9 ? Math.min(Math.abs(yl - .75), 9) < .14 : 0, q = (iz ? .93 : 1) * (k > .66 ? 1.04 : 1); return T.map((c, i) => lerp(c, O[i], ot) * q);
     },
     kur(S) {
       const m = S.m, r = rng(77); kilise(S); gri(S); dukkanlar(S); veranda(S); kuzey(S); makine(S);
       // saman kırıntısı, çakıl
-      for (let i = 0; i < 90; i++) { const x = lerp(-8, 5, r()), y = lerp(-4.4, 4.2, r() * r()); m.beam([x, y, .02], [x + (r() - .5) * .3, y + (r() - .5) * .3, .03], .014, .014, TON(SAMAN, .8 + r() * .4), GS); } for (let i = 0; i < 150; i++) { const x = lerp(-24, 7, r()), y = lerp(-28, 5, r()); if (x > -6 && x < 2 && y > -10.4 && y < -4.4) continue; const q = .03 + r() * .06; m.box(x - q, y - q, groundH(x, y) - .02, x + q, y + q, groundH(x, y) + q * 1.3, TON(rgb(158, 134, 108), .75 + r() * .45), GS); }
-      for (const [x, y, t, k] of [[5.75, 3.95, 'bodur', .55], [5.6, -.1, 'bodur', .62], [6.1, .35, 'bodur', .6], [-8.9, -5.4, 'diken', .8], [-9.4, 6.9, 'diken', .8]]) S.cali(t, ...UV(x, y), k, x * 7 + 90 | 0);
-      for (let i = 0, n = 0; i < 900 && n < 38; i++) { const u = lerp(-15, 15, r()), v = r() < .7 ? lerp(-30, -9.5, r()) : lerp(14, 32, r()), [x, y] = XY(u, v); if (x > -6.4 && x < 2.4 && y > -11 && y < 7 || Math.abs(y + 1.1) < 2.4 && x < -8 || !S.bos(x, y, .9)) continue; S.cali(['geven', 'diken', 'kuru', 'cal'][i % 4], u, v, .4 + r() * .35, 200 + i); n++; }
+      for (let i = 0; i < 90; i++) { const x = lerp(-8, 11, r()), y = lerp(-4.4, 4.2, r() * r()); m.beam([x, y, .02], [x + (r() - .5) * .3, y + (r() - .5) * .3, .03], .014, .014, TON(SAMAN, .8 + r() * .4), GS); } for (let i = 0; i < 150; i++) { const x = lerp(-24, 14, r()), y = lerp(-28, 5, r()); if (x > -6 && x < 7.4 && y > -9 && y < -4.4) continue; const q = .03 + r() * .06; m.box(x - q, y - q, groundH(x, y) - .02, x + q, y + q, groundH(x, y) + q * 1.3, TON(rgb(158, 134, 108), .75 + r() * .45), GS); }
+      for (const [x, y, t, k] of [[9.5, 6.9, 'bodur', .6], [10.3, 7.3, 'bodur', .55], [-8.9, -5.4, 'diken', .8], [-9.4, 6.9, 'diken', .8]]) S.cali(t, ...UV(x, y), k, x * 7 + 90 | 0);
+      for (let i = 0, n = 0; i < 900 && n < 38; i++) { const u = lerp(-15, 15, r()), v = r() < .7 ? lerp(-30, -9.5, r()) : lerp(14, 32, r()), [x, y] = XY(u, v); if (x > -6.4 && x < 8 && y > -10 && y < 7 || Math.abs(y + .4) < 5 && x > 0 || Math.abs(y + 1.1) < 2.4 && x < -8 || !S.bos(x, y, .9)) continue; S.cali(['geven', 'diken', 'kuru'][i % 3], u, v, .4 + r() * .35, 200 + i); n++; }
       let id = 60; for (const [x, y, R] of [[-9.6, -10.5, .5], [-4.4, -15.4, .7], [3.6, -13.2, .45], [-13.4, -7.6, .4], [5.6, -8.6, .5], [-9.4, -20, .8]]) { m.id = id++; rock(m, x, y, groundH(x, y) - .08, R, id, { c: rgb(150, 128, 104), sz: .8 }); } m.id = 0;
-      for (const [u, v, h, s] of [[-9.4, 22, 3.8, 1], [-6.9, 24.4, 4.4, 2], [-3.6, 23, 3.6, 3], [-1.4, 26.4, 4.4, 4], [5.6, 27, 4, 5], [8.4, 25.4, 3.6, 6], [2.4, 29, 4.2, 7], [-9.8, 28, 4.4, 8]]) S.agac(saricam, u, v, h, 300 + s, { r: .2 });
+      for (const [u, v, h, s] of [[-8.6, 28.5, 3, 1], [-5.4, 31, 3.4, 2], [-1.2, 29.6, 2.8, 3], [3.8, 32, 3.3, 5], [8.6, 29, 3, 6]]) S.agac(saricam, u, v, h, 300 + s, { r: .13 });
     },
-    oyuncu: () => ({ x: -3.4, y: 0, h: 0 }), kurD(g, D) { D.ben.gizli = 1; }, olay() { }, kam: () => [-.9, .9, 1.6], sesler() { },
-    ciz(g, m, soft, L) { atlar(m, g.t); gul(m, g.t); }
+    oyuncu: () => ({ x: -3.4, y: 0, h: 0 }), kurD(g, D) { D.ben.gizli = 1; }, olay() { }, kam: () => [5.4, 6.6, 1.6], sesler() { },
+    ciz(g, m, soft, L) { const F = typeof FILM !== 'undefined' && FILM.OLAY[FILM.olay]; if (F && F.sahne === 'duello') F.ciz(g, m, soft, L); atlar(m, g.t); gul(m, g.t); }
   });
 }
