@@ -15,13 +15,13 @@ class Koreo {
     for (let k = 0; k < 60; k++) for (let i = 1; i < P.length - 1; i++) { const n = [(P[i - 1][0] + P[i + 1][0]) / 2, (P[i - 1][1] + P[i + 1][1]) / 2], u = this.uzak(...n); if (u >= r || u >= this.uzak(...P[i])) P[i] = n; } return P;
   }
   static bol(P, a) { const O = [P[0]]; for (let i = 1; i < P.length; i++) { const p = P[i - 1], s = P[i], L = Math.hypot(s[0] - p[0], s[1] - p[1]), n = Math.max(1, Math.round(L / a)); if (L > 1e-4) for (let k = 1; k <= n; k++) O.push([lerp(p[0], s[0], k / n), lerp(p[1], s[1], k / n)]); } return O; }
-  // Parçalardan iz: {ad, dur, h} durur, {ad, bit, h} o ana kadar durur, {ad, yol, hiz} yürür. Saniyede 30 örnek
+  // Parçalardan iz: {ad, dur, h} durur, {ad, bit, h} o ana kadar durur, {ad, yol, hiz} yürür; yola h yazılırsa yüzü hep o yana dönük, küçük adımlarla kayar. Saniyede 30 örnek
   static iz([x, y], h, L) {
     const D = 1 / 30, R = { x: [], y: [], h: [], f: [], g: [], s: [], b: [], P: L, bas: {} }, ac = a => Math.atan2(Math.sin(a), Math.cos(a)); let f = 0, g = 0;
     const yaz = (i, b) => { R.x.push(x); R.y.push(y); R.h.push(h); R.f.push(f); R.g.push(g); R.s.push(i); R.b.push(b); };
     L.forEach((p, i) => { const b = R.x.length * D; p.t0 = b; if (p.ad && R.bas[p.ad] === undefined) R.bas[p.ad] = b;
       if (p.yol) { const Q = Koreo.bol([[x, y], ...p.yol], .08), U = [0]; for (let k = 1; k < Q.length; k++) U.push(U[k - 1] + Math.hypot(Q[k][0] - Q[k - 1][0], Q[k][1] - Q[k - 1][1])); const T = U[U.length - 1], yer = s => { let k = 1; while (k < U.length - 1 && U[k] < s) k++; const w = clamp((s - U[k - 1]) / Math.max(1e-6, U[k] - U[k - 1]), 0, 1); return [lerp(Q[k - 1][0], Q[k][0], w), lerp(Q[k - 1][1], Q[k][1], w)]; }, hz = p.hiz || .9; let s = 0, n = 0, v = 0;
-        while (s < T - .01 && n++ < 9000) { const i2 = yer(Math.min(T, s + .3)), dh = Math.hypot(i2[0] - x, i2[1] - y) > .03 ? ac(Math.atan2(i2[1] - y, i2[0] - x) - h) : 0; h += clamp(dh * 7 * D, -4 * D, 4 * D); const he = Math.min(hz, Math.sqrt(1.6 * (T - s)) + .06) * Math.max(.12, Math.cos(clamp(dh, -1.5, 1.5))); v += clamp(he - v, -2.4 * D, 1.5 * D); s = Math.min(T, s + v * D); [x, y] = yer(s); f += v * D * 4.4; g += (clamp(v / .8, 0, 1) - g) * .25; yaz(i, b); } }
+        while (s < T - .01 && n++ < 9000) { const i2 = yer(Math.min(T, s + .3)), yan = p.h !== undefined, dh = yan ? ac(p.h - h) : Math.hypot(i2[0] - x, i2[1] - y) > .03 ? ac(Math.atan2(i2[1] - y, i2[0] - x) - h) : 0; h += clamp(dh * 7 * D, -4 * D, 4 * D); const he = Math.min(hz, Math.sqrt(1.6 * (T - s)) + .06) * (yan ? 1 : Math.max(.12, Math.cos(clamp(dh, -1.5, 1.5)))); v += clamp(he - v, -2.4 * D, 1.5 * D); s = Math.min(T, s + v * D); [x, y] = yer(s); f += v * D * 4.4; g += (clamp(v / .8, 0, 1) * (yan ? .55 : 1) - g) * .25; yaz(i, b); } }
       else { const n = Math.max(0, Math.round((p.bit !== undefined ? p.bit - b : p.dur) / D)); for (let k = 0; k < n; k++) { if (p.h !== undefined) h += clamp(ac(p.h - h) * 4 * D, -2.4 * D, 2.4 * D); g *= .8; yaz(i, b); } } p.t1 = R.x.length * D; });
     R.sure = R.x.length * D; return R;
   }
