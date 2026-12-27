@@ -1,0 +1,8 @@
+{
+  "ad": "Salon",
+  "boy": "9:16",
+  "altyazi": false,
+  "cekimler": [
+    { "sahne": "salon", "vakit": "gece", "olay": "salon", "an": 0, "sure": 59.45, "k": [4.5], "bak": [0, 0], "isik": {}, "gir": "karart", "cik": "karart" }
+  ]
+}
