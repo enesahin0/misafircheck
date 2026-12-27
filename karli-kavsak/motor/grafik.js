@@ -159,7 +159,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float nl=clamp(dot(n,-uLD)*1.5+.35,0.,1.),x=s/uLP.x,q0=m*nl*(1.-x*x);if(q0<.003)discard;vec3 q=p+n*.24;float occ=0.,st=max(.09,s/70.);
         for(int i=0;i<72;i++){float t=(float(i)+.5)*st;if(t>s-uLP.w||occ>.98)break;occ=max(occ,slab(q-uLD*t,7./(1.+t*.3)));}
         o=vec4(uLC*q0*(1.-occ),0);}`);
-    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;
+    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;uniform vec4 uOdk;uniform vec3 uOdM;
 #ifdef PERS
       uniform vec3 uTepe;
       // Sisin ardındaki dünya: gök ve üç kat tepe. Yön dünyaya bağlıdır, araba dönünce kayar.
@@ -201,6 +201,9 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         if(d>.99999)c=uzak(uv);else{float uz=(d*2.-1.)*ZR,k=smoothstep(uSisA.x,uSisA.y,uz);k*=.5+.5*k;c=mix(c,uzak(uv),floor(k*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
 #else
         if(d>.99999)c=uSis.rgb*.5*l4.a;else if(uSis.w>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float uz=dot(w.xy,vec2(-R.y,R.x)),k=max(smoothstep(uSisA.x,uSisA.y,uz)*.8,1.-smoothstep(uSisA.z,uSisA.w,w.z));if(uSisD>0.)k=clamp(k*(1.+uSisD*((vn(w.xy*.055-vec2(.16,.07)*uT)*.65+vn(w.xy*.15-vec2(.30,.10)*uT+5.)*.35)*2.-1.)),0.,1.);c=mix(c,uSis.rgb*l4.a,floor(k*uSis.w*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
+#endif
+#ifndef PERS
+        if(uOdM.y>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float u=length(max(max(uOdk.xy-w.xy,w.xy-uOdk.zw),0.)),k=1.-exp(-u*u/(uOdM.y*uOdM.y));k=clamp(k+(h1(vec3(floor(uv/uPx),2.))-.5)*.03*step(.02,k),0.,1.);float y=dot(c,vec3(.3,.59,.11));c=mix(c,mix(vec3(y),c,uOdM.z)*uOdM.x,k);} // odak: ana mekândan uzaklaştıkça yumuşakça kararır ve solar
 #endif
         c*=uTint;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));
         if(uPoz!=vec3(1,1,0)||uGol!=vec3(0)){c*=uPoz.x;float y=dot(c,vec3(.3,.59,.11));c+=uGol*(1.-smoothstep(0.,.42,y))*(.25+y*2.);c=max(vec3(0),(c-.20)*uPoz.y+.20);c=c*(1.-uPoz.z)+uPoz.z;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));} // film ayarı: pozlama, kontrast, siyah tabanı, gölge rengi
@@ -331,7 +334,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.compFbo());
-    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uPoz: s.env.poz || [1, 1, 0], uGol: s.env.gol || [0, 0, 0], uSisD: s.env.sisD || 0, uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uBuz: s.buz || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
+    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uPoz: s.env.poz || [1, 1, 0], uGol: s.env.gol || [0, 0, 0], uSisD: s.env.sisD || 0, uOdk: s.env.odak || [0, 0, 0, 0], uOdM: s.env.odakM || [1, 0, 1], uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uBuz: s.buz || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
     if (this.view === 0) {
       gl.bindTexture(gl.TEXTURE_2D, null); for (let i = 0; i < 4; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fC); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
