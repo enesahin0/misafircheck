@@ -3,8 +3,8 @@
 {
   const PI = Math.PI, GS = { mat: MAT.GOLGESIZ }, PX = p => (p - 560) * .0098, PY = p => (672 - p) * .0098, W = { x0: -4.95, x1: 4.75, y0: -4.9, y1: 4.9, h: 3.5 }, KAPI = [-.98, 1.08];
   const AH = rgb(112, 68, 42), AH2 = rgb(86, 50, 32), AH3 = rgb(146, 94, 56), KOYU = rgb(56, 34, 26), DUVAR = rgb(98, 62, 54), PIR = rgb(190, 146, 72), DEMIR = rgb(36, 32, 34), CUHA = rgb(36, 84, 62), PERDE = [rgb(128, 34, 36), rgb(168, 124, 66)];
-  const MASA = { kart: [PX(524), PY(774), 1.06], arka: [-1.95, PY(490), .68], yanU: [PX(802), PY(306), .52], yanA: [PX(306), PY(872), .56] };
-  const LAMBA = [[3.62, 2.75], [3.62, .75], [3.62, -1.35]], AVIZE = [[1.15, 1.3, 4.75]], APLIK = [['F', -2.05], ['F', 1.75], ['G', -2.75]];
+  const MASA = { kart: [-.8, PY(774), 1.06], arka: [-2.6, 1.75, .68], yanU: [1.75, PY(306), .52], yanA: [-3.1, -2.2, .56] };
+  const LAMBA = [[3.02, 2.75], [3.02, .75], [3.02, -1.35]], AVIZE = [[1.15, 1.3, 4.75]], APLIK = [['F', -2.05], ['F', 1.75], ['G', -2.75]];
 
   const sandalye = (m, x, y, h, c = AH3) => m.at(x, y, 0, h, t => { // oturan +x yönüne bakar, sırtlık arkada
     t.yumru(-.2, -.2, .41, .2, .2, .47, c); for (const [a, b] of [[-.16, -.16], [-.16, .16], [.16, -.16], [.16, .16]]) t.beam([a, b, .42], [a * 1.15, b * 1.15, 0], .024, .02, TON(c, .75));
@@ -36,7 +36,7 @@
     for (const [k, u] of APLIK) { const K = k === 'F' ? F : G, p = k === 'F' ? [u, W.y1 - .2] : [W.x1 - .2, u]; K(u - .07, u + .07, 1.86, 2.1, .05, PIR); m.beam(k === 'F' ? [u, W.y1, 1.94] : [W.x1, u, 1.94], [...p, 2], .025, .025, PIR); m.box(p[0] - .05, p[1] - .05, 1.98, p[0] + .05, p[1] + .05, 2.06, PIR); m.box(p[0] - .055, p[1] - .055, 2.06, p[0] + .055, p[1] + .055, 2.26, rgb(255, 196, 112), { emis: .85, ...GS }); S.lights.push({ p: [p[0] - (k === 'G' ? .35 : 0), p[1] - (k === 'F' ? .35 : 0), 2.15], c: [.34, .23, .13], r: 3, near: .5 }); }
   }
   function bar(S) {
-    const m = S.m, r = rng(8), x0 = PX(900) - .02, x1 = x0 + .62, y0 = PY(876), y1 = PY(351), G = duzYan(m, x0);
+    const m = S.m, r = rng(8), x0 = 2.7, x1 = x0 + .62, y0 = PY(876), y1 = PY(351), G = duzYan(m, x0);
     m.id = 20; m.box(x0 + .05, y0, 0, x1, y1, 1.02, AH2); m.box(x0 - .06, y0 - .08, 1.02, x1 + .04, y1 + .08, 1.1, AH3); m.id = 0; S.boxes.push([x0, y0, -1, x1, y1, 1.1]);
     { const K = duzYan(m, x0 + .05), n = 7, w = (y1 - y0) / n; for (let i = 0; i < n; i++) { K(y0 + i * w + .07, y0 + (i + 1) * w - .07, .22, .92, .02, AH); K(y0 + i * w + .16, y0 + (i + 1) * w - .16, .34, .8, .03, TON(AH, .74)); } K(y0, y1, 0, .14, .03, KOYU); } m.beam([x0 - .1, y0 + .05, .2], [x0 - .1, y1 - .05, .2], .025, .025, PIR); // ayak demiri
     for (let i = 0; i < 26; i++) { const y = lerp(y0 + .2, y1 - .2, i / 25); if (LAMBA.some(l => Math.abs(l[1] - y) < .2)) continue; bardak(m, x0 + .42, y, 1.1, null, .042, .12); if (i % 2) bardak(m, x0 + .3, y + .06, 1.1, null, .042, .12); }
@@ -44,7 +44,7 @@
     // arkadaki raflar: aynanın iki yanında şişeler
     const X = W.x1, a = -1.95, b = 3.1, K = duzYan(m, X); m.id = 21; m.box(X - .34, a, 0, X, b, .95, AH2, { top: AH3 }); m.box(X - .1, a, .95, X, b, 3, KOYU); for (const y of [a, 0 - .02, 1.16, b - .1]) m.box(X - .32, y, .95, X, y + .1, 3, AH); m.box(X - .38, a - .06, 2.96, X, b + .06, 3.1, AH3); m.id = 0; for (const z of [1.42, 1.92, 2.42]) for (const [c, d] of [[a + .1, -.02], [1.26, b - .1]]) { m.box(X - .3, c, z, X - .02, d, z + .05, AH3); for (let y = c + .12; y < d - .06; y += .15 + r() * .05) if (r() < .9) sise(m, X - .19, y, z + .05, CAM_[(r() * 5) | 0], .26 + r() * .1); }
     K(.1, 1.14, 1.1, 2.86, .12, PIR); K(.18, 1.06, 1.18, 2.78, .13, rgb(74, 84, 92)); for (let i = 0; i < 7; i++) K(.62 - i * .06, .74 - i * .06, 1.3 + i * .18, 1.48 + i * .18, .14, rgb(100, 112, 120)); // ayna
-    for (const y of [PY(735), .55, 1.75, 2.75]) tabure(m, x0 - .5, y);
+    for (const y of [-.9, .25, 1.35, 2.35]) tabure(m, x0 - .5, y);
   }
   function piyano(S) {
     const m = S.m, x0 = PX(83), x1 = PX(317), y1 = PY(202), y0 = PY(293) + .12, C = rgb(98, 56, 34), F = duzOn(m, y0 + .2); m.id = 35; m.box(x0, y0 + .2, 0, x1, y1, 1.28, C); m.box(x0 - .05, y0 + .14, 1.28, x1 + .05, y1, 1.35, AH3); m.box(x0, y0 - .1, .66, x1, y0 + .2, .78, C); m.id = 0; F(x0 + .1, x1 - .1, .86, 1.2, .02, TON(C, .72)); F(x0 + .1, x1 - .1, .1, .58, .02, TON(C, .72));
@@ -68,8 +68,8 @@
     { const M = MASA.arka, [x, y] = M; yuvarlak(m, M); S.boxes.push([x - .5, y - .5, -1, x + .5, y + .5, .77]); otur(M, [[0], [PI / 2], [PI], [-PI / 2]]); for (let i = 0; i < 4; i++) { const a = i * PI / 2; for (let j = 0; j < 2; j++) kagit(x + Math.cos(a) * .4 + j * .06, y + Math.sin(a) * .4 + j * .05, .776 + j * .006, a + j * .3); } bardak(m, x + .26, y + .28, .77, rgb(176, 124, 60)); bardak(m, x - .3, y - .24, .77); sise(m, x + .05, y + .02, .77, CAM_[1]); }
     for (const [k, L] of [['yanU', [[.1], [PI / 2 + .1], [PI], [-PI / 2]]], ['yanA', [[0], [PI / 2], [PI + .1], [-PI / 2]]]]) { const M = MASA[k], [x, y] = M; yuvarlak(m, M); S.boxes.push([x - .4, y - .4, -1, x + .4, y + .4, .77]); otur(M, L); bardak(m, x + .2, y - .14, .77, rgb(176, 124, 60)); bardak(m, x - .18, y + .16, .77); m.box(x - .03, y - .03, .77, x + .03, y + .03, .86, rgb(214, 204, 180)); m.box(x - .02, y - .02, .86, x + .02, y + .02, .93, rgb(255, 180, 90), { emis: .9, ...GS }); S.lights.push({ p: [x, y, 1.25], c: [.40, .23, .10], r: 2, near: .35 }); }
     // iki oymalı direk, duvar dibinde fıçılar
-    for (const [x, y] of [[1.72, 1.55], [-3, -1.1]]) { m.id = 50; m.halka([[0, x, y, .19, .19], [.22, x, y, .19, .19], [.26, x, y, .11, .11], [1, x, y, .13, .13], [1.06, x, y, .17, .17], [1.14, x, y, .17, .17], [1.2, x, y, .11, .11], [2.9, x, y, .1, .1], [2.98, x, y, .18, .18], [W.h, x, y, .22, .22]], AH2, {}, 10); m.id = 0; S.boxes.push([x - .2, y - .2, -1, x + .2, y + .2, 3]); }
-    for (const [x, y, k] of [[1.62, 4.5, 1], [4.3, 3.95, .95]]) { m.id = 52; m.halka([[0, x, y, .24 * k, .24 * k], [.36 * k, x, y, .31 * k, .31 * k], [.76 * k, x, y, .24 * k, .24 * k]], AH, {}, 12); m.id = 0; for (const z of [.12, .56]) m.halka([[z * k, x, y, .3 * k, .3 * k], [(z + .07) * k, x, y, .31 * k, .31 * k]], DEMIR, {}, 12); }
+    for (const [x, y] of [[4.05, 4.6], [-3.9, -1.35]]) { m.id = 50; m.halka([[0, x, y, .19, .19], [.22, x, y, .19, .19], [.26, x, y, .11, .11], [1, x, y, .13, .13], [1.06, x, y, .17, .17], [1.14, x, y, .17, .17], [1.2, x, y, .11, .11], [2.9, x, y, .1, .1], [2.98, x, y, .18, .18], [W.h, x, y, .22, .22]], AH2, {}, 10); m.id = 0; S.boxes.push([x - .2, y - .2, -1, x + .2, y + .2, 3]); }
+    for (const [x, y, k] of [[2.95, 4.5, 1], [4.3, 3.95, .95]]) { m.id = 52; m.halka([[0, x, y, .24 * k, .24 * k], [.36 * k, x, y, .31 * k, .31 * k], [.76 * k, x, y, .24 * k, .24 * k]], AH, {}, 12); m.id = 0; for (const z of [.12, .56]) m.halka([[z * k, x, y, .3 * k, .3 * k], [(z + .07) * k, x, y, .31 * k, .31 * k]], DEMIR, {}, 12); }
   }
   function avize(S) {
     const m = S.m; for (const [x, y, z] of AVIZE) { m.beam([x, y, z], [x, y, z + 1.5], .015, .015, DEMIR, GS); for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI, b = (i + 1) / 12 * 2 * PI; m.beam([x + Math.cos(a) * .5, y + Math.sin(a) * .5, z - .5], [x + Math.cos(b) * .5, y + Math.sin(b) * .5, z - .5], .03, .03, AH3, GS); if (i % 3 === 0) m.beam([x + Math.cos(a) * .5, y + Math.sin(a) * .5, z - .5], [x, y, z], .012, .012, DEMIR, GS); if (i % 2 === 0) { const p = [x + Math.cos(a) * .5, y + Math.sin(a) * .5]; m.box(p[0] - .035, p[1] - .035, z - .47, p[0] + .035, p[1] + .035, z - .36, rgb(214, 204, 180), GS); m.box(p[0] - .03, p[1] - .03, z - .36, p[0] + .03, p[1] + .03, z - .25, rgb(255, 190, 104), { emis: .95, ...GS }); } } }
