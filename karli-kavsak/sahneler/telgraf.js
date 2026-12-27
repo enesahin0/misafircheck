@@ -76,7 +76,7 @@
   YAYA.telgraf = { W, KAPI, MASA, TEZ, MEMUR, MAKINE, EK, kanat };
   yayaSahne('telgraf', {
     yogun: 2, yaprak: .75, baslik: 'Telgrafhane', ipucu: 'Bozkırda tek oda, tıkırdayan bir anahtar.', mode: 'gun', sinir: [W.x0 + .4, TEZ[0] - .3, W.y0 + .4, W.y1 - .3], kamS: [-5, 5, -5, 5], toz: rgb(188, 158, 122), esinti: .5, soguk: 0, buz: 0,
-    vakit: { gun: { ad: 'Kapıdan giren gün', e: { ...YVS, roof: -1, sun: V.norm([.40, .80, .37]), sunC: [.84, .60, .38], sky: [.31, .285, .30], gnd: [.20, .17, .155], lamp: 1, amb: .4, doy: .95, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], dip: .22, vig: .24, odak: [W.x0 - .3, W.y0 - .3, W.x1 + .3, W.y1 + 2.4], odakM: [.86, 9.5, .9] } } },
+    vakit: { gun: { ad: 'Kapıdan giren gün', e: { ...YVS, roof: -1, sun: V.norm([.40, .80, .37]), sunC: [.84, .60, .38], sky: [.31, .285, .30], gnd: [.20, .17, .155], lamp: 1, amb: .4, doy: .95, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], dip: .22, vig: .18, odak: [W.x0 - .2, W.y0 - .2, W.x1 + .2, W.y1 + .3], odakM: [1.27, 2, .96] } } },
     ham(u, v) { return smooth(20, 40, v + NO.n(u * .1, 3) * 6) * 4 * (.7 + .6 * NO.n(u * .06 + 4, v * .05)) - smooth(-20, -40, v) * 2; },
     yer(u, v, x, y, d, s, g) {
       if (x > W.x0 && x < W.x1 && y > W.y0 && y < W.y1) { const i = Math.floor(x / .32), q = x / .32 - i, e = NOH(i & 63, 5) * 3, j = Math.floor((y + e) / 2.4), a = (y + e) / 2.4 - j, n = NO.n(x * .8, y * .5 + i * 7), k = .84 + NOH((i * 7 + j * 13) & 255, 3) * .24 + (n - .5) * .2 - (q < .14 || a < .02 ? .26 : 0) + smooth(1.7, .3, Math.abs(x + .7 - (3.4 - y) * .2)) * smooth(.2, 2.4, y) * .1 + g * .02; return [118 * k, 90 * k, 68 * k]; } // kapı önü aşınmış döşeme
