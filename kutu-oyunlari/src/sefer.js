@@ -7,6 +7,7 @@
   const targets = (s, a) => range(12).filter(b => adj(a, b) && s.t[b].o !== s.t[a].o);
   function attack(s, a, b) {
     const A = s.t[a], B = s.t[b], x = 1 + rnd(6) + (A.n > B.n ? 1 : 0), y = 1 + rnd(6), win = x > y;
+    s.battle = { id: (s.battle ? s.battle.id : 0) + 1, x: Math.min(6, x - (A.n > B.n ? 1 : 0)), y, to: b };
     if (win) B.n--; else A.n--;
     log(s, `⚔️ ${N[a]} → ${N[b]}: ${x}-${y} ${win ? 'saldıran kazandı' : 'savunan kazandı'}`);
     if (B.n <= 0) { log(s, `🚩 ${PNAME[A.o]} ${N[b]} bölgesini aldı`); B.o = A.o; B.n = A.n - 1; A.n = 1; s.sel = -1; }
@@ -41,6 +42,7 @@
       if (s.sel < 0) return ['Saldırmak için önce en az 2 askerli bir bölgeni seç. İstemezsen “Turu bitir” de.', [...mine.filter(k => s.t[k].n > 1 && targets(s, k).length).map(k => 't' + k), 'end']];
       return ['Şimdi parlayan komşu düşman bölgesine dokun: zarlar atılır.', targets(s, s.sel).map(k => 't' + k)];
     },
+
     view(s) {
       const mine = !s.over && s.turn === 0;
       const tap = k => () => {
@@ -49,14 +51,16 @@
         else if (s.sel >= 0 && t.o !== 0 && adj(s.sel, k)) attack(s, s.sel, k);
         else s.sel = t.o === 0 && t.n > 1 ? k : -1;
       };
+      const SCENE = ['❄️', '🌲', '🏔️', '⚓', '🌾', '🏞️', '🪨', '⛰️', '🏖️', '🍇', '🌵', '🗼'];
       const map = h('div', { class: 'war' }, s.t.map((t, k) => {
         const ok = mine && (s.phase === 'put' ? t.o === 0 : (t.o === 0 && t.n > 1 && targets(s, k).length) || (s.sel >= 0 && t.o !== 0 && adj(s.sel, k)));
-        const inner = [h('small', {}, N[k]), h('b', {}, String(t.n))];
-        const cls = 'land' + (s.sel === k ? ' sel' : ''), st = '--c:' + PCOL[t.o];
-        const e = ok ? act(inner, 't' + k, tap(k), cls, st) : h('div', { class: cls, style: st, 'data-k': 't' + k }, inner);
-        return e;
+        const inner = [h('i', {}, SCENE[k]), h('small', {}, N[k]),
+          h('div', { class: 'army', 'data-fid': 'army' + k, 'data-val': t.n }, range(Math.min(t.n, 4)).map(() => pawn(PCOL[t.o])), h('b', {}, String(t.n)))];
+        const cls = 'land l' + (k % 4) + (s.sel === k ? ' sel' : '') + (s.battle && s.battle.to === k ? ' hit' + (s.battle.id % 2) : ''), st = '--c:' + PCOL[t.o];
+        return ok ? act(inner, 't' + k, tap(k), cls, st) : h('div', { class: cls, style: st, 'data-k': 't' + k }, inner);
       }));
-      return [scorebar(s, (p, i) => `${range(12).filter(k => s.t[k].o === i).length} bölge`), note(`Tur ${Math.min(s.round, 15)}/15` + (s.phase === 'put' && mine ? ` · yerleştirilecek: ${s.left}` : '')), map,
+      return [scorebar(s, (p, i) => `${range(12).filter(k => s.t[k].o === i).length} bölge`), note(`Tur ${Math.min(s.round, 15)}/15` + (s.phase === 'put' && mine ? ` · yerleştirilecek: ${s.left}` : '')), h('div', { class: 'board water' }, map),
+        s.battle ? h('div', { class: 'duel' }, h('small', {}, 'saldıran'), dice([s.battle.x], s.battle.id, 'red'), h('small', {}, '⚔️'), dice([s.battle.y], s.battle.id, 'white'), h('small', {}, 'savunan')) : null,
         mine && s.phase === 'att' ? row(act('Turu bitir ➜', 'end', () => end(s), 'big')) : null];
     }
   });

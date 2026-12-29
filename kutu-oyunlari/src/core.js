@@ -27,14 +27,15 @@ function act(label, key, fn, cls = '', style = '') {
 }
 const row = (...k) => h('div', { class: 'row' }, ...k);
 const note = (...k) => h('p', { class: 'note' }, ...k);
-function log(s, msg) { s.log.push(msg); if (s.log.length > 30) s.log.shift(); }
+function log(s, msg) { s.n = (s.n || 0) + 1; s.log.push(msg); if (s.log.length > 30) s.log.shift(); }
 function scorebar(s, fn) {
   return h('div', { class: 'scores' }, s.p.map((p, i) =>
-    h('div', { class: 'score' + (s.turn === i ? ' on' : ''), style: '--c:' + PCOL[i] }, h('b', {}, PNAME[i]), h('span', {}, fn(p, i)))));
+    h('div', { class: 'score' + (s.turn === i ? ' on' : ''), style: '--c:' + PCOL[i] }, h('b', {}, PNAME[i]), h('span', {}, fn(p, i)), p.money !== undefined || p.pts !== undefined ? h('em', { 'data-fid': 'val' + i, 'data-val': p.money ?? p.pts }) : null, h('span', { class: 'seat', 'data-fid': 'seat' + i }))));
 }
 
 function menu() {
-  clearTimeout(timer); cur = null;
+  clearTimeout(timer); cur = null; document.body.dataset.game = '';
+  document.querySelectorAll('.toast,.float,.confetti').forEach(e => e.remove());
   document.getElementById('app').replaceChildren(
     h('header', {}, h('h1', {}, 'Kutu Kutu'), h('p', {}, '8 oyun · botlara karşı · ilk turda öğretir')),
     h('div', { class: 'menu' }, GAMES.map(g =>
@@ -52,8 +53,9 @@ function intro(g) {
   window.scrollTo(0, 0);
 }
 function start(g, saved) {
-  clearTimeout(timer);
-  cur = { g, s: saved || Object.assign({ turn: 0, log: [], over: null, myTurns: 0 }, g.init()) };
+  clearTimeout(timer); busyUntil = 0; document.querySelectorAll('.toast,.float,.confetti').forEach(e => e.remove()); document.body.dataset.game = g.id;
+  document.getElementById('app').replaceChildren();
+  cur = { g, seen: null, s: saved || Object.assign({ turn: 0, log: [], over: null, myTurns: 0 }, g.init()) };
   forceTip = false; teachOn = true; update();
 }
 function update() {
@@ -63,6 +65,7 @@ function update() {
   let tip = null;
   if (actor === 0 && ((teachOn && s.myTurns < 1) || forceTip)) tip = g.tip(s);
   const app = document.getElementById('app');
+  const old = capture();
   app.replaceChildren(...[
     h('nav', {}, h('button', { class: 'ghost', on: menu }, '←'), h('b', {}, g.icon + ' ' + g.name),
       h('button', { class: 'ghost', on: () => { forceTip = !forceTip; teachOn = false; update(); } }, '💡 İpucu')),
@@ -71,10 +74,15 @@ function update() {
       h('button', { class: 'big act', on: () => start(g) }, 'Tekrar oyna'), h('button', { class: 'ghost', on: menu }, 'Menüye dön')) : null,
     g.view(s),
     h('div', { class: 'log' }, s.log.slice(-4).reverse().map(x => h('div', {}, x)))].flat(2).filter(Boolean));
+  animate(old);
+  const n = s.n || 0;
+  if (cur.seen !== null && n > cur.seen) toast(s.log[s.log.length - 1]);
+  cur.seen = n;
+  if (s.over && !cur.done) { cur.done = true; if (s.over.startsWith('🏆')) confetti(); }
   if (tip && tip[1]) app.querySelectorAll('[data-k]').forEach(e => { if ([].concat(tip[1]).includes(e.dataset.k)) e.classList.add('hint'); });
   if (actor > 0) {
     app.classList.add('wait');
-    timer = setTimeout(() => { g.bot(s); update(); }, window.SPEED ?? 750);
+    timer = setTimeout(() => { g.bot(s); update(); }, window.SPEED ?? Math.max(900, busyUntil - Date.now() + 450));
   } else app.classList.remove('wait');
 }
 function boot(data) {

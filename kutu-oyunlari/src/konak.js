@@ -14,6 +14,7 @@
       if (have.length) {
         const c = pick(have);
         if (!p.seen.includes(c)) p.seen.push(c);
+        if (me === 0) s.shown = { id: (s.shown ? s.shown.id : 0) + 1, c, who: j };
         log(s, me === 0 ? `👀 ${PNAME[j]} sana gösterdi: ${ALL[c]}` : j === 0 ? `Sen ${PNAME[me]} botuna bir kart gösterdin` : `${PNAME[j]} gizlice bir kart gösterdi`);
         return next(s);
       }
@@ -47,13 +48,20 @@
       if (i >= 0) return [`Deftere bak: üstü çizililer elendi. “${CAT[i][0]}” satırından çizilmemiş birini seç.`, open(s, 0, i).map(c => 'k' + c)];
       return ['Harika. “Sor” de; botlardan biri elinde varsa kart gösterecek. Emin olmadan “Suçla” deme.', 'ask'];
     },
+
     view(s) {
       const me = s.p[0], mine = !s.over && s.turn === 0, ready = s.q.every(x => x !== null);
-      const sheet = CAT.map(([t, list], i) => h('div', {}, note(t + (me.sure[i] !== null ? `  → ${ALL[me.sure[i]]}` : '')), row(catIds(i).map(c => {
+      const icon = c => ALL[c].split(' ')[0], name = c => ALL[c].split(' ').slice(1).join(' ');
+      const pcard = (c, cls, attrs) => h('div', Object.assign({ class: 'clue ' + cls }, attrs), h('i', {}, icon(c)), h('small', {}, name(c)));
+      const table = h('div', { class: 'board felt' },
+        h('div', { class: 'spread' }, h('div', { class: 'envelope', 'data-fid': 'env' }, '✉️', h('small', {}, 'Zarf')),
+          s.shown ? pcard(s.shown.c, 'shown', { 'data-fid': 'shown' + s.shown.id, 'data-from': 'seat' + s.shown.who }) : null),
+        h('div', { class: 'spread' }, me.h.map(c => pcard(c, 'own', { 'data-fid': 'own' + c, 'data-from': 'env' }))));
+      const sheet = h('div', { class: 'notebook' }, CAT.map(([t, list], i) => h('div', {}, h('h4', {}, t + (me.sure[i] !== null ? `  → ${ALL[me.sure[i]]}` : '')), row(catIds(i).map(c => {
         const cls = 'opt' + (me.h.includes(c) ? ' mineC' : me.seen.includes(c) ? ' out' : '') + (s.q[i] === c ? ' sel' : '');
         return mine ? act(ALL[c], 'k' + c, () => s.q[i] = c, cls) : h('span', { class: cls }, ALL[c]);
-      }))));
-      return [scorebar(s, (p, i) => `${p.h.length} kart`), note('Mavi çerçeve: senin elindeki. Üstü çizili: elendi.'), sheet,
+      })))));
+      return [scorebar(s, (p, i) => `${p.h.length} kart`), table, note('Mavi çerçeve: senin elindeki. Üstü çizili: elendi.'), sheet,
         mine && ready ? row(act('❓ Sor', 'ask', () => ask(s, s.q), 'big'), act(s.acc ? 'Vazgeç' : '⚖️ Suçla', 'accbtn', () => s.acc = !s.acc)) : null,
         mine && ready && s.acc ? row(note('Yanlışsan oyun biter. Emin misin?'), act('Evet, suçlamamı açıkla', 'accyes', () => accuse(s, s.q))) : null];
     }

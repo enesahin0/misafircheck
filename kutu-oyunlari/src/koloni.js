@@ -10,7 +10,7 @@
   const canCamp = p => p.h.every(n => n >= 1), canCity = p => p.h[1] >= 2 && p.h[2] >= 2;
   const points = (s, i) => Object.values(s.camp).filter(c => c.o === i).reduce((a, c) => a + c.lv, 0);
   function roll(s) {
-    const d = 2 + rnd(6) + rnd(6); s.dice = d; s.phase = 'act';
+    const d = 2 + rnd(6) + rnd(6); s.dice = d; s.d2 = [Math.min(6, Math.max(1, d - 1 - rnd(6))), 0]; s.d2[1] = d - s.d2[0]; if (s.d2[1] > 6) s.d2 = [d - 6, 6]; if (s.d2[1] < 1) s.d2 = [d - 1, 1]; s.rollId = (s.rollId || 0) + 1; s.phase = 'act';
     if (d === 7) {
       s.p.forEach((p, i) => { let n = p.h.reduce((a, b) => a + b); if (n > 7) { log(s, `⛈️ ${PNAME[i]} kaynağının yarısını kaybetti`); for (let k = n >> 1; k > 0; k--) p.h[p.h.indexOf(Math.max(...p.h))]--; } });
       log(s, `${PNAME[s.turn]}: 7, fırtına (üretim yok)`);
@@ -56,13 +56,16 @@
       if (canCamp(s.p[0])) return ['4 kaynağın da var! “Köy kur” de, sonra parlayan noktalardan birini seç.', s.pick ? 'spot' : 'camp'];
       return ['Kaynakların alt satırda. Yeterince birikince köy ya da şehir kurarsın. Şimdilik “Turu bitir” de.', 'end'];
     },
+
     view(s) {
       const me = s.p[0], mine = !s.over && s.turn === 0, sp = spots(s, 0);
-      const land = h('div', { class: 'isle' }, s.tiles.map((t, i) => h('div', { class: 'tile r' + t.r + (s.dice === t.n ? ' lit' : ''), style: `left:${(i % 4) * 25}%;top:${((i / 4) | 0) * 25}%` }, h('span', {}, RES[t.r]), h('b', {}, String(t.n)))),
+      const deco = [['🌲', '🌳'], ['⛰️', '🪨'], ['🌾', '🌻'], ['🌊', '⛵']];
+      const land = h('div', { class: 'isle' }, s.tiles.map((t, i) => h('div', { class: 'tile r' + t.r + (s.dice === t.n ? ' lit' : ''), style: `left:${(i % 4) * 25}%;top:${((i / 4) | 0) * 25}%` },
+          h('span', { class: 'deco a' }, deco[t.r][0]), h('span', { class: 'deco b' }, deco[t.r][1]), h('b', { class: 'token' + (t.n === 6 || t.n === 8 ? ' hot' : '') }, String(t.n), h('small', {}, RES[t.r])))),
         range(25).map(v => {
           const c = s.camp[v], pos = `left:${(v % W) * 25}%;top:${((v / W) | 0) * 25}%`;
-          if (c) return h('div', { class: 'vtx house', style: pos + ';background:' + PCOL[c.o] }, c.lv === 2 ? '🏰' : '🏠');
-          if (mine && s.pick && sp.includes(v)) return act('+', 'spot', () => camp(s, v), 'vtx', pos);
+          if (c) return h('div', { class: 'vtx', 'data-fid': `camp${v}_${c.lv}`, 'data-from': 'seat' + c.o, style: pos }, house(PCOL[c.o], c.lv === 2));
+          if (mine && s.pick && sp.includes(v)) return act('+', 'spot', () => camp(s, v), 'vtx spot', pos);
           return null;
         }));
       let a = [];
@@ -73,7 +76,8 @@
           me.h.map((n, i) => n >= 3 ? me.h.map((m, j) => i !== j && m === 0 ? act(`3${RES[i]}→1${RES[j]}`, 'swap', () => swap(s, i, j)) : null) : null),
           act('Turu bitir ➜', 'end', () => end(s), 'big')];
       }
-      return [scorebar(s, (p, i) => `${points(s, i)}/6 puan`), land, h('div', { class: 'hand' }, me.h.map((n, i) => h('span', { class: 'chip' }, `${RES[i]} ${n} ${NAME[i]}`))), row(a)];
+      return [scorebar(s, (p, i) => `${points(s, i)}/6 puan`), h('div', { class: 'board water' }, land), s.d2 ? dice(s.d2, s.rollId) : null,
+        h('div', { class: 'fan' }, me.h.map((n, i) => h('div', { class: 'res r' + i, 'data-fid': 'res' + i, 'data-val': n }, h('span', {}, RES[i]), h('b', {}, String(n)), h('small', {}, NAME[i])))), row(a)];
     }
   });
 })();

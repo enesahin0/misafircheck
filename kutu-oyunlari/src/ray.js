@@ -66,19 +66,27 @@
       const k = range(R.length).find(k => cost(s, 0, k));
       return [`Altta hedeflerin yazıyor. ${k !== undefined ? 'Elin yetiyorsa parlayan hattı kurabilir ya da kart çekebilirsin.' : 'Henüz hat kuracak kartın yok: “2 kart çek” de.'} Haritadaki kesik çizgiler boş hatlar.`, k !== undefined ? ['r' + k, 'draw'] : 'draw'];
     },
+
     view(s) {
       const me = s.p[0];
       const map = h('svg', { viewBox: '0 0 350 230', class: 'map' },
+        h('rect', { x: 0, y: 0, width: 350, height: 230, class: 'sea' }),
+        Object.assign(h('g', {}), { innerHTML: '<path class="shore" d="M4 24Q40 6 78 26T170 30Q230 8 300 28L346 40L342 178Q300 206 250 210T130 224Q80 214 40 196T10 120Z"/>' }),
         R.map(([a, b, len, c], k) => {
           const [, x1, y1] = CITY[a], [, x2, y2] = CITY[b], o = s.own[k];
-          return h('g', {}, h('line', { x1, y1, x2, y2, stroke: o === undefined ? COL[c] : PCOL[o], 'stroke-width': o === undefined ? 3 : 7, 'stroke-dasharray': o === undefined ? '6 4' : null, opacity: o === undefined ? .6 : 1 }),
-            o === undefined ? h('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 + 4, class: 'len' }, String(len)) : null);
+          const d = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, step = (d - 18) / len;
+          return h('g', {}, range(len).map(j => {
+            const t = (9 + step * (j + .5)) / d, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+            return h('g', { transform: `translate(${x},${y}) rotate(${ang})` },
+              o === undefined ? h('rect', { x: -step / 2 + 1.5, y: -3.5, width: step - 3, height: 7, rx: 1.5, fill: COL[c], class: 'slotr' })
+                : h('g', { 'data-fid': `wagon${k}_${j}`, 'data-from': 'seat' + o }, h('rect', { x: -step / 2 + 1, y: -5.5, width: step - 2, height: 11, rx: 3, fill: PCOL[o], class: 'wagon' }), h('rect', { x: -step / 2 + 4, y: -3, width: Math.max(2, step - 8), height: 3, fill: '#fff8' })));
+          }));
         }),
-        CITY.map(([n, x, y], i) => h('g', {}, h('circle', { cx: x, cy: y, r: 6, class: me.t.flat().includes(i) ? 'city goal' : 'city' }), h('text', { x, y: y - 9 }, n))));
+        CITY.map(([n, x, y], i) => h('g', {}, h('circle', { cx: x, cy: y, r: 7, class: me.t.flat().includes(i) ? 'city goal' : 'city' }), h('circle', { cx: x, cy: y, r: 2.5, fill: '#5a3a1a' }), h('text', { x, y: y - 10 }, n))));
       const mine = !s.over && s.turn === 0;
-      return [scorebar(s, p => `${p.pts} puan · ${p.trains} 🚃`), map,
-        note(me.t.map(([a, b]) => `${connected(s, 0, a, b) ? '✅' : '🎯'} ${CITY[a][0]}–${CITY[b][0]}`).join('   ')),
-        h('div', { class: 'hand' }, me.h.map((n, c) => h('span', { class: 'chip' }, `${IC[c]} ${n}`))),
+      const tickets = h('div', { class: 'hand' }, me.t.map(([a, b]) => h('div', { class: 'ticket' + (connected(s, 0, a, b) ? ' done' : '') }, h('small', {}, connected(s, 0, a, b) ? 'TAMAM ✔' : 'HEDEF +6'), h('b', {}, `${CITY[a][0]} – ${CITY[b][0]}`))));
+      const hand = h('div', { class: 'fan' }, me.h.map((n, c) => n ? h('div', { class: 'train c' + c, 'data-fid': 'tr' + c, 'data-from': 'seat0' }, h('span', {}, c === 4 ? '🌈' : '🚃'), h('b', {}, String(n))) : null));
+      return [scorebar(s, p => `${p.pts} puan · ${p.trains} 🚃`), h('div', { class: 'board' }, map), tickets, hand,
         mine ? row(act('🃏 2 kart çek', 'draw', () => draw(s), 'big'), range(R.length).filter(k => cost(s, 0, k)).map(k =>
           act(`${IC[R[k][3]]} ${CITY[R[k][0]][0]}–${CITY[R[k][1]][0]} (${R[k][2]})`, 'r' + k, () => claim(s, k)))) : null];
     }

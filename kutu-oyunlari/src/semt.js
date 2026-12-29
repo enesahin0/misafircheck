@@ -42,6 +42,7 @@
   const worth = (s, i) => s.p[i].money + Object.keys(s.own).filter(k => s.own[k] === i).reduce((a, k) => a + SQ[k].price * (1 + (s.lv[k] || 0) / 2), 0);
   function roll(s) {
     const p = s.p[s.turn];
+    s.rollId = (s.rollId || 0) + 1;
     s.dice = p.jam ? [1 + rnd(6)] : [1 + rnd(6), 1 + rnd(6)];
     p.jam = false;
     s.sum = s.dice.reduce((a, b) => a + b, 0);
@@ -63,7 +64,7 @@
     if (q.price) {
       if (s.own[p.pos] === undefined) s.phase = 'buy';
       else if (s.own[p.pos] !== me) { const r = rent(s, p.pos, sum); log(s, `${PNAME[me]} → ${PNAME[s.own[p.pos]]}: ${r} kira`); pay(s, me, r, s.own[p.pos]); }
-    } else if (q.t === 'haber') { const c = pick(CARDS); log(s, '📰 ' + c[0]); c[1](s, p); }
+    } else if (q.t === 'haber') { const c = pick(CARDS); s.card = { id: (s.card ? s.card.id : 0) + 1, t: c[0], turn: s.turn }; log(s, '📰 ' + c[0]); c[1](s, p); }
     else if (q.t === 'tax') { pay(s, me, 150, -1); log(s, '150 belediye payı, Meydan kasasına'); }
     else if (q.t === 'sq') { p.money += s.pot; log(s, `Meydan kasası: +${s.pot}`); s.pot = 0; }
     else if (q.t === 'jam') p.jam = true;
@@ -139,14 +140,26 @@
       if (s.phase === 'pier') return ['İskele: 100 ödeyip sahipsiz bir yere gidebilirsin. İstemezsen “Kal” de.', 'stay'];
       return ['Aynı renkten 3 semtin olunca burada dükkân kurarsın. Şimdi “Turu bitir” de ve botları izle.', 'end'];
     },
+
     view(s) {
-      const me = s.p[0], board = h('div', { class: 'ring' }, SQ.map((q, i) => {
-        const [r, c] = xy(i);
-        return h('div', { class: 'sq' + (s.own[i] !== undefined ? ' owned' : ''), title: q.n, style: `grid-area:${r}/${c};--g:${q.g !== undefined ? BANDS[q.g][0] : '#cfc8b8'};--o:${PCOL[s.own[i]] || 'transparent'}` },
-          h('span', {}, q.ic || q.n.slice(0, 3)), h('em', {}, '▪'.repeat(s.lv[i] || 0)),
-          h('div', { class: 'tok' }, s.p.map((p, j) => p.pos === i && !p.out ? h('u', { style: 'background:' + PCOL[j] }) : null)));
-      }), h('div', { class: 'mid' }, h('b', {}, `Tur ${Math.min(s.round, 20)}/20`), h('span', {}, s.dice.length ? '🎲 ' + s.dice.join(' + ') : ''),
-        h('span', {}, SQ[me.pos].n), SQ[me.pos].price ? h('small', {}, `Fiyat ${SQ[me.pos].price}`) : null, h('small', {}, `Kasa ${s.pot}`)));
+      const me = s.p[0];
+      const cells = SQ.map((q, i) => {
+        const [r, c] = xy(i), o = s.own[i];
+        return h('div', { class: 'sq ' + q.t + (o !== undefined ? ' owned' : ''), title: q.n, 'data-sq': i, style: `grid-area:${r}/${c};--g:${q.g !== undefined ? BANDS[q.g][0] : 'transparent'};--o:${PCOL[o] || 'transparent'}` },
+          h('span', {}, q.ic || q.n.slice(0, 4)),
+          s.lv[i] ? h('div', { class: 'built', 'data-fid': `lv${i}_${s.lv[i]}` }, range(s.lv[i]).map(() => house(PCOL[o], false))) : o !== undefined ? h('b', { class: 'flag', 'data-fid': `own${i}_${o}`, 'data-from': 'seat' + o }) : null);
+      });
+      const pawns = s.p.map((p, j) => {
+        if (p.out) return null;
+        const [r, c] = xy(p.pos);
+        return pawn(PCOL[j], { 'data-fid': 'pawn' + j, 'data-pos': p.pos, 'data-ring': 32, style: `left:${(c - 1) * 100 / 9 + [1, 5, 3][j]}%;top:${(r - 1) * 100 / 9 + [0, 0, 3][j]}%` });
+      });
+      const card = s.card && s.card.turn === s.turn && s.phase === 'manage' ? h('div', { class: 'newscard', 'data-fid': 'card' + s.card.id }, h('b', {}, '📰 HABER'), s.card.t) : null;
+      const here = SQ[me.pos];
+      const board = h('div', { class: 'board' }, h('div', { class: 'ring' }, cells, h('div', { class: 'mid' },
+        h('div', { class: 'logo' }, 'SEMT', h('br'), 'KAPIŞMASI'), h('small', {}, `Tur ${Math.min(s.round, 20)}/20 · Kasa ${s.pot}`),
+        s.dice.length ? dice(s.dice, s.rollId) : null,
+        card || h('div', { class: 'deed', style: `--g:${here.g !== undefined ? BANDS[here.g][0] : '#b9a77f'}` }, h('b', {}, here.n), here.price ? h('small', {}, `Fiyat ${here.price}`) : null)), pawns));
       let a = [];
       if (!s.over && this.actor(s) === 0) {
         if (s.phase === 'roll') a = [act('🎲 Zar at', 'roll', () => roll(s), 'big')];
@@ -156,7 +169,7 @@
         if (s.phase === 'pier') a = [act('Kal', 'stay', () => s.phase = 'manage', 'big'), me.money >= 100 ? range(32).filter(k => SQ[k].price && s.own[k] === undefined).slice(0, 8).map(k => act(`⛴️ ${SQ[k].n}`, 'sail', () => sail(s, k))) : null];
         if (s.phase === 'manage') a = [buildable(s, 0).map(k => act(`🏗️ ${SQ[k].n} (${SQ[k].price / 2})`, 'build', () => build(s, k))), act('Turu bitir ➜', 'end', () => end(s), 'big')];
       }
-      const mine = Object.keys(s.own).filter(k => s.own[k] === 0).map(k => h('span', { class: 'chip', style: 'background:' + (SQ[k].g !== undefined ? BANDS[SQ[k].g][0] : '#999') }, SQ[k].n));
+      const mine = Object.keys(s.own).filter(k => s.own[k] === 0).map(k => h('span', { class: 'chip title', 'data-fid': 'title' + k, style: '--g:' + (SQ[k].g !== undefined ? BANDS[SQ[k].g][0] : '#999') }, SQ[k].n));
       return [scorebar(s, p => p.out ? 'iflas' : `${Math.round(p.money)} ₳ · ${p.jet}🪙`), board, row(a), row(mine)];
     }
   });

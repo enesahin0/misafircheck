@@ -1,7 +1,7 @@
 // 6) Karo ve desen
 (() => {
   const C = ['#1f6fb2', '#c0392b', '#1e8c6e', '#d99a00'], S = ['✿', '✦', '❖', '☾'];
-  const tile = c => h('span', { class: 'tl', style: 'background:' + C[c] }, S[c]);
+  const tile = c => h('span', { class: 'tl c' + c }, S[c]);
   const fill = () => range(4).map(() => rnd(4));
   const nb = a => [a - 4, a + 4, a % 4 ? a - 1 : -1, a % 4 < 3 ? a + 1 : -1].filter(b => b >= 0 && b < 16);
   function group(board, k) {
@@ -17,6 +17,7 @@
     return v;
   }
   function take(s, tray, c) {
+    s.from = tray < 0 ? 'trayyard' : 'tray' + tray;
     const src = tray < 0 ? s.yard : s.trays[tray];
     s.hand = src.filter(x => x === c);
     const rest = src.filter(x => x !== c);
@@ -25,7 +26,7 @@
   }
   function put(s, k) {
     const p = s.p[s.turn], c = s.hand.pop(), v = gain(p.b, k, c);
-    p.b[k] = c; p.pts += v;
+    p.b[k] = c; p.pts += v; s.moves = (s.moves || 0) + 1;
     log(s, `${PNAME[s.turn]} yerleştirdi: +${v}`);
     if (p.b.every(x => x !== null)) s.last = true;
     if (!s.hand.length || p.b.every(x => x !== null)) next(s);
@@ -54,15 +55,18 @@
       if (!s.hand.length) return ['Tepsilerden bir çiniye dokun: o tepsideki aynı desenlerin hepsini alırsın. Çok olan rengi seç.', options(s).map(([i, c]) => `o${i}_${c}`)];
       return ['Şimdi panonda boş bir kareye koy. Aynı renkleri yan yana dizersen daha çok puan alırsın.', 'cell'];
     },
+
     view(s) {
       const mine = !s.over && s.turn === 0;
-      const tray = (t, i, name) => h('div', { class: 'tray' }, h('small', {}, name), t.map(c => mine && !s.hand.length ? act(S[c], `o${i}_${c}`, () => take(s, i, c), 'tl', 'background:' + C[c]) : tile(c)));
-      const board = (p, me) => h('div', { class: 'wall' + (me ? '' : ' mini') }, p.b.map((c, k) =>
-        c !== null ? tile(c) : me && mine && s.hand.length ? act('+', 'cell', () => put(s, k), 'slot') : h('span', { class: 'slot' })));
+      const tray = (t, i, name) => h('div', { class: 'tray', 'data-fid': i < 0 ? 'trayyard' : 'tray' + i }, h('small', {}, name), t.map(c => mine && !s.hand.length ? act(S[c], `o${i}_${c}`, () => take(s, i, c), 'tl c' + c) : tile(c)));
+      const board = (p, who) => h('div', { class: 'wall' + (who ? ' mini' : '') }, p.b.map((c, k) => {
+        if (c !== null) return h('span', { class: 'tl c' + c, 'data-fid': `w${who}_${k}`, 'data-from': who ? 'seat1' : 'hand0' }, S[c]);
+        return !who && mine && s.hand.length ? act('+', 'cell', () => put(s, k), 'slot') : h('span', { class: 'slot' });
+      }));
       return [scorebar(s, p => `${p.pts} puan`),
         h('div', { class: 'trays' }, s.trays.map((t, i) => tray(t, i, `Tepsi ${i + 1}`)), tray(s.yard, -1, 'Avlu')),
-        s.hand.length ? note('Elinde: ', s.hand.map(tile)) : null,
-        note('Senin panon'), board(s.p[0], true), note('Bot Ada’nın panosu'), board(s.p[1], false)];
+        s.hand.length ? h('div', { class: 'inhand' }, h('small', {}, 'Elinde'), s.hand.map((c, i) => h('span', { class: 'tl c' + c, 'data-fid': 'hand' + i, 'data-from': s.from }, S[c]))) : null,
+        note('Senin panon'), board(s.p[0], 0), note('Bot Ada’nın panosu'), board(s.p[1], 1)];
     }
   });
 })();
