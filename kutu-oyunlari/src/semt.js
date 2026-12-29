@@ -111,6 +111,7 @@
   const xy = i => i <= 8 ? [9, 9 - i] : i <= 16 ? [9 - (i - 8), 1] : i <= 24 ? [1, 1 + (i - 16)] : [1 + (i - 24), 9];
   GAMES.push({
     id: 'semt', name: 'Semt Kapışması', icon: '🏙️', type: 'Mülk ticareti',
+    orient: 'land', coach: 'left:6px;bottom:6px;width:182px', toast: 'left:381px;top:44px',
     goal: 'İstanbul semtlerini topla, kira al, rakipleri zor durumda bırak.',
     how: ['Zar at; istersen jetonla sonucu 1 oynat.', 'Sahipsiz semti al ya da açık artırmaya bırak.', 'Bir rengin 3 semtini toplayınca dükkân kur.', '3 rengi tamamlayan ya da 20 tur sonunda en zengin olan kazanır.'],
     init: () => ({ p: range(3).map(() => ({ money: 2000, pos: 0, jet: 3, jam: false, out: false })), own: {}, lv: {}, pot: 0, phase: 'roll', round: 1, dice: [], sum: 0, auc: null }),
@@ -142,35 +143,42 @@
     },
 
     view(s) {
-      const me = s.p[0];
+      const me = s.p[0], mineTurn = !s.over && this.actor(s) === 0, builds = mineTurn && s.phase === 'manage' ? buildable(s, 0) : [];
       const cells = SQ.map((q, i) => {
         const [r, c] = xy(i), o = s.own[i];
-        return h('div', { class: 'sq ' + q.t + (o !== undefined ? ' owned' : ''), title: q.n, 'data-sq': i, style: `grid-area:${r}/${c};--g:${q.g !== undefined ? BANDS[q.g][0] : 'transparent'};--o:${PCOL[o] || 'transparent'}` },
-          h('span', {}, q.ic || q.n.slice(0, 4)),
+        const e = h('div', { class: 'sq ' + q.t + (o !== undefined ? ' owned' : ''), title: q.n, 'data-sq': i, style: `grid-area:${r}/${c};--g:${q.g !== undefined ? BANDS[q.g][0] : 'transparent'};--o:${PCOL[o] || 'transparent'}` },
+          q.t === 'semt' ? [h('u', {}), art('0 0 48 48', rowHouse(q.g)), h('span', {}, q.n.length > 7 ? q.n.slice(0, 6) + '.' : q.n)] : art('0 0 48 48', q.t === 'util' ? shop(['#c0392b', '#d98a20', '#2f8a55', '#2b6fbb'][i % 4]) : CITYART[q.t], 'big'),
           s.lv[i] ? h('div', { class: 'built', 'data-fid': `lv${i}_${s.lv[i]}` }, range(s.lv[i]).map(() => house(PCOL[o], false))) : o !== undefined ? h('b', { class: 'flag', 'data-fid': `own${i}_${o}`, 'data-from': 'seat' + o }) : null);
+        if (builds.includes(i)) tap(e, 'build', () => build(s, i));
+        if (mineTurn && s.phase === 'pier' && q.price && o === undefined && me.money >= 100) tap(e, 'sail', () => sail(s, i));
+        return e;
       });
       const pawns = s.p.map((p, j) => {
         if (p.out) return null;
         const [r, c] = xy(p.pos);
-        return pawn(PCOL[j], { 'data-fid': 'pawn' + j, 'data-pos': p.pos, 'data-ring': 32, style: `left:${(c - 1) * 100 / 9 + [1, 5, 3][j]}%;top:${(r - 1) * 100 / 9 + [0, 0, 3][j]}%` });
+        return pawn(PCOL[j], { 'data-fid': 'pawn' + j, 'data-pos': p.pos, 'data-ring': 32, style: `left:${(c - 1) * 100 / 9 + [1, 5, 3][j]}%;top:${(r - 1) * 100 / 9 + [0, 0, 2][j]}%` });
       });
-      const card = s.card && s.card.turn === s.turn && s.phase === 'manage' ? h('div', { class: 'newscard', 'data-fid': 'card' + s.card.id }, h('b', {}, '📰 HABER'), s.card.t) : null;
-      const here = SQ[me.pos];
-      const board = h('div', { class: 'board' }, h('div', { class: 'ring' }, cells, h('div', { class: 'mid' },
-        h('div', { class: 'logo' }, 'SEMT', h('br'), 'KAPIŞMASI'), h('small', {}, `Tur ${Math.min(s.round, 20)}/20 · Kasa ${s.pot}`),
-        s.dice.length ? dice(s.dice, s.rollId) : null,
-        card || h('div', { class: 'deed', style: `--g:${here.g !== undefined ? BANDS[here.g][0] : '#b9a77f'}` }, h('b', {}, here.n), here.price ? h('small', {}, `Fiyat ${here.price}`) : null)), pawns));
+      const here = SQ[me.pos], k = s.phase === 'auction' ? s.auc.sq : me.pos, q = SQ[k];
+      const card = s.card && s.card.turn === s.turn && s.phase === 'manage' && SQ[s.p[s.turn].pos].t !== 'semt' ? h('div', { class: 'newscard', 'data-fid': 'card' + s.card.id }, h('b', {}, 'HABER'), art('0 0 48 48', paper), h('span', {}, s.card.t))
+        : h('div', { class: 'deed', 'data-fid': 'deed' + k, style: `--g:${q.g !== undefined ? BANDS[q.g][0] : '#6b6254'}` }, h('b', {}, q.n),
+          art('0 0 48 48', q.g !== undefined ? rowHouse(q.g) : q.t === 'util' ? shop('#c0392b') : CITYART[q.t]),
+          q.g !== undefined ? h('div', { class: 'rents' }, ['Kira', 'Bölge', '1 dükkân', '2 dükkân', '3 dükkân'].map((t, n) => h('p', {}, h('i', {}, t), h('i', {}, Math.round(q.price * [.1, .2, .4, .8, 1.3][n]) + ' ₳')))) : q.price ? h('span', {}, 'Kira: zar × 5') : null,
+          q.price ? h('em', {}, `Fiyat ${q.price} ₳`) : null);
+      const center = h('div', { class: 'mid' }, h('div', { class: 'skyline' }, art('0 0 48 48', galata), art('0 0 48 48', mosque), art('0 0 48 48', ferry)),
+        h('div', { class: 'logo' }, 'SEMT KAPIŞMASI'), s.dice.length ? dice(s.dice, s.rollId) : null, h('small', {}, `Tur ${Math.min(s.round, 20)}/20 · Meydan kasası ${s.pot}`));
       let a = [];
-      if (!s.over && this.actor(s) === 0) {
-        if (s.phase === 'roll') a = [act('🎲 Zar at', 'roll', () => roll(s), 'big')];
-        if (s.phase === 'move') a = [act(`Aynen git (${s.sum})`, 'm0', () => move(s, 0), 'big'), me.jet ? act(`−1 jeton (${s.sum - 1})`, 'm-', () => move(s, -1)) : null, me.jet ? act(`+1 jeton (${s.sum + 1})`, 'm+', () => move(s, 1)) : null];
-        if (s.phase === 'buy') a = [me.money >= SQ[me.pos].price ? act(`Satın al: ${SQ[me.pos].n} (${SQ[me.pos].price})`, 'buy', () => buy(s), 'big') : null, act('Açık artırmaya bırak', 'auc', () => startAuction(s))];
-        if (s.phase === 'auction') a = [note(`🔨 ${SQ[s.auc.sq].n} (değeri ${SQ[s.auc.sq].price}) · en yüksek teklif ${s.auc.bid}`), me.money >= s.auc.bid + 10 ? act('+10', 'b10', () => bid(s, 10), 'big') : null, me.money >= s.auc.bid + 50 ? act('+50', 'b50', () => bid(s, 50)) : null, act('Pas', 'pas', () => bid(s, 0))];
-        if (s.phase === 'pier') a = [act('Kal', 'stay', () => s.phase = 'manage', 'big'), me.money >= 100 ? range(32).filter(k => SQ[k].price && s.own[k] === undefined).slice(0, 8).map(k => act(`⛴️ ${SQ[k].n}`, 'sail', () => sail(s, k))) : null];
-        if (s.phase === 'manage') a = [buildable(s, 0).map(k => act(`🏗️ ${SQ[k].n} (${SQ[k].price / 2})`, 'build', () => build(s, k))), act('Turu bitir ➜', 'end', () => end(s), 'big')];
+      if (mineTurn) {
+        if (s.phase === 'roll') a = [act('Zar at', 'roll', () => roll(s), 'go')];
+        if (s.phase === 'move') a = [act(`Aynen git · ${s.sum}`, 'm0', () => move(s, 0), 'go'), me.jet ? h('div', { class: 'duo' }, act(`Jetonla ${s.sum - 1}`, 'm-', () => move(s, -1)), act(`Jetonla ${s.sum + 1}`, 'm+', () => move(s, 1))) : null];
+        if (s.phase === 'buy') a = [me.money >= here.price ? act(`Satın al · ${here.price} ₳`, 'buy', () => buy(s), 'go') : null, act('Açık artırmaya bırak', 'auc', () => startAuction(s))];
+        if (s.phase === 'auction') a = [h('p', { class: 'bidnow' }, `Teklif: ${s.auc.bid} ₳`), h('div', { class: 'duo' }, me.money >= s.auc.bid + 10 ? act('+10', 'b10', () => bid(s, 10), 'go') : null, me.money >= s.auc.bid + 50 ? act('+50', 'b50', () => bid(s, 50)) : null), act('Pas', 'pas', () => bid(s, 0))];
+        if (s.phase === 'pier') a = [h('p', { class: 'bidnow' }, 'Tahtadan bir yer seç (100 ₳)'), act('Burada kal', 'stay', () => s.phase = 'manage', 'go')];
+        if (s.phase === 'manage') a = [builds.length ? h('p', { class: 'bidnow' }, 'Parlayan semte dokun: dükkân kur') : null, act('Turu bitir ➜', 'end', () => end(s), 'go')];
       }
-      const mine = Object.keys(s.own).filter(k => s.own[k] === 0).map(k => h('span', { class: 'chip title', 'data-fid': 'title' + k, style: '--g:' + (SQ[k].g !== undefined ? BANDS[SQ[k].g][0] : '#999') }, SQ[k].n));
-      return [scorebar(s, p => p.out ? 'iflas' : `${Math.round(p.money)} ₳ · ${p.jet}🪙`), board, row(a), row(mine)];
+      const deeds = i => h('div', { class: 'dots' }, Object.keys(s.own).filter(x => s.own[x] === i).map(x => h('i', { style: 'background:' + (SQ[x].g !== undefined ? BANDS[SQ[x].g][0] : '#777') })));
+      return [box(6, 6, 180, 363, 'side', s.p.map((p, i) => [panel(s, i, p.out ? 'iflas' : `${Math.round(p.money)} ₳ · ${p.jet} jeton`, Math.round(p.money)), deeds(i)])),
+        box(197, 3, 369, 369, 'board', h('div', { class: 'ring' }, cells, center, pawns)),
+        box(578, 44, 196, 205, 'cardslot', card), box(578, 254, 196, 118, 'actions', a)];
     }
   });
 })();

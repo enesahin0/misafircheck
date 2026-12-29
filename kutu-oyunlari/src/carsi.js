@@ -33,6 +33,7 @@
   }
   GAMES.push({
     id: 'carsi', name: 'Usta Çarşısı', icon: '💎', type: 'Güçlenme (motor kurma)',
+    orient: 'land', coach: 'left:190px;bottom:5px;width:390px', toast: 'left:385px;top:6px',
     goal: 'Dükkân satın alıp indirim biriktir, 12 puana ilk sen ulaş.',
     how: ['Her turda ya en fazla 3 farklı taş alırsın ya da bir kart.', 'Her kart sana o renkte kalıcı 1 indirim verir.', 'İndirim biriktikçe pahalı ve puanlı kartlar ucuzlar.', 'Elinde en fazla 10 taş olabilir.'],
     init() { return { p: [0, 1].map(() => ({ gem: [0, 0, 0, 0], bonus: [0, 0, 0, 0], pts: 0 })), market: range(6).map(make), sel: [], round: 1 }; },
@@ -48,25 +49,30 @@
     tip(s) {
       const k = range(6).find(k => afford(s.p[0], s.market[k]));
       if (k !== undefined) return ['Bir kartı alacak taşın var! Parlayan karta dokun, kalıcı indirim kazan.', 'c' + k];
-      return ['Önce taş topla: 3 farklı renk seç, sonra “Taşları al” de. Kartlardaki renkler fiyatıdır.', s.sel.length === 3 ? 'take' : [0, 1, 2, 3].filter(i => !s.sel.includes(i)).map(i => 'g' + i)];
+      return ['Önce taş topla: sağdaki keselerden 3 farklı renk seç, sonra “Taşları al” de. Dükkânların altındaki taşlar fiyatıdır.', s.sel.length === 3 ? 'take' : [0, 1, 2, 3].filter(i => !s.sel.includes(i)).map(i => 'g' + i)];
     },
 
     view(s) {
-      const me = s.p[0], mine = !s.over && s.turn === 0;
-      const ART = { 'Çırak Tezgâhı': '🛠️', 'Bakırcı': '🫖', 'Halıcı': '🧶', 'Aktar': '🌿', 'Usta Atölyesi': '⚒️', 'Kuyumcu': '💍', 'Saatçi': '🕰️', 'Lokumcu': '🍬', 'Büyük Han': '🏛️', 'Bedesten': '🕌', 'Kervansaray': '🐪', 'Lonca': '📜' };
-      const gem = (i, label, fid, val) => h('span', { class: 'jewel j' + i, 'data-fid': fid, 'data-val': val }, label);
-      const market = h('div', { class: 'market' }, s.market.map((c, k) => {
-        const inner = [h('div', { class: 'mch j' + c.bonus }, h('b', {}, c.pts ? `${c.pts}★` : ''), gem(c.bonus, '')), h('i', {}, ART[c.n]), h('small', {}, c.n), h('span', { class: 'price' }, c.cost.map((n, i) => n ? gem(i, String(n)) : null))];
-        const fid = { 'data-fid': 'mc' + c.id };
-        if (mine && afford(me, c)) { const b = act(inner, 'c' + k, () => buy(s, k), 'mc can'); b.dataset.fid = fid['data-fid']; return b; }
-        return h('div', Object.assign({ class: 'mc' }, fid), inner);
-      }));
-      const full = count(me) >= 10;
-      return [scorebar(s, p => `${p.pts}/12 ★ · ${count(p)} taş`), h('div', { class: 'board felt' }, market),
-        h('div', { class: 'hand' }, G.map((g, i) => h('div', { class: 'stack' }, gem(i, String(me.gem[i]), 'gem' + i, me.gem[i]), h('small', {}, `indirim ${me.bonus[i]}`)))),
-        mine ? row(G.map((g, i) => act(gem(i, ''), 'g' + i, () => { const at = s.sel.indexOf(i); if (at >= 0) s.sel.splice(at, 1); else if (s.sel.length < 3) s.sel.push(i); }, 'gem' + (s.sel.includes(i) ? ' sel' : ''))),
-          s.sel.length && !full ? act(`Taşları al ${s.sel.map(i => G[i]).join('')}`, 'take', () => take(s, s.sel), 'big') : null,
-          full ? act('Elin dolu: 2 taş boşalt', 'dump', () => { const i = me.gem.indexOf(Math.max(...me.gem)); me.gem[i] -= 2; next(s); }) : null) : null];
+      const me = s.p[0], mine = !s.over && s.turn === 0, full = count(me) >= 10;
+      const chip = (i, n, fid, val) => h('span', { class: 'chip j' + i, 'data-fid': fid, 'data-val': val }, gem(i), n === '' ? null : h('b', {}, n));
+      const market = s.market.map((c, k) => {
+        const inner = [h('div', { class: 'mch j' + c.bonus }, h('b', {}, c.pts ? `★${c.pts}` : ''), gem(c.bonus)), shopArt(c.n, c.bonus), h('small', {}, c.n), h('span', { class: 'price' }, c.cost.map((n, i) => n ? chip(i, String(n)) : null))];
+        const e = h(mine && afford(me, c) ? 'button' : 'div', { class: 'mc' + (mine && afford(me, c) ? ' can' : ''), 'data-fid': 'mc' + c.id, 'data-from': 'deck' }, inner);
+        return mine && afford(me, c) ? tap(e, 'c' + k, () => buy(s, k)) : e;
+      });
+      const owner = i => h('div', { class: 'inv' }, [0, 1, 2, 3].map(g => h('span', {}, gem(g), h('b', { 'data-fid': `gem${i}_${g}`, 'data-val': s.p[i].gem[g] }, String(s.p[i].gem[g])), h('i', {}, s.p[i].bonus[g] ? `−${s.p[i].bonus[g]}` : ''))));
+      return [box(6, 40, 170, 120, 'col', panel(s, 1, `${s.p[1].pts}/12 ★`, s.p[1].pts), owner(1)),
+        box(6, 248, 170, 120, 'col', panel(s, 0, `${me.pts}/12 ★ · ${count(me)}/10 taş`, me.pts), owner(0)),
+        box(6, 180, 170, 48, 'sign', h('b', {}, 'USTA ÇARŞISI')),
+        box(184, 6, 402, 363, 'market', market),
+        box(596, 40, 178, 26, 'status', mine ? 'Taş kesesi' : 'Bot alışverişte…'),
+        box(596, 70, 178, 170, 'bank', [0, 1, 2, 3].map(i => {
+          const on = s.sel.includes(i), e = h(mine ? 'button' : 'div', { class: 'pile j' + i + (on ? ' sel' : ''), 'data-fid': 'deck' + i }, gem(i), gem(i), gem(i));
+          return mine ? tap(e, 'g' + i, () => { const at = s.sel.indexOf(i); if (at >= 0) s.sel.splice(at, 1); else if (s.sel.length < 3) s.sel.push(i); }) : e;
+        })),
+        box(596, 248, 178, 34, 'chosen', s.sel.map(i => gem(i))),
+        box(596, 290, 178, 78, 'actions', mine && s.sel.length && !full ? act('Taşları al', 'take', () => take(s, s.sel), 'go') : null,
+          mine && full ? act('Elin dolu: 2 taş boşalt', 'dump', () => { const i = me.gem.indexOf(Math.max(...me.gem)); me.gem[i] -= 2; next(s); }) : null)];
     }
   });
 })();

@@ -30,6 +30,7 @@
   }
   GAMES.push({
     id: 'konak', name: 'Konak Sırrı', icon: '🕵️', type: 'Dedektiflik',
+    orient: 'port', coach: 'left:14px;top:96px;width:362px', toast: 'left:195px;top:652px',
     goal: 'Yadigâr yüzük kayboldu! Kim, neyle, nereden aldı?',
     how: ['Her soruda bir cevap zarfta saklı; kalan kartlar oyunculara dağıtıldı.', 'Sırayla “kim, neyle, nereden” diye sor. Elinde bunlardan biri olan sana gizlice gösterir.', 'Gördüğün kartlar zarfta olamaz; defterin bunları kendisi çizer.', 'Emin olunca suçla. Yanlışsa kaybedersin.'],
     init() {
@@ -51,19 +52,22 @@
 
     view(s) {
       const me = s.p[0], mine = !s.over && s.turn === 0, ready = s.q.every(x => x !== null);
-      const icon = c => ALL[c].split(' ')[0], name = c => ALL[c].split(' ').slice(1).join(' ');
-      const pcard = (c, cls, attrs) => h('div', Object.assign({ class: 'clue ' + cls }, attrs), h('i', {}, icon(c)), h('small', {}, name(c)));
-      const table = h('div', { class: 'board felt' },
-        h('div', { class: 'spread' }, h('div', { class: 'envelope', 'data-fid': 'env' }, '✉️', h('small', {}, 'Zarf')),
-          s.shown ? pcard(s.shown.c, 'shown', { 'data-fid': 'shown' + s.shown.id, 'data-from': 'seat' + s.shown.who }) : null),
-        h('div', { class: 'spread' }, me.h.map(c => pcard(c, 'own', { 'data-fid': 'own' + c, 'data-from': 'env' }))));
-      const sheet = h('div', { class: 'notebook' }, CAT.map(([t, list], i) => h('div', {}, h('h4', {}, t + (me.sure[i] !== null ? `  → ${ALL[me.sure[i]]}` : '')), row(catIds(i).map(c => {
-        const cls = 'opt' + (me.h.includes(c) ? ' mineC' : me.seen.includes(c) ? ' out' : '') + (s.q[i] === c ? ' sel' : '');
-        return mine ? act(ALL[c], 'k' + c, () => s.q[i] = c, cls) : h('span', { class: cls }, ALL[c]);
-      })))));
-      return [scorebar(s, (p, i) => `${p.h.length} kart`), table, note('Mavi çerçeve: senin elindeki. Üstü çizili: elendi.'), sheet,
-        mine && ready ? row(act('❓ Sor', 'ask', () => ask(s, s.q), 'big'), act(s.acc ? 'Vazgeç' : '⚖️ Suçla', 'accbtn', () => s.acc = !s.acc)) : null,
-        mine && ready && s.acc ? row(note('Yanlışsan oyun biter. Emin misin?'), act('Evet, suçlamamı açıkla', 'accyes', () => accuse(s, s.q))) : null];
+      const name = c => ALL[c].split(' ').slice(1).join(' ');
+      const card = (c, cls, attrs) => h('div', Object.assign({ class: 'clue ' + cls }, attrs), clueArt(c), h('small', {}, name(c)));
+      const sheet = CAT.map(([t], i) => h('div', { class: 'sec' }, h('h4', {}, t, me.sure[i] !== null ? h('em', {}, ' → ' + name(me.sure[i])) : null), h('div', { class: 'grid n' + catIds(i).length }, catIds(i).map(c => {
+        const cls = 'sus' + (me.h.includes(c) ? ' mineC' : me.seen.includes(c) ? ' out' : '') + (s.q[i] === c ? ' sel' : '');
+        const e = h(mine ? 'button' : 'div', { class: cls }, clueArt(c), h('span', {}, name(c)));
+        return mine ? tap(e, 'k' + c, () => s.q[i] = c) : e;
+      }))));
+      return [box(0, 0, 390, 760, 'night', art('0 0 390 760', C(340, 90, 26, '#fdf3c0', 'opacity=".25"') + range(30).map(i => C((i * 131) % 390, (i * 67) % 760, 1.2, '#fff', 'opacity=".5"')).join(''))),
+        box(8, 44, 374, 46, 'trio', [0, 1, 2].map(i => panel(s, i, `${s.p[i].h.length} kart`))),
+        box(8, 96, 374, 96, 'mycards', h('div', { class: 'envelope', 'data-fid': 'env' }, art('0 0 48 36', R(1, 3, 46, 30, '#e8d5a8', 2) + L('M2 5l22 17L46 5', '#8a6a3a', 2) + C(24, 22, 6, '#b23a2a')), h('small', {}, 'Zarf')),
+          me.h.map(c => card(c, 'own', { 'data-fid': 'own' + c, 'data-from': 'env' }))),
+        box(8, 198, 374, 478, 'notebook', sheet),
+        box(8, 686, 374, 68, 'actions duo', mine && ready && !s.acc ? [act('Sor', 'ask', () => ask(s, s.q), 'go'), act('Suçla', 'accbtn', () => s.acc = true, 'go2')] : null,
+          mine && ready && s.acc ? [act('Evet, suçluyorum', 'accyes', () => accuse(s, s.q), 'go'), act('Vazgeç', 'accbtn', () => s.acc = false)] : null,
+          mine && !ready ? h('p', { class: 'bidnow' }, 'Defterden bir kişi, bir alet, bir oda seç') : null),
+        s.shown && cur.fresh && s.turn !== 0 ? box(130, 300, 130, 170, 'reveal', card(s.shown.c, 'shown', { 'data-fid': 'shown' + s.shown.id, 'data-from': 'seat' + s.shown.who }), h('small', {}, PNAME[s.shown.who] + ' gösterdi')) : null];
     }
   });
 })();

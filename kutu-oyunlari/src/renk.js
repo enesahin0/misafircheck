@@ -22,6 +22,7 @@
   function draw(s) { give(s, s.turn, 1); log(s, `${PNAME[s.turn]} kart çekti`); if (s.turn === 0) s.drew = true; else next(s); }
   GAMES.push({
     id: 'renk', name: 'Renk Yağmuru', icon: '🃏', type: 'Kart bitirme',
+    orient: 'land', coach: 'left:200px;top:4px;width:380px', toast: 'left:390px;top:244px',
     goal: 'Elindeki kartları herkesten önce bitir.',
     how: ['Ortadaki kartla aynı renk ya da aynı sayı/işareti at.', 'Atamıyorsan 1 kart çek.', '⛔ sıradakini atlatır, +2 kart çektirip atlatır.', '🌈 her zaman atılır, rengi sen seçersin.'],
     init() { const top = { c: rnd(4), v: 1 + rnd(7) }; return { p: [0, 1, 2].map(() => ({ h: range(6).map(make) })), top, color: top.c, choose: false, drew: false, wildAt: -1 }; },
@@ -40,25 +41,23 @@
     },
 
     view(s) {
-      const mine = !s.over && s.turn === 0, me = s.p[0];
-      const any = me.h.some(k => ok(s, k));
-      const look = k => [h('small', {}, face(k)), h('span', {}, face(k)), h('small', {}, face(k))];
-      const fid = k => 'pc' + (k.id ?? k.c + '' + k.v);
-      const n = me.h.length, tilt = i => `--r:${n > 1 ? (i - (n - 1) / 2) * Math.min(7, 40 / n) : 0}deg`;
-      const opp = h('div', { class: 'opps' }, [1, 2].map(i => h('div', { class: 'backs' }, range(Math.min(s.p[i].h.length, 8)).map(j => h('span', { class: 'back', 'data-fid': `back${i}_${j}`, 'data-from': 'deck' })), h('small', {}, `${PNAME[i]}: ${s.p[i].h.length}`))));
-      return [scorebar(s, p => `${p.h.length} kart`),
-        h('div', { class: 'board felt' }, opp, h('div', { class: 'pile' }, h('div', { class: 'back deck', 'data-fid': 'deck' }),
-          h('div', { class: 'pc big2 c' + s.top.c, 'data-fid': fid(s.top), 'data-from': 'seat' + (s.by ?? 1) }, look(s.top))),
-          h('div', { class: 'now c' + s.color }, `Geçerli renk: ${CN[s.color]}`)),
-        s.choose && mine ? row(CN.map((name, c) => act(name, 'col', () => play(s, s.wildAt, c), 'colbtn c' + c))) : null,
-        h('div', { class: 'cards' }, me.h.map((k, i) => {
-          if (mine && !s.choose && ok(s, k)) {
-            const b = act(look(k), 'h' + i, () => { if (k.v === 'wild') { s.choose = true; s.wildAt = i; } else play(s, i); }, 'pc can c' + k.c, tilt(i));
-            b.dataset.fid = fid(k); b.dataset.from = 'deck'; return b;
-          }
-          return h('div', { class: 'pc dim c' + k.c, style: tilt(i), 'data-fid': fid(k), 'data-from': 'deck' }, look(k));
+      const mine = !s.over && s.turn === 0, me = s.p[0], any = me.h.some(k => ok(s, k));
+      const fid = k => 'pc' + (k.id ?? k.c + '' + k.v), n = me.h.length, gap = Math.min(64, 560 / Math.max(1, n));
+      const opp = (i, x) => box(x, 36, 190, 120, 'opp', panel(s, i, `${s.p[i].h.length} kart`), h('div', { class: 'backs' }, range(Math.min(s.p[i].h.length, 9)).map(j => h('span', { class: 'bk', 'data-fid': `back${i}_${j}`, 'data-from': 'deck', style: `--r:${(j - Math.min(s.p[i].h.length, 9) / 2) * 6}deg` }, cardBack()))));
+      const deck = h(mine && !s.drew && !s.choose ? 'button' : 'div', { class: 'deck', 'data-fid': 'deck' }, cardBack());
+      if (mine && !s.drew && !s.choose) tap(deck, 'draw', () => draw(s));
+      return [box(0, 0, 780, 375, 'sky', art('0 0 780 375', range(40).map(i => P(`M${(i * 137) % 780} ${(i * 71) % 370}q5 8 5 11a5 4 0 0 1-10 0q0-3 5-11z`, '#bcd4ff', 'opacity=".13"')).join(''))),
+        box(150, 40, 480, 230, 'table'), opp(1, 20), opp(2, 570),
+        box(280, 78, 220, 128, 'pile', deck, h('div', { class: 'top', 'data-fid': fid(s.top), 'data-from': 'seat' + (s.by ?? 1) }, weatherCard(s.top))),
+        box(290, 212, 200, 28, 'now c' + s.color, h('span', {}, `Geçerli: ${CN[s.color]}`)),
+        box(20, 190, 110, 60, '', panel(s, 0, `${n} kart`)),
+        box(100, 262, 580, 112, 'hand', me.h.map((k, i) => {
+          const can = mine && !s.choose && ok(s, k), x = 290 - (gap * (n - 1) + 68) / 2 + i * gap;
+          const e = h(can ? 'button' : 'div', { class: 'hc' + (can ? ' can' : ' dim'), style: `left:${x}px;--r:${(i - (n - 1) / 2) * Math.min(4, 30 / n)}deg`, 'data-fid': fid(k), 'data-from': 'deck' }, weatherCard(k));
+          return can ? tap(e, 'h' + i, () => { if (k.v === 'wild') { s.choose = true; s.wildAt = i; } else play(s, i); }) : e;
         })),
-        mine && !s.choose ? row(!s.drew ? act('Kart çek', 'draw', () => draw(s), any ? '' : 'big') : !any ? act('Pas ➜', 'pass', () => next(s), 'big') : null) : null];
+        box(650, 196, 110, 60, 'actions', mine && s.drew && !any ? act('Pas ➜', 'pass', () => next(s), 'go') : mine && !s.drew && !any ? h('p', { class: 'bidnow' }, 'Desteden çek') : null),
+        s.choose && mine ? box(200, 90, 380, 120, 'chooser', h('b', {}, 'Renk seç'), h('div', {}, CN.map((name, c) => tap(h('button', { class: 'colbtn c' + c }, art('0 0 40 40', SUIT[c]), name), 'col', () => play(s, s.wildAt, c))))) : null];
     }
   });
 })();

@@ -19,35 +19,36 @@ const house = (col, tall, attrs) => svg(tall
 
 function capture() {
   const m = new Map();
-  document.querySelectorAll('#app [data-fid]').forEach(e => m.set(e.dataset.fid, { r: e.getBoundingClientRect(), d: Object.assign({}, e.dataset) }));
+  document.querySelectorAll('#stage [data-fid]').forEach(e => m.set(e.dataset.fid, { r: e.getBoundingClientRect(), d: Object.assign({}, e.dataset) }));
   return m;
 }
 const busy = ms => busyUntil = Math.max(busyUntil, Date.now() + ms);
 const mid = r => [r.left + r.width / 2, r.top + r.height / 2];
+const local = (dx, dy) => view.rot ? [dy / view.k, -dx / view.k] : [dx / view.k, dy / view.k];
 function floatText(rect, text, good) {
-  const f = h('div', { class: 'float ' + (good ? 'up' : 'down'), style: `left:${rect.left + rect.width / 2}px;top:${rect.top}px` }, text);
+  const f = h('div', { class: 'float ' + (good ? 'up' : 'down'), style: `left:${rect.left + rect.width / 2}px;top:${rect.top + rect.height / 2}px;rotate:${view.rot ? 90 : 0}deg` }, text);
   document.body.append(f); setTimeout(() => f.remove(), 1200);
 }
 function animate(old) {
   if (still) return;
-  document.querySelectorAll('#app [data-fid]').forEach(e => {
+  document.querySelectorAll('#stage [data-fid]').forEach(e => {
     const o = old.get(e.dataset.fid), r = e.getBoundingClientRect(), d = e.dataset;
     if (d.val !== undefined && o && o.d.val !== d.val) { const diff = Math.round(d.val - o.d.val); if (diff) floatText(r, (diff > 0 ? '+' : '') + diff, diff > 0); }
     if (d.roll !== undefined) {
       if (+d.roll && (!o || o.d.roll !== d.roll)) {
         let n = 0; const t = setInterval(() => { e.replaceChildren(...face(++n < 8 ? 1 + rnd(6) : +d.n)); if (n >= 8) clearInterval(t); }, 70);
         e.animate([{ transform: 'translateY(-40px) rotate(-360deg) scale(1.5)' }, { transform: 'translateY(4px) rotate(20deg)', offset: .75 }, { transform: 'none' }], { duration: 650, easing: 'ease-out' });
-        busy(750);
+        busy(750); sfx('dice');
       }
       return;
     }
     if (d.pos !== undefined && o && o.d.pos !== d.pos) { // piyon: kare kare zıpla
       const from = +o.d.pos, to = +d.pos, size = +d.ring, fwd = (to - from + size) % size;
       const path = fwd <= 14 ? range(fwd + 1).map(k => (from + k) % size) : [from, to];
-      const home = mid(document.querySelector(`#app [data-sq="${to}"]`).getBoundingClientRect());
+      const home = mid(document.querySelector(`#stage [data-sq="${to}"]`).getBoundingClientRect());
       const frames = [];
       path.forEach((sq, k) => {
-        const c = mid(document.querySelector(`#app [data-sq="${sq}"]`).getBoundingClientRect()), x = c[0] - home[0], y = c[1] - home[1];
+        const c = mid(document.querySelector(`#stage [data-sq="${sq}"]`).getBoundingClientRect()), [x, y] = local(c[0] - home[0], c[1] - home[1]);
         if (k) { const p = frames[frames.length - 1].xy; frames.push({ xy: [(p[0] + x) / 2, (p[1] + y) / 2 - 16], s: 1.35 }); }
         frames.push({ xy: [x, y], s: 1 });
       });
@@ -59,17 +60,12 @@ function animate(old) {
     if (src) {
       const [ax, ay] = mid(src.r), [bx, by] = mid(r);
       if (Math.abs(ax - bx) + Math.abs(ay - by) > 4) {
-        e.animate([{ transform: `translate(${ax - bx}px,${ay - by}px) rotate(${o ? 0 : -14}deg) scale(${o ? 1 : 1.15})`, zIndex: 20 }, { transform: 'none', zIndex: 20 }], { duration: 480, easing: 'cubic-bezier(.3,.8,.3,1)' }); busy(500);
+        e.animate([{ transform: `translate(${local(ax - bx, ay - by)[0]}px,${local(ax - bx, ay - by)[1]}px) rotate(${o ? 0 : -14}deg) scale(${o ? 1 : 1.15})`, zIndex: 20 }, { transform: 'none', zIndex: 20 }], { duration: 480, easing: 'cubic-bezier(.3,.8,.3,1)' }); busy(500);
       }
     } else if (old.size) {
       e.animate([{ transform: 'scale(.2) rotateY(90deg)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .7 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
     }
   });
-}
-function toast(text) {
-  document.querySelectorAll('.toast').forEach(e => e.remove());
-  const t = h('div', { class: 'toast' }, text);
-  document.body.append(t); setTimeout(() => t.remove(), 2200);
 }
 function confetti() {
   if (still) return;

@@ -31,6 +31,7 @@
   }
   GAMES.push({
     id: 'koloni', name: 'Yeni Ada', icon: '🏝️', type: 'Kaynak toplama ve takas',
+    orient: 'port', coach: 'left:14px;bottom:78px;width:362px', toast: 'left:195px;top:488px',
     goal: 'Köyler kur, kaynak topla, 6 puana ilk sen ulaş.',
     how: ['Zar atılınca o sayılı araziye komşu her köy 1, şehir 2 kaynak alır (herkes için).', 'Köy: 🪵🪨🌾🐟 birer tane (1 puan). Şehir: 2🪨 + 2🌾 (2 puan).', 'Eksik kaynağı bankadan 3’e 1 takas et.', '7 gelirse 7’den çok kaynağı olan yarısını kaybeder.'],
     init() {
@@ -59,25 +60,33 @@
 
     view(s) {
       const me = s.p[0], mine = !s.over && s.turn === 0, sp = spots(s, 0);
-      const deco = [['🌲', '🌳'], ['⛰️', '🪨'], ['🌾', '🌻'], ['🌊', '⛵']];
-      const land = h('div', { class: 'isle' }, s.tiles.map((t, i) => h('div', { class: 'tile r' + t.r + (s.dice === t.n ? ' lit' : ''), style: `left:${(i % 4) * 25}%;top:${((i / 4) | 0) * 25}%` },
-          h('span', { class: 'deco a' }, deco[t.r][0]), h('span', { class: 'deco b' }, deco[t.r][1]), h('b', { class: 'token' + (t.n === 6 || t.n === 8 ? ' hot' : '') }, String(t.n), h('small', {}, RES[t.r])))),
+      const scene = r => [pine(20, 30, 1) + pine(70, 26, .8) + pine(76, 68, 1.1) + pine(22, 72, .8) + pine(38, 20, .6), peak(30, 34, 1.1) + peak(64, 70, 1) + peak(70, 28, .7), [14, 28, 72, 84].map(x => wheat(x, 30, .9) + wheat(x, 72, .9)).join(''), L('M8 22q8-6 16 0t16 0M52 80q8-6 16 0t16 0', '#fff', 2.5) + fishy(72, 24, .8) + fishy(26, 76, .8)][r];
+      const bg = ['#6fa94a', '#a9a49c', '#e6c04a', '#4ba9cc'];
+      const land = h('div', { class: 'isle' }, s.tiles.map((t, i) => h('div', { class: 'tile' + (s.dice === t.n ? ' lit' : ''), style: `left:${(i % 4) * 25}%;top:${((i / 4) | 0) * 25}%` },
+          art('0 0 100 100', R(0, 0, 100, 100, bg[t.r], 14) + scene(t.r)), h('b', { class: 'token' + (t.n === 6 || t.n === 8 ? ' hot' : '') }, String(t.n), resIcon(t.r)))),
         range(25).map(v => {
           const c = s.camp[v], pos = `left:${(v % W) * 25}%;top:${((v / W) | 0) * 25}%`;
-          if (c) return h('div', { class: 'vtx', 'data-fid': `camp${v}_${c.lv}`, 'data-from': 'seat' + c.o, style: pos }, house(PCOL[c.o], c.lv === 2));
+          if (c) {
+            const e = h('div', { class: 'vtx', 'data-fid': `camp${v}_${c.lv}`, 'data-from': 'seat' + c.o, style: pos }, house(PCOL[c.o], c.lv === 2));
+            if (mine && s.phase === 'act' && c.o === 0 && c.lv === 1 && canCity(me)) tap(e, 'city', () => city(s, v));
+            return e;
+          }
           if (mine && s.pick && sp.includes(v)) return act('+', 'spot', () => camp(s, v), 'vtx spot', pos);
           return null;
         }));
-      let a = [];
-      if (mine && s.phase === 'roll') a = [act('🎲 Zar at', 'roll', () => roll(s), 'big')];
+      let a = [], b = [];
+      if (mine && s.phase === 'roll') b = [act('Zar at', 'roll', () => roll(s), 'go')];
       else if (mine) {
-        a = [canCamp(me) && sp.length ? act(s.pick ? 'Vazgeç' : '🏠 Köy kur', 'camp', () => s.pick = !s.pick) : null,
-          canCity(me) ? Object.keys(s.camp).map(Number).filter(v => s.camp[v].o === 0 && s.camp[v].lv === 1).map((v, n) => act(`🏰 ${n + 1}. köyü şehir yap`, 'city', () => city(s, v))) : null,
-          me.h.map((n, i) => n >= 3 ? me.h.map((m, j) => i !== j && m === 0 ? act(`3${RES[i]}→1${RES[j]}`, 'swap', () => swap(s, i, j)) : null) : null),
-          act('Turu bitir ➜', 'end', () => end(s), 'big')];
+        a = [canCamp(me) && sp.length ? act(s.pick ? 'Vazgeç' : 'Köy kur', 'camp', () => s.pick = !s.pick, 'go2') : null,
+          me.h.map((n, i) => n >= 3 ? me.h.map((m, j) => i !== j && m === 0 ? tap(h('button', { class: 'swapb' }, '3', resIcon(i), '➜', resIcon(j)), 'swap', () => swap(s, i, j)) : null) : null)];
+        b = [canCity(me) ? h('p', { class: 'bidnow' }, 'Köyüne dokun: şehre yükselt') : null, act('Turu bitir ➜', 'end', () => end(s), 'go')];
       }
-      return [scorebar(s, (p, i) => `${points(s, i)}/6 puan`), h('div', { class: 'board water' }, land), s.d2 ? dice(s.d2, s.rollId) : null,
-        h('div', { class: 'fan' }, me.h.map((n, i) => h('div', { class: 'res r' + i, 'data-fid': 'res' + i, 'data-val': n }, h('span', {}, RES[i]), h('b', {}, String(n)), h('small', {}, NAME[i])))), row(a)];
+      return [box(0, 0, 390, 760, 'seascape', art('0 0 390 760', range(14).map(i => L(`M${(i * 97) % 340} ${90 + i * 47}q12-8 24 0t24 0`, '#ffffff40', 3)).join(''))),
+        box(8, 44, 374, 46, 'trio', [0, 1, 2].map(i => panel(s, i, `${points(s, i)}/6 puan`, points(s, i)))),
+        box(10, 108, 370, 370, 'water', land),
+        box(8, 484, 374, 44, 'mid-dice', s.d2 ? dice(s.d2, s.rollId) : null),
+        box(8, 536, 374, 92, 'fan', me.h.map((n, i) => h('div', { class: 'res r' + i, 'data-fid': 'res' + i, 'data-val': n }, resIcon(i), h('b', {}, String(n)), h('small', {}, NAME[i])))),
+        box(8, 634, 374, 50, 'row', a), box(8, 688, 374, 66, 'actions', b)];
     }
   });
 })();
