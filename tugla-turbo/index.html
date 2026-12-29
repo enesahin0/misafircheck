@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tuğla Turbo</title>
+<meta name="claude:search" content="Tuğla Turbo, telefonda yatay oynanan Türkçe sonsuz araba sürme oyunu. Zıpla, takla at, turbo ile tuğla duvarları parçala ve garajda arabanı tuğla parçalarından kendin tasarla. Sevimli oyuncak tuğla stilinde.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div id="hearts"></div>
+      <div class="meter turbo"><i id="turboBar"></i><span>TURBO</span></div>
+      <div class="meter fever"><i id="feverBar"></i><span>ÇILGIN MOD</span></div>
+    </div>
+    <div class="hud-mid"><b id="score">0</b><small id="dist">0 m</small></div>
+    <div class="hud-right">
+      <div class="pill"><em class="stud"></em><b id="coins">0</b></div>
+      <button id="pauseBtn" class="icon" aria-label="Duraklat">II</button>
+    </div>
+    <div id="combo"></div>
+    <div id="hintL" class="hint">BASILI TUT<br><b>TURBO</b><small>havada: ÇAKIL</small></div>
+    <div id="hintR" class="hint">DOKUN<br><b>ZIPLA ×2</b><small>basılı tut: TAKLA</small></div>
+  </div>
+
+  <div id="menu" class="screen">
+    <h1><span>TUĞLA</span> <span>TURBO</span></h1>
+    <p class="tag">Sür · Zıpla · Parçala · Kendin Yap</p>
+    <div class="row">
+      <button id="playBtn" class="btn big green">▶ OYNA</button>
+      <button id="garageBtn" class="btn big yellow">🔧 GARAJ</button>
+    </div>
+    <div class="row small">
+      <div class="pill"><em class="stud"></em><b id="menuCoins">0</b></div>
+      <div class="pill">🏆 <b id="best">0</b></div>
+      <button id="soundBtn" class="icon" aria-label="Ses">🔊</button>
+    </div>
+    <div id="missions"></div>
+  </div>
+
+  <div id="garage" class="screen hidden">
+    <div class="g-left">
+      <div class="g-top">
+        <button id="backBtn" class="btn pink">◀ GERİ</button>
+        <div class="pill"><em class="stud"></em><b id="gCoins">0</b></div>
+      </div>
+      <canvas id="preview"></canvas>
+      <div id="stats"></div>
+      <div class="g-actions">
+        <div id="slots"></div>
+        <button id="randomBtn" class="btn blue">🎲 KARIŞTIR</button>
+        <button id="driveBtn" class="btn green">▶ SÜR</button>
+      </div>
+    </div>
+    <div class="g-right">
+      <div id="tabs"></div>
+      <div id="partInfo"></div>
+      <div id="parts"></div>
+    </div>
+  </div>
+
+  <div id="pause" class="screen dim hidden">
+    <h2>Mola!</h2>
+    <button id="resumeBtn" class="btn big green">DEVAM</button>
+    <button id="quitBtn" class="btn pink">ANA MENÜ</button>
+  </div>
+
+  <div id="rebuild" class="screen dim hidden">
+    <h2>ARABAN DAĞILDI!</h2>
+    <p>Hızlı hızlı dokun, yeniden kur!</p>
+    <div class="meter build"><i id="buildBar"></i></div>
+    <button id="buildBtn" class="btn big yellow">🧱 KUR KUR KUR!</button>
+  </div>
+
+  <div id="over" class="screen dim hidden">
+    <h2 id="overTitle">Tur Bitti!</h2>
+    <div id="overScore"></div>
+    <div id="overStats"></div>
+    <div class="row">
+      <button id="againBtn" class="btn big green">↻ TEKRAR</button>
+      <button id="overGarageBtn" class="btn big yellow">🔧 GARAJ</button>
+      <button id="overMenuBtn" class="btn pink">MENÜ</button>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+<script src="parts.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
