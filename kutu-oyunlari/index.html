@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kutu Kutu</title>
+<meta name="claude:search" content="Kutu Kutu is a Turkish-language collection of eight original board games played on a phone against bots, with a guided first turn. Genres: property trading, route building, resource gathering, area control, engine building, tile patterns, card shedding and detective deduction.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f6f1e7;color:#2b2620;-webkit-tap-highlight-color:transparent}
+#app{max-width:460px;margin:0 auto;padding:12px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #cdbfa6;background:#fff;border-radius:12px;padding:10px 12px;min-height:42px}
+header{text-align:center;padding:14px 0}header h1{font-size:34px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 8px;box-shadow:0 3px 0 #d9ccb2}.card i{font-size:40px;font-style:normal}.card small{color:#7a6e5c}
+.intro{text-align:center;display:flex;flex-direction:column;gap:14px;padding-top:20px}.intro i{font-size:64px;font-style:normal}.intro ol{text-align:left;padding-left:22px;line-height:1.5}
+.big{background:#2b2620;color:#fff;border-color:#2b2620;font-weight:600;flex:1 1 100%}
+.ghost{background:transparent;border:0}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.coach{background:#fff3c4;border:2px solid #e0a100;border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.hint{box-shadow:0 0 0 3px #ffb300;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 6px #ffb30066}}
+.scores{display:flex;gap:6px;margin-bottom:8px}.score{flex:1;border-radius:10px;padding:6px;background:#fff;border-top:5px solid var(--c);text-align:center;opacity:.65}.score.on{opacity:1;box-shadow:0 2px 8px #0002}.score span{display:block;font-size:13px}
+.row,.hand{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.hand{justify-content:center}
+.chip{background:#fff;border-radius:20px;padding:4px 10px;font-size:14px}
+.note{font-size:14px;color:#6d6251;text-align:center;margin:6px 0;width:100%}
+.log{font-size:13px;color:#6d6251;border-top:1px solid #ddd0b8;margin-top:10px;padding-top:6px;line-height:1.5}
+.over{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 20px #0003}
+#app.wait .row button{opacity:.4}
+.ring{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,40px);gap:2px}
+.sq{background:#fff;border-top:7px solid var(--g);border-radius:4px;font-size:11px;text-align:center;position:relative;overflow:hidden}.sq.owned{box-shadow:inset 0 0 0 3px var(--o)}.sq em{display:block;font-size:8px;font-style:normal;line-height:6px}
+.tok{position:absolute;bottom:3px;left:0;right:0;display:flex;justify-content:center;gap:1px}.tok u{width:10px;height:10px;border-radius:50%;border:1px solid #fff}
+.mid{grid-area:2/2/9/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:18px}
+.map{width:100%;background:#e8efe0;border-radius:12px}.map text{font-size:10px;text-anchor:middle;fill:#2b2620}.map .len{font-weight:700}.city{fill:#fff;stroke:#2b2620;stroke-width:2}.city.goal{fill:#ffb300}
+.isle{position:relative;width:calc(100% - 36px);aspect-ratio:1;margin:18px auto}
+.tile{position:absolute;width:25%;height:25%;border:2px solid #f6f1e7;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}
+.r0{background:#b9d8a8}.r1{background:#cfcfd4}.r2{background:#f3df9a}.r3{background:#a9d6ea}.tile.lit{outline:3px solid #e4572e;outline-offset:-4px}
+.vtx{position:absolute;width:34px;height:34px;min-height:0;margin:-17px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;z-index:1}.house{border:2px solid #fff}
+.war{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.land{background:color-mix(in srgb,var(--c) 28%,#fff);border:2px solid var(--c);border-radius:14px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center}.land b{font-size:24px}.land.sel{background:var(--c);color:#fff}
+.market{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mc{background:#fff;border:1px solid #cdbfa6;border-radius:12px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:112px;font-size:13px}.mc i{font-style:normal}.mc.can{border:2px solid #2a9d5c}
+.gem{font-size:22px}.sel{outline:3px solid #2b2620;outline-offset:1px}
+.trays{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tray{background:#fff;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.tray small{width:100%}
+.tl{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-height:0;padding:0;border-radius:8px;border:0;color:#fff;font-size:20px}
+.wall{display:grid;grid-template-columns:repeat(4,52px);gap:5px;justify-content:center}.wall .tl,.slot{width:52px;height:52px;min-height:0;border-radius:8px;border:2px dashed #cdbfa6;display:inline-flex;align-items:center;justify-content:center}.wall .tl{border:0}
+.wall.mini{grid-template-columns:repeat(4,28px);gap:3px}.wall.mini .tl,.wall.mini .slot{width:28px;height:28px;font-size:14px}
+.pile{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0}
+.cards{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pc{width:56px;height:80px;border-radius:10px;border:3px solid #fff;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 5px #0003}.pc.dim{opacity:.45}.big2{width:90px;height:128px;font-size:40px}
+.opt{border:1px solid #cdbfa6;background:#fff;border-radius:10px;padding:6px 8px;font-size:13px;min-height:36px}.opt.out{text-decoration:line-through;opacity:.45}.opt.mineC{border:2px solid #2f7fd1;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+// Ortak altyapı: menü, sıra yöneticisi, öğretici, botların zamanlaması.
+const GAMES = [];
+const PCOL = ['#e4572e', '#2f7fd1', '#2a9d5c'];
+const PNAME = ['Sen', 'Bot Ada', 'Bot Mert'];
+let cur = null, timer = null, forceTip = false, teachOn = true;
+
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const range = n => [...Array(n).keys()];
+const best = (a, f) => a.reduce((b, x) => (b === null || f(x) > f(b) ? x : b), null);
+
+function h(tag, attrs, ...kids) {
+  const svg = ['svg', 'line', 'circle', 'text', 'g', 'rect'].includes(tag);
+  const e = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'on') e.addEventListener('click', v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat(3)) if (c !== null && c !== undefined && c !== false) e.append(c);
+  return e;
+}
+// Dokunulabilir öğe. key: öğreticinin vurgulayacağı ad.
+function act(label, key, fn, cls = '', style = '') {
+  return h('button', { class: 'act ' + cls, style, 'data-k': key, on: () => { if (fn) { fn(); forceTip = false; update(); } } }, label);
+}
+const row = (...k) => h('div', { class: 'row' }, ...k);
+const note = (...k) => h('p', { class: 'note' }, ...k);
+function log(s, msg) { s.log.push(msg); if (s.log.length > 30) s.log.shift(); }
+function scorebar(s, fn) {
+  return h('div', { class: 'scores' }, s.p.map((p, i) =>
+    h('div', { class: 'score' + (s.turn === i ? ' on' : ''), style: '--c:' + PCOL[i] }, h('b', {}, PNAME[i]), h('span', {}, fn(p, i)))));
+}
+
+function menu() {
+  clearTimeout(timer); cur = null;
+  document.getElementById('app').replaceChildren(
+    h('header', {}, h('h1', {}, 'Kutu Kutu'), h('p', {}, '8 oyun · botlara karşı · ilk turda öğretir')),
+    h('div', { class: 'menu' }, GAMES.map(g =>
+      h('button', { class: 'card act', 'data-k': g.id, on: () => intro(g) },
+        h('i', {}, g.icon), h('b', {}, g.name), h('small', {}, g.type)))),
+    h('p', { class: 'note' }, 'İlk deneme sürümü. Kurallar ve sayılar henüz dengelenmedi.'));
+  window.scrollTo(0, 0);
+}
+function intro(g) {
+  document.getElementById('app').replaceChildren(
+    h('div', { class: 'intro' }, h('i', {}, g.icon), h('h2', {}, g.name), h('p', {}, g.goal),
+      h('ol', {}, g.how.map(x => h('li', {}, x))),
+      h('button', { class: 'big act', 'data-k': 'basla', on: () => start(g) }, 'Öğreterek başlat'),
+      h('button', { class: 'ghost', on: menu }, '← Menü')));
+  window.scrollTo(0, 0);
+}
+function start(g, saved) {
+  clearTimeout(timer);
+  cur = { g, s: saved || Object.assign({ turn: 0, log: [], over: null, myTurns: 0 }, g.init()) };
+  forceTip = false; teachOn = true; update();
+}
+function update() {
+  if (!cur) return;
+  clearTimeout(timer);
+  const { g, s } = cur, actor = s.over ? -1 : g.actor(s);
+  let tip = null;
+  if (actor === 0 && ((teachOn && s.myTurns < 1) || forceTip)) tip = g.tip(s);
+  const app = document.getElementById('app');
+  app.replaceChildren(...[
+    h('nav', {}, h('button', { class: 'ghost', on: menu }, '←'), h('b', {}, g.icon + ' ' + g.name),
+      h('button', { class: 'ghost', on: () => { forceTip = !forceTip; teachOn = false; update(); } }, '💡 İpucu')),
+    tip ? h('div', { class: 'coach' }, h('b', {}, '🎓 Öğretici'), h('span', {}, tip[0])) : null,
+    s.over ? h('div', { class: 'over' }, h('h2', {}, s.over),
+      h('button', { class: 'big act', on: () => start(g) }, 'Tekrar oyna'), h('button', { class: 'ghost', on: menu }, 'Menüye dön')) : null,
+    g.view(s),
+    h('div', { class: 'log' }, s.log.slice(-4).reverse().map(x => h('div', {}, x)))].flat(2).filter(Boolean));
+  if (tip && tip[1]) app.querySelectorAll('[data-k]').forEach(e => { if ([].concat(tip[1]).includes(e.dataset.k)) e.classList.add('hint'); });
+  if (actor > 0) {
+    app.classList.add('wait');
+    timer = setTimeout(() => { g.bot(s); update(); }, window.SPEED ?? 750);
+  } else app.classList.remove('wait');
+}
+function boot(data) {
+  const g = data && GAMES.find(x => x.id === data.id);
+  if (g) start(g, data.s); else menu();
+}
+
+// 1) Mülk ticareti
+(() => {
+  const BANDS = [['#8d6e63', ['Balat', 'Fener', 'Eyüp'], 100], ['#4fc3f7', ['Üsküdar', 'Kuzguncuk', 'Çengelköy'], 140],
+    ['#f06292', ['Fatih', 'Sirkeci', 'Eminönü'], 180], ['#ffb74d', ['Kadıköy', 'Moda', 'Bostancı'], 220],
+    ['#e57373', ['Beşiktaş', 'Ortaköy', 'Arnavutköy'], 280], ['#9575cd', ['Bebek', 'Nişantaşı', 'Galata'], 350]];
+  const d = (b, i) => ({ t: 'semt', n: BANDS[b][1][i], g: b, price: BANDS[b][2] });
+  const haber = { t: 'haber', n: 'Haber', ic: '📰' }, tax = { t: 'tax', n: 'Belediye', ic: '🏛️' };
+  const util = n => ({ t: 'util', n, price: 200, ic: '🏪' });
+  const SQ = [{ t: 'start', n: 'Başlangıç', ic: '🏁' }, d(0, 0), haber, d(0, 1), d(0, 2), util('Büfe'), d(1, 0), d(1, 1),
+    { t: 'jam', n: 'Trafik', ic: '🚦' }, d(1, 2), tax, d(2, 0), d(2, 1), util('Fırın'), d(2, 2), haber,
+    { t: 'sq', n: 'Meydan', ic: '⛲' }, d(3, 0), d(3, 1), util('Çay Bahçesi'), d(3, 2), haber, d(4, 0), d(4, 1),
+    { t: 'pier', n: 'İskele', ic: '⛴️' }, d(4, 2), tax, d(5, 0), util('Otopark'), d(5, 1), haber, d(5, 2)];
+  const CARDS = [['Miras kaldı: +150', (s, p) => p.money += 150], ['Fatura geldi: -100', (s, p) => pay(s, s.turn, 100, -1)],
+    ['Jeton hediyesi: +2 jeton', (s, p) => p.jet = Math.min(5, p.jet + 2)],
+    ['Komşu yardımı: herkesten 30', (s) => s.p.forEach((q, i) => { if (i !== s.turn && !q.out) pay(s, i, 30, s.turn); })],
+    ['Kestirme: Başlangıç’a git, +200', (s, p) => { p.pos = 0; p.money += 200; }],
+    ['Yol çalışması: Trafik’e git', (s, p) => { p.pos = 8; p.jam = true; }],
+    ['Düğün: herkese 30 ver', (s) => s.p.forEach((q, i) => { if (i !== s.turn && !q.out) pay(s, s.turn, 30, i); })],
+    ['Piyango: +200', (s, p) => p.money += 200]];
+  const group = g => SQ.map((q, i) => q.g === g ? i : -1).filter(i => i >= 0);
+  const full = (s, o, g) => group(g).every(i => s.own[i] === o);
+  function rent(s, i, sum) {
+    const q = SQ[i], o = s.own[i];
+    if (q.t === 'util') return sum * 5 * SQ.filter((x, j) => x.t === 'util' && s.own[j] === o).length;
+    const l = s.lv[i] || 0;
+    return Math.round(q.price * (l ? [0, .4, .8, 1.3][l] : full(s, o, q.g) ? .2 : .1));
+  }
+  function pay(s, from, amt, to) {
+    const p = s.p[from];
+    while (p.money < amt) { // önce dükkân, sonra mülk yarı fiyata satılır
+      const mine = Object.keys(s.own).map(Number).filter(i => s.own[i] === from);
+      const built = mine.find(i => s.lv[i]);
+      if (built !== undefined) { s.lv[built]--; p.money += SQ[built].price / 4; }
+      else if (mine.length) { delete s.own[mine[0]]; p.money += SQ[mine[0]].price / 2; }
+      else break;
+    }
+    const paid = Math.min(p.money, amt);
+    p.money -= paid;
+    if (to >= 0) s.p[to].money += paid; else s.pot += paid;
+    if (paid < amt) { p.out = true; Object.keys(s.own).forEach(i => { if (s.own[i] === from) { delete s.own[i]; delete s.lv[i]; } }); log(s, `💥 ${PNAME[from]} iflas etti`); }
+  }
+  const worth = (s, i) => s.p[i].money + Object.keys(s.own).filter(k => s.own[k] === i).reduce((a, k) => a + SQ[k].price * (1 + (s.lv[k] || 0) / 2), 0);
+  function roll(s) {
+    const p = s.p[s.turn];
+    s.dice = p.jam ? [1 + rnd(6)] : [1 + rnd(6), 1 + rnd(6)];
+    p.jam = false;
+    s.sum = s.dice.reduce((a, b) => a + b, 0);
+    if (s.dice[0] === s.dice[1]) p.jet = Math.min(5, p.jet + 1);
+    s.phase = 'move';
+  }
+  function move(s, delta) {
+    const p = s.p[s.turn];
+    if (delta) p.jet--;
+    const n = s.sum + delta, to = p.pos + n;
+    if (to >= 32) { p.money += 200; log(s, `${PNAME[s.turn]} Başlangıç’tan geçti: +200`); }
+    p.pos = to % 32;
+    land(s, n);
+  }
+  function land(s, sum) {
+    const me = s.turn, p = s.p[me], q = SQ[p.pos];
+    log(s, `${PNAME[me]} → ${q.n}`);
+    s.phase = 'manage';
+    if (q.price) {
+      if (s.own[p.pos] === undefined) s.phase = 'buy';
+      else if (s.own[p.pos] !== me) { const r = rent(s, p.pos, sum); log(s, `${PNAME[me]} → ${PNAME[s.own[p.pos]]}: ${r} kira`); pay(s, me, r, s.own[p.pos]); }
+    } else if (q.t === 'haber') { const c = pick(CARDS); log(s, '📰 ' + c[0]); c[1](s, p); }
+    else if (q.t === 'tax') { pay(s, me, 150, -1); log(s, '150 belediye payı, Meydan kasasına'); }
+    else if (q.t === 'sq') { p.money += s.pot; log(s, `Meydan kasası: +${s.pot}`); s.pot = 0; }
+    else if (q.t === 'jam') p.jam = true;
+    else if (q.t === 'pier') s.phase = 'pier';
+    check(s);
+  }
+  function check(s) {
+    const alive = s.p.map((p, i) => i).filter(i => !s.p[i].out);
+    if (s.p[0].out) s.over = 'İflas ettin 😢';
+    else if (alive.length === 1) s.over = '🏆 Kazandın!';
+    for (const i of alive) if (range(6).filter(g => full(s, i, g)).length >= 3) s.over = i ? `${PNAME[i]} 3 bölgeyi topladı` : '🏆 3 bölge senin, kazandın!';
+  }
+  function startAuction(s) {
+    s.auc = { sq: s.p[s.turn].pos, bid: 0, lead: -1, who: (s.turn + 1) % 3, in: s.p.map(p => !p.out) };
+    s.phase = 'auction'; log(s, '🔨 Açık artırma: ' + SQ[s.auc.sq].n);
+    settle(s);
+  }
+  function settle(s) {
+    const a = s.auc, left = range(3).filter(i => a.in[i]);
+    if (!left.length || (left.length === 1 && left[0] === a.lead)) {
+      if (a.lead >= 0) { s.p[a.lead].money -= a.bid; s.own[a.sq] = a.lead; log(s, `${PNAME[a.lead]} ${SQ[a.sq].n} semtini ${a.bid}’e aldı`); }
+      s.auc = null; s.phase = 'manage'; check(s); return;
+    }
+    while (!a.in[a.who] || a.who === a.lead) a.who = (a.who + 1) % 3;
+  }
+  function bid(s, inc) {
+    const a = s.auc;
+    if (inc) { a.bid += inc; a.lead = a.who; log(s, `${PNAME[a.who]}: ${a.bid}`); } else { a.in[a.who] = false; log(s, `${PNAME[a.who]} pas`); }
+    a.who = (a.who + 1) % 3; settle(s);
+  }
+  const buildable = (s, i) => range(32).filter(k => {
+    const q = SQ[k];
+    return q.t === 'semt' && s.own[k] === i && full(s, i, q.g) && (s.lv[k] || 0) < 3 && s.p[i].money >= q.price / 2 && (s.lv[k] || 0) <= Math.min(...group(q.g).map(x => s.lv[x] || 0));
+  });
+  function build(s, k) { s.p[s.turn].money -= SQ[k].price / 2; s.lv[k] = (s.lv[k] || 0) + 1; log(s, `${PNAME[s.turn]} ${SQ[k].n}: ${s.lv[k]}. dükkân`); }
+  function end(s) {
+    if (s.turn === 0) s.myTurns++;
+    do { s.turn = (s.turn + 1) % 3; if (s.turn === 0) s.round++; } while (s.p[s.turn].out);
+    s.phase = 'roll';
+    if (s.round > 20) { const w = best(range(3).filter(i => !s.p[i].out), i => worth(s, i)); s.over = w ? `20 tur bitti: ${PNAME[w]} kazandı` : '🏆 20 tur bitti, en zengin sensin!'; }
+  }
+  function buy(s) { const k = s.p[s.turn].pos; s.p[s.turn].money -= SQ[k].price; s.own[k] = s.turn; s.phase = 'manage'; log(s, `${PNAME[s.turn]} ${SQ[k].n} aldı`); check(s); }
+  function sail(s, k) { s.p[s.turn].money -= 100; s.p[s.turn].pos = k; land(s, s.sum); }
+  const xy = i => i <= 8 ? [9, 9 - i] : i <= 16 ? [9 - (i - 8), 1] : i <= 24 ? [1, 1 + (i - 16)] : [1 + (i - 24), 9];
+  GAMES.push({
+    id: 'semt', name: 'Semt Kapışması', icon: '🏙️', type: 'Mülk ticareti',
+    goal: 'İstanbul semtlerini topla, kira al, rakipleri zor durumda bırak.',
+    how: ['Zar at; istersen jetonla sonucu 1 oynat.', 'Sahipsiz semti al ya da açık artırmaya bırak.', 'Bir rengin 3 semtini toplayınca dükkân kur.', '3 rengi tamamlayan ya da 20 tur sonunda en zengin olan kazanır.'],
+    init: () => ({ p: range(3).map(() => ({ money: 2000, pos: 0, jet: 3, jam: false, out: false })), own: {}, lv: {}, pot: 0, phase: 'roll', round: 1, dice: [], sum: 0, auc: null }),
+    actor: s => s.phase === 'auction' ? s.auc.who : s.turn,
+    bot(s) {
+      const i = this.actor(s), p = s.p[i], keep = i === 1 ? 300 : 100;
+      if (s.phase === 'auction') {
+        const q = SQ[s.auc.sq], want = q.price * (i === 2 ? 1.1 : .9);
+        return bid(s, s.auc.bid + 20 <= Math.min(want, p.money - keep) ? 20 : 0);
+      }
+      if (s.phase === 'roll') return roll(s);
+      if (s.phase === 'move') {
+        const opts = p.jet ? [0, -1, 1] : [0];
+        return move(s, best(opts, dl => { const k = (p.pos + s.sum + dl) % 32, o = s.own[k]; return (o !== undefined && o !== i ? -rent(s, k, s.sum) : SQ[k].price && o === undefined ? 30 : 0) - Math.abs(dl) * 25; }));
+      }
+      if (s.phase === 'buy') return p.money - SQ[p.pos].price >= keep ? buy(s) : startAuction(s);
+      if (s.phase === 'pier') { const k = range(32).find(k => SQ[k].price && s.own[k] === undefined); return k !== undefined && p.money > 600 ? sail(s, k) : void (s.phase = 'manage'); }
+      const b = buildable(s, i).find(k => p.money - SQ[k].price / 2 >= keep);
+      if (b !== undefined) return build(s, b);
+      end(s);
+    },
+    tip(s) {
+      if (s.phase === 'roll') return ['Sıra sende. Parlayan “Zar at” düğmesine dokun.', 'roll'];
+      if (s.phase === 'move') return ['Zar toplamı kadar gideceksin. Jeton harcayıp 1 eksik ya da 1 fazla da gidebilirsin. Şimdilik “Aynen git” de.', 'm0'];
+      if (s.phase === 'buy') return ['Bu yer sahipsiz. Alırsan üstüne gelen sana kira öder. “Satın al” iyi bir ilk hamle.', 'buy'];
+      if (s.phase === 'auction') return ['Semt açık artırmada. Ucuza kalırsa al, pahalanırsa “Pas” de.', ['b10', 'pas']];
+      if (s.phase === 'pier') return ['İskele: 100 ödeyip sahipsiz bir yere gidebilirsin. İstemezsen “Kal” de.', 'stay'];
+      return ['Aynı renkten 3 semtin olunca burada dükkân kurarsın. Şimdi “Turu bitir” de ve botları izle.', 'end'];
+    },
+    view(s) {
+      const me = s.p[0], board = h('div', { class: 'ring' }, SQ.map((q, i) => {
+        const [r, c] = xy(i);
+        return h('div', { class: 'sq' + (s.own[i] !== undefined ? ' owned' : ''), title: q.n, style: `grid-area:${r}/${c};--g:${q.g !== undefined ? BANDS[q.g][0] : '#cfc8b8'};--o:${PCOL[s.own[i]] || 'transparent'}` },
+          h('span', {}, q.ic || q.n.slice(0, 3)), h('em', {}, '▪'.repeat(s.lv[i] || 0)),
+          h('div', { class: 'tok' }, s.p.map((p, j) => p.pos === i && !p.out ? h('u', { style: 'background:' + PCOL[j] }) : null)));
+      }), h('div', { class: 'mid' }, h('b', {}, `Tur ${Math.min(s.round, 20)}/20`), h('span', {}, s.dice.length ? '🎲 ' + s.dice.join(' + ') : ''),
+        h('span', {}, SQ[me.pos].n), SQ[me.pos].price ? h('small', {}, `Fiyat ${SQ[me.pos].price}`) : null, h('small', {}, `Kasa ${s.pot}`)));
+      let a = [];
+      if (!s.over && this.actor(s) === 0) {
+        if (s.phase === 'roll') a = [act('🎲 Zar at', 'roll', () => roll(s), 'big')];
+        if (s.phase === 'move') a = [act(`Aynen git (${s.sum})`, 'm0', () => move(s, 0), 'big'), me.jet ? act(`−1 jeton (${s.sum - 1})`, 'm-', () => move(s, -1)) : null, me.jet ? act(`+1 jeton (${s.sum + 1})`, 'm+', () => move(s, 1)) : null];
+        if (s.phase === 'buy') a = [me.money >= SQ[me.pos].price ? act(`Satın al: ${SQ[me.pos].n} (${SQ[me.pos].price})`, 'buy', () => buy(s), 'big') : null, act('Açık artırmaya bırak', 'auc', () => startAuction(s))];
+        if (s.phase === 'auction') a = [note(`🔨 ${SQ[s.auc.sq].n} (değeri ${SQ[s.auc.sq].price}) · en yüksek teklif ${s.auc.bid}`), me.money >= s.auc.bid + 10 ? act('+10', 'b10', () => bid(s, 10), 'big') : null, me.money >= s.auc.bid + 50 ? act('+50', 'b50', () => bid(s, 50)) : null, act('Pas', 'pas', () => bid(s, 0))];
+        if (s.phase === 'pier') a = [act('Kal', 'stay', () => s.phase = 'manage', 'big'), me.money >= 100 ? range(32).filter(k => SQ[k].price && s.own[k] === undefined).slice(0, 8).map(k => act(`⛴️ ${SQ[k].n}`, 'sail', () => sail(s, k))) : null];
+        if (s.phase === 'manage') a = [buildable(s, 0).map(k => act(`🏗️ ${SQ[k].n} (${SQ[k].price / 2})`, 'build', () => build(s, k))), act('Turu bitir ➜', 'end', () => end(s), 'big')];
+      }
+      const mine = Object.keys(s.own).filter(k => s.own[k] === 0).map(k => h('span', { class: 'chip', style: 'background:' + (SQ[k].g !== undefined ? BANDS[SQ[k].g][0] : '#999') }, SQ[k].n));
+      return [scorebar(s, p => p.out ? 'iflas' : `${Math.round(p.money)} ₳ · ${p.jet}🪙`), board, row(a), row(mine)];
+    }
+  });
+})();
+
+// 2) Rota kurma
+(() => {
+  const CITY = [['Edirne', 20, 30], ['İstanbul', 75, 40], ['İzmir', 45, 160], ['Ankara', 170, 85], ['Antalya', 130, 205],
+    ['Konya', 180, 155], ['Samsun', 240, 35], ['Adana', 240, 195], ['Trabzon', 325, 45], ['Diyarbakır', 320, 160]];
+  const R = [[0, 1, 2, 0], [1, 2, 3, 1], [1, 3, 3, 2], [2, 3, 4, 3], [2, 4, 3, 0], [4, 5, 2, 1], [3, 5, 2, 3], [5, 7, 3, 2],
+    [4, 7, 4, 3], [3, 6, 3, 0], [1, 6, 4, 1], [6, 8, 2, 2], [6, 9, 4, 3], [7, 9, 3, 0], [8, 9, 2, 1], [3, 7, 4, 1], [2, 5, 4, 2]];
+  const COL = ['#d64545', '#2f7fd1', '#2a9d5c', '#e0a100'], CN = ['kırmızı', 'mavi', 'yeşil', 'sarı', 'joker'], IC = ['🟥', '🟦', '🟩', '🟨', '🌈'];
+  const PTS = [0, 1, 2, 4, 7], TICKETS = [[1, 9], [0, 7], [2, 6], [1, 4], [2, 8], [4, 8], [0, 5], [6, 7]];
+  const card = () => rnd(9) === 8 ? 4 : rnd(4);
+  const cost = (s, i, k) => { const [, , len, c] = R[k], h = s.p[i].h; return h[c] + h[4] >= len && s.p[i].trains >= len && s.own[k] === undefined; };
+  function connected(s, i, a, b) {
+    const seen = new Set([a]), st = [a];
+    while (st.length) { const x = st.pop(); R.forEach(([u, v], k) => { if (s.own[k] !== i) return; const y = u === x ? v : v === x ? u : -1; if (y >= 0 && !seen.has(y)) { seen.add(y); st.push(y); } }); }
+    return seen.has(b);
+  }
+  const total = (s, i) => s.p[i].pts + s.p[i].t.reduce((a, [x, y]) => a + (connected(s, i, x, y) ? 6 : -3), 0);
+  function path(s, i, a, b) { // hedefe en ucuz yoldaki rota numaraları
+    const dist = CITY.map(() => 1e9), prev = []; dist[a] = 0; const todo = new Set(range(CITY.length));
+    while (todo.size) {
+      const x = best([...todo], c => -dist[c]); todo.delete(x);
+      R.forEach(([u, v, len], k) => {
+        if (s.own[k] !== undefined && s.own[k] !== i) return;
+        const y = u === x ? v : v === x ? u : -1, w = dist[x] + (s.own[k] === i ? 0 : len);
+        if (y >= 0 && w < dist[y]) { dist[y] = w; prev[y] = [x, k]; }
+      });
+    }
+    const out = []; for (let c = b; c !== a && prev[c]; c = prev[c][0]) if (s.own[prev[c][1]] === undefined) out.push(prev[c][1]);
+    return dist[b] < 1e9 ? out : [];
+  }
+  function next(s) {
+    if (s.turn === 0) { s.myTurns++; s.round++; }
+    s.turn = 1 - s.turn;
+    if ((s.last && s.turn === 0) || s.round > 30) {
+      const a = total(s, 0), b = total(s, 1);
+      s.over = a >= b ? `🏆 Kazandın! ${a} - ${b}` : `Bot Ada kazandı: ${b} - ${a}`;
+    }
+  }
+  function draw(s) { const a = card(), b = card(); s.p[s.turn].h[a]++; s.p[s.turn].h[b]++; log(s, s.turn ? 'Bot Ada 2 kart çekti' : `Çektin: ${IC[a]} ${IC[b]}`); next(s); }
+  function claim(s, k) {
+    const p = s.p[s.turn], [a, b, len, c] = R[k], use = Math.min(p.h[c], len);
+    p.h[c] -= use; p.h[4] -= len - use; p.trains -= len; p.pts += PTS[len]; s.own[k] = s.turn;
+    log(s, `${PNAME[s.turn]}: ${CITY[a][0]}–${CITY[b][0]} hattı (+${PTS[len]})`);
+    if (p.trains <= 3 && !s.last) { s.last = true; log(s, '🚨 Son tur!'); }
+    next(s);
+  }
+  GAMES.push({
+    id: 'ray', name: 'Demir Ağlar', icon: '🚂', type: 'Rota kurma',
+    goal: 'Şehirleri rayla bağla, gizli hedeflerini tamamla.',
+    how: ['Her turda ya 2 kart çekersin ya da 1 hat kurarsın.', 'Hat kurmak için o renkten uzunluğu kadar kart gerekir. 🌈 her renk yerine geçer.', 'Hedef tutarsa +6, tutmazsa −3.', 'Birinin treni 3 veya altına inince son tur oynanır.'],
+    init() {
+      const t = shuffle(TICKETS.slice()), p = range(2).map(i => ({ h: [0, 0, 0, 0, 0], trains: 18, pts: 0, t: t.slice(i * 2, i * 2 + 2) }));
+      p.forEach(q => range(4).forEach(() => q.h[card()]++));
+      return { p, own: {}, round: 1, last: false };
+    },
+    actor: s => s.turn,
+    bot(s) {
+      const p = s.p[1];
+      let want = p.t.filter(([a, b]) => !connected(s, 1, a, b)).flatMap(([a, b]) => path(s, 1, a, b));
+      const can = want.find(k => cost(s, 1, k));
+      if (can !== undefined) return claim(s, can);
+      const any = best(range(R.length).filter(k => cost(s, 1, k)), k => R[k][2]);
+      if (any !== null && (!want.length || p.h.reduce((a, b) => a + b) > 10)) return claim(s, any);
+      draw(s);
+    },
+    tip(s) {
+      const k = range(R.length).find(k => cost(s, 0, k));
+      return [`Altta hedeflerin yazıyor. ${k !== undefined ? 'Elin yetiyorsa parlayan hattı kurabilir ya da kart çekebilirsin.' : 'Henüz hat kuracak kartın yok: “2 kart çek” de.'} Haritadaki kesik çizgiler boş hatlar.`, k !== undefined ? ['r' + k, 'draw'] : 'draw'];
+    },
+    view(s) {
+      const me = s.p[0];
+      const map = h('svg', { viewBox: '0 0 350 230', class: 'map' },
+        R.map(([a, b, len, c], k) => {
+          const [, x1, y1] = CITY[a], [, x2, y2] = CITY[b], o = s.own[k];
+          return h('g', {}, h('line', { x1, y1, x2, y2, stroke: o === undefined ? COL[c] : PCOL[o], 'stroke-width': o === undefined ? 3 : 7, 'stroke-dasharray': o === undefined ? '6 4' : null, opacity: o === undefined ? .6 : 1 }),
+            o === undefined ? h('text', { x: (x1 + x2) / 2, y: (y1 + y2) / 2 + 4, class: 'len' }, String(len)) : null);
+        }),
+        CITY.map(([n, x, y], i) => h('g', {}, h('circle', { cx: x, cy: y, r: 6, class: me.t.flat().includes(i) ? 'city goal' : 'city' }), h('text', { x, y: y - 9 }, n))));
+      const mine = !s.over && s.turn === 0;
+      return [scorebar(s, p => `${p.pts} puan · ${p.trains} 🚃`), map,
+        note(me.t.map(([a, b]) => `${connected(s, 0, a, b) ? '✅' : '🎯'} ${CITY[a][0]}–${CITY[b][0]}`).join('   ')),
+        h('div', { class: 'hand' }, me.h.map((n, c) => h('span', { class: 'chip' }, `${IC[c]} ${n}`))),
+        mine ? row(act('🃏 2 kart çek', 'draw', () => draw(s), 'big'), range(R.length).filter(k => cost(s, 0, k)).map(k =>
+          act(`${IC[R[k][3]]} ${CITY[R[k][0]][0]}–${CITY[R[k][1]][0]} (${R[k][2]})`, 'r' + k, () => claim(s, k)))) : null];
+    }
+  });
+})();
+
+// 3) Kaynak toplama
+(() => {
+  const RES = ['🪵', '🪨', '🌾', '🐟'], NAME = ['odun', 'taş', 'tahıl', 'balık'];
+  const W = 5; // 5x5 köşe, 4x4 arazi
+  const tilesOf = v => { const x = v % W, y = (v / W) | 0, out = []; for (const dy of [-1, 0]) for (const dx of [-1, 0]) { const a = x + dx, b = y + dy; if (a >= 0 && a < 4 && b >= 0 && b < 4) out.push(b * 4 + a); } return out; };
+  const dist = (a, b) => Math.abs(a % W - b % W) + Math.abs(((a / W) | 0) - ((b / W) | 0));
+  const free = (s, v) => s.camp[v] === undefined && Object.keys(s.camp).every(u => dist(+u, v) > 1);
+  const spots = (s, i) => range(25).filter(v => free(s, v) && Object.keys(s.camp).some(u => s.camp[u].o === i && dist(+u, v) <= 2));
+  const value = (s, v) => tilesOf(v).reduce((a, t) => a + 6 - Math.abs(7 - s.tiles[t].n), 0) + new Set(tilesOf(v).map(t => s.tiles[t].r)).size * 2;
+  const canCamp = p => p.h.every(n => n >= 1), canCity = p => p.h[1] >= 2 && p.h[2] >= 2;
+  const points = (s, i) => Object.values(s.camp).filter(c => c.o === i).reduce((a, c) => a + c.lv, 0);
+  function roll(s) {
+    const d = 2 + rnd(6) + rnd(6); s.dice = d; s.phase = 'act';
+    if (d === 7) {
+      s.p.forEach((p, i) => { let n = p.h.reduce((a, b) => a + b); if (n > 7) { log(s, `⛈️ ${PNAME[i]} kaynağının yarısını kaybetti`); for (let k = n >> 1; k > 0; k--) p.h[p.h.indexOf(Math.max(...p.h))]--; } });
+      log(s, `${PNAME[s.turn]}: 7, fırtına (üretim yok)`);
+    } else {
+      const got = [0, 1, 2].map(() => '');
+      Object.entries(s.camp).forEach(([v, c]) => tilesOf(+v).forEach(t => { if (s.tiles[t].n === d) { s.p[c.o].h[s.tiles[t].r] += c.lv; got[c.o] += RES[s.tiles[t].r].repeat(c.lv); } }));
+      log(s, `${PNAME[s.turn]} attı: ${d}. ${got.map((g, i) => g ? PNAME[i] + ' ' + g : '').join(' ') || 'Kimse üretmedi'}`);
+    }
+  }
+  function check(s) { const i = s.turn; if (points(s, i) >= 6) s.over = i ? `${PNAME[i]} 6 puana ulaştı` : '🏆 6 puan, kazandın!'; }
+  function camp(s, v) { s.p[s.turn].h = s.p[s.turn].h.map(n => n - 1); s.camp[v] = { o: s.turn, lv: 1 }; log(s, `${PNAME[s.turn]} köy kurdu`); s.pick = false; check(s); }
+  function city(s, v) { const p = s.p[s.turn]; p.h[1] -= 2; p.h[2] -= 2; s.camp[v].lv = 2; log(s, `${PNAME[s.turn]} köyünü şehir yaptı`); check(s); }
+  function swap(s, a, b) { const p = s.p[s.turn]; p.h[a] -= 3; p.h[b]++; log(s, `${PNAME[s.turn]}: 3${RES[a]} → 1${RES[b]}`); }
+  function end(s) {
+    if (s.turn === 0) s.myTurns++;
+    s.turn = (s.turn + 1) % 3; s.phase = 'roll'; s.pick = false;
+    if (s.turn === 0 && ++s.round > 40) { const w = best([0, 1, 2], i => points(s, i)); s.over = w ? `${PNAME[w]} en çok puanla kazandı` : '🏆 En çok puan sende!'; }
+  }
+  GAMES.push({
+    id: 'koloni', name: 'Yeni Ada', icon: '🏝️', type: 'Kaynak toplama ve takas',
+    goal: 'Köyler kur, kaynak topla, 6 puana ilk sen ulaş.',
+    how: ['Zar atılınca o sayılı araziye komşu her köy 1, şehir 2 kaynak alır (herkes için).', 'Köy: 🪵🪨🌾🐟 birer tane (1 puan). Şehir: 2🪨 + 2🌾 (2 puan).', 'Eksik kaynağı bankadan 3’e 1 takas et.', '7 gelirse 7’den çok kaynağı olan yarısını kaybeder.'],
+    init() {
+      const nums = shuffle([2, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 12]), res = shuffle(range(16).map(i => i % 4));
+      const s = { tiles: range(16).map(i => ({ r: res[i], n: nums[i] })), camp: {}, p: [0, 1, 2].map(() => ({ h: [1, 1, 1, 1] })), phase: 'roll', dice: 0, round: 1, pick: false };
+      [0, 1, 2, 2, 1, 0].forEach(i => { const v = best(range(25).filter(v => free(s, v)), v => value(s, v) + Math.random() * 3); s.camp[v] = { o: i, lv: 1 }; });
+      return s;
+    },
+    actor: s => s.turn,
+    bot(s) {
+      if (s.phase === 'roll') return roll(s);
+      const i = s.turn, p = s.p[i];
+      const mine = Object.keys(s.camp).map(Number).filter(v => s.camp[v].o === i && s.camp[v].lv === 1);
+      if (canCity(p) && mine.length) return city(s, best(mine, v => value(s, v)));
+      const sp = spots(s, i);
+      if (canCamp(p) && sp.length) return camp(s, best(sp, v => value(s, v)));
+      const need = p.h.findIndex(n => n === 0), rich = p.h.findIndex(n => n >= 4);
+      if (need >= 0 && rich >= 0) return swap(s, rich, need);
+      end(s);
+    },
+    tip(s) {
+      if (s.phase === 'roll') return ['Turuncu evler senin köylerin. Zar at: çıkan sayılı araziye komşu köyler kaynak toplar.', 'roll'];
+      if (canCamp(s.p[0])) return ['4 kaynağın da var! “Köy kur” de, sonra parlayan noktalardan birini seç.', s.pick ? 'spot' : 'camp'];
+      return ['Kaynakların alt satırda. Yeterince birikince köy ya da şehir kurarsın. Şimdilik “Turu bitir” de.', 'end'];
+    },
+    view(s) {
+      const me = s.p[0], mine = !s.over && s.turn === 0, sp = spots(s, 0);
+      const land = h('div', { class: 'isle' }, s.tiles.map((t, i) => h('div', { class: 'tile r' + t.r + (s.dice === t.n ? ' lit' : ''), style: `left:${(i % 4) * 25}%;top:${((i / 4) | 0) * 25}%` }, h('span', {}, RES[t.r]), h('b', {}, String(t.n)))),
+        range(25).map(v => {
+          const c = s.camp[v], pos = `left:${(v % W) * 25}%;top:${((v / W) | 0) * 25}%`;
+          if (c) return h('div', { class: 'vtx house', style: pos + ';background:' + PCOL[c.o] }, c.lv === 2 ? '🏰' : '🏠');
+          if (mine && s.pick && sp.includes(v)) return act('+', 'spot', () => camp(s, v), 'vtx', pos);
+          return null;
+        }));
+      let a = [];
+      if (mine && s.phase === 'roll') a = [act('🎲 Zar at', 'roll', () => roll(s), 'big')];
+      else if (mine) {
+        a = [canCamp(me) && sp.length ? act(s.pick ? 'Vazgeç' : '🏠 Köy kur', 'camp', () => s.pick = !s.pick) : null,
+          canCity(me) ? Object.keys(s.camp).map(Number).filter(v => s.camp[v].o === 0 && s.camp[v].lv === 1).map((v, n) => act(`🏰 ${n + 1}. köyü şehir yap`, 'city', () => city(s, v))) : null,
+          me.h.map((n, i) => n >= 3 ? me.h.map((m, j) => i !== j && m === 0 ? act(`3${RES[i]}→1${RES[j]}`, 'swap', () => swap(s, i, j)) : null) : null),
+          act('Turu bitir ➜', 'end', () => end(s), 'big')];
+      }
+      return [scorebar(s, (p, i) => `${points(s, i)}/6 puan`), land, h('div', { class: 'hand' }, me.h.map((n, i) => h('span', { class: 'chip' }, `${RES[i]} ${n} ${NAME[i]}`))), row(a)];
+    }
+  });
+})();
+
+// 4) Alan hâkimiyeti
+(() => {
+  const N = ['Buz Burnu', 'Kuzey Ormanı', 'Kartal Dağı', 'Gümüş Koy', 'Batı Ovası', 'Orta Vadi', 'Taş Geçit', 'Doğu Yaylası', 'Kum Sahili', 'Güney Bağları', 'Kızıl Çöl', 'Fener Adası'];
+  const adj = (a, b) => Math.abs(a % 3 - b % 3) + Math.abs(((a / 3) | 0) - ((b / 3) | 0)) === 1;
+  const owned = (s, i) => range(12).filter(k => s.t[k].o === i);
+  const income = (s, i) => Math.max(3, owned(s, i).length >> 1) + [0, 1, 2, 3].filter(r => [0, 1, 2].every(c => s.t[r * 3 + c].o === i)).length * 2;
+  const targets = (s, a) => range(12).filter(b => adj(a, b) && s.t[b].o !== s.t[a].o);
+  function attack(s, a, b) {
+    const A = s.t[a], B = s.t[b], x = 1 + rnd(6) + (A.n > B.n ? 1 : 0), y = 1 + rnd(6), win = x > y;
+    if (win) B.n--; else A.n--;
+    log(s, `⚔️ ${N[a]} → ${N[b]}: ${x}-${y} ${win ? 'saldıran kazandı' : 'savunan kazandı'}`);
+    if (B.n <= 0) { log(s, `🚩 ${PNAME[A.o]} ${N[b]} bölgesini aldı`); B.o = A.o; B.n = A.n - 1; A.n = 1; s.sel = -1; }
+    if (A.n < 2) s.sel = -1;
+    const i = s.turn;
+    if (owned(s, i).length >= 8) s.over = i ? `${PNAME[i]} adanın hâkimi oldu` : '🏆 8 bölge senin, kazandın!';
+    else if (!owned(s, 0).length) s.over = 'Tüm bölgelerini kaybettin';
+  }
+  function place(s, k) { s.t[k].n++; if (--s.left === 0) s.phase = 'att'; }
+  function end(s) {
+    if (s.turn === 0) s.myTurns++;
+    do { s.turn = (s.turn + 1) % 3; if (s.turn === 0) s.round++; } while (!owned(s, s.turn).length);
+    s.phase = 'put'; s.left = income(s, s.turn); s.sel = -1;
+    if (s.round > 15) { const w = best([0, 1, 2], i => owned(s, i).length); s.over = w ? `15 tur bitti: ${PNAME[w]} kazandı` : '🏆 En çok bölge sende!'; }
+  }
+  GAMES.push({
+    id: 'sefer', name: 'Ada Seferi', icon: '⚔️', type: 'Alan hâkimiyeti',
+    goal: '12 bölgeli adada 8 bölgeyi ele geçir.',
+    how: ['Tur başında takviye askerlerini kendi bölgelerine koy.', 'En az 2 askerli bölgenden komşu düşmana saldır: zarlar atılır, eşitlikte savunan kazanır. Kalabalık saldıran +1 alır.', 'Bir sıranın 3 bölgesini tutarsan +2 takviye.', '15 tur sonunda en çok bölgesi olan kazanır.'],
+    init() { const o = shuffle(range(12).map(i => i % 3)); return { t: o.map(o => ({ o, n: 2 })), phase: 'put', left: 4, sel: -1, round: 1 }; },
+    actor: s => s.turn,
+    bot(s) {
+      const i = s.turn, front = owned(s, i).filter(k => targets(s, k).length);
+      if (s.phase === 'put') return place(s, best(front, k => s.t[k].n + Math.random()));
+      const moves = front.flatMap(a => s.t[a].n >= 2 ? targets(s, a).map(b => [a, b]) : []).filter(([a, b]) => s.t[a].n > s.t[b].n);
+      if (moves.length) return attack(s, ...best(moves, ([a, b]) => s.t[a].n - s.t[b].n));
+      end(s);
+    },
+    tip(s) {
+      const mine = owned(s, 0);
+      if (s.phase === 'put') return [`${s.left} takviye askerin var. Turuncu (senin) bölgelere dokunup yerleştir. Düşmana komşu olanları güçlendir.`, mine.filter(k => targets(s, k).length).map(k => 't' + k)];
+      if (s.sel < 0) return ['Saldırmak için önce en az 2 askerli bir bölgeni seç. İstemezsen “Turu bitir” de.', [...mine.filter(k => s.t[k].n > 1 && targets(s, k).length).map(k => 't' + k), 'end']];
+      return ['Şimdi parlayan komşu düşman bölgesine dokun: zarlar atılır.', targets(s, s.sel).map(k => 't' + k)];
+    },
+    view(s) {
+      const mine = !s.over && s.turn === 0;
+      const tap = k => () => {
+        const t = s.t[k];
+        if (s.phase === 'put') { if (t.o === 0) place(s, k); }
+        else if (s.sel >= 0 && t.o !== 0 && adj(s.sel, k)) attack(s, s.sel, k);
+        else s.sel = t.o === 0 && t.n > 1 ? k : -1;
+      };
+      const map = h('div', { class: 'war' }, s.t.map((t, k) => {
+        const ok = mine && (s.phase === 'put' ? t.o === 0 : (t.o === 0 && t.n > 1 && targets(s, k).length) || (s.sel >= 0 && t.o !== 0 && adj(s.sel, k)));
+        const inner = [h('small', {}, N[k]), h('b', {}, String(t.n))];
+        const cls = 'land' + (s.sel === k ? ' sel' : ''), st = '--c:' + PCOL[t.o];
+        const e = ok ? act(inner, 't' + k, tap(k), cls, st) : h('div', { class: cls, style: st, 'data-k': 't' + k }, inner);
+        return e;
+      }));
+      return [scorebar(s, (p, i) => `${range(12).filter(k => s.t[k].o === i).length} bölge`), note(`Tur ${Math.min(s.round, 15)}/15` + (s.phase === 'put' && mine ? ` · yerleştirilecek: ${s.left}` : '')), map,
+        mine && s.phase === 'att' ? row(act('Turu bitir ➜', 'end', () => end(s), 'big')) : null];
+    }
+  });
+  const g = GAMES[GAMES.length - 1], init = g.init;
+  g.init = () => Object.assign(init(), { p: [{}, {}, {}] });
+})();
+
+// 5) Kart biriktirip güçlenme
+(() => {
+  const G = ['🔴', '🔵', '🟢', '🟡'];
+  const WORK = [['Çırak Tezgâhı', 'Bakırcı', 'Halıcı', 'Aktar'], ['Usta Atölyesi', 'Kuyumcu', 'Saatçi', 'Lokumcu'], ['Büyük Han', 'Bedesten', 'Kervansaray', 'Lonca']];
+  function make() {
+    const tier = [0, 0, 0, 0, 1, 1, 2][rnd(7)], cost = [0, 0, 0, 0];
+    for (let n = [3, 5, 7][tier]; n > 0; n--) cost[rnd(4)]++;
+    return { n: pick(WORK[tier]), cost, bonus: rnd(4), pts: [0, 2, 4][tier] + (tier === 0 && rnd(3) === 0 ? 1 : 0) };
+  }
+  const due = (p, c) => c.cost.map((n, i) => Math.max(0, n - p.bonus[i]));
+  const afford = (p, c) => due(p, c).every((n, i) => p.gem[i] >= n);
+  const count = p => p.gem.reduce((a, b) => a + b);
+  function next(s) {
+    if (s.turn === 0) { s.myTurns++; s.sel = []; }
+    s.turn = 1 - s.turn;
+    if (s.turn === 0) {
+      s.round++;
+      const [a, b] = s.p.map(p => p.pts);
+      if (a >= 12 || b >= 12 || s.round > 40) s.over = a >= b ? `🏆 Kazandın! ${a} - ${b}` : `Bot Ada kazandı: ${b} - ${a}`;
+    }
+  }
+  function buy(s, k) {
+    const p = s.p[s.turn], c = s.market[k];
+    due(p, c).forEach((n, i) => p.gem[i] -= n);
+    p.bonus[c.bonus]++; p.pts += c.pts; s.market[k] = make();
+    log(s, `${PNAME[s.turn]} ${c.n} aldı (+${c.pts} puan, ${G[c.bonus]} indirimi)`); next(s);
+  }
+  function take(s, list) {
+    const p = s.p[s.turn];
+    list.forEach(i => { if (count(p) < 10) p.gem[i]++; });
+    log(s, `${PNAME[s.turn]} taş aldı: ${list.map(i => G[i]).join('')}`); next(s);
+  }
+  GAMES.push({
+    id: 'carsi', name: 'Usta Çarşısı', icon: '💎', type: 'Güçlenme (motor kurma)',
+    goal: 'Dükkân satın alıp indirim biriktir, 12 puana ilk sen ulaş.',
+    how: ['Her turda ya en fazla 3 farklı taş alırsın ya da bir kart.', 'Her kart sana o renkte kalıcı 1 indirim verir.', 'İndirim biriktikçe pahalı ve puanlı kartlar ucuzlar.', 'Elinde en fazla 10 taş olabilir.'],
+    init() { return { p: [0, 1].map(() => ({ gem: [0, 0, 0, 0], bonus: [0, 0, 0, 0], pts: 0 })), market: range(6).map(make), sel: [], round: 1 }; },
+    actor: s => s.turn,
+    bot(s) {
+      const p = s.p[1], can = range(6).filter(k => afford(p, s.market[k]));
+      const gap = c => due(p, c).reduce((a, n, i) => a + Math.max(0, n - p.gem[i]), 0);
+      if (can.length) return buy(s, best(can, k => s.market[k].pts * 3 + 1));
+      if (count(p) >= 10) { const i = p.gem.indexOf(Math.max(...p.gem)); p.gem[i] -= 2; }
+      const goal = best(s.market, c => (c.pts + 1) / (gap(c) + 1)), d = due(p, goal);
+      take(s, [0, 1, 2, 3].sort((a, b) => (d[b] - p.gem[b]) - (d[a] - p.gem[a])).slice(0, 3));
+    },
+    tip(s) {
+      const k = range(6).find(k => afford(s.p[0], s.market[k]));
+      if (k !== undefined) return ['Bir kartı alacak taşın var! Parlayan karta dokun, kalıcı indirim kazan.', 'c' + k];
+      return ['Önce taş topla: 3 farklı renk seç, sonra “Taşları al” de. Kartlardaki renkler fiyatıdır.', s.sel.length === 3 ? 'take' : [0, 1, 2, 3].filter(i => !s.sel.includes(i)).map(i => 'g' + i)];
+    },
+    view(s) {
+      const me = s.p[0], mine = !s.over && s.turn === 0;
+      const market = h('div', { class: 'market' }, s.market.map((c, k) => {
+        const inner = [h('b', {}, c.pts ? `${c.pts} ★` : ' '), h('i', {}, 'indirim ' + G[c.bonus]), h('small', {}, c.n), h('span', {}, c.cost.map((n, i) => n ? `${G[i]}${n} ` : ''))];
+        return mine && afford(me, c) ? act(inner, 'c' + k, () => buy(s, k), 'mc can') : h('div', { class: 'mc' }, inner);
+      }));
+      const full = count(me) >= 10;
+      return [scorebar(s, p => `${p.pts}/12 ★ · ${count(p)} taş`), market,
+        h('div', { class: 'hand' }, G.map((g, i) => h('span', { class: 'chip' }, `${g} ${me.gem[i]}  (−${me.bonus[i]})`))),
+        mine ? row(G.map((g, i) => act(g, 'g' + i, () => { const at = s.sel.indexOf(i); if (at >= 0) s.sel.splice(at, 1); else if (s.sel.length < 3) s.sel.push(i); }, 'gem' + (s.sel.includes(i) ? ' sel' : ''))),
+          s.sel.length && !full ? act(`Taşları al ${s.sel.map(i => G[i]).join('')}`, 'take', () => take(s, s.sel), 'big') : null,
+          full ? act('Elin dolu: 2 taş boşalt', 'dump', () => { const i = me.gem.indexOf(Math.max(...me.gem)); me.gem[i] -= 2; next(s); }) : null) : null];
+    }
+  });
+})();
+
+// 6) Karo ve desen
+(() => {
+  const C = ['#1f6fb2', '#c0392b', '#1e8c6e', '#d99a00'], S = ['✿', '✦', '❖', '☾'];
+  const tile = c => h('span', { class: 'tl', style: 'background:' + C[c] }, S[c]);
+  const fill = () => range(4).map(() => rnd(4));
+  const nb = a => [a - 4, a + 4, a % 4 ? a - 1 : -1, a % 4 < 3 ? a + 1 : -1].filter(b => b >= 0 && b < 16);
+  function group(board, k) {
+    const seen = new Set([k]), st = [k];
+    while (st.length) nb(st.pop()).forEach(b => { if (!seen.has(b) && board[b] === board[k]) { seen.add(b); st.push(b); } });
+    return seen.size;
+  }
+  const lines = k => { const r = (k / 4) | 0, c = k % 4; return [range(4).map(i => r * 4 + i), range(4).map(i => i * 4 + c)]; };
+  function gain(board, k, c) {
+    const b = board.slice(); b[k] = c;
+    let v = group(b, k);
+    for (const l of lines(k)) if (l.every(i => b[i] !== null)) v += new Set(l.map(i => b[i])).size === 4 ? 6 : 3;
+    return v;
+  }
+  function take(s, tray, c) {
+    const src = tray < 0 ? s.yard : s.trays[tray];
+    s.hand = src.filter(x => x === c);
+    const rest = src.filter(x => x !== c);
+    if (tray < 0) s.yard = rest; else { s.yard.push(...rest); s.trays[tray] = []; }
+    log(s, `${PNAME[s.turn]} ${s.hand.length} adet ${S[c]} aldı`);
+  }
+  function put(s, k) {
+    const p = s.p[s.turn], c = s.hand.pop(), v = gain(p.b, k, c);
+    p.b[k] = c; p.pts += v;
+    log(s, `${PNAME[s.turn]} yerleştirdi: +${v}`);
+    if (p.b.every(x => x !== null)) s.last = true;
+    if (!s.hand.length || p.b.every(x => x !== null)) next(s);
+  }
+  function next(s) {
+    s.hand = [];
+    if (s.turn === 0) s.myTurns++;
+    s.turn = 1 - s.turn;
+    if (s.last && s.turn === 0) { const [a, b] = s.p.map(p => p.pts); s.over = a >= b ? `🏆 Kazandın! ${a} - ${b}` : `Bot Ada kazandı: ${b} - ${a}`; }
+    if (!s.yard.length && s.trays.every(t => !t.length)) s.trays = range(3).map(fill);
+  }
+  const options = s => [...s.trays.map((t, i) => [i, t]), [-1, s.yard]].flatMap(([i, t]) => [...new Set(t)].map(c => [i, c, t.filter(x => x === c).length]));
+  GAMES.push({
+    id: 'cini', name: 'Çini Ustası', icon: '🔷', type: 'Karo ve desen',
+    goal: '4×4 panonu çinilerle doldur, en yüksek puanı topla.',
+    how: ['Bir tepsiden tek rengin tamamını al; tepsinin kalanı avluya düşer.', 'Aldığın çinileri panonda istediğin boş yerlere koy.', 'Her çini, bağlandığı aynı renk grubu kadar puan verir.', 'Dolan satır/sütun +3, dört rengi de varsa +6.'],
+    init() { return { trays: range(3).map(fill), yard: [], hand: [], p: [0, 1].map(() => ({ b: Array(16).fill(null), pts: 0 })), last: false }; },
+    actor: s => s.turn,
+    bot(s) {
+      const b = s.p[1].b, empty = range(16).filter(k => b[k] === null);
+      if (s.hand.length) { const c = s.hand[s.hand.length - 1]; return put(s, best(empty, k => gain(b, k, c) + nb(k).filter(n => b[n] === c).length + Math.random())); }
+      const [i, c] = best(options(s), ([, c, n]) => Math.min(n, empty.length) * 2 + b.filter(x => x === c).length * .3 + Math.random());
+      take(s, i, c);
+    },
+    tip(s) {
+      if (!s.hand.length) return ['Tepsilerden bir çiniye dokun: o tepsideki aynı desenlerin hepsini alırsın. Çok olan rengi seç.', options(s).map(([i, c]) => `o${i}_${c}`)];
+      return ['Şimdi panonda boş bir kareye koy. Aynı renkleri yan yana dizersen daha çok puan alırsın.', 'cell'];
+    },
+    view(s) {
+      const mine = !s.over && s.turn === 0;
+      const tray = (t, i, name) => h('div', { class: 'tray' }, h('small', {}, name), t.map(c => mine && !s.hand.length ? act(S[c], `o${i}_${c}`, () => take(s, i, c), 'tl', 'background:' + C[c]) : tile(c)));
+      const board = (p, me) => h('div', { class: 'wall' + (me ? '' : ' mini') }, p.b.map((c, k) =>
+        c !== null ? tile(c) : me && mine && s.hand.length ? act('+', 'cell', () => put(s, k), 'slot') : h('span', { class: 'slot' })));
+      return [scorebar(s, p => `${p.pts} puan`),
+        h('div', { class: 'trays' }, s.trays.map((t, i) => tray(t, i, `Tepsi ${i + 1}`)), tray(s.yard, -1, 'Avlu')),
+        s.hand.length ? note('Elinde: ', s.hand.map(tile)) : null,
+        note('Senin panon'), board(s.p[0], true), note('Bot Ada’nın panosu'), board(s.p[1], false)];
+    }
+  });
+})();
+
+// 7) Elden kart bitirme
+(() => {
+  const C = ['#d64545', '#2f7fd1', '#2a9d5c', '#e0a100', '#333'], CN = ['Kırmızı', 'Mavi', 'Yeşil', 'Sarı'];
+  const L = { skip: '⛔', two: '+2', wild: '🌈' };
+  const make = () => { const r = rnd(20); if (r === 0) return { c: 4, v: 'wild' }; const c = rnd(4); return { c, v: r === 1 ? 'skip' : r === 2 ? 'two' : 1 + rnd(7) }; };
+  const ok = (s, k) => k.v === 'wild' || k.c === s.color || k.v === s.top.v;
+  const face = k => L[k.v] || String(k.v);
+  const give = (s, i, n) => { for (; n > 0; n--) s.p[i].h.push(make()); };
+  function next(s, step = 1) { if (s.turn === 0) s.myTurns++; s.turn = (s.turn + step) % 3; s.choose = false; s.drew = false; }
+  function play(s, n, color) {
+    const me = s.turn, k = s.p[me].h.splice(n, 1)[0];
+    s.top = k; s.color = k.v === 'wild' ? color : k.c;
+    log(s, `${PNAME[me]}: ${face(k)} ${CN[s.color]}`);
+    if (!s.p[me].h.length) { s.over = me ? `${PNAME[me]} elini bitirdi` : '🏆 Elini bitirdin, kazandın!'; return; }
+    if (s.p[me].h.length === 1) log(s, `❗ ${PNAME[me]}: tek kart`);
+    const nx = (me + 1) % 3;
+    if (k.v === 'two') { give(s, nx, 2); log(s, `${PNAME[nx]} 2 kart çekti, sırası atlandı`); return next(s, 2); }
+    next(s, k.v === 'skip' ? 2 : 1);
+  }
+  function draw(s) { give(s, s.turn, 1); log(s, `${PNAME[s.turn]} kart çekti`); if (s.turn === 0) s.drew = true; else next(s); }
+  GAMES.push({
+    id: 'renk', name: 'Renk Yağmuru', icon: '🃏', type: 'Kart bitirme',
+    goal: 'Elindeki kartları herkesten önce bitir.',
+    how: ['Ortadaki kartla aynı renk ya da aynı sayı/işareti at.', 'Atamıyorsan 1 kart çek.', '⛔ sıradakini atlatır, +2 kart çektirip atlatır.', '🌈 her zaman atılır, rengi sen seçersin.'],
+    init() { const top = { c: rnd(4), v: 1 + rnd(7) }; return { p: [0, 1, 2].map(() => ({ h: range(6).map(make) })), top, color: top.c, choose: false, drew: false, wildAt: -1 }; },
+    actor: s => s.turn,
+    bot(s) {
+      const h2 = s.p[s.turn].h, can = range(h2.length).filter(n => ok(s, h2[n]));
+      if (!can.length) return draw(s);
+      const n = best(can, n => ({ wild: 0, two: 3, skip: 2 }[h2[n].v] ?? 1));
+      play(s, n, best([0, 1, 2, 3], c => h2.filter(k => k.c === c).length));
+    },
+    tip(s) {
+      if (s.choose) return ['Hangi renkle devam edilsin? Elinde en çok olanı seç.', 'col'];
+      const n = s.p[0].h.findIndex(k => ok(s, k));
+      if (n >= 0) return ['Ortadaki karta renk ya da sayıca uyan bir kartın var. Parlayanı at.', 'h' + n];
+      return s.drew ? ['Uyan kart gelmedi. “Pas” de.', 'pass'] : ['Uyan kartın yok. “Kart çek” de.', 'draw'];
+    },
+    view(s) {
+      const mine = !s.over && s.turn === 0, me = s.p[0];
+      const any = me.h.some(k => ok(s, k));
+      return [scorebar(s, p => `${p.h.length} kart`),
+        h('div', { class: 'pile' }, h('div', { class: 'pc big2', style: 'background:' + C[s.color] }, face(s.top)), h('small', {}, `Geçerli renk: ${CN[s.color]}`)),
+        s.choose && mine ? row(CN.map((n, c) => act(n, 'col', () => play(s, s.wildAt, c), '', `background:${C[c]};color:#fff`))) : null,
+        h('div', { class: 'cards' }, me.h.map((k, n) => mine && !s.choose && ok(s, k)
+          ? act(face(k), 'h' + n, () => { if (k.v === 'wild') { s.choose = true; s.wildAt = n; } else play(s, n); }, 'pc', 'background:' + C[k.c])
+          : h('div', { class: 'pc dim', style: 'background:' + C[k.c] }, face(k)))),
+        mine && !s.choose ? row(!s.drew ? act('Kart çek', 'draw', () => draw(s), any ? '' : 'big') : !any ? act('Pas ➜', 'pass', () => next(s), 'big') : null) : null];
+    }
+  });
+})();
+
+// 8) Dedektiflik
+(() => {
+  const CAT = [['Kim?', ['👩‍🍳 Aşçı Nermin', '🧔 Bahçıvan Rıza', '👵 Teyze Saadet', '🧑‍🎨 Ressam Kaan', '🕴️ Kâhya Selim']],
+    ['Neyle?', ['🗝️ Yedek anahtar', '📎 Firkete', '🔨 Keski', '🧲 Mıknatıs']],
+    ['Nereden?', ['📚 Kütüphane', '🍽️ Mutfak', '🌿 Sera', '🎹 Salon']]];
+  const ALL = CAT.flatMap(c => c[1]), OFF = [0, 5, 9], catIds = i => CAT[i][1].map((_, j) => OFF[i] + j);
+  const open = (s, i, cat) => catIds(cat).filter(c => !s.p[i].seen.includes(c));
+  function solved(s, i, cat) { const p = s.p[i]; if (p.sure[cat] !== null) return p.sure[cat]; const o = open(s, i, cat); return o.length === 1 ? o[0] : null; }
+  function ask(s, q) {
+    const me = s.turn, p = s.p[me];
+    log(s, `❓ ${PNAME[me]}: ${q.map(c => ALL[c]).join(' · ')}`);
+    for (const step of [1, 2]) {
+      const j = (me + step) % 3, have = q.filter(c => s.p[j].h.includes(c));
+      if (have.length) {
+        const c = pick(have);
+        if (!p.seen.includes(c)) p.seen.push(c);
+        log(s, me === 0 ? `👀 ${PNAME[j]} sana gösterdi: ${ALL[c]}` : j === 0 ? `Sen ${PNAME[me]} botuna bir kart gösterdin` : `${PNAME[j]} gizlice bir kart gösterdi`);
+        return next(s);
+      }
+      log(s, `${PNAME[j]}: bende yok`);
+    }
+    q.forEach((c, i) => { if (!p.h.includes(c)) p.sure[i] = c; });
+    next(s);
+  }
+  function next(s) { if (s.turn === 0) { s.myTurns++; s.q = [null, null, null]; s.acc = false; } s.turn = (s.turn + 1) % 3; }
+  function accuse(s, q) {
+    const right = q.every((c, i) => c === s.env[i]), truth = s.env.map(c => ALL[c]).join(' · ');
+    s.over = s.turn === 0 ? (right ? '🏆 Vakayı çözdün! ' + truth : 'Yanlış suçlama. Doğrusu: ' + truth) : `${PNAME[s.turn]} vakayı çözdü: ${truth}`;
+  }
+  GAMES.push({
+    id: 'konak', name: 'Konak Sırrı', icon: '🕵️', type: 'Dedektiflik',
+    goal: 'Yadigâr yüzük kayboldu! Kim, neyle, nereden aldı?',
+    how: ['Her soruda bir cevap zarfta saklı; kalan kartlar oyunculara dağıtıldı.', 'Sırayla “kim, neyle, nereden” diye sor. Elinde bunlardan biri olan sana gizlice gösterir.', 'Gördüğün kartlar zarfta olamaz; defterin bunları kendisi çizer.', 'Emin olunca suçla. Yanlışsa kaybedersin.'],
+    init() {
+      const env = OFF.map((_, i) => pick(catIds(i))), rest = shuffle(range(ALL.length).filter(c => !env.includes(c)));
+      const p = [0, 1, 2].map(i => { const hand = rest.filter((_, k) => k % 3 === i); return { h: hand, seen: hand.slice(), sure: [null, null, null] }; });
+      return { env, p, q: [null, null, null], acc: false };
+    },
+    actor: s => s.turn,
+    bot(s) {
+      const i = s.turn, sol = [0, 1, 2].map(c => solved(s, i, c));
+      if (sol.every(x => x !== null)) return accuse(s, sol);
+      ask(s, sol.map((x, c) => x ?? pick(open(s, i, c))));
+    },
+    tip(s) {
+      const i = s.q.findIndex(x => x === null);
+      if (i >= 0) return [`Deftere bak: üstü çizililer elendi. “${CAT[i][0]}” satırından çizilmemiş birini seç.`, open(s, 0, i).map(c => 'k' + c)];
+      return ['Harika. “Sor” de; botlardan biri elinde varsa kart gösterecek. Emin olmadan “Suçla” deme.', 'ask'];
+    },
+    view(s) {
+      const me = s.p[0], mine = !s.over && s.turn === 0, ready = s.q.every(x => x !== null);
+      const sheet = CAT.map(([t, list], i) => h('div', {}, note(t + (me.sure[i] !== null ? `  → ${ALL[me.sure[i]]}` : '')), row(catIds(i).map(c => {
+        const cls = 'opt' + (me.h.includes(c) ? ' mineC' : me.seen.includes(c) ? ' out' : '') + (s.q[i] === c ? ' sel' : '');
+        return mine ? act(ALL[c], 'k' + c, () => s.q[i] = c, cls) : h('span', { class: cls }, ALL[c]);
+      }))));
+      return [scorebar(s, (p, i) => `${p.h.length} kart`), note('Mavi çerçeve: senin elindeki. Üstü çizili: elendi.'), sheet,
+        mine && ready ? row(act('❓ Sor', 'ask', () => ask(s, s.q), 'big'), act(s.acc ? 'Vazgeç' : '⚖️ Suçla', 'accbtn', () => s.acc = !s.acc)) : null,
+        mine && ready && s.acc ? row(note('Yanlışsan oyun biter. Emin misin?'), act('Evet, suçlamamı açıkla', 'accyes', () => accuse(s, s.q))) : null];
+    }
+  });
+})();
+
+window.claude?.hot?.snapshot(() => cur ? { id: cur.g.id, s: cur.s } : {});
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+</script>
+</body>
+</html>
