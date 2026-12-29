@@ -21,42 +21,69 @@ function resize() {
 window.addEventListener('resize', resize);
 
 /* ---------- Kariyer ---------- */
-const SLOT_NAMES = ['Sokak', 'Ralli', 'Hiper'];
 const REGIONS = [
-  { theme: 'yayla', boss: 'Kale Bekçisi Morag', intro: '“Bu yollar benim atalarımın. Sis inince kimin önde olduğunu sadece ben bilirim.”', races: [
-    ['Sisli Geçit', ['w_neon', 'e2x4', 'pencere']], ['Gölün Kıyısı', ['spoiler', 'izgara', 'y2', 'gt']], ['Kale Düellosu', ['koc', 's_usta', 'anten']]] },
-  { theme: 'sokak', boss: 'Tabelacı Cemil', intro: '“Çarşıda herkesin bir fiyatı var evlat. Seninki dört plastik tekerlek.”', races: [
-    ['Çarşı Turu', ['neon', 'w_yaris', 'bicak']], ['Gece Vardiyası', ['ikizegzoz', 's_punk', 'e4x4']], ['Cemil ile Hesap', ['turbo', 'fanus', 's_maske']]] },
-  { theme: 'ralli', boss: 'Çamur Hanım', intro: '“Asfalt çocukları burada ağlar. Lastiğine bak, sonra konuş.”', races: [
-    ['Kütük Yolu', ['w_canavar', 'projektor', 'yuk']], ['Dere Atlayışı', ['kepce', 'stepne', 'bayrak']], ['Bataklık Düellosu', ['v8', 's_robot']]] },
-  { theme: 'okyanus', boss: 'Fenerci Aras', intro: '“Deniz söktüğünü geri vermez. Ben de vermem.”', races: [
-    ['Uçurum Yolu', ['cene', 'yarasa', 'difuzor']], ['Med Cezir', ['cift', 'kubbe', 'siren']], ['Fener Düellosu', ['turbin', 'w_altin']]] },
-  { theme: 'hiz', boss: 'Mimar', intro: '“Bu şehri ben diktim. Her gece beğenmediğim parçayı sökerim. Sıra sende.”', races: [
-    ['Sıfır Hattı', ['yuzgec', 'boru']], ['Ufuk Çizgisi', ['roket']], ['Mimar', ['s_golge']]] }
+  { theme: 'kir', races: [['Fundalık Turu', ['f_spor', 'e2x4']], ['Taş Duvarlar', ['w_kucuk', 'anten']], ['Kale Yolu', ['b_koc', 's_usta']]] },
+  { theme: 'vadi', races: [['Vadi Tabanı', ['w_yaris', 'bicak']], ['Göl Kenarı', ['r_fast', 'turbo']], ['Büyük Glen', ['w_gt', 'v8']]] },
+  { theme: 'orman', races: [['Çamur Patika', ['w_canavar', 'projektor']], ['Kütükçü Yolu', ['b_kepce', 'stepne', 'yuk']], ['Kara Orman', ['s_maske', 'bayrak']]] },
+  { theme: 'kiyi', races: [['Sahil Yolu', ['s_punk', 'kubbe']], ['Uçurum Virajları', ['ikizegzoz', 'siren']], ['Deniz Feneri', ['w_cift', 's_robot']]] },
+  { theme: 'gecit', races: [['İlk Tırmanış', ['yuzgec', 'y2']], ['Bulutların Altı', ['turbin', 'w_altin']], ['Zirve', ['s_golge']]] }
 ];
 const RACES = REGIONS.flatMap((r, ri) => r.races.map(([name, reward], i) => {
   const n = ri * 3 + i;
-  return { n, name, reward, theme: r.theme, region: ri, boss: i === 2 ? r.boss : null, intro: i === 2 ? r.intro : null,
-    seed: 11 + n * 7, radius: (r.theme === 'hiz' ? 215 : r.theme === 'sokak' ? 130 : 155) + i * 12,
-    wiggle: r.theme === 'hiz' ? .07 : r.theme === 'ralli' ? .2 : .14 + i * .02, laps: r.theme === 'hiz' || i === 0 ? 2 : 3,
-    skill: .935 + n * .0085 };
+  return { n, name, reward, theme: r.theme, region: ri, seed: 11 + n * 7, radius: 215 + i * 28, wiggle: .15 + i * .025 + (r.theme === 'gecit' ? .04 : 0), hill: .85 + i * .18,
+    laps: i === 2 ? 3 : 2, skill: .87 + n * .01 };
 }));
 const LOCKED = new Set(RACES.flatMap(r => r.reward));
 const unlockRace = id => (RACES.find(r => r.reward.includes(id)) || {}).name;
+const rewardName = id => (PIECES[id] || Object.values(MODS).find(m => m[id])[id]).name;
 
 /* ---------- Kayıt ---------- */
-const SAVE_KEY = 'mozaik.v1';
-let SAVE = { slot: 0, cars: [clonePreset(0), clonePreset(1), clonePreset(2)], places: {}, muted: false };
+const SAVE_KEY = 'kuzeyyolu.v1';
+let SAVE = { slot: 0, cars: [clonePreset(0), clonePreset(1), clonePreset(2)], places: {} };
 try {
   const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
   if (raw && raw.cars) {
     SAVE = { ...SAVE, ...raw };
-    SAVE.cars = SAVE.cars.map(bp => bp.filter(e => PIECES[e[0]]));
+    SAVE.cars = SAVE.cars.map((c, i) => {
+      const car = { ...clonePreset(i), ...c };
+      for (const slot in MODS) if (!MODS[slot][car[slot]]) car[slot] = clonePreset(i)[slot];
+      if (!WHEELS.includes(car.wheels)) car.wheels = 'w_std';
+      car.extras = car.extras.filter(e => PIECES[e[0]]);
+      return car;
+    });
   }
 } catch (e) { /* depolama yoksa kayıtsız oyna */ }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {} }
 const isUnlocked = id => !LOCKED.has(id) || RACES.some(r => SAVE.places[r.n] === 1 && r.reward.includes(id));
 const isOpen = r => r.n === 0 || (SAVE.places[r.n - 1] && SAVE.places[r.n - 1] <= 3);
+
+/* ---------- Menü arkası: gerçek bir manzarada duran araban ---------- */
+let show0 = null;
+function showcase() {
+  if (!show0) {
+    const def = RACES[5], th = THEMES[def.theme];
+    const track = makeTrack(def.seed, def.radius, def.wiggle, th.hill * def.hill);
+    show0 = { track, world: buildWorld(def.theme, track, def.seed), camera: new THREE.PerspectiveCamera(48, 1, .4, 5000), car: null, key: '' };
+  }
+  const key = JSON.stringify(SAVE.cars[SAVE.slot]);
+  if (key !== show0.key) {
+    if (show0.car) show0.world.scene.remove(show0.car.root);
+    show0.key = key; show0.car = buildCar(SAVE.cars[SAVE.slot]);
+    const p = show0.track.at(26, 2);
+    show0.car.root.position.set(p.x, p.y + .03, p.z);
+    show0.car.root.rotation.set(-Math.atan(p.slope), Math.atan2(p.tx, p.tz) - .5, 0, 'YXZ');
+    show0.world.scene.add(show0.car.root);
+    placeSun(show0.world.sun, p.x, p.y, p.z);
+  }
+}
+function updateShowcase(t) {
+  const c = show0.camera, p = show0.car.root.position, q = show0.track.at(26, 0);
+  const a = Math.atan2(q.tx, q.tz) + Math.PI + .55 + Math.sin(t * .09) * .35;
+  c.position.set(p.x + Math.sin(a) * 9.5, p.y + 2.6, p.z + Math.cos(a) * 9.5);
+  c.lookAt(p.x - Math.sin(a) * 4, p.y + 1.5, p.z - Math.cos(a) * 4);
+  c.aspect = stageW / stageH; c.setViewOffset(stageW, stageH, -stageW * .14, 0, stageW, stageH); c.updateProjectionMatrix();
+  animateWorld(show0.world, t, c);
+}
 
 /* ---------- Ekranlar ---------- */
 let mode = 'menu', current = null;
@@ -64,118 +91,104 @@ const SCREENS = ['menu', 'career', 'brief', 'garage', 'hud', 'pause', 'result'];
 function show(...ids) { for (const s of SCREENS) $(s).classList.toggle('hidden', !ids.includes(s)); }
 function toast(msg) {
   const el = $('toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2000);
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 function flash(msg) {
   const el = $('flash'); el.textContent = msg; el.classList.remove('go'); void el.offsetWidth; el.classList.add('go');
 }
+function quiet() { disposeRace(); Sound.engine(0, 0); Sound.music('menu'); }
 
 function goMenu() {
-  disposeRace(); mode = 'menu'; Sound.engine(0, false); Sound.music('menu');
-  Garage.showcase();
-  const won = Object.values(SAVE.places).filter(p => p === 1).length;
-  $('progress').textContent = `${won}/${RACES.length} yarış kazanıldı`;
-  show('menu');
+  quiet(); mode = 'menu'; showcase(); show('menu');
+  $('progress').textContent = `${Object.values(SAVE.places).filter(p => p === 1).length}/${RACES.length} yarış kazanıldı`;
 }
 function goCareer() {
-  disposeRace(); mode = 'menu'; Sound.engine(0, false); Sound.music('menu');
-  Garage.showcase(); show('career');
+  quiet(); mode = 'menu'; showcase(); show('career');
   $('regions').innerHTML = '';
   REGIONS.forEach((reg, ri) => {
-    const th = THEMES[reg.theme];
     const col = document.createElement('section');
-    col.style.setProperty('--sky', th.sky[2]); col.style.setProperty('--deep', th.sky[1]);
-    col.innerHTML = `<h3>${th.name}</h3><p>Patron: ${reg.boss}</p>`;
+    col.innerHTML = `<h3>${THEMES[reg.theme].name}</h3>`;
     for (const r of RACES.filter(r => r.region === ri)) {
       const place = SAVE.places[r.n], open = isOpen(r);
       const b = document.createElement('button');
-      b.className = 'race' + (open ? '' : ' locked') + (place === 1 ? ' won' : '') + (r.boss ? ' boss' : '');
-      b.innerHTML = `<b>${open ? '' : '🔒 '}${r.name}</b><small>${place === 1 ? '🏆 Kazanıldı' : place ? `En iyi: ${place}.` : `${r.laps} tur`}</small>`;
+      b.className = 'race' + (open ? '' : ' locked') + (place === 1 ? ' won' : '');
+      b.innerHTML = `<b>${open ? '' : '🔒 '}${r.name}</b><small>${place === 1 ? '★ Kazanıldı' : place ? `En iyi: ${place}.` : `${r.laps} tur`}</small>`;
       b.onclick = () => { if (!open) return toast('Önce bir önceki yarışta ilk 3’e gir'); Sound.sfx('click'); goBrief(r); };
       col.appendChild(b);
     }
     $('regions').appendChild(col);
   });
   const next = RACES.find(r => isOpen(r) && SAVE.places[r.n] !== 1);
-  if (next) { const el = $('regions').children[next.region]; $('regions').scrollLeft = el.offsetLeft - 20; }
+  if (next) $('regions').scrollLeft = $('regions').children[next.region].offsetLeft - 20;
 }
 function goBrief(r) {
   current = r; show('brief');
   const th = THEMES[r.theme];
   $('briefTitle').textContent = r.name;
-  $('briefSub').textContent = `${th.name} · ${r.laps} tur · ${r.boss ? 'Patron: ' + r.boss : '5 rakip'}${th.dirt ? ' · TOPRAK ZEMİN' : ''}`;
-  $('briefQuote').textContent = r.intro || '';
-  $('briefReward').innerHTML = (SAVE.places[r.n] === 1 ? '<em>Ödüller alındı</em>' : '<em>Birinciye:</em>') + r.reward.map(id => `<span>${PIECES[id].name}</span>`).join('');
-  pickCar(th.dirt ? 1 : r.theme === 'hiz' ? 2 : SAVE.slot);
+  $('briefSub').textContent = `${th.name} · ${r.laps} tur · 3 rakip${th.dirt ? ' · toprak yol: ralli tekeri iyi gider' : ''}`;
+  $('briefReward').innerHTML = (SAVE.places[r.n] === 1 ? '<em>Ödüller alındı</em>' : '<em>Birinciye:</em>') + r.reward.map(id => `<span>${rewardName(id)}</span>`).join('');
+  pickCar(SAVE.slot);
 }
 function pickCar(i) {
-  SAVE.slot = i; persist(); Garage.showcase();
+  SAVE.slot = i; persist(); showcase();
   $('briefCars').innerHTML = '';
-  SAVE.cars.forEach((bp, j) => {
-    const s = carStats(bp), b = document.createElement('button');
+  SAVE.cars.forEach((car, j) => {
+    const s = carStats(car), b = document.createElement('button');
     b.className = j === i ? 'sel' : '';
-    b.innerHTML = `<b>${SLOT_NAMES[j]}</b><small>Hız ${Math.round(s.hiz)} · Tutuş ${Math.round(s.yol)} · Toprak %${Math.round(s.dirt * 100)}</small>`;
+    b.innerHTML = `<b>Araba ${j + 1}</b><small>Hız ${Math.round(s.hiz)} · Tutuş ${Math.round(s.yol)} · Toprak %${Math.round(s.dirt * 100)}</small>`;
     b.onclick = () => { Sound.sfx('click'); pickCar(j); };
     $('briefCars').appendChild(b);
   });
 }
-function goGarage() { disposeRace(); mode = 'garage'; Sound.init(); Sound.engine(0, false); Sound.music('menu'); show('garage'); Garage.open(); }
+function goGarage() { quiet(); mode = 'garage'; Sound.init(); show('garage'); Garage.open(); }
 
 function launch(r) {
-  Sound.init();
-  if (carStats(SAVE.cars[SAVE.slot]).wheels < 4) { toast('Bu arabanın 4 tekerleği yok! Atölyeye dön.'); return; }
-  current = r; disposeRace();
+  Sound.init(); current = r; disposeRace();
   $('loading').classList.remove('hidden');
   setTimeout(() => {
     startRace(r, SAVE.cars[SAVE.slot], endRace);
     mode = 'race'; show('hud'); $('loading').classList.add('hidden');
     for (const k in input) input[k] = false;
-    Sound.music(r.theme === 'sokak' || r.theme === 'hiz' ? 'fast' : 'race');
-    drawMinimapBase();
+    Sound.music(null); drawMinimapBase(); updateCamera(0);
   }, 60);
 }
 function endRace(place, time) {
   const r = current, first = place === 1 && SAVE.places[r.n] !== 1;
   SAVE.places[r.n] = Math.min(SAVE.places[r.n] || 9, place); persist();
   mode = 'result'; show('result'); Sound.music('menu');
-  $('resultTitle').textContent = place === 1 ? 'BİRİNCİ!' : `${place}. SIRA`;
+  $('resultTitle').textContent = place === 1 ? 'Birinci' : `${place}. sıra`;
   const m = Math.floor(time / 60), s = (time % 60).toFixed(1).padStart(4, '0');
-  $('resultText').textContent = `${r.name} · ${m}:${s}` + (place === 1 ? (r.n === RACES.length - 1 ? ' · Mozaik artık senin.' : '') : place <= 3 ? ' · Sıradaki yarış açıldı. Parça için birinci ol.' : ' · İlk 3’e girmelisin. Atölyede arabanı güçlendir.');
-  $('resultParts').innerHTML = first ? '<em>Yeni parçalar:</em>' + r.reward.map(id => `<span>${PIECES[id].name}</span>`).join('') : '';
-  const next = RACES[r.n + 1];
-  $('nextBtn').classList.toggle('hidden', !(next && place <= 3));
+  $('resultText').textContent = `${r.name} · ${m}:${s}` + (place === 1 ? '' : place <= 3 ? ' · Sıradaki yarış açıldı. Parça için birinci ol.' : ' · İlk 3’e girmelisin.');
+  $('resultParts').innerHTML = first ? '<em>Yeni parçalar:</em>' + r.reward.map(id => `<span>${rewardName(id)}</span>`).join('') : '';
+  $('nextBtn').classList.toggle('hidden', !(RACES[r.n + 1] && place <= 3));
   if (first) Sound.sfx('unlock');
 }
 
 /* ---------- HUD ---------- */
 let mapPts = null;
 function drawMinimapBase() {
-  const S = race.track.S;
-  const xs = S.map(q => q.p.x), zs = S.map(q => q.p.z);
-  const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+  const S = race.track.S, xs = S.map(q => q.p.x), zs = S.map(q => q.p.z);
+  const maxX = Math.max(...xs), minX = Math.min(...xs), maxZ = Math.max(...zs), minZ = Math.min(...zs);
   const k = 92 / Math.max(maxX - minX, maxZ - minZ);
-  mapPts = p => [6 + (p.x - minX) * k, 6 + (p.z - minZ) * k];
+  /* yukarıdan bakış: sağa dönüş haritada da sağa */
+  mapPts = (x, z) => [6 + (maxX - x) * k, 6 + (maxZ - z) * k];
 }
-const mapOut = frameOut();
 function updateHud() {
-  const R = race, p = R.player;
+  const R = race, p = R.player, L = R.track.length;
   $('pos').innerHTML = `${R.order.indexOf(p) + 1}<small>/${R.cars.length}</small>`;
-  $('lap').textContent = `TUR ${clamp(Math.floor(p.total / R.L) + 1, 1, R.laps)}/${R.laps}`;
+  $('lap').textContent = `TUR ${clamp(Math.floor(p.total / L) + 1, 1, R.laps)}/${R.laps}`;
   const t = Math.max(0, p.done ? p.time : R.t);
   $('time').textContent = `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
-  $('kmh').textContent = Math.round(p.v * 4.2);
-  $('nitroBar').style.width = p.nitro * 100 + '%';
-  $('itemBtn').textContent = p.item ? itemNames[p.item] : 'EŞYA';
-  $('itemBtn').classList.toggle('ready', !!p.item);
-  $('draft').classList.toggle('hidden', !R.draft);
+  $('kmh').textContent = Math.round(Math.abs(p.u) * 3.6);
+  $('wrong').classList.toggle('hidden', R.wrong < 1);
   const c = $('map'), g = c.getContext('2d');
   g.clearRect(0, 0, c.width, c.height);
-  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 4; g.lineJoin = 'round'; g.beginPath();
-  R.track.S.forEach((q, i) => { if (i % 4 === 0) { const [x, y] = mapPts(q.p); i ? g.lineTo(x, y) : g.moveTo(x, y); } });
+  g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath();
+  R.track.S.forEach((q, i) => { if (i % 5 === 0) { const [x, y] = mapPts(q.p.x, q.p.z); i ? g.lineTo(x, y) : g.moveTo(x, y); } });
   g.closePath(); g.stroke();
   for (const car of R.cars) {
-    R.track.at(car.s, 0, mapOut); const [x, y] = mapPts(mapOut.pos);
-    g.fillStyle = car.player ? '#ffb02a' : car.boss ? '#ff2a4d' : '#7fd0ff';
+    const [x, y] = mapPts(car.x, car.z);
+    g.fillStyle = car.player ? '#e9a13b' : '#dfe6e8';
     g.beginPath(); g.arc(x, y, car.player ? 4.5 : 3, 0, 7); g.fill();
   }
 }
@@ -187,27 +200,29 @@ function hold(id, key) {
   el.addEventListener('pointerdown', e => { e.preventDefault(); Sound.init(); ids.add(e.pointerId); input[key] = true; el.classList.add('down'); try { el.setPointerCapture(e.pointerId); } catch (x) {} });
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
 }
-hold('leftBtn', 'left'); hold('rightBtn', 'right'); hold('driftBtn', 'drift'); hold('nitroBtn', 'nitro');
-$('itemBtn').addEventListener('pointerdown', e => { e.preventDefault(); if (race) useItem(race.player); });
-const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowDown: 'drift', ShiftLeft: 'drift', ArrowUp: 'nitro', KeyW: 'nitro' };
+hold('leftBtn', 'left'); hold('rightBtn', 'right'); hold('gasBtn', 'gas'); hold('brakeBtn', 'brake'); hold('handBtn', 'hand');
+$('resetBtn').onclick = () => race && resetCar(race.player);
+const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'gas', KeyW: 'gas', ArrowDown: 'brake', KeyS: 'brake', Space: 'hand' };
 window.addEventListener('keydown', e => {
   if (mode !== 'race') return;
   if (KEYS[e.code]) { e.preventDefault(); input[KEYS[e.code]] = true; }
-  else if (e.code === 'Space') { e.preventDefault(); useItem(race.player); }
   else if (e.code === 'Escape') pause();
+  else if (e.code === 'KeyR') resetCar(race.player);
 });
 window.addEventListener('keyup', e => { if (KEYS[e.code]) input[KEYS[e.code]] = false; });
 document.addEventListener('contextmenu', e => e.preventDefault());
 
-/* atölye: sürükle = çevir, iki parmak = yakınlaştır, dokun = uygula */
+/* atölye: tuğla seçiliyse arabada sürükle-bırak; boş yerde sürükle = çevir; iki parmak = yakınlaştır */
 const touches = new Map();
-let moved = 0, pinch = 0;
+let moved = 0, pinch = 0, placing = false;
 const toStage = e => ROTATED ? { x: e.clientY, y: window.innerWidth - e.clientX } : { x: e.clientX, y: e.clientY };
+const ndc = p => [p.x / stageW * 2 - 1, -(p.y / stageH) * 2 + 1];
 canvas.addEventListener('pointerdown', e => {
   if (mode !== 'garage') return;
   e.preventDefault(); Sound.init(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
-  touches.set(e.pointerId, toStage(e));
-  if (touches.size === 1) moved = 0; else { moved = 99; const [a, b] = [...touches.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+  const p = toStage(e); touches.set(e.pointerId, p);
+  if (touches.size === 1) { moved = 0; placing = Garage.preview(...ndc(p)); }
+  else { moved = 99; placing = false; Garage.cancel(); const [a, b] = [...touches.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
 });
 canvas.addEventListener('pointermove', e => {
   const prev = touches.get(e.pointerId);
@@ -215,21 +230,24 @@ canvas.addEventListener('pointermove', e => {
   const p = toStage(e); touches.set(e.pointerId, p);
   if (touches.size === 1) {
     const dx = p.x - prev.x, dy = p.y - prev.y; moved += Math.abs(dx) + Math.abs(dy);
-    if (moved > 9) { Garage.view.yaw -= dx * .01; Garage.view.pitch = clamp(Garage.view.pitch + dy * .007, .02, 1.45); }
+    if (placing) Garage.preview(...ndc(p));
+    else if (moved > 9) { Garage.view.yaw -= dx * .01; Garage.view.pitch = clamp(Garage.view.pitch + dy * .007, .05, 1.5); }
   } else {
     const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-    if (d > 10) { Garage.view.dist = clamp(Garage.view.dist * pinch / d, 16, 55); pinch = d; }
+    if (d > 10) { Garage.view.dist = clamp(Garage.view.dist * pinch / d, 24, 64); pinch = d; }
   }
 });
 const release = e => {
   if (!touches.has(e.pointerId)) return;
-  const p = touches.get(e.pointerId); touches.delete(e.pointerId);
-  if (mode === 'garage' && e.type === 'pointerup' && !touches.size && moved <= 9) Garage.tap(p.x / stageW * 2 - 1, -(p.y / stageH) * 2 + 1);
+  const p = toStage(e); touches.delete(e.pointerId);
+  if (mode !== 'garage') return;
+  if (e.type === 'pointerup' && !touches.size && (placing || moved <= 9)) Garage.tap(...ndc(p)); else Garage.cancel();
+  if (!touches.size) placing = false;
 };
 canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
-canvas.addEventListener('wheel', e => { if (mode === 'garage') Garage.view.dist = clamp(Garage.view.dist + e.deltaY * .02, 16, 55); }, { passive: true });
+canvas.addEventListener('wheel', e => { if (mode === 'garage') Garage.view.dist = clamp(Garage.view.dist + e.deltaY * .02, 24, 64); }, { passive: true });
 
-function pause() { if (mode !== 'race') return; mode = 'pause'; for (const k in input) input[k] = false; Sound.engine(0, false); Sound.music(null); show('hud', 'pause'); }
+function pause() { if (mode !== 'race') return; mode = 'pause'; for (const k in input) input[k] = false; Sound.engine(0, 0); show('hud', 'pause'); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 
 $('careerBtn').onclick = () => { Sound.init(); Sound.sfx('click'); goCareer(); };
@@ -241,15 +259,14 @@ $('briefBack').onclick = goCareer;
 $('briefGarage').onclick = goGarage;
 $('startBtn').onclick = () => launch(current);
 $('garageBack').onclick = goMenu;
-$('garageRace').onclick = () => { if (carStats(SAVE.cars[SAVE.slot]).wheels < 4) return toast('Önce 4 tekerlek tak'); const slot = SAVE.slot; goCareer(); SAVE.slot = slot; };
-for (const b of document.querySelectorAll('[data-tool]')) b.onclick = () => { Garage.setTool(b.dataset.tool); Sound.sfx('click'); };
+$('garageRace').onclick = goCareer;
 $('rotBtn').onclick = () => Garage.rotate();
 $('mirrorBtn').onclick = () => Garage.toggleMirror();
+$('eraseBtn').onclick = () => Garage.toggleErase();
 $('undoBtn').onclick = () => Garage.undo();
-$('clearBtn').onclick = () => Garage.clear();
-$('presetBtn').onclick = () => Garage.preset();
+$('resetCarBtn').onclick = () => Garage.reset();
 $('pauseBtn').onclick = pause;
-$('resumeBtn').onclick = () => { mode = 'race'; show('hud'); Sound.music('race'); };
+$('resumeBtn').onclick = () => { mode = 'race'; show('hud'); };
 $('retryBtn').onclick = () => launch(current);
 $('quitBtn').onclick = goCareer;
 $('againBtn').onclick = () => launch(current);
@@ -264,13 +281,15 @@ function frame(now) {
   if (race && (mode === 'race' || mode === 'pause' || mode === 'result')) {
     if (mode === 'race') {
       updateRace(dt);
-      if (race && mode === 'race') { updateHud(); const p = race.player; Sound.engine(p.v / 70, p.boosting); }
+      if (race && mode === 'race') { updateHud(); const p = race.player; Sound.engine(Math.abs(p.u), p.slip); }
     }
-    const p = race.player;
-    post.render(race.world.scene, race.camera, mode === 'race' ? clamp((p.v - 34) / 40 + (p.boosting ? .5 : 0), 0, 1) : 0, race.world.th.rain, time);
+    post.render(race.world.scene, race.camera, race.world.th.rain, time);
+  } else if (mode === 'garage') {
+    Garage.update();
+    post.render(Garage.scene, Garage.camera, 0, time);
   } else {
-    Garage.update(dt);
-    post.render(Garage.scene, Garage.camera, 0, 0, time);
+    updateShowcase(time);
+    post.render(show0.world.scene, show0.camera, show0.world.th.rain, time);
   }
   requestAnimationFrame(frame);
 }

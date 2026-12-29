@@ -1,252 +1,223 @@
-/* Atölye: arabayı parça parça diz */
+/* Atölye: hazır parça seç (hemen oturur) ya da tuğlayı sürükleyip bırak (hep en üste oturur) */
 'use strict';
 const Garage = (() => {
-  let scene, camera, carGroup, floor, arrow, built = false;
-  const meshes = [];                       // {e, mesh}
-  const view = { yaw: .7, pitch: .5, dist: 30 };
-  let piece = 't2x4', color = 0, rot = 0, tool = 'koy', mirror = true, cat = 'tugla', history = [], spinIdle = false;
+  let scene, camera, holder, ghost, built = false, model = null, info = null;
+  const view = { yaw: 2.45, pitch: .42, dist: 40 };
+  let tab = 'front', brickId = 't2x4', brickColor = 0, rot = 0, mirror = true, erase = false, history = [];
   const ray = new THREE.Raycaster();
+  const TABS = [['front', 'Burun'], ['cabin', 'Kabin'], ['rear', 'Arka'], ['wing', 'Kanat'], ['bumper', 'Tampon'], ['wheels', 'Teker'], ['driver', 'Sürücü'], ['paint', 'Renk'], ['brick', 'Kendin Ekle']];
+  const car = () => SAVE.cars[SAVE.slot];
 
   function setup() {
     if (built) return; built = true;
     scene = new THREE.Scene();
-    scene.background = skyTexture(['#05070d', '#131b29', '#34465a', '#0a0e14']);
-    scene.fog = new THREE.Fog(0x1b2634, 45, 130);
-    const sun = addLights(scene, { hemiSky: 0xaec4dd, hemiGround: 0x1a1612, hemi: .7, sun: 0xffe2bd, sunPower: 1.25 });
-    sun.position.set(-14, 26, 12);
+    scene.background = canvasTex(4, 256, g => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#59646d'); gr.addColorStop(.6, '#aab3b6'); gr.addColorStop(1, '#777f7c'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); }, false);
+    const sun = addLights(scene, { hemiSky: 0xdde6ee, hemiGround: 0x5a5346, hemi: .95, sun: 0xfff1dc, sunPower: 1.15 });
+    sun.position.set(-12, 24, -10);
     Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 }); sun.shadow.camera.updateProjectionMatrix();
-    const rim = new THREE.DirectionalLight(0x4fc4ff, .7); rim.position.set(12, 8, -16); scene.add(rim);
-    const wet = new THREE.Mesh(new THREE.CircleGeometry(70, 48), new THREE.MeshStandardMaterial({ color: linear('#10141c'), roughness: .14, metalness: .7, envMap: MAT.road.envMap }));
-    wet.rotation.x = -Math.PI / 2; wet.position.y = -1.9; wet.receiveShadow = true; scene.add(wet);
-    /* yapım tablası */
-    const b = new Builder(), g = new Builder();
-    b.brick('#2a2f3b', 0, -1.6, 0, 14, 3, 20, false);
-    for (let x = 0; x < GRID_W; x++) for (let z = 0; z < GRID_D; z++) b.add(cylGeo(.3, .3, .1, 12), '#3b4252', x - 4.5, -.36, z - 7.5);
-    for (const x of [-6.9, 6.9]) g.add(boxGeo(.14, .14, 19.4, .04), '#4fc4ff', x, -.4, 0);
-    floor = b.mesh(MAT.world); scene.add(floor, g.mesh(MAT.glow, false));
-    const a = new Builder();
-    a.add(slopeGeo(.2, .1, .1), '#ffb02a', 0, 0, 0);
-    a.add(boxGeo(.7, .1, 1.6, .04), '#ffb02a', 0, -.35, -8.5); for (const s of [-1, 1]) a.add(boxGeo(.5, .1, 1.6, .04), '#ffb02a', s * .55, -.35, -9, 0, s * .8, 0);
-    arrow = a.mesh(MAT.glow, false); scene.add(arrow);
-    carGroup = new THREE.Group(); scene.add(carGroup);
-    camera = new THREE.PerspectiveCamera(40, 1, .5, 400);
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 48), new THREE.MeshStandardMaterial({ color: new THREE.Color('#5d625f').convertSRGBToLinear(), roughness: .35, metalness: .25, envMap: MAT.envMap }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -.02; floor.receiveShadow = true; scene.add(floor);
+    holder = new THREE.Group(); scene.add(holder);
+    ghost = new THREE.Group(); ghost.visible = false; holder.add(ghost);
+    camera = new THREE.PerspectiveCamera(32, 1, 1, 400);
   }
 
-  const bp = () => SAVE.cars[SAVE.slot];
-  function cellsOf(e) {
-    const p = PIECES[e[0]], [w, d] = footprint(e), out = [];
-    /* tekerlekler plaka altına da taşabilir, ızgara hücreleri yine taban yüksekliğinden sayılır */
-    for (let x = 0; x < w; x++) for (let z = 0; z < d; z++) for (let y = 0; y < p.h; y++) out.push((e[1] + x) + ',' + (e[2] + y) + ',' + (e[3] + z));
-    return out;
+  /* arabayı yeniden kur */
+  function rebuild() {
+    if (model) { holder.remove(model); model.traverse(o => o.geometry && o.geometry.dispose()); }
+    info = expandCar(car());
+    const k = pieceBuilders();
+    for (const e of info.list) buildPiece(k, e);
+    model = meshGroup(k);
+    model.position.y = holder.userData.lift = carLift(info.list);
+    holder.add(model);
+    ghost.position.y = model.position.y;
   }
-  function occupied() { const s = new Set(); for (const e of bp()) for (const c of cellsOf(e)) s.add(c); return s; }
-
-  function addMesh(e) {
-    const k = pieceBuilders(); buildPiece(k, e);
-    const mesh = meshGroup(k); carGroup.add(mesh); meshes.push({ e, mesh });
+  function change(fn) {
+    history.push(JSON.stringify(car())); if (history.length > 40) history.shift();
+    fn(); persist(); rebuild(); refresh();
   }
-  function reload() {
-    for (const m of meshes) { carGroup.remove(m.mesh); m.mesh.children.forEach(c => c.geometry.dispose()); }
-    meshes.length = 0;
-    for (const e of bp()) addMesh(e);
-  }
-
-  function snapshot() { history.push(JSON.stringify(bp())); if (history.length > 40) history.shift(); }
   function undo() {
     if (!history.length) return toast('Geri alınacak bir şey yok');
-    SAVE.cars[SAVE.slot] = JSON.parse(history.pop()); persist(); reload(); Sound.sfx('click'); onChange();
+    SAVE.cars[SAVE.slot] = JSON.parse(history.pop()); persist(); rebuild(); refresh(); Sound.sfx('click');
   }
 
-  /* dokunulan yeri ızgaraya çevir */
-  function pick(ndcX, ndcY) {
-    ray.setFromCamera({ x: ndcX, y: ndcY }, camera);
-    let best = null;
-    const box = new THREE.Box3(), hit = new THREE.Vector3();
-    for (const m of meshes) {
-      const e = m.e, p = PIECES[e[0]], [w, d] = footprint(e);
-      box.min.set(e[1] - GRID_W / 2, e[2] * PH, e[3] - GRID_D / 2);
-      box.max.set(e[1] + w - GRID_W / 2, (e[2] + p.h) * PH, e[3] + d - GRID_D / 2);
-      if (ray.ray.intersectBox(box, hit)) {
-        const dist = hit.distanceTo(ray.ray.origin);
-        if (!best || dist < best.dist) {
-          const n = new THREE.Vector3();
-          const faces = [[Math.abs(hit.x - box.min.x), -1, 0, 0], [Math.abs(hit.x - box.max.x), 1, 0, 0], [Math.abs(hit.y - box.max.y), 0, 1, 0], [Math.abs(hit.z - box.min.z), 0, 0, -1], [Math.abs(hit.z - box.max.z), 0, 0, 1], [Math.abs(hit.y - box.min.y), 0, -1, 0]];
-          faces.sort((a, b) => a[0] - b[0]); n.set(faces[0][1], faces[0][2], faces[0][3]);
-          best = { dist, point: hit.clone(), normal: n, target: m };
-        }
-      }
+  /* ekran noktası → ızgara hücresi */
+  function cellAt(nx, ny) {
+    ray.setFromCamera({ x: nx, y: ny }, camera);
+    const hit = ray.intersectObject(model, true)[0];
+    let p = null;
+    if (hit) { p = hit.point.clone(); if (hit.face) p.addScaledVector(hit.face.normal, .02); }
+    else {
+      const y = info.deck * PH + model.position.y, t = (y - ray.ray.origin.y) / ray.ray.direction.y;
+      if (t > 0) p = ray.ray.origin.clone().addScaledVector(ray.ray.direction, t);
+      if (p && (Math.abs(p.x) > 8 || Math.abs(p.z) > 11)) p = null;
     }
-    if (!best) {
-      const t = -ray.ray.origin.y / ray.ray.direction.y;
-      if (t > 0) {
-        const point = ray.ray.origin.clone().addScaledVector(ray.ray.direction, t);
-        if (Math.abs(point.x) <= GRID_W / 2 && Math.abs(point.z) <= GRID_D / 2) best = { dist: t, point, normal: new THREE.Vector3(0, 1, 0), target: null };
-      }
-    }
-    return best;
+    return p ? [p.x + GRID_W / 2, p.z + GRID_D / 2] : null;
   }
-
-  function place(hit) {
-    const p = PIECES[piece];
-    const e = [piece, 0, 0, 0, p.wheel ? 0 : rot, color];
-    const [w, d] = footprint(e);
-    const n = hit.normal;
-    const cx = Math.floor(hit.point.x + n.x * .05 + GRID_W / 2), cz = Math.floor(hit.point.z + n.z * .05 + GRID_D / 2);
-    let x = n.x > .5 ? cx : n.x < -.5 ? cx - w + 1 : cx - ((w - 1) >> 1);
-    let z = n.z > .5 ? cz : n.z < -.5 ? cz - d + 1 : cz - ((d - 1) >> 1);
-    let y = 0;
-    if (hit.target) {
-      const t = hit.target.e;
-      y = n.y > .5 ? t[2] + PIECES[t[0]].h : n.y < -.5 ? Math.max(0, t[2] - p.h) : t[2];
-    }
-    e[1] = clamp(x, 0, GRID_W - w); e[3] = clamp(z, 0, GRID_D - d); e[2] = y;
-    const used = occupied();
-    while (cellsOf(e).some(c => used.has(c)) && e[2] <= GRID_H - p.h) e[2]++;
-    if (e[2] > GRID_H - p.h) return toast('Burada yer kalmadı');
+  function candidate(cell) {
+    const e = [brickId, 0, 0, 0, rot, brickColor], [w, d] = footprint(e);
+    e[1] = clamp(Math.round(cell[0] - w / 2), 0, GRID_W - w); e[3] = clamp(Math.round(cell[1] - d / 2), 0, GRID_D - d);
+    e[2] = info.dropY(e);
     const list = [e];
     if (mirror) {
       const m = e.slice(); m[1] = GRID_W - e[1] - w; if (m[4] % 2) m[4] = (m[4] + 2) % 4;
-      for (const c of cellsOf(e)) used.add(c);
-      if (m[1] !== e[1] && !cellsOf(m).some(c => used.has(c))) list.push(m);
+      if (Math.abs(m[1] - e[1]) >= w) { m[2] = info.dropY(m); list.push(m); }
     }
-    if (bp().length + list.length > 200) return toast('En fazla 200 parça');
-    snapshot();
-    for (const q of list) { bp().push(q); addMesh(q); meshes[meshes.length - 1].pop = 1; }
-    Sound.sfx('snap'); persist(); onChange();
+    return list;
   }
-
-  function mirrorOf(t) {
-    const [w] = footprint(t), mx = GRID_W - t[1] - w;
-    return meshes.find(m => m.e !== t && m.e[0] === t[0] && m.e[1] === mx && m.e[2] === t[2] && m.e[3] === t[3]);
-  }
-  function tap(ndcX, ndcY) {
-    const hit = pick(ndcX, ndcY);
-    if (!hit) return;
-    if (tool === 'koy') return place(hit);
-    if (!hit.target) return;
-    const targets = [hit.target];
-    if (mirror) { const m = mirrorOf(hit.target.e); if (m) targets.push(m); }
-    snapshot();
-    if (tool === 'sil') {
-      for (const t of targets) { bp().splice(bp().indexOf(t.e), 1); meshes.splice(meshes.indexOf(t), 1); carGroup.remove(t.mesh); }
-      Sound.sfx('remove');
-    } else {
-      for (const t of targets) { t.e[5] = color; const i = meshes.indexOf(t); meshes.splice(i, 1); carGroup.remove(t.mesh); addMesh(t.e); }
-      Sound.sfx('snap');
+  function hideGhost() { ghost.visible = false; ghost.children.slice().forEach(c => { ghost.remove(c); c.traverse(o => o.geometry && o.geometry.dispose()); }); }
+  /* parmak basılıyken gölge parça; true dönerse sürükleme kamerayı çevirmez */
+  function preview(nx, ny) {
+    hideGhost();
+    if (tab !== 'brick' || erase) return false;
+    const cell = cellAt(nx, ny);
+    if (!cell) return false;
+    for (const e of candidate(cell)) {
+      const k = pieceBuilders(); buildPiece(k, e);
+      const g = meshGroup(k, false);
+      g.traverse(o => { if (o.isMesh) o.material = new THREE.MeshBasicMaterial({ color: 0x7dffb0, transparent: true, opacity: .55, depthWrite: false }); });
+      ghost.add(g);
     }
-    persist(); onChange();
+    ghost.visible = true;
+    return true;
+  }
+  function tap(nx, ny) {
+    hideGhost();
+    if (tab !== 'brick') return;
+    const cell = cellAt(nx, ny);
+    if (!cell) return;
+    if (erase) {
+      const cx = Math.floor(cell[0]), cz = Math.floor(cell[1]), list = car().extras;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const [id, x, z, r] = list[i], [w, d] = footprint([id, x, 0, z, r, 0]);
+        if (cx >= x && cx < x + w && cz >= z && cz < z + d) {
+          const mx = GRID_W - x - w;
+          change(() => { list.splice(i, 1); if (mirror) { const j = list.findIndex(q => q[0] === id && q[1] === mx && q[2] === z); if (j >= 0) list.splice(j, 1); } });
+          return Sound.sfx('remove');
+        }
+      }
+      return toast('Sadece kendi eklediğin tuğlalar silinir');
+    }
+    const add = candidate(cell);
+    if (add.some(e => e[2] + PIECES[e[0]].h > GRID_H)) return toast('Daha yükseğe çıkamaz');
+    if (car().extras.length + add.length > 60) return toast('En fazla 60 ek parça');
+    change(() => { for (const e of add) car().extras.push([e[0], e[1], e[3], e[4], e[5]]); });
+    Sound.sfx('snap');
   }
 
-  function onChange() {
-    const s = carStats(bp());
-    const names = { hiz: 'Hız', ivme: 'İvme', yol: 'Yol tutuş', nitro: 'Nitro' };
-    $('stats').innerHTML = Object.entries(names).map(([k, n]) => `<div class="stat"><span>${n}</span><div><i style="width:${s[k] * 10}%"></i></div></div>`).join('') +
-      `<div class="stat"><span>Toprak</span><div><i class="dirt" style="width:${s.dirt * 100}%"></i></div></div>` +
-      `<small class="${s.wheels < 4 ? 'warn' : ''}">${s.wheels < 4 ? `Yarış için 4 tekerlek gerek (${s.wheels}/4)` : `${bp().length} parça · ağırlık ${Math.round(s.weight)}`}</small>`;
-    for (const [i, b] of [...$('slots').children].entries()) b.classList.toggle('sel', i === SAVE.slot);
-  }
-
-  /* ---------- arayüz ---------- */
+  /* ---------- küçük resimler ---------- */
   const thumbs = {};
-  let thumbGL = null;
-  function thumb(id) {
-    const key = id + ':' + color;
+  let T = null;
+  function render(list, key, dir) {
     if (thumbs[key]) return thumbs[key];
-    if (!thumbGL) {
-      const sc = new THREE.Scene(); addLights(sc, { hemiSky: 0xdfe8ff, hemiGround: 0x4a3a30, hemi: .9, sun: 0xffffff, sunPower: 1.1 }).position.set(-6, 14, -4);
-      thumbGL = { rt: new THREE.WebGLRenderTarget(132, 96), sc, cam: new THREE.PerspectiveCamera(30, 132 / 96, .5, 200), cv: document.createElement('canvas') };
-      thumbGL.rt.texture.encoding = THREE.sRGBEncoding; thumbGL.cv.width = 132; thumbGL.cv.height = 96;
+    if (!T) {
+      const sc = new THREE.Scene(); addLights(sc, { hemiSky: 0xe8eef6, hemiGround: 0x5a4a3a, hemi: 1.05, sun: 0xffffff, sunPower: 1 }).position.set(-6, 14, -4);
+      T = { rt: new THREE.WebGLRenderTarget(160, 108), sc, cam: new THREE.PerspectiveCamera(30, 160 / 108, .5, 300), cv: document.createElement('canvas') };
+      T.rt.texture.encoding = THREE.sRGBEncoding; T.cv.width = 160; T.cv.height = 108;
     }
-    const T = thumbGL, p = PIECES[id], k = pieceBuilders();
-    buildPiece(k, [id, (GRID_W - p.w) / 2, 0, (GRID_D - p.d) / 2, 0, color]);
+    const k = pieceBuilders();
+    for (const e of list) buildPiece(k, e);
     const g = meshGroup(k, false); T.sc.add(g);
     const box = new THREE.Box3().setFromObject(g), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2;
-    const dist = r / Math.sin(15 * Math.PI / 180) * .95;
-    T.cam.position.set(c.x - dist * .62, c.y + dist * .5, c.z - dist * .6); T.cam.lookAt(c);
+    const dist = r / Math.sin(15 * Math.PI / 180) * .9;
+    T.cam.position.copy(new THREE.Vector3(...dir).normalize().multiplyScalar(dist).add(c)); T.cam.lookAt(c);
     renderer.setRenderTarget(T.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(T.sc, T.cam);
-    const px = new Uint8Array(132 * 96 * 4); renderer.readRenderTargetPixels(T.rt, 0, 0, 132, 96, px); renderer.setRenderTarget(null);
-    const ctx = T.cv.getContext('2d'), img = ctx.createImageData(132, 96);
-    for (let y = 0; y < 96; y++) img.data.set(px.subarray((95 - y) * 528, (96 - y) * 528), y * 528);
+    const px = new Uint8Array(160 * 108 * 4); renderer.readRenderTargetPixels(T.rt, 0, 0, 160, 108, px); renderer.setRenderTarget(null);
+    const ctx = T.cv.getContext('2d'), img = ctx.createImageData(160, 108);
+    for (let y = 0; y < 108; y++) img.data.set(px.subarray((107 - y) * 640, (108 - y) * 640), y * 640);
     ctx.putImageData(img, 0, 0);
     T.sc.remove(g); g.children.forEach(m => m.geometry.dispose());
     return (thumbs[key] = T.cv.toDataURL());
   }
+  const single = (id, color) => { const p = PIECES[id]; return [[id, (GRID_W - p.w) / 2, 0, (GRID_D - p.d) / 2, 0, color]]; };
+  function modThumb(slot, id) {
+    const c = car(), D = 3;
+    const list = MODS[slot][id].make(D, c.paint, c.trim).map(e => e[0] === 'driver' ? [c.driver, e[1], e[2], e[3], 0, e[5]] : e[0] === 'drop' ? [e[1], e[2], D, e[3], 0, e[4]] : e);
+    return list.length ? render(list, `${slot}:${id}:${c.paint}:${c.trim}`, slot === 'rear' || slot === 'wing' ? [.8, .6, 1] : [-.8, .6, -1]) : '';
+  }
 
-  function buildPalette() {
-    $('cats').innerHTML = '';
-    for (const [id, name] of CATS) {
-      const b = document.createElement('button'); b.textContent = name; b.className = id === cat ? 'sel' : '';
-      b.onclick = () => { cat = id; Sound.sfx('click'); buildPalette(); $('pieces').scrollLeft = 0; };
-      $('cats').appendChild(b);
-    }
-    const list = $('pieces'), scroll = list.scrollLeft; list.innerHTML = '';
-    const ids = Object.keys(PIECES).filter(k => PIECES[k].cat === cat).sort((a, b) => isUnlocked(b) - isUnlocked(a));
-    for (const id of ids) {
-      const p = PIECES[id], open = isUnlocked(id);
-      const el = document.createElement('button');
-      el.className = 'piece' + (id === piece ? ' sel' : '') + (open ? '' : ' locked');
-      el.innerHTML = `<img src="${thumb(id)}" alt=""><span>${open ? p.name : '🔒 ' + p.name}</span>`;
-      el.onclick = () => {
-        if (!open) return toast(`Kilitli: “${unlockRace(id)}” yarışını kazan`);
-        piece = id; setTool('koy'); Sound.sfx('click'); buildPalette(); describe(id);
-      };
-      list.appendChild(el);
+  /* ---------- arayüz ---------- */
+  const STAT = { hiz: 'Hız', ivme: 'İvme', yol: 'Tutuş' };
+  function card(img, name, sel, locked, onClick) {
+    const el = document.createElement('button');
+    el.className = 'part' + (sel ? ' sel' : '') + (locked ? ' locked' : '');
+    el.innerHTML = (img ? `<img src="${img}" alt="">` : '<i class="none"></i>') + `<span>${locked ? '🔒 ' : ''}${name}</span>`;
+    el.onclick = onClick;
+    return el;
+  }
+  const locked = id => toast(`“${unlockRace(id)}” yarışını kazanınca açılır`);
+  function refresh() {
+    const c = car(), list = $('parts'), scroll = list.scrollLeft;
+    list.innerHTML = '';
+    for (const b of $('tabs').children) b.classList.toggle('sel', b.dataset.tab === tab);
+    $('colorRow').classList.toggle('hidden', tab !== 'paint' && tab !== 'brick');
+    $('brickTools').classList.toggle('hidden', tab !== 'brick');
+    $('parts').classList.toggle('hidden', tab === 'paint');
+    $('trimRow').classList.toggle('hidden', tab !== 'paint');
+    $('colorLabel').textContent = tab === 'paint' ? 'Gövde' : '';
+    if (MODS[tab]) {
+      for (const id in MODS[tab]) {
+        const open = isUnlocked(id);
+        list.appendChild(card(modThumb(tab, id), MODS[tab][id].name, c[tab] === id, !open, () => { if (!open) return locked(id); change(() => { car()[tab] = id; }); Sound.sfx('snap'); }));
+      }
+    } else if (tab === 'wheels' || tab === 'driver') {
+      for (const id of tab === 'wheels' ? WHEELS : DRIVERS) {
+        const open = isUnlocked(id), sel = c[tab] === id;
+        list.appendChild(card(render(single(id, c.paint), `p:${id}:${c.paint}`, tab === 'wheels' ? [1, .3, -.55] : [-1, .5, -.7]), PIECES[id].name, sel, !open, () => { if (!open) return locked(id); change(() => { car()[tab] = id; }); Sound.sfx('snap'); }));
+      }
+    } else if (tab === 'brick') {
+      for (const id of BRICKS) {
+        const open = isUnlocked(id);
+        list.appendChild(card(render(single(id, brickColor), `p:${id}:${brickColor}`, [-.62, .5, -.6]), PIECES[id].name, !erase && brickId === id, !open, () => { if (!open) return locked(id); brickId = id; erase = false; Sound.sfx('click'); refresh(); }));
+      }
     }
     list.scrollLeft = scroll;
+    colorButtons($('colors'), tab === 'paint' ? c.paint : brickColor, i => { if (tab === 'paint') change(() => { car().paint = i; }); else { brickColor = i; refresh(); } });
+    colorButtons($('trims'), c.trim, i => change(() => { car().trim = i; }));
+    const s = carStats(c);
+    $('stats').innerHTML = Object.entries(STAT).map(([k, n]) => `<div class="stat"><span>${n}</span><div><i style="width:${s[k] * 10}%"></i></div></div>`).join('') +
+      `<div class="stat"><span>Toprak</span><div><i style="width:${s.dirt * 100}%"></i></div></div>`;
+    $('eraseBtn').classList.toggle('sel', erase);
+    $('mirrorBtn').classList.toggle('sel', mirror);
+    $('hint').textContent = tab !== 'brick' ? 'Dokun: hemen takılır · arabayı sürükleyip çevir' : erase ? 'Silmek istediğin tuğlaya dokun' : 'Arabanın üstüne bas, sürükle, bırak';
+    for (const [i, b] of [...$('slots').children].entries()) b.classList.toggle('sel', i === SAVE.slot);
   }
-  function describe(id) {
-    const p = PIECES[id], n = { hiz: 'hız', ivme: 'ivme', yol: 'yol tutuş', nitro: 'nitro' };
-    const s = Object.entries(p.stat).map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${n[k]}`);
-    if (p.ram) s.push('molozu ezip geçer');
-    if (p.wheel) s.push(`toprak tutuşu %${Math.round(p.wheel.dirt * 100)}`);
-    $('pieceInfo').textContent = `${p.name}${s.length ? ' · ' + s.join(', ') : ''}`;
-  }
-  function setTool(t) {
-    tool = t;
-    for (const b of document.querySelectorAll('[data-tool]')) b.classList.toggle('sel', b.dataset.tool === t);
-  }
-  function buildColors() {
-    $('colors').innerHTML = '';
-    COLORS.forEach((c, i) => {
-      const b = document.createElement('button'); b.style.background = c; b.className = i === color ? 'sel' : ''; b.title = 'Renk ' + (i + 1);
-      b.onclick = () => { color = i; Sound.sfx('click'); buildColors(); buildPalette(); };
-      $('colors').appendChild(b);
-    });
+  function colorButtons(box, current, pick) {
+    box.innerHTML = '';
+    COLORS.forEach((c, i) => { const b = document.createElement('button'); b.style.background = c; b.className = i === current ? 'sel' : ''; b.title = 'Renk ' + (i + 1); b.onclick = () => { Sound.sfx('click'); pick(i); }; box.appendChild(b); });
   }
 
   function open() {
-    setup(); history = []; reload(); setTool('koy');
+    setup(); history = []; erase = false; rebuild();
+    $('tabs').innerHTML = '';
+    for (const [id, name] of TABS) {
+      const b = document.createElement('button'); b.textContent = name; b.dataset.tab = id;
+      b.onclick = () => { tab = id; erase = false; hideGhost(); Sound.sfx('click'); $('parts').scrollLeft = 0; refresh(); };
+      $('tabs').appendChild(b);
+    }
     $('slots').innerHTML = '';
     SAVE.cars.forEach((_, i) => {
-      const b = document.createElement('button'); b.textContent = SLOT_NAMES[i];
-      b.onclick = () => { SAVE.slot = i; persist(); history = []; reload(); onChange(); Sound.sfx('click'); };
+      const b = document.createElement('button'); b.textContent = 'Araba ' + (i + 1);
+      b.onclick = () => { SAVE.slot = i; persist(); history = []; rebuild(); refresh(); Sound.sfx('click'); };
       $('slots').appendChild(b);
     });
-    buildColors(); buildPalette(); describe(piece); onChange();
-    arrow.visible = true; spinIdle = false;
+    refresh();
   }
-
-  function update(dt) {
-    for (const m of meshes) if (m.pop > 0) { m.pop = Math.max(0, m.pop - dt * 5); m.mesh.position.y = m.pop * m.pop * 2.5; }
-    if (spinIdle) view.yaw += dt * .22;
-    const d = spinIdle ? 27 : view.dist, pitch = spinIdle ? .3 : view.pitch;
-    camera.position.set(Math.sin(view.yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d + 1, Math.cos(view.yaw) * Math.cos(pitch) * d);
-    camera.lookAt(0, spinIdle ? 2.6 : .6, 0);
+  function update() {
+    camera.position.set(Math.sin(view.yaw) * Math.cos(view.pitch) * view.dist, Math.sin(view.pitch) * view.dist + 2, -Math.cos(view.yaw) * Math.cos(view.pitch) * view.dist);
+    camera.lookAt(0, 2, 0);
     camera.aspect = stageW / stageH;
-    /* paneller ekranı kapladığı için görüntüyü boş alana kaydır */
-    if (spinIdle) camera.setViewOffset(stageW, stageH, -stageW * .17, 0, stageW, stageH);
-    else camera.setViewOffset(stageW, stageH, stageW * .02, stageH * .12, stageW, stageH);
+    camera.setViewOffset(stageW, stageH, 0, stageH * .17, stageW, stageH);
     camera.updateProjectionMatrix();
   }
-  /* menü arka planı: arabayı döner tablada göster */
-  function showcase() { setup(); reload(); spinIdle = true; arrow.visible = false; }
 
   return {
-    open, showcase, update, undo, tap, setTool, view,
+    open, update, undo, tap, preview, cancel: () => built && hideGhost(), view,
     rotate() { rot = (rot + 1) % 4; Sound.sfx('click'); toast(['Yön: ileri', 'Yön: sağa', 'Yön: geri', 'Yön: sola'][rot]); },
-    toggleMirror() { mirror = !mirror; $('mirrorBtn').classList.toggle('sel', mirror); toast(mirror ? 'Ayna açık: iki yana birden' : 'Ayna kapalı'); },
-    clear() { snapshot(); SAVE.cars[SAVE.slot] = []; persist(); reload(); onChange(); Sound.sfx('remove'); },
-    preset() { snapshot(); SAVE.cars[SAVE.slot] = clonePreset(SAVE.slot); persist(); reload(); onChange(); Sound.sfx('snap'); },
+    toggleMirror() { mirror = !mirror; toast(mirror ? 'İki yana birden' : 'Tek tek'); refresh(); },
+    toggleErase() { erase = !erase; hideGhost(); refresh(); },
+    reset() { change(() => { SAVE.cars[SAVE.slot] = clonePreset(SAVE.slot); }); Sound.sfx('remove'); },
     get scene() { return scene; }, get camera() { return camera; }
   };
 })();

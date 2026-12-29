@@ -1,4 +1,4 @@
-/* Parça kataloğu. Araba = ızgaraya dizilmiş parçalar: [id, x, y(plaka), z, dönüş, renk]
+/* Parça kataloğu ve araba modeli. Parça: [id, x, y(plaka), z, dönüş, renk]
    Izgara 10 (x) × 16 (z); ön taraf -z. */
 'use strict';
 const GRID_W = 10, GRID_D = 16, GRID_H = 30;
@@ -22,7 +22,7 @@ const slope = (w, d, h) => k => k.p.add(slopeGeo(w - .03, h * PH, d - .03), k.c,
 def('e1x2', 'egim', 'Eğim 1×2', 1, 2, 3, slope(1, 2, 3));
 def('e2x2', 'egim', 'Eğim 2×2', 2, 2, 3, slope(2, 2, 3));
 def('e4x2', 'egim', 'Eğim 4×2', 4, 2, 3, slope(4, 2, 3));
-def('e2x4', 'egim', 'Uzun burun', 2, 4, 3, slope(2, 4, 3));
+def('e2x4', 'egim', 'Uzun eğim', 2, 4, 3, slope(2, 4, 3));
 def('e6x3', 'egim', 'Kaput 6×3', 6, 3, 3, slope(6, 3, 3));
 def('e4x4', 'egim', 'Kama 4×4', 4, 4, 4, slope(4, 4, 4));
 def('y1', 'egim', 'Silindir', 1, 1, 3, k => { k.p.add(cylGeo(.48, .48, 1.18), k.c, 0, .6, 0); k.p.add(studGeo(), k.c, 0, 1.18, 0); });
@@ -65,7 +65,6 @@ wheelDef('w_std', 'Sokak tekeri', 'std', 1.35, 1.4, {}, .45);
 wheelDef('w_ralli', 'Ralli tekeri', 'ralli', 1.45, 1.5, { ivme: .2 }, .9);
 wheelDef('w_yaris', 'Slick', 'yaris', 1.3, 1.9, { yol: .8, hiz: .4 }, .15);
 wheelDef('w_canavar', 'Arazi devi', 'canavar', 1.95, 1.8, { ivme: .5, hiz: -.3 }, 1);
-wheelDef('w_neon', 'Neon halka', 'neon', 1.4, 1.5, { nitro: .7, yol: .4 }, .4);
 wheelDef('w_altin', 'Altın jant', 'altin', 1.45, 1.6, { hiz: .9, ivme: .4, yol: .3 }, .4);
 
 /* ---- aero ---- */
@@ -96,7 +95,6 @@ def('roket', 'guc', 'Roket', 2, 5, 5, k => { k.p.add(cylGeo(.85, .85, 3.6, 20), 
 /* ---- detay ---- */
 def('far', 'detay', 'Far', 1, 1, 2, k => { k.p.brick(k.c, 0, 0, 0, 1, 2, 1, false); k.l.add(boxGeo(.6, .42, .1, .05), '#fff1c2', 0, .42, -.52); });
 def('stop', 'detay', 'Stop lambası', 1, 1, 2, k => { k.p.brick(k.c, 0, 0, 0, 1, 2, 1, false); k.l.add(boxGeo(.7, .36, .1, .05), '#ff1f45', 0, .42, .52); });
-def('neon', 'detay', 'Neon şerit', 1, 6, 1, k => { k.p.brick(DARK, 0, 0, 0, 1, 1, 6, false); for (const x of [-.49, .49]) k.l.add(boxGeo(.08, .2, 5.6, .03), k.c, x, .2, 0); });
 def('anten', 'detay', 'Anten', 1, 1, 12, k => { k.p.add(cylGeo(.25, .35, .4), DARK, 0, .2, 0); k.m.add(cylGeo(.05, .05, 4.4, 6), STEEL, 0, 2.4, 0); k.l.add(sphGeo(.2), k.c, 0, 4.6, 0); });
 def('siren', 'detay', 'Tepe lambası', 4, 1, 2, k => { k.p.brick(DARK, 0, 0, 0, 4, 1, 1, false); k.l.add(boxGeo(1.7, .4, .8, .15), '#ff2a4d', -1, .6, 0); k.l.add(boxGeo(1.7, .4, .8, .15), '#2a8bff', 1, .6, 0); });
 def('projektor', 'detay', 'Ralli farları', 4, 1, 3, k => { k.m.add(boxGeo(3.9, .2, .2, .06), STEEL, 0, .25, 0); for (const x of [-1.5, -.5, .5, 1.5]) { k.p.add(cylGeo(.42, .3, .5), DARK, x, .7, .05, Math.PI / 2); k.l.add(cylGeo(.34, .34, .06), '#fff6d0', x, .7, -.22, Math.PI / 2); } });
@@ -115,39 +113,94 @@ driver('s_punk', 'İbik', k => { k.p.add(boxGeo(1.4, 1.4, 1.3, .55), '#b87a56', 
 driver('s_robot', 'Hurda zihin', k => { k.m.add(boxGeo(1.6, 1.3, 1.4, .2), STEEL, 0, 2, 0); k.l.add(boxGeo(.34, .2, .08, .03), '#38ffd0', -.35, 2.15, -.72); k.l.add(boxGeo(.34, .2, .08, .03), '#38ffd0', .35, 2.15, -.72); k.m.add(cylGeo(.05, .05, .8, 6), STEEL, .5, 3, 0); k.l.add(sphGeo(.15), '#ff3b6b', .5, 3.45, 0); }, { hiz: .5, ivme: .3 });
 driver('s_golge', 'Gölge', k => { k.p.add(sphGeo(1.05), '#15161f', 0, 2.2, 0); k.l.add(boxGeo(1.4, .14, .08, .03), '#ff2a6d', 0, 2.3, -1.03); }, { hiz: .7, nitro: .4 });
 
-/* ---------- Araba istatistikleri ---------- */
-function carStats(bp) {
-  const s = { hiz: 3, ivme: 3, yol: 3, nitro: 3 }, seen = {};
-  let weight = 0, wheels = 0, dirt = 0, ram = false;
-  for (const [id] of bp) {
-    const p = PIECES[id]; weight += p.w * p.d * p.h;
-    if (p.wheel) { wheels++; dirt += p.wheel.dirt; }
-    if (p.ram) ram = true;
-    seen[id] = (seen[id] || 0) + 1;
-    /* aynı parçanın etkisi en fazla iki kez sayılır (tekerlekte dört) */
-    if (seen[id] <= (p.wheel ? 4 : 2)) for (const [k, v] of Object.entries(p.stat)) s[k] += p.wheel ? v / 2 : v;
+/* ---------- Araba modeli ----------
+   Şasi ve tekerlekler otomatik yerleşir; hazır modüller seçilir; ekstra tuğlalar hep en üste oturur. */
+const LIFT = { w_std: 0, w_yaris: 0, w_altin: 0, w_ralli: 1, w_canavar: 3 };
+const P_ = (id, x, y, z, c, r = 0) => [id, x, y, z, r, c];
+/* her modül: (D: güverte yüksekliği, b: gövde rengi, t: ikinci renk) → parçalar */
+const MODS = {
+  front: {
+    f_klasik: { name: 'Klasik burun', stat: {}, make: (D, b, t) => [P_('e6x3', 2, D, 1, b), P_('t2x6', 2, D, 4, b, 1), P_('izgara', 3, D, 0, t), P_('far', 2, D, 0, b), P_('far', 7, D, 0, b)] },
+    f_spor: { name: 'Sivri burun', stat: { hiz: 1, yol: .5 }, make: (D, b, t) => [P_('e2x4', 3, D, 0, b), P_('e2x4', 5, D, 0, b), P_('e1x2', 2, D, 2, t), P_('e1x2', 7, D, 2, t), P_('t2x6', 2, D, 4, b, 1), P_('splitter', 0, D - 2, 0, 12), P_('far', 2, D, 1, b), P_('far', 7, D, 1, b)] },
+    f_arazi: { name: 'Arazi burnu', stat: { ivme: .8 }, make: (D, b, t) => [P_('t2x6', 2, D, 2, b, 1), P_('t2x6', 2, D, 4, b, 1), P_('k1x4', 3, D + 3, 2, t), P_('k1x4', 6, D + 3, 2, t), P_('izgara', 3, D, 1, 12), P_('far', 2, D, 1, b), P_('far', 7, D, 1, b)] }
+  },
+  cabin: {
+    c_coupe: { name: 'Kapalı kabin', stat: { hiz: .5 }, make: (D, b, t) => [...walls(D, b), P_('cam6', 2, D + 3, 6, t), P_('pencere', 2, D + 3, 7, b), P_('pencere', 7, D + 3, 7, b), P_('k6x4', 2, D + 6, 7, t), ['driver', 4, D - 2, 8, 0, t]] },
+    c_acik: { name: 'Üstü açık', stat: { ivme: .5 }, make: (D, b, t) => [...walls(D, b), P_('cam6', 2, D + 3, 6, b), ['driver', 4, D, 8, 0, t], P_('t2x2', 2, D + 3, 10, t), P_('t2x2', 6, D + 3, 10, t)] },
+    c_yuksek: { name: 'Yüksek kabin', stat: { yol: -.3, ivme: .3 }, make: (D, b, t) => [...walls(D, b), P_('cam6', 2, D + 3, 6, b), P_('pencere', 2, D + 3, 7, b), P_('pencere', 7, D + 3, 7, b), P_('k1x4', 2, D + 6, 7, b), P_('k1x4', 7, D + 6, 7, b), P_('k6x4', 2, D + 7, 7, t), ['driver', 4, D - 1, 8, 0, t]] }
+  },
+  rear: {
+    r_klasik: { name: 'Klasik arka', stat: {}, make: (D, b, t) => [P_('t2x6', 2, D, 11, b, 1), P_('t2x6', 2, D, 13, b, 1), P_('k6x4', 2, D + 3, 11, b), ...tail(D, b)] },
+    r_kasa: { name: 'Kasa', stat: { yol: .5 }, make: (D, b, t) => [P_('t1x4', 2, D, 11, b), P_('t1x4', 7, D, 11, b), P_('t2x6', 2, D, 13, b, 1), P_('k1x4', 2, D + 3, 11, t), P_('k1x4', 7, D + 3, 11, t), ...tail(D, b)] },
+    r_fast: { name: 'Eğik arka', stat: { hiz: 1 }, make: (D, b, t) => [P_('e6x3', 2, D, 11, b, 2), P_('t2x6', 2, D, 13, b, 1), ...tail(D, b)] }
+  },
+  wing: {
+    w_yok: { name: 'Kanatsız', stat: {}, make: () => [] },
+    w_kucuk: { name: 'Küçük spoiler', stat: {}, make: (D, b, t) => [['drop', 'spoiler', 2, 13, t]] },
+    w_gt: { name: 'GT kanat', stat: {}, make: (D, b, t) => [['drop', 'gt', 1, 13, t]] },
+    w_cift: { name: 'Çift kanat', stat: {}, make: (D, b, t) => [['drop', 'cift', 1, 12, t]] }
+  },
+  bumper: {
+    b_yok: { name: 'Tamponsuz', stat: { hiz: .3 }, make: () => [] },
+    b_duz: { name: 'Tampon', stat: {}, make: (D, b) => [P_('tampon', 1, D - 2, 0, 12)] },
+    b_koc: { name: 'Koçbaşı', stat: {}, make: (D, b) => [P_('koc', 1, D - 3, 0, 12)] },
+    b_kepce: { name: 'Kepçe', stat: {}, make: (D, b) => [P_('kepce', 0, D - 3, 0, 12)] }
   }
-  const heavy = (weight - 700) / 500;            // ağırlık: ivme düşer, çarpışmada güçlenir
-  s.ivme -= heavy; s.yol -= Math.max(0, heavy) * .5;
-  for (const k in s) s[k] = Math.max(1, Math.min(10, s[k]));
-  return { ...s, wheels, ram, weight, dirt: wheels ? dirt / wheels : 0 };
-}
+};
+function walls(D, c) { return [P_('t1x4', 2, D, 6, c), P_('t1x4', 7, D, 6, c), P_('t1x2', 2, D, 10, c), P_('t1x2', 7, D, 10, c)]; }
+function tail(D, c) { return [P_('stop', 2, D, 15, c), P_('stop', 7, D, 15, c), P_('egzoz', 3, D - 3, 14, 10)]; }
+const WHEELS = ['w_std', 'w_ralli', 'w_yaris', 'w_canavar', 'w_altin'];
+const DRIVERS = Object.keys(PIECES).filter(k => PIECES[k].cat === 'surucu');
+/* elle eklenebilen tuğlalar */
+const BRICKS = ['t1x1', 't1x2', 't1x4', 't2x2', 't2x4', 'p2x4', 'p4x4', 'k2x4', 'e2x2', 'e4x2', 'e2x4', 'y1', 'y2', 'kubbe', 'koni', 'far', 'anten', 'siren', 'projektor', 'bayrak', 'stepne', 'yuk', 'v8', 'turbo', 'bicak', 'yuzgec', 'ikizegzoz', 'turbin'];
 
-/* ---------- Hazır tasarımlar: sokak, ralli, hiper ---------- */
-function chassis(main, trim, tyre, lift = 0) {
-  const w = (x, z) => [tyre, x, 0, z, 0, 13];
-  return [['p6x8', 2, 2 + lift, 2, 0, trim], ['p6x4', 2, 2 + lift, 10, 0, trim], w(0, 2), w(8, 2), w(0, 11), w(8, 11),
-    ['t1x4', 2, 3 + lift, 5, 0, main], ['t1x4', 7, 3 + lift, 5, 0, main], ['t1x4', 2, 3 + lift, 9, 0, main], ['t1x4', 7, 3 + lift, 9, 0, main], ['t2x6', 2, 3 + lift, 13, 1, main]];
-}
-const lamps = (y) => [['far', 2, y, 4, 0, 12], ['far', 7, y, 4, 0, 12], ['stop', 2, y, 13, 0, 12], ['stop', 7, y, 13, 0, 12]];
+const newCar = o => ({ wheels: 'w_std', paint: 4, trim: 12, front: 'f_klasik', cabin: 'c_coupe', rear: 'r_klasik', wing: 'w_yok', bumper: 'b_duz', driver: 's_kask', extras: [], ...o });
 const PRESETS = [
-  ['Sokak', [...chassis(0, 12, 'w_std'), ['e6x3', 2, 3, 2, 0, 0], ['cam4', 3, 3, 5, 0, 12], ['s_kask', 4, 3, 7, 0, 12], ['t4x4', 3, 3, 9, 0, 0], ['spoiler', 2, 6, 12, 0, 12], ['tampon', 1, 1, 1, 0, 12], ...lamps(6), ['egzoz', 3, 1, 14, 0, 10]]],
-  ['Ralli', [...chassis(9, 6, 'w_ralli', 1), ['e6x3', 2, 4, 2, 0, 9], ['cam6', 2, 4, 5, 0, 6], ['s_maske', 4, 4, 7, 0, 6], ['t4x4', 3, 4, 9, 0, 9], ['t1x4', 2, 7, 9, 0, 6], ['t1x4', 7, 7, 9, 0, 6], ['k6x4', 2, 10, 9, 0, 9], ['projektor', 3, 6, 3, 0, 12], ['tampon', 1, 2, 1, 0, 6], ['camurluk', 0, 7, 2, 0, 6], ['camurluk', 8, 7, 2, 0, 6], ...lamps(7), ['egzoz', 3, 2, 14, 0, 10]]],
-  ['Hiper', [...chassis(12, 13, 'w_yaris'), ['e6x3', 2, 3, 2, 0, 12], ['e4x2', 3, 6, 4, 0, 13], ['s_golge', 4, 3, 7, 0, 13], ['t4x4', 3, 3, 9, 0, 12], ['pencere', 2, 6, 6, 0, 12], ['pencere', 7, 6, 6, 0, 12], ['gt', 1, 6, 12, 0, 0], ['splitter', 0, 1, 0, 0, 0], ['k6x4', 2, 6, 10, 0, 12], ['ikizegzoz', 3, 1, 14, 0, 10], ['neon', 1, 2, 5, 0, 5], ['neon', 8, 2, 5, 0, 5]]]
+  newCar({ paint: 0, trim: 12 }),
+  newCar({ paint: 4, trim: 9, wheels: 'w_ralli', front: 'f_arazi', rear: 'r_kasa', cabin: 'c_yuksek', extras: [['projektor', 3, 8, 0, 12]] }),
+  newCar({ paint: 6, trim: 9, front: 'f_spor', cabin: 'c_acik', rear: 'r_fast', wing: 'w_kucuk' })
 ];
-const clonePreset = i => PRESETS[i][1].map(p => p.slice());
+const clonePreset = i => JSON.parse(JSON.stringify(PRESETS[i]));
 
-/* ---------- Araba modeli ---------- */
+/* Arabayı parça listesine açar; extraStart: ekstra tuğlaların listede başladığı yer */
+function expandCar(car) {
+  const L = LIFT[car.wheels], D = 3 + L, out = [], top = new Array(GRID_W * GRID_D).fill(D);
+  const raise = e => { const [w, d] = footprint(e), h = e[2] + PIECES[e[0]].h; for (let x = e[1]; x < e[1] + w; x++) for (let z = e[3]; z < e[3] + d; z++) { const i = z * GRID_W + x; if (h > top[i]) top[i] = h; } };
+  const push = e => { out.push(e); raise(e); };
+  const dropY = e => { const [w, d] = footprint(e); let y = D; for (let x = e[1]; x < e[1] + w; x++) for (let z = e[3]; z < e[3] + d; z++) y = Math.max(y, top[z * GRID_W + x]); return y; };
+  out.push(P_('p6x8', 2, D - 1, 0, 12), P_('p6x8', 2, D - 1, 8, 12));
+  for (const [x, z] of [[0, 2], [8, 2], [0, 11], [8, 11]]) push([car.wheels, x, 0, z, 0, 13]);
+  const fender = 6 + L;
+  for (const [x, z] of [[0, 2], [8, 2], [0, 11], [8, 11]]) push(['camurluk', x, fender, z, 0, car.paint]);
+  for (const slot of ['front', 'cabin', 'rear', 'bumper', 'wing']) for (const e of MODS[slot][car[slot]].make(D, car.paint, car.trim)) {
+    if (e[0] === 'driver') push([car.driver, e[1], e[2], e[3], 0, e[5]]);
+    else if (e[0] === 'drop') { const q = [e[1], e[2], 0, e[3], 0, e[4]]; q[2] = dropY(q); push(q); }
+    else push(e);
+  }
+  const extraStart = out.length;
+  for (const [id, x, z, rot, color] of car.extras) { const e = [id, x, 0, z, rot, color]; e[2] = dropY(e); push(e); }
+  return { list: out, extraStart, deck: D, top, dropY };
+}
+
+/* ---------- İstatistikler ---------- */
+function carStats(car) {
+  const s = { hiz: 4, ivme: 4, yol: 4 }, seen = {};
+  const add = (stat, k = 1) => { for (const [key, v] of Object.entries(stat)) { const to = key === 'nitro' ? 'ivme' : key; s[to] += v * k * (key === 'nitro' ? .5 : 1); } };
+  const { list } = expandCar(car);
+  let weight = 0;
+  for (const [id] of list) { const p = PIECES[id]; weight += p.w * p.d * p.h; }
+  add(PIECES[car.wheels].stat, 2);
+  for (const slot in MODS) add(MODS[slot][car[slot]].stat);
+  if (car.wing !== 'w_yok') add(PIECES[{ w_kucuk: 'spoiler', w_gt: 'gt', w_cift: 'cift' }[car.wing]].stat);
+  add(PIECES[car.driver].stat);
+  for (const [id] of car.extras) { seen[id] = (seen[id] || 0) + 1; if (seen[id] <= 2) add(PIECES[id].stat); }
+  const heavy = Math.max(-.6, (weight - 1100) / 800);
+  s.ivme -= heavy;
+  for (const k in s) s[k] = Math.max(1, Math.min(10, s[k]));
+  return { ...s, weight, dirt: PIECES[car.wheels].wheel.dirt };
+}
+
+/* ---------- 3B model ---------- */
 function pieceBuilders() { return { p: new Builder(), m: new Builder(), g: new Builder(), l: new Builder() }; }
 function footprint(e) { const p = PIECES[e[0]]; return e[4] % 2 ? [p.d, p.w] : [p.w, p.d]; }
 /* Bir parçayı ızgara koordinatında üreticilere ekler */
@@ -174,16 +227,16 @@ function meshGroup(k, shadow = true) {
     if (!k[key].empty) g.add(k[key].mesh(mat, shadow && key !== 'g' && key !== 'l'));
   return g;
 }
-const CAR_SCALE = .34;
+const CAR_SCALE = .27;
 function carLift(bp) {
   let min = Infinity;
   for (const [id, , y] of bp) { const p = PIECES[id]; min = Math.min(min, y * PH + (p.wheel ? p.wheel.cy - p.wheel.r : 0)); }
   return isFinite(min) ? -min : 0;
 }
-/* Yarış arabası: gövde tek parça, tekerlekler dönebilir, egzoz uçları alevlenir */
-function buildCar(bp) {
-  const root = new THREE.Group(), inner = new THREE.Group(), lift = carLift(bp);
-  const bodyB = pieceBuilders(), wheels = [], flames = [];
+/* Yarış arabası: gövde tek parça, tekerlekler dönebilir */
+function buildCar(car) {
+  const bp = expandCar(car).list;
+  const root = new THREE.Group(), inner = new THREE.Group(), bodyB = pieceBuilders(), wheels = [];
   for (const e of bp) {
     const p = PIECES[e[0]], [w, d] = footprint(e);
     const cx = e[1] + w / 2 - GRID_W / 2, cz = e[3] + d / 2 - GRID_D / 2;
@@ -193,42 +246,11 @@ function buildCar(bp) {
       const spin = meshGroup(k), pivot = new THREE.Group();
       pivot.position.set(cx, oy, cz); pivot.add(spin); inner.add(pivot);
       wheels.push({ pivot, spin, front: cz < 0, r: p.wheel.r });
-    } else {
-      buildPiece(bodyB, e);
-      if (p.flame) flames.push(new THREE.Vector3(cx, e[2] * PH + p.flame, cz + d / 2));
-    }
+    } else buildPiece(bodyB, e);
   }
   inner.add(meshGroup(bodyB));
-  inner.position.y = lift;
+  inner.position.y = carLift(bp);
+  inner.rotation.y = Math.PI;              // model -z'ye bakar, dünyada ileri +z
   root.add(inner); root.scale.setScalar(CAR_SCALE);
-  if (!flames.length) flames.push(new THREE.Vector3(0, 1.4, 7));
-  const fire = new THREE.Group();
-  const fm = new THREE.MeshBasicMaterial({ color: 0x55c8ff, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
-  const fg = new THREE.ConeGeometry(.45, 2.6, 10);
-  for (const f of flames.slice(0, 3)) {
-    const c = new THREE.Mesh(fg, fm);
-    c.rotation.x = Math.PI / 2; c.position.set(f.x, f.y, f.z + 1.3); fire.add(c);
-  }
-  fire.visible = false; inner.add(fire);
-  return { root, inner, wheels, fire };
-}
-/* Söküm efekti: her parça ayrı; dağılır ve geri takılır */
-function buildLoose(bp) {
-  const g = new THREE.Group(), list = [];
-  for (const e of bp) {
-    const [w, d] = footprint(e), p = PIECES[e[0]];
-    const c = new THREE.Vector3(e[1] + w / 2 - GRID_W / 2, e[2] * PH + p.h * PH / 2, e[3] + d / 2 - GRID_D / 2);
-    const k = pieceBuilders(); buildPiece(k, e, -c.x, -c.y, -c.z);
-    const m = meshGroup(k, false); m.position.copy(c); g.add(m);
-    list.push({ m, home: c, v: new THREE.Vector3((Math.random() - .5) * 16 + c.x * 1.6, 8 + Math.random() * 14, (Math.random() - .5) * 16 + c.z), spin: new THREE.Vector3(Math.random() * 7, Math.random() * 7, Math.random() * 7) });
-  }
-  const root = new THREE.Group(); g.position.y = carLift(bp); root.add(g); root.scale.setScalar(CAR_SCALE);
-  return { root, list };
-}
-function poseLoose(loose, u) {               // u: 0→1
-  const out = u < .5 ? Math.sin(u / .5 * Math.PI / 2) : 1 - Math.pow((u - .5) / .5, 2);
-  for (const q of loose.list) {
-    q.m.position.set(q.home.x + q.v.x * out * .55, q.home.y + q.v.y * out * .55, q.home.z + q.v.z * out * .55);
-    q.m.rotation.set(q.spin.x * out, q.spin.y * out, q.spin.z * out);
-  }
+  return { root, inner, wheels };
 }

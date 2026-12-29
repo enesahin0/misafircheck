@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Mozaik: Gece Ligi</title>
-<meta name="claude:search" content="Mozaik: Gece Ligi, tuğlalardan kurulu karanlık bir evrende geçen 3D Türkçe yarış oyunu. Kaleli yaylalarda, okyanus kıyısında, neon sokaklarda ve ralli ormanlarında yarışır, yarış kazanıp parça açar ve arabanı atölyede tuğla tuğla kendin tasarlarsın.">
+<title>Kuzey Yolu</title>
+<meta name="claude:search" content="Kuzey Yolu, telefonda yatay oynanan 3D Türkçe yarış oyunu. Kapalı havada İskoç kırlarında, derin vadilerde, ormanda, okyanus kıyısında ve dağ geçitlerinde tuğlalardan kurduğun arabayla yarışırsın; kazandıkça parça açarsın.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,25 +13,23 @@
   <canvas id="game"></canvas>
 
   <div id="menu" class="screen">
-    <div class="title"><small>TUĞLADAN BİR ŞEHİR</small><h1>MOZAİK</h1><h2>GECE LİGİ</h2>
-      <p>Gündüz herkes inşa eder. Gece, sahipsiz kalan sökülür.<br>Parçanı yolda kazanır, arabanı kendin kurarsın.</p></div>
-    <button id="careerBtn" class="btn primary">YARIŞ</button>
-    <button id="garageBtn" class="btn">ATÖLYE</button>
-    <div class="row"><span id="progress"></span><button id="soundBtn" class="btn icon" aria-label="Ses">🔊</button></div>
+    <div class="title"><h1>KUZEY YOLU</h1><p>Kır, vadi, orman, kıyı ve dağ yollarında yarış. Arabanı kendin kur.</p></div>
+    <button id="careerBtn" class="btn primary">Yarış</button>
+    <button id="garageBtn" class="btn">Atölye</button>
+    <div class="row"><button id="soundBtn" class="btn icon" aria-label="Ses">🔊</button><span id="progress"></span></div>
   </div>
 
   <div id="career" class="screen hidden">
-    <header><button id="careerBack" class="btn">◀ GERİ</button><h3>MOZAİK HARİTASI</h3><button id="careerGarage" class="btn">ATÖLYE</button></header>
+    <header><button id="careerBack" class="btn">◀ Geri</button><h3>Rotalar</h3><button id="careerGarage" class="btn">Atölye</button></header>
     <div id="regions"></div>
   </div>
 
   <div id="brief" class="screen hidden">
     <div class="panel">
       <header><button id="briefBack" class="btn">◀</button><div><h3 id="briefTitle"></h3><p id="briefSub"></p></div></header>
-      <blockquote id="briefQuote"></blockquote>
       <div id="briefReward" class="chips"></div>
       <div id="briefCars"></div>
-      <div class="row"><button id="briefGarage" class="btn">ATÖLYE</button><button id="startBtn" class="btn primary">BAŞLA</button></div>
+      <div class="row between"><button id="briefGarage" class="btn">Atölye</button><button id="startBtn" class="btn primary">Başla</button></div>
     </div>
   </div>
 
@@ -39,23 +37,22 @@
     <div id="gTop">
       <button id="garageBack" class="btn">◀</button>
       <div id="slots"></div>
-      <button id="presetBtn" class="btn">ŞABLON</button>
-      <button id="clearBtn" class="btn">BOŞALT</button>
-      <button id="garageRace" class="btn primary">YARIŞA ▶</button>
-    </div>
-    <div id="tools">
-      <button class="btn" data-tool="koy">➕ Koy</button>
-      <button class="btn" data-tool="sil">✖ Sil</button>
-      <button class="btn" data-tool="boya">🖌 Boya</button>
-      <button id="rotBtn" class="btn">⟳ Döndür</button>
-      <button id="mirrorBtn" class="btn sel">⇋ Ayna</button>
       <button id="undoBtn" class="btn">↶ Geri al</button>
+      <button id="resetCarBtn" class="btn">Sıfırla</button>
+      <button id="garageRace" class="btn primary">Yarış ▶</button>
     </div>
     <div id="stats"></div>
+    <div id="brickTools">
+      <button id="rotBtn" class="btn">⟳ Döndür</button>
+      <button id="mirrorBtn" class="btn">⇋ Çift</button>
+      <button id="eraseBtn" class="btn">✖ Sil</button>
+    </div>
     <div id="gBottom">
-      <div id="colors"></div>
-      <div class="row between"><div id="cats"></div><span id="pieceInfo"></span></div>
-      <div id="pieces"></div>
+      <div id="hint"></div>
+      <div id="colorRow" class="swatches"><span id="colorLabel"></span><div id="colors"></div></div>
+      <div id="trimRow" class="swatches"><span>Detay</span><div id="trims"></div></div>
+      <div id="parts"></div>
+      <nav id="tabs"></nav>
     </div>
   </div>
 
@@ -63,32 +60,33 @@
     <div id="posBox"><div id="pos"></div><div id="lap"></div><div id="time"></div></div>
     <canvas id="map" width="104" height="104"></canvas>
     <button id="pauseBtn" class="btn icon" aria-label="Duraklat">II</button>
-    <div id="speed"><b id="kmh">0</b><small>km/s</small><div class="nitro"><i id="nitroBar"></i></div></div>
-    <div id="draft" class="hidden">HAVA KORİDORU</div>
+    <div id="speed"><b id="kmh">0</b> <small>km/s</small></div>
+    <div id="wrong" class="hidden">TERS YÖN</div>
     <button id="leftBtn" class="pad" aria-label="Sol">◀</button>
     <button id="rightBtn" class="pad" aria-label="Sağ">▶</button>
-    <button id="driftBtn" class="pad">DRİFT</button>
-    <button id="nitroBtn" class="pad">NİTRO</button>
-    <button id="itemBtn" class="pad">EŞYA</button>
+    <button id="gasBtn" class="pad">GAZ</button>
+    <button id="brakeBtn" class="pad">FREN</button>
+    <button id="handBtn" class="pad">EL FRENİ</button>
   </div>
   <div id="flash"></div>
 
   <div id="pause" class="screen dim hidden">
-    <h3>DURAKLATILDI</h3>
-    <button id="resumeBtn" class="btn primary">DEVAM</button>
-    <button id="retryBtn" class="btn">BAŞTAN</button>
-    <button id="quitBtn" class="btn">YARIŞTAN ÇIK</button>
-    <p class="help">◀ ▶ direksiyon · DRİFT basılı tut, bırakınca fırlar · rampada DRİFT = hava numarası · geri sayımın sonunda NİTRO = roket çıkış</p>
+    <h3>Duraklatıldı</h3>
+    <button id="resumeBtn" class="btn primary">Devam</button>
+    <button id="resetBtn" class="btn">Arabayı yola koy</button>
+    <button id="retryBtn" class="btn">Baştan başla</button>
+    <button id="quitBtn" class="btn">Yarıştan çık</button>
+    <p class="help">Virajdan önce FREN. Keskin dönüşlerde EL FRENİ ile arka kayar. Yokuş aşağı frene daha erken bas.</p>
   </div>
 
   <div id="result" class="screen dim hidden">
     <h1 id="resultTitle"></h1>
     <p id="resultText"></p>
     <div id="resultParts" class="chips"></div>
-    <div class="row"><button id="resultCareer" class="btn">HARİTA</button><button id="resultGarage" class="btn">ATÖLYE</button><button id="againBtn" class="btn">TEKRAR</button><button id="nextBtn" class="btn primary">SIRADAKİ ▶</button></div>
+    <div class="row"><button id="resultCareer" class="btn">Rotalar</button><button id="resultGarage" class="btn">Atölye</button><button id="againBtn" class="btn">Tekrar</button><button id="nextBtn" class="btn primary">Sıradaki ▶</button></div>
   </div>
 
-  <div id="loading" class="screen dim hidden"><h3>PİST KURULUYOR…</h3></div>
+  <div id="loading" class="screen dim hidden"><h3>Yol hazırlanıyor…</h3></div>
   <div id="toast"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
