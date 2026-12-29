@@ -1,12 +1,16 @@
-/* WebAudio ile üretilen sesler ve küçük bir müzik döngüsü; dış dosya yok. */
+/* WebAudio ile üretilen motor sesi, efektler ve karanlık bir synth müziği */
 'use strict';
 const Sound = (() => {
-  let ac, master, timer, step = 0, muted = false, musicOn = false;
+  let ac, master, timer, step = 0, muted = false, track = null, engine = null;
   function init() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      ac = new AC(); master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination);
+      ac = new AC(); master = ac.createGain(); master.gain.value = muted ? 0 : .55; master.connect(ac.destination);
+      const a = ac.createOscillator(), b = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      a.type = 'sawtooth'; b.type = 'square'; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = 0;
+      a.connect(f); b.connect(f); f.connect(g); g.connect(master); a.start(); b.start();
+      engine = { a, b, f, g };
     }
     if (ac.state === 'suspended') ac.resume().catch(() => {});
   }
@@ -27,34 +31,51 @@ const Sound = (() => {
     s.connect(f).connect(g).connect(master); s.start();
   }
   const SFX = {
-    jump: () => tone(300, .18, 'square', .1, 320),
-    coin: (n = 0) => tone(880 * Math.pow(1.06, n % 12), .09, 'triangle', .14, 300),
-    smash: () => { noise(.3, .4, 2200); tone(130, .2, 'sawtooth', .12, -80); },
-    hit: () => { noise(.25, .35, 700); tone(220, .35, 'sawtooth', .14, -170); },
-    land: () => noise(.1, .15, 500),
-    perfect: () => [660, 880, 1320].forEach((f, i) => tone(f, .14, 'triangle', .14, 0, i * .07)),
-    power: () => [440, 554, 659, 880].forEach((f, i) => tone(f, .16, 'square', .09, 0, i * .06)),
-    fever: () => [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .3, 'sawtooth', .08, 60, i * .08)),
-    slam: () => tone(700, .25, 'sawtooth', .1, -600),
-    click: () => tone(520, .06, 'square', .08),
-    boss: () => [160, 120, 160, 90].forEach((f, i) => tone(f, .25, 'sawtooth', .16, -20, i * .2))
+    click: () => tone(420, .05, 'square', .06),
+    snap: () => { noise(.05, .5, 3500); tone(180, .08, 'square', .1, -60); },
+    remove: () => tone(300, .12, 'square', .09, -200),
+    coin: () => tone(1100, .07, 'triangle', .1, 500),
+    pickup: () => [520, 780].forEach((f, i) => tone(f, .12, 'square', .08, 0, i * .06)),
+    boost: () => { noise(.6, .25, 1800); tone(120, .5, 'sawtooth', .1, 260); },
+    jump: () => tone(220, .25, 'triangle', .14, 300),
+    land: () => noise(.15, .35, 400),
+    bump: () => noise(.08, .2, 600),
+    smash: () => { noise(.35, .5, 2400); tone(110, .2, 'sawtooth', .14, -70); },
+    crash: () => { noise(.8, .6, 1400); tone(200, .7, 'sawtooth', .16, -170); for (let i = 0; i < 8; i++) tone(500 + Math.random() * 900, .04, 'square', .05, 0, .1 + i * .08); },
+    shot: () => tone(800, .35, 'sawtooth', .1, -600),
+    count: () => tone(440, .18, 'square', .12),
+    go: () => tone(880, .5, 'square', .12),
+    lap: () => [660, 990].forEach((f, i) => tone(f, .2, 'triangle', .14, 0, i * .12)),
+    finish: () => [392, 523, 659, 784].forEach((f, i) => tone(f, .35, 'sawtooth', .09, 0, i * .13)),
+    unlock: () => [523, 622, 784, 1046, 1244].forEach((f, i) => tone(f, .3, 'triangle', .13, 0, .5 + i * .1))
   };
-  const BASS = [131, 131, 196, 196, 175, 175, 147, 196];
-  const LEAD = [523, 0, 659, 784, 0, 659, 880, 0, 784, 0, 659, 587, 0, 523, 587, 0, 698, 0, 880, 784, 0, 698, 659, 0, 587, 659, 0, 523, 0, 0, 392, 440];
-  function beat(fast) {
+  /* Re minör üzerinde yürüyen bas + seyrek ezgi */
+  const BASS = [73.4, 73.4, 58.3, 65.4];
+  const LEAD = [293, 0, 0, 349, 0, 0, 440, 0, 392, 0, 0, 349, 0, 329, 0, 0, 293, 0, 0, 440, 0, 0, 523, 0, 466, 0, 440, 0, 0, 349, 392, 0];
+  function beat() {
+    if (!track) return;
+    const fast = track !== 'menu';
     if (ac && !muted && ac.state === 'running') {
-      if (step % 2 === 0) tone(BASS[(step / 4 | 0) % 8] * (step % 4 ? 2 : 1), .15, 'triangle', .12);
-      if (LEAD[step % 32]) tone(LEAD[step % 32] * (fast ? 1.26 : 1), .12, 'square', .035);
-      if (step % 4 === 2) noise(.04, .07, 6000);
+      const bar = (step / 16 | 0) % 4;
+      if (fast) { tone(BASS[bar] * (step % 8 === 6 ? 2 : 1), .12, 'sawtooth', .07); if (step % 4 === 0) tone(110, .12, 'sine', .3, -70); if (step % 8 === 4) noise(.12, .14, 4000); if (step % 2) noise(.03, .05, 9000); }
+      else if (step % 8 === 0) tone(BASS[bar] * 2, .9, 'triangle', .1);
+      if (LEAD[step % 32] && (fast ? (step / 64 | 0) % 2 : true)) tone(LEAD[step % 32] * (fast ? 2 : 1), fast ? .1 : .5, fast ? 'square' : 'sine', fast ? .022 : .05);
     }
     step++;
-    if (musicOn) timer = setTimeout(() => beat(api.fast), api.fast ? 110 : 150);
+    timer = setTimeout(beat, track === 'fast' ? 108 : track === 'race' ? 124 : 190);
   }
-  const api = {
-    fast: false, init, sfx: (n, a) => SFX[n] && SFX[n](a),
-    music(on) { if (on === musicOn) return; musicOn = on; clearTimeout(timer); if (on) beat(false); },
-    toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : .5; return muted; },
-    get muted() { return muted; }
+  return {
+    init, sfx: n => SFX[n] && SFX[n](),
+    music(name) { if (name === track) return; track = name; clearTimeout(timer); if (name) beat(); },
+    engine(u, boost) {
+      if (!engine || !ac) return;
+      const t = ac.currentTime;
+      if (!u) { engine.g.gain.setTargetAtTime(0, t, .05); return; }
+      const gear = u * 4, f = 48 + (gear % 1) * 46 + Math.floor(gear) * 14 + (boost ? 26 : 0);
+      engine.a.frequency.setTargetAtTime(f, t, .05); engine.b.frequency.setTargetAtTime(f * .505, t, .05);
+      engine.f.frequency.setTargetAtTime(280 + u * 900 + (boost ? 700 : 0), t, .08);
+      engine.g.gain.setTargetAtTime(.035 + u * .025, t, .1);
+    },
+    toggle() { muted = !muted; if (master) master.gain.value = muted ? 0 : .55; return muted; }
   };
-  return api;
 })();

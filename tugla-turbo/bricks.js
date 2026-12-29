@@ -72,14 +72,23 @@ class Builder {
       this.col.push(c.r, c.g, c.b);
     }
   }
+  get empty() { return !this.pos.length; }
   mesh(material, shadow = true) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
     g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+    g.computeBoundingSphere();
     const mesh = new THREE.Mesh(g, material);
     mesh.castShadow = shadow; mesh.receiveShadow = shadow;
     return mesh;
+  }
+  /* uzak manzara için hafif tuğla */
+  low(color, x, y, z, w, hPlates, d, studs = false, parent = null) {
+    const h = hPlates * PH;
+    this.add(cached(`l${w},${h},${d}`, () => new THREE.BoxGeometry(w - .05, h - .03, d - .05).toNonIndexed()), color, x, y + h / 2, z, 0, 0, 0, parent);
+    if (studs) for (let i = 0; i < w; i++) for (let j = 0; j < d; j++)
+      this.add(cylGeo(.3, .3, .2, 7), color, x - w / 2 + .5 + i, y + h + .06, z - d / 2 + .5 + j, 0, 0, 0, parent);
   }
   /* köşesi (cx, y, cz) merkezli, düğmeli tuğla */
   brick(color, x, y, z, w, hPlates, d, studs = true, parent = null) {

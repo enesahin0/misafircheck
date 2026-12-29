@@ -1,353 +1,234 @@
-/* Parça kataloğu ve tuğla tarzı çizim. Koordinatlar: (0,0) = tekerleklerin yere değdiği orta nokta, y yukarı negatif. */
+/* Parça kataloğu. Araba = ızgaraya dizilmiş parçalar: [id, x, y(plaka), z, dönüş, renk]
+   Izgara 10 (x) × 16 (z); ön taraf -z. */
 'use strict';
-const INK = '#3a2d5c';
+const GRID_W = 10, GRID_D = 16, GRID_H = 30;
+const COLORS = ['#c81f37', '#e8641a', '#e9ac0c', '#5c9e31', '#14524a', '#0f9fc4', '#1d449e', '#4a2380',
+  '#a82d74', '#e9e1d2', '#a9b0bd', '#565e6b', '#262936', '#0e0f15', '#6b4128', '#d6ae6c'];
+const DARK = '#1b1c26', STEEL = '#c9d1dd', GOLD = '#d9a441', TAN = '#d9b08c';
 
-const shadeCache = {};
-function shade(hex, f) {
-  const key = hex + f;
-  if (shadeCache[key]) return shadeCache[key];
-  const n = parseInt(hex.slice(1), 16);
-  const c = [n >> 16, (n >> 8) & 255, n & 255]
-    .map(v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
-  return (shadeCache[key] = '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''));
-}
+const PIECES = {};
+const CATS = [['tugla', 'Tuğla'], ['egim', 'Şekil'], ['cam', 'Cam'], ['teker', 'Teker'], ['aero', 'Kanat'], ['tampon', 'Tampon'], ['guc', 'Güç'], ['detay', 'Detay'], ['surucu', 'Sürücü']];
+/* make(k): k.p plastik, k.m metal, k.g cam, k.l ışıklı; k.c seçilen renk; koordinat parçanın taban merkezi */
+function def(id, cat, name, w, d, h, make, stat = {}, extra = {}) { PIECES[id] = { id, cat, name, w, d, h, make, stat, ...extra }; }
 
-function rrect(g, x, y, w, h, r) {
-  r = Math.min(r, w / 2, h / 2);
-  g.beginPath();
-  g.moveTo(x + r, y);
-  g.arcTo(x + w, y, x + w, y + h, r);
-  g.arcTo(x + w, y + h, x, y + h, r);
-  g.arcTo(x, y + h, x, y, r);
-  g.arcTo(x, y, x + w, y, r);
-  g.closePath();
-}
-function paint(g, color, line = 2) {
-  g.fillStyle = color; g.fill();
-  if (line) { g.lineWidth = line; g.strokeStyle = shade(color.length === 7 ? color : '#888888', -.45); g.stroke(); }
-}
-function circle(g, x, y, r, color, line = 2) { g.beginPath(); g.arc(x, y, r, 0, 7); paint(g, color, line); }
-function poly(g, pts, color, line = 2) {
-  g.beginPath(); g.lineJoin = 'round';
-  pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
-  g.closePath(); paint(g, color, line);
-}
-function studs(g, x, y, w, color) {
-  const n = Math.max(1, Math.floor(w / 14));
-  const gap = w / n;
-  for (let i = 0; i < n; i++) {
-    const cx = x + gap * i + gap / 2;
-    rrect(g, cx - 4.5, y - 4, 9, 5, 2); paint(g, color, 1.5);
-    g.fillStyle = shade(color, .5); g.fillRect(cx - 3, y - 3, 4, 1.5);
-  }
-}
-/* Temel tuğla */
-function brick(g, x, y, w, h, color, top = true) {
-  if (top) studs(g, x, y, w, color);
-  rrect(g, x, y, w, h, 3); paint(g, color);
-  g.fillStyle = shade(color, .35); g.fillRect(x + 3, y + 2, w - 6, Math.min(3, h / 4));
-  g.fillStyle = shade(color, -.18); g.fillRect(x + 2, y + h - 4, w - 4, 2.5);
-}
-/* Eğimli tuğla: dir 1 = sağa doğru alçalır, -1 = sola */
-function slope(g, x, y, w, h, color, dir = 1) {
-  const pts = dir > 0
-    ? [[x, y], [x + w * .4, y], [x + w, y + h * .65], [x + w, y + h], [x, y + h]]
-    : [[x + w, y], [x + w * .6, y], [x, y + h * .65], [x, y + h], [x + w, y + h]];
-  studs(g, dir > 0 ? x : x + w * .6, y, w * .4, color);
-  poly(g, pts, color);
-}
-function glass(g, pts) {
-  g.save(); g.globalAlpha = .42; poly(g, pts, '#bfefff', 0); g.restore();
-  g.lineWidth = 2; g.strokeStyle = '#5c8fb5'; g.beginPath();
-  pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke();
-}
-function heartPath(g, x, y, s) {
-  g.beginPath(); g.moveTo(x, y + s * .8);
-  g.bezierCurveTo(x - s * 1.4, y - s * .2, x - s * .5, y - s * 1.1, x, y - s * .3);
-  g.bezierCurveTo(x + s * .5, y - s * 1.1, x + s * 1.4, y - s * .2, x, y + s * .8);
-}
-function starPath(g, x, y, r, n = 5) {
-  g.beginPath();
-  for (let i = 0; i < n * 2; i++) {
-    const a = -Math.PI / 2 + i * Math.PI / n, rr = i % 2 ? r * .45 : r;
-    g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-  }
-  g.closePath();
-}
+/* ---- tuğlalar ---- */
+const plain = (w, d, h, studs = true) => k => k.p.brick(k.c, 0, 0, 0, w, h, d, studs);
+for (const [w, d] of [[1, 1], [1, 2], [1, 4], [2, 2], [2, 4], [2, 6], [4, 4]]) def(`t${w}x${d}`, 'tugla', `Tuğla ${w}×${d}`, w, d, 3, plain(w, d, 3));
+for (const [w, d] of [[2, 2], [2, 4], [4, 4], [4, 6], [6, 4], [6, 8]]) def(`p${w}x${d}`, 'tugla', `Plaka ${w}×${d}`, w, d, 1, plain(w, d, 1));
+for (const [w, d] of [[1, 4], [2, 4], [6, 4]]) def(`k${w}x${d}`, 'tugla', `Pürüzsüz ${w}×${d}`, w, d, 1, plain(w, d, 1, false));
 
-const COLORS = [
-  ['Çilek', '#ff5d7a', 0], ['Güneş', '#ffd23f', 0], ['Gökyüzü', '#45b7ff', 0], ['Çimen', '#4fd06a', 0],
-  ['Bulut', '#f6f4ff', 0], ['Mandalina', '#ff9933', 30], ['Üzüm', '#9b6dff', 30], ['Sakız', '#ff8ad0', 30],
-  ['Nane', '#63e6c4', 50], ['Gece', '#4a4675', 50], ['Kiraz', '#d92d4f', 60], ['Okyanus', '#2367c9', 60],
-  ['Çikolata', '#9a6246', 80], ['Limon', '#c9f23a', 80], ['Lavanta', '#c9b6ff', 100], ['Altın', '#f0b323', 400]
-];
+/* ---- şekiller ---- */
+const slope = (w, d, h) => k => k.p.add(slopeGeo(w - .03, h * PH, d - .03), k.c, 0, 0, 0);
+def('e1x2', 'egim', 'Eğim 1×2', 1, 2, 3, slope(1, 2, 3));
+def('e2x2', 'egim', 'Eğim 2×2', 2, 2, 3, slope(2, 2, 3));
+def('e4x2', 'egim', 'Eğim 4×2', 4, 2, 3, slope(4, 2, 3));
+def('e2x4', 'egim', 'Uzun burun', 2, 4, 3, slope(2, 4, 3));
+def('e6x3', 'egim', 'Kaput 6×3', 6, 3, 3, slope(6, 3, 3));
+def('e4x4', 'egim', 'Kama 4×4', 4, 4, 4, slope(4, 4, 4));
+def('y1', 'egim', 'Silindir', 1, 1, 3, k => { k.p.add(cylGeo(.48, .48, 1.18), k.c, 0, .6, 0); k.p.add(studGeo(), k.c, 0, 1.18, 0); });
+def('y2', 'egim', 'Fıçı 2×2', 2, 2, 3, k => { k.p.add(cylGeo(.97, .97, 1.18, 24), k.c, 0, .6, 0); k.p.add(studGeo(), k.c, 0, 1.18, 0); });
+def('koni', 'egim', 'Koni', 1, 1, 3, k => k.p.add(cylGeo(.14, .48, 1.18), k.c, 0, .6, 0));
+def('kubbe', 'egim', 'Kubbe 2×2', 2, 2, 3, k => k.p.add(sphGeo(.98, true), k.c, 0, 0, 0));
+def('boru', 'egim', 'Yan boru', 1, 4, 2, k => k.m.add(cylGeo(.36, .36, 3.9), STEEL, 0, .4, 0, Math.PI / 2));
 
-/* ---------- Sürücüler ---------- */
-function eyes(g, x, y, gap, blink, r = 3.2) {
-  for (const dx of [-gap, gap]) {
-    if (blink) { g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(x + dx - r, y); g.lineTo(x + dx + r, y); g.stroke(); continue; }
-    g.fillStyle = INK; g.beginPath(); g.arc(x + dx, y, r, 0, 7); g.fill();
-    g.fillStyle = '#fff'; g.beginPath(); g.arc(x + dx + 1, y - 1.2, r * .4, 0, 7); g.fill();
-  }
-}
-function drawDriver(g, id, t) {
-  const blink = (t % 3.1) < .12;
-  const head = (c) => { rrect(g, -14, -14, 28, 26, 9); paint(g, c); };
-  const cheeks = () => { g.fillStyle = 'rgba(255,100,130,.45)'; for (const x of [-9, 9]) { g.beginPath(); g.arc(x, 4, 3, 0, 7); g.fill(); } };
-  const mouth = () => { g.strokeStyle = INK; g.lineWidth = 1.6; g.beginPath(); g.arc(0, 3, 3.5, .2, Math.PI - .2); g.stroke(); };
-  switch (id) {
-    case 'kedi': poly(g, [[-14, -6], [-13, -23], [-3, -13]], '#ffb45e'); poly(g, [[14, -6], [13, -23], [3, -13]], '#ffb45e'); head('#ffb45e'); break;
-    case 'kurbaga': circle(g, -8, -15, 7, '#6fdc6a'); circle(g, 8, -15, 7, '#6fdc6a'); head('#6fdc6a'); circle(g, -8, -15, 4, '#fff', 0); circle(g, 8, -15, 4, '#fff', 0); eyes(g, 0, -15, 8, blink, 2.4); mouth(); cheeks(); return;
-    case 'ayi': circle(g, -11, -13, 6, '#b9805a'); circle(g, 11, -13, 6, '#b9805a'); head('#b9805a'); rrect(g, -7, 0, 14, 10, 4); paint(g, '#f0d3b8', 0); break;
-    case 'tavsan': rrect(g, -11, -34, 8, 24, 4); paint(g, '#f6f0ff'); rrect(g, 3, -34, 8, 24, 4); paint(g, '#f6f0ff'); head('#f6f0ff'); break;
-    case 'penguen': head('#46436e'); rrect(g, -10, -8, 20, 19, 8); paint(g, '#fff', 0); eyes(g, 0, -2, 5, blink); poly(g, [[-4, 3], [4, 3], [0, 8]], '#ff9933'); cheeks(); return;
-    case 'robot': g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -14); g.lineTo(0, -22); g.stroke(); circle(g, 0, -23, 3.5, (t * 3 | 0) % 2 ? '#ff5d7a' : '#ffd23f'); head('#b8c4d6'); rrect(g, -10, -7, 20, 10, 4); paint(g, '#2b2b52', 0); g.fillStyle = '#6ff'; if (!blink) { g.fillRect(-7, -4, 4, 4); g.fillRect(3, -4, 4, 4); } g.fillRect(-5, 6, 10, 2); return;
-    case 'ordek': head('#ffe14d'); eyes(g, 0, -4, 6, blink); rrect(g, -7, 1, 16, 7, 3); paint(g, '#ff9933'); cheeks(); return;
-    case 'panda': circle(g, -11, -13, 6, '#3b3652'); circle(g, 11, -13, 6, '#3b3652'); head('#fbfbff'); circle(g, -6, -3, 5.5, '#3b3652', 0); circle(g, 6, -3, 5.5, '#3b3652', 0); eyes(g, 0, -3, 6, blink, 2.6); mouth(); cheeks(); return;
-    case 'tilki': poly(g, [[-15, -5], [-13, -25], [-2, -13]], '#ff7a3d'); poly(g, [[15, -5], [13, -25], [2, -13]], '#ff7a3d'); head('#ff7a3d'); poly(g, [[-13, 3], [0, -1], [13, 3], [0, 12]], '#fff', 0); break;
-    case 'uzayli': head('#a6f06a'); circle(g, 0, -4, 7, '#fff'); eyes(g, 0, -4, 0, blink, 4); mouth(); g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(-6, -14); g.lineTo(-10, -22); g.moveTo(6, -14); g.lineTo(10, -22); g.stroke(); circle(g, -10, -22, 3, '#ff8ad0'); circle(g, 10, -22, 3, '#ff8ad0'); return;
-  }
-  eyes(g, 0, -3, 6, blink); mouth(); cheeks();
-}
+/* ---- cam ---- */
+const screen = w => k => { k.g.add(boxGeo(w - .2, 1.75, .18), '#6fc4ef', 0, .82, 0, -.36); k.p.add(boxGeo(w - .05, .14, .2, .06), k.c, 0, 1.66, -.31); };
+def('cam4', 'cam', 'Ön cam', 4, 1, 4, screen(4));
+def('cam6', 'cam', 'Geniş cam', 6, 1, 4, screen(6));
+def('pencere', 'cam', 'Yan pencere', 1, 4, 3, k => { k.g.add(boxGeo(.2, 1, 3.6), '#6fc4ef', 0, .6, 0); for (const y of [.06, 1.14]) k.p.add(boxGeo(.9, .12, 3.95, .05), k.c, 0, y, 0); });
+def('fanus', 'cam', 'Fanus', 4, 4, 5, k => k.g.add(sphGeo(1.95, true), '#8fd0f0', 0, 0, 0));
+def('tavan', 'cam', 'Cam tavan', 4, 4, 1, k => k.g.add(boxGeo(3.9, .35, 3.9, .15), '#3f7fa8', 0, .2, 0));
 
-/* ---------- Tekerlekler ---------- */
-function drawWheel(g, id, x, y, spin) {
-  const w = PART.wheels[id], r = w.r;
-  g.save(); g.translate(x, y); g.rotate(spin);
-  const tire = (n, c = '#3b3652') => {
-    for (let i = 0; i < n; i++) { g.save(); g.rotate(i * Math.PI * 2 / n); rrect(g, -3, -r - 2, 6, 6, 2); paint(g, c, 1); g.restore(); }
-    circle(g, 0, 0, r, c);
+/* ---- tekerlekler (yarış için en az 4) ---- */
+function wheelMake(style, r, width) {
+  return k => {
+    const s = k.side, rot = [0, 0, Math.PI / 2], cy = k.cy;
+    k.p.add(cylGeo(r, r, width, 26), '#15161d', 0, cy, 0, ...rot);
+    const tread = { canavar: 14, ralli: 22, std: 18, altin: 0 }[style] || 0;
+    const fat = style === 'canavar';
+    for (let i = 0; i < tread; i++) { const a = i / tread * Math.PI * 2; k.p.add(boxGeo(width + .08, fat ? .34 : .17, fat ? .4 : .2, .06), '#202129', 0, cy + Math.sin(a) * (r - .02), Math.cos(a) * (r - .02), -a); }
+    const face = s * (width / 2 + .04);
+    const rim = { std: STEEL, yaris: '#2b2d3a', ralli: '#e9e1d2', canavar: STEEL, altin: GOLD, neon: '#181922' }[style];
+    k.m.add(cylGeo(r * .66, r * .66, .1, 24), rim, face, cy, 0, ...rot);
+    const spoke = { std: '#7f8797', yaris: '#c81f37', ralli: '#9aa1ad', canavar: '#565e6b', altin: '#fff0b8', neon: '#4a5061' }[style];
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; k.m.add(boxGeo(.14, r * 1.15, .18, .05), spoke, face + s * .07, cy, 0, a); }
+    k.m.add(cylGeo(r * .16, r * .16, .26, 14), style === 'altin' ? '#fff0b8' : '#c81f37', face + s * .08, cy, 0, ...rot);
+    if (style === 'neon') for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; k.l.add(boxGeo(.08, .09, r * .2, .02), '#21e6ff', face + s * .06, cy + Math.sin(a) * r * .8, Math.cos(a) * r * .8, -a + Math.PI / 2); }
   };
-  const hub = (c, rr) => { circle(g, 0, 0, rr, c); for (let i = 0; i < 4; i++) circle(g, Math.cos(i * 1.57) * rr * .55, Math.sin(i * 1.57) * rr * .55, 2.2, shade(c, -.25), 0); };
-  switch (id) {
-    case 'klasik': tire(10); hub('#d8d6e8', r * .55); break;
-    case 'yaris': circle(g, 0, 0, r, '#2e2a44'); g.strokeStyle = '#ff5d7a'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r - 3.5, 0, 7); g.stroke(); hub('#ffd23f', r * .5); break;
-    case 'canavar': tire(12); hub('#8ed3ff', r * .46); break;
-    case 'donut': circle(g, 0, 0, r, '#e9b26a'); circle(g, 0, 0, r - 3.5, '#ff8ad0'); circle(g, 0, 0, r * .28, '#fff7e8'); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * .785); g.fillStyle = ['#fff', '#45b7ff', '#ffd23f'][i % 3]; g.fillRect(-1.5, -r * .66, 3, 6); g.restore(); } break;
-    case 'yay': circle(g, 0, 0, r, '#4fd06a'); g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); for (let a = 0; a < 14; a += .3) { const rr = a / 14 * (r - 4); g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.stroke(); break;
-    case 'yildiz': tire(8); circle(g, 0, 0, r * .72, '#9b6dff'); starPath(g, 0, 0, r * .62); paint(g, '#ffd23f'); break;
-    case 'peynir': circle(g, 0, 0, r, '#ffd23f'); [[-6, -5, 4], [7, 2, 3], [-3, 8, 2.5], [5, -9, 2]].forEach(h => circle(g, h[0], h[1], h[2], '#e5a80c', 0)); break;
-    case 'isik': circle(g, 0, 0, r, '#26224a'); g.lineWidth = 3.5; ['#ff5d7a', '#ffd23f', '#4fd06a', '#45b7ff'].forEach((c, i) => { g.strokeStyle = c; g.beginPath(); g.arc(0, 0, r - 4, i * 1.57, i * 1.57 + 1.2); g.stroke(); }); hub('#fff', r * .35); break;
+}
+/* dirt: toprak tutuşu (0–1) */
+function wheelDef(id, name, style, r, width, stat, dirt) {
+  const big = style === 'canavar';
+  def(id, 'teker', name, 2, big ? 4 : 3, big ? 8 : 6, wheelMake(style, r, width), stat, { wheel: { r, cy: big ? 1.6 : 1.2, dirt } });
+}
+wheelDef('w_std', 'Sokak tekeri', 'std', 1.35, 1.4, {}, .45);
+wheelDef('w_ralli', 'Ralli tekeri', 'ralli', 1.45, 1.5, { ivme: .2 }, .9);
+wheelDef('w_yaris', 'Slick', 'yaris', 1.3, 1.9, { yol: .8, hiz: .4 }, .15);
+wheelDef('w_canavar', 'Arazi devi', 'canavar', 1.95, 1.8, { ivme: .5, hiz: -.3 }, 1);
+wheelDef('w_neon', 'Neon halka', 'neon', 1.4, 1.5, { nitro: .7, yol: .4 }, .4);
+wheelDef('w_altin', 'Altın jant', 'altin', 1.45, 1.6, { hiz: .9, ivme: .4, yol: .3 }, .4);
+
+/* ---- aero ---- */
+def('spoiler', 'aero', 'Küçük spoiler', 6, 2, 3, k => { for (const x of [-2, 2]) k.p.brick(DARK, x, 0, 0, 1, 2, 1, false); k.p.brick(k.c, 0, .8, .1, 6, 1, 2, true); }, { yol: .8 });
+def('gt', 'aero', 'GT kanat', 8, 2, 5, k => { for (const x of [-2, 2]) k.m.add(boxGeo(.25, 1.6, .5, .08), STEEL, x, .8, 0); k.p.brick(k.c, 0, 1.55, 0, 8, 1, 2, false); for (const x of [-4.05, 4.05]) k.p.add(boxGeo(.2, 1.2, 2.2, .08), DARK, x, 1.75, 0); }, { yol: 1.6 });
+def('cift', 'aero', 'Çift kat kanat', 8, 3, 7, k => { for (const x of [-2.5, 2.5]) k.m.add(boxGeo(.25, 2.6, .6, .08), STEEL, x, 1.3, 0); k.p.brick(k.c, 0, 1.4, -.3, 8, 1, 2, false); k.p.brick(k.c, 0, 2.5, .3, 8, 1, 2, false); for (const x of [-4.05, 4.05]) k.p.add(boxGeo(.2, 2, 3, .08), DARK, x, 2.1, 0); }, { yol: 2.4, ivme: -.3 });
+def('bicak', 'aero', 'Köpek yüzgeci', 1, 4, 6, k => k.p.add(slopeGeo(.35, 2.4, 3.9), k.c, 0, 0, 0, 0, Math.PI), { hiz: .5, yol: .4 });
+def('yarasa', 'aero', 'Gece kanadı', 3, 4, 7, k => { const s = k.side; for (let i = 0; i < 3; i++) k.p.add(boxGeo(1.25, .22, 3.4 - i * .8, .08), k.c, s * (i - 1) * 1.05, .4 + i * .75, i * .45, 0, 0, s * .6); }, { yol: 1, nitro: .5 });
+def('yuzgec', 'aero', 'Jet yüzgeci', 1, 5, 9, k => { k.p.add(slopeGeo(.5, 3.4, 4.8), k.c, 0, 0, 0); k.l.add(boxGeo(.54, .14, 1.2, .03), '#ff3b6b', 0, 2.9, 1.7); }, { hiz: 1.2 });
+def('splitter', 'aero', 'Ön bıçak', 10, 2, 1, k => { k.p.brick(DARK, 0, 0, .2, 10, 1, 1, false); k.p.add(slopeGeo(10, .4, 1), k.c, 0, 0, -.5); }, { yol: .9 });
+
+/* ---- tamponlar ---- */
+def('tampon', 'tampon', 'Tampon', 8, 1, 2, plain(8, 1, 2));
+def('izgara', 'tampon', 'Izgara', 4, 1, 3, k => { k.p.brick(DARK, 0, 0, 0, 4, 3, 1, false); for (let i = -3; i <= 3; i++) k.m.add(boxGeo(.16, .9, .12, .04), STEEL, i * .5, .6, -.52); });
+def('koc', 'tampon', 'Koçbaşı', 8, 2, 4, k => { k.m.add(cylGeo(.4, .4, 7.8), '#6e7686', 0, .8, -.5, 0, 0, Math.PI / 2); for (let x = -3; x <= 3; x += 2) k.m.add(cylGeo(.02, .34, 1, 10), GOLD, x, .8, -1.1, -Math.PI / 2); k.p.brick(k.c, 0, 0, .5, 6, 3, 1, false); }, { ivme: .3 }, { ram: true });
+def('kepce', 'tampon', 'Kepçe', 10, 2, 4, k => { k.m.add(boxGeo(10, 1.5, .25, .08), STEEL, 0, .8, -.5, .45); k.p.brick(k.c, 0, .3, .5, 4, 2, 1, false); }, { yol: .5 }, { ram: true });
+def('cene', 'tampon', 'Köpekbalığı çene', 6, 2, 4, k => { k.p.brick(k.c, 0, 0, .2, 6, 3, 1, true); for (let x = -2.5; x <= 2.5; x += 1) { k.p.add(cylGeo(.02, .3, .7, 4), '#f4f1e8', x, .15, -.55, Math.PI); k.p.add(cylGeo(.02, .3, .6, 4), '#f4f1e8', x, 1.05, -.55); } }, { hiz: .4, ivme: .4 });
+def('difuzor', 'tampon', 'Difüzör', 8, 2, 2, k => { k.p.brick(DARK, 0, 0, -.4, 8, 2, 1, false); for (let x = -3; x <= 3; x += 1.5) k.p.add(boxGeo(.14, .7, 1.4, .05), k.c, x, .35, .4); }, { yol: .7, hiz: .3 });
+
+/* ---- güç ---- */
+def('egzoz', 'guc', 'Egzoz', 1, 2, 2, k => { k.m.add(cylGeo(.34, .34, 1.9), STEEL, 0, .4, 0, Math.PI / 2); k.p.add(cylGeo(.22, .22, .08), '#08080c', 0, .4, .98, Math.PI / 2); }, { nitro: .5 }, { flame: .4 });
+def('ikizegzoz', 'guc', 'İkiz egzoz', 4, 2, 2, k => { for (const x of [-1.2, 1.2]) { k.m.add(cylGeo(.42, .42, 2), STEEL, x, .45, 0, Math.PI / 2); k.l.add(cylGeo(.24, .24, .06), '#ff8a2a', x, .45, 1.02, Math.PI / 2); } }, { nitro: 1.1 }, { flame: .45 });
+def('v8', 'guc', 'V8 motor', 3, 3, 5, k => { k.p.brick('#2b2d3a', 0, 0, 0, 3, 2, 3, false); for (const x of [-.75, .75]) for (const z of [-.9, 0, .9]) k.m.add(cylGeo(.32, .32, .8), STEEL, x, 1.1, z, 0, 0, -Math.sign(x) * .5); k.m.add(boxGeo(1, .7, 2, .25), k.c, 0, 1.45, 0); }, { hiz: 1.4, ivme: 1 });
+def('turbo', 'guc', 'Hava emişi', 2, 2, 4, k => { k.p.add(slopeGeo(1.9, 1.3, 1.9), k.c, 0, 0, 0, 0, Math.PI); k.p.add(boxGeo(1.5, .7, .1, .03), '#08080c', 0, .8, -.93); }, { ivme: 1.2 });
+def('turbin', 'guc', 'Türbin', 2, 4, 5, k => { k.m.add(cylGeo(.95, .75, 3.8, 22), STEEL, 0, 1, 0, Math.PI / 2); k.p.add(cylGeo(1, 1, .5, 22), k.c, 0, 1, -1.5, Math.PI / 2); k.l.add(cylGeo(.55, .55, .08), '#38d8ff', 0, 1, 1.93, Math.PI / 2); }, { hiz: 1.3, nitro: 1.2 }, { flame: 1 });
+def('roket', 'guc', 'Roket', 2, 5, 5, k => { k.p.add(cylGeo(.85, .85, 3.6, 20), '#e9e1d2', 0, .95, -.1, Math.PI / 2); k.p.add(cylGeo(.02, .85, 1.1, 20), k.c, 0, .95, -2.45, -Math.PI / 2); k.m.add(cylGeo(.5, .75, .7), '#6e7686', 0, .95, 2, Math.PI / 2); for (const s of [-1, 1]) k.p.add(boxGeo(.14, 1.2, 1, .05), k.c, s * .9, .95, 1.2); }, { nitro: 2.2, hiz: .8, yol: -.4 }, { flame: .95 });
+
+/* ---- detay ---- */
+def('far', 'detay', 'Far', 1, 1, 2, k => { k.p.brick(k.c, 0, 0, 0, 1, 2, 1, false); k.l.add(boxGeo(.6, .42, .1, .05), '#fff1c2', 0, .42, -.52); });
+def('stop', 'detay', 'Stop lambası', 1, 1, 2, k => { k.p.brick(k.c, 0, 0, 0, 1, 2, 1, false); k.l.add(boxGeo(.7, .36, .1, .05), '#ff1f45', 0, .42, .52); });
+def('neon', 'detay', 'Neon şerit', 1, 6, 1, k => { k.p.brick(DARK, 0, 0, 0, 1, 1, 6, false); for (const x of [-.49, .49]) k.l.add(boxGeo(.08, .2, 5.6, .03), k.c, x, .2, 0); });
+def('anten', 'detay', 'Anten', 1, 1, 12, k => { k.p.add(cylGeo(.25, .35, .4), DARK, 0, .2, 0); k.m.add(cylGeo(.05, .05, 4.4, 6), STEEL, 0, 2.4, 0); k.l.add(sphGeo(.2), k.c, 0, 4.6, 0); });
+def('siren', 'detay', 'Tepe lambası', 4, 1, 2, k => { k.p.brick(DARK, 0, 0, 0, 4, 1, 1, false); k.l.add(boxGeo(1.7, .4, .8, .15), '#ff2a4d', -1, .6, 0); k.l.add(boxGeo(1.7, .4, .8, .15), '#2a8bff', 1, .6, 0); });
+def('projektor', 'detay', 'Ralli farları', 4, 1, 3, k => { k.m.add(boxGeo(3.9, .2, .2, .06), STEEL, 0, .25, 0); for (const x of [-1.5, -.5, .5, 1.5]) { k.p.add(cylGeo(.42, .3, .5), DARK, x, .7, .05, Math.PI / 2); k.l.add(cylGeo(.34, .34, .06), '#fff6d0', x, .7, -.22, Math.PI / 2); } });
+def('camurluk', 'detay', 'Çamurluk', 2, 4, 1, k => { k.p.brick(k.c, 0, 0, 0, 2, 1, 4, false); });
+def('bayrak', 'detay', 'Flama', 1, 3, 10, k => { k.m.add(cylGeo(.08, .08, 4), STEEL, 0, 2, -1); k.p.add(boxGeo(.1, 1.3, 2.2, .03), k.c, 0, 3.3, .15); });
+def('stepne', 'detay', 'Stepne', 4, 2, 7, k => { k.p.add(cylGeo(1.35, 1.35, 1, 24), '#15161d', 0, 1.35, 0, Math.PI / 2); k.m.add(cylGeo(.75, .75, 1.1, 20), k.c, 0, 1.35, 0, Math.PI / 2); });
+def('yuk', 'detay', 'Valizler', 4, 3, 5, k => { k.p.add(boxGeo(2.4, 1, 2.8, .2), '#6b4128', -.6, .5, 0); k.p.add(boxGeo(1.4, .8, 1.8, .2), k.c, 1.1, .4, .2); k.p.add(boxGeo(1.8, .7, 2, .2), '#14524a', -.5, 1.35, .1); });
+
+/* ---- sürücüler (kurgusal Mozaik sakinleri) ---- */
+function body(k) { k.p.brick(k.c, 0, 0, 0, 2, 3, 1, false); k.p.add(boxGeo(.4, .4, 1.1, .15), k.c, -1, .8, -.45); k.p.add(boxGeo(.4, .4, 1.1, .15), k.c, 1, .8, -.45); }
+const driver = (id, name, head, stat) => def(id, 'surucu', name, 2, 2, 9, k => { body(k); head(k); }, stat);
+driver('s_kask', 'Acemi', k => { k.p.add(sphGeo(1), '#e9e1d2', 0, 2.2, 0); k.m.add(boxGeo(1.5, .55, .5, .2), '#10121c', 0, 2.3, -.78); k.p.add(boxGeo(.28, .12, 1.9, .05), k.c, 0, 3.17, 0); }, {});
+driver('s_usta', 'Fötrlü', k => { k.p.add(boxGeo(1.4, 1.4, 1.3, .5), TAN, 0, 2, 0); k.p.add(cylGeo(1.15, 1.15, .14), '#23232e', 0, 2.75, 0); k.p.add(cylGeo(.68, .78, .8), '#23232e', 0, 3.15, 0); k.p.add(boxGeo(1, .28, .12, .08), '#0b0b10', 0, 2.1, -.66); k.p.add(boxGeo(.8, .2, .14, .08), '#4a3024', 0, 1.7, -.66); }, { yol: .5 });
+driver('s_maske', 'Kaynakçı', k => { k.p.add(boxGeo(1.6, 1.7, 1.5, .4), '#3b3f4f', 0, 2.15, 0); k.l.add(boxGeo(1, .26, .08, .03), '#ff9a2a', 0, 2.35, -.77); k.m.add(cylGeo(.3, .3, .3), STEEL, 0, 1.65, -.8, Math.PI / 2); }, { ivme: .6 });
+driver('s_punk', 'İbik', k => { k.p.add(boxGeo(1.4, 1.4, 1.3, .55), '#b87a56', 0, 2, 0); for (let i = 0; i < 5; i++) k.p.add(boxGeo(.22, .9 - Math.abs(i - 2) * .15, .26, .08), k.c, 0, 3, -.56 + i * .28); k.m.add(boxGeo(1.45, .3, .2, .08), '#10121c', 0, 2.15, -.65); }, { nitro: .6 });
+driver('s_robot', 'Hurda zihin', k => { k.m.add(boxGeo(1.6, 1.3, 1.4, .2), STEEL, 0, 2, 0); k.l.add(boxGeo(.34, .2, .08, .03), '#38ffd0', -.35, 2.15, -.72); k.l.add(boxGeo(.34, .2, .08, .03), '#38ffd0', .35, 2.15, -.72); k.m.add(cylGeo(.05, .05, .8, 6), STEEL, .5, 3, 0); k.l.add(sphGeo(.15), '#ff3b6b', .5, 3.45, 0); }, { hiz: .5, ivme: .3 });
+driver('s_golge', 'Gölge', k => { k.p.add(sphGeo(1.05), '#15161f', 0, 2.2, 0); k.l.add(boxGeo(1.4, .14, .08, .03), '#ff2a6d', 0, 2.3, -1.03); }, { hiz: .7, nitro: .4 });
+
+/* ---------- Araba istatistikleri ---------- */
+function carStats(bp) {
+  const s = { hiz: 3, ivme: 3, yol: 3, nitro: 3 }, seen = {};
+  let weight = 0, wheels = 0, dirt = 0, ram = false;
+  for (const [id] of bp) {
+    const p = PIECES[id]; weight += p.w * p.d * p.h;
+    if (p.wheel) { wheels++; dirt += p.wheel.dirt; }
+    if (p.ram) ram = true;
+    seen[id] = (seen[id] || 0) + 1;
+    /* aynı parçanın etkisi en fazla iki kez sayılır (tekerlekte dört) */
+    if (seen[id] <= (p.wheel ? 4 : 2)) for (const [k, v] of Object.entries(p.stat)) s[k] += p.wheel ? v / 2 : v;
   }
-  g.restore();
+  const heavy = (weight - 700) / 500;            // ağırlık: ivme düşer, çarpışmada güçlenir
+  s.ivme -= heavy; s.yol -= Math.max(0, heavy) * .5;
+  for (const k in s) s[k] = Math.max(1, Math.min(10, s[k]));
+  return { ...s, wheels, ram, weight, dirt: wheels ? dirt / wheels : 0 };
 }
 
-/* ---------- Gövdeler ---------- */
-const BODY_DRAW = {
-  klasik(g, c, a) { brick(g, -60, -34, 120, 16, a, false); brick(g, -60, -46, 44, 14, c); brick(g, -16, -46, 40, 14, c, false); slope(g, 24, -46, 40, 14, c, 1); },
-  yaris(g, c, a) { brick(g, -62, -30, 126, 12, a, false); slope(g, 14, -42, 58, 14, c, 1); slope(g, -62, -46, 34, 18, c, -1); brick(g, -28, -40, 42, 12, c, false); },
-  kamyonet(g, c, a) { brick(g, -62, -32, 124, 14, a, false); brick(g, -62, -52, 9, 20, c); brick(g, -53, -44, 46, 12, c); brick(g, -7, -48, 45, 18, c, false); slope(g, 38, -48, 26, 18, c, 1); },
-  minibus(g, c, a) { brick(g, -60, -32, 122, 14, a, false); brick(g, -60, -48, 122, 16, c, false); brick(g, -60, -56, 30, 9, c); brick(g, 34, -52, 28, 6, c, false); },
-  jip(g, c, a) { brick(g, -58, -34, 118, 16, c, false); brick(g, -58, -48, 36, 14, c); brick(g, 22, -48, 40, 14, c); brick(g, -48, -30, 30, 6, a, false); brick(g, 26, -30, 30, 6, a, false); },
-  formula(g, c, a) { brick(g, -50, -30, 96, 12, c, false); poly(g, [[40, -32], [74, -22], [74, -18], [40, -18]], c); brick(g, -52, -42, 30, 12, c); brick(g, 62, -20, 18, 5, a, false); brick(g, -18, -36, 30, 7, a, false); },
-  zirhli(g, c, a) { brick(g, -64, -38, 128, 20, c, false); poly(g, [[-64, -38], [-52, -50], [50, -50], [66, -34], [64, -30]], c); studs(g, -46, -50, 90, c); for (let x = -54; x < 60; x += 18) circle(g, x, -28, 2.5, a); },
-  balik(g, c, a) { poly(g, [[-56, -36], [-76, -54], [-70, -34], [-76, -18], [-56, -26]], a); rrect(g, -60, -50, 124, 32, 16); paint(g, c); studs(g, -34, -50, 66, c); g.strokeStyle = shade(c, -.3); g.lineWidth = 2; for (let x = -34; x < 20; x += 14) { g.beginPath(); g.arc(x, -34, 7, -1.2, 1.2); g.stroke(); } circle(g, 46, -38, 6, '#fff'); circle(g, 48, -38, 3, INK, 0); },
-  pasta(g, c, a) { brick(g, -60, -32, 120, 14, '#e9b26a', false); brick(g, -56, -46, 112, 14, c, false); for (let x = -52; x < 56; x += 16) circle(g, x, -44, 6, '#fff', 0); brick(g, -56, -52, 112, 8, a); circle(g, 46, -59, 6, '#d92d4f'); },
-  ejder(g, c, a) { brick(g, -60, -34, 108, 16, c, false); brick(g, -60, -44, 76, 10, c, false); for (let x = -56; x < 8; x += 16) poly(g, [[x, -44], [x + 8, -58], [x + 16, -44]], a); brick(g, 26, -54, 42, 22, c); circle(g, 50, -46, 5, '#fff'); circle(g, 52, -46, 2.5, INK, 0); g.fillStyle = '#fff'; for (let x = 44; x < 66; x += 7) { g.beginPath(); g.moveTo(x, -32); g.lineTo(x + 3, -26); g.lineTo(x + 6, -32); g.fill(); } poly(g, [[-60, -34], [-82, -46], [-70, -24], [-60, -20]], c); }
-};
-
-/* ---------- Kabinler ---------- */
-const CABIN_DRAW = {
-  acik(g, c) { brick(g, 17, -58, 6, 13, c, false); glass(g, [[18, -58], [23, -58], [30, -46], [20, -46]]); },
-  klasik(g, c, a) { glass(g, [[-28, -46], [-26, -80], [16, -80], [30, -46]]); brick(g, -32, -86, 52, 8, a); poly(g, [[-30, -46], [-28, -80], [-22, -80], [-23, -46]], c); poly(g, [[22, -46], [11, -80], [18, -80], [31, -46]], c); },
-  kubbe(g, c, a) { g.save(); g.globalAlpha = .38; g.beginPath(); g.arc(-2, -46, 34, Math.PI, 0); g.fillStyle = '#c9f4ff'; g.fill(); g.restore(); g.lineWidth = 2.5; g.strokeStyle = '#5c8fb5'; g.beginPath(); g.arc(-2, -46, 34, Math.PI, 0); g.stroke(); g.strokeStyle = '#fff'; g.beginPath(); g.arc(-2, -46, 27, 3.7, 4.4); g.stroke(); brick(g, -38, -48, 72, 5, a, false); },
-  kamyon(g, c, a) { glass(g, [[-30, -46], [-30, -84], [24, -84], [26, -46]]); brick(g, -34, -92, 62, 9, c); brick(g, -34, -84, 8, 38, c, false); brick(g, 20, -84, 8, 38, c, false); brick(g, -34, -52, 62, 7, a, false); },
-  kale(g, c, a) { brick(g, -34, -60, 14, 15, c); brick(g, 18, -60, 14, 15, c); brick(g, -34, -78, 8, 20, a); brick(g, 24, -78, 8, 20, a); poly(g, [[28, -82], [28, -100], [44, -94], [28, -89]], '#ff5d7a'); },
-  roll(g, c, a) { g.lineCap = 'round'; for (const [w, col] of [[8, INK], [4.5, a]]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.moveTo(-28, -46); g.lineTo(-22, -80); g.lineTo(12, -80); g.lineTo(28, -46); g.moveTo(-22, -80); g.lineTo(8, -46); g.stroke(); } },
-  sera(g, c, a) { glass(g, [[-34, -46], [-34, -76], [-2, -92], [30, -76], [30, -46]]); brick(g, -38, -78, 6, 32, a, false); brick(g, 28, -78, 6, 32, a, false); poly(g, [[-40, -74], [-2, -96], [36, -74], [32, -70], [-2, -89], [-36, -70]], c); }
-};
-
-/* ---------- Kanatlar (arka) ---------- */
-function feather(g, pts, c) { poly(g, pts, c); }
-const WING_DRAW = {
-  yok() {},
-  duz(g, c, a) { brick(g, -52, -56, 6, 12, a, false); brick(g, -66, -62, 30, 7, c); },
-  gt(g, c, a) { brick(g, -55, -68, 5, 24, '#b8c4d6', false); brick(g, -42, -68, 5, 24, '#b8c4d6', false); brick(g, -72, -76, 46, 9, c); brick(g, -76, -82, 7, 20, a, false); },
-  yarasa(g, c, a, t) { g.save(); g.translate(-42, -44); g.rotate(Math.sin(t * 9) * .12); feather(g, [[0, 0], [-10, -36], [-48, -40], [-40, -28], [-48, -18], [-32, -18], [-34, -4], [-18, -10]], '#4a4675'); g.restore(); },
-  melek(g, c, a, t) { g.save(); g.translate(-40, -44); g.rotate(Math.sin(t * 8) * .18); [[0, 46, '#fff'], [6, 36, '#f1ecff'], [12, 24, '#e2dbfa']].forEach(([y, l, col]) => { rrect(g, -l, -30 + y, l, 11, 6); paint(g, col); }); g.restore(); },
-  ucak(g, c, a) { poly(g, [[-20, -36], [-58, -36], [-86, -18], [-66, -16]], c); brick(g, -86, -22, 26, 6, a, false); poly(g, [[-46, -46], [-70, -72], [-58, -72], [-32, -46]], c); },
-  jet(g, c, a, t) { brick(g, -70, -60, 34, 16, '#b8c4d6'); poly(g, [[-70, -60], [-82 - Math.random() * 10, -52], [-70, -44]], '#ff9933', 1); circle(g, -40, -52, 7, a); poly(g, [[-52, -60], [-62, -78], [-46, -60]], c); },
-  kelebek(g, c, a, t) { g.save(); g.translate(-36, -46); g.scale(.75 + Math.abs(Math.sin(t * 7)) * .25, 1); circle(g, -22, -26, 19, '#ff8ad0'); circle(g, -18, 0, 13, '#9b6dff'); circle(g, -24, -28, 7, '#ffd23f', 0); circle(g, -18, 0, 4, '#fff', 0); g.restore(); },
-  ejderha(g, c, a, t) { g.save(); g.translate(-30, -44); g.rotate(Math.sin(t * 6) * .2); feather(g, [[0, 0], [-14, -52], [-62, -46], [-50, -36], [-58, -24], [-40, -24], [-40, -10], [-22, -14]], a); g.strokeStyle = shade(a, -.4); g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, 0); g.lineTo(-14, -52); g.lineTo(-62, -46); g.moveTo(-14, -52); g.lineTo(-40, -24); g.stroke(); g.restore(); }
-};
-
-/* ---------- Ön tamponlar ---------- */
-const FRONT_DRAW = {
-  yok() {},
-  basit(g, c, a) { brick(g, 58, -30, 12, 12, '#b8c4d6'); },
-  koc(g, c, a) { brick(g, 56, -34, 16, 18, '#8d99ad'); poly(g, [[72, -34], [90, -25], [72, -16]], '#ffd23f'); },
-  kurek(g, c, a) { brick(g, 56, -30, 14, 8, '#8d99ad', false); poly(g, [[68, -40], [76, -36], [88, -4], [78, -4], [66, -26]], a); },
-  dis(g, c, a) { brick(g, 56, -34, 18, 18, c); g.fillStyle = '#fff'; for (let y = -32; y < -18; y += 6) { g.beginPath(); g.moveTo(74, y); g.lineTo(83, y + 3); g.lineTo(74, y + 6); g.fill(); g.stroke(); } },
-  biyik(g, c, a) { brick(g, 56, -30, 10, 12, a, false); g.strokeStyle = '#5a3a28'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(68, -28); g.quadraticCurveTo(78, -18, 86, -32); g.moveTo(68, -28); g.quadraticCurveTo(62, -16, 52, -26); g.stroke(); },
-  miknatis(g, c, a) { g.lineCap = 'butt'; g.lineWidth = 9; g.strokeStyle = '#ff5d7a'; g.beginPath(); g.arc(68, -30, 10, -1.57, 1.57); g.stroke(); brick(g, 56, -44, 12, 9, '#e8e8f4', false); brick(g, 56, -24, 12, 9, '#e8e8f4', false); },
-  matkap(g, c, a, t) { brick(g, 56, -36, 12, 22, a); poly(g, [[68, -38], [96, -25], [68, -12]], '#b8c4d6'); g.strokeStyle = INK; g.lineWidth = 2; for (let i = 0; i < 3; i++) { const x = 70 + ((i * 9 + t * 40) % 24); const h = (96 - x) * .46; g.beginPath(); g.moveTo(x, -25 - h); g.lineTo(x - 3, -25 + h); g.stroke(); } }
-};
-
-/* ---------- Arka tamponlar ---------- */
-const REAR_DRAW = {
-  yok() {},
-  basit(g, c, a) { brick(g, -70, -30, 12, 12, '#b8c4d6'); },
-  bayrak(g, c, a, t) { g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(-62, -28); g.lineTo(-68, -98); g.stroke(); const w = Math.sin(t * 10) * 4; poly(g, [[-68, -98], [-94, -92 + w], [-67, -82]], a); brick(g, -68, -30, 10, 10, a, false); },
-  yay(g, c, a) { g.strokeStyle = '#8d99ad'; g.lineWidth = 3; g.beginPath(); for (let i = 0; i < 7; i++) g.lineTo(-60 - i * 3, i % 2 ? -32 : -18); g.stroke(); brick(g, -84, -34, 8, 18, '#ff5d7a'); },
-  stepne(g, c, a) { circle(g, -66, -36, 13, '#3b3652'); circle(g, -66, -36, 6, a); },
-  balonlar(g, c, a, t) { [['#ff5d7a', -84, -90], ['#ffd23f', -70, -104], ['#45b7ff', -96, -74]].forEach(([col, x, y], i) => { const s = Math.sin(t * 3 + i * 2) * 3; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.moveTo(-60, -34); g.lineTo(x + s, y + 11); g.stroke(); g.beginPath(); g.ellipse(x + s, y, 10, 12, 0, 0, 7); paint(g, col); }); },
-  teneke(g, c, a, t) { [-76, -92].forEach((x, i) => { const y = -8 - Math.abs(Math.sin(t * 14 + i)) * 9; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.moveTo(-60, -22); g.lineTo(x, y); g.stroke(); rrect(g, x - 6, y - 6, 12, 12, 2); paint(g, '#b8c4d6'); }); }
-};
-
-/* ---------- Egzozlar ---------- */
-const EXHAUST_DRAW = {
-  yok() {},
-  tek(g) { brick(g, -70, -24, 16, 6, '#8d99ad', false); },
-  cift(g) { brick(g, -72, -28, 18, 5, '#b8c4d6', false); brick(g, -72, -20, 18, 5, '#b8c4d6', false); },
-  roket(g, c, a) { brick(g, -68, -34, 20, 15, '#f6f4ff', false); poly(g, [[-68, -36], [-78, -40], [-78, -13], [-68, -17]], '#ff5d7a'); },
-  gokkusagi(g) { brick(g, -70, -28, 16, 10, '#9b6dff', false); ['#ff5d7a', '#ffd23f', '#45b7ff'].forEach((c, i) => { g.fillStyle = c; g.fillRect(-72, -28 + i * 3.4, 4, 3.4); }); },
-  baca(g) { brick(g, -44, -66, 9, 22, '#8d99ad', false); brick(g, -47, -71, 15, 6, '#3b3652', false); },
-  kopuk(g, c, a) { brick(g, -68, -30, 14, 12, a, false); circle(g, -73, -24, 7, '#8ed3ff'); }
-};
-
-/* ---------- Tepe süsleri (y = kabin üstü) ---------- */
-const TOP_DRAW = {
-  yok() {},
-  pervane(g, t) { g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -15); g.stroke(); const w = Math.cos(t * 30) * 28; rrect(g, -Math.abs(w), -20, Math.abs(w) * 2 + 1, 6, 3); paint(g, '#ff5d7a'); circle(g, 0, -17, 4, '#ffd23f'); },
-  siren(g, t) { const on = (t * 6 | 0) % 2; brick(g, -12, -9, 12, 9, on ? '#ff5d7a' : '#8a3040', false); brick(g, 0, -9, 12, 9, on ? '#2a4a80' : '#45b7ff', false); },
-  sorf(g) { rrect(g, -36, -10, 72, 9, 5); paint(g, '#63e6c4'); g.fillStyle = '#ff5d7a'; g.fillRect(-12, -9, 8, 7); g.fillRect(2, -9, 8, 7); },
-  ordek(g, t) { g.save(); g.rotate(Math.sin(t * 5) * .1); g.beginPath(); g.ellipse(-2, -9, 15, 9, 0, 0, 7); paint(g, '#ffe14d'); circle(g, 8, -21, 8, '#ffe14d'); poly(g, [[14, -22], [23, -19], [14, -16]], '#ff9933'); circle(g, 10, -23, 1.8, INK, 0); g.restore(); },
-  kek(g) { poly(g, [[-13, -12], [13, -12], [9, 0], [-9, 0]], '#e9b26a'); circle(g, -7, -15, 8, '#ff8ad0'); circle(g, 7, -15, 8, '#ff8ad0'); circle(g, 0, -20, 9, '#ff8ad0'); circle(g, 0, -30, 4, '#d92d4f'); },
-  tac(g) { poly(g, [[-16, 0], [-18, -20], [-8, -10], [0, -24], [8, -10], [18, -20], [16, 0]], '#f0b323'); circle(g, 0, -6, 3, '#ff5d7a'); },
-  disko(g, t) { circle(g, 0, -13, 12, '#cfd8ea'); for (let i = 0; i < 6; i++) { g.fillStyle = `hsl(${(t * 200 + i * 60) % 360},90%,65%)`; const a = t * 2 + i; g.fillRect(Math.cos(a) * 8 - 2, -13 + Math.sin(a * 1.7) * 8 - 2, 4, 4); } },
-  uydu(g, t) { g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -10); g.stroke(); g.save(); g.translate(0, -14); g.rotate(Math.sin(t * 2) * .6); g.beginPath(); g.ellipse(0, 0, 14, 7, -.4, 0, 7); paint(g, '#f6f4ff'); circle(g, 4, -7, 3, '#ff5d7a'); g.restore(); },
-  bavul(g) { brick(g, -28, -14, 32, 14, '#9a6246'); brick(g, 4, -10, 22, 10, '#45b7ff'); brick(g, -20, -24, 20, 9, '#ff9933'); },
-  kalp(g, t) { const y = -34 + Math.sin(t * 3) * 3; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, y + 10); g.stroke(); heartPath(g, 0, y, 13); paint(g, '#ff5d7a'); }
-};
-
-/* ---------- Çıkartmalar ---------- */
-const STICKER_DRAW = {
-  yok() {},
-  alev(g) { poly(g, [[58, -38], [20, -40], [36, -34], [8, -31], [34, -29], [14, -22], [58, -22]], '#ff9933', 1.5); poly(g, [[58, -35], [34, -33], [46, -30], [30, -26], [58, -25]], '#ffd23f', 0); },
-  yildiz(g) { starPath(g, 0, -31, 10); paint(g, '#ffd23f'); starPath(g, 24, -34, 6); paint(g, '#fff'); },
-  kalp(g) { heartPath(g, 2, -32, 9); paint(g, '#ff5d7a'); },
-  numara(g) { circle(g, 2, -31, 11, '#fff'); g.fillStyle = INK; g.font = '700 15px Fredoka,sans-serif'; g.textAlign = 'center'; g.fillText('7', 2, -25.5); },
-  simsek(g) { poly(g, [[10, -44], [-8, -28], [2, -29], [-6, -16], [16, -34], [5, -33]], '#ffd23f'); },
-  cicek(g) { for (let i = 0; i < 6; i++) circle(g, 2 + Math.cos(i) * 7, -31 + Math.sin(i) * 7, 4.5, '#fff', 1); circle(g, 2, -31, 4, '#ffd23f'); },
-  benek(g) { [[-44, -30, 4], [-22, -36, 3], [4, -28, 5], [28, -37, 3.5], [44, -28, 3]].forEach(p => circle(g, p[0], p[1], p[2], '#ffffff', 0)); },
-  dama(g) { for (let i = 0; i < 14; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#fff' : INK; g.fillRect(-42 + i * 6, -32 + j * 6, 6, 6); } }
-};
-
-/* ---------- Katalog ----------
-   stat: hiz, zipla, saglam, turbo, suzul, miknatis, para */
-function P(name, cost, stat = {}, desc = '', extra = {}) { return { name, cost, stat, desc, ...extra }; }
-const PART = {
-  body: {
-    klasik: P('Klasik', 0, {}, 'Her işe koşar.'), yaris: P('Yarışçı', 250, { hiz: 2 }, 'Alçak ve hızlı.'),
-    kamyonet: P('Kamyonet', 200, { saglam: 1, para: 1 }, 'Kasası dolu dolu.'), minibus: P('Minibüs', 300, { saglam: 2 }, 'Tombik ve dayanıklı.'),
-    jip: P('Safari Jipi', 250, { zipla: 1, saglam: 1 }, 'Arazi canavarı.'), formula: P('Formula', 500, { hiz: 3, turbo: 1 }, 'Şimşek gibi.'),
-    zirhli: P('Zırhlı', 600, { saglam: 3 }, 'Fazladan can!'), balik: P('Balık', 450, { suzul: 2, zipla: 1 }, 'Gluk gluk, havada yüzer.'),
-    pasta: P('Pasta Arabası', 550, { para: 2, miknatis: 1 }, 'Tatlı kazanç.'), ejder: P('Ejder', 900, { turbo: 2, saglam: 1, hiz: 1 }, 'Kükreyen efsane.')
-  },
-  cabin: {
-    klasik: P('Kabin', 0), acik: P('Üstü Açık', 60, { hiz: 1 }), kubbe: P('Cam Kubbe', 180, { suzul: 1 }),
-    kamyon: P('Kamyon Kabini', 220, { saglam: 1 }), roll: P('Rol Kafesi', 250, { saglam: 1, turbo: 1 }),
-    kale: P('Kale', 350, { saglam: 2 }), sera: P('Ağaç Ev', 420, { para: 2 })
-  },
-  wheels: {
-    klasik: P('Klasik', 0, {}, '', { r: 17 }), yaris: P('Yarış', 150, { hiz: 2 }, '', { r: 16 }),
-    canavar: P('Canavar', 450, { saglam: 2, zipla: 1 }, 'Küçük kutuları ezer!', { r: 24, crush: true }), donut: P('Donut', 200, { para: 1 }, '', { r: 18 }),
-    yay: P('Zıpzıp', 350, { zipla: 3 }, '3. zıplama hakkı!', { r: 18, jump: 1 }), yildiz: P('Yıldız', 250, { turbo: 1, para: 1 }, '', { r: 18 }),
-    peynir: P('Peynir', 180, { miknatis: 2 }, '', { r: 18 }), isik: P('Neon', 500, { turbo: 2, hiz: 1 }, '', { r: 19 })
-  },
-  wing: {
-    yok: P('Yok', 0), duz: P('Spoiler', 80, { hiz: 1 }), gt: P('GT Kanat', 250, { hiz: 2, turbo: 1 }),
-    yarasa: P('Yarasa', 300, { suzul: 2 }, 'Havada süzülür.'), melek: P('Melek', 450, { suzul: 3 }, 'Tüy gibi iner.'),
-    ucak: P('Uçak', 500, { suzul: 2, hiz: 1 }), jet: P('Jet Motoru', 700, { turbo: 3, hiz: 1 }),
-    kelebek: P('Kelebek', 400, { suzul: 2, miknatis: 1 }), ejderha: P('Ejderha', 800, { suzul: 3, zipla: 1 })
-  },
-  front: {
-    yok: P('Yok', 0), basit: P('Tampon', 50, { saglam: 1 }), koc: P('Koçbaşı', 350, {}, 'Turbosuz duvar yıkar!', { ram: true }),
-    kurek: P('Kepçe', 220, { para: 1 }, 'Kutuları süpürür.', { crush: true }), dis: P('Köpekbalığı', 300, { saglam: 1, hiz: 1 }, 'Kutuları ısırır.', { crush: true }),
-    biyik: P('Bıyık', 150, { para: 1 }), miknatis: P('Mıknatıs', 400, { miknatis: 3 }, 'Paralar sana koşar.'),
-    matkap: P('Matkap', 750, { turbo: 1 }, 'Her duvarı deler!', { ram: true, crush: true })
-  },
-  rear: {
-    yok: P('Yok', 0), basit: P('Tampon', 50, { saglam: 1 }), bayrak: P('Bayrak', 90, { para: 1 }),
-    yay: P('Yaylı', 250, { zipla: 2 }), stepne: P('Stepne', 200, { saglam: 1 }), balonlar: P('Balonlar', 300, { suzul: 2 }),
-    teneke: P('Tenekeler', 120, { miknatis: 1 })
-  },
-  exhaust: {
-    yok: P('Yok', 0), tek: P('Egzoz', 0, { turbo: 1 }), cift: P('Çift Egzoz', 180, { turbo: 2 }),
-    roket: P('Roket', 600, { turbo: 3, hiz: 1 }), gokkusagi: P('Gökkuşağı', 350, { turbo: 1, para: 1 }, 'Rengârenk iz!'),
-    baca: P('Lokomotif', 220, { saglam: 1, turbo: 1 }), kopuk: P('Baloncuk', 260, { turbo: 1, suzul: 1 })
-  },
-  top: {
-    yok: P('Yok', 0), pervane: P('Pervane', 350, { suzul: 2 }, 'Yavaş düşersin.'), siren: P('Siren', 150, { hiz: 1 }),
-    sorf: P('Sörf', 100, { zipla: 1 }), ordek: P('Ördek', 120, { para: 1 }, 'Vak!'), kek: P('Kek', 160, { para: 1 }),
-    tac: P('Taç', 1000, { para: 3 }, 'Kral gibi kazan.'), disko: P('Disko Topu', 400, { turbo: 1, para: 1 }),
-    uydu: P('Uydu Anteni', 280, { miknatis: 2 }), bavul: P('Bavullar', 130, { saglam: 1 }), kalp: P('Kalp Balon', 200, { saglam: 1 })
-  },
-  driver: {
-    kedi: P('Mırmır', 0), kurbaga: P('Vrak', 0), ayi: P('Bal Ayı', 100, { saglam: 1 }), tavsan: P('Pamuk', 120, { zipla: 1 }),
-    penguen: P('Buzik', 150, { suzul: 1 }), ordek: P('Vakvak', 150, { para: 1 }), panda: P('Bambu', 200, { saglam: 1 }),
-    tilki: P('Kurnaz', 220, { hiz: 1 }), robot: P('Bip', 300, { turbo: 1 }), uzayli: P('Zorp', 500, { miknatis: 1, suzul: 1 })
-  },
-  sticker: {
-    yok: P('Yok', 0), alev: P('Alev', 80), yildiz: P('Yıldız', 60), kalp: P('Kalp', 60), numara: P('Yedi', 40),
-    simsek: P('Şimşek', 100), cicek: P('Çiçek', 70), benek: P('Benek', 50), dama: P('Dama', 90)
-  }
-};
-
-const CATS = [
-  ['body', 'Gövde'], ['cabin', 'Kabin'], ['wheels', 'Teker'], ['wing', 'Kanat'], ['front', 'Ön Tampon'],
-  ['rear', 'Arka Tampon'], ['exhaust', 'Egzoz'], ['top', 'Tepe'], ['driver', 'Sürücü'], ['sticker', 'Çıkartma'],
-  ['color', 'Ana Renk'], ['accent', '2. Renk']
+/* ---------- Hazır tasarımlar: sokak, ralli, hiper ---------- */
+function chassis(main, trim, tyre, lift = 0) {
+  const w = (x, z) => [tyre, x, 0, z, 0, 13];
+  return [['p6x8', 2, 2 + lift, 2, 0, trim], ['p6x4', 2, 2 + lift, 10, 0, trim], w(0, 2), w(8, 2), w(0, 11), w(8, 11),
+    ['t1x4', 2, 3 + lift, 5, 0, main], ['t1x4', 7, 3 + lift, 5, 0, main], ['t1x4', 2, 3 + lift, 9, 0, main], ['t1x4', 7, 3 + lift, 9, 0, main], ['t2x6', 2, 3 + lift, 13, 1, main]];
+}
+const lamps = (y) => [['far', 2, y, 4, 0, 12], ['far', 7, y, 4, 0, 12], ['stop', 2, y, 13, 0, 12], ['stop', 7, y, 13, 0, 12]];
+const PRESETS = [
+  ['Sokak', [...chassis(0, 12, 'w_std'), ['e6x3', 2, 3, 2, 0, 0], ['cam4', 3, 3, 5, 0, 12], ['s_kask', 4, 3, 7, 0, 12], ['t4x4', 3, 3, 9, 0, 0], ['spoiler', 2, 6, 12, 0, 12], ['tampon', 1, 1, 1, 0, 12], ...lamps(6), ['egzoz', 3, 1, 14, 0, 10]]],
+  ['Ralli', [...chassis(9, 6, 'w_ralli', 1), ['e6x3', 2, 4, 2, 0, 9], ['cam6', 2, 4, 5, 0, 6], ['s_maske', 4, 4, 7, 0, 6], ['t4x4', 3, 4, 9, 0, 9], ['t1x4', 2, 7, 9, 0, 6], ['t1x4', 7, 7, 9, 0, 6], ['k6x4', 2, 10, 9, 0, 9], ['projektor', 3, 6, 3, 0, 12], ['tampon', 1, 2, 1, 0, 6], ['camurluk', 0, 7, 2, 0, 6], ['camurluk', 8, 7, 2, 0, 6], ...lamps(7), ['egzoz', 3, 2, 14, 0, 10]]],
+  ['Hiper', [...chassis(12, 13, 'w_yaris'), ['e6x3', 2, 3, 2, 0, 12], ['e4x2', 3, 6, 4, 0, 13], ['s_golge', 4, 3, 7, 0, 13], ['t4x4', 3, 3, 9, 0, 12], ['pencere', 2, 6, 6, 0, 12], ['pencere', 7, 6, 6, 0, 12], ['gt', 1, 6, 12, 0, 0], ['splitter', 0, 1, 0, 0, 0], ['k6x4', 2, 6, 10, 0, 12], ['ikizegzoz', 3, 1, 14, 0, 10], ['neon', 1, 2, 5, 0, 5], ['neon', 8, 2, 5, 0, 5]]]
 ];
-const DEFAULT_CAR = { body: 'klasik', cabin: 'klasik', wheels: 'klasik', wing: 'duz', front: 'yok', rear: 'yok', exhaust: 'tek', top: 'yok', driver: 'kedi', sticker: 'yok', color: 0, accent: 1 };
+const clonePreset = i => PRESETS[i][1].map(p => p.slice());
 
-function carStats(car) {
-  const s = { hiz: 0, zipla: 0, saglam: 0, turbo: 0, suzul: 0, miknatis: 0, para: 0 };
-  for (const [cat] of CATS) {
-    if (!PART[cat]) continue;
-    for (const [k, v] of Object.entries(PART[cat][car[cat]].stat)) s[k] += v;
+/* ---------- Araba modeli ---------- */
+function pieceBuilders() { return { p: new Builder(), m: new Builder(), g: new Builder(), l: new Builder() }; }
+function footprint(e) { const p = PIECES[e[0]]; return e[4] % 2 ? [p.d, p.w] : [p.w, p.d]; }
+/* Bir parçayı ızgara koordinatında üreticilere ekler */
+function buildPiece(k, e, ox = 0, oy = 0, oz = 0) {
+  const [id, x, y, z, rot, color] = e, p = PIECES[id], [w, d] = footprint(e);
+  const local = pieceBuilders();
+  local.c = COLORS[color]; local.side = x + w / 2 < GRID_W / 2 ? -1 : 1; local.cy = p.wheel ? p.wheel.cy : 0;
+  p.make(local);
+  const m = new THREE.Matrix4().makeRotationY(p.wheel ? 0 : -rot * Math.PI / 2);
+  m.setPosition(x + w / 2 - GRID_W / 2 + ox, y * PH + oy, z + d / 2 - GRID_D / 2 + oz);
+  const nm = new THREE.Matrix3().getNormalMatrix(m), v = new THREE.Vector3();
+  for (const key of ['p', 'm', 'g', 'l']) {
+    const s = local[key], t = k[key];
+    for (let i = 0; i < s.pos.length; i += 3) {
+      v.set(s.pos[i], s.pos[i + 1], s.pos[i + 2]).applyMatrix4(m); t.pos.push(v.x, v.y, v.z);
+      v.set(s.nor[i], s.nor[i + 1], s.nor[i + 2]).applyMatrix3(nm); t.nor.push(v.x, v.y, v.z);
+    }
+    for (let i = 0; i < s.col.length; i++) t.col.push(s.col[i]);
   }
-  return s;
 }
-const TOP_Y = { klasik: -90, acik: -76, kubbe: -80, kamyon: -96, kale: -80, roll: -82, sera: -96 };
-
-/* hidden: hasarla kopmuş parça kategorileri */
-function drawCar(g, car, o = {}) {
-  const t = o.t || 0, spin = o.spin || 0, hidden = o.hidden || {};
-  const c = COLORS[car.color][1], a = COLORS[car.accent][1];
-  const r = PART.wheels[car.wheels].r, lift = r - 17;
-  g.save();
-  g.translate(0, -lift);
-  g.save(); g.translate(0, o.bounce || 0);
-  if (!hidden.wing) WING_DRAW[car.wing](g, c, a, t);
-  if (!hidden.rear) REAR_DRAW[car.rear](g, c, a, t);
-  if (!hidden.exhaust) EXHAUST_DRAW[car.exhaust](g, c, a, t);
-  g.save(); g.translate(-3, -58); drawDriver(g, car.driver, t); g.restore();
-  CABIN_DRAW[car.cabin](g, c, a, t);
-  BODY_DRAW[car.body](g, c, a);
-  STICKER_DRAW[car.sticker](g);
-  circle(g, 58, -36, 4.5, '#fff7a8');
-  if (!hidden.front) FRONT_DRAW[car.front](g, c, a, t);
-  if (!hidden.top) { g.save(); g.translate(-6, TOP_Y[car.cabin]); TOP_DRAW[car.top](g, t); g.restore(); }
-  g.restore();
-  for (const x of [-40, 40]) drawWheel(g, car.wheels, x, -17, spin);
-  g.restore();
+function meshGroup(k, shadow = true) {
+  const g = new THREE.Group();
+  for (const [key, mat] of [['p', MAT.plastic], ['m', MAT.metal], ['g', MAT.glass], ['l', MAT.glow]])
+    if (!k[key].empty) g.add(k[key].mesh(mat, shadow && key !== 'g' && key !== 'l'));
+  return g;
 }
-
-/* Garaj kartları için tek parça önizlemesi */
-function drawPartIcon(g, cat, id, car) {
-  const c = COLORS[car.color][1], a = COLORS[car.accent][1];
-  g.save();
-  if (cat === 'body') { g.translate(46, 56); g.scale(.55, .55); BODY_DRAW[id](g, c, a); }
-  else if (cat === 'cabin') { g.translate(46, 56); g.scale(.7, .7); g.translate(0, 8); g.save(); g.translate(-3, -58); drawDriver(g, car.driver, 1); g.restore(); CABIN_DRAW[id](g, c, a, 1); }
-  else if (cat === 'wheels') { g.translate(43, 27); drawWheel(g, id, 0, 0, 0); }
-  else if (cat === 'wing') { g.translate(88, 66); g.scale(.72, .72); WING_DRAW[id](g, c, a, 1); }
-  else if (cat === 'front') { g.translate(-27, 46); g.scale(.95, .95); FRONT_DRAW[id](g, c, a, 1); }
-  else if (cat === 'rear') { g.translate(92, 48); g.scale(.72, .72); if (id === 'balonlar') g.translate(0, 18); if (id === 'bayrak') g.translate(0, 14); REAR_DRAW[id](g, c, a, 1); }
-  else if (cat === 'exhaust') { g.translate(100, id === 'baca' ? 68 : 50); EXHAUST_DRAW[id](g, c, a, 1); }
-  else if (cat === 'top') { g.translate(43, 46); TOP_DRAW[id](g, 1); }
-  else if (cat === 'driver') { g.translate(43, 32); drawDriver(g, id, 1); }
-  else if (cat === 'sticker') { g.translate(40, 57); STICKER_DRAW[id](g); }
-  if (id === 'yok') { g.restore(); g.fillStyle = '#b9b2cc'; g.font = '700 26px sans-serif'; g.textAlign = 'center'; g.fillText('∅', 43, 36); return; }
-  g.restore();
+const CAR_SCALE = .34;
+function carLift(bp) {
+  let min = Infinity;
+  for (const [id, , y] of bp) { const p = PIECES[id]; min = Math.min(min, y * PH + (p.wheel ? p.wheel.cy - p.wheel.r : 0)); }
+  return isFinite(min) ? -min : 0;
+}
+/* Yarış arabası: gövde tek parça, tekerlekler dönebilir, egzoz uçları alevlenir */
+function buildCar(bp) {
+  const root = new THREE.Group(), inner = new THREE.Group(), lift = carLift(bp);
+  const bodyB = pieceBuilders(), wheels = [], flames = [];
+  for (const e of bp) {
+    const p = PIECES[e[0]], [w, d] = footprint(e);
+    const cx = e[1] + w / 2 - GRID_W / 2, cz = e[3] + d / 2 - GRID_D / 2;
+    if (p.wheel) {
+      const k = pieceBuilders(), oy = e[2] * PH + p.wheel.cy;
+      buildPiece(k, e, -cx, -oy, -cz);
+      const spin = meshGroup(k), pivot = new THREE.Group();
+      pivot.position.set(cx, oy, cz); pivot.add(spin); inner.add(pivot);
+      wheels.push({ pivot, spin, front: cz < 0, r: p.wheel.r });
+    } else {
+      buildPiece(bodyB, e);
+      if (p.flame) flames.push(new THREE.Vector3(cx, e[2] * PH + p.flame, cz + d / 2));
+    }
+  }
+  inner.add(meshGroup(bodyB));
+  inner.position.y = lift;
+  root.add(inner); root.scale.setScalar(CAR_SCALE);
+  if (!flames.length) flames.push(new THREE.Vector3(0, 1.4, 7));
+  const fire = new THREE.Group();
+  const fm = new THREE.MeshBasicMaterial({ color: 0x55c8ff, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const fg = new THREE.ConeGeometry(.45, 2.6, 10);
+  for (const f of flames.slice(0, 3)) {
+    const c = new THREE.Mesh(fg, fm);
+    c.rotation.x = Math.PI / 2; c.position.set(f.x, f.y, f.z + 1.3); fire.add(c);
+  }
+  fire.visible = false; inner.add(fire);
+  return { root, inner, wheels, fire };
+}
+/* Söküm efekti: her parça ayrı; dağılır ve geri takılır */
+function buildLoose(bp) {
+  const g = new THREE.Group(), list = [];
+  for (const e of bp) {
+    const [w, d] = footprint(e), p = PIECES[e[0]];
+    const c = new THREE.Vector3(e[1] + w / 2 - GRID_W / 2, e[2] * PH + p.h * PH / 2, e[3] + d / 2 - GRID_D / 2);
+    const k = pieceBuilders(); buildPiece(k, e, -c.x, -c.y, -c.z);
+    const m = meshGroup(k, false); m.position.copy(c); g.add(m);
+    list.push({ m, home: c, v: new THREE.Vector3((Math.random() - .5) * 16 + c.x * 1.6, 8 + Math.random() * 14, (Math.random() - .5) * 16 + c.z), spin: new THREE.Vector3(Math.random() * 7, Math.random() * 7, Math.random() * 7) });
+  }
+  const root = new THREE.Group(); g.position.y = carLift(bp); root.add(g); root.scale.setScalar(CAR_SCALE);
+  return { root, list };
+}
+function poseLoose(loose, u) {               // u: 0→1
+  const out = u < .5 ? Math.sin(u / .5 * Math.PI / 2) : 1 - Math.pow((u - .5) / .5, 2);
+  for (const q of loose.list) {
+    q.m.position.set(q.home.x + q.v.x * out * .55, q.home.y + q.v.y * out * .55, q.home.z + q.v.z * out * .55);
+    q.m.rotation.set(q.spin.x * out, q.spin.y * out, q.spin.z * out);
+  }
 }
