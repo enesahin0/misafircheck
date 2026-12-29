@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Karınca Defteri</string>
+    <string name="title_activity_main">Karınca Defteri</string>
+    <string name="package_name">com.karincadefteri.oyun</string>
+    <string name="custom_url_scheme">com.karincadefteri.oyun</string>
+</resources>

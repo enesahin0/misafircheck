@@ -1,0 +1,64 @@
+/* Gece masası + saha defteri: koyu ahşap sahne, kâğıt paneller, yeşil lamba vurgusu */
+@font-face{font-family:Alegreya;font-weight:700;src:url(../vendor/font/alegreya-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Alegreya;font-weight:700;src:url(../vendor/font/alegreya-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02BA}
+@font-face{font-family:AlegreyaS;font-weight:400;src:url(../vendor/font/alegreya-sans-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:AlegreyaS;font-weight:400;src:url(../vendor/font/alegreya-sans-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02BA}
+@font-face{font-family:AlegreyaS;font-weight:700;src:url(../vendor/font/alegreya-sans-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:AlegreyaS;font-weight:700;src:url(../vendor/font/alegreya-sans-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02BA}
+:root{color-scheme:dark;--gece:#100c0a;--masa:#22170f;--kagit:#ece3cc;--kagit2:#ddd0b0;--murekkep:#2b2117;--soluk:#6d5d45;--lamba:#1f5a43;--kehribar:#e0a044;--uyari:#a5371f;
+  --bas:Alegreya,Georgia,serif;--metin:AlegreyaS,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--gece);color:var(--kagit);font:16px/1.35 var(--metin);user-select:none;-webkit-user-select:none}
+#uygulama{height:100%;display:flex;flex-direction:column;max-width:700px;margin:0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--kehribar);outline-offset:1px}
+button:disabled{opacity:.45;cursor:default}
+#ust{padding:8px 12px 6px;background:var(--masa);border-bottom:2px solid var(--lamba)}
+.ustsatir{display:flex;align-items:baseline;gap:10px}
+.ustsatir h1{font:700 21px var(--bas);flex:1}
+.ustsatir b{font-variant-numeric:tabular-nums;color:var(--kehribar)}
+.hizlar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.hizlar button{min-height:34px;border:1px solid #5a452f;border-radius:6px;background:none;font-size:13px;white-space:nowrap}
+.hizlar button[aria-pressed=true]{background:var(--lamba);border-color:#4f9a7b;font-weight:700}
+.sayac{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:#bcae90;font-variant-numeric:tabular-nums}
+.sayac b{color:var(--kagit);font-size:15px}
+#sahne{flex:1;position:relative;min-height:0;touch-action:none}
+#sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#kisayol{position:absolute;left:0;right:0;bottom:6px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+#kisayol button{flex:none;min-height:36px;padding:0 13px;border-radius:18px;border:1px solid #6b5438;background:rgba(24,16,11,.82)}
+#kisayol button[aria-pressed=true]{background:var(--kagit);color:var(--murekkep);font-weight:700}
+#bildirim{position:absolute;left:10px;right:10px;top:8px;z-index:3;pointer-events:none;opacity:0;transition:opacity .25s;background:var(--kagit);color:var(--murekkep);border-left:5px solid var(--kehribar);border-radius:4px;padding:10px 12px}
+#bildirim.gor{opacity:1}
+#panel{height:40%;overflow-y:auto;overscroll-behavior:contain;background:var(--kagit) repeating-linear-gradient(transparent 0 27px,rgba(70,100,140,.12) 27px 28px);color:var(--murekkep);padding:12px 14px 20px;border-radius:14px 14px 0 0}
+#panel[hidden],#acilis[hidden]{display:none}
+#panel h2{font:700 20px var(--bas);margin-bottom:8px}
+#panel h3{font:700 16px var(--bas);margin:14px 0 6px}
+#panel p{margin-bottom:8px}
+.soluk{color:var(--soluk);font-size:14px}
+.uyari{color:var(--uyari);font-weight:700}
+.satir{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #c4b490}
+.satir>div:first-child{flex:1;min-width:0}
+.d{min-height:44px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--lamba);background:var(--lamba);color:#f4eedc;font-weight:700}
+.d.ikinci{background:transparent;color:var(--lamba)}
+.dizi{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cubuk{height:10px;background:var(--kagit2);border-radius:5px;overflow:hidden;margin-top:3px}
+.cubuk i{display:block;height:100%;background:var(--lamba)}
+.cubuk i.az{background:var(--uyari)}
+.slotlar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.slotlar button{min-height:52px;border-radius:8px;border:1.5px solid #a9966f;background:var(--kagit2);font-weight:700}
+.slotlar button.bos{border-style:dashed;background:transparent;font-weight:400;color:var(--soluk)}
+.slotlar button[aria-pressed=true]{border-color:var(--lamba);background:var(--lamba);color:#f4eedc}
+#sekmeler{display:grid;grid-template-columns:repeat(5,1fr);background:var(--masa);border-top:2px solid var(--lamba)}
+#sekmeler button{min-height:54px;background:none;border:0;font-size:14px}
+#sekmeler button[aria-pressed=true]{background:var(--kagit);color:var(--murekkep);font-weight:700}
+#acilis{position:fixed;inset:0;z-index:10;overflow-y:auto;background:rgba(10,7,5,.94);padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+#acilis>div{max-width:460px;margin:0 auto}
+#acilis h1{font:700 40px/1.05 var(--bas);text-wrap:balance}
+#acilis p{color:#cbbd9e;margin:8px 0 14px}
+#acilis h2{font:700 17px var(--bas);margin:16px 0 8px}
+.secim{display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;border-radius:10px;border:1.5px solid #5a452f;background:var(--masa)}
+.secim b{display:block;font-size:18px}.secim i{color:var(--kehribar)}.secim span{display:block;font-size:14px;color:#bcae90}
+.secim[aria-pressed=true]{border-color:var(--kehribar);background:#33220f}
+#acilis .d{width:100%;margin-top:12px;font-size:18px;min-height:52px}
+#acilis .d.ikinci{color:var(--kagit);border-color:var(--kagit)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

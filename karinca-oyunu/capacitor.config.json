@@ -1,0 +1,9 @@
+{
+  "appId": "com.karincadefteri.oyun",
+  "appName": "Karınca Defteri",
+  "webDir": "www",
+  "backgroundColor": "#100c0a",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
