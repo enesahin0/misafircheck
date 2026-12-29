@@ -3,7 +3,7 @@
 const who = (skin, hair, shirt, extra) => art('0 0 48 48', C(24, 24, 23, '#fff6e0') + face_(skin, hair, shirt, extra), 'ava');
 const hat = c => P('M10 13h28l-4-8H14z', c) + R(8, 12, 32, 3, c, 1.5);
 const ID = {
-  semt: { tag: 'Semtin yeni ağası kim olacak?', guide: 'Muhtar Hüsnü', face: () => who('#e3ad85', '#888', '#5a4636', L('M16 27q8-4 16 0', '#777', 3)), play: 'Mahalleye gir', again: 'Bir el daha', win: 'Semt senin!', lose: 'Semt elden gitti' },
+  semt: { tag: 'Semtin yeni ağası kim olacak?', guide: 'Muhtar Hüsnü', face: () => h('img', { class: 'ava', src: IMG.card1, alt: '' }), play: 'Mahalleye gir', again: 'Bir el daha', win: 'Semt senin!', lose: 'Semt elden gitti' },
   ray: { tag: 'Raylar Anadolu’yu bağlıyor', guide: 'Makinist Hasan', face: () => who('#d9a27a', '#2a2018', '#27465a', hat('#1d3344')), play: 'Sefere çık', again: 'Yeni sefer', win: 'Hat tamam, makinist!', lose: 'Tren kaçtı' },
   koloni: { tag: 'Boş bir ada, koca bir gelecek', guide: 'Kaptan Deniz', face: () => who('#c98d63', '#5a3418', '#2f86b0', hat('#f7f3ea')), play: 'Adaya çık', again: 'Yeni ada', win: 'Ada senin yuvan!', lose: 'Komşular öne geçti' },
   sefer: { tag: 'On iki bölge, tek hâkim', guide: 'Komutan Alp', face: () => who('#d9a27a', '#171310', '#6a2a22', P('M9 18q2-15 15-15t15 15l-6-3H15z', '#8a96a5') + R(22, 0, 4, 7, '#c0392b')), play: 'Sefere başla', again: 'Yeni sefer', win: 'ZAFER!', lose: 'Ordu geri çekildi' },
@@ -62,7 +62,7 @@ function splash(g) {
   const show = page => {
     const st = h('div', { id: 'stage', class: 'g-' + g.id + ' splash ' + g.orient });
     st.append(
-      h('div', { class: 'hero' }, cover(g.id)),
+      h('div', { class: 'hero' }, g.id === 'semt' ? h('img', { src: IMG.city, alt: '' }) : cover(g.id)),
       h('div', { class: 'front' }, h('h1', {}, g.name), h('p', { class: 'tag' }, d.tag),
         page ? h('ol', {}, g.how.map(x => h('li', {}, x))) : null,
         page ? h('button', { class: 'go', on: () => show(false) }, 'Tamam') : [

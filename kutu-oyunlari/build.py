@@ -17,7 +17,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 
 
 def page(title, games, desc):
-    js = "\n".join(read(f"{n}.js") for n in ["core", "fx", "art", "identity", *games]) + BOOT
+    js = "\n".join(read(f"{n}.js") for n in ["core", "fx", "art", "identity", *[m for g in games for m in (["semt_assets", g] if g == "semt" else [g])]]) + BOOT
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>

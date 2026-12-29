@@ -11,7 +11,7 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i 
 const range = n => [...Array(n).keys()];
 const best = (a, f) => a.reduce((b, x) => (b === null || f(x) > f(b) ? x : b), null);
 
-const SVGTAGS = ['svg', 'line', 'circle', 'ellipse', 'text', 'g', 'rect', 'path', 'polygon'];
+const SVGTAGS = ['svg', 'image', 'line', 'circle', 'ellipse', 'text', 'g', 'rect', 'path', 'polygon'];
 function h(tag, attrs, ...kids) {
   const e = SVGTAGS.includes(tag) ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {

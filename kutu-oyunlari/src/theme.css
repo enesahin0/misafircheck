@@ -11,13 +11,39 @@
 #stage .go,#stage .go2,#stage h4,#stage .logo{font-family:var(--logo)}
 #stage .pl b{font-family:var(--logo);font-weight:400}
 
-/* Semt: emaye sokak tabelası */
-.g-semt{--logo:'Alfa Slab One',serif}
-.g-semt .go{background:#1f4fa8;border:3px solid #fff;box-shadow:0 4px 0 #102a5c,0 0 0 2px #1f4fa8;border-radius:8px;font-weight:400}
-.g-semt .go2,.g-semt .actions button:not(.go){background:#fff;color:#1f4fa8;border:2px solid #1f4fa8}
-.g-semt .tools button{background:#1f4fa8;color:#fff;border:2px solid #fff;border-radius:7px}
-.g-semt.splash .front{background:#b3321b;color:#fff;border-left:8px double #fff}.g-semt .front h1{background:#1f4fa8;border:4px solid #fff;border-radius:10px;padding:10px;font-weight:400}
-.g-semt .coach{background:#1f4fa8;color:#fff;border:3px solid #fff}.g-semt .over>div{border:6px solid #b3321b}
+/* Semt: resimli şehir */
+.g-semt{--logo:'Alfa Slab One',serif;--ui:'Baloo 2',sans-serif}
+#stage.g-semt:not(.splash){background:radial-gradient(at 50% 55%,#e2b98a,#b98266 55%,#7d5560)}
+.g-semt .iso{position:absolute;inset:0;width:780px;height:375px}
+.g-semt .side3d{fill:#8a6a4a}.g-semt .face3d{fill:#fbf1da;stroke:#a88a5e;stroke-width:1}.g-semt .face3d.special{fill:#dcecea}
+.g-semt .owner{fill-opacity:.3;stroke-width:2.5}.g-semt .tn{font:800 8.5px 'Baloo 2',sans-serif;text-anchor:middle;fill:#3a2a1a}.g-semt .ti{font-size:17px;text-anchor:middle}.g-semt .mini{stroke:#fff;stroke-width:1.5}
+.g-semt .cityimg{pointer-events:none;filter:drop-shadow(0 4px 4px #0006)}
+.g-semt .pawns{position:absolute;inset:0;pointer-events:none}.g-semt .pawns .pawn{position:absolute;width:22px;height:32px;filter:drop-shadow(0 4px 2px #0009)}
+.g-semt .brand{position:absolute;left:104px;top:0;width:150px;border-radius:0 0 18px 18px;border:3px solid #e8c070;border-top:0;box-shadow:0 6px 12px #0007;pointer-events:none}
+.g-semt .round{position:absolute;left:110px;top:64px;background:#14566b;color:#fff;border:2px solid #e8c070;border-radius:20px;padding:1px 10px;font-weight:800;font-size:11px}
+.g-semt .diebox{position:absolute;left:560px;top:298px;pointer-events:none;transform:rotate(-8deg)}
+.g-semt .side{display:flex;flex-direction:column;justify-content:space-between}
+.g-semt .portrait{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.g-semt .portrait img{width:66px;height:66px;border-radius:50%;border:4px solid #e8c070;box-shadow:0 0 0 3px var(--c),0 5px 8px #0008}
+.g-semt .portrait.on img{box-shadow:0 0 0 4px var(--c),0 0 16px 6px #ffe27a}.g-semt .portrait.out img{filter:grayscale(1)}
+.g-semt .portrait b{font:800 11px 'Baloo 2';color:#fff;background:var(--c);border-radius:8px;padding:0 7px;margin-top:-7px;z-index:1;border:1.5px solid #fff}
+.g-semt .portrait span{background:#14566b;color:#fff;border:2px solid #e8c070;border-radius:12px;padding:0 9px;font-weight:800;font-size:13px;margin-top:1px}
+.g-semt .portrait small{display:none}.g-semt .portrait em{position:absolute;top:30px;left:45px}
+.g-semt .dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;height:8px;overflow:hidden}.g-semt .dots i{width:7px;height:7px;border-radius:2px;border:1px solid #fff}
+.g-semt .deed{width:138px;height:208px;background:#fbf3df;border:4px solid #fff7e6;border-radius:12px;box-shadow:0 0 0 2px #c59a4a,0 8px 14px #0009;display:flex;flex-direction:column;overflow:hidden;text-align:center}
+.g-semt .deed img{width:100%;height:78px;object-fit:cover;flex:none}
+.g-semt .deed>b{display:block;width:100%;background:var(--g);color:#fff;font:400 13px 'Alfa Slab One';padding:2px;text-shadow:0 1px 2px #000}
+.g-semt .rents{padding:2px 8px;font-size:10px;font-weight:700;line-height:1.25}.g-semt .rents p{display:flex;justify-content:space-between}.g-semt .rents i{font-style:normal}
+.g-semt .deed em{margin-top:auto;font-style:normal;font-weight:800;font-size:12px;background:#f0dfb8}
+.g-semt .newscard{width:138px;height:208px;margin:0;font-size:12px}.g-semt .newscard big{font-size:44px}
+.g-semt .go{background:linear-gradient(#ffb13d,#ee6c12);color:#fff;border:3px solid #ffe3a8;border-radius:14px;box-shadow:0 5px 0 #9c3f05,0 9px 12px #0007;font-weight:400;text-shadow:0 2px 0 #9c3f05;font-size:14px;padding:8px 4px}
+.g-semt .go.big{font-size:22px;padding:16px 4px}
+#stage.g-semt .alt{background:#14566b;color:#fff;border:2px solid #e8c070;border-radius:12px;font-weight:800}
+.g-semt .tools button{background:#14566b;color:#fff;border:2px solid #e8c070}
+.g-semt.splash .front{background:radial-gradient(#1d7088,#0e3c4c);color:#fff;border-left:5px solid #e8c070}.g-semt .front h1{font-weight:400;color:#ffe3a8;text-shadow:0 4px 0 #6a3a08}
+.g-semt.splash .hero{background:#b98266}.g-semt.splash .hero img{width:100%;height:100%;object-fit:cover}
+.g-semt .coach{background:#fbf3df;border:3px solid #c59a4a;border-radius:16px}.g-semt .coach .ava{border-radius:50%;width:38px;height:38px}
+.g-semt .over>div{border:5px solid #c59a4a;background:#fbf3df}.g-semt .over .cover{display:none}
 
 /* Demir Ağlar: pirinç ve maun, istasyon */
 .g-ray{--logo:'Rye',serif}
@@ -80,4 +106,4 @@
 .g-renk .hero{background:linear-gradient(#4a5a8a 50%,#9ab0d8 50%)}
 .g-konak .hero{background:linear-gradient(#141a33 50%,#3b3560 50%)}
 .splash .hero .cover{animation:breathe 4s ease-in-out infinite alternate}@keyframes breathe{to{transform:scale(1.025) translateY(-4px)}}
-.g-semt .ring .logo{font-size:18px;white-space:nowrap;font-weight:400}
+
