@@ -17,7 +17,8 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 
 
 def page(title, games, desc):
-    js = "\n".join(read(f"{n}.js") for n in ["core", "fx", "art", "identity", *[m for g in games for m in (["semt_assets", g] if g == "semt" else [g])]]) + BOOT
+    js = "\n".join(read(f"{n}.js") for n in ["core", "fx", "art", "identity", *[m for g in games for m in (["semt3d", g] if g == "semt" else [g])]]) + BOOT
+    three = (root / "vendor" / "three.min.js").read_text(encoding="utf-8") if "semt" in games else ""  # three.js, MIT
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -31,6 +32,8 @@ def page(title, games, desc):
 </head>
 <body>
 <div id="app"></div>
+<script>
+{three}</script>
 <script>
 {js}</script>
 </body>

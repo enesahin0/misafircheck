@@ -109,6 +109,7 @@
   function buy(s) { const k = s.p[s.turn].pos; s.p[s.turn].money -= SQ[k].price; s.own[k] = s.turn; s.phase = 'manage'; log(s, `${PNAME[s.turn]} ${SQ[k].n} aldı`); check(s); }
   function sail(s, k) { s.p[s.turn].money -= 100; s.p[s.turn].pos = k; land(s, s.sum); }
   const xy = i => i <= 8 ? [9, 9 - i] : i <= 16 ? [9 - (i - 8), 1] : i <= 24 ? [1, 1 + (i - 16)] : [1 + (i - 24), 9];
+  const pos3 = i => { const [r, c] = xy(i); return [c - 5, r - 5]; };
   GAMES.push({
     id: 'semt', name: 'Semt Kapışması', icon: '🏙️', type: 'Mülk ticareti',
     orient: 'land', coach: 'left:100px;bottom:4px;width:230px', toast: 'left:390px;top:50px',
@@ -142,47 +143,28 @@
       return ['Aynı renkten 3 semtin olunca burada dükkân kurarsın. Şimdi “Turu bitir” de ve botları izle.', 'end'];
     },
 
+    // açılış ekranında dönen 3D şehir
+    scene() {
+      if (!S3D) return cover('semt');
+      const c = S3D.mount(SQ, pos3, BANDS.map(b => b[0]));
+      S3D.reset(); S3D.sync({ p: PCOL.map(() => ({ pos: 0, out: false })), own: {}, lv: {}, dice: [], rollId: 0 }, pos3, { glow: [], pick: () => { } }); S3D.attract(true);
+      return c;
+    },
     view(s) {
       const me = s.p[0], mineTurn = !s.over && this.actor(s) === 0, builds = mineTurn && s.phase === 'manage' ? buildable(s, 0) : [];
-      // eğik tahta: 9x9 ızgara baklavaya yansıtılır
-      const OX = 390, OY = 34, DX = 30.6, DY = 18.6;
-      const pt = (c, r) => [OX + (c - r) * DX, OY + (c + r) * DY];
-      const cr = i => { const [r, c] = xy(i); return [c - 1, r - 1]; };
-      const pts = a => a.map(p => p.join(',')).join(' ');
-      const icon = q => ({ start: '🏁', jam: '🚦', sq: '⛲', pier: '⛴️', tax: '🏛️', haber: '❓', util: '🏪' })[q.t];
-      const order = range(32).sort((a, b) => cr(a)[0] + cr(a)[1] - cr(b)[0] - cr(b)[1]);
-      const tiles = order.map(i => {
-        const q = SQ[i], [c, r] = cr(i), o = s.own[i], [mx, my] = pt(c + .5, r + .5);
-        const quad = [pt(c, r), pt(c + 1, r), pt(c + 1, r + 1), pt(c, r + 1)];
-        // renk şeridi tahtanın iç kenarında
-        const band = r === 0 ? [pt(c, .74), pt(c + 1, .74), pt(c + 1, 1), pt(c, 1)] : r === 8 ? [pt(c, 8), pt(c + 1, 8), pt(c + 1, 8.26), pt(c, 8.26)]
-          : c === 0 ? [pt(.74, r), pt(1, r), pt(1, r + 1), pt(.74, r + 1)] : [pt(8, r), pt(8.26, r), pt(8.26, r + 1), pt(8, r + 1)];
-        const g = h('g', { class: 'tile3d', 'data-sq': i },
-          h('polygon', { points: pts(quad.map(([x, y]) => [x, y + 7])), class: 'side3d' }),
-          h('polygon', { points: pts(quad), class: 'face3d' + (q.t === 'semt' ? '' : ' special') }),
-          q.g !== undefined ? h('polygon', { points: pts(band), fill: BANDS[q.g][0] }) : null,
-          o !== undefined ? h('polygon', { points: pts(quad), class: 'owner', stroke: PCOL[o], fill: PCOL[o], 'data-fid': `own${i}_${o}` }) : null,
-          q.t === 'semt' ? [h('text', { x: mx, y: my + (s.lv[i] ? 9 : 3), class: 'tn' }, q.n.length > 9 ? q.n.slice(0, 8) + '.' : q.n),
-            range(s.lv[i] || 0).map(k => { const x = mx - (s.lv[i] - 1) * 7 + k * 14; return h('g', { 'data-fid': `lv${i}_${k}`, transform: `translate(${x},${my - 5})` }, h('path', { d: 'M-6 5V-2L0-8L6-2V5Z', fill: PCOL[o], class: 'mini' })); })]
-            : h('text', { x: mx, y: my + 6, class: 'ti' }, icon(q)));
-        if (builds.includes(i)) tap(g, 'build', () => build(s, i));
-        if (mineTurn && s.phase === 'pier' && q.price && o === undefined && me.money >= 100) tap(g, 'sail', () => sail(s, i));
-        return g;
-      });
-      // ortadaki resim: kaynak baklavayı iç alana oturt
-      const [ix, iy] = pt(1, 1), sx = 14 * DX / 692, sy = 14 * DY / 430;
-      const board = h('svg', { viewBox: '0 0 780 375', class: 'iso' },
-        h('polygon', { points: pts([pt(1, 1), pt(8, 1), pt(8, 8), pt(1, 8)]), fill: '#4f8fb3' }),
-        tiles,
-        h('image', { href: IMG.city, x: ix - 346 * sx, y: iy - 16 * sy, width: 692 * sx, height: 446 * sy, preserveAspectRatio: 'none', class: 'cityimg' }));
-      const pawns = s.p.map((p, j) => {
-        if (p.out) return null;
-        const [c, r] = cr(p.pos), [mx, my] = pt(c + .5, r + .5);
-        return pawn(PCOL[j], { 'data-fid': 'pawn' + j, 'data-pos': p.pos, 'data-ring': 32, style: `left:${mx - 11 + [-10, 10, 0][j]}px;top:${my - 28 + [0, 0, 6][j]}px` });
-      });
+      const sails = mineTurn && s.phase === 'pier' && me.money >= 100 ? range(32).filter(i => SQ[i].price && s.own[i] === undefined) : [];
+      let stage3d;
+      if (S3D) {
+        stage3d = S3D.mount(SQ, pos3, BANDS.map(b => b[0]));
+        if (s.log.length === 0 && s.round === 1 && s.phase === 'roll') S3D.reset();
+        S3D.sync(s, pos3, { glow: [...builds, ...sails], pick: i => {
+          if (builds.includes(i)) build(s, i); else if (sails.includes(i)) sail(s, i); else return;
+          sfx('tap'); update();
+        } });
+      } else stage3d = h('p', { class: 'no3d' }, 'Bu cihaz 3D görüntüyü açamıyor.');
       const here = SQ[me.pos], k = s.phase === 'auction' ? s.auc.sq : me.pos, q = SQ[k];
       const card = s.card && s.card.turn === s.turn && s.phase === 'manage' && SQ[s.p[s.turn].pos].t !== 'semt' ? h('div', { class: 'newscard', 'data-fid': 'card' + s.card.id }, h('b', {}, 'HABER'), h('big', {}, '📰'), h('span', {}, s.card.t))
-        : h('div', { class: 'deed', 'data-fid': 'deed' + k }, h('img', { src: IMG['card' + (q.g ?? [0, 1, 2, 3, 4, 5][k % 6])], alt: '' }),
+        : h('div', { class: 'deed', 'data-fid': 'deed' + k }, S3D ? h('img', { src: S3D.card(q), alt: '' }) : null,
           h('b', { style: `--g:${q.g !== undefined ? BANDS[q.g][0] : '#b98a4a'}` }, q.n),
           q.g !== undefined ? h('div', { class: 'rents' }, ['Kira', 'Bölge tam', '1 dükkân', '2 dükkân', '3 dükkân'].map((t, n) => h('p', {}, h('i', {}, t), h('i', {}, Math.round(q.price * [.1, .2, .4, .8, 1.3][n]) + ' ₳'))))
             : h('div', { class: 'rents' }, h('p', {}, q.price ? 'Kira: zar × 5' : 'Özel kare')),
@@ -193,19 +175,19 @@
         if (s.phase === 'move') a = [act(`İLERLE ${s.sum}`, 'm0', () => move(s, 0), 'go big'), me.jet ? h('div', { class: 'duo' }, act(`🪙 ${s.sum - 1}`, 'm-', () => move(s, -1), 'alt'), act(`🪙 ${s.sum + 1}`, 'm+', () => move(s, 1), 'alt')) : null];
         if (s.phase === 'buy') a = [me.money >= here.price ? act(`SATIN AL ${here.price}₳`, 'buy', () => buy(s), 'go') : null, act('Açık artırma', 'auc', () => startAuction(s), 'alt')];
         if (s.phase === 'auction') a = [h('p', { class: 'bidnow' }, `Teklif: ${s.auc.bid} ₳`), h('div', { class: 'duo' }, me.money >= s.auc.bid + 10 ? act('+10', 'b10', () => bid(s, 10), 'go') : null, me.money >= s.auc.bid + 50 ? act('+50', 'b50', () => bid(s, 50), 'go') : null), act('Pas', 'pas', () => bid(s, 0), 'alt')];
-        if (s.phase === 'pier') a = [h('p', { class: 'bidnow' }, 'Tahtadan yer seç (100 ₳)'), act('Burada kal', 'stay', () => s.phase = 'manage', 'go')];
+        if (s.phase === 'pier') a = [h('p', { class: 'bidnow' }, 'Parlayan yere dokun (100 ₳)'), act('Burada kal', 'stay', () => s.phase = 'manage', 'go')];
         if (s.phase === 'manage') a = [builds.length ? h('p', { class: 'bidnow' }, 'Parlayan semte dokun') : null, act('TURU BİTİR', 'end', () => end(s), 'go')];
       }
       const who_ = (p, i) => h('div', { class: 'portrait' + (s.turn === i ? ' on' : '') + (p.out ? ' out' : ''), style: '--c:' + PCOL[i] },
-        h('img', { src: IMG['p' + i], alt: PNAME[i] }), h('b', {}, PNAME[i]), h('span', {}, p.out ? 'iflas' : `${Math.round(p.money)} ₳`), h('small', {}, `${p.jet} jeton`),
+        S3D ? h('img', { src: S3D.portrait(i), alt: PNAME[i] }) : avatar(i), h('b', {}, PNAME[i]), h('span', {}, p.out ? 'iflas' : `${Math.round(p.money)} ₳`),
         h('div', { class: 'dots' }, Object.keys(s.own).filter(x => s.own[x] === i).map(x => h('i', { style: 'background:' + (SQ[x].g !== undefined ? BANDS[SQ[x].g][0] : '#777') }))),
         h('em', { 'data-fid': 'val' + i, 'data-val': Math.round(p.money) }), h('em', { 'data-fid': 'seat' + i }));
-      return [board,
-        box(6, 6, 90, 363, 'side', s.p.map(who_)),
-        h('img', { class: 'brand', src: IMG.logo, alt: 'Semt Kapışması' }),
-        h('div', { class: 'pawns' }, pawns),
+      const cam = (label, fn, title) => h('button', { on: fn, title }, label);
+      return [stage3d,
+        box(6, 6, 84, 363, 'side', s.p.map(who_)),
+        h('div', { class: 'brand' }, 'SEMT', h('br'), 'KAPIŞMASI'),
         h('div', { class: 'round' }, `Tur ${Math.min(s.round, 20)}/20 · Kasa ${s.pot}₳`),
-        s.dice.length ? h('div', { class: 'diebox' }, dice(s.dice, s.rollId)) : null,
+        h('div', { class: 'cam' }, cam('⟳', () => S3D && S3D.turn(), 'Döndür'), cam('+', () => S3D && S3D.zoom(1.18), 'Yakınlaş'), cam('−', () => S3D && S3D.zoom(1 / 1.18), 'Uzaklaş')),
         box(636, 44, 138, 210, 'cardslot', card), box(636, 258, 138, 112, 'actions', a)];
     }
   });

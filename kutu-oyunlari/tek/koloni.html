@@ -156,17 +156,10 @@ g.act,.act{cursor:pointer}
 #stage .go,#stage .go2,#stage h4,#stage .logo{font-family:var(--logo)}
 #stage .pl b{font-family:var(--logo);font-weight:400}
 
-/* Semt: resimli şehir */
+/* Semt: 3D şehir */
 .g-semt{--logo:'Alfa Slab One',serif;--ui:'Baloo 2',sans-serif}
 #stage.g-semt:not(.splash){background:radial-gradient(at 50% 55%,#e2b98a,#b98266 55%,#7d5560)}
-.g-semt .iso{position:absolute;inset:0;width:780px;height:375px}
-.g-semt .side3d{fill:#8a6a4a}.g-semt .face3d{fill:#fbf1da;stroke:#a88a5e;stroke-width:1}.g-semt .face3d.special{fill:#dcecea}
-.g-semt .owner{fill-opacity:.3;stroke-width:2.5}.g-semt .tn{font:800 8.5px 'Baloo 2',sans-serif;text-anchor:middle;fill:#3a2a1a}.g-semt .ti{font-size:17px;text-anchor:middle}.g-semt .mini{stroke:#fff;stroke-width:1.5}
-.g-semt .cityimg{pointer-events:none;filter:drop-shadow(0 4px 4px #0006)}
-.g-semt .pawns{position:absolute;inset:0;pointer-events:none}.g-semt .pawns .pawn{position:absolute;width:22px;height:32px;filter:drop-shadow(0 4px 2px #0009)}
-.g-semt .brand{position:absolute;left:104px;top:0;width:150px;border-radius:0 0 18px 18px;border:3px solid #e8c070;border-top:0;box-shadow:0 6px 12px #0007;pointer-events:none}
 .g-semt .round{position:absolute;left:110px;top:64px;background:#14566b;color:#fff;border:2px solid #e8c070;border-radius:20px;padding:1px 10px;font-weight:800;font-size:11px}
-.g-semt .diebox{position:absolute;left:560px;top:298px;pointer-events:none;transform:rotate(-8deg)}
 .g-semt .side{display:flex;flex-direction:column;justify-content:space-between}
 .g-semt .portrait{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}
 .g-semt .portrait img{width:66px;height:66px;border-radius:50%;border:4px solid #e8c070;box-shadow:0 0 0 3px var(--c),0 5px 8px #0008}
@@ -186,9 +179,15 @@ g.act,.act{cursor:pointer}
 #stage.g-semt .alt{background:#14566b;color:#fff;border:2px solid #e8c070;border-radius:12px;font-weight:800}
 .g-semt .tools button{background:#14566b;color:#fff;border:2px solid #e8c070}
 .g-semt.splash .front{background:radial-gradient(#1d7088,#0e3c4c);color:#fff;border-left:5px solid #e8c070}.g-semt .front h1{font-weight:400;color:#ffe3a8;text-shadow:0 4px 0 #6a3a08}
-.g-semt.splash .hero{background:#b98266}.g-semt.splash .hero img{width:100%;height:100%;object-fit:cover}
 .g-semt .coach{background:#fbf3df;border:3px solid #c59a4a;border-radius:16px}.g-semt .coach .ava{border-radius:50%;width:38px;height:38px}
 .g-semt .over>div{border:5px solid #c59a4a;background:#fbf3df}.g-semt .over .cover{display:none}
+
+
+.g-semt .c3d{position:absolute;left:0;top:0;width:780px;height:375px;touch-action:none;cursor:grab}
+.g-semt .brand{position:absolute;left:98px;top:6px;font:400 17px/1.05 'Alfa Slab One';color:#ffe3a8;text-align:center;background:#14566b;border:3px solid #e8c070;border-radius:12px;padding:4px 10px;box-shadow:0 4px 8px #0007;pointer-events:none}
+.g-semt .round{pointer-events:none}.g-semt .cam{position:absolute;left:98px;bottom:6px;display:flex;gap:6px}.g-semt .cam button{width:34px;height:34px;border-radius:50%;background:#14566b;color:#fff;border:2px solid #e8c070;font-weight:900;font-size:17px;padding:0}
+.g-semt .cardslot,.g-semt .side{pointer-events:none}.no3d{position:absolute;left:200px;top:170px}
+.g-semt.splash .c3d{cursor:default}.g-semt.splash .hero{width:780px;height:375px;background:none}.g-semt.splash .front{background:linear-gradient(90deg,#0e3c4c00,#0e3c4cee 25%);border:0;width:350px;left:430px}
 
 /* Demir Ağlar: pirinç ve maun, istasyon */
 .g-ray{--logo:'Rye',serif}
@@ -242,7 +241,6 @@ g.act,.act{cursor:pointer}
 .g-konak .coach{background:#e8d5a8;border:1px solid #2a1a10;border-radius:0;box-shadow:5px 6px 0 #000a}.g-konak .over>div{background:#d8c08a;border-radius:0;border:2px solid #2a1a10}.g-konak .over h2{color:#7b1f2b;border:4px double #7b1f2b;transform:rotate(-4deg);font-family:'Courier Prime',monospace;font-weight:700}
 
 /* açılış sahnesi kenardan kenara */
-.g-semt .hero{background:linear-gradient(#ffb36b 50%,#3a8ab3 50%)}
 .g-ray .hero{background:linear-gradient(#8fd0e8 50%,#7aa24a 50%)}
 .g-koloni .hero{background:linear-gradient(#7fd3ee 50%,#2f86b0 50%)}
 .g-sefer .hero{background:linear-gradient(#3b4a7a 50%,#2a5a80 50%)}
@@ -256,6 +254,8 @@ g.act,.act{cursor:pointer}
 </head>
 <body>
 <div id="app"></div>
+<script>
+</script>
 <script>
 'use strict';
 // Ortak altyapı: menü, tam ekran sahne (yatay/dikey), sıra yöneticisi, öğretici.
@@ -557,7 +557,7 @@ function cover(id) {
 const who = (skin, hair, shirt, extra) => art('0 0 48 48', C(24, 24, 23, '#fff6e0') + face_(skin, hair, shirt, extra), 'ava');
 const hat = c => P('M10 13h28l-4-8H14z', c) + R(8, 12, 32, 3, c, 1.5);
 const ID = {
-  semt: { tag: 'Semtin yeni ağası kim olacak?', guide: 'Muhtar Hüsnü', face: () => h('img', { class: 'ava', src: IMG.card1, alt: '' }), play: 'Mahalleye gir', again: 'Bir el daha', win: 'Semt senin!', lose: 'Semt elden gitti' },
+  semt: { tag: 'Semtin yeni ağası kim olacak?', guide: 'Muhtar Hüsnü', face: () => who('#e3ad85', '#888', '#5a4636', L('M16 27q8-4 16 0', '#777', 3)), play: 'Mahalleye gir', again: 'Bir el daha', win: 'Semt senin!', lose: 'Semt elden gitti' },
   ray: { tag: 'Raylar Anadolu’yu bağlıyor', guide: 'Makinist Hasan', face: () => who('#d9a27a', '#2a2018', '#27465a', hat('#1d3344')), play: 'Sefere çık', again: 'Yeni sefer', win: 'Hat tamam, makinist!', lose: 'Tren kaçtı' },
   koloni: { tag: 'Boş bir ada, koca bir gelecek', guide: 'Kaptan Deniz', face: () => who('#c98d63', '#5a3418', '#2f86b0', hat('#f7f3ea')), play: 'Adaya çık', again: 'Yeni ada', win: 'Ada senin yuvan!', lose: 'Komşular öne geçti' },
   sefer: { tag: 'On iki bölge, tek hâkim', guide: 'Komutan Alp', face: () => who('#d9a27a', '#171310', '#6a2a22', P('M9 18q2-15 15-15t15 15l-6-3H15z', '#8a96a5') + R(22, 0, 4, 7, '#c0392b')), play: 'Sefere başla', again: 'Yeni sefer', win: 'ZAFER!', lose: 'Ordu geri çekildi' },
@@ -616,7 +616,7 @@ function splash(g) {
   const show = page => {
     const st = h('div', { id: 'stage', class: 'g-' + g.id + ' splash ' + g.orient });
     st.append(
-      h('div', { class: 'hero' }, g.id === 'semt' ? h('img', { src: IMG.city, alt: '' }) : cover(g.id)),
+      h('div', { class: 'hero' }, g.scene ? g.scene() : cover(g.id)),
       h('div', { class: 'front' }, h('h1', {}, g.name), h('p', { class: 'tag' }, d.tag),
         page ? h('ol', {}, g.how.map(x => h('li', {}, x))) : null,
         page ? h('button', { class: 'go', on: () => show(false) }, 'Tamam') : [
