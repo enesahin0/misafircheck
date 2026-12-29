@@ -18,7 +18,18 @@ function tuning(car) {
 function makeRacer(name, car, scene, extra) {
   const model = buildCar(car);
   scene.add(model.root);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4, 5.6), new THREE.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 }));
+  shadow.rotation.x = -Math.PI / 2; model.root.add(shadow); shadow.position.y = .05;
   return { name, model, t: tuning(car), x: 0, y: 0, z: 0, h: 0, u: 0, v: 0, w: 0, vy: 0, air: false, steer: 0, idx: 0, s: 0, d: 0, total: 0, pitch: 0, roll: 0, ax: 0, ay: 0, slip: 0, stuck: 0, done: false, time: 0, ...extra };
+}
+
+let blob = null;
+function blobTexture() {
+  return blob || (blob = canvasTex(64, 96, (g, w, h) => {
+    g.translate(w / 2, h / 2); g.scale(1, h / w);
+    const r = g.createRadialGradient(0, 0, 4, 0, 0, w / 2); r.addColorStop(0, 'rgba(0,0,0,.72)'); r.addColorStop(.6, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(-w / 2, -w / 2, w, w);
+  }, false));
 }
 
 /* Rakipler: farklı hazır gövde ve renkler */
@@ -31,10 +42,9 @@ function rivalCar(theme, rand, n) {
   return c;
 }
 
-function startRace(def, playerCar, onFinish) {
-  const th = THEMES[def.theme];
-  const track = makeTrack(def.seed, def.radius, def.wiggle, th.hill * def.hill);
-  const world = buildWorld(def.theme, track, def.seed);
+function startRace(def, playerCar, onFinish, region) {
+  const track = makeTrack(region.data, def.reverse);
+  const world = buildWorld(region, track);
   const rand = seeded(def.seed + 99);
   const names = ['Ewan', 'Isla', 'Callum', 'Morag', 'Fraser', 'Skye', 'Rory'].sort(() => rand() - .5);
   const rivals = 3, cars = [];
@@ -46,7 +56,7 @@ function startRace(def, playerCar, onFinish) {
     c.x = p.x; c.z = p.z; c.y = p.y; c.h = Math.atan2(p.tx, p.tz); c.idx = Math.round((((s % track.length) + track.length) % track.length) / track.ds) % track.N;
     c.total = c.s = s; c.d = d;
   });
-  const camera = new THREE.PerspectiveCamera(58, stageW / stageH, .4, 5000);
+  const camera = new THREE.PerspectiveCamera(56, stageW / stageH, .5, 16000);
   race = { def, track, world, cars, player, camera, laps: def.laps, t: -3.6, acc: 0, finished: 0, over: 0, onFinish, order: cars.slice(), camInit: false, camH: 0, wrong: 0, parts: [] };
 
   /* toz / su serpintisi */
@@ -289,23 +299,15 @@ function updateCamera(dt) {
   const shake = p.hit > 0 ? (p.hit -= dt, p.hit * .2) : 0;
   cam.position.set(x + (Math.random() - .5) * shake, R.camY, z);
   cam.lookAt(p.x + fx * 6 * (1 - intro), p.y + 1.5 + p.pitch * 2, p.z + fz * 6 * (1 - intro));
-  const fov = 58 + Math.max(0, p.u - 15) * .28;
+  const fov = 56 + Math.max(0, p.u - 15) * .28;
   cam.fov += (fov - cam.fov) * Math.min(1, dt * 3); cam.aspect = stageW / stageH; cam.updateProjectionMatrix();
-  placeSun(R.world.sun, p.x, p.y, p.z);
+  placeSun(R.world, p.x, p.y, p.z);
   animateWorld(R.world, R.t, cam);
 }
-function placeSun(sun, x, y, z) { sun.target.position.set(x, y, z); sun.position.set(x - 28, y + 42, z + 14); }
 
 function finishRace() {
   const R = race, place = R.player.place || R.order.indexOf(R.player) + 1;
   Sound.engine(0, 0);
   R.onFinish(place, R.player.time);
-}
-function disposeWorld(world) {
-  world.scene.traverse(o => {
-    if (o.geometry && !Object.values(GEO).includes(o.geometry)) o.geometry.dispose();
-    const m = o.material;
-    if (m && !Object.values(MAT).includes(m)) { if (m.map && m.map !== TEX.ground && m.map !== TEX.asphalt && m.map !== TEX.mud) m.map.dispose(); m.dispose(); }
-  });
 }
 function disposeRace() { if (race) { disposeWorld(race.world); race = null; } }

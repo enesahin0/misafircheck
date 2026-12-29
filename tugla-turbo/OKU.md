@@ -1,14 +1,21 @@
 # Kuzey Yolu
 
-Kapalı havada kır, vadi, orman, kıyı ve dağ yollarında 3D yarış oyunu. Telefonda yatay oynanır.
-`index.html` dosyasını tarayıcıda aç (three.js cdnjs'den yüklenir, internet gerekir).
+İskoç kırlarından esinlenen beş rotada 3D yarış oyunu. Telefonda yatay oynanır.
+
+## Çalıştırma
+Harita dosyaları `fetch` ile yüklendiği için bir sunucu gerekir: `python3 -m http.server`, sonra `http://localhost:8000`.
 
 ## Oynanış
 - 5 bölge, 15 yarış. İlk 3'e girersen sıradaki yarış açılır; birinci olursan parça kazanırsın.
-- Atölye: burun, kabin, arka, kanat, tampon, teker, sürücü ve renk seç; "Kendin Ekle" ile tuğla diz. Şasi ve tekerlekler otomatik oturur.
-- ◀ ▶ direksiyon, GAZ, FREN (durunca geri), EL FRENİ. Klavye: oklar / WASD, Boşluk, R (yola koy).
-- Toprak yolda (Göl Ormanı) ralli tekeri belirgin fark eder.
+- Atölye: burun, kabin, arka, kanat, tampon, teker, sürücü ve renk seç; "Kendin Ekle" ile tuğla diz.
+- ◀ ▶ direksiyon, GAZ, FREN (durunca geri), EL FRENİ. Klavye: oklar / WASD, Boşluk, R.
 
 ## Dosyalar
-- `parts.js` parçalar ve araba modeli · `garage.js` atölye · `race.js` araç fiziği ve yarış · `world.js` arazi, yol, manzara
-- `main.js` kariyer, menü, kontroller · `studio.js` ışık · `bricks.js` tuğla geometrisi · `audio.js` ses
+- `world.js` arazi, yol, gökyüzü, bitki örtüsü (gölgelendiriciler) · `race.js` araç fiziği ve yarış
+- `parts.js` parçalar ve araba modeli · `garage.js` atölye · `main.js` menü ve kontroller
+- `data/` harita verileri ve pişirilmiş ışık · `assets/` gökyüzü, zemin dokuları, bitki atlası
+- `tools/` haritaları üretir: `terrain.py` (arazi, yol, bitki yerleşimi), `bake.py` (Blender ile ışık pişirme),
+  `pack.py`. Yeniden üretmek için: `tools/build.sh <blender> <ham varlık klasörü>`.
+
+## Varlık kaynakları
+Gökyüzü fotoğrafları, zemin dokuları ve taranmış ağaç/ot/kaya modelleri: Poly Haven (polyhaven.com), CC0.

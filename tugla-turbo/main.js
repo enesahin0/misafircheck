@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 
 /* ---------- Ekran ---------- */
 const stage = $('stage'), canvas = $('game');
-let stageW = 844, stageH = 390, ROTATED = false;
+let stageW = 844, stageH = 390, ROTATED = false, quality = 2;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 makeStudio(renderer);
 const post = makePost(renderer);
@@ -14,7 +14,7 @@ function resize() {
   stageW = ROTATED ? h : w; stageH = ROTATED ? w : h;
   stage.style.width = stageW + 'px'; stage.style.height = stageH + 'px';
   stage.style.transform = ROTATED ? `translate(${w}px,0) rotate(90deg)` : 'none';
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+  const dpr = Math.min(window.devicePixelRatio || 1, [1, 1.2, 1.6][quality]);
   renderer.setPixelRatio(dpr); renderer.setSize(stageW, stageH, false);
   post.setSize(Math.round(stageW * dpr), Math.round(stageH * dpr));
 }
@@ -30,8 +30,8 @@ const REGIONS = [
 ];
 const RACES = REGIONS.flatMap((r, ri) => r.races.map(([name, reward], i) => {
   const n = ri * 3 + i;
-  return { n, name, reward, theme: r.theme, region: ri, seed: 11 + n * 7, radius: 215 + i * 28, wiggle: .15 + i * .025 + (r.theme === 'gecit' ? .04 : 0), hill: .85 + i * .18,
-    laps: i === 2 ? 3 : 2, skill: .87 + n * .01 };
+  return { n, name, reward, theme: r.theme, region: ri, seed: 11 + n * 7, reverse: i === 1,
+    laps: i === 2 ? 3 : 2, skill: .9 + n * .01 };
 }));
 const LOCKED = new Set(RACES.flatMap(r => r.reward));
 const unlockRace = id => (RACES.find(r => r.reward.includes(id)) || {}).name;
@@ -58,29 +58,35 @@ const isUnlocked = id => !LOCKED.has(id) || RACES.some(r => SAVE.places[r.n] ===
 const isOpen = r => r.n === 0 || (SAVE.places[r.n - 1] && SAVE.places[r.n - 1] <= 3);
 
 /* ---------- Menü arkası: gerçek bir manzarada duran araban ---------- */
-let show0 = null;
+let show0 = null, showLoading = false;
 function showcase() {
   if (!show0) {
-    const def = RACES[5], th = THEMES[def.theme];
-    const track = makeTrack(def.seed, def.radius, def.wiggle, th.hill * def.hill);
-    show0 = { track, world: buildWorld(def.theme, track, def.seed), camera: new THREE.PerspectiveCamera(48, 1, .4, 5000), car: null, key: '' };
+    if (showLoading) return;
+    showLoading = true;
+    loadRegion('vadi').then(region => {
+      const track = makeTrack(region.data, false);
+      show0 = { track, world: buildWorld(region, track), camera: new THREE.PerspectiveCamera(46, 1, .5, 16000), car: null, key: '' };
+      showLoading = false; showcase();
+    }).catch(e => { showLoading = false; toast(e.message); });
+    return;
   }
   const key = JSON.stringify(SAVE.cars[SAVE.slot]);
   if (key !== show0.key) {
     if (show0.car) show0.world.scene.remove(show0.car.root);
     show0.key = key; show0.car = buildCar(SAVE.cars[SAVE.slot]);
-    const p = show0.track.at(26, 2);
+    const p = show0.track.at(40, 2);
     show0.car.root.position.set(p.x, p.y + .03, p.z);
     show0.car.root.rotation.set(-Math.atan(p.slope), Math.atan2(p.tx, p.tz) - .5, 0, 'YXZ');
     show0.world.scene.add(show0.car.root);
-    placeSun(show0.world.sun, p.x, p.y, p.z);
+    placeSun(show0.world, p.x, p.y, p.z);
   }
 }
 function updateShowcase(t) {
-  const c = show0.camera, p = show0.car.root.position, q = show0.track.at(26, 0);
-  const a = Math.atan2(q.tx, q.tz) + Math.PI + .55 + Math.sin(t * .09) * .35;
-  c.position.set(p.x + Math.sin(a) * 9.5, p.y + 2.6, p.z + Math.cos(a) * 9.5);
-  c.lookAt(p.x - Math.sin(a) * 4, p.y + 1.5, p.z - Math.cos(a) * 4);
+  const c = show0.camera, p = show0.car.root.position, q = show0.track.at(40, 0);
+  const a = Math.atan2(q.tx, q.tz) + Math.PI + .5 + Math.sin(t * .07) * .3;
+  c.position.set(p.x + Math.sin(a) * 10.5, p.y + 2.2, p.z + Math.cos(a) * 10.5);
+  c.position.y = Math.max(c.position.y, show0.world.terr.height(c.position.x, c.position.z) + 1.4);
+  c.lookAt(p.x - Math.sin(a) * 6, p.y + 2.3, p.z - Math.cos(a) * 6);
   c.aspect = stageW / stageH; c.setViewOffset(stageW, stageH, -stageW * .14, 0, stageW, stageH); c.updateProjectionMatrix();
   animateWorld(show0.world, t, c);
 }
@@ -142,15 +148,19 @@ function pickCar(i) {
 }
 function goGarage() { quiet(); mode = 'garage'; Sound.init(); show('garage'); Garage.open(); }
 
+let launching = false;
 function launch(r) {
+  if (launching) return;
+  launching = true;
   Sound.init(); current = r; disposeRace();
   $('loading').classList.remove('hidden');
-  setTimeout(() => {
-    startRace(r, SAVE.cars[SAVE.slot], endRace);
-    mode = 'race'; show('hud'); $('loading').classList.add('hidden');
+  loadRegion(r.theme).then(region => new Promise(ok => setTimeout(() => ok(region), 40))).then(region => {
+    startRace(r, SAVE.cars[SAVE.slot], endRace, region);
+    mode = 'race'; show('hud');
     for (const k in input) input[k] = false;
     Sound.music(null); drawMinimapBase(); updateCamera(0);
-  }, 60);
+  }).catch(e => { console.error(e); toast('Harita yüklenemedi, tekrar dene'); goMenu(); })
+    .finally(() => { launching = false; $('loading').classList.add('hidden'); });
 }
 function endRace(place, time) {
   const r = current, first = place === 1 && SAVE.places[r.n] !== 1;
@@ -274,22 +284,38 @@ $('nextBtn').onclick = () => { const n = RACES[current.n + 1]; goCareer(); goBri
 $('resultGarage').onclick = goGarage;
 $('resultCareer').onclick = goCareer;
 
+/* ---------- Kare hızına göre ayrıntı ---------- */
+let slow = 0, frames = 0;
+function adapt(raw) {
+  if (mode !== 'race' || !race) { slow = frames = 0; return; }
+  slow += raw; frames++;
+  if (frames < 90) return;
+  if (slow / frames > .029 && quality > 0) { quality--; resize(); }
+  slow = frames = 0;
+}
+
 /* ---------- Döngü ---------- */
 let last = 0, time = 0;
 function frame(now) {
-  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; time += dt;
+  const raw = (now - last) / 1000 || .016, dt = Math.min(.05, raw); last = now; time += dt;
+  if (raw < .25) adapt(raw);
+  if (race) {
+    const [near, mid] = race.world.rings;
+    mid.visible = quality > 0;
+    near.geometry.instanceCount = quality > 0 ? 10000 : 6000;
+  }
   if (race && (mode === 'race' || mode === 'pause' || mode === 'result')) {
     if (mode === 'race') {
       updateRace(dt);
       if (race && mode === 'race') { updateHud(); const p = race.player; Sound.engine(Math.abs(p.u), p.slip); }
     }
-    post.render(race.world.scene, race.camera, race.world.th.rain, time);
+    post.render(race.world.scene, race.camera, race.world.th.rain, time, race.world.th);
   } else if (mode === 'garage') {
     Garage.update();
     post.render(Garage.scene, Garage.camera, 0, time);
-  } else {
+  } else if (show0 && show0.car) {
     updateShowcase(time);
-    post.render(show0.world.scene, show0.camera, show0.world.th.rain, time);
+    post.render(show0.world.scene, show0.camera, show0.world.th.rain, time, show0.world.th);
   }
   requestAnimationFrame(frame);
 }

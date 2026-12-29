@@ -2,8 +2,6 @@
 'use strict';
 const MAT = {};
 function makeStudio(renderer) {
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   /* bulutlu gökyüzü yansıması: ıslak asfalt ve parlak tuğla buradan ışık alır */
@@ -33,35 +31,40 @@ function addLights(scene, th) {
   return sun;
 }
 
-/* ---------- Son işlem ---------- */
+/* ---------- Son işlem: doğrusal HDR → pozlama, yumuşak tepe, sRGB, renk düzenleme ---------- */
 function makePost(renderer) {
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), scene = new THREE.Scene();
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); scene.add(quad);
   const gl2 = renderer.capabilities.isWebGL2;
-  const main = gl2 ? new THREE.WebGLMultisampleRenderTarget(4, 4) : new THREE.WebGLRenderTarget(4, 4);
-  main.texture.encoding = THREE.sRGBEncoding;
+  const main = gl2 ? new THREE.WebGLMultisampleRenderTarget(4, 4, { type: THREE.HalfFloatType }) : new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
   const final = new THREE.ShaderMaterial({
-    uniforms: { t: { value: null }, rain: { value: 0 }, time: { value: 0 } }, depthTest: false, depthWrite: false,
+    uniforms: { t: { value: null }, rain: { value: 0 }, time: { value: 0 }, exposure: { value: 1 }, tint: { value: new THREE.Vector3(1, 1, 1) } }, depthTest: false, depthWrite: false,
     vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
-    fragmentShader: `varying vec2 v; uniform sampler2D t; uniform float rain,time;
+    fragmentShader: `varying vec2 v; uniform sampler2D t; uniform float rain,time,exposure; uniform vec3 tint;
      float h(float n){ return fract(sin(n)*43758.5453); }
      void main(){
-       vec2 q=v-.5; vec3 c=texture2D(t,v).rgb;
-       c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.94);
-       c=mix(c,c*c*(3.-2.*c),.28);
-       c*=mix(vec3(.95,1.,1.05),vec3(1.04,1.01,.97),smoothstep(.2,.8,dot(c,vec3(.33))));
+       vec2 q=v-.5; vec3 c=texture2D(t,v).rgb*exposure;
+       vec3 over=max(c-.55,0.); c=min(c,.55)+.45*(1.-exp(-over/.6));
+       c=pow(max(c,0.),vec3(1./2.2));
+       c=mix(c,c*c*(3.-2.*c),.3);
+       float l=dot(c,vec3(.3,.59,.11));
+       c=mix(vec3(l),c,.96);
+       c*=mix(vec3(.93,1.,1.07),tint,smoothstep(.1,.65,l));
        if(rain>0.){ vec2 p=v*vec2(120.,8.); p.x+=p.y*.6; p.y+=time*19.; vec2 id=floor(p); vec2 fr=fract(p);
          float drop=step(.9,h(id.x*12.9+id.y*78.2))*smoothstep(.1,0.,abs(fr.x-.5))*smoothstep(0.,.5,fr.y)*smoothstep(1.,.5,fr.y); c+=vec3(.6,.66,.72)*drop*rain*.3; }
-       c*=1.-.35*smoothstep(.4,.85,length(q));
+       c*=1.-.45*smoothstep(.3,.85,length(q*vec2(1.,1.15)));
+       c+=(h(dot(v,vec2(91.7,373.1)))-.5)/255.;
        gl_FragColor=vec4(c,1.);
      }`
   });
   quad.material = final;
   return {
     setSize(w, h) { main.setSize(w, h); },
-    render(sc, camera, rain = 0, time = 0) {
+    render(sc, camera, rain = 0, time = 0, grade = null) {
       renderer.setRenderTarget(main); renderer.render(sc, camera);
-      final.uniforms.t.value = main.texture; final.uniforms.rain.value = rain; final.uniforms.time.value = time % 100;
+      const u = final.uniforms;
+      u.t.value = main.texture; u.rain.value = rain; u.time.value = time % 100;
+      u.exposure.value = grade ? grade.exposure : 1; u.tint.value.fromArray(grade ? grade.tint : [1.02, 1, .98]);
       renderer.setRenderTarget(null); renderer.render(scene, cam);
     }
   };
