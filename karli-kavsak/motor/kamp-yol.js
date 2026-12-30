@@ -46,7 +46,7 @@ const YOLCU = (() => {
       gun: bir([-.86, .3, .36]), gunC: [1.5, 1.12, .74], gok: [.42, .47, .58], yer: [.24, .2, .17], uf: [.86, .78, .72], te: [.3, .43, .58], sis: [.56, .62, .72], sisU: 1700, buhar: [9, 24, .6], kus: { n: 7, z: 104, v: 9, h: .7, y: 210, x: 20 }, ser: 1, golge: 1, golR: 190,
       kam: (A, u) => { const k = u * u * (3 - 2 * u), b = 15 + k * 7, x = A.yon(-b), y = A.p[1] - b; return { e: [x + 1.2, y, A.p[2] + 6.4 + k * 4], h: [lerp(A.p[0], A.yon(26), .5), A.p[1] + 14, A.p[2] + 5.2 + k * 1.5], f: .72 }; } },
     { // 7. Akşamüstü: orman açılıyor, göl görünüyor
-      ad: 'gol', dagC: [.33, .2, .22, 1], sure: 7.4, ilk: 2, tam: 10, hiz: 11, bas: 118, asf: 0, R: 230, su: 0, akis: [0, 0], H: (x, y) => { const k = smooth(120, 250, y + 14 * Math.sin(x / 60)); return lerp(27 + 9 * fbm(x * .02, y * .02) , -6, k) + (y > 900 ? smooth(820, 1250, y) * (1 - smooth(1500, 1900, y) * .7) * (18 + 230 * dag(x, y, 9, 1 / 520)) + smooth(1700, 3000, y) * (90 + 760 * dag(x, y, 6, 1 / 1000)) : 0) + (Math.abs(x) > 260 ? smooth(260, 900, Math.abs(x)) * 210 * (.15 + dag(x, y, 3, 1 / 600)) : 0); },
+      ad: 'gol', dagC: [.33, .2, .22, 1], sure: 8, ilk: 2, tam: 10, hiz: 11, bas: 118, asf: 0, R: 230, su: 0, akis: [0, 0], H: (x, y) => { const k = smooth(120, 250, y + 14 * Math.sin(x / 60)); return lerp(27 + 9 * fbm(x * .02, y * .02) , -6, k) + (y > 900 ? smooth(820, 1250, y) * (1 - smooth(1500, 1900, y) * .7) * (18 + 230 * dag(x, y, 9, 1 / 520)) + smooth(1700, 3000, y) * (90 + 760 * dag(x, y, 6, 1 / 1000)) : 0) + (Math.abs(x) > 260 ? smooth(260, 900, Math.abs(x)) * 210 * (.15 + dag(x, y, 3, 1 / 600)) : 0); },
       yol: [[22, -260], [8, -210], [-6, -160], [2, -110], [10, -60], [2, -10], [-8, 40], [-4, 84], [12, 120], [40, 146], [84, 158], [140, 160]], agac: (x, y, z, d) => z < 3 || d < 8.5 || d < 12 && y < -40 ? 0 : fbm(x * .03 + 11, y * .03 + 2, 3) > (y > 90 ? .36 : .2) ? (h2(x * 3 | 0, y * 3 | 0) < .4 ? 2 : 1) : 0, sik: 5, toz: 1,
       gun: bir([.16, 1, .17]), gunC: [1.42, .84, .42], gok: [.36, .33, .4], yer: [.22, .17, .14], uf: [1.02, .66, .4], te: [.3, .38, .52], sis: [.84, .58, .42], sisU: 1300, buhar: [-1, 9, .35], kus: { n: 7, z: 108, v: 8, h: 1.1, y: 120 }, ser: 1, golge: 1,
       kam: (A, u) => { const k = u * u * (3 - 2 * u), b = lerp(20, 58, k), y = A.p[1] - b, x = A.yon(-b * .8) * .6; return { e: [x + 2, y, A.p[2] + lerp(8, 47, k)], h: [lerp(A.p[0], 6, k), A.p[1] + lerp(26, 90, k), lerp(A.p[2] + 5, 14, k)], f: .42 }; } }];
@@ -175,7 +175,7 @@ precision mediump float; void main(){}`;
   }
 
   // ---- akış: çekimler ardı ardına, sonunda karanlık. Sonraki çekim öncekinin altında kurulur ----
-  const BAS = CEKIM.reduce((a, S) => (a.push(a[a.length - 1] + S.sure), a), [0]), SURE = BAS[CEKIM.length], AC = 2.6, KAPA = 2.4;
+  const BAS = CEKIM.reduce((a, S) => (a.push(a[a.length - 1] + S.sure), a), [0]), SURE = BAS[CEKIM.length], AC = 2.6, KAPA = 1.9;
   const acik = T => smooth(.2, AC, T) * (1 - smooth(SURE - KAPA, SURE - .25, T));
   const SES = { orman: [.34, .2, .05, 0], sirt: [.5, .06, .09, 0], bozkir: [.56, .03, .06, 0], vadi: [.46, .05, .05, .16], irmak: [.2, .16, .09, .5], ova: [.34, .14, .07, .08], gol: [.26, .22, .3, 0] }; // rüzgâr, ağaç, motor, su
   const sesler = (S, T) => { // hep gerçek kayıt: rüzgâr, uzaktan motor, su, kuş
