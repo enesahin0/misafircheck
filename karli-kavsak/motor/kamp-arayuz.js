@@ -34,7 +34,7 @@
     // sürükleme çubuğu ve dokunma
     let B = null; const yer = (cx, cy) => { const R = g.R, d = cv.width / cv.clientWidth / R.K / R.ppm, a = (cx - cv.clientWidth / 2) * d, b = ((cv.clientHeight / 2 - cy) * d + R.cam[2] * .866) / .5; return [R.cam[0] + R.right[0] * a + R.away[0] * b, R.cam[1] + R.right[1] * a + R.away[1] * b]; };
     cv.onpointerdown = e => { od(); if (B) return; cv.setPointerCapture(e.pointerId); B = { id: e.pointerId, x: e.clientX, y: e.clientY, s: 0 }; };
-    cv.onpointermove = e => { if (!B || B.id !== e.pointerId) return; const x = e.clientX - B.x, y = e.clientY - B.y, l = Math.hypot(x, y); if (!B.s && l < 14) return; B.s = 1; const k = g.keys; k.left = x < -l * .38; k.right = x > l * .38; k.up = y < -l * .38; k.down = y > l * .38; k.kos = l > 74; if (l > 96) { B.x += x * (1 - 96 / l); B.y += y * (1 - 96 / l); } };
+    cv.onpointermove = e => { if (!B || B.id !== e.pointerId) return; const x = e.clientX - B.x, y = e.clientY - B.y, l = Math.hypot(x, y); if (!B.s && l < 14) return; B.s = 1; const k = g.keys; k.left = x < -l * .38; k.right = x > l * .38; k.up = y < -l * .38; k.down = y > l * .38; k.kos = l > (k.kos ? 70 : 82); k.yon = [x / l, -2 * y / l]; k.hiz = k.kos ? 2.7 : lerp(.95, 1.6, clamp((l - 16) / 44, 0, 1)); if (!(k.left || k.right || k.up || k.down)) k.right = true; if (l > 96) { B.x += x * (1 - 96 / l); B.y += y * (1 - 96 / l); } };
     cv.onpointerup = cv.onpointercancel = e => { if (!B || B.id !== e.pointerId) return; if (B.s) g.keys = {}; else if (e.type === 'pointerup' && g.panel !== 'son') SN.hedef(g, ...yer(e.clientX, e.clientY)); B = null; };
     if (!window.TEST) { const loop = t => { g.frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   }
