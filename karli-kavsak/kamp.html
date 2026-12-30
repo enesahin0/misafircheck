@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Göl kenarında kamp</title>
+<meta name="claude:search" content="İzometrik piksel sanatı küçük açık dünya kamp oyunu. Eski bir minibüsle ıssız göl kıyısına gelinir; ertesi sabaha kadar odun toplanır, çadır kurulur, ateş yakılır, çay demlenir, balık tutulup pişirilir, yüzülür, kayığa binilir ve uyunur. Telefonda parmakla, bilgisayarda klavyeyle oynanır. Kamp simülasyonu, sakin oyun, camping game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="arayuz.css">
+<style>:root{color-scheme:dark;--ink:#f1e9d8;--gece:#1e2329;--cizgi:#46505a;--isik:#eeb163;--koyu:#0e1114;--ust:#2c343c}
+#saat{padding-top:2px;line-height:1.1}#saat b{display:block;font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}#saat span{font-size:16px;color:var(--isik)}
+#soz{top:calc(var(--yuk) + 72px);bottom:auto;font-size:18px}
+#isler{position:absolute;right:var(--sag);bottom:var(--alt);width:min(232px,100% - 142px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+#isler button{pointer-events:auto;max-width:100%;text-align:right;line-height:1.15}
+#isler button.ana{min-height:60px;min-width:132px;font-size:19px;font-weight:600;padding:6px 18px;text-align:center;background:var(--isik);color:#24160a;box-shadow:none}
+#isler kbd{font:inherit;opacity:.65;margin-right:8px}
+#cantaAc{position:absolute;left:var(--sol);bottom:var(--alt);min-height:60px;min-width:96px}
+.pano{position:absolute;left:var(--sol);right:var(--sag);bottom:var(--alt);max-width:460px;margin:0 auto;max-height:min(66%,560px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px;background:var(--gece);border:2px solid var(--koyu);box-shadow:inset 0 0 0 2px var(--cizgi)}
+.pano header{position:static;display:flex;align-items:center;justify-content:space-between;pointer-events:auto;text-shadow:none;margin-bottom:8px}
+.pano h2{margin:0;font-size:22px;font-weight:600}.pano h3{margin:12px 0 6px;font-size:16px;font-weight:500;color:var(--isik)}.pano p{margin:4px 0 0}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:6px}.liste button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 12px}.liste button:disabled{opacity:.42;cursor:default}
+.liste div{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--ust)}.say{color:var(--isik);font-variant-numeric:tabular-nums}
+#album{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.foto{margin:0;padding:6px 6px 4px;background:#e9e2d2;color:#2b2722;text-align:center;font-size:15px}.foto img{display:block;width:100%;image-rendering:pixelated;-webkit-touch-callout:default}
+#flas{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#flas.a{animation:f .5s}@keyframes f{0%{opacity:.75}100%{opacity:0}}
+#yeni{position:absolute;left:var(--sol);top:calc(var(--yuk) + 124px);width:124px;transform:rotate(-3deg);pointer-events:none}
+#uyku{position:absolute;inset:0;background:#05070b;opacity:0;transition:opacity 1.2s;pointer-events:none}#uyku.a{opacity:.42}
+@media(max-height:480px){.pano{max-height:calc(100% - 24px)}#soz{top:var(--yuk);max-width:min(40ch,100% - 340px)}}</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Göl kenarında kamp, oynanabilir sahne"></canvas><div id="uyku"></div>
+<header><div id="saat"><b></b><span></span></div><div id="simge"><button id="foto" aria-label="Fotoğraf çek" title="Fotoğraf çek (F)" hidden><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h4v1h-4zM1 3h10v7h-10zM5 4h2v1h-2zM4 5h1v2h-1zM7 5h1v2h-1zM5 7h2v1h-2z"/></svg></button><button id="ses" aria-pressed="false" aria-label="Ses" title="Ses"><svg class="im kapali" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4h-2zM3 3h1v6h-1zM4 2h1v8h-1zM5 1h1v10h-1zM7 4h1v1h-1zM8 5h2v2h-2zM7 7h1v1h-1zM10 4h1v1h-1zM10 7h1v1h-1z"/></svg><svg class="im acik" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4h2v4h-2zM3 3h1v6h-1zM4 2h1v8h-1zM5 1h1v10h-1zM7 4h1v4h-1zM9 2h1v1h-1zM10 3h1v6h-1zM9 9h1v1h-1z"/></svg></button><button id="bastan" aria-label="Baştan" title="Baştan"><svg class="im" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h5v2h-5zM1 3h2v6h-2zM3 9h6v2h-6zM9 6h2v3h-2zM8 3h2v1h-2zM7 4h4v1h-4zM10 1h1v3h-1zM9 2h1v2h-1z"/></svg></button></div></header>
+<p id="soz" aria-live="polite"></p><div id="isler" role="group" aria-label="Yapabileceklerin"></div><button id="cantaAc">Çanta</button>
+<section id="pano" class="pano" hidden></section><figure id="yeni" class="foto" hidden></figure><div id="flas"></div>
+<div id="hata" hidden>Bu sahne WebGL2 ister. Tarayıcında donanım hızlandırmayı açıp yeniden dene.</div>
+<script>window.GOLGE_ADIM = 100; // ateş ışığında insan gölgesi taraklanmasın</script><script src="motor/mesh.js"></script><script src="motor/grafik.js"></script><script src="motor/fizik.js"></script><script src="motor/araclar.js"></script><script src="motor/doga.js"></script><script src="motor/nesne.js"></script><script src="motor/yapi.js"></script><script src="motor/arazi.js"></script><script src="motor/akis.js"></script><script src="motor/cam.js"></script><script src="motor/anadolu.js"></script><script src="motor/mimari.js"></script><script src="motor/yapilar.js"></script><script src="motor/tesis.js"></script><script src="oyun.js"></script><script src="motor/ses.js"></script><script src="motor/patlama.js"></script><script src="motor/yasam.js"></script><script src="motor/gunluk.js"></script><script src="senaryo.js"></script><script src="sahneler/tesis.js"></script><script src="motor/yaya.js"></script><script src="motor/gar.js"></script><script src="motor/deniz.js"></script><script src="motor/kamp-esya.js"></script><script src="sahneler/kamp.js"></script><script src="motor/kamp-is.js"></script><script src="motor/kamp-oyun.js"></script>
+<script src="motor/kamp-arayuz.js"></script></body></html>

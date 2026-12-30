@@ -62,3 +62,14 @@ En hızlı yol artık `senaryo.js` iskeleti: ayrıntısı [senaryo.md](senaryo.m
 - Sis düz renge değil `uzak()` tepelerine erir. Düz gök rengi verilirse ufukta göl gibi bant çıkar.
 - İçerideyken pencere daha geride tutulur (`Akis.adim`, x -20), önümüzde en az 84 m dünya olur; `icSis` bundan önce kapanmalı.
 - `kabin()` damla, silecek, torpido, direksiyon ve aynayı çizer. Silecek saati `g.silT`; ses de aynı saatten çalınır.
+
+## Kamp oyunu (`kamp.html`)
+
+Tek sahnelik küçük açık dünya. Dosyalar: `sahneler/kamp.js` (arazi, göl, saat ışığı), `motor/kamp-esya.js` (minibüs, çadır, eşyalar, yemekler, hayvanlar), `motor/kamp-is.js` (iş yürütücü, yerleştirme, ateş, balık, ağaç, uyku), `motor/kamp-oyun.js` (döngü, eylem listesi, çizim), `motor/kamp-arayuz.js` (ekran).
+
+- Yeni eylem: `kamp-oyun.js` içindeki `isler()` fonksiyonuna `ek('Ad', iş, öncelik)`. En yüksek öncelik büyük tuş olur.
+- Yeni hareket: `K.yap(g, D, {git: [x, y], sn, poz, cok, egil, bak, ol: [[saniye, f]], bit})`. Ses ve kıymık `ol` anlarına bağlanır, poz `KP.t` saatini okur.
+- Yeni eşya: `KE` sözlüğüne ad, ölçü, çizim; `BAGAJ` listesine adet. Taşıma, yer seçme, toplama kendiliğinden gelir.
+- Işık saate bağlıdır: `anlar` tablosu. Bir oyun saati `SAAT` saniyedir.
+- Dik ekranda kare hep 240 piksel eninde.
+- Suda yüzen alçak şey (ördek) `id = 5` ve yukarı bakan yüzle çizilir; aksi çizilmez, yoksa kütük gibi durur.

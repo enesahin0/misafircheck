@@ -177,7 +177,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         if(id==4){ // yansıma: ışın yukarı ve uzağa gider; ekranda dikey yürür. Dalga her satırı bir iki piksel kaydırır.
           float sat=floor(uv.y/uPx.y),dl=floor(sin(sat*.9+uT*1.7)*1.1+sin(sat*.37-uT*1.1)*.9+.5);vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR);vec2 su=vec2(dot(sw.xy,R.xy),dot(sw.xy,vec2(-R.y,R.x)));float sn=vn(vec2(su.x*.16+uT*.05,su.y*.8-uT*.12))*.6+vn(vec2(su.x*.5-uT*.07,su.y*1.9+uT*.15))*.4;vec3 y=uGok*(sn>.64?1.16:sn>.5?1.04:sn>.36?.94:.84);
           for(int i=1;i<106;i++){float t=float(i)*.24;vec2 q=uv+vec2(dl*min(1.,t*.25)*uPx.x,t*.866*${PPM.toFixed(4)}*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;vec4 k=texture(uN,q);int j=int(k.a*255.+.5);
-            if(j!=4&&e<w&&w-e<.0065){vec4 g=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=g.rgb*(m*(1.-.7*g.a)+g.a*1.1)*.82;break;}}
+            if(j!=4&&!(j==5&&k.z>.99)&&e<w&&w-e<.0065){vec4 g=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=g.rgb*(m*(1.-.7*g.a)+g.a*1.1)*.82;break;}}
           float kp=step(.62,a.g);c=mix(c,y,.52*(1.-kp*.8));}
 #endif
         // ıslak zemin: koyulur, çukurda su birikir; birikinti gökyüzünü ve arkadaki yapıyı yansıtır, damla halkası yanıp söner
