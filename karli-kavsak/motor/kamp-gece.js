@@ -9,6 +9,7 @@ const CTUR = [
 ];
 const PI2 = Math.PI / 2;
 function cadirYuvar(m, S, acik, yan, ka) {
+  if (S.f) return S.f(m, S, acik, yan, ka);
   const w = CADIR.w / 2 + .1, d = CADIR.d / 2 + .06, H = S.H, N = 28, e = .42, can = S.dik !== undefined, us = (c, s) => [Math.sign(c) * Math.pow(Math.abs(c), S.us), Math.sign(s) * Math.pow(Math.abs(s), S.us)], R = can ? t => t < S.dik ? 1 : Math.max(.02, lerp(1, .02, Math.pow((t - S.dik) / (1 - S.dik), .84))) : S.r, Z = can ? t => t * H : t => S.z(t) * H;
   const M = can ? [0, .1, .17, S.dik, .36, .5, .64, .78, .9, 1] : [0, .09, .2, .32, .45, .58, .71, .84, .94, 1], nok = (i, t, k = 1) => { const a = i / N * 2 * Math.PI - Math.PI / 2, [x, y] = us(Math.cos(a), Math.sin(a)); return [x * w * R(t) * k, y * d * R(t) * k, Z(t)]; };
   m.id = 0; m.box(-w + .25, -d + .22, .01, w - .25, d - .22, .05, can ? rgb(120, 78, 56) : rgb(92, 96, 104)); if (can) for (let i = 0; i < 5; i++) m.box(-w + .4, -d + .45 + i * .56, .05, w - .4, -d + .55 + i * .56, .058, i & 1 ? rgb(172, 128, 70) : rgb(138, 50, 42)); // kilim, naylon taban
@@ -116,7 +117,7 @@ const GECE = (() => {
   }
   // soğukta nefes
   const nefes = (g, D, p, dt) => { if (D.hava.sic > 4 || p.gizli || D.yuz || !p.gv || (D.nfT = (D.nfT || 2) - dt) > 0) return; D.nfT = 2.6 + g.rnd2() * 1.2; const G = p.gv, z = (p.z === undefined ? groundH(p.x, p.y) : p.z) + G.zk + .74; Y.buhar(g, [G.x + Math.cos(G.h + G.bas) * .24, G.y + Math.sin(G.h + G.bas) * .24, z], 1, { a: .22, s: .07 }); };
-  return { buyut, adim: (g, D, p, dt) => { otYat(g, D); adim(g, D, p, dt); nefes(g, D, p, dt); }, isler, ciz, elde, dort, domuz, geyikCiz, TILKI, KURT, kacir };
+  return { buyut, yuru, bos, adim: (g, D, p, dt) => { otYat(g, D); adim(g, D, p, dt); nefes(g, D, p, dt); }, isler, ciz, elde, dort, domuz, geyikCiz, TILKI, KURT, kacir };
 })();
 Object.assign(KE, {
   teneke: { ad: 'Teneke kutular', w: .5, d: 1.5, kat: 1, sn: 2.6, ses: 'tak1', paket: [.4, .16, rgb(176, 60, 46)], f(m) { KISI.boru(m, [0, -.68, .2], [0, .68, .2], .19, .18, KB.kabuk, 8); m.box(-.12, -.68, .36, .12, .68, .4, KB.ic); for (const y of [-.5, .5]) m.box(-.26, y - .05, 0, .26, y + .05, .09, TON(KB.kabuk, .8)); } },

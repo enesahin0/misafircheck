@@ -22,6 +22,7 @@ D = {  # döngüler: kesintisiz dönsün diye motor.ses uçlarını birbirine ka
  'circir': [(B('1020'), 0, 12)], 'bocek': [(B('3090'), 0, 16)], 'sohbet': [(B('3094'), 24, 20, 0, 'highpass=160,lowpass=2100')], 'catal': [(B('1193'), 44, 17, 0, 'dynaudnorm=f=200:g=7')], 'sunger': [(B('0778'), 0, 9)],
  'damla': [(B('1384'), 3, 16)], 'neon': [(B('2118'), .5, 8)], 'otoyol': [(B('0122'), 8, 18, 0, 'lowpass=1100')], 'nefes': [(B('1547'), 3, 11)],
  # kamp: kaynayan çaydanlık, göl kurbağaları, sabah kuşları
+ 'solu': [(F('181767_3153523'), 3, 16)], 'cingirak': [(F('402638_2978349'), 1, 24)], 'dortnal': [(F('165532_1799601'), .2, 10.6)],
  'kaynar': [(B('0149'), .5, 11)], 'kurbaga': [(B('0998'), 20, 20)], 'sabah_kus': [(B('0999'), 30, 20)],
  'cadir_yagmur': [(B('0820'), 100, 20)], 'tipi': [(B('0147'), 44, 24, 0, 'lowpass=3400')], 'bez_ruzgar': [(B('1632'), 98, 20)], 'testere': [(B('0559'), 4, 7)],  # çadır bezine yağmur, uğuldayan tipi, rüzgârda çırpan bez, el testeresi
  'gicirti': [(B('3323'), 1, 16)], 'horultu': [(B('0170'), 4, 24)], 'salon': [(B('2562'), 60, 18, 0, 'lowpass=2600')],
@@ -57,6 +58,8 @@ T = {  # tek seslikler
  'kar1': [(B('3363'), 3.94, .42)], 'kar2': [(B('3363'), 5.7, .42)], 'kar3': [(B('3363'), 14.94, .42)], 'kar4': [(B('3363'), 16.66, .42)], 'kar5': [(B('3363'), 20.06, .42)], 'kar6': [(B('3363'), 27.62, .42)], 'kurek1': [(B('1305'), 24.4, 1.2)], 'kurek2': [(B('1305'), 54.25, 1.2)], 'sayfa': [(B('2210'), 0, 1.2)],
  # kamp gecesi: uzakta uluyan kurt, hırlama, yaban domuzu, av tüfeği ve sürgüsü
  'kurt1': [(F('500646_339183'), 1.6, 9.8, 0, 'afade=t=out:st=8.6:d=1.2')], 'kurt2': [(F('500646_339183'), 29, 9.6, 0, 'afade=t=out:st=8.2:d=1.4')], 'hirla1': [(F('122183_71257'), 7.6, 2.2)], 'hirla2': [(F('122183_71257'), 12.6, 2.6)], 'domuz1': [(B('1659'), .5, 1.6)], 'domuz2': [(B('1659'), 3.6, 2.4)], 'tufek': [(B('0397'), .9, 2.3)], 'surgu': [(F('267895_4174990'), .95, 1.5)],
+ # kamp yoldaşı ve sürprizler: inleyen köpek, turna, at, ayı, balon alevi, uzaktan tren
+ 'inilti1': [(F('462660_9159316'), .4, .9)], 'inilti2': [(F('462660_9159316'), 1.45, 2)], 'turna1': [(F('548491_2762515'), 3.8, 2.6, 0, 'afade=t=out:st=1.8:d=0.8')], 'turna2': [(F('548491_2762515'), 34.6, 2.6, 0, 'afade=t=out:st=1.8:d=0.8')], 'kisne': [(F('437111_2524442'), .4, 1)], 'at_solu': [(F('437111_2524442'), 6.1, .9)], 'ayi1': [(F('519599_7143328'), 9.1, 4.9)], 'ayi2': [(F('519599_7143328'), 24.2, 5)], 'balon': [(F('778358_6921828'), 12.7, 5, 0, 'afade=t=out:st=4.2:d=0.8')], 'tren_uzak': [(F('332072_1050391'), 4.6, 15.4, 0, 'afade=t=out:st=13.6:d=1.8')],
  'geri_bip': [(B('1298'), 0, 4)], 'bip': [(B('1616'), 0, .5)], 'oto_kapi': [(B('1803'), 0, 3.6)], 'fis': [(B('3264'), 0, 1.2)], 'bebek': [(B('0233'), 4, 3.4)], 'kaynak_kisa': [(B('0952'), .4, 1.6, 0, 'dynaudnorm=f=150:g=5')], 'oksuruk3': [(B('0654'), 0, 1.4)], 'halat': [(B('0554'), 3, 1.6)],
 }
 def bul(src, K):

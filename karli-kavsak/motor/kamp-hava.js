@@ -19,7 +19,7 @@ const HAVA = (() => {
   // Karda iz: a 1 el değmemiş, .6 basılmış, 0 toprağa kadar açılmış. Yalnız kar varken görünür
   const T3 = (L, a, b, c) => { for (const q of [a, b, c]) L.push(q[0], q[1], 0, 0, 0, 0, q[2], 0, 0, 0); }, iz = (g, x, y, h, w, l, a) => { const C = Math.cos(h), S = Math.sin(h), q = (u, v) => [x + C * u - S * v, y + S * u + C * v, a], A = q(-l, -w), B = q(l, -w), D = q(l, w), E = q(-l, w); T3(g.karIz, A, B, D); T3(g.karIz, A, D, E); },
     disk = (g, x, y, R, a0 = 0, a1 = 1) => { const n = 14, k = i => { i %= n; const q = R * (.84 + .3 * NOH(i + Math.round(x * 7), Math.round(y * 5))), a = i / n * 6.2832; return [x + Math.cos(a) * q, y + Math.sin(a) * q, a1]; }; for (let i = 0; i < n; i++) T3(g.karIz, [x, y, a0], k(i), k(i + 1)); };
-  const tente = (D, x, y, r = 0) => D.esya.find(o => o.k === 'tente' && o.q >= 1 && Math.abs(x - o.x) < (KAMP.olcu('tente', o.h)[0]) / 2 - r && Math.abs(y - o.y) < (KAMP.olcu('tente', o.h)[1]) / 2 - r), ortulu = (D, x, y) => KAMP.icinde(D, x, y) || tente(D, x, y);
+  const tente = (D, x, y, r = 0) => D.esya.find(o => o.k === 'tente' && o.q >= 1 && Math.abs(x - o.x) < (KAMP.olcu('tente', o.h)[0]) / 2 - r && Math.abs(y - o.y) < (KAMP.olcu('tente', o.h)[1]) / 2 - r) || CADIR_ON(D, x, y), ortulu = (D, x, y) => KAMP.icinde(D, x, y) || tente(D, x, y);
   const gun = h => 7.5 + 6.5 * Math.cos((h - 15) / 24 * 6.2832);
   const adim = (g, D, p, dt) => {
     const H = D.hava, dh = dt * D.hizZ / KAMP.SAAT; // geçen oyun saati

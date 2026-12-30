@@ -58,6 +58,9 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `neon.mp3` | BigSoundBank 2118 |
 | `otoyol.mp3` | BigSoundBank 0122 |
 | `nefes.mp3` | BigSoundBank 1547 |
+| `solu.mp3` | Freesound 181767 |
+| `cingirak.mp3` | Freesound 402638 |
+| `dortnal.mp3` | Freesound 165532 |
 | `kaynar.mp3` | BigSoundBank 0149 |
 | `kurbaga.mp3` | BigSoundBank 0998 |
 | `sabah_kus.mp3` | BigSoundBank 0999 |
@@ -206,6 +209,16 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `domuz2.mp3` | BigSoundBank 1659 |
 | `tufek.mp3` | BigSoundBank 0397 |
 | `surgu.mp3` | Freesound 267895 |
+| `inilti1.mp3` | Freesound 462660 |
+| `inilti2.mp3` | Freesound 462660 |
+| `turna1.mp3` | Freesound 548491 |
+| `turna2.mp3` | Freesound 548491 |
+| `kisne.mp3` | Freesound 437111 |
+| `at_solu.mp3` | Freesound 437111 |
+| `ayi1.mp3` | Freesound 519599 |
+| `ayi2.mp3` | Freesound 519599 |
+| `balon.mp3` | Freesound 778358 |
+| `tren_uzak.mp3` | Freesound 332072 |
 | `geri_bip.mp3` | BigSoundBank 1298 |
 | `bip.mp3` | BigSoundBank 1616 |
 | `oto_kapi.mp3` | BigSoundBank 1803 |

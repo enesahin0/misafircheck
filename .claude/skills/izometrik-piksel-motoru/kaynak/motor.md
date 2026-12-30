@@ -85,3 +85,7 @@ Tek sahnelik küçük açık dünya. Dosyalar: `sahneler/kamp.js` (arazi, göl, 
 - Gece: `GECE` kurtları, yaban domuzunu, tüfeği ve tenekeyi yürütür. Kurt halkası `D.krR` ateşe bağlıdır, sıradaki geliş `D.kurtS` ve `D.domuzS`. Hayvan vurulmaz, ürker; oyuncu yaralanmaz, en çok yiyecek ve ısı kaybeder.
 - Gözün, küçük lambanın görünmesi için en az 0,1 metre olması gerekir (1 piksel 0,2 metre).
 - Suda yüzen alçak şey (ördek) `id = 5` ve yukarı bakan yüzle çizilir; aksi çizilmez, yoksa kütük gibi durur.
+- Referans çadırlar `motor/kamp-cadir.js` içindedir (`CTUR` 4-8). Marka logosu çizilmez. Çardağın önü `CADIR_ON`, yer ihtiyacı `CADIR_YER` ile bildirilir.
+- Köpek `motor/kamp-yoldas.js` (`YOLDAS`): görünen hâli `D.kpk`, kayda giren hâli `D.kopek` (ad, güven, açlık, sahip). Yabancıyken güveni kadar yaklaşır; beslenince güven artar, 0,8'de okşanır ve kalır. Yeni huy `huy()` içine bir satır.
+- Rastgele olaylar `motor/kamp-olay.js` (`OLAY.L`): her olay `{ ad, tur, w, kos, bas, adim, isler, ciz, son }`. Durum nesnesi `S`; `S.e` olayın kendisidir, başka şeye kullanılmaz. Seçici son 9 olayı ve aynı türü tekrar etmez, çok görüleni seyreltir. Olay ekranda görülmeli: dikey karede görünen alan oyuncunun yaklaşık 5 m sağı ve soludur.
+- Kalıcı yeni bilgi `kamp-oyun.js` içindeki `BAY` listesine yazılmazsa kayıtta kaybolur.

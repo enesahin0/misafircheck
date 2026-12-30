@@ -30,7 +30,7 @@ const KISI = (() => {
   const DUR = [s => [.04, s * .25, .0], s => s < 0 ? [.1, -.19, .06] : [.04, .25, .0], s => [.1, s * .19, .06], s => [.04, s * .25, .0], s => s > 0 ? [.02, .2, .13, -.12, .44, .3] : [.04, -.25, .0]];
   function adim(g, p, dt) {
     const a = p.ak; if (!a) return; const c = a.c, D = SN.D; let G = p.gv; if (!G || Math.hypot(G.x - p.x, G.y - p.y) > 1.9) { G = kur(p); }
-    const suda = !!(D && D.yuz), kay = !!(D && D.kay), yatik = !!(D && D.yat); G.t += dt; const hd = p.x, he = p.y;
+    const bn = D && p === D.ben, suda = !!(bn && D.yuz), kay = !!(bn && D.kay || p.bagli), yatik = !!(bn && D.yat); G.t += dt; const hd = p.x, he = p.y;
     // konum: beden baktığı yöne yürür. Yön değişince önce döner, dönerken yavaşlar; hesaptaki yere arkadan yetişir
     const sabit = suda || kay || yatik; { const px = G.px === undefined ? hd : G.px, py = G.py === undefined ? he : G.py, lx = (hd - px) / dt, ly = (he - py) / dt, V0 = Math.hypot(lx, ly) < 6 ? 1 : 0, f = Math.min(1, dt * 14); G.lx = lerp(G.lx || 0, lx * V0, f); G.ly = lerp(G.ly || 0, ly * V0, f); }
     G.px = hd; G.py = he; const ex0 = hd - G.x, ey0 = he - G.y, uzak = Math.hypot(ex0, ey0), gidis = Math.hypot(G.lx, G.ly), tx = G.lx + ex0 * 3.4, ty = G.ly + ey0 * 3.4, tv = Math.hypot(tx, ty), hrk = !sabit && !p.o.otur && (gidis > .2 || uzak > .16) && tv > .2;
@@ -49,7 +49,7 @@ const KISI = (() => {
     if (!yur && G.ot < .3 && G.cok < .2) kT = Math.sin(G.t * .43 + Math.sin(G.t * .17) * 2) * .034; G.k += (kT - G.k) * Math.min(1, dt * (G.yur > .3 ? 14 : 2.4));
     if ((G.bakT -= dt) < 0) { G.bakT = 1.4 + g.rnd2() * 4.5; G.bakH = g.rnd2() < .4 ? 0 : (g.rnd2() - .5) * 1.5; } if ((G.durT -= dt) < 0) { G.durT = 7 + g.rnd2() * 9; G.dur = g.rnd2() * DUR.length | 0; }
     G.sal = Math.cos(2 * PI * (G.f - .03)) * G.yur * (yur ? 1 : .2); // artı: sağ bacak önde
-    const bT = c.bas ? c.bas : G.goz && G.ot < .5 ? clamp(ACI(Math.atan2(G.goz[1] - G.y, G.goz[0] - G.x) - G.h), -1.15, 1.15) : yur ? clamp(ACI(p.h - G.h) * .6 + G.w * .06, -.6, .6) : p.o.otur || a.poz === 'cep' || a.poz === 'sarkik' ? G.bakH * (D && D.oku ? 0 : 1) : 0; G.bas += (bT - G.bas) * Math.min(1, dt * 4.5);
+    const bT = c.bas ? c.bas : G.goz && G.ot < .5 ? clamp(ACI(Math.atan2(G.goz[1] - G.y, G.goz[0] - G.x) - G.h), -1.15, 1.15) : yur ? clamp(ACI(p.h - G.h) * .6 + G.w * .06, -.6, .6) : p.o.otur || a.poz === 'cep' || a.poz === 'sarkik' ? G.bakH * (bn && D.oku ? 0 : 1) : 0; G.bas += (bT - G.bas) * Math.min(1, dt * 4.5);
     // kollar: yürürken bacağın tersine salınır, işte verilen poza gider
     const P = a.poz, serbest = (!P || P === 'cep' || P === 'sarkik' || !POZ[P]) && G.ot < .5, tas = yur && P && POZ[P] && !YURURKEN.includes(P) && G.ot < .5, benim = serbest || tas, kos = smooth(2, 2.6, v);
     G.ben = (G.ben === undefined ? 1 : G.ben) + ((benim ? 1 : 0) - (G.ben === undefined ? 1 : G.ben)) * Math.min(1, dt * 7);
@@ -60,7 +60,7 @@ const KISI = (() => {
 
   // ---- çizim: m zaten kişinin yerinde ve yönünde ----
   function ciz(m, o, p) {
-    const G = p.gv; if (!G) return insan(m, o); m.id = 0; const D = SN.D, su = D && D.yuz, U = o.ust, A = o.alt, Tn = o.ten || TEN, mt = o.mont ? 1 : 0, nef = Math.sin(G.t * 1.9) * .006, e = (o.egil || 0) + G.eg, ayk = G.ay || [], z = kalcaZ(G), kx = G.k, om = G.omz, kd = -om * .6;
+    const G = p.gv; if (!G) return insan(m, o); m.id = 0; const D = SN.D, su = D && p === D.ben && D.yuz, U = o.ust, A = o.alt, Tn = o.ten || TEN, mt = o.mont ? 1 : 0, nef = Math.sin(G.t * 1.9) * .006, e = (o.egil || 0) + G.eg, ayk = G.ay || [], z = kalcaZ(G), kx = G.k, om = G.omz, kd = -om * .6;
     // bacaklar
     const BOT = rgb(64, 48, 38), don = (x, y, r) => [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)];
     ayk.forEach((a, i) => { const s = i ? 1 : -1, [hx, hy] = don(0, s * .085, kd), H = [hx, hy + kx, z + .02], B0 = su ? [-.05 + Math.sin(G.t * 3 + s) * .12, s * .1, z - .66] : [a.x, a.y, .1 + a.z], uz = V.sub(B0, H), ul = Math.hypot(...uz), B = ul > L1 + L2 - .004 ? H.map((q, j) => q + uz[j] * (L1 + L2 - .004) / ul) : B0, yn = [Math.cos(a.h * .5), Math.sin(a.h * .5) + (G.cok > .3 ? s * .35 * G.cok : G.ot > .5 ? s * .12 : 0), .12], Kn = eklem(H, B, L1, L2, yn), c = i ? A : TON(A, .82);
@@ -75,15 +75,16 @@ const KISI = (() => {
     // boyun ve baş
     boru(m, [hx - .01, hy, hz - .05], [hx + bx * .2, hy, hz + .06], .055, .052, TON(Tn, .82));
     m.at(hx + bx * .3, hy, 0, (o.bak || 0) * .0 + G.bas - om * .2, m => { const n = Math.max(0, e) * .25, Z = q => hz + q, K = (H, c) => govdeK(m, H.map(([t, x, a, b]) => [Z(t), x + n * .1, 0, a, b]), c);
-      K([[.03, .025, .055, .06], [.07, .03, .098, .092], [.14, .02, .124, .116], [.22, .01, .13, .122], [.3, 0, .11, .108]], Tn);
-      if (o.yazma) K([[-.04, -.03, .13, .15], [.06, -.045, .135, .15], [.18, -.04, .15, .148], [.28, -.03, .145, .138], [.35, -.03, .105, .1], [.385, -.035, .04, .04]], o.bas); else { K([[.09, -.075, .058, .1], [.16, -.055, .09, .126], [.215, -.03, .116, .134], [.25, -.012, .136, .137], [.31, -.01, .128, .128], [.355, -.018, .092, .092], [.38, -.025, .04, .04]], o.bas); if (o.bere) { K([[.2, -.012, .143, .143], [.265, -.012, .147, .147], [.268, -.012, .137, .137], [.33, -.02, .124, .124], [.385, -.03, .084, .084], [.41, -.035, .035, .035]], o.bere); boru(m, [-.035, 0, Z(.42)], [-.035, 0, Z(.44)], .038, .036, TON(o.bere, 1.3), 6); } } });
+      K([[.03, .025, .055, .06], [.07, .03, .098, .092], [.14, .02, .124, .116], [.22, .01, .13, .122], [.3, 0, .11, .108]], Tn); if (o.biyik) boru(m, [.135, -.045, Z(.105)], [.135, .045, Z(.105)], .026, .026, o.biyik, 6);
+      if (o.yazma) K([[-.04, -.03, .13, .15], [.06, -.045, .135, .15], [.18, -.04, .15, .148], [.28, -.03, .145, .138], [.35, -.03, .105, .1], [.385, -.035, .04, .04]], o.bas); else { K([[.09, -.075, .058, .1], [.16, -.055, .09, .126], [.215, -.03, .116, .134], [.25, -.012, .136, .137], [.31, -.01, .128, .128], [.355, -.018, .092, .092], [.38, -.025, .04, .04]], o.bas); if (o.kasket) { K([[.25, -.012, .142, .14], [.31, -.012, .15, .146], [.365, -.018, .118, .114], [.39, -.025, .05, .05]], o.kasket); boru(m, [.09, 0, Z(.262)], [.19, 0, Z(.245)], .085, .07, TON(o.kasket, .82), 8); } if (o.bere) { K([[.2, -.012, .143, .143], [.265, -.012, .147, .147], [.268, -.012, .137, .137], [.33, -.02, .124, .124], [.385, -.03, .084, .084], [.41, -.035, .035, .035]], o.bere); boru(m, [-.035, 0, Z(.42)], [-.035, 0, Z(.44)], .038, .036, TON(o.bere, 1.3), 6); } } });
+    if (o.etek) govdeK(m, [[.2, 0, 0, .2, .2], [.42, .0, 0, .185, .19], [z - .02, 0, kx, .16, .18], [z + .12, .02, kx, .13, .155]], o.etek);
     if (o.esya === 'bardak') { const [x, y, q] = kol[0]; boru(m, [x + .07, y, q + .02], [x + .07, y, q + .12], .045, .05, rgb(196, 96, 44)); }
   }
   const kalcaZ = G => G.zk === undefined ? KALCA : G.zk;
   // elin dünyadaki yeri; tuttuğu şey buraya çizilir
   const el = (p, i, dx = 0, dz = 0) => { const G = p.gv, E = G.el[i], e = p.ak.c.egil + G.eg, x = E[0] + e * .4 + dx, y = E[1], z = (p.z === undefined ? groundH(p.x, p.y) : p.z) + kalcaZ(G, p.o) + E[2] + dz, C = Math.cos(G.h), S = Math.sin(G.h); return [G.x + C * x - S * y, G.y + S * x + C * y, z]; };
   // çizim süresince kişinin yeri, yönü ve elleri görünen bedeninkidir
-  const gor = f => { const p = SN.D && SN.D.ben, G = p && p.gv; if (!G || p.gizli) return f(); const c = p.ak.c, o = [p.x, p.y, c.h]; p.x = G.x; p.y = G.y; c.h = G.h; try { return f(); } finally { [p.x, p.y, c.h] = o; } };
-  const bagla = g => { if (g.kisiBag) return; g.kisiBag = 1; const f0 = g.folk.bind(g); g.folk = (m, s, L) => gor(() => f0(m, s, L)); const e0 = YAYA.elden; YAYA.elden = (p, ...a) => p.gv ? el(p, ...a) : e0(p, ...a); }, canla = g => { const Y = g.yasam, c0 = Y.canlandir.bind(Y); Y.canlandir = (p, dt) => { c0(p, dt); if (SN.D && p === SN.D.ben && !p.gizli) adim(g, p, dt); }; };
+  const gor = f => { const L = (OYUN.kisi || []).filter(p => p.gv && !p.gizli && (p.yeni || SN.D && p === SN.D.ben)), O = L.map(p => [p.x, p.y, p.ak.c.h]); for (const p of L) { p.x = p.gv.x; p.y = p.gv.y; p.ak.c.h = p.gv.h; } try { return f(); } finally { L.forEach((p, i) => { [p.x, p.y, p.ak.c.h] = O[i]; }); } };
+  const bagla = g => { if (g.kisiBag) return; g.kisiBag = 1; const f0 = g.folk.bind(g); g.folk = (m, s, L) => gor(() => f0(m, s, L)); const e0 = YAYA.elden; YAYA.elden = (p, ...a) => p.gv ? el(p, ...a) : e0(p, ...a); }, canla = g => { const Y = g.yasam, c0 = Y.canlandir.bind(Y); Y.canlandir = (p, dt) => { c0(p, dt); if (SN.D && (p === SN.D.ben || p.yeni) && !p.gizli) adim(g, p, dt); }; };
   return { boru, govdeK, eklem, adim, ciz, el, bagla, canla, bacak };
 })();
