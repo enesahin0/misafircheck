@@ -61,6 +61,10 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `kaynar.mp3` | BigSoundBank 0149 |
 | `kurbaga.mp3` | BigSoundBank 0998 |
 | `sabah_kus.mp3` | BigSoundBank 0999 |
+| `cadir_yagmur.mp3` | BigSoundBank 0820 |
+| `tipi.mp3` | BigSoundBank 0147 |
+| `bez_ruzgar.mp3` | BigSoundBank 1632 |
+| `testere.mp3` | BigSoundBank 0559 |
 | `gicirti.mp3` | BigSoundBank 3323 |
 | `horultu.mp3` | BigSoundBank 0170 |
 | `salon.mp3` | BigSoundBank 2562 |
@@ -185,6 +189,15 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `agac_gicir.mp3` | BigSoundBank 1051 |
 | `su_adim1.mp3` | BigSoundBank 1532 |
 | `su_adim2.mp3` | BigSoundBank 1533 |
+| `kar1.mp3` | BigSoundBank 3363 |
+| `kar2.mp3` | BigSoundBank 3363 |
+| `kar3.mp3` | BigSoundBank 3363 |
+| `kar4.mp3` | BigSoundBank 3363 |
+| `kar5.mp3` | BigSoundBank 3363 |
+| `kar6.mp3` | BigSoundBank 3363 |
+| `kurek1.mp3` | BigSoundBank 1305 |
+| `kurek2.mp3` | BigSoundBank 1305 |
+| `sayfa.mp3` | BigSoundBank 2210 |
 | `geri_bip.mp3` | BigSoundBank 1298 |
 | `bip.mp3` | BigSoundBank 1616 |
 | `oto_kapi.mp3` | BigSoundBank 1803 |

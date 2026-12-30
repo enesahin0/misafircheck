@@ -72,4 +72,10 @@ Tek sahnelik küçük açık dünya. Dosyalar: `sahneler/kamp.js` (arazi, göl, 
 - Yeni eşya: `KE` sözlüğüne ad, ölçü, çizim; `BAGAJ` listesine adet. Taşıma, yer seçme, toplama kendiliğinden gelir.
 - Işık saate bağlıdır: `anlar` tablosu. Bir oyun saati `SAAT` saniyedir.
 - Dik ekranda kare hep 240 piksel eninde.
+- Hava `motor/kamp-hava.js` içindedir. Yeni hava için `HV` sözlüğüne bir satır (bulut, yağmur, kar, rüzgâr, sis, derece, ardından gelebilecekler). İlk günün havası `ILK` listesidir. Işığı `isik`, birikmeyi ve erimeyi `adim`, sesi `sesler`, üşümeyi `beden` yürütür.
+- Kar üç yerde durur: zeminde `g.ortu`, eşyada `g.esyaKar` (yalnız kimliği 60-99 ve 200 üstü; kuru eşya için `kopNo = 100`), izde zemin dokusunun dördüncü kanalı (`HAVA.iz`, `HAVA.disk`; 1 el değmemiş, 0 toprağa kadar açık). `vakit.kar` kullanılmaz, zemini baştan boyatır.
+- Rüzgâr değişirken tane sıçramasın diye toplam yol `g.ruzI` ile verilir. `g.onu` oyuncunun önündeki yaprağı aralar.
+- Ağaç zinciri: `kes`, `buda`, `bol`, `yar`, `odunTopla`, `istifle`. Her adım sıraya `git` işlevli hareketler dizer, kesilen yer `k.bud`, `k.kal` ile tutulur.
+- Çadır kapısı `o.ka` (0 açık, 1 kapalı). Kapalıyken yol ağı da kapanır, içeri dokunulunca önce fermuar açılır.
+- Kayıt `localStorage` içinde `kamp2`. Eşyaya yeni alan eklersen başka eşyayı gösteren alanlar sıra numarasına çevrilir, işlev koyma.
 - Suda yüzen alçak şey (ördek) `id = 5` ve yukarı bakan yüzle çizilir; aksi çizilmez, yoksa kütük gibi durur.
