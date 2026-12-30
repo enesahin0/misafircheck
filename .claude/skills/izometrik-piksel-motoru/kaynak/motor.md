@@ -78,6 +78,7 @@ Tek sahnelik küçük açık dünya. Dosyalar: `sahneler/kamp.js` (arazi, göl, 
 - Ağaç zinciri: `kes`, `buda`, `bol`, `yar`, `odunTopla`, `istifle`. Her adım sıraya `git` işlevli hareketler dizer, kesilen yer `k.bud`, `k.kal` ile tutulur.
 - Çadır kapısı `o.ka` (0 açık, 1 kapalı). Kapalıyken yol ağı da kapanır, içeri dokunulunca önce fermuar açılır.
 - Kayıt `localStorage` içinde `kamp2`. Eşyaya yeni alan eklersen başka eşyayı gösteren alanlar sıra numarasına çevrilir, işlev koyma.
+- Ölçek adamdır (1,6 m). Uzaktan seçilsin diye canlı büyütme: ördek 0,6 m, tavşan 0,5, tilki 0,8, domuz 1,5, kurt 1,75, geyik omuzu 1,2. Yeni canlıyı adamın yanına koyup karesine bak. Sudaki halka da ona göre: `g.halka.push({ ..., o: .3 })`.
 - Oyuncunun bedeni `motor/kamp-insan.js` (`KISI`): adım `YK/YD/YB` (yürüyüş) ve `KK/KD/KB2` (koşu) eğrilerinden gelir, yani insan kalça, diz ve bilek açılarıdır. Bacak boyu sabittir, adım sıklığı hızdan hesaplanır. Ayağı dünyaya çakıp bacağı ona uzatma: yön değişince bacak uzar. Uzuv `KISI.boru` ile çizilir; görünen beden `p.gv`, hesaptaki yer `p.x, p.y`.
 - Hareketi düz ve sabit hızda deneme. Gerçek parmak olaylarıyla dur, dön, geri dön, koş; kareleri yan yana diz ve öyle bak.
 - Çadır türleri `motor/kamp-gece.js` içindeki `CTUR` listesinde, eşyada `o.tur`. Taban ölçüsü ve kapı yeri hepsinde aynıdır, yoksa içeri girme bozulur. Açık çizimde tavan `MAT.GOLGESIZ` olur, yoksa içerisi kararır.
