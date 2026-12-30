@@ -78,4 +78,8 @@ Tek sahnelik küçük açık dünya. Dosyalar: `sahneler/kamp.js` (arazi, göl, 
 - Ağaç zinciri: `kes`, `buda`, `bol`, `yar`, `odunTopla`, `istifle`. Her adım sıraya `git` işlevli hareketler dizer, kesilen yer `k.bud`, `k.kal` ile tutulur.
 - Çadır kapısı `o.ka` (0 açık, 1 kapalı). Kapalıyken yol ağı da kapanır, içeri dokunulunca önce fermuar açılır.
 - Kayıt `localStorage` içinde `kamp2`. Eşyaya yeni alan eklersen başka eşyayı gösteren alanlar sıra numarasına çevrilir, işlev koyma.
+- Oyuncunun bedeni `motor/kamp-insan.js` (`KISI`): ayak yere basınca orada kalır, kalça ve diz ona göre çözülür, gövde ve kol gecikerek izler. Uzuv `KISI.boru` ile yuvarlak çizilir. Görünen beden `p.gv`, hesaptaki yer `p.x, p.y`.
+- Çadır türleri `motor/kamp-gece.js` içindeki `CTUR` listesinde, eşyada `o.tur`. Taban ölçüsü ve kapı yeri hepsinde aynıdır, yoksa içeri girme bozulur. Açık çizimde tavan `MAT.GOLGESIZ` olur, yoksa içerisi kararır.
+- Gece: `GECE` kurtları, yaban domuzunu, tüfeği ve tenekeyi yürütür. Kurt halkası `D.krR` ateşe bağlıdır, sıradaki geliş `D.kurtS` ve `D.domuzS`. Hayvan vurulmaz, ürker; oyuncu yaralanmaz, en çok yiyecek ve ısı kaybeder.
+- Gözün, küçük lambanın görünmesi için en az 0,1 metre olması gerekir (1 piksel 0,2 metre).
 - Suda yüzen alçak şey (ördek) `id = 5` ve yukarı bakan yüzle çizilir; aksi çizilmez, yoksa kütük gibi durur.

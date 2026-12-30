@@ -198,6 +198,14 @@ Dosyaları yeniden üretmek için: `betik/ses-hazirla.py` (skill klasöründe).
 | `kurek1.mp3` | BigSoundBank 1305 |
 | `kurek2.mp3` | BigSoundBank 1305 |
 | `sayfa.mp3` | BigSoundBank 2210 |
+| `kurt1.mp3` | Freesound 500646 |
+| `kurt2.mp3` | Freesound 500646 |
+| `hirla1.mp3` | Freesound 122183 |
+| `hirla2.mp3` | Freesound 122183 |
+| `domuz1.mp3` | BigSoundBank 1659 |
+| `domuz2.mp3` | BigSoundBank 1659 |
+| `tufek.mp3` | BigSoundBank 0397 |
+| `surgu.mp3` | Freesound 267895 |
 | `geri_bip.mp3` | BigSoundBank 1298 |
 | `bip.mp3` | BigSoundBank 1616 |
 | `oto_kapi.mp3` | BigSoundBank 1803 |
