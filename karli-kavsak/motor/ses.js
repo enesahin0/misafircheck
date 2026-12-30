@@ -46,7 +46,9 @@ class Ses {
       if (v > 4 && s > .5 && yer && !b.L && !((b.sesF || 0) > this.a.currentTime)) { b.sesF = this.a.currentTime + 1.7; if (g.sertYol && !kar) this.cal(['fren1', 'fren2', 'fren3'], { x: b.p, v: Math.min(.8, .25 + v * .03) * (AGIR.has(b.kind) ? .5 : 1), hiz: AGIR.has(b.kind) ? .6 : 1 }); } if (v > 4 && s > .5 && yer && !b.L && !(g.sertYol && !kar)) this.don('k' + b.id, 'yol_toprak', Math.min(.7, v * .05), { x: b.p, hiz: 1.25, ani: .08 });
       if (b.kind === 'itfaiye' && b.lights && b.ai) this.nokta('siren', .55, b.p); });
     let a = 0, ax = null; const at = (p, k) => { const q = k * this.yer(p)[0]; if (q > a) { a = q; ax = p; } }; for (const b of g.phys.bodies) if (b.fire > .1) at(b.p, .3 + b.fire * .6); for (const f of g.scene.fires || []) at(f.p, .35); for (const e of g.etki || []) for (const h of e.havuz || []) at(h.p, Math.min(1.1, .4 + (h.s || h.fire || 0) * .3)); if (g.t - (this.atT || -9) < .3) at(this.atX, this.atK); if (ax) this.nokta('ates', a / this.yer(ax)[0] * 1.7, ax);
-    if (g.sesler) g.sesler(this); for (const [k, d] of this.D) if (d.iste !== this.no) { if (d.e) { d.e.pause(); this.D.delete(k); continue; } d.g.gain.setTargetAtTime(0, this.a.currentTime, .25); if (d.v !== -1) { d.v = -1; d.s.stop(this.a.currentTime + 1.6); } this.D.delete(k); }
+    if (g.sesler) g.sesler(this); this.sus(); }
+  // Bu karede istenmeyen döngü susar
+  sus() { for (const [k, d] of this.D) if (d.iste !== this.no) { if (d.e) { d.e.pause(); this.D.delete(k); continue; } d.g.gain.setTargetAtTime(0, this.a.currentTime, .25); if (d.v !== -1) { d.v = -1; d.s.stop(this.a.currentTime + 1.6); } this.D.delete(k); }
   }
   // Darbe katmanları: hafif eşya tıkırdar, araç saca vurur, sert darbede cam da iner
   carp(dv, x, soft) {
