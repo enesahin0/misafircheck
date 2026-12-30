@@ -165,7 +165,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float nl=clamp(dot(n,-uLD)*1.5+.35,0.,1.),x=s/uLP.x,q0=m*nl*(1.-x*x);if(q0<.003)discard;vec3 q=p+n*.24;float occ=0.,st=max(.09,s/70.);
         for(int i=0;i<72;i++){float t=(float(i)+.5)*st;if(t>s-uLP.w||occ>.98)break;occ=max(occ,slab(q-uLD*t,7./(1.+t*.3)));}
         o=vec4(uLC*q0*(1.-occ),0);}`);
-    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;uniform vec4 uOdk;uniform vec3 uOdM;
+    this.pComp = this.prog(HEAD + FULL, HEAD + NOISE + `in vec2 uv;out vec4 o;uniform sampler2D uA,uN,uD,uLt;uniform vec2 uPx,uHalf,uIzg;uniform vec3 uTint,uGok,uCam;uniform vec4 uSis,uSisA;uniform int uView;uniform float uDoy,uT,uIslak,uBuz;uniform vec3 uPoz,uGol;uniform float uSisD;uniform vec4 uOdk;uniform vec3 uOdM;
 #ifdef PERS
       uniform vec3 uTepe;
       // Sisin ardındaki dünya: gök ve üç kat tepe. Yön dünyaya bağlıdır, araba dönünce kayar.
@@ -181,7 +181,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         
 #ifndef PERS
         if(id==4){ // yansıma: ışın yukarı ve uzağa gider; ekranda dikey yürür. Dalga her satırı bir iki piksel kaydırır.
-          float sat=floor(uv.y/uPx.y),dl=floor(sin(sat*.9+uT*1.7)*1.1+sin(sat*.37-uT*1.1)*.9+.5);vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR);vec2 su=vec2(dot(sw.xy,R.xy),dot(sw.xy,vec2(-R.y,R.x)));float sn=vn(vec2(su.x*.16+uT*.05,su.y*.8-uT*.12))*.6+vn(vec2(su.x*.5-uT*.07,su.y*1.9+uT*.15))*.4;vec3 y=uGok*(sn>.64?1.16:sn>.5?1.04:sn>.36?.94:.84);
+          float sat=floor(uv.y/uPx.y)+uIzg.y,dl=floor(sin(sat*.9+uT*1.7)*1.1+sin(sat*.37-uT*1.1)*.9+.5);vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR);vec2 su=vec2(dot(sw.xy,R.xy),dot(sw.xy,vec2(-R.y,R.x)));float sn=vn(vec2(su.x*.16+uT*.05,su.y*.8-uT*.12))*.6+vn(vec2(su.x*.5-uT*.07,su.y*1.9+uT*.15))*.4;vec3 y=uGok*(sn>.64?1.16:sn>.5?1.04:sn>.36?.94:.84);
           for(int i=1;i<106;i++){float t=float(i)*.24;vec2 q=uv+vec2(dl*min(1.,t*.25)*uPx.x,t*.866*${PPM.toFixed(4)}*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;vec4 k=texture(uN,q);int j=int(k.a*255.+.5);
             if(j!=4&&!(j==5&&k.z>.99)&&e<w&&w-e<.0065){vec4 g=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=g.rgb*(m*(1.-.7*g.a)+g.a*1.1)*.82;break;}}
           float kp=step(.62,a.g);c=mix(c,y,.52*(1.-kp*.8));}
@@ -195,7 +195,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
 #else
         if(uIslak>.01&&id==0&&n.z>.80&&n.z<=.96)c*=1.-.30*uIslak*smoothstep(.80,.95,n.z);
         if(uIslak>.01&&id==0&&n.z>.96&&d<.9999){vec2 sq=(uv*2.-1.)*uHalf;vec3 sw=uCam+R*sq.x+U*sq.y+F*((d*2.-1.)*ZR)+uKok;float g=vn(sw.xy*.42)*.62+vn(sw.xy*1.15+9.)*.38,su=n.z>.9975?smoothstep(.60,.66,g+uIslak*.06):0.;vec2 dh=floor(sw.xy*2.5);float dm=step(.988,h1(vec3(dh,floor(uT*5.+h1(vec3(dh,2.))*5.))));
-          vec3 y=uGok*(.62+.2*step(.5,vn(vec2(sw.x*.5+uT*.1,sw.y*.5))));for(int i=1;i<73;i++){float t=float(i)*.24;vec2 q=uv+vec2(floor(sin(floor(uv.y/uPx.y)*.7+uT*3.)*.8+.5)*uPx.x,t*.866*${PPM.toFixed(4)}*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;if(e<w&&w-e<.0065&&abs(texture(uN,q).z*2.-1.)<.9){vec4 k=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=k.rgb*(m*(1.-.7*k.a)+k.a*1.2)*.9;break;}}
+          vec3 y=uGok*(.62+.2*step(.5,vn(vec2(sw.x*.5+uT*.1,sw.y*.5))));for(int i=1;i<73;i++){float t=float(i)*.24;vec2 q=uv+vec2(floor(sin((floor(uv.y/uPx.y)+uIzg.y)*.7+uT*3.)*.8+.5)*uPx.x,t*.866*${PPM.toFixed(4)}*uPx.y);if(q.y>1.)break;float w=d+t*.5/240.,e=texture(uD,q).r;if(e<w&&w-e<.0065&&abs(texture(uN,q).z*2.-1.)<.9){vec4 k=texture(uA,q);vec3 m=max(texture(uLt,q).rgb,vec3(.015));y=k.rgb*(m*(1.-.7*k.a)+k.a*1.2)*.9;break;}}
           c*=1.-.30*uIslak;c=mix(c,y,uIslak*(.10+.42*su));c+=dm*(1.-uBuz)*uIslak*vec3(.10,.12,.14)*(.5+su);}
 #endif
         float hard=0.;vec3 soft=vec3(-1);for(int i=0;i<4;i++){vec2 k=i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):vec2(0,-1);vec2 t=uv+k*uPx;int j=int(texture(uN,t).a*255.+.5);float e=texture(uD,t).r;
@@ -204,12 +204,12 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
         float g=dot(c,vec3(.3,.55,.15));c=max(vec3(0),mix(vec3(g),c,uDoy));vec3 ex=max(vec3(0),c-1.);c+=(ex.r+ex.g+ex.b)*vec3(.0,.10,.13);
 
 #ifdef PERS
-        if(d>.99999)c=uzak(uv);else{float uz=(d*2.-1.)*ZR,k=smoothstep(uSisA.x,uSisA.y,uz);k*=.5+.5*k;c=mix(c,uzak(uv),floor(k*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
+        if(d>.99999)c=uzak(uv);else{float uz=(d*2.-1.)*ZR,k=smoothstep(uSisA.x,uSisA.y,uz);k*=.5+.5*k;c=mix(c,uzak(uv),floor(k*18.+h1(vec3(floor(uv/uPx)+uIzg,2.)))/18.);}
 #else
-        if(d>.99999)c=uSis.rgb*.5*l4.a;else if(uSis.w>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float uz=dot(w.xy,vec2(-R.y,R.x)),k=max(smoothstep(uSisA.x,uSisA.y,uz)*.8,1.-smoothstep(uSisA.z,uSisA.w,w.z));if(uSisD>0.)k=clamp(k*(1.+uSisD*((vn(w.xy*.055-vec2(.16,.07)*uT)*.65+vn(w.xy*.15-vec2(.30,.10)*uT+5.)*.35)*2.-1.)),0.,1.);c=mix(c,uSis.rgb*l4.a,floor(k*uSis.w*18.+h1(vec3(floor(uv/uPx),2.)))/18.);}
+        if(d>.99999)c=uSis.rgb*.5*l4.a;else if(uSis.w>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float uz=dot(w.xy,vec2(-R.y,R.x)),k=max(smoothstep(uSisA.x,uSisA.y,uz)*.8,1.-smoothstep(uSisA.z,uSisA.w,w.z));if(uSisD>0.)k=clamp(k*(1.+uSisD*((vn(w.xy*.055-vec2(.16,.07)*uT)*.65+vn(w.xy*.15-vec2(.30,.10)*uT+5.)*.35)*2.-1.)),0.,1.);c=mix(c,uSis.rgb*l4.a,floor(k*uSis.w*18.+h1(vec3(floor(uv/uPx)+uIzg,2.)))/18.);}
 #endif
 #ifndef PERS
-        if(uOdM.y>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float u=length(max(max(uOdk.xy-w.xy,w.xy-uOdk.zw),0.)),k=1.-exp(-u*u/(uOdM.y*uOdM.y));k=clamp(k+(h1(vec3(floor(uv/uPx),2.))-.5)*.03*step(.02,k),0.,1.);float y=dot(c,vec3(.3,.59,.11));c=mix(c,mix(vec3(y),c,uOdM.z)*uOdM.x,k);} // odak: ana mekândan uzaklaştıkça yumuşakça kararır ve solar
+        if(uOdM.y>0.){vec2 q=(uv*2.-1.)*uHalf;vec3 w=uCam+R*q.x+U*q.y+F*((d*2.-1.)*ZR);float u=length(max(max(uOdk.xy-w.xy,w.xy-uOdk.zw),0.)),k=1.-exp(-u*u/(uOdM.y*uOdM.y));k=clamp(k+(h1(vec3(floor(uv/uPx)+uIzg,2.))-.5)*.03*step(.02,k),0.,1.);float y=dot(c,vec3(.3,.59,.11));c=mix(c,mix(vec3(y),c,uOdM.z)*uOdM.x,k);} // odak: ana mekândan uzaklaştıkça yumuşakça kararır ve solar
 #endif
         c*=uTint;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));
         if(uPoz!=vec3(1,1,0)||uGol!=vec3(0)){c*=uPoz.x;float y=dot(c,vec3(.3,.59,.11));c+=uGol*(1.-smoothstep(0.,.42,y))*(.25+y*2.);c=max(vec3(0),(c-.20)*uPoz.y+.20);c=c*(1.-uPoz.z)+uPoz.z;c=mix(c,.78+.22*(1.-exp(-(c-.78)/.22)),step(.78,c));} // film ayarı: pozlama, kontrast, siyah tabanı, gölge rengi
@@ -344,7 +344,7 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
     }
     gl.disable(gl.SCISSOR_TEST); gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.compFbo());
-    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uTint: s.env.tint, uPoz: s.env.poz || [1, 1, 0], uGol: s.env.gol || [0, 0, 0], uSisD: s.env.sisD || 0, uOdk: s.env.odak || [0, 0, 0, 0], uOdM: s.env.odakM || [1, 0, 1], uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uBuz: s.buz || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
+    this.use(Q.pComp, { uA: this.tA, uN: this.tN, uD: this.tD, uLt: this.tL, uPx: [1 / W, 1 / H], uIzg: I ? [0, 0] : [sx, sy], uTint: s.env.tint, uPoz: s.env.poz || [1, 1, 0], uGol: s.env.gol || [0, 0, 0], uSisD: s.env.sisD || 0, uOdk: s.env.odak || [0, 0, 0, 0], uOdM: s.env.odakM || [1, 0, 1], uDoy: s.env.doy || 1.08, uView: this.view, ...ax, uCam: cam, uHalf: half, uT: s.t, uIslak: s.islak || 0, uBuz: s.buz || 0, uGok: s.env.gok || s.env.sky, uSis: s.env.sis || [0, 0, 0, 0], uSisA: I ? [...I.sis, 0, 0] : s.env.sisA || [0, 1, -99, -98], uTepe: I ? I.tepe : [0, 0, 0] }); this.full();
     if (this.view === 0) {
       gl.bindTexture(gl.TEXTURE_2D, null); for (let i = 0; i < 4; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.fC); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
