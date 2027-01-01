@@ -4,6 +4,12 @@
 {
   const PI = Math.PI, GS = { mat: MAT.GOLGESIZ }, W = { x0: -2.9, x1: 2.9, y0: -2.7, y1: 2.7, h: 2.55 }, EV = { x1: 7.4, y1: 6.2 }, AN = 4.5, KAPI = [-.78, .16], VR = -5, SOFRA = [.3, -.3], SOBA = [1.62, 2.2], SEDIR = .78, BACA = [1.82, 3.9, 4.35];
   const BADANA = rgb(198, 190, 176), MAVI = rgb(62, 116, 158), ALT = rgb(104, 138, 138), TAHTA = rgb(112, 82, 60), KOYU = rgb(58, 46, 40), DEMIR = rgb(56, 53, 55), BETON = rgb(146, 138, 128), ODUN = rgb(138, 102, 70), BAKIR = rgb(122, 126, 132), CELIK = rgb(168, 170, 174), BEZ = rgb(206, 196, 176), KRMZ = rgb(128, 44, 42), TEPE = rgb(150, 140, 126);
+  const yolY = (x, y) => Math.abs(y + 15 + Math.sin(x * .12) * .9), HURDA = XY(-5, -14.2);
+  // evin, verandanın ve avlunun üstü: ot bitmez
+  const kapali = (x, y) => x > -3.6 && x < EV.x1 + .7 && y > VR - .5 && y < EV.y1 + .6 || x > 1.6 && x < 11 && y > -9.4 && y < -4 || x > 2 && x < 5.6 && y > -14 && y < -4;
+  // ağaçlar: [u, v, boy, tür, tohum, yaprak katı]
+  const GOV = rgb(66, 56, 52), GUZ = [[168, 138, 74], [140, 118, 68], [192, 154, 80], [116, 106, 66]].map(c => rgb(...c)), KUZ = [[150, 138, 76], [126, 120, 70], [176, 156, 86], [104, 104, 64]].map(c => rgb(...c)), AGAC = [
+    [-5.9, 12.4, 8.6, kavak, 3, 7, { renk: GUZ, govde: GOV }], [-4.3, 14.6, 9.2, kavak, 8, 7, { renk: KUZ, govde: GOV }], [-6.9, 17, 9.8, kavak, 14, 7, { renk: KUZ, govde: GOV }], [5.6, 14.2, 7.6, mese, 21, 9, { renk: GUZ, govde: GOV }], [-1.3, 17.4, 6.6, mese, 12, 9, { renk: KUZ, govde: GOV }], [2.3, 20.4, 7.4, ciplak, 9, 1, { govde: GOV }], [3.1, 24, 8, mese, 5, 9, { renk: GUZ, govde: GOV }]];
   const YER = { imam: 46, kemal: 97, hasan: 148, tahir: 199, ilyas: 250, yunus: 301, mahmut: 353 }, R = 1.42;
   const yeri = k => { const a = YER[k] * PI / 180; return [SOFRA[0] + Math.cos(a) * R, SOFRA[1] + Math.sin(a) * R, a + PI]; };
 
@@ -68,13 +74,19 @@
     const odun = (x0, x1, y0, y1, z0, kat) => { for (let j = 0; j < kat; j++) for (let x = x0 + (j & 1 ? .1 : 0); x < x1 - .1; x += .21) { const q = .09 + r() * .03, z = z0 + j * .18 + .09, c = TON(ODUN, .68 + r() * .55); m.box(x, y0 + r() * .12, z - q, x + q * 1.9, y1, z + q, TON(c, .8), { top: c }); } }; odun(5.1, 7.1, W.y0 - .95, W.y0 - .3, .02, 3);
     m.beam([3.1, W.y0 - .24, 2.3], [3.1, W.y0 - 1.2, 2.36], .03, .03, TAHTA, GS); S.lights.push({ p: [3.1, W.y0 - 1.5, 1.95], c: [.50, .33, .16], r: 7, near: 1.2 });
     { const x = -2.2, y = W.y0 - .9; m.box(x - .6, y - .2, .02, x + 1, y + .3, .42, TON(ODUN, .8)); m.box(x - .64, y - .24, .42, x + 1.04, y + .34, .5, rgb(134, 52, 50), { top: rgb(158, 64, 58) }); } silindir(m, .2, W.y0 - .8, .02, .22, .32, .4, rgb(150, 158, 170), 10);
-    // avlu: kütük, yonga, taş duvar, çıplak ağaçlar
+    // avlu: kütük, yonga
     silindir(m, 7.4, -7, -.45, .1, .34, .32, TON(ODUN, .8), 10); disk(m, 7.4, -7, .11, .32, TON(ODUN, 1.25), 10); for (let i = 0; i < 22; i++) { const x = 6.2 + r() * 2.6, y = -8.1 + r() * 2.2, k = r() * 3.1, l = .1 + r() * .2, z = groundH(x, y); m.beam([x, y, z + .04], [x + Math.cos(k) * l, y + Math.sin(k) * l, z + .06], .05, .04, TON(ODUN, .8 + r() * .5)); }
-    const duvar = (P, t, seed) => { const q = rng(seed); m.id = 90; for (let i = 0; i < P.length - 1; i++) { const [a, b] = [P[i], P[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), A = Math.atan2(b[1] - a[1], b[0] - a[0]); for (let s = 0; s < l; s += .4) { const x = lerp(a[0], b[0], s / l), y = lerp(a[1], b[1], s / l), g = groundH(x, y), k = t * (.8 + q() * .4); m.at(x, y, g, A + (q() - .5) * .12, n => { n.box(-.22, -.24, -.5, .22, .24, k * .5, TON(rgb(128, 118, 108), .8 + q() * .35)); n.box(-.2 + q() * .06, -.2, k * .5, .18, .2, k, TON(rgb(146, 135, 122), .8 + q() * .4)); }); S.posts.push({ x, y, r: .28, h: g + k }); } } m.id = 0; };
-    duvar([[-7.4, 12], [-7.2, 2], [-7.6, -9.4], [-1, -10.2], [2.2, -10]], .8, 5); duvar([[5.4, -10], [11.6, -10.6], [12, -2], [11.6, 9.6], [2, 11.4], [-7.4, 12]], .8, 8);
-    const ag = (x, y, t, s, k) => { const [u, v] = UV(x, y); S.agac(ciplak, u, v, t, s, { r: .2, kavak: k }); }; ag(-4.9, 8.4, 4.6, 3); ag(3.4, 15.2, 5, 5); ag(10, 6.8, 4.2, 8); ag(-9.8, -5.6, 4.4, 11); ag(9.6, -14, 4.6, 14);
+    // arka: evin ardında büyük ağaçlar, aralarında uzun kuru ot
+    for (const [u, v, h, f, sd, k, o] of AGAC) { const [x, y] = XY(u, v); KIRHURDA.agac(S, f, x, y, h, sd, k, o); }
+    for (const [u, v, z, c, rr] of [[-5.6, 9.6, 8, [.40, .44, .54], 9], [1.2, 12.5, 7.5, [.38, .42, .52], 9], [6, 9.5, 7, [.36, .38, .44], 8.5], [-5.6, -16.6, 3.2, [.84, .80, .76], 5.5]]) { const [x, y] = XY(u, v); S.lights.push({ p: [x, y, groundH(x, y) + z], c, r: rr, near: 1.8 }); } // ayın ucu: ağaçlarda ve hurdada
+    const [hx, hy] = HURDA; m.at(hx, hy, groundH(hx, hy), -PI / 2 + .42, t => KIRHURDA.traktor(t));
+    { const P = [], q = rng(61), ek = (x, y, h, n) => { if (!kapali(x, y)) P.push([x, y, h, n]); };
+      for (let i = 0; i < 1250; i++) { const u = q() * 17 - 8.5, v = 8.4 + q() * 19, [x, y] = XY(u, v), n = NO.n(u * .32 + 5, v * .2 + 2); if (n > .24) ek(x, y, .5 + n * .9 + q() * .35, 8); }
+      for (let i = 0; i < 46; i++) { const a = q() * 6.28, d = 1.0 + q() * 1.5; ek(hx + Math.cos(a) * d * .8, hy + Math.sin(a) * d, .35 + q() * .6, 9); }
+      for (let i = 0; i < 420; i++) { const u = q() * 16 - 8, v = -25 + q() * 30, [x, y] = XY(u, v), n = NO.n(u * .4 + 17, v * .3 + 8); if (n > .52 && yolY(x, y) > 2.3) ek(x, y, .18 + (n - .5) * 1.9 * (.5 + q() * .6), 6); }
+      KIRHURDA.ot(S, P); }
     for (let i = 0; i < 12; i++) { const x = -3 + (i % 4) * 1.5, y = 7.8 + (i / 4 | 0) * 1.2, g = groundH(x, y); m.beam([x, y, g], [x + r() * .3 - .15, y + r() * .2 - .1, g + 1 + r() * .4], .03, .025, TON(TAHTA, 1.2)); }
-    for (let i = 0, n = 0; i < 500 && n < 40; i++) { const u = r() * 30 - 15, v = r() * 64 - 32, [x, y] = XY(u, v); if (x > -7 && x < 11.4 && y > -9.8 && y < 11.6 || Math.abs(y + 15) < 2.6) continue; n++; S.cali(['kuru', 'cal', 'diken', 'yavsan'][i & 3], u, v, .35 + r() * .35, i); }
+    for (let i = 0, n = 0; i < 500 && n < 40; i++) { const u = r() * 30 - 15, v = r() * 64 - 32, [x, y] = XY(u, v); if (x > -7 && x < 11.4 && y > -9.8 && y < 11.6 || Math.abs(y + 15) < 3 || Math.hypot(x - HURDA[0], y - HURDA[1]) < 2.4) continue; n++; const b = .35 + r() * .35; KIRHURDA.agac(S, (t, L, h, q) => cali(L, ['kuru', 'cal', 'diken', 'yavsan'][i & 3], q, b), x, y, .5, i + 70, 6, { sac: .09, bos: 1 }); }
     S.ot(3600, (u, v, d, r, x, y) => !(x > -4 && x < 8.4 && y > -9.4 && y < 6.8) && Math.abs(y + 15) > 2 && NO.n(u * .18, v * .24) > .42 && [r() < .4 ? rgb(150, 134, 88) : rgb(112, 98, 68)]);
   }
 
@@ -114,18 +126,20 @@
   const HALI = [-1.95, -2.3, 2.55, 1.66], KG = [98, 42, 40], KL = [44, 48, 62], KK = [124, 98, 74], TP = [[94, 78, 62], [105, 87, 69], [116, 97, 77], [127, 107, 86], [138, 118, 96]], OTL = [[104, 94, 62], [115, 104, 69], [126, 114, 76], [137, 124, 84], [148, 134, 92]], AVLU = [[132, 113, 90], [142, 122, 98], [153, 132, 107], [163, 142, 116], [170, 149, 122]];
   const hali = (x, y, g) => { const [a, b, c, d] = HALI, e = Math.min(x - a, c - x, y - b, d - y); let q; if (e < .1) q = KL; else if (e < .16) q = KK; else if (e < .4) { const s = (Math.min(x - a, c - x) < Math.min(y - b, d - y) ? y : x) * 2.1, f = Math.abs((s % 1 + 1) % 1 - .5) * 2; q = Math.abs(e - .28) * 11 + f * 1.6 < .8 ? KK : KL; } else if (e < .46) q = KK; else { const X = x - (a + c) / 2, Y = y - (b + d) / 2, f = Math.abs(((X * .9) % 1 + 1) % 1 - .5) + Math.abs(((Y * .9) % 1 + 1) % 1 - .5); q = f < .1 ? KK : f < .2 ? KL : KG; } const n = .86 + NO.n(x * 2.2, y * 2.2) * .2 + g * .04; return q.map(v => v * n); };
   const bez = (x, y) => { const X = x - SOFRA[0], Y = y - SOFRA[1], c = Math.cos(.42), s = Math.sin(.42), p = X * c - Y * s, q = X * s + Y * c, k = Math.max(Math.abs(p), Math.abs(q)); if (k > 1.24) return null; const n = .92 + NO.n(x * 2, y * 2 + 4) * .12; return (k > 1.08 && k < 1.15 || k > .98 && k < 1.02 ? [150, 62, 56] : [196, 186, 166]).map(v => v * n); };
-  const yolY = (x, y) => Math.abs(y + 15 + Math.sin(x * .12) * .9);
   YAYA['tecer-sofra'] = { W, SOFRA, yeri, SOZ };
   yayaSahne('tecer-sofra', {
-    yogun: 2, baslik: 'Yer sofrası', ipucu: 'Soba yanıyor, imam anlatıyor.', mode: 'aksam', sinir: [W.x0 + .9, W.x1 - .4, W.y0 + .4, W.y1 - .9], kamS: [-5, 5, -5, 5], toz: rgb(150, 130, 106), esinti: .4, soguk: 0, buz: 0,
+    yogun: 2, yaprak: .32, baslik: 'Yer sofrası', ipucu: 'Soba yanıyor, imam anlatıyor.', mode: 'aksam', sinir: [W.x0 + .9, W.x1 - .4, W.y0 + .4, W.y1 - .9], kamS: [-5, 5, -5, 5], toz: rgb(150, 130, 106), esinti: .4, soguk: 0, buz: 0,
     vakit: { aksam: { ad: 'Akşam', e: { ...YVS, roof: -1, sun: V.norm([-.6, -.3, .74]), sunC: [.08, .10, .17], sky: [.235, .225, .25], gnd: [.17, .15, .15], lamp: 1, amb: .5, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .26, odak: [W.x0 - .25, W.y0 - .25, W.x1 + .25, W.y1 + .25], odakM: [.82, 4, .8] } } },
     ham(u, v) { const [x, y] = XY(u, v), a = Math.max(W.x0 - .3 - x, x - EV.x1, VR - y, y - EV.y1, 0); return -.42 * smooth(0, .5, a) + (NO.n(u * .2, v * .2) - .5) * .3 * smooth(3, 8, a) + smooth(22, 44, v) * 3; },
     yer(u, v, x, y, d, s, g) {
       if (x > W.x0 && x < W.x1 && y > W.y0 && y < W.y1) { const b = bez(x, y); if (b) return b; const [p, q, r, t] = HALI; if (x > p && x < r && y > q && y < t) return hali(x, y, g); const i = Math.floor(y / .24), f = y / .24 - i, n = NO.n(x * .6 + i * 5, y * .9), k = .78 + NOH((i * 7) & 255, 3) * .2 + (n - .5) * .16 - (f < .16 ? .2 : 0); return [116 * k, 86 * k, 62 * k]; }
-      if (yolY(x, y) < 2 + (NO.n(x * .5, 3) - .5)) return firca(AVLU, u, v, g, .3, .8); if (x > -6.8 && x < 11.2 && y > -9.6 && y < -4.6 || x > 2.4 && x < 5.2 && y > -14 && y < -4.6 || x > 7.2 && x < 9.6 && y > -6 && y < 8) return firca(AVLU, u, v, g, .24, .7).map(c => c * (.92 + NO.n(x * 1.3, y * 1.3) * .1)); return firca(NO.n(u * .1 + 3, v * .14) > .46 ? OTL : TP, u, v, g, .18, .6);
+      // yol ve avlu toprağı ota yumuşak karışır: kenar çizgisi yok, girintili bir geçiş var
+      const A = Math.max(-6.8 - x, x - 11.2, -9.6 - y, y + 4.6, 0), B = Math.max(2.4 - x, x - 5.2, -14 - y, y + 4.6, 0), C = Math.max(7.2 - x, x - 9.6, -6 - y, y - 8, 0), o = NO.n(x * .45, y * .45 + 3) * .6 + NO.n(x * 1.5 + 9, y * 1.5) * .28 + NO.n(x * 4.1, y * 4.1 + 20) * .12 - .5;
+      const yl = 1 - smooth(1.5, 3.5, yolY(x, y) + o * 2.3), av = 1 - smooth(-.2, 2.2, Math.min(A, B, C) + o * 3), k = Math.max(yl, av * .92), ot = firca(NO.n(u * .1 + 3, v * .14) > .46 ? OTL : TP, u, v, g, .18, .6); if (k < .02) return ot;
+      const t = firca(AVLU, u, v, g, .26, .75).map(c => c * (1 + yl * .42)), iz = yl * (1 - smooth(.16, .5, Math.abs(yolY(x, y) - .86) + o * .3)) * .13; return ot.map((c, i) => lerp(c, t[i] * (1 - iz), k));
     },
     kur(S) { duvarlar(S); esya(S); disari(S); },
-    oyuncu: () => ({ x: 1.6, y: -2, h: PI / 2 }), kurD(g, D) { D.ben.gizli = 1; const b = g.park('burunlu', ...UV(-9.9, -13.3), 3.02, TECER.MINIBUS); if (b) b.sonuk = 1; }, olay() { }, kam: () => [0, 0, 1], sesler() { },
+    oyuncu: () => ({ x: 1.6, y: -2, h: PI / 2 }), kurD(g, D) { D.ben.gizli = 1; const b = g.park('burunlu', ...UV(-9.9, -13.3), 3.02, TECER.MINIBUS); if (b) { const [x, y] = XY(2.45, -16.2); b.sonuk = 1; b.p[0] = x; b.p[1] = y; b.p[2] = groundH(x, y) + b.dim.com + .05; } }, olay() { }, kam: () => [0, 0, 1], sesler() { },
     ciz(g, m, soft, L) {
       const t = g.t % SURE, P = g.R.ppm, [x, y] = SOFRA; for (const k of SIRA) otur(m, k, t);
       { const s = Math.sin(t * .4) * .03; m.at(-2.42, 2.2, 0, -.85, q => insan(q, { ...KISI.cu, otur: 1, el: [[.3, -.07, .16], [.28, .08, .15]], egil: .12 + Math.sin(t * 1.3) * .006, bak: .25 + s * 3 + Math.sin(t * .23) * .18 })); } // cu, sedirin köşesinde
