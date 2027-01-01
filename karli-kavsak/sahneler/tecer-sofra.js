@@ -4,7 +4,7 @@
 {
   const PI = Math.PI, GS = { mat: MAT.GOLGESIZ }, W = { x0: -2.9, x1: 2.9, y0: -2.7, y1: 2.7, h: 2.55 }, EV = { x1: 7.4, y1: 6.2 }, AN = 4.5, KAPI = [-.78, .16], VR = -5, SOFRA = [.3, -.3], SOBA = [1.62, 2.2], SEDIR = .78, BACA = [1.82, 3.9, 4.35];
   const BADANA = rgb(198, 190, 176), MAVI = rgb(62, 116, 158), ALT = rgb(104, 138, 138), TAHTA = rgb(112, 82, 60), KOYU = rgb(58, 46, 40), DEMIR = rgb(56, 53, 55), BETON = rgb(146, 138, 128), ODUN = rgb(138, 102, 70), BAKIR = rgb(122, 126, 132), CELIK = rgb(168, 170, 174), BEZ = rgb(206, 196, 176), KRMZ = rgb(128, 44, 42), TEPE = rgb(150, 140, 126);
-  const yolY = (x, y) => Math.abs(y + 15 + Math.sin(x * .12) * .9), HURDA = XY(-5, -14.2);
+  const yolY = (x, y) => Math.abs(y + 15 + Math.sin(x * .12) * .9), MOLOZ = XY(-4.5, -10.6);
   // evin, verandanın ve avlunun üstü: ot bitmez
   const kapali = (x, y) => x > -3.6 && x < EV.x1 + .7 && y > VR - .5 && y < EV.y1 + .6 || x > 1.6 && x < 11 && y > -9.4 && y < -4 || x > 2 && x < 5.6 && y > -14 && y < -4;
   // ağaçlar: [u, v, boy, tür, tohum, yaprak katı]
@@ -60,7 +60,7 @@
     { const [p, s] = C(.35, .56); m.halka([[.252, p, s, .08, .08], [.3, p, s, .11, .11]], rgb(96, 128, 110), {}, 10); disk(m, p, s, .3, .09, rgb(96, 116, 58), 10, GS); } // turşu
     { const [u, v] = [2.5, -.98], A = rgb(140, 150, 162); m.halka([[0, u, v, .24, .24], [.03, u, v, .26, .26]], TON(CELIK, .7), {}, 12); m.halka([[.03, u, v + .06, .11, .11], [.3, u, v + .06, .09, .09], [.36, u, v + .06, .1, .1]], rgb(84, 112, 140), {}, 10); disk(m, u, v + .06, .35, .085, rgb(206, 202, 192), 10, GS); m.beam([u + .1, v + .06, .3], [u + .17, v + .06, .18], .018, .018, A); for (const [a, b] of [[-.1, -.12], [.06, -.15]]) m.halka([[.03, u + a, v + b, .035, .035], [.14, u + a, v + b, .045, .045]], rgb(190, 186, 176), {}, 8); } // ayran sürahisi, tepside bardaklar
   }
-  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }, { p: [-9.2, -15.4, 3.6], c: [.62, .60, .58], r: 6.5, near: 1.6 }); } // sonuncusu minibüsün üstüne düşen ay
+  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }, { p: [-9.2, -15.4, 3.6], c: [.17, .18, .21], r: 6.5, near: 1.6 }); } // sonuncusu minibüsün üstüne düşen ay
 
   // ---- evin kalanı ve avlu ----
   function disari(S) {
@@ -78,15 +78,14 @@
     silindir(m, 7.4, -7, -.45, .1, .34, .32, TON(ODUN, .8), 10); disk(m, 7.4, -7, .11, .32, TON(ODUN, 1.25), 10); for (let i = 0; i < 22; i++) { const x = 6.2 + r() * 2.6, y = -8.1 + r() * 2.2, k = r() * 3.1, l = .1 + r() * .2, z = groundH(x, y); m.beam([x, y, z + .04], [x + Math.cos(k) * l, y + Math.sin(k) * l, z + .06], .05, .04, TON(ODUN, .8 + r() * .5)); }
     // arka: evin ardında büyük ağaçlar, aralarında uzun kuru ot
     for (const [u, v, h, f, sd, k, o] of AGAC) { const [x, y] = XY(u, v); KIRHURDA.agac(S, f, x, y, h, sd, k, o); }
-    for (const [u, v, z, c, rr] of [[-5.6, 9.6, 8, [.40, .44, .54], 9], [1.2, 12.5, 7.5, [.38, .42, .52], 9], [6, 9.5, 7, [.36, .38, .44], 8.5], [-5.6, -16.6, 3.2, [.84, .80, .76], 5.5]]) { const [x, y] = XY(u, v); S.lights.push({ p: [x, y, groundH(x, y) + z], c, r: rr, near: 1.8 }); } // ayın ucu: ağaçlarda ve hurdada
-    const [hx, hy] = HURDA; m.at(hx, hy, groundH(hx, hy), -PI / 2 + .42, t => KIRHURDA.traktor(t));
+    const [hx, hy] = MOLOZ; m.at(hx, hy, groundH(hx, hy), -PI / 4 + .2, t => KIRHURDA.moloz(t, 1.45, 1.35));
     { const P = [], q = rng(61), ek = (x, y, h, n) => { if (!kapali(x, y)) P.push([x, y, h, n]); };
       for (let i = 0; i < 1250; i++) { const u = q() * 17 - 8.5, v = 8.4 + q() * 19, [x, y] = XY(u, v), n = NO.n(u * .32 + 5, v * .2 + 2); if (n > .24) ek(x, y, .5 + n * .9 + q() * .35, 8); }
-      for (let i = 0; i < 46; i++) { const a = q() * 6.28, d = 1.0 + q() * 1.5; ek(hx + Math.cos(a) * d * .8, hy + Math.sin(a) * d, .35 + q() * .6, 9); }
+      for (let i = 0; i < 46; i++) { const a = q() * 6.28, d = 1.6 + q() * 1.0; ek(hx + Math.cos(a) * d * .8, hy + Math.sin(a) * d, .28 + q() * .42, 8); }
       for (let i = 0; i < 420; i++) { const u = q() * 16 - 8, v = -25 + q() * 30, [x, y] = XY(u, v), n = NO.n(u * .4 + 17, v * .3 + 8); if (n > .52 && yolY(x, y) > 2.3) ek(x, y, .18 + (n - .5) * 1.9 * (.5 + q() * .6), 6); }
       KIRHURDA.ot(S, P); }
     for (let i = 0; i < 12; i++) { const x = -3 + (i % 4) * 1.5, y = 7.8 + (i / 4 | 0) * 1.2, g = groundH(x, y); m.beam([x, y, g], [x + r() * .3 - .15, y + r() * .2 - .1, g + 1 + r() * .4], .03, .025, TON(TAHTA, 1.2)); }
-    for (let i = 0, n = 0; i < 500 && n < 40; i++) { const u = r() * 30 - 15, v = r() * 64 - 32, [x, y] = XY(u, v); if (x > -7 && x < 11.4 && y > -9.8 && y < 11.6 || Math.abs(y + 15) < 3 || Math.hypot(x - HURDA[0], y - HURDA[1]) < 2.4) continue; n++; const b = .35 + r() * .35; KIRHURDA.agac(S, (t, L, h, q) => cali(L, ['kuru', 'cal', 'diken', 'yavsan'][i & 3], q, b), x, y, .5, i + 70, 6, { sac: .09, bos: 1 }); }
+    for (let i = 0, n = 0; i < 500 && n < 40; i++) { const u = r() * 30 - 15, v = r() * 64 - 32, [x, y] = XY(u, v); if (x > -7 && x < 11.4 && y > -9.8 && y < 11.6 || Math.abs(y + 15) < 3 || Math.hypot(x - MOLOZ[0], y - MOLOZ[1]) < 2.4) continue; n++; const b = .35 + r() * .35; KIRHURDA.agac(S, (t, L, h, q) => cali(L, ['kuru', 'cal', 'diken', 'yavsan'][i & 3], q, b), x, y, .5, i + 70, 6, { sac: .09, bos: 1 }); }
     S.ot(3600, (u, v, d, r, x, y) => !(x > -4 && x < 8.4 && y > -9.4 && y < 6.8) && Math.abs(y + 15) > 2 && NO.n(u * .18, v * .24) > .42 && [r() < .4 ? rgb(150, 134, 88) : rgb(112, 98, 68)]);
   }
 
