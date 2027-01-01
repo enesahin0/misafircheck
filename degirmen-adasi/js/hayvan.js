@@ -24,7 +24,7 @@ class Critter {
   get s() { return this.boy * this.olcek / 1.95; }
   get label() { return this.is || 'etrafına bakınıyor'; }
   // düz yürüyüş: önü kapalıysa durur
-  walk(dt, v) { const dx = this.tx - this.x, dz = this.tz - this.z, d = Math.hypot(dx, dz); if (d < .12) { this.sp = 0; return true; } this.face += angDiff(this.face, Math.atan2(dx, dz)) * Math.min(1, dt * 8); const nx = this.x + Math.sin(this.face) * v * dt, nz = this.z + Math.cos(this.face) * v * dt; if (kapaliYer(nx, nz) && !kapaliYer(this.x, this.z) || Math.max(Math.abs(nx), Math.abs(nz)) > 12.6) { this.tx = this.x; this.tz = this.z; this.sp = 0; return true; } this.x = nx; this.z = nz; this.sp = v; return false; }
+  walk(dt, v) { const dx = this.tx - this.x, dz = this.tz - this.z, d = Math.hypot(dx, dz); if (d < .12) { this.sp = 0; return true; } this.face += angDiff(this.face, Math.atan2(dx, dz)) * Math.min(1, dt * 8); const nx = this.x + Math.sin(this.face) * v * dt, nz = this.z + Math.cos(this.face) * v * dt; if (kapaliYer(nx, nz) && !kapaliYer(this.x, this.z) || Math.max(Math.abs(nx), Math.abs(nz)) > HALF - .4) { this.tx = this.x; this.tz = this.z; this.sp = 0; return true; } this.x = nx; this.z = nz; this.sp = v; return false; }
   // yol bularak gidiş
   git(dt, x, z, v) {
     if (!this.yol || Math.hypot(x - this.yx, z - this.yz) > .6) { this.yol = findPath(this.x, this.z, x, z) || [[x, z]]; this.yx = x; this.yz = z; } const w = this.yol[0]; if (!w) { this.sp = 0; this.yol = null; return true; }
@@ -43,11 +43,11 @@ class Critter {
   }
   bacak(f, k, A = ['a', 'd'], B = ['b', 'c']) { const w = this.sp ? Math.sin(this.ph * f) * k : 0; for (const i of A) this.parts[i].rotation.x = w; for (const i of B) this.parts[i].rotation.x = -w; return w; }
   put() {
-    const g = this.g; g.scale.setScalar(this.olcek); g.position.set(this.x, this.y + this.air, this.z); if (this.sp && !this.uc && kar.ort > .01) kar.bas(this.x, this.z, .1, .03); if (this.boy < .8 && !this.uc && !this.tepede && Math.abs(this.x) < 12.8 && Math.abs(this.z) < 12.8 && this.y < 3 && Math.abs(this.y - landS(this.x, this.z)) < .3) field.press(this.x, this.z, .42, 70);
+    const g = this.g; g.scale.setScalar(this.olcek); g.position.set(this.x, this.y + this.air, this.z); if (this.sp && !this.uc && kar.ort > .01) kar.bas(this.x, this.z, .1, .03); if (this.boy < .8 && !this.uc && !this.tepede && Math.abs(this.x) < HALF - .2 && Math.abs(this.z) < HALF - .2 && this.y < 3 && Math.abs(this.y - landS(this.x, this.z)) < .3) field.press(this.x, this.z, .42, 70);
     if (this.baz) { const { f, u } = this.baz; _hf.set(...f).normalize(); _hr.set(...u).cross(_hf).normalize(); _hu.copy(_hf).cross(_hr); g.quaternion.setFromRotationMatrix(_hm.makeBasis(_hr, _hu, _hf)); } else g.quaternion.setFromEuler(_e.set(this.egim || 0, this.face, this.yat || 0, 'YXZ'));
   }
 }
-const kapaliYer = (x, z) => nav.blk[Math.floor((z + 13) * 2) * 52 + Math.floor((x + 13) * 2)];
+const kapaliYer = (x, z) => nav.blk[nav.no(x, z)];
 const ses = { yakin(c) { return snd.on && R.zoom < 22 && Math.hypot(c.x - R.target.x, c.z - R.target.z) < R.zoom * .7; },
   yap(c, ad) { if (!this.yakin(c)) return; const k = { mö: ['inek', 1.4], miyav: ['kedi', 1.3], öt: ['horoz', .7] }[ad]; if (k && snd.cal(k[0], k[1], c.yavru || c.olcek < .8 ? 1.3 : 1)) return; const t = (...a) => snd.tone(...a), g = (ms, ...a) => setTimeout(() => snd.tone(...a), ms); ({ mö() { t(150, .5, .05, 'sawtooth', 175); g(400, 170, .8, .05, 'sawtooth', 105); }, mee() { for (let i = 0; i < 5; i++) g(i * 90, 430 - i * 14, .08, .03, 'sawtooth', 390); }, miyav() { t(520, .18, .035, 'triangle', 800); g(150, 780, .28, .035, 'triangle', 430); }, tıs() { for (let i = 0; i < 6; i++) g(i * 35, 3200 + Math.random() * 900, .04, .015, 'square'); }, mırıl() { for (let i = 0; i < 8; i++) g(i * 70, 62, .05, .05, 'triangle'); }, vırak() { t(210, .1, .05, 'square', 130); g(140, 230, .16, .05, 'square', 120); }, baykuş() { t(340, .28, .06, 'sine', 320); g(420, 340, .5, .06, 'sine', 290); }, öt() { g(0, 520, .16, .05, 'square', 640); g(170, 700, .16, .05, 'square', 760); g(350, 860, .5, .06, 'square', 620); }, cik() { for (let i = 0; i < 3; i++) g(i * 80, 2600 + Math.random() * 900, .05, .02, 'triangle', 3400); }, gak() { t(380, .2, .04, 'sawtooth', 260); g(260, 370, .2, .04, 'sawtooth', 250); }, turna() { for (let i = 0; i < 4; i++) g(i * 230, 640 + i % 2 * 90, .16, .025, 'sawtooth', 560); }, hav() { t(300, .1, .08, 'sawtooth', 160); g(190, 280, .12, .08, 'sawtooth', 150); } })[ad]?.(); } };
 

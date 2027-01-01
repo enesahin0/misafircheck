@@ -22,7 +22,7 @@ const segDist = (x, z, ax, az, bx, bz) => {
   return [Math.hypot(x - ax - dx * t, z - az - dz * t), t];
 };
 
-const HALF = 13;                       // ada yarı genişliği
+const HALF = 26, KOY = 13;             // ada yarı genişliği; KOY: ortadaki ilk köyün yarı genişliği
 const time = { t: 0, gun: 1, hour: 16.4, speed: 1, night: 0 };
 
 // Rüzgâr: adanın üstünden geçen gerçek bir alan. Ot, ağaç, kumaş, ip, duman hepsi bunu okur.

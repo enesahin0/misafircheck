@@ -1,7 +1,7 @@
 // Ortaçağ değirmen evi ve çevredeki her şey
 const CO = { plaster: 0xe9d6b0, wood: 0x5b3b2b, wood2: 0x7a5138, plank: 0x9a6d45, light: 0xb98a58, stone: 0x958d86, stone2: 0x7c7678, stone3: 0xaaa095, roof: 0xa9472f, roof2: 0xbf5f38, roof3: 0x8c3a30, iron: 0x3d3d48, cloth: 0xe8e0cf, straw: 0xdcb45a, rope: 0xb29468, glass: 0xffc766, moss: 0x6f8243 };
 const LINE = [[-12.1, 2.7], [-9.2, .3]];
-const nav = { N: 52, blk: new Uint8Array(2704), block(x0, x1, z0, z1, v = 1) { for (let j = Math.floor((z0 + 13) * 2 + .3); j <= Math.floor((z1 + 13) * 2 - .3); j++) for (let i = Math.floor((x0 + 13) * 2 + .3); i <= Math.floor((x1 + 13) * 2 - .3); i++) if (i >= 0 && j >= 0 && i < 52 && j < 52) this.blk[j * 52 + i] = v; } };
+const nav = { N: HALF * 4, blk: new Uint8Array((HALF * 4) ** 2), no(x, z) { return clamp(Math.floor((z + HALF) * 2), 0, this.N - 1) * this.N + clamp(Math.floor((x + HALF) * 2), 0, this.N - 1); }, acik(x, z) { return !this.blk[this.no(x, z)]; }, block(x0, x1, z0, z1, v = 1) { for (let j = Math.floor((z0 + HALF) * 2 + .3); j <= Math.floor((z1 + HALF) * 2 - .3); j++) for (let i = Math.floor((x0 + HALF) * 2 + .3); i <= Math.floor((x1 + HALF) * 2 - .3); i++) if (i >= 0 && j >= 0 && i < this.N && j < this.N) this.blk[j * this.N + i] = v; } };
 const solidBox = (x0, y0, z0, x1, y1, z1, n = true) => { phys.boxes.push([x0, y0, z0, x1, y1, z1]); if (n) nav.block(x0, x1, z0, z1); };
 const house = { cut: 0, cutT: 0, walls: {} };
 
@@ -154,7 +154,7 @@ function buildProps(scene, std) {
   scene.add(new THREE.Mesh(G.build(), std));
   const g = new Geo; for (let i = 0; i < 5; i++) g.box(-.68 + i * .34, .5, 0, .32, 1, .09, i % 2 ? CO.plank : CO.light); g.box(0, 1.05, 0, .12, .9, .1, CO.wood); wheel.gate = new THREE.Mesh(g.build(), std); wheel.gate.position.set(.5, .9, -9); scene.add(wheel.gate);
   // yol engelleri: su, ağaç, kaya, çalı
-  for (let j = 0; j < 52; j++) for (let i = 0; i < 52; i++) { const x = -HALF + (i + .5) * .5, z = -HALF + (j + .5) * .5, k = j * 52 + i, wl = .32 + Math.max(0, (-z - 1) * .055); if (h(x, z) < wl + .03 || h(x, z) > 1.7 || Math.max(Math.abs(x), Math.abs(z)) > 12.4) nav.blk[k] = 1; if (Math.hypot(x - TREE.x, z - TREE.z) < 1.8) nav.blk[k] = 1; for (const b of BUSH) if (Math.hypot(x - b[0], z - b[1]) < b[2]) nav.blk[k] = 1; if (inR(FIELD, x, z)) nav.blk[k] = nav.blk[k] || 0; }
+  for (let j = 0; j < nav.N; j++) for (let i = 0; i < nav.N; i++) { const x = -HALF + (i + .5) * .5, z = -HALF + (j + .5) * .5, k = j * nav.N + i; if (Math.max(Math.abs(x), Math.abs(z)) > 12.9) { const y = h(x, z); if (water.sample(x, z).d > .04 || Math.max(Math.abs(x), Math.abs(z)) > HALF - .7 || Math.hypot(h(x + .25, z) - h(x - .25, z), h(x, z + .25) - h(x, z - .25)) > .62) nav.blk[k] = 1; continue; } const wl = .32 + Math.max(0, (-z - 1) * .055); if (h(x, z) < wl + .03 || h(x, z) > 1.7 || z < -12.4 && x > -3 && x < 6) nav.blk[k] = 1; if (Math.hypot(x - TREE.x, z - TREE.z) < 1.8) nav.blk[k] = 1; for (const b of BUSH) if (Math.hypot(x - b[0], z - b[1]) < b[2]) nav.blk[k] = 1; if (inR(FIELD, x, z)) nav.blk[k] = nav.blk[k] || 0; }
   nav.block(-1.4, 3, .2, 1.2, 0); nav.block(-.7, 3, 6.7, 7.7, 0); phys.posts.push({ x: TREE.x, z: TREE.z, r: 1.3, y0: 0, y1: 6 });
 }
 // yürünen zemin

@@ -99,6 +99,7 @@ const phys = {
         const pn = cn[i] ? vx[i] * cx[i] + vy[i] * cy[i] + vz[i] * cz[i] : 0;
         vx[i] = (x[i] - ox[i]) / h; vy[i] = (y[i] - oy[i]) / h; vz[i] = (z[i] - oz[i]) / h;
         if (pn < -1.1) { const e = -pn * .32; vx[i] += cx[i] * e; vy[i] += cy[i] * e; vz[i] += cz[i] * e; }
+        if (cn[i]) { const q = vx[i] * cx[i] + vy[i] * cy[i] + vz[i] * cz[i], m = Math.max(2.5, -pn * .4); if (q > m) { vx[i] -= cx[i] * (q - m); vy[i] -= cy[i] * (q - m); vz[i] -= cz[i] * (q - m); } } // sıkışan şey fırlamasın, titremesin
       }
     }
   },

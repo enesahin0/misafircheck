@@ -77,7 +77,7 @@ const konusma = {
     
     const kulak = (x, z) => folk.some(p => !P.includes(p) && !this.uyur(p) && Math.hypot(p.x - x, p.z - z) < 3.6);
     // yeri belli olan konuşma: herkes oraya gider
-    if (k.yer) { if (P.some(p => p.mount && p.state !== 'do')) return null; const yer = []; for (let i = 0; i < P.length; i++) { let n = null; for (let q = i ? 1 : 0; q < 7 && !n; q++) { const Y = YER[k.yer], a = Math.atan2(Y[2] - Y[0], Y[3] - Y[1]), [u, v] = [[0, 0], [1, 0], [-1, 0], [.8, -.8], [-.8, -.8], [1.6, 0], [0, -1.1]][q], x = Y[0] + Math.cos(a) * u + Math.sin(a) * v, z = Y[1] - Math.sin(a) * u + Math.cos(a) * v; if (!nav.blk[Math.floor((z + HALF) * 2) * 52 + Math.floor((x + HALF) * 2)] && Math.max(Math.abs(x), Math.abs(z)) < 12.3 && !yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) && !folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .55)) n = [x, z]; } if (!n || !findPath(P[i].x, P[i].z, ...n)) return null; yer.push(n); } if (k.tenha && kulak(...yer[0])) return null; return { oturan: [], giden: P, yer, x: yer[0][0], z: yer[0][1] }; }
+    if (k.yer) { if (P.some(p => p.mount && p.state !== 'do')) return null; const yer = []; for (let i = 0; i < P.length; i++) { let n = null; for (let q = i ? 1 : 0; q < 7 && !n; q++) { const Y = YER[k.yer], a = Math.atan2(Y[2] - Y[0], Y[3] - Y[1]), [u, v] = [[0, 0], [1, 0], [-1, 0], [.8, -.8], [-.8, -.8], [1.6, 0], [0, -1.1]][q], x = Y[0] + Math.cos(a) * u + Math.sin(a) * v, z = Y[1] - Math.sin(a) * u + Math.cos(a) * v; if (!nav.blk[nav.no(x, z)] && Math.max(Math.abs(x), Math.abs(z)) < HALF - .7 && !yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) && !folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .55)) n = [x, z]; } if (!n || !findPath(P[i].x, P[i].z, ...n)) return null; yer.push(n); } if (k.tenha && kulak(...yer[0])) return null; return { oturan: [], giden: P, yer, x: yer[0][0], z: yer[0][1] }; }
     // sır konuşulacaksa başkasının kulağı dibinde olmaz: ikisi de kalkıp tenha bir yere gider
     if (k.tenha && iklim.ortada()) return null;
     if (k.tenha && !k.gece && at.length === P.length && kulak(at[0].x, at[0].z)) {
@@ -88,8 +88,8 @@ const konusma = {
     const c = at.sort((a, b) => k.elNe ? (b.h === k.elNe.bakan) - (a.h === k.elNe.bakan) : (a.inside ? 9 : 0) - (b.inside ? 9 : 0) || Math.random() - .5)[0], giden = P.filter(p => p !== c), yer = []; if (giden.some(p => p.mount)) return null;
     for (const g of giden) {
       let iyi = null, en = 1e9; for (let i = 0; i < 16; i++) {
-        const a = i / 16 * 6.283, r = c.act.p === 'chop' || c.act.p === 'scythe' || c.act.p === 'capa' || c.act.p === 'fish' ? 1.6 : 1.15, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r, q = Math.floor((z + HALF) * 2) * 52 + Math.floor((x + HALF) * 2);
-        if (Math.max(Math.abs(x), Math.abs(z)) > 12.3 || nav.blk[q] || walkY(x, z) < water.sample(x, z).y - .04 && water.sample(x, z).d > .06 || Math.abs(walkY(x, z) - walkY(c.x, c.z)) > .7 || yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) || folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .6)) continue;
+        const a = i / 16 * 6.283, r = c.act.p === 'chop' || c.act.p === 'scythe' || c.act.p === 'capa' || c.act.p === 'fish' ? 1.6 : 1.15, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r, q = nav.no(x, z);
+        if (Math.max(Math.abs(x), Math.abs(z)) > HALF - .7 || nav.blk[q] || walkY(x, z) < water.sample(x, z).y - .04 && water.sample(x, z).d > .06 || Math.abs(walkY(x, z) - walkY(c.x, c.z)) > .7 || yer.some(y => Math.hypot(y[0] - x, y[1] - z) < .8) || folk.some(p => !P.includes(p) && Math.hypot(p.x - x, p.z - z) < .6)) continue;
         const s = Math.hypot(g.x - x, g.z - z) * .4 + Math.abs(angDiff(c.tf ?? c.face, a)) * 1.6 + Math.random() * .5; if (s < en) { en = s; iyi = [x, z]; }
       }
       if (!iyi || !findPath(g.x, g.z, ...iyi)) return null; yer.push(iyi);

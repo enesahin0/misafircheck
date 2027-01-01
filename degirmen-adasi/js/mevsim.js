@@ -34,7 +34,7 @@ for (const k in MEVSIM_BOYA) { if (k !== 'golge') { BOYA[k] = otla(k, karis(BOYA
 
 // Karın derinliği adanın her hücresinde ayrı tutulur: birikir, savrulur, ezilir, erir
 const kar = {
-  N: 130, ort: 0, ust: 0, satir: 0, adam: 0, init() {
+  N: HALF * 10, ort: 0, ust: 0, satir: 0, adam: 0, init() {
     const c = this.N ** 2; this.d = new Float32Array(c); this.iz = new Float32Array(c); this.pay = new Float32Array(c); this.sav = new Float32Array(c); this.data = new Float32Array(c * 4); this.tex = new THREE.DataTexture(this.data, this.N, this.N, THREE.RGBAFormat, THREE.FloatType);
     for (let j = 0; j < this.N; j++) for (let i = 0; i < this.N; i++) {
       const x = water.wx(i), z = water.wx(j), k = j * this.N + i, px = Math.max(HOUSE.x0 - x, x - HOUSE.x1, 0), pz = Math.max(HOUSE.z0 - z, z - HOUSE.z1, 0), ev = Math.hypot(px, pz);
@@ -42,11 +42,11 @@ const kar = {
     }
     this.tex.needsUpdate = true; U.tKar.value = this.tex;
   },
-  at(x, z) { return this.data[(clamp((z + HALF) * 5 | 0, 0, 129) * 130 + clamp((x + HALF) * 5 | 0, 0, 129)) * 4] || 0; },
-  bas(x, z, r, k) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a > 129 || b > 129 || Math.hypot(u, v) > r * 5) continue; const q = b * 130 + a; this.iz[q] = Math.min(1, this.iz[q] + k); } },
-  kure(x, z, r, dt) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a > 129 || b > 129 || Math.hypot(u, v) > r * 5) continue; this.d[b * 130 + a] *= Math.exp(-dt * .5); } },
+  at(x, z) { return this.data[(clamp((z + HALF) * 5 | 0, 0, this.N - 1) * this.N + clamp((x + HALF) * 5 | 0, 0, this.N - 1)) * 4] || 0; },
+  bas(x, z, r, k) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a >= this.N || b >= this.N || Math.hypot(u, v) > r * 5) continue; const q = b * this.N + a; this.iz[q] = Math.min(1, this.iz[q] + k); } },
+  kure(x, z, r, dt) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a >= this.N || b >= this.N || Math.hypot(u, v) > r * 5) continue; this.d[b * this.N + a] *= Math.exp(-dt * .5); } },
   step(dt, I) {
-    const n = this.N, S = 13, d = this.d, w = water.d, taban = iklim.v.kar, yag = I.kar * (I.hava.tavan > .5 ? .05 : .016) * I.hiz, eri = I.T > .5 ? Math.min(.035, .0026 * I.T) * (1 + I.yagmur) : 0, tip = I.tipi, tav = I.hava.tavan || 0, doldur = I.doldur > 0;
+    const n = this.N, S = 20, d = this.d, w = water.d, taban = iklim.v.kar, yag = I.kar * (I.hava.tavan > .5 ? .05 : .016) * I.hiz, eri = I.T > .5 ? Math.min(.035, .0026 * I.T) * (1 + I.yagmur) : 0, tip = I.tipi, tav = I.hava.tavan || 0, doldur = I.doldur > 0;
     for (let s = 0; s < S; s++) {
       const j = this.satir; this.satir = (j + 1) % n;
       for (let i = 0; i < n; i++) {
@@ -88,12 +88,12 @@ const iklim = {
     const R = wind.power * 5.5; this.kt += dt * (.075 + this.kar * .02 + wind.power * .1); this.kx += dt * wind.dx * R; this.kz += dt * wind.dz * R; kar.step(dt, this);
     // şimşek ve gök gürültüsü
     this.cakis = Math.max(0, this.cakis - dt); this.parla = Math.max(0, this.parla - dt * 3.2); if (h.sim && this.kap > .7) { this.sonra -= dt; if (this.sonra < 0) { this.sonra = 2.6 + Math.random() * 6; this.cakis = .3; this.parla = 1; this.cx = Math.random() < .5 ? .08 + Math.random() * .2 : .72 + Math.random() * .2; this.cs = Math.random() * 90; this.gurle = .25 + Math.random() * 1.1; if (dog) dog.scare = 1; } } if (this.gurle > 0 && (this.gurle -= dt) <= 0) snd.gok();
-    if (this.dolu > .2) for (let i = 0; i < 4; i++) if (Math.random() < this.dolu) fx.spawn(10, rr2(12.6), 9 + Math.random() * 3, rr2(12.6), wind.dx * 1.5, -9, wind.dz * 1.5, 3.4, .05 + Math.random() * .06, 0xf2f6fa);
+    if (this.dolu > .2) for (let i = 0; i < 4; i++) if (Math.random() < this.dolu) fx.spawn(10, R.target.x + rr2(14), 9 + Math.random() * 3, R.target.z + rr2(14), wind.dx * 1.5, -9, wind.dz * 1.5, 3.4, .05 + Math.random() * .06, 0xf2f6fa);
   },
   boyat() { const M = MEVSIM_BOYA, w = this.w, uB = boya.uni.uB.value; for (const k in M) { const b = BOYA[k], o = uB[B_ID[k]]; let x = 0, y = 0, z = 0; for (let i = 0; i < 4; i++) { const c = M[k][i] || b; x += c[0] * w[i]; y += c[1] * w[i]; z += c[2] * w[i]; } o.set(x, y, z); } },
   uygula() {
     const v = this.v, u = (k, ...a) => a.length > 1 ? U[k].value.set(...a) : U[k].value = a[0]; this.boyat(); u('uKar', kar.ust); u('uKarY', clamp(this.kar * .7) * .75); u('uKir', this.kir); u('uBuz', this.buz); u('uSarkit', this.sarkit); u('uCamur', v.camur * (1 - this.buz)); u('uKap', this.kap); u('uIsi', this.isi * (1 - time.night)); u('uGok', this.gok * (1 - time.night) * (1 - this.kap));
-    u('uYap', v.yap, v.cic, this.w[2], this.w[0]); u('uOt', v.ot, v.otc, v.bug, v.bugy); const p = v.cic; u('uDok', lerp(.66, .92, p), lerp(.38, .80, p), lerp(.15, .78, p), v.dok); u('uSis', this.sis, this.tipi, this.kar, this.yagmur); u('uYagis', this.yagmur, this.kar, this.kt, this.tipi); u('uKay', this.kx % 26, this.kz % 26); u('uSimsek', this.cx || 0, this.cs || 0, this.cakis);
+    u('uYap', v.yap, v.cic, this.w[2], this.w[0]); u('uOt', v.ot, v.otc, v.bug, v.bugy); const p = v.cic; u('uDok', lerp(.66, .92, p), lerp(.38, .80, p), lerp(.15, .78, p), v.dok); u('uSis', this.sis, this.tipi, this.kar, this.yagmur); u('uYagis', this.yagmur, this.kar, this.kt, this.tipi); u('uKay', this.kx % 52, this.kz % 52); u('uSimsek', this.cx || 0, this.cs || 0, this.cakis);
     const f = fishing.st !== 'off' && this.buz > .45; u('uDelik', f ? phys.x[fishing.b] : 0, f ? phys.z[fishing.b] : 0, f ? .55 : 0); R.final.uniforms.uFlash.value = this.parla * (.35 + .65 * Math.abs(Math.sin(time.t * 13))) * .6;
     fx.rain.visible = this.yagmur > .03; fx.kar.visible = this.kar > .03; house.bahce.position.y = -(1 - v.bah) * .55; house.bahce.visible = v.bah > .05; kar.adamM.visible = kar.adam > .04; kar.adamM.scale.setScalar(.35 + .65 * kar.adam);
   },

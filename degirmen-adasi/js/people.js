@@ -1,12 +1,14 @@
 // Ada halkı: yol bulma, günlük program, elle yazılmış pozlar
-function findPath(ax, az, bx, bz) {     // 0.5 birimlik ızgarada A*
-  const N = 52, c = v => clamp(Math.floor((v + HALF) * 2), 0, 51), free = (i, j) => i >= 0 && j >= 0 && i < N && j < N && !nav.blk[j * N + i];
-  const near = (i, j) => { if (free(i, j)) return [i, j]; for (let r = 1; r < 7; r++) { let b, bd = 99; for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) if (free(i + u, j + v)) { const d = u * u + v * v; if (d < bd) { bd = d; b = [i + u, j + v]; } } if (b) return b; } return [i, j]; };
-  const [si, sj] = near(c(ax), c(az)), [ti, tj] = near(c(bx), c(bz)), G = new Float32Array(N * N).fill(1e9), F = new Int32Array(N * N).fill(-1), open = [[0, sj * N + si]]; G[sj * N + si] = 0; const T = tj * N + ti, done = new Uint8Array(N * N);
-  while (open.length) { let m = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[m][0]) m = i; const k = open[m][1]; open[m] = open[open.length - 1]; open.pop(); if (done[k]) continue; done[k] = 1; if (k === T) break; const i = k % N, j = k / N | 0; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { if (!u && !v || !free(i + u, j + v) || (u && v && (!free(i + u, j) || !free(i, j + v)))) continue; const q = (j + v) * N + i + u, x = (i + u + .5) / 2 - HALF, z = (j + v + .5) / 2 - HALF, g = G[k] + Math.hypot(u, v) * (inR(FIELD, x, z) ? 1.6 : navCost[q]); if (g < G[q]) { G[q] = g; F[q] = k; open.push([g + Math.hypot(ti - i - u, tj - j - v) * .55, q]); } } }
-  if (F[T] < 0 && T !== sj * N + si) return null; const P = []; for (let k = T; k >= 0; k = F[k]) P.push([(k % N + .5) / 2 - HALF, ((k / N | 0) + .5) / 2 - HALF]); P.reverse(); P[P.length - 1] = [bx, bz]; if (P.length > 2) P.shift(); return P;
+function findPath(ax, az, bx, bz) {     // 0.5 birimlik ızgarada A*, ikili yığınla
+  const N = nav.N, c = v => clamp(Math.floor((v + HALF) * 2), 0, N - 1), B = nav.blk, free = (i, j) => i >= 0 && j >= 0 && i < N && j < N && !B[j * N + i];
+  const near = (i, j) => { if (free(i, j)) return [i, j]; for (let r = 1; r < 9; r++) { let b, bd = 999; for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) if (free(i + u, j + v)) { const d = u * u + v * v; if (d < bd) { bd = d; b = [i + u, j + v]; } } if (b) return b; } return [i, j]; };
+  const [si, sj] = near(c(ax), c(az)), [ti, tj] = near(c(bx), c(bz)), T = tj * N + ti, S = sj * N + si, { G, F, D, yK, yP } = yolB; G.fill(1e9); F.fill(-1); D.fill(0); let n = 0;
+  const it = (k, p) => { let i = n++; while (i) { const u = i - 1 >> 1; if (yP[u] <= p) break; yK[i] = yK[u]; yP[i] = yP[u]; i = u; } yK[i] = k; yP[i] = p; }, al = () => { const k = yK[0], lk = yK[--n], lp = yP[n]; let i = 0; for (;;) { let u = i * 2 + 1; if (u >= n) break; if (u + 1 < n && yP[u + 1] < yP[u]) u++; if (yP[u] >= lp) break; yK[i] = yK[u]; yP[i] = yP[u]; i = u; } yK[i] = lk; yP[i] = lp; return k; };
+  G[S] = 0; it(S, 0); while (n) { const k = al(); if (D[k]) continue; D[k] = 1; if (k === T) break; const i = k % N, j = k / N | 0; for (let v = -1; v < 2; v++) for (let u = -1; u < 2; u++) { if (!u && !v || !free(i + u, j + v) || u && v && (!free(i + u, j) || !free(i, j + v))) continue; const q = k + v * N + u, g = G[k] + (u && v ? 1.4142 : 1) * navCost[q]; if (g < G[q] && n < yK.length) { G[q] = g; F[q] = k; it(q, g + Math.hypot(ti - i - u, tj - j - v) * .55); } } }
+  if (F[T] < 0 && T !== S) return null; const P = []; for (let k = T; k >= 0; k = F[k]) P.push([(k % N + .5) / 2 - HALF, ((k / N | 0) + .5) / 2 - HALF]); P.reverse(); P[P.length - 1] = [bx, bz]; if (P.length > 2) P.shift(); return P;
 }
-let navCost;
+const yolB = (n => ({ G: new Float32Array(n), F: new Int32Array(n), D: new Uint8Array(n), yK: new Int32Array(n * 5), yP: new Float32Array(n * 5) }))((HALF * 4) ** 2);
+let navCost = new Float32Array(nav.N ** 2); const yolUcuz = () => { const N = nav.N; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i + .5) / 2 - HALF, z = (j + .5) / 2 - HALF; navCost[j * N + i] = izW(x, z) > .4 ? .55 : inR(FIELD, x, z) ? 1.6 : 1.15; } };
 
 class Person {
   constructor(d, scene, std) {
@@ -94,7 +96,7 @@ const fireSeat = (a, r = 1.55) => { const x = FIRE.x + Math.cos(a) * r, z = FIRE
 
 function buildFolk(scene, std) {
   eylem.std = std; R_sahne = scene; halk.std = std; halk.scene = scene;
-  navCost = new Float32Array(2704); for (let j = 0; j < 52; j++) for (let i = 0; i < 52; i++) navCost[j * 52 + i] = pathW((i + .5) / 2 - HALF, (j + .5) / 2 - HALF) > .4 ? .55 : 1.15;
+  yolUcuz();
   fishing.init(scene, std);
   const F = HOUSE.floor, bed = (x, z, n = 'uyuyor') => ({ n, a: [x, z + 1], go: 'yatmaya gidiyor', p: 'sleep', d: 40, on: p => { p.x = x; p.z = z + .85; }, y: F + .56, off: p => { p.x = x + .1; p.z = z + 1.4; }, hold: () => !(time.hour > 5.8 && time.hour < 20), tick: (p, dt) => { if (Math.random() < dt * .7 && house.cut > .5) fx.spawn(7, x, F + 1.1, z - .7, 0, .3, 0, 1.6, .1, 0xcfd8ff); } });
   const steam = (x, y, z, dt, r) => { if (Math.random() < dt * r) fx.spawn(2, x, y, z, 0, .4, 0, 1.4, .1); };
