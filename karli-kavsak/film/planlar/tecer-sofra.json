@@ -1,0 +1,25 @@
+{
+  "ad": "Yer sofrası",
+  "boy": "9:16",
+  "altyazi": false,
+  "cekimler": [
+    {
+      "sahne": "tecer-sofra",
+      "vakit": "aksam",
+      "an": 0,
+      "sure": 136.3,
+      "k": [
+        4.5
+      ],
+      "bak": [
+        0,
+        0
+      ],
+      "isik": {
+        "ruzgar": 1.2
+      },
+      "gir": "karart",
+      "cik": "karart"
+    }
+  ]
+}

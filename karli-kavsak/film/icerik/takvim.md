@@ -10,3 +10,4 @@ Durum: `fikir` → `plan` → `onay` → `çekildi` → `paylaşıldı`. Tarihi 
 | 4 | Saat dört | Peronda sis | | Otogar, yoğun sis | fikir | | |
 | 5 | Aynı yer | Garda bir gece | | Gar, akşamdan şafağa | fikir | | |
 | 6 | Yolda | İlk kar | | Geçit, ilk kar | fikir | | |
+| 7 | Tecer | Siyah horoz | `tecer-sofra.json` | Köy evi, sonbahar gecesi | çekildi | | Ses: kullanıcının senaryosu, yapay seslendirme |
