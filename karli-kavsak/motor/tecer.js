@@ -11,6 +11,8 @@ const TECER = {
     kemal: { ust: rgb(46, 58, 104), alt: rgb(54, 54, 62), bas: rgb(40, 34, 32), sakal: rgb(70, 58, 52), mont: 1 },
     hasan: { ust: rgb(108, 108, 74), alt: rgb(60, 60, 58), bas: rgb(160, 156, 150), sakal: rgb(206, 202, 194), ten: rgb(222, 150, 124), mont: 1 }
   },
+  // İlyas'ın minibüsü: bütün sahnelerde aynı sarı, eski köy minibüsü
+  MINIBUS: { no: 11, yas: 1, renk: rgb(214, 166, 44) },
   // Ahşap elektrik direği: iki fincan, tel bir sonrakine sarkarak gider. P: [u, v] listesi
   direkler(S, P, h = 7) {
     const TEL = (SN.yogun || 1) < 1 ? .05 : .03;

@@ -32,7 +32,7 @@
     },
     trafik: null, sesler(g, S) { S.ort('ruzgar', .3); },
     sBul(u, v) { const [x, y] = XY(u, v); return yolda(ARZ, x, y)[1]; },
-    basla(g) { const b = g.player = g.araba('eski', this.sBul(-9, -24), 1, 5, { no: 11, yas: 2, hiz: 5.4, serit: 0, renk: rgb(222, 214, 192) }); b.lights = true; b.sonuk = 1; g.yasam.kuslar(9, 9, 9, { c: rgb(40, 38, 46), h: 10, R: 7 }); },
+    basla(g) { const b = g.player = g.araba('burunlu', this.sBul(-9, -24), 1, 5, { ...TECER.MINIBUS, hiz: 5.4, serit: 0 }); b.lights = true; b.sonuk = 1; g.yasam.kuslar(9, 9, 9, { c: rgb(40, 38, 46), h: 10, R: 7 }); },
     yasa(g, dt) { const b = g.player; if (b.v && Math.hypot(b.v[0], b.v[1]) > 1.5 && g.rnd() < dt * 9) { const p = b.at([-2.7, g.rnd() * 1.6 - .8, 0]); g.puff([p[0], p[1], groundH(p[0], p[1]) + .15], 1, KAR, .5, .5, .5, 2.6); } },
     folk() { }
   };

@@ -44,7 +44,7 @@
     },
     sesler(g, S) { S.ort('ruzgar', .16); S.ort('gece', .08); },
     basla(g) {
-      const b = g.player = g.park('eski', ...UV(KX + 3.4, Y0 - 3), 3.3, { no: 11, yas: 2, renk: rgb(222, 214, 192) }) || { p: [0, 0, 0], v: [0, 0, 0], vehicle: {} }; b.sonuk = 1; const T = TECER.KIM, K = (x, y, h, o, e = {}) => g.kisi.push({ x, y, h, o: { ...o }, rol: 1, ...e });
+      const b = g.player = g.park('burunlu', ...UV(KX + 3.4, Y0 - 3), 3.3, TECER.MINIBUS) || { p: [0, 0, 0], v: [0, 0, 0], vehicle: {} }; b.sonuk = 1; const T = TECER.KIM, K = (x, y, h, o, e = {}) => g.kisi.push({ x, y, h, o: { ...o }, rol: 1, ...e });
       const saf = (t, o) => insan(t, { ...o, egil: .03, bak: 0, el: [[.19, -.02, .27, .05, -.3, .26], [.17, .03, .31, .05, .3, .28]] }); // el bağlamış, başı önde
       [['ilyas', -3.25, .06], ['yunus', -2.2, -.05], ['kemal', -1.1, .07], ['hasan', .02, -.02], ['tahir', 1.12, .05], ['mahmut', 2.2, -.06]].forEach(([k, x, d]) => K(x, d, -Math.PI / 2 + d * .8, T[k], { f: k === 'kemal' ? (t, o) => olcekli(t, 1.07, q => saf(q, o)) : k === 'hasan' ? (t, o) => olcekli(t, .95, q => saf(q, o)) : saf })); K(-.4, -2.05, -Math.PI / 2, T.imam, { f: saf });
     },

@@ -54,7 +54,7 @@
     { const [p, s] = C(.35, .56); m.halka([[.252, p, s, .08, .08], [.3, p, s, .11, .11]], rgb(96, 128, 110), {}, 10); disk(m, p, s, .3, .09, rgb(96, 116, 58), 10, GS); } // turşu
     { const [u, v] = [2.5, -.98], A = rgb(140, 150, 162); m.halka([[0, u, v, .24, .24], [.03, u, v, .26, .26]], TON(CELIK, .7), {}, 12); m.halka([[.03, u, v + .06, .11, .11], [.3, u, v + .06, .09, .09], [.36, u, v + .06, .1, .1]], rgb(84, 112, 140), {}, 10); disk(m, u, v + .06, .35, .085, rgb(206, 202, 192), 10, GS); m.beam([u + .1, v + .06, .3], [u + .17, v + .06, .18], .018, .018, A); for (const [a, b] of [[-.1, -.12], [.06, -.15]]) m.halka([[.03, u + a, v + b, .035, .035], [.14, u + a, v + b, .045, .045]], rgb(190, 186, 176), {}, 8); } // ayran sürahisi, tepside bardaklar
   }
-  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }); }
+  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }, { p: [-9.2, -15.4, 3.6], c: [.62, .60, .58], r: 6.5, near: 1.6 }); } // sonuncusu minibüsün üstüne düşen ay
 
   // ---- evin kalanı ve avlu ----
   function disari(S) {
@@ -125,7 +125,7 @@
       if (yolY(x, y) < 2 + (NO.n(x * .5, 3) - .5)) return firca(AVLU, u, v, g, .3, .8); if (x > -6.8 && x < 11.2 && y > -9.6 && y < -4.6 || x > 2.4 && x < 5.2 && y > -14 && y < -4.6 || x > 7.2 && x < 9.6 && y > -6 && y < 8) return firca(AVLU, u, v, g, .24, .7).map(c => c * (.92 + NO.n(x * 1.3, y * 1.3) * .1)); return firca(NO.n(u * .1 + 3, v * .14) > .46 ? OTL : TP, u, v, g, .18, .6);
     },
     kur(S) { duvarlar(S); esya(S); disari(S); },
-    oyuncu: () => ({ x: 1.6, y: -2, h: PI / 2 }), kurD(g, D) { D.ben.gizli = 1; const b = g.park('eski', ...UV(-9.9, -13.3), 3.02, { no: 11, yas: 2, renk: rgb(222, 214, 192) }); if (b) b.sonuk = 1; }, olay() { }, kam: () => [0, 0, 1], sesler() { },
+    oyuncu: () => ({ x: 1.6, y: -2, h: PI / 2 }), kurD(g, D) { D.ben.gizli = 1; const b = g.park('burunlu', ...UV(-9.9, -13.3), 3.02, TECER.MINIBUS); if (b) b.sonuk = 1; }, olay() { }, kam: () => [0, 0, 1], sesler() { },
     ciz(g, m, soft, L) {
       const t = g.t % SURE, P = g.R.ppm, [x, y] = SOFRA; for (const k of SIRA) otur(m, k, t);
       { const s = Math.sin(t * .4) * .03; m.at(-2.42, 2.2, 0, -.85, q => insan(q, { ...KISI.cu, otur: 1, el: [[.3, -.07, .16], [.28, .08, .15]], egil: .12 + Math.sin(t * 1.3) * .006, bak: .25 + s * 3 + Math.sin(t * .23) * .18 })); } // cu, sedirin köşesinde
