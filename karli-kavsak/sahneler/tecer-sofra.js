@@ -60,7 +60,7 @@
     { const [p, s] = C(.35, .56); m.halka([[.252, p, s, .08, .08], [.3, p, s, .11, .11]], rgb(96, 128, 110), {}, 10); disk(m, p, s, .3, .09, rgb(96, 116, 58), 10, GS); } // turşu
     { const [u, v] = [2.5, -.98], A = rgb(140, 150, 162); m.halka([[0, u, v, .24, .24], [.03, u, v, .26, .26]], TON(CELIK, .7), {}, 12); m.halka([[.03, u, v + .06, .11, .11], [.3, u, v + .06, .09, .09], [.36, u, v + .06, .1, .1]], rgb(84, 112, 140), {}, 10); disk(m, u, v + .06, .35, .085, rgb(206, 202, 192), 10, GS); m.beam([u + .1, v + .06, .3], [u + .17, v + .06, .18], .018, .018, A); for (const [a, b] of [[-.1, -.12], [.06, -.15]]) m.halka([[.03, u + a, v + b, .035, .035], [.14, u + a, v + b, .045, .045]], rgb(190, 186, 176), {}, 8); } // ayran sürahisi, tepside bardaklar
   }
-  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }, { p: [-9.2, -15.4, 3.6], c: [.17, .18, .21], r: 6.5, near: 1.6 }); } // sonuncusu minibüsün üstüne düşen ay
+  function ampul(S) { S.lights.push({ p: [SOFRA[0], SOFRA[1] + .1, 2.8], c: [1.02, .72, .44], r: 7, near: 1.6 }, { p: [SOBA[0] + .2, SOBA[1] - .8, .5], c: [.46, .19, .07], r: 2, near: .3 }, { p: [-1.9, 1.4, 2.2], c: [.30, .21, .13], r: 3.2, near: .8 }, { p: [1.9, -1.4, 2.2], c: [.24, .17, .10], r: 3.2, near: .8 }, { p: [-9.2, -15.4, 3.6], c: [.10, .11, .13], r: 6.5, near: 1.6 }); } // sonuncusu minibüsün üstüne düşen ay
 
   // ---- evin kalanı ve avlu ----
   function disari(S) {
@@ -128,7 +128,7 @@
   YAYA['tecer-sofra'] = { W, SOFRA, yeri, SOZ };
   yayaSahne('tecer-sofra', {
     yogun: 2, yaprak: .32, baslik: 'Yer sofrası', ipucu: 'Soba yanıyor, imam anlatıyor.', mode: 'aksam', sinir: [W.x0 + .9, W.x1 - .4, W.y0 + .4, W.y1 - .9], kamS: [-5, 5, -5, 5], toz: rgb(150, 130, 106), esinti: .4, soguk: 0, buz: 0,
-    vakit: { aksam: { ad: 'Akşam', e: { ...YVS, roof: -1, sun: V.norm([-.6, -.3, .74]), sunC: [.08, .10, .17], sky: [.235, .225, .25], gnd: [.17, .15, .15], lamp: 1, amb: .5, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .26, odak: [W.x0 - .25, W.y0 - .25, W.x1 + .25, W.y1 + .25], odakM: [.82, 4, .8] } } },
+    vakit: { aksam: { ad: 'Akşam', e: { ...YVS, roof: -1, sun: V.norm([-.6, -.3, .74]), sunC: [.08, .10, .17], sky: [.235, .225, .25], gnd: [.17, .15, .15], lamp: 1, amb: .5, doy: 1, sis: [0, 0, 0, 0], sisA: [60, 90, -99, -98], vig: .26, odak: [W.x0 - .25, W.y0 - .25, W.x1 + .25, W.y1 + .25], odakM: [.5, 6, .72] } } },
     ham(u, v) { const [x, y] = XY(u, v), a = Math.max(W.x0 - .3 - x, x - EV.x1, VR - y, y - EV.y1, 0); return -.42 * smooth(0, .5, a) + (NO.n(u * .2, v * .2) - .5) * .3 * smooth(3, 8, a) + smooth(22, 44, v) * 3; },
     yer(u, v, x, y, d, s, g) {
       if (x > W.x0 && x < W.x1 && y > W.y0 && y < W.y1) { const b = bez(x, y); if (b) return b; const [p, q, r, t] = HALI; if (x > p && x < r && y > q && y < t) return hali(x, y, g); const i = Math.floor(y / .24), f = y / .24 - i, n = NO.n(x * .6 + i * 5, y * .9), k = .78 + NOH((i * 7) & 255, 3) * .2 + (n - .5) * .16 - (f < .16 ? .2 : 0); return [116 * k, 86 * k, 62 * k]; }
