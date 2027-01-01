@@ -12,7 +12,7 @@ const TECER = {
     hasan: { ust: rgb(108, 108, 74), alt: rgb(60, 60, 58), bas: rgb(160, 156, 150), sakal: rgb(206, 202, 194), ten: rgb(222, 150, 124), mont: 1 }
   },
   // İlyas'ın minibüsü: bütün sahnelerde aynı sarı, eski köy minibüsü
-  MINIBUS: { no: 11, yas: 1, renk: rgb(232, 194, 50) },
+  MINIBUS: { no: 11, yas: 4, renk: rgb(224, 190, 66) },
   // Ahşap elektrik direği: iki fincan, tel bir sonrakine sarkarak gider. P: [u, v] listesi
   direkler(S, P, h = 7) {
     const TEL = (SN.yogun || 1) < 1 ? .05 : .03;

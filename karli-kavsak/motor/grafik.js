@@ -82,6 +82,17 @@ vec3 c=vC,n=normalize(vN);float e=vM.y*uEm;int m=int(vM.x+.5);
           vec3 pas=mix(vec3(.42,.21,.11),vec3(.27,.14,.09),step(.5,b)),ast=r<.4?vec3(.52,.51,.49):r<.7?vec3(.47,.25,.20):vec3(.40,.44,.38);
           if(m==20)c*=!ust&&abs(z-.66)<.1?1.16:1.;
           else if(m==21){if(!ust)c=mix(c,vec3(.44,.37,.29),.6*smoothstep(.95,.2,z)*(.5+a));else c*=.94+.09*step(.5,a);if(k>.972)c=mix(c,ast,.7);}
+          else if(m==24){ // güneşte yanmış köy aracı: boya solgun, kenarlar paslı, tavan ve kaput kavlamış
+            float x=vU.x-s*17.-8.5,mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));bool gri=mx-mn<.1;vec2 p=floor(vU*11.+.01)/11.;float A=vn(p*1.1+s*3.),B=vn(p*3.1+7.),C=vn(p*6.7+23.),D=h1(vec3(p*11.,s+2.));
+            vec3 tebesir=vec3(g)*vec3(1.17,1.07,.72),astar=vec3(.50,.40,.32)*(.88+.2*D),ps=mix(vec3(.46,.24,.12),vec3(.34,.17,.09),step(.5,C))*(.84+.3*D),koyu=vec3(.20,.11,.08);
+            if(!gri){c=mix(c,tebesir,.58+.14*step(.5,A));c*=.95+.06*step(.46,B);}
+            if(ust){float y=z-10.,u=vn(p*1.25+41.)*.56+B*.28+C*.16+.09*(1.-y*y)-.03;if(!gri){vec3 ym=vec3(.72,.67,.54);if(u>.43)c=mix(c,ym,.34);if(u>.485)c=mix(c,ym,.72);if(u>.57)c=vec3(.61,.55,.46)*(.95+.08*D);if(u>.645)c=mix(astar,ym,.25);if(u>.695)c=ps;}
+              if(abs(y)>.80&&B*.6+C*.4>.62)c=ps;}
+            else{float ty=min(abs(x-1.68),abs(x+1.36)),hal=smoothstep(.74,.48,length(vec2(ty,z-.37))),es=smoothstep(.95,.52,z),kus=smoothstep(.17,.03,abs(z-1.47)),der=smoothstep(.15,.02,min(abs(x-.45),abs(x+.75)));
+              float d=A*.24+B*.48+C*.28+(gri?.10:.17*hal+.15*es+.12*kus+.08*der)-.735;
+              if(!gri&&z<1.46&&vn(vec2(p.x*7.,s+5.))>.66)c=mix(c,ps,.20*smoothstep(.7,1.45,z)+.05); // camdan süzülen pas
+              if(!gri&&z<1.)c=mix(c,vec3(.40,.33,.25),.34*smoothstep(1.,.5,z)*(.5+A));
+              if(d>-.03&&!gri)c=mix(c,vec3(.72,.66,.50),.5);if(d>0.)c=astar;if(d>.028)c=ps;if(d>.13)c=koyu;}}
           else{bool h=m==23;c=mix(c,vec3(g)*1.04,(h?.42:.3)*step(.42,a));if(!ust)c=mix(c,vec3(.36,.29,.22),.35*smoothstep(.8,.2,z));
             float d=ust?t-(h?.50:.60):b*.62+(1.-min(z,1.6))*.42-(h?.42:.56);if(d>0.)c=ast*(.86+.2*k);if(d>(h?.05:.07))c=pas*(.8+.5*k);if(d<=0.&&k>(h?.93:.965))c=k>.98?pas:ast;
             if(!ust&&z>.3&&vn(vec2(q.x*5.,s))>.70&&b>.4)c=mix(c,pas,.42);} // pas akıntısı
