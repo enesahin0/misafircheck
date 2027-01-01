@@ -121,7 +121,7 @@ function buildFolk(scene, std) {
 }
 const food = { on: null, duck: 0, koyun: null }, fire = { fuel: .4 };
 let chopI = 0;
-function chop(p) { const k = Math.floor(p.ph / 1.7), t = p.ph % 1.7; if (t > .88 && p.ck !== k) { p.ck = k; const x = -10.1, z = -2, y = landH(x, z) + .72; for (const s of [-1, 1]) phys.place(dyn.logs[chopI++ % dyn.logs.length].b, x + s * .16, y, z, s * (1.5 + Math.random()), 1.7 + Math.random(), -.3 + rr2(.9)); for (let i = 0; i < 9; i++) fx.spawn(5, x, y, z, rr2(2.2), 1.5 + Math.random() * 2, rr2(2.2), 2.5, .05, pick([0xe0ba85, 0xc9985e])); p.count++; snd.thock(p); } }
+function chop(p) { const k = Math.floor(p.ph / 1.7), t = p.ph % 1.7; if (t > .88 && p.ck !== k) { p.ck = k; const x = -10.1, z = -2, y = landH(x, z) + .72; for (const s of [-1, 1]) phys.place(dyn.logs[chopI++ % dyn.logs.length].b, x + s * .16, y, z, s * (1.5 + Math.random()), 1.7 + Math.random(), -.3 + rr2(.9)); for (let i = 0; i < 9; i++) fx.spawn(5, x, y, z, rr2(2.2), 1.5 + Math.random() * 2, rr2(2.2), 2.5, .05, pick([0xe0ba85, 0xc9985e])); p.count++; snd.balta(); } }
 
 // Olta: kamıştan sarkan gerçek ip, suda yüzen mantar
 const fishing = {

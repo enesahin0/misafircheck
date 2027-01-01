@@ -380,7 +380,8 @@ Sevilen ya da taşınan eşya günlük hayata karışır: Bankta oturulur, damad
 - Kamera piksel ızgarasına kilitlidir, kaydırırken kenarlar titremez.
 - Gölge, kenar çizgisi, su yansıması, sis, kar, ateş ışığı ve fener haleleri vardır.
 - Zayıf cihazda su yansıması kendiliğinden kapanır.
-- **Bütün sesler oyunun içinde üretilir**, hazır ses dosyası yoktur: rüzgâr, dere, yağmur, gök gürültüsü, kuş, cırcır böceği, hayvanlar, lavta. Konuşanların da kendi tonu vardır.
+- **On kayıtlı ses vardır:** dere, rüzgâr, ateş, yağmur, gök gürültüsü, inek, horoz, kedi, balta ve lavta ezgisi. Ses düğmesine ilk basılınca iner (yaklaşık 2,4 MB). Düzeyleri dünyaya bağlıdır: fırtınada rüzgâr yükselir, su kapağı inince dere yavaş yavaş kısılır, donunca susar, ateşe yaklaşınca çıtırtısı artar.
+- **Kalan sesleri oyun kendisi üretir:** kuşlar, cırcır böceği, koyun, köpek, kurbağa, baykuş, dolu ve konuşanların tonu. Kayıtlar inemezse on sesin yerine de bunlar çalar, yalnız ateşin yerine çalacak ses yoktur.
 
 ## 15. Kayıt
 
@@ -452,7 +453,7 @@ Sevilen ya da taşınan eşya günlük hayata karışır: Bankta oturulur, damad
 | `js/land.js`, `js/physics.js`, `js/dyn.js` | Arazi, su, fizik, tutulabilen eşyalar |
 | `js/flora.js`, `js/house.js` | Ot, buğday, ağaç, ev ve çevresi |
 | `js/render.js`, `js/fx.js`, `js/boya.js` | Piksel görüntü, parçacıklar, boyalar |
-| `js/sound.js` | Sesler |
+| `js/sound.js`, `ses/` | Sesler ve ses kayıtları |
 | `js/core.js`, `js/main.js` | Ortak araçlar, oyun döngüsü, dokunma, arayüz |
 | `metin/` | Bütün konuşmalar ve işler. Yazım kuralları `metin/OKU.md` içinde |
 | `dene.js` | Metin denetimi |
