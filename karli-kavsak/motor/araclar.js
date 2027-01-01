@@ -84,20 +84,21 @@ function yeniOtobus(a = rgb(224, 226, 230)) {
 }
 // Eski köy minibüsü: kısa kaput, köşeli yüksek kasa, yuvarlak farlar, geniş ızgara, tepede demir portbagaj
 function burunlu(boya) {
-  const L = 4.9, W = 1.96, h = L / 2, hw = W / 2, s = new Shape(), K = shade(boya, .66), A = shade(boya, 1.08), KR = rgb(150, 148, 142), DM = rgb(74, 62, 56), BY = rgb(255, 244, 214), TU = rgb(224, 112, 34), ust = [[-h, 1.2], [1.3, 1.2], [1.5, 1.17], [2.2, 1.1], [h, 1.0]];
-  s.grid([-h, -2.1, -.66, .44, 1.34, 2.2, h], [-1, -.6, .6, 1], [0, .14, .62, .7, 1], (x, y, w) => { const u = x === h ? 1 : x === 2.2 ? .25 : x === -h ? .5 : 0; return [x - (w < .1 && x === h ? .06 : 0), y * hw * (1 - .05 * u) * (w > .95 ? .96 : 1), lerp(.4, prof(ust, x), w)]; },
-    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i > 3 ? { c: j === 1 ? A : boya } : boya) : f === 'sag' || f === 'sol' ? (j === 0 ? K : j === 2 ? shade(boya, .84) : boya) : f === 'on' ? (j === 0 ? PLASTIK : boya) : j === 0 ? PLASTIK : boya);
-  s.grid([-2.4, -2.2, -1.5, -1.43, -.74, -.58, .36, .5, 1.16, 1.42], [-1, -.84, .84, 1], [0, .1, .7, 1], (x, y, w) => [x - Math.max(0, x - .5) * .62 * w + (x < -2.3 ? w * .1 : 0), y * lerp(hw * .96, hw * .82, w), lerp(1.17, 2.1, w)],
-    (f, i, j) => f === 'alt' ? null : f === 'ust' ? A : f === 'sag' || f === 'sol' ? (j === 1 && [1, 3, 5, 7].includes(i) ? (i === 7 ? CAM2 : CAM) : boya) : j === 1 && i === 1 ? { c: f === 'on' ? CAM2 : CAM, tag: 'cam' } : boya);
+  const L = 4.8, W = 1.98, h = L / 2, hw = W / 2, B = 1.4, T = 2.42, s = new Shape(), K = shade(boya, .7), A = shade(boya, 1.07), KR = rgb(150, 148, 142), DM = rgb(74, 62, 56), BY = rgb(255, 244, 214), TU = rgb(224, 112, 34), ust = [[-h, B], [1.5, B], [1.62, 1.24], [2.15, 1.18], [h, 1.08]];
+  s.grid([-h, -2.2, -.7, .56, 1.5, 1.62, 2.15, h], [-1, -.6, .6, 1], [0, .1, .55, .6, 1], (x, y, w) => { const u = x === h ? 1 : x === 2.15 ? .3 : x === -h ? .5 : 0; return [x, y * hw * (1 - .05 * u) * (w > .95 ? .98 : 1), lerp(.42, prof(ust, x), w)]; },
+    (f, i, j) => f === 'alt' ? ALTI : f === 'ust' ? (i > 4 && j === 1 ? A : boya) : f === 'sag' || f === 'sol' ? (j === 0 ? K : j === 2 ? shade(boya, .84) : boya) : j === 0 ? PLASTIK : boya);
+  // kasa: yanları dike yakın, tavan kenarı yuvarlak, ön camı az yatık
+  s.grid([-2.38, -2.2, -1.5, -1.43, -.78, -.64, .42, .56, 1.28, 1.52], [-1, -.86, .86, 1], [0, .08, .62, .84, 1], (x, y, w) => [x - Math.max(0, x - .56) * .46 * w + (x < -2.3 ? Math.max(0, w - .6) * .3 : 0), y * hw * (w > .9 ? .8 : lerp(.98, .91, w)), lerp(B - .02, T, w)],
+    (f, i, j) => f === 'alt' ? null : f === 'ust' ? A : f === 'sag' || f === 'sol' ? (j === 1 && [1, 3, 5, 7].includes(i) ? (i === 7 ? CAM2 : CAM) : j === 3 ? A : boya) : j === 1 && i === 1 ? { c: f === 'on' ? CAM2 : CAM, tag: 'cam' } : j === 3 ? A : boya);
   // yüz: ızgara, farlar, sinyaller, tampon, plaka
-  const o = { temiz: 1 }; s.box(2.43, -.62, .6, 2.485, .62, .84, KR, o); for (const z of [.645, .735]) s.box(2.48, -.56, z, 2.5, .56, z + .045, PLASTIK, o); s.box(2.42, -.6, .88, 2.475, .6, .96, PLASTIK, o);
-  for (const [y, t] of [[-.79, 'farR'], [.79, 'farL']]) { s.box(2.4, y - .15, .78, 2.48, y + .15, 1.07, KR, o); s.box(2.47, y - .1, .83, 2.53, y + .1, 1.03, BY, { tag: t }); s.box(2.42, y - .08, .62, 2.5, y + .08, .74, TU, o); }
-  s.box(2.42, -1, .4, 2.6, 1, .54, KR, o); s.box(2.59, -.24, .41, 2.62, .24, .53, rgb(222, 220, 210), o); s.box(-2.58, -.98, .42, -2.42, .98, .54, KR, o); for (const y of [-.84, .84]) s.box(-2.49, y - .07, .78, -2.43, y + .07, 1.02, rgb(226, 40, 34), { tag: 'stop' });
-  for (const y of [-1, 1]) { const e = (a, b) => [Math.min(y * a, y * b), Math.max(y * a, y * b)], [a, b] = e(.94, 1.16), [c, d] = e(.97, 1.0); s.box(1.5, a, 1.2, 1.56, b, 1.25, PLASTIK, o); s.box(1.46, ...[e(1.06, 1.2)[0], 1.22], 1.54, e(1.06, 1.2)[1], 1.42, KR, o); s.box(.56, c, 1.04, .72, d, 1.08, KR, o); for (const x of [.44, -.66]) s.box(x - .012, c, .48, x + .012, d - y * 0, 1.18, K, o); }
-  // portbagaj: iki sıra ray, ayaklar, tabanda çıtalar
-  for (const [x0, x1, y] of [[-2.1, .5, -.66], [-2.1, .5, .66]]) { for (const z of [2.2, 2.38]) s.box(x0, y - .025, z, x1, y + .025, z + .045, DM, o); for (let x = x0; x <= x1 + .01; x += .52) s.box(x - .025, y - .025, 2.06, x + .025, y + .025, 2.4, DM, o); } for (const x of [-2.1, .5]) for (const z of [2.2, 2.38]) s.box(x - .025, -.66, z, x + .025, .66, z + .045, DM, o); for (let x = -1.72; x < .4; x += .42) s.box(x - .03, -.66, 2.19, x + .03, .66, 2.23, DM, o);
-  camurluk(s, [1.52, -1.42], hw, .36, .4);
-  return { s, L, W, H: 2.12, paint: boya, m: 1900, com: .76, wb: [1.52, -1.42], track: .86, jant: 1, r: .36, sag: .18, damp: .18, rest: .44, power: 4.6, vmax: 25 };
+  const o = { temiz: 1 }, N = h; s.box(N - .02, -.64, .62, N + .035, .64, .86, KR, o); for (const z of [.665, .755]) s.box(N + .03, -.58, z, N + .05, .58, z + .045, PLASTIK, o); s.box(N - .03, -.62, .91, N + .025, .62, 1.0, PLASTIK, o);
+  for (const [y, t] of [[-.8, 'farR'], [.8, 'farL']]) { s.box(N - .05, y - .15, .84, N + .03, y + .15, 1.13, KR, o); s.box(N + .02, y - .1, .89, N + .08, y + .1, 1.09, BY, { tag: t }); s.box(N - .03, y - .08, .64, N + .05, y + .08, .77, TU, o); }
+  s.box(N - .03, -1, .42, N + .15, 1, .55, KR, o); s.box(N + .14, -.24, .43, N + .17, .24, .54, rgb(222, 220, 210), o); s.box(-N - .13, -.98, .42, -N + .03, .98, .54, KR, o); for (const y of [-.86, .86]) s.box(-N - .04, y - .07, .8, -N + .02, y + .07, 1.06, rgb(226, 40, 34), { tag: 'stop' });
+  for (const y of [-1, 1]) { const e = (a, b) => [Math.min(y * a, y * b), Math.max(y * a, y * b)], [a, b] = e(.94, 1.14), [c, d] = e(.97, 1.01), [u, v] = e(1.05, 1.17); s.box(1.5, a, 1.4, 1.56, b, 1.45, PLASTIK, o); s.box(1.47, u, 1.43, 1.55, v, 1.66, KR, o); s.box(.64, c, 1.2, .8, d, 1.24, KR, o); for (const x of [.49, -.71]) s.box(x - .012, c, .5, x + .012, d, B, K, o); }
+  // portbagaj: alçak iki ray, ayaklar, tabanda çıtalar
+  const R0 = -2.0, R1 = .3, Z = [T + .06, T + .2]; for (const y of [-.62, .62]) { for (const z of Z) s.box(R0, y - .022, z, R1, y + .022, z + .04, DM, o); for (let x = R0; x <= R1 + .01; x += .575) s.box(x - .022, y - .022, T - .03, x + .022, y + .022, T + .22, DM, o); } for (const x of [R0, R1]) for (const z of Z) s.box(x - .022, -.62, z, x + .022, .62, z + .04, DM, o); for (let x = R0 + .46; x < R1 - .1; x += .46) s.box(x - .025, -.62, T + .05, x + .025, .62, T + .085, DM, o);
+  camurluk(s, [1.72, -1.34], hw, .34, .42);
+  return { s, L, W, H: T, paint: boya, m: 1900, com: .8, wb: [1.72, -1.34], track: .86, jant: 1, r: .34, sag: .17, damp: .18, rest: .44, power: 4.6, vmax: 25 };
 }
 const TAHTA = rgb(134, 100, 66), YUKLER = [null, [rgb(206, 172, 96), .62], [rgb(150, 106, 66), .4], [rgb(92, 104, 78), .5], [rgb(176, 78, 60), .34]]; // saman, kasa, branda, tuğla
 function pikap(paint, o = {}) { // önde kabin, arkada açık kasa; kasada yük
