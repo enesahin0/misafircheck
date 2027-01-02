@@ -22,7 +22,7 @@ const ESKI = (() => {
 
   // Toros: uzun alçak kaput, eğik ön cam, arkaya dik inen cam ve alçalan bagaj; yanda belirgin kat çizgisi, siyah çepeçevre tampon, dört yuvarlak far
   function toros(q, o = {}) {
-    const C = o.renk || rgb(214, 212, 200), SI = rgb(36, 36, 37), SIY = rgb(26, 26, 27), CAM = rgb(52, 62, 66), CAMA = rgb(132, 146, 148), TOZ = rgb(128, 118, 100), U = TON(C, 1.05), CZ = TON(C, .6), alt = C.map((v, i) => lerp(v, TOZ[i], .22) * .98), SB = SI.map((v, i) => lerp(v, TOZ[i], .16));
+    const C = o.renk || rgb(214, 212, 200), SI = rgb(56, 57, 58), FT = TON(C, .74), FTL = rgb(84, 90, 92), SIY = rgb(26, 26, 27), YN = rgb(104, 104, 100), CAM = rgb(52, 62, 66), CAMA = rgb(132, 146, 148), TOZ = rgb(128, 118, 100), U = TON(C, 1.05), CZ = TON(C, .8), alt = C.map((v, i) => lerp(v, TOZ[i], .22) * .98), SB = SI.map((v, i) => lerp(v, TOZ[i], .16));
     govde(q, [[-2.10, .30, .71, .86, .70, .75, .66], [-2.0, .26, .73, .90, .76, .80, .69], [-1.5, .24, .74, 1.03, .77, .81, .71], [-1.1, .24, .745, 1.0, .77, .81, .71], [.9, .24, .735, .985, .77, .81, .71], [1.6, .25, .69, .875, .76, .80, .68], [2.03, .28, .665, .785, .73, .775, .63], [2.11, .32, .655, .755, .71, .75, .61]], alt, C, U);
     q.box(-1.9, -.62, .15, 1.9, .62, .28, SIY);
     const ZB = 1.0, YE = z => lerp(.712, .57, (z - ZB) / .43), TK = [[-1.03, 1.455], [.02, 1.47], [.40, 1.415]], TU = [[-.97, 1.495], [.0, 1.512], [.32, 1.458]]; // tavan kenarı ve tavan
@@ -30,35 +30,34 @@ const ESKI = (() => {
       const n = V.norm([0, s, .33]), P = (x, z, k = 0) => [x, s * (YE(z) + k), z], W = (a, b, c, d, col, k = .012, em = 0) => q.quad(P(a[0], a[1], k), P(b[0], b[1], k), P(c[0], c[1], k), P(d[0], d[1], k), col, { n, emis: em });
       W([-1.5, 1.02], [.02, .98], [.02, 1.47], [-1.03, 1.455], C, 0); W([.02, .98], [.88, .97], [.40, 1.415], [.02, 1.47], C, 0);
       W([-1.02, 1.005], [-.25, 1.0], [-.25, 1.40], [-.79, 1.395], CAM, .012, .02); W([-.10, 1.0], [.69, .995], [.33, 1.36], [-.10, 1.40], CAM, .012, .02); // arka ve ön kapı camı
-      W([-.74, 1.07], [-.60, 1.07], [-.60, 1.37], [-.68, 1.37], CAMA, .016, .03); W([-.02, 1.07], [.10, 1.07], [.10, 1.37], [-.02, 1.37], CAMA, .016, .03);
-      W([-1.44, 1.06], [-1.12, 1.055], [-1.12, 1.12], [-1.38, 1.125], SIY, .014); // arka direkteki ızgara
-      for (let i = 0; i < 2; i++) { const a = TK[i], b = TK[i + 1], c = TU[i + 1], d = TU[i]; q.quad(P(a[0], a[1]), P(b[0], b[1]), [c[0], s * .48, c[1]], [d[0], s * .48, d[1]], U, { n: V.norm([0, s * .6, .8]) }); q.quad(P(a[0], a[1] - .05, .014), P(b[0], b[1] - .05, .014), P(b[0], b[1] + .025, .014), P(a[0], a[1] + .025, .014), SI, { n }); } // tavan oluğu: ince siyah çizgi
-      W([.80, .985], [.90, .985], [.43, 1.43], [.35, 1.43], SI, .014);
+      W([-1.44, 1.06], [-1.12, 1.055], [-1.12, 1.12], [-1.38, 1.125], FTL, .014); // arka direkteki ızgara
+      for (let i = 0; i < 2; i++) { const a = TK[i], b = TK[i + 1], c = TU[i + 1], d = TU[i]; q.quad(P(a[0], a[1]), P(b[0], b[1]), [c[0], s * .48, c[1]], [d[0], s * .48, d[1]], U, { n: V.norm([0, s * .6, .8]) }); q.quad(P(a[0], a[1] - .05, .014), P(b[0], b[1] - .05, .014), P(b[0], b[1] + .025, .014), P(a[0], a[1] + .025, .014), FT, { n }); } // tavan oluğu: ince siyah çizgi
+      W([.80, .985], [.90, .985], [.43, 1.43], [.35, 1.43], FT, .014);
       // yan yüz: kapı araları, kolları, siyah çıta ve eşik
       const A = (x, z) => [x, s * (z < .74 ? lerp(.772, .818, (z - .24) / .5) : lerp(.818, .722, (z - .74) / .25)), z], G = (x0, x1, z0, z1, c) => q.quad(A(x0, z0), A(x1, z0), A(x1, z1), A(x0, z1), c, { n: [0, s, 0] });
-      for (const x of [-1.11, -.175, .88]) { G(x, x + .025, .34, .74, TON(alt, .62)); G(x, x + .025, .74, .985, CZ); } G(-2.0, 2.0, .728, .75, TON(C, .86));
-      for (const x of [-.86, .03]) { const y = [s * .755, s * .79]; q.box(x, Math.min(...y), .885, x + .2, Math.max(...y), .925, SI); q.box(x - .03, Math.min(...y), .89, x, Math.max(...y), .92, rgb(190, 190, 186)); }
-      { const y = [s * .78, s * .825]; q.box(-.80, Math.min(...y), .455, 1.0, Math.max(...y), .515, SI); q.box(-.84, Math.min(...y), .19, 1.02, Math.max(...y), .325, SB); }
-      { const y = [s * .74, s * .93]; q.box(.64, Math.min(...y), 1.0, .73, Math.max(...y), 1.11, SI); } // ayna
-      for (const x of [-1.18, 1.36]) { davlumbaz(q, x, .31, .41, s * .822, s, TON(alt, 1.04)); davlumbaz(q, x, .31, .365, s * .828, s, SIY); teker(q, x, s * .84, .3, .2, rgb(250, 252, 250), s, 1); }
+      for (const x of [-1.11, -.175, .88]) { G(x, x + .025, .34, .74, TON(alt, .8)); G(x, x + .025, .74, .985, CZ); } G(-2.0, 2.0, .728, .75, TON(C, .86));
+      for (const x of [-.86, .03]) { const y = [s * .755, s * .79]; q.box(x, Math.min(...y), .885, x + .2, Math.max(...y), .925, TON(C, .62)); }
+      { const y = [s * .76, s * .808]; q.box(-.80, Math.min(...y), .455, 1.0, Math.max(...y), .515, YN); q.box(-.84, Math.min(...y), .19, 1.02, Math.max(...y), .325, YN); }
+      { const y = [s * .74, s * .90]; q.box(.66, Math.min(...y), 1.0, .73, Math.max(...y), 1.09, rgb(84, 86, 86)); } // ayna
+      for (const x of [-1.18, 1.36]) { davlumbaz(q, x, .31, .41, s * .822, s, TON(alt, 1.04)); davlumbaz(q, x, .31, .365, s * .824, s, SIY); teker(q, x, s * .828, .3, .2, rgb(250, 252, 250), s, 1); }
       // köşeleri saran tampon uçları
-      for (const [x0, x1, z0, z1] of [[1.74, 2.14, .25, .55], [-2.14, -1.55, .33, .58]]) { const y = [s * .70, s * .832]; q.box(x0, Math.min(...y), z0, x1, Math.max(...y), z1, SB, { top: TON(SI, 1.35) }); }
+      for (const [x0, x1, z0, z1] of [[1.74, 2.14, .25, .55], [-2.14, -1.55, .33, .58]]) { const y = [s * .70, s * .815]; q.box(x0, Math.min(...y), z0, x1, Math.max(...y), z1, TON(YN, .8), { top: TON(YN, .9) }); }
     }
     for (let i = 0; i < 2; i++) { const a = TU[i], b = TU[i + 1]; q.quad([a[0], -.48, a[1]], [b[0], -.48, b[1]], [b[0], .48, b[1]], [a[0], .48, a[1]], TON(C, 1.08)); }
     q.quad([.40, -.57, 1.415], [.40, .57, 1.415], [.32, .48, 1.458], [.32, -.48, 1.458], U, { n: V.norm([.5, 0, .86]) }); q.quad([-1.03, .57, 1.455], [-1.03, -.57, 1.455], [-.97, -.48, 1.495], [-.97, .48, 1.495], U, { n: V.norm([-.6, 0, .8]) });
     for (const on of [1, 0]) { // ön ve arka cam: siyah fitil içinde cam
       const s = on ? 1 : -1, [x0, z0, x1, z1] = on ? [.90, .98, .40, 1.415] : [-1.52, 1.025, -1.03, 1.455], n = V.norm([s * (z1 - z0), 0, Math.abs(x0 - x1)]), a = [x0, -.69 * s, z0], b = [x0, .69 * s, z0], c = [x1, .57 * s, z1], d = [x1, -.57 * s, z1]; q.quad(a, b, c, d, C, { n }); const Y = yuz(q, a, b, c, d, n);
-      Y(.03, .97, .05, .96, .01, SIY); Y(.07, .93, .12, .90, .014, CAM, .02, .004); Y(.20, .36, .34, .86, .018, CAMA, .03); Y(.40, .45, .34, .86, .018, CAMA, .03); if (on) { Y(.14, .46, .12, .17, .03, SIY); Y(.56, .88, .12, .17, .03, SIY); }
+      Y(.04, .96, .06, .95, .01, FTL); Y(.07, .93, .12, .90, .014, CAM, .02, .004); Y(.20, .36, .34, .86, .018, CAMA, .03); Y(.40, .45, .34, .86, .018, CAMA, .03); if (on) { Y(.14, .46, .12, .17, .03, SIY); Y(.56, .88, .12, .17, .03, SIY); }
     }
-    const kz = x => x < 1.6 ? lerp(.985, .875, (x - .9) / .7) : lerp(.875, .785, (x - 1.6) / .43); for (const s of [-1, 1]) for (const [x0, x1] of [[.95, 1.6], [1.6, 2.02]]) q.quad([x0, s * .6 - .012, kz(x0) + .006], [x1, s * .575 - .012, kz(x1) + .006], [x1, s * .575 + .012, kz(x1) + .006], [x0, s * .6 + .012, kz(x0) + .006], TON(C, .78), { n: [0, 0, 1] });
+    const kz = x => x < 1.6 ? lerp(.985, .875, (x - .9) / .7) : lerp(.875, .785, (x - 1.6) / .43); for (const s of [-1, 1]) for (const [x0, x1] of [[.95, 1.6], [1.6, 2.02]]) q.quad([x0, s * .6 - .012, kz(x0) + .006], [x1, s * .575 - .012, kz(x1) + .006], [x1, s * .575 + .012, kz(x1) + .006], [x0, s * .6 + .012, kz(x0) + .006], TON(C, .9), { n: [0, 0, 1] });
     // ön yüz: siyah ızgara, dört yuvarlak far, tampon, sinyaller, plaka
     q.box(2.08, -.73, .53, 2.14, .73, .725, SIY); q.box(2.13, -.40, .545, 2.15, .40, .71, rgb(20, 20, 21)); q.box(2.15, -.03, .59, 2.17, .03, .67, rgb(200, 202, 200));
     for (const s of [-1, 1]) for (const y of [.47, .662]) { daire(q, 2.155, s * y, .628, .09, rgb(70, 72, 74)); daire(q, 2.17, s * y, .628, .062, rgb(226, 230, 226), .12); }
-    q.box(2.08, -.832, .28, 2.25, .832, .54, SB, { top: TON(SI, 1.35) }); for (const s of [-1, 1]) { q.box(2.24, Math.min(s * .52, s * .60), .40, 2.262, Math.max(s * .52, s * .60), .46, rgb(210, 210, 204)); q.box(2.24, Math.min(s * .60, s * .74), .40, 2.262, Math.max(s * .60, s * .74), .46, rgb(206, 104, 40)); }
+    q.box(2.08, -.815, .28, 2.25, .815, .54, SB, { top: TON(SI, 1.35) }); for (const s of [-1, 1]) { q.box(2.24, Math.min(s * .52, s * .60), .40, 2.262, Math.max(s * .52, s * .60), .46, rgb(210, 210, 204)); q.box(2.24, Math.min(s * .60, s * .74), .40, 2.262, Math.max(s * .60, s * .74), .46, rgb(206, 104, 40)); }
     q.box(2.24, -.27, .31, 2.264, .27, .42, rgb(206, 206, 200));
     // arka yüz: siyah bagaj ağzı, stoplar, tampon, plaka
-    q.box(-2.18, -.74, .58, -2.07, .74, .865, SI); for (const s of [-1, 1]) { const y = [s * .42, s * .72]; q.box(-2.2, Math.min(...y), .59, -2.17, Math.max(...y), .67, rgb(164, 36, 30)); q.box(-2.2, Math.min(...y), .675, -2.17, Math.max(...y), .74, rgb(196, 104, 44)); }
-    q.box(-2.24, -.832, .33, -2.08, .832, .575, SB, { top: TON(SI, 1.35) }); q.box(-2.2, -.27, .61, -2.17, .27, .72, rgb(206, 206, 200));
+    q.box(-2.18, -.74, .58, -2.07, .74, .865, SI, { top: TON(C, .9) }); for (const s of [-1, 1]) { const y = [s * .42, s * .72]; q.box(-2.2, Math.min(...y), .59, -2.17, Math.max(...y), .67, rgb(164, 36, 30)); q.box(-2.2, Math.min(...y), .675, -2.17, Math.max(...y), .74, rgb(196, 104, 44)); }
+    q.box(-2.24, -.815, .33, -2.08, .815, .575, SB, { top: TON(SI, 1.35) }); q.box(-2.2, -.27, .61, -2.17, .27, .72, rgb(206, 206, 200));
   }
 
   function cip(q, o = {}) {

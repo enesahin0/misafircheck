@@ -5,7 +5,7 @@
   const EKIN = T5([74, 84, 58], [104, 114, 78]), EKIN2 = T5([88, 90, 62], [118, 118, 82]), TOPR = T5([104, 92, 74], [140, 126, 102]), YAS = T5([78, 104, 48], [122, 148, 74]), KOYU = T5([72, 60, 50], [104, 88, 72]), SAP = T5([132, 120, 86], [172, 158, 116]), KURU = T5([104, 88, 60], [142, 122, 84]), ASFT = [[112, 110, 104], [117, 115, 109], [122, 120, 113], [127, 125, 118], [132, 129, 122]];
   const YV = u => 14.15 - u * .34 + .004 * u * u, UST = (u, v) => v - YV(u); // yolun ortası: soldan sağa iner
   // Çeşme: alçak, harçsız taş duvar; oluktan akan su önünde geniş bir gölcük olur, çevresi yaş ve yeşil.
-  const YARI = 2.3, ARAC = [['toros', .12, 9.6, -1.44, rgb(206, 206, 196)], ['toros', 2.9, 10.15, -1.53, rgb(222, 219, 204)], ['cip', 5.68, 9.25, -1.63]]; // [tür, u, v, yön, renk]
+  const YARI = 2.3, ARAC = [['toros', .12, 9.6, -1.44, rgb(202, 196, 178)], ['toros', 2.9, 10.15, -1.53, rgb(214, 207, 188)], ['cip', 5.68, 9.25, -1.63]]; // [tür, u, v, yön, renk]
   const DV = u => 9.65 - .5 * (u + 4.8), duvA = Math.atan2(-.5, 1) - PI / 4, SU = [-4.8, 7.2], GOLET = (u, v) => Math.hypot((u - SU[0]) / 1.95, (v - SU[1]) / 1.9), OLUK = -4.65, DUS = [-5.05, 8.86]; // duvar çizgisi, gölcük, oluk, suyun düştüğü yer
   function cesmeTas(S) {
     const m = S.m, r = rng(61), T = [[104, 110, 118], [122, 126, 130], [88, 94, 104], [136, 134, 128]].map(c => rgb(...c));
@@ -18,7 +18,7 @@
     S.posts.push({ x: XY(-4.8, DV(-4.8))[0], y: XY(-4.8, DV(-4.8))[1], r: 1, h: 2 });
   }
   const aracIz = (u, v) => { let k = 9; for (const [, cu, cv] of ARAC) k = Math.min(k, Math.hypot((u - cu) / 1.6, (v - cv) / 3)); return k; }; // aracın bastığı, çiğnenmiş yer
-  function aracKoy(S) { ARAC.forEach(([tur, u, v, yon, renk], i) => { const [x, y] = XY(u, v); S.m.id = 201 + i; S.m.at(x, y, groundH(x, y), yon - PI / 4, q => ESKI[tur](q, { renk })); S.m.id = 0; S.posts.push({ x, y, r: 1.2, h: 2 }); }); }
+  function aracKoy(S) { ARAC.forEach(([tur, u, v, yon, renk], i) => { const [x, y] = XY(u, v); S.m.id = 110 + i; S.m.at(x, y, groundH(x, y), yon - PI / 4, q => ESKI[tur](q, { renk })); S.m.id = 0; S.posts.push({ x, y, r: 1.2, h: 2 }); }); }
   YAYA.tarla = { YV };
   yayaSahne('tarla', {
     yogun: 2, yaprak: .42, sallan: .6, baslik: 'Tarla', ipucu: 'Sabah. Rüzgâr var, kimse konuşmuyor.', mode: 'gun', sinir: [-12, 12, -12, 12], kamS: [-6, 6, -6, 6], toz: rgb(150, 140, 120), esinti: .5, soguk: 0, buz: 0, yari: 2.5, banket: .4, sev: 5, serit: .7,
