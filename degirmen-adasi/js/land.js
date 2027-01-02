@@ -10,7 +10,7 @@ const AGEV = { x: 9.6, z: -3.7, y: 5.6, mx: 11.3 };
 
 function carve(h, x, z, line, w) {
   for (let i = 0; i < line.length - 1; i++) {
-    const a = line[i], b = line[i + 1], [d, t] = segDist(x, z, a[0], a[1], b[0], b[1]);
+    const a = line[i], b = line[i + 1], R = w * 2.3; if (x < a[0] - R && x < b[0] - R || x > a[0] + R && x > b[0] + R || z < a[1] - R && z < b[1] - R || z > a[1] + R && z > b[1] + R) continue; const [d, t] = segDist(x, z, a[0], a[1], b[0], b[1]);
     if (d > w * 2.3) continue;
     const bed = lerp(a[2], b[2], t) + d * d * .12;
     h = Math.min(h, lerp(bed, Math.max(h, bed), sstep(w * .75, w * 2.1, d)));
@@ -19,7 +19,7 @@ function carve(h, x, z, line, w) {
 }
 // köyün dışındaki yeni toprak: tepeler, düzlük, derenin çıktığı sırt
 const TEPE = [[1.5, -17.2, 4.6, 2.3], [-19.5, -19, 8.5, 3.1], [-23, -11, 5, 1.4], [18, -20, 8, 1.7], [22, -6, 5, 1], [-20.5, 17, 7, 1.2], [8, 21.5, 6, .9]];
-function disari(h, x, z, m) { let e = (noise2(x * .13 + 31, z * .13 + 11) - .5) * .7 + (noise2(x * .45 + 3, z * .45 + 21) - .5) * .25; for (const [a, b, r, y] of TEPE) e += y * (1 - sstep(r * .15, r, Math.hypot(x - a, z - b) + (noise2(x * .5 + a, z * .5) - .5) * 1.6)); return Math.max(.42, h + e * m); }
+function disari(h, x, z, m) { let e = (noise2(x * .13 + 31, z * .13 + 11) - .5) * .7 + (noise2(x * .45 + 3, z * .45 + 21) - .5) * .25; for (const [a, b, r, y] of TEPE) if (Math.hypot(x - a, z - b) < r + .8) e += y * (1 - sstep(r * .15, r, Math.hypot(x - a, z - b) + (noise2(x * .5 + a, z * .5) - .5) * 1.6)); return Math.max(.42, h + e * m); }
 function landH(x, z) {
   let h = .62 + (noise2(x * .28 + 7, z * .28 + 3) - .5) * .42 + (noise2(x * .9, z * .9) - .5) * .08;
   const hs = 1 - sstep(0, 5.2, Math.hypot((x - 1.8) * .8, z + 13)); h += hs * 2.5;          // kaynak tepesi
@@ -51,7 +51,14 @@ const water = {
     this.ak = Int32Array.from(act); this.src = []; const j0 = Math.round((-12.7 + HALF) / this.S); // su yalnız yatağında hesaplanır
     for (let j = j0; j < j0 + 4; j++) for (let i = 0; i < n; i++) if (Math.abs(this.wx(i) - 1.5) < .55) this.src.push(j * n + i);
     this.tex = new THREE.DataTexture(this.data, n, n, THREE.RGBAFormat, THREE.FloatType);
+    this.durul();
+  },
+  // suyun yatağına oturması uzun hesap ister; sonucu cihazda saklanır, arazi değişmedikçe yeniden hesaplanmaz
+  durul() {
+    const A = this.ak, m = A.length; let h = m; for (let c = 0; c < m; c += 3) h = (h * 31 + Math.round(this.b[A[c]] * 1e5)) | 0;
+    try { const [k, o, v] = JSON.parse(localStorage.getItem('degirmen-su') || '[]'); if (k === h) { const s = atob(v), B = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) B[i] = s.charCodeAt(i); const F = new Float32Array(B.buffer); if (F.length === m * 5 && o.every(Number.isFinite) && F.every(Number.isFinite)) { ['d', 'fx', 'fz', 'vx', 'vz'].forEach((q, j) => { for (let c = 0; c < m; c++) this[q][A[c]] = F[j * m + c]; }); [this.out, this.outV, this.outLevel] = o; return; } } } catch { }
     for (let i = 0; i < 1500; i++) this.step(1 / 60);
+    try { const F = new Float32Array(m * 5); ['d', 'fx', 'fz', 'vx', 'vz'].forEach((q, j) => { for (let c = 0; c < m; c++) F[j * m + c] = this[q][A[c]]; }); const B = new Uint8Array(F.buffer); let s = ''; for (let i = 0; i < B.length; i += 8192) s += String.fromCharCode(...B.subarray(i, i + 8192)); localStorage.setItem('degirmen-su', JSON.stringify([h, [this.out, this.outV, this.outLevel], btoa(s)])); } catch { }
   },
   wx(i) { return -HALF + (i + .5) * this.S; },
   gi(x) { return clamp((x + HALF) / this.S - .5, 0, this.N - 1.001); },

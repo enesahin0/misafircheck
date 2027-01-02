@@ -415,6 +415,8 @@ Sevilen ya da taşınan eşya günlük hayata karışır: Bankta oturulur, damad
 - Ada **yalnızca o cihazın tarayıcısında** kayıtlıdır. İnternette bir hesap ya da sunucu yoktur.
 - Ömür kaydı yaklaşık 20 saniyede bir ve sayfadan çıkarken, konuşmalar her konuşmanın sonunda kaydedilir.
 - En çok 420 olay ve 1200 konuşma saklanır. Yer dolunca önce önemsiz olaylar silinir.
+- Suyun oturmuş hâli de cihazda saklanır. Silinirse oyun onu baştan hesaplar, yalnız açılış biraz uzar.
+- Öylece izlerken saniyede 30, dokununca 60 kare çizilir. Kapalı evlerin içi ve görünmeyen ağaçlar çizilmez.
 - Tarayıcı verisi silinirse ada da gider. Yedek alma henüz yoktur.
 
 ## 16. Kurallar ve sınırlar

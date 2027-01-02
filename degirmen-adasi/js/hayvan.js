@@ -3,10 +3,13 @@ const suru = {
   G: new Geo, B: [], kem: [],
   kemik(o, f) { let a = this.G.P.length / 3; f(this.G); const b = this.G.P.length / 3, id = this.kem.push(o) - 1; for (; a < b; a++) this.B.push(id); },
   kur(scene) {
-    const n = this.kem.length, g = this.G.build(); g.setAttribute('aB', new THREE.Float32BufferAttribute(this.B, 1)); this.data = new Float32Array(n * 12); this.tex = new THREE.DataTexture(this.data, 3, n, THREE.RGBAFormat, THREE.FloatType);
+    const n = this.kem.length, g = this.g = this.G.build(), nv = this.B.length; this.ar = []; this.B.forEach((id, v) => { if (this.ar[id] === undefined) this.ar[id] = v; }); this.ar.push(nv); const ix = new THREE.BufferAttribute(new Uint32Array(nv), 1); ix.setUsage(THREE.DynamicDrawUsage); g.setIndex(ix); g.setAttribute('aB', new THREE.Float32BufferAttribute(this.B, 1)); this.data = new Float32Array(n * 12); this.tex = new THREE.DataTexture(this.data, 3, n, THREE.RGBAFormat, THREE.FloatType);
     const m = new THREE.Mesh(g, mat({ kar: 'uKarY', uni: { tHay: { value: this.tex } }, vd: 'uniform highp sampler2D tHay; in float aB;', vb: `int bi=int(aB+.5); vec4 b0=texelFetch(tHay,ivec2(0,bi),0),b1=texelFetch(tHay,ivec2(1,bi),0),b2=texelFetch(tHay,ivec2(2,bi),0); mat3 bm=mat3(b0.xyz,b1.xyz,b2.xyz); wp=vec4(bm*p+vec3(b0.w,b1.w,b2.w),1.); wn=bm*n+vec3(0.,1e-5,0.);` })); m.frustumCulled = false; scene.add(m); this.G = this.B = null;
   },
-  yaz() { const d = this.data; for (const c of critters) if (!c.gizli) c.g.updateMatrixWorld(true); let k = 0; for (const o of this.kem) { if (o.c.gizli || !o.visible) d.fill(0, k, k + 12); else { const e = o.matrixWorld.elements; d[k] = e[0]; d[k + 1] = e[1]; d[k + 2] = e[2]; d[k + 3] = e[12]; d[k + 4] = e[4]; d[k + 5] = e[5]; d[k + 6] = e[6]; d[k + 7] = e[13]; d[k + 8] = e[8]; d[k + 9] = e[9]; d[k + 10] = e[10]; d[k + 11] = e[14]; } k += 12; } this.tex.needsUpdate = true; }
+  yaz() {
+    const d = this.data; for (const c of critters) if (!c.gizli) c.g.updateMatrixWorld(true); let k = 0, im = 0, q = 0; for (const o of this.kem) { q++; if (o.c.gizli || !o.visible) d.fill(0, k, k + 12); else { const e = o.matrixWorld.elements; d[k] = e[0]; d[k + 1] = e[1]; d[k + 2] = e[2]; d[k + 3] = e[12]; d[k + 4] = e[4]; d[k + 5] = e[5]; d[k + 6] = e[6]; d[k + 7] = e[13]; d[k + 8] = e[8]; d[k + 9] = e[9]; d[k + 10] = e[10]; d[k + 11] = e[14]; } if (!o.c.gizli) im = (im * 31 + q) | 0; k += 12; } this.tex.needsUpdate = true;
+    if (im !== this.im) { this.im = im; const I = this.g.index, L = I.array; let n = 0; this.kem.forEach((o, i) => { if (!o.c.gizli) for (let v = this.ar[i], s = this.ar[i + 1]; v < s; v++) L[n++] = v; }); I.needsUpdate = true; this.g.setDrawRange(0, n); } // saklanan hayvanın örgüsü karta gitmez
+  }
 };
 const _hf = new V3, _hu = new V3, _hr = new V3, _hm = new M4;
 const havaKotu = (soguk = 1) => iklim.ortada() || water.rain > .25 || iklim.kar > .1 || iklim.T < -12 || iklim.T < soguk && kar.ort > .03 && !saatte(11.2, 14);

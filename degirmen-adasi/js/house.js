@@ -22,7 +22,7 @@ function wall(G, axis, c, a, b, y0, y1, ops, out) { // ahşap karkas + sıva; op
   }
 }
 // kesit görünümü için yükseklik kırpmalı malzeme
-const cutMat = () => { const m = mat({ two: true, uni: { uCut: { value: 99 } }, fd: 'uniform float uCut;', fb: `if(uPass!=1&&vW.y>uCut) discard; if(!gl_FrontFacing){C.rgb=vec3(.3,.2,.17);N=vec3(0,1,0);} else { float s=vn(vec2(vW.x+vW.z,vW.y)*3.4); if(C.r>.8&&C.a<.1) C.rgb*=s>.68?.92:1.; }` }); return m; };
+const cutMat = () => { const m = mat({ two: true, gd: '', uni: { uCut: { value: 99 } }, fd: 'uniform float uCut;', fb: `if(uPass!=1&&vW.y>uCut) discard; if(!gl_FrontFacing){C.rgb=vec3(.3,.2,.17);N=vec3(0,1,0);} else { float s=vn(vec2(vW.x+vW.z,vW.y)*3.4); if(C.r>.8&&C.a<.1) C.rgb*=s>.68?.92:1.; }` }); return m; };
 
 function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0 = scene; scene = { add(m) { house.parca.push(m); S0.add(m); } }; } // evin parçaları: ev gidince hepsi birden gider
   const { x0, x1, z0, z1, floor: F, eave: E } = HOUSE, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, W = {};
@@ -69,7 +69,7 @@ function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0
   for (const s of [-1, 1]) for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) Rf.box(dx + s * (.92 - j * .24), E + 1.42 + j * .27, dz + .92 - i * .33, .36, .08, .31, pick([CO.roof, CO.roof2, CO.roof3]), { rz: -s * .84, jit: .1 }); Rf.box(dx, E + 2.38, dz + .1, .2, .14, 2, CO.roof3);
   Rf.tri([dx - .62, E + 1.65, dz + .75], [dx + .62, E + 1.65, dz + .75], [dx, E + 2.32, dz + .75], CO.plaster);
   house.roof = new THREE.Group; house.roof.add(new THREE.Mesh(Rf.build(), std)); scene.add(house.roof);
-  { const Sk = new Geo, y0 = E - .4; for (const s of [1, -1]) for (let i = 0; i < 46; i++) { const a = hash2(i, s + 3), l = .16 + a * a * .62, x = lerp(RX0 + .1, RX1 - .1, (i + hash2(s, i) * .8) / 46); Sk.cyl(x, y0 - l / 2, mz + s * (hd - .03), .004, .032 + a * .035, l, 0xffffff, { seg: 5, jit: 0 }); } const m = new THREE.Mesh(Sk.build(), mat({ kar: '', vb: `p.y=${y0.toFixed(3)}+(p.y-${y0.toFixed(3)})*uSarkit; wp=modelMatrix*vec4(p,1.);`, fb: `if(uSarkit<.06) discard; C=vec4(mix(${boyaGL('buz')},${boyaGL('buz2')},step(.5,vn(vW.xz*9.+vW.y*5.))),0.); edge=.35;` })); house.roof.add(m); }
+  { const Sk = new Geo, y0 = E - .4; for (const s of [1, -1]) for (let i = 0; i < 46; i++) { const a = hash2(i, s + 3), l = .16 + a * a * .62, x = lerp(RX0 + .1, RX1 - .1, (i + hash2(s, i) * .8) / 46); Sk.cyl(x, y0 - l / 2, mz + s * (hd - .03), .004, .032 + a * .035, l, 0xffffff, { seg: 5, jit: 0 }); } const m = new THREE.Mesh(Sk.build(), mat({ kar: '', gd: 'if(uSarkit<.06) discard;', vb: `p.y=${y0.toFixed(3)}+(p.y-${y0.toFixed(3)})*uSarkit; wp=modelMatrix*vec4(p,1.);`, fb: `if(uSarkit<.06) discard; C=vec4(mix(${boyaGL('buz')},${boyaGL('buz2')},step(.5,vn(vW.xz*9.+vW.y*5.))),0.); edge=.35;` })); house.roof.add(m); }
   // içerisi
   const I = new Geo, f = F + .03;
   I.box(-4.3, f + .02, -4.4, 2.6, .03, 1.9, 0x9c3f3c); I.box(-4.3, f + .03, -4.4, 2.3, .03, 1.6, 0xd6a75c); I.box(-4.3, f + .04, -4.4, 1.9, .03, 1.2, 0x8c3a44);
@@ -81,10 +81,10 @@ function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0
   I.cyl(-6.2, f + .22, z0 + 1.0, .3, .36, .12, 0x2f2a2c); I.cyl(-6.2, f + .62, z0 + 1.02, .26, .3, .34, CO.iron, { seg: 9 });
   I.cyl(-2.1, f + .35, -2.75, .72, .72, .5, CO.stone, { seg: 14 }); I.cyl(-2.1, f + .02, -2.75, .8, .8, .3, CO.wood2, { seg: 12 });
   for (let i = 0; i < 4; i++) I.ball(-3.2 + i * .28, f + .22, -2.05 + (i % 2) * .16, .24, 0xd9c39a, { sy: 1.15 });
-  scene.add(new THREE.Mesh(I.build(), std));
+  house.ic = [new THREE.Mesh(I.build(), std)]; scene.add(house.ic[0]);
   const ms = new Geo; ms.cyl(0, 0, 0, .66, .66, .2, CO.stone3, { seg: 14 }); ms.box(.35, .16, 0, .5, .12, .12, CO.wood); ms.cyl(0, .5, 0, .07, .07, 1, CO.wood); for (let i = 0; i < 10; i++) ms.box(Math.cos(i * .628) * .42, .9, Math.sin(i * .628) * .42, .1, .16, .1, CO.wood2); ms.cyl(0, .95, 0, .4, .4, .08, CO.wood2, { seg: 10 });
-  house.stone = new THREE.Mesh(ms.build(), std); house.stone.position.set(-2.1, f + .72, -2.75); scene.add(house.stone);
-  const fl = new Geo; for (let i = 0; i < 4; i++) fl.beam([-.3 + i * .18, 0, -.1], [-.2 + i * .16, .06, .2], .11, 0x4a3024, { round: 1, seg: 5 }); fl.ball(0, .08, 0, .17, 0xff7a2e, { emi: 1, d: 0 }); const hf = new THREE.Mesh(fl.build(), std); hf.position.set(-6.2, f + .22, z0 + 1); scene.add(hf);
+  house.stone = new THREE.Mesh(ms.build(), std); house.stone.position.set(-2.1, f + .72, -2.75); scene.add(house.stone); house.ic.push(house.stone);
+  const fl = new Geo; for (let i = 0; i < 4; i++) fl.beam([-.3 + i * .18, 0, -.1], [-.2 + i * .16, .06, .2], .11, 0x4a3024, { round: 1, seg: 5 }); fl.ball(0, .08, 0, .17, 0xff7a2e, { emi: 1, d: 0 }); const hf = new THREE.Mesh(fl.build(), std); hf.position.set(-6.2, f + .22, z0 + 1); scene.add(hf); house.ic.push(hf);
   // çarpışma ve yol engelleri
   const T = .16; solidBox(x0 - T, 0, z0 - T, x1 + T, E, z0 + T); solidBox(x0 - T, 0, z0, x0 + T, E, z1); solidBox(x1 - T, 0, z0, x1 + T, E, z1); solidBox(x0, 0, z1 - T, -5.15, E, z1 + T); solidBox(-4.05, 0, z1 - T, x1, E, z1 + T); solidBox(-5.15, F + 2.05, z1 - T, -4.05, E, z1 + T, false); phys.boxes.push([x0, 0, z0, x1, F, z1]);
   phys.boxes.push([-5.45, 0, z1, -3.75, .61, z1 + 1]); nav.block(-7, -5.4, z0, z0 + 1.2); nav.block(-5.1, -3.5, -4.9, -3.9); nav.block(-3.8, -1.2, -7, -4.7); nav.block(-8, -6.9, -4, -1.8); nav.block(-2.9, -1.3, -3.5, -1.8); nav.block(-5, -4.2, -3.2, 0, 0); Geo.sakla = false;

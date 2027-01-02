@@ -14,7 +14,8 @@ vec3 grassC(vec2 p){float a=vn(p*.33)*.6+vn(p*.9+4.)*.4,b=vn(p*2.7+11.);float k=
   float hz=h21(floor(p*9.)),ag=1.-smoothstep(4.,9.8,length(p-vec2(${TREE.x},${TREE.z}))); vec2 yf=fract(p*9.)-.5; float ya=hz*40.; yf=mat2(cos(ya),sin(ya),-sin(ya),cos(ya))*yf; ag=abs(yf.x)*2.6+abs(yf.y)*1.5>.62?-9.:ag; return mix(c,uDok.rgb*(.72+.4*h21(floor(p*9.)+3.)),step(1.-uDok.w*(.1+.72*ag),hz)*0.4750); }`;
 
 const streamW = (x, z) => { let d = 9; for (const L of [STREAM, OUT]) for (let i = 0; i < L.length - 1; i++) d = Math.min(d, segDist(x, z, L[i][0], L[i][1], L[i + 1][0], L[i + 1][1])[0]); const e = Math.hypot((x - POND.x) / POND.rx, (z - POND.z) / POND.rz); return Math.max(1 - sstep(1.5, 2.6, d), 1 - sstep(1.1, 1.4, e)); };
-const arazi = { M: 4, L: 65, par: [], // zemin parça parça çizilir: görünmeyen parça atlanır. Yol ve toprak izi sonradan değişebilir
+const arazi = { M: 4, L: 65, par: [], ince: [], kaba: [], sade(v) { for (const m of this.ince) m.visible = !v; for (const m of this.kaba) m.visible = v; }, // gölge ve yansıma için yarı sık örgü
+  // zemin parça parça çizilir: görünmeyen parça atlanır. Yol ve toprak izi sonradan değişebilir
   boya(f) { for (const g of this.par) { const P = g.attributes.position.array, C = g.attributes.aCol; for (let i = 0; i < P.length / 3; i++) { const [a, b] = f(P[i * 3], P[i * 3 + 2]); C.array[i * 4] = a; C.array[i * 4 + 1] = b; } C.needsUpdate = true; } } };
 let izW = (x, z) => pathW(x, z); // yerdeki yol izi; insanlar yürüdükçe imar.js değiştirir
 const toprakW = (x, z) => inR(FIELD, x, z, .1) || inR(GARDEN, x, z) ? 1 : 0;
@@ -25,6 +26,7 @@ function buildLand(scene) {
     const P = [], N = [], C = [], I = [], L = arazi.L, m = L + 1; for (let b = 0; b <= L; b++) for (let a = 0; a <= L; a++) { const i = pi * L + a, j = pj * L + b, x = -HALF + i * .2, z = -HALF + j * .2, q = (j + 1) * (n + 2) + i + 1; P.push(x, H[q], z); const v = _t.set(H[q - 1] - H[q + 1], .4, H[q - n - 2] - H[q + n + 2]).normalize(); N.push(v.x, v.y, v.z); C.push(pathW(x, z), toprakW(x, z), streamW(x, z), 0); }
     for (let j = 0; j < L; j++) for (let i = 0; i < L; i++) { const k = j * m + i; I.push(k, k + m, k + 1, k + 1, k + m, k + m + 1); }
     const g = new THREE.BufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('aCol', new THREE.Float32BufferAttribute(C, 4)); g.setIndex(I); arazi.par.push(g);
+    const g2 = new THREE.BufferGeometry, K = [...Array((L + 1) / 2)].map((_, i) => i * 2).concat(L), I2 = []; for (const k of ['position', 'normal', 'aCol']) g2.setAttribute(k, g.attributes[k]); for (let j = 0; j < K.length - 1; j++) for (let i = 0; i < K.length - 1; i++) { const a = K[j] * m + K[i], b = K[j] * m + K[i + 1], c = K[j + 1] * m + K[i], d = K[j + 1] * m + K[i + 1]; I2.push(a, c, b, b, c, d); } g2.setIndex(I2); arazi.kaba.push(g2);
   }
   const zm = (mat({
     vb: `vec4 kt=karT(p.xz); wp.y+=kt.r; col.a=kt.r;`, kar: '', fd: GL_GROUND, fb: `vec2 q=vW.xz; float n1=vn(q*4.3),n2=vn(q*1.6+8.); vec3 c=grassC(q);
@@ -37,10 +39,10 @@ if(uCamur>.02) c=mix(c,c*${boyaGL('camur')},step(1.-uCamur*.75,max(pa,so)*.6+n2*
 c*=1.-uWet*.24; float duz=max(pa,so)*.16+n2*.8; float gl=step(1.02-max(uWet-.35,0.)*.42,duz)*step(.94,N.y)*step(.2,wl); if(gl>0.) c=mix(c*.55,min(uSky1,vec3(.8))*.62,.62);
 c=mix(c,${boyaGL('kirac')},step(1.-uKir*.7,vn(q*5.)*.6+n2*.4)*.55);
 float sn=vC.a; if(sn>.004){ float e=.2; vec4 k0=karT(q); vec2 g=vec2(karT(q+vec2(e,0.)).r-karT(q-vec2(e,0.)).r,karT(q+vec2(0.,e)).r-karT(q-vec2(0.,e)).r)/(2.*e); float ko=step(.018+n2*.035+n1*.012,sn); if(ko>0.){ c=${boyaGL('kar')}*(.95+.05*floor(vn(q*vec2(1.1,2.3))*3.)/2.)*(1.-k0.b*.13); N=normalize(vec3(N.x*.6-g.x,N.y,N.z*.6-g.y)); } }
-C=vec4(c,0.); edge=.62;` })); for (const g of arazi.par) zemin.add(new THREE.Mesh(g, zm));
+C=vec4(c,0.); edge=.62;` })); arazi.ince = arazi.par.map(g => new THREE.Mesh(g, zm)); arazi.kaba = arazi.kaba.map(g => new THREE.Mesh(g, zm)); zemin.add(...arazi.ince, ...arazi.kaba); arazi.sade(false);
   // kesit: toprak katmanları ve altta sarkan kaya
   { const g2 = new THREE.BufferGeometry, p = [], nn = [], c = [], id = []; const kn = HALF * 5; for (const [ax, sg] of [[0, 1], [1, 1], [0, -1], [1, -1]]) for (let i = 0; i <= kn; i++) { const f = -HALF + i * .4, x = ax ? sg * HALF : f, z = ax ? f : sg * HALF, y = h(x, z), k = p.length / 3; for (const u of [0, 1]) { p.push(x, y - .03, z); nn.push(ax ? sg : 0, 0, ax ? 0 : sg); c.push(1, 1, 1, u); } if (i < kn) id.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
-    g2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nn, 3)); g2.setAttribute('aCol', new THREE.Float32BufferAttribute(c, 4)); g2.setIndex(id); const m2 = new THREE.Mesh(g2, mat({ two: true, kar: '', vb: 'float kd=karT(p.xz).r; wp.y+=col.a*(kd+.03); col.r=kd;', fb: `if(vC.r<.014) discard; if(!gl_FrontFacing) N=-N; C=vec4(${boyaGL('kar')}*(vC.a>.72?1.04:.93),0.); edge=.5;` })); m2.frustumCulled = false; scene.add(m2); }
+    g2.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nn, 3)); g2.setAttribute('aCol', new THREE.Float32BufferAttribute(c, 4)); g2.setIndex(id); const m2 = new THREE.Mesh(g2, mat({ two: true, kar: '', gd: 'if(vC.r<.014) discard;', vb: 'float kd=karT(p.xz).r; wp.y+=col.a*(kd+.03); col.r=kd;', fb: `if(vC.r<.014) discard; if(!gl_FrontFacing) N=-N; C=vec4(${boyaGL('kar')}*(vC.a>.72?1.04:.93),0.); edge=.5;` })); m2.frustumCulled = false; scene.add(m2); }
   const G = new Geo, ring = []; const M = 168, D = HALF * 2;
   for (let i = 0; i < M; i++) { const s = i / M * 4, k = s | 0, f = (s - k) * D - HALF; ring.push(k === 0 ? [f, HALF] : k === 1 ? [HALF, -f] : k === 2 ? [-f, -HALF] : [-HALF, f]); }
   const lv = [[0, 0, 1], [.5, 0, 1], [1.5, .1, .995], [2.8, .3, .975], [4.4, .8, .88], [7.2, 1.5, .7], [11, 2, .44], [15.5, 1.8, .13]];
@@ -59,17 +61,21 @@ const field = {
     const n = this.N, a = Math.max(0, Math.floor((x - r + HALF) * 2)), b = Math.min(n - 1, Math.ceil((x + r + HALF) * 2)), c = Math.max(0, Math.floor((z - r + HALF) * 2)), d = Math.min(n - 1, Math.ceil((z + r + HALF) * 2));
     for (let j = c; j <= d; j++) for (let i = a; i <= b; i++) { const X = -HALF + (i + .5) * .5 - x, Z = -HALF + (j + .5) * .5 - z, l = Math.hypot(X, Z) + .001; if (l > r + .3) continue; const f = k * (1 - l / (r + .35)); this.fx[j * n + i] += (X / l + dx) * f; this.fz[j * n + i] += (Z / l + dz) * f; }
   },
-  step(dt) {
-    const { N: n, x, z, u, w, fx, fz, data } = this;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const k = j * n + i, s = wind.at(-HALF + (i + .5) * .5, -HALF + (j + .5) * .5) * 4.2;
-      u[k] += (s * wind.dx + fx[k] - x[k] * 52 - u[k] * 5.2) * dt; w[k] += (s * wind.dz + fz[k] - z[k] * 52 - w[k] * 5.2) * dt; x[k] += u[k] * dt; z[k] += w[k] * dt; fx[k] = fz[k] = 0;
-      const l = Math.hypot(x[k], z[k]); if (l > 1.25) { x[k] *= 1.25 / l; z[k] *= 1.25 / l; }
+  c: 0, step(dt) { // satırların yarısı bir adımda, öbür yarısı sonrakinde; rüzgâr dört adımda bir okunur
+    const { N: n, x, z, u, w, fx, fz, data } = this, rz = this.rz ??= new Float32Array(n * n).fill(-1), c = this.c = (this.c + 1) % 4, h = dt * 2, dx = wind.dx, dz = wind.dz;
+    for (let j = c & 1; j < n; j += 2) { const oku = ((j >> 1) & 1) === (c >> 1); for (let i = 0; i < n; i++) {
+      const k = j * n + i; if (oku || rz[k] < 0) rz[k] = wind.at(-HALF + (i + .5) * .5, -HALF + (j + .5) * .5) * 4.2; const s = rz[k];
+      u[k] += (s * dx - x[k] * 52 - u[k] * 5.2) * h + fx[k] * dt; w[k] += (s * dz - z[k] * 52 - w[k] * 5.2) * h + fz[k] * dt; x[k] += u[k] * h; z[k] += w[k] * h; fx[k] = fz[k] = 0;
+      const l = x[k] * x[k] + z[k] * z[k]; if (l > 1.5625) { const q = 1.25 / Math.sqrt(l); x[k] *= q; z[k] *= q; }
       data[k * 4] = x[k]; data[k * 4 + 1] = z[k];
-    }
+    } }
     this.tex.needsUpdate = true;
   }
 };
+// gölgede ve yansımada yaprakların yarısı, biraz daha iri çizilir; sıra karışık olduğu için taç her yerde eşit seyrelir
+const yaprakM = new Set, yaprakSay = o => { for (const m of yaprakM) m.geometry.instanceCount = Math.ceil(m.userData.n * o); };
+const yaprakKar = (n, ...L) => { const S = [...Array(n).keys()]; let s = 97; for (let i = n - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [S[i], S[j]] = [S[j], S[i]]; } return L.map(([a, k]) => { const r = new Float32Array(n * k); for (let i = 0; i < n; i++) for (let q = 0; q < k; q++) r[i * k + q] = a[S[i] * k + q]; return r; }); };
+const YAPRAK_GD = 'if(abs(vL.x)*1.25+abs(vL.y)*.8>1.) discard;';
 const GL_FIELD = `uniform highp sampler2D tField;
 vec2 bend(vec2 p){vec2 q=clamp((p+${HALF}.)*2.-.5,0.,${HALF * 4 - 2}.99);ivec2 i=ivec2(q);vec2 f=fract(q);return mix(mix(texelFetch(tField,i,0).xy,texelFetch(tField,i+ivec2(1,0),0).xy,f.x),mix(texelFetch(tField,i+ivec2(0,1),0).xy,texelFetch(tField,i+ivec2(1,1),0).xy,f.x),f.y);}`;
 
@@ -171,18 +177,18 @@ const tree = {
     this.nodes[0].gain = 0; for (const i of [...trunk.slice(0, 6), ...this.evDal, ...this.evAlt]) { this.nodes[i].gain = 0; this.nodes[i].sabit = true; } this.step(.016);
   },
   leafMesh(scene, off, nor, dat, tN, vd, still) {
-    { const o = [], n = [], d = []; for (let i = 0; i < dat.length / 4; i++) if (saci(i, 8) < .72) { o.push(...off.slice(i * 3, i * 3 + 3)); n.push(...nor.slice(i * 3, i * 3 + 3)); d.push(dat[i * 4], dat[i * 4 + 1] * 1.4, dat[i * 4 + 2], .3 + dat[i * 4 + 3] * .6); } off = o; nor = n; dat = d; } // yaprak iri ve seyrek
+    { const o = [], n = [], d = []; for (let i = 0; i < dat.length / 4; i++) if (saci(i, 8) < .72) { o.push(...off.slice(i * 3, i * 3 + 3)); n.push(...nor.slice(i * 3, i * 3 + 3)); d.push(dat[i * 4], dat[i * 4 + 1] * 1.4, dat[i * 4 + 2], .3 + dat[i * 4 + 3] * .6); } [off, nor, dat] = yaprakKar(d.length / 4, [o, 3], [n, 3], [d, 4]); } // yaprak iri ve seyrek
     const g = new THREE.InstancedBufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3)); g.setIndex([0, 1, 2, 2, 1, 3]);
     g.setAttribute('aOff', new THREE.InstancedBufferAttribute(new Float32Array(off), 3)); g.setAttribute('aNor', new THREE.InstancedBufferAttribute(new Float32Array(nor), 3)); g.setAttribute('aDat', new THREE.InstancedBufferAttribute(new Float32Array(dat), 4)); g.instanceCount = off.length / 3;
     const m = new THREE.Mesh(g, mat({
-      attr: false, two: true, bias: still ? '.12' : '.34', kar: still ? 'uKar' : 'uKar*.85', uni: tN, vd: vd + 'in vec3 aOff,aNor; in vec4 aDat;',
+      attr: false, two: true, gd: YAPRAK_GD, bias: still ? '.12' : '.34', kar: still ? 'uKar' : 'uKar*.85', uni: tN, vd: vd + 'in vec3 aOff,aNor; in vec4 aDat;',
       vb: `vec3 c=aOff; wn=aNor; ${still ? '' : 'mat4x3 m=nodeM(int(aDat.x+.5)); c=m*vec4(aOff,1.); wn=mat3(m)*aNor;'}
 float s=uTime*(2.2+aDat.w*2.)+aDat.z+dot(c.xz,uWind.xy)*.7; vec3 fl=vec3(sin(s)*uWind.x,sin(s*1.7+1.)*.6,sin(s+.6)*uWind.y)*(.03+.13*uWind.w)*${still ? '.5' : '1.'}; c+=fl;
-float hs=fract(aDat.z*7.313+aDat.w*3.71),va=${still ? 'max(uYap.x,.34)' : 'uYap.x'},vv=clamp((va*1.14-hs)/.14,0.,1.)*mix(.55,1.,va),cc=${still ? '0.' : 'step(hs,uYap.y*.62-.02)*(.55+.4*uYap.y)'}; float an=aDat.z+sin(s*1.3)*.35*uWind.w; vec2 r=vec2(p.x*cos(an)-p.y*sin(an),p.x*sin(an)+p.y*cos(an))*aDat.y*max(vv,cc); wp=vec4(c+uRight*r.x+uUp*r.y,1.); vR=c; col=vec4(aDat.w,${still}.,step(.01,cc),0.);`,
+float hs=fract(aDat.z*7.313+aDat.w*3.71),va=${still ? 'max(uYap.x,.34)' : 'uYap.x'},vv=clamp((va*1.14-hs)/.14,0.,1.)*mix(.55,1.,va),cc=${still ? '0.' : 'step(hs,uYap.y*.62-.02)*(.55+.4*uYap.y)'}; float an=aDat.z+sin(s*1.3)*.35*uWind.w; vec2 r=vec2(p.x*cos(an)-p.y*sin(an),p.x*sin(an)+p.y*cos(an))*aDat.y*max(vv,cc)*(uPass==0?1.:1.36); wp=vec4(c+uRight*r.x+uUp*r.y,1.); vR=c; col=vec4(aDat.w,${still}.,step(.01,cc),0.);`,
       fb: `vec2 q=vL.xy; if(abs(q.x)*1.25+abs(q.y)*.8>1.) discard;
 if(uFocus.w>.5&&uPass==0){ vec2 d=gl_FragCoord.xy-uFocus.xy; if(gl_FragCoord.z*149.<uFocus.z&&length(d)*uUpp<2.6+vn(vR.xz*2.)*.9) discard; }
 float k=vC.r; vec3 a=vC.g>.5?${boyaGL('cali1')}:${boyaGL('yaprak1')},b2=vC.g>.5?${boyaGL('cali2')}:${boyaGL('yaprak2')}; C=vec4(k<.42?a:k<.9?mix(a,b2,.55):b2,0.); if(vC.g<.5) C.rgb=mix(C.rgb,${boyaGL('yaprakSari')},step(.93-uYap.z*.42,k)*.75); if(vC.g>.5&&k>.95) C.rgb=${boyaGL('caliCicek')}; if(vC.b>.5) C.rgb=${boyaGL('cicekli')}*(k<.3?1.12:k<.55?1.3:1.42); P=vR;  edge=.42;`
-    })); m.frustumCulled = false; scene.add(m); this[still ? 'ivy' : 'leaves'] = m;
+    })); m.frustumCulled = false; scene.add(m); this[still ? 'ivy' : 'leaves'] = m; m.userData.n = g.instanceCount; yaprakM.add(m);
   },
   // gövdenin y yüksekliğindeki ortası ve kalınlığı: [x, z, r]
   govde(y) { const T = this.govdeB; let i = 1; while (i < 8 && this.nodes[T[i]].rest.y < y) i++; const a = this.nodes[T[i - 1]], b = this.nodes[T[i]], t = clamp((y - a.rest.y) / (b.rest.y - a.rest.y)); return [lerp(a.rest.x, b.rest.x, t), lerp(a.rest.z, b.rest.z, t), lerp(i === 1 ? 1.75 : a.r, b.r, Math.sqrt(t))]; },

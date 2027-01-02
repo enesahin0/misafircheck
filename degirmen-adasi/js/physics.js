@@ -60,8 +60,9 @@ const phys = {
     const { x, y, z, ox, oy, oz, vx, vy, vz, w, r, drag, buoy, ax, ay, az, cn, cx, cy, cz, wet, fr, live, col } = this, S = this.sub, h = dt / S, n = this.n;
     this.clothForces();
     for (const p of this.pins) { const v = p.fn(); p.tx = v.x; p.ty = v.y; p.tz = v.z; p.sx = x[p.i]; p.sy = y[p.i]; p.sz = z[p.i]; }
-    const wx = new Float32Array(n);
+    const wx = this.wxA ??= new Float32Array(this.MAX); this.yakin();
     for (let i = 0; i < n; i++) if (w[i] && live[i]) wx[i] = drag[i] ? wind.at(x[i], z[i]) : 0;
+    const Cs = this.cs; Cs.length = 0; for (const c of this.cons) if (live[c.i] && live[c.j] && w[c.i] + w[c.j]) Cs.push(c); // saklanan ip ve kumaş hesaba girmez
     for (let s = 0; s < S; s++) {
       for (let i = 0; i < n; i++) {
         if (!live[i]) continue; ox[i] = x[i]; oy[i] = y[i]; oz[i] = z[i]; if (!w[i]) continue;
@@ -86,8 +87,8 @@ const phys = {
       const g = this.grab;
       if (g) for (const i of g.ids) { const k = .22; x[i] += (g.tx + g.off[i][0] - x[i]) * k * .25; y[i] += (g.ty + g.off[i][1] - y[i]) * k * .25; z[i] += (g.tz + g.off[i][2] - z[i]) * k * .25; }
       const f = (s + 1) / S; for (const p of this.pins) { x[p.i] = lerp(p.sx, p.tx, f); y[p.i] = lerp(p.sy, p.ty, f); z[p.i] = lerp(p.sz, p.tz, f); }
-      for (let it = 0; it < 2; it++) for (const c of this.cons) {
-        const { i, j } = c, W = w[i] + w[j]; if (!W || !live[i] || !live[j]) continue;
+      for (let it = 0; it < 2; it++) for (let q = 0; q < Cs.length; q++) {
+        const c = Cs[q], i = c.i, j = c.j, W = w[i] + w[j];
         const dx = x[j] - x[i], dy = y[j] - y[i], dz = z[j] - z[i], L = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6; if (c.max && L < c.rest) continue;
         const l = (L - c.rest) / (L * (W + c.comp / (h * h))); const a = l * w[i], b = l * w[j];
         x[i] += dx * a; y[i] += dy * a; z[i] += dz * a; x[j] -= dx * b; y[j] -= dy * b; z[j] -= dz * b;
@@ -109,15 +110,22 @@ const phys = {
     const t = Math.hypot(tx, ty, tz); if (t > 1e-7) { const k = Math.min(1, this.fr[i] * d / t); x[i] -= tx * k; y[i] -= ty * k; z[i] -= tz * k; }
     this.cn[i] = 1; this.cx[i] = nx; this.cy[i] = ny; this.cz[i] = nz;
   },
+  cs: [], ya: [], cift: [],
+  // adım başında bir kez: kim kime değebilir. Beş küçük adım yalnız bu kısa listeye bakar
+  yakin() {
+    const { x, y, z, r, w, live, col, solids, grp, n } = this, P = .4, A = this.ya, C = this.cift; A.length = C.length = 0;
+    for (let i = 0; i < n; i++) { if (!live[i] || !w[i] || !col[i]) continue; const R = r[i] + P, B = [], D = []; for (const b of this.boxes) if (x[i] > b[0] - R && x[i] < b[3] + R && y[i] > b[1] - R && y[i] < b[4] + R && z[i] > b[2] - R && z[i] < b[5] + R) B.push(b); for (const L of [this.posts, this.actors]) for (const p of L) { const dx = x[i] - p.x, dz = z[i] - p.z, q = p.r + R; if (dx * dx + dz * dz < q * q && y[i] < p.y1 + P && y[i] > p.y0 - P) D.push(p); } A.push(i, B, D); }
+    for (let a = 0; a < solids.length; a++) { const i = solids[a]; if (!live[i]) continue; for (let b = a + 1; b < solids.length; b++) { const j = solids[b]; if (!live[j] || (grp[i] === grp[j] && grp[i] >= 0)) continue; const R = r[i] + r[j] + P * 1.5; if (Math.abs(x[j] - x[i]) < R && Math.abs(y[j] - y[i]) < R && Math.abs(z[j] - z[i]) < R) C.push(i, j); } }
+  },
   collide() {
-    const { x, y, z, r, w, live, col, solids, grp } = this;
-    for (let i = 0; i < this.n; i++) {
-      if (!live[i] || !w[i] || !col[i]) continue; const R = r[i];
+    const { x, y, z, r, w } = this, A = this.ya, C = this.cift;
+    for (let a = 0; a < A.length; a += 3) {
+      const i = A[a], R = r[i];
       if (y[i] < 4 && Math.abs(x[i]) < HALF && Math.abs(z[i]) < HALF) {
         const g = landS(x[i], z[i]);
         if (y[i] - R < g && y[i] > g - 1.2) { const a = landS(x[i] + .1, z[i]) - g, b = landS(x[i], z[i] + .1) - g, l = Math.hypot(a, .1, b); this.hit(i, -a / l, .1 / l, -b / l, (g - y[i] + R) * .1 / l); }
       }
-      for (const b of this.boxes) {
+      for (const b of A[a + 1]) {
         if (x[i] < b[0] - R || x[i] > b[3] + R || y[i] < b[1] - R || y[i] > b[4] + R || z[i] < b[2] - R || z[i] > b[5] + R) continue;
         const px = clamp(x[i], b[0], b[3]), py = clamp(y[i], b[1], b[4]), pz = clamp(z[i], b[2], b[5]);
         const dx = x[i] - px, dy = y[i] - py, dz = z[i] - pz, d = Math.hypot(dx, dy, dz);
@@ -127,15 +135,12 @@ const phys = {
           this.hit(i, k === 0 ? -1 : k === 1 ? 1 : 0, k === 2 ? -1 : k === 3 ? 1 : 0, k === 4 ? -1 : k === 5 ? 1 : 0, m[k] + R);
         }
       }
-      for (const L of [this.posts, this.actors]) for (const p of L) {
+      for (const p of A[a + 2]) {
         if (y[i] > p.y1 || y[i] < p.y0) continue; const dx = x[i] - p.x, dz = z[i] - p.z, q = p.r + R, d2 = dx * dx + dz * dz;
         if (d2 < q * q && d2 > 1e-8) { const d = Math.sqrt(d2); this.hit(i, dx / d, 0, dz / d, q - d); }
       }
     }
-    for (let a = 0; a < solids.length; a++) {
-      const i = solids[a]; if (!live[i]) continue;
-      for (let b = a + 1; b < solids.length; b++) {
-        const j = solids[b]; if (!live[j] || (grp[i] === grp[j] && grp[i] >= 0)) continue;
+    { for (let a = 0; a < C.length; a += 2) { const i = C[a], j = C[a + 1];
         const dx = x[j] - x[i]; const R = r[i] + r[j]; if (dx > R || dx < -R) continue; const dy = y[j] - y[i]; if (dy > R || dy < -R) continue; const dz = z[j] - z[i], d2 = dx * dx + dy * dy + dz * dz;
         if (d2 >= R * R || d2 < 1e-9) continue; const d = Math.sqrt(d2), W = w[i] + w[j]; if (!W) continue; const p = (R - d) / W;
         if (w[i]) this.hit(i, -dx / d, -dy / d, -dz / d, p * w[i]); if (w[j]) this.hit(j, dx / d, dy / d, dz / d, p * w[j]);

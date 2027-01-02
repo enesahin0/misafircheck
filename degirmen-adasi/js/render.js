@@ -40,7 +40,7 @@ void karla(inout vec3 c,inout vec3 N,vec3 P,float k){
 }`;
 const FSQ_V = `void main(){gl_Position=vec4(position.xy,0.,1.);}`;
 
-function mat({ vd = '', vb = '', fd = '', fb = '', uni = {}, attr = true, two = false, bias = '.05', kar = 'uKar' } = {}) {
+function mat({ vd = '', vb = '', fd = '', fb = '', gd = null, uni = {}, attr = true, two = false, bias = '.05', kar = 'uKar' } = {}) {
   return new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3, side: two ? THREE.DoubleSide : THREE.FrontSide, uniforms: { ...U, ...uni },
     vertexShader: GL_COMMON + `${attr ? 'in vec4 aCol;' : ''} out vec3 vW,vN,vL; out vec4 vC; flat out vec3 vR;
@@ -50,11 +50,11 @@ ${vb}
 vW=wp.xyz; vL=p; vN=wn; vC=col; gl_Position=projectionMatrix*viewMatrix*wp; }`,
     fragmentShader: GL_COMMON + GL_LIGHT + GL_KAR + `in vec3 vW,vN,vL; in vec4 vC; flat in vec3 vR; layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
 ${fd}
-void main(){ vec3 N=normalize(vN),P=vW; vec4 C=vC; float edge=1.,bias=${bias};
+void main(){ if(uPass==2&&vW.y<uWaterY) discard; ${gd === null && /discard/.test(fb) ? '' : `if(uPass==1){ ${gd || ''} o0=vec4(1.); return; }`} // gölgede boya hesaplanmaz
+ vec3 N=normalize(vN),P=vW; vec4 C=vC; float edge=1.,bias=${bias};
 ${two ? 'if(!gl_FrontFacing) N=-N;' : ''}
 ${fb}
 if(uPass==1){ o0=vec4(1.); return; }
-if(uPass==2 && vW.y<uWaterY) discard;
 ${kar ? `if(C.a<.2) { karla(C.rgb,N,P,${kar}); if(gKar>1.) edge=.12; }` : ''}
 o0=vec4(light(C.rgb,N,P,C.a,bias),1.); o1=vec4(N*.5+.5,edge); }`
   });
@@ -67,7 +67,7 @@ const R = {
   init(canvas) {
     const g = this.gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
     g.outputColorSpace = THREE.LinearSRGBColorSpace; g.autoClear = false; g.setPixelRatio(1); g.setClearColor(0, 0);
-    this.scene = new THREE.Scene; this.wet = new THREE.Scene; this.fx = new THREE.Scene; for (const s of [this.scene, this.wet, this.fx]) s.matrixWorldAutoUpdate = true;
+    this.scene = new THREE.Scene; this.wet = new THREE.Scene; this.fx = new THREE.Scene; for (const s of [this.scene, this.wet, this.fx]) s.matrixWorldAutoUpdate = false;
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 150);
     this.sun = new THREE.OrthographicCamera(-20, 20, 20, -20, 1, 130); this.refl = new THREE.OrthographicCamera; this.refl.matrixAutoUpdate = this.refl.matrixWorldAutoUpdate = false;
     const near = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
@@ -76,7 +76,7 @@ const R = {
     this.A.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType); this.A.depthTexture.minFilter = this.A.depthTexture.magFilter = THREE.NearestFilter;
     this.C = new THREE.WebGLRenderTarget(4, 4, { ...near, type: half, depthBuffer: false }); this.D = new THREE.WebGLRenderTarget(4, 4, { ...near, type: half, depthBuffer: false });
     this.M = new THREE.WebGLRenderTarget(4, 4, near);
-    this.S = new THREE.WebGLRenderTarget(2048, 2048, near); this.S.depthTexture = new THREE.DepthTexture(2048, 2048, THREE.UnsignedIntType);
+    this.S = new THREE.WebGLRenderTarget(1024, 1024, near); this.S.depthTexture = new THREE.DepthTexture(1024, 1024, THREE.UnsignedIntType);
     this.dummy = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); this.dummy.needsUpdate = true; U.tShadow.value = this.dummy;
     this.fsScene = new THREE.Scene; this.fsCam = new THREE.Camera; this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), null); this.quad.frustumCulled = false; this.fsScene.add(this.quad);
     // çizim yolu: dünya -> kenar çizgisi ve gök (C) -> köşe gölgesi (D) -> su ve parçacık -> ekran
@@ -142,30 +142,42 @@ vec3 c=texelFetch(tD,clamp(ivec2(floor(q)),ivec2(0),ivec2(uRes)-1),0).rgb;
   toScreen(v) { _t.copy(v).sub(this.target); const s = this.cssPx / this.upp; return [innerWidth / 2 + _t.dot(U.uRight.value) * s, innerHeight / 2 - _t.dot(U.uUp.value) * s, _t.dot(U.uFwd.value)]; },
   pass(m, target) { this.quad.material = m; this.gl.setRenderTarget(target); this.gl.render(this.fsScene, this.fsCam); },
   draw() {
-    const g = this.gl, { cam, sun, refl } = this, L = U.uSun.value;
+    const g = this.gl, { cam, sun, refl } = this, L = U.uSun.value; for (const s of [this.scene, this.wet, this.fx]) s.updateMatrixWorld();
     // yük bölünür: gölge bir karede, su yansıması öbüründe çizilir
     const sira = (this.say = (this.say || 0) + 1) < 8 ? 2 : this.say % 2;
     if (sira) {
     // gölge
     // gölge haritası bakılan yerin üstünde durur; tam nokta adımlarıyla kayar ki titremesin
-    { const q = Math.ceil(clamp(this.zoom * 1.3, 17, 39) / 4) * 4; if (sun.right !== q) { sun.right = sun.top = q; sun.left = sun.bottom = -q; sun.updateProjectionMatrix(); } sun.up.set(0, 1, 0); sun.position.copy(L).multiplyScalar(62); sun.lookAt(0, 0, 0); sun.updateMatrixWorld(true); const E = sun.matrixWorld.elements, tx = q * 2 / 2048, sr = _sr.set(E[0], E[1], E[2]), su = _su.set(E[4], E[5], E[6]); _t.copy(this.target); const a = Math.round(_t.dot(sr) / tx) * tx, b = Math.round(_t.dot(su) / tx) * tx; sun.position.addScaledVector(sr, a).addScaledVector(su, b); sun.updateMatrixWorld(true); }
+    { const q = Math.ceil(clamp(this.zoom * 1.3, 17, 39) / 4) * 4; if (sun.right !== q) { sun.right = sun.top = q; sun.left = sun.bottom = -q; sun.updateProjectionMatrix(); } sun.up.set(0, 1, 0); sun.position.copy(L).multiplyScalar(62); sun.lookAt(0, 0, 0); sun.updateMatrixWorld(true); const E = sun.matrixWorld.elements, tx = q * 2 / 1024, sr = _sr.set(E[0], E[1], E[2]), su = _su.set(E[4], E[5], E[6]); _t.copy(this.target); const a = Math.round(_t.dot(sr) / tx) * tx, b = Math.round(_t.dot(su) / tx) * tx; sun.position.addScaledVector(sr, a).addScaledVector(su, b); sun.updateMatrixWorld(true); }
     const r = U.uRight.value.clone(), u = U.uUp.value.clone(), f = U.uFwd.value.clone(), e = sun.matrixWorld.elements;
     U.uRight.value.set(e[0], e[1], e[2]); U.uUp.value.set(e[4], e[5], e[6]); U.uFwd.value.set(-e[8], -e[9], -e[10]);
-    U.uPass.value = 1; U.tShadow.value = this.dummy; g.setRenderTarget(this.S); g.clear(); for (const o of this.golgesiz) o.visible = false; g.render(this.scene, sun); for (const o of this.golgesiz) o.visible = true;
+    U.uPass.value = 1; U.tShadow.value = this.dummy; g.setRenderTarget(this.S); g.clear(); for (const o of this.golgesiz) { o._v = o.visible; o.visible = false; } arazi.sade(true); yaprakSay(.5); g.render(this.scene, sun); arazi.sade(false); yaprakSay(1); for (const o of this.golgesiz) o.visible = o._v;
     U.uShadowM.value.multiplyMatrices(sun.projectionMatrix, sun.matrixWorldInverse); U.tShadow.value = this.S.depthTexture;
     U.uRight.value.copy(r); U.uUp.value.copy(u); U.uFwd.value.copy(f);
     }
     // ana görüntü
     U.uPass.value = 0; g.setRenderTarget(this.A); g.clear(); g.render(this.scene, cam);
     // gölet yansıması: dünyayı su düzleminde ters çevir
-    if (this.reflect !== false && sira !== 1) {
+    if (this.reflect !== false && sira !== 1 && this.suVar()) {
       const y = U.uWaterY.value; refl.matrixWorldInverse.copy(cam.matrixWorldInverse).multiply(_m.set(1, 0, 0, 0, 0, -1, 0, 2 * y, 0, 0, 1, 0, 0, 0, 0, 1)); refl.matrixWorld.copy(refl.matrixWorldInverse).invert();
       refl.projectionMatrix.copy(cam.projectionMatrix); refl.projectionMatrix.elements[0] *= -1; refl.projectionMatrix.elements[12] *= -1; refl.projectionMatrixInverse.copy(refl.projectionMatrix).invert();
-      U.uPass.value = 2; g.setRenderTarget(this.M); g.clear(); for (const o of this.noRefl) o.visible = false; g.render(this.scene, refl); for (const o of this.noRefl) o.visible = true;
+      U.uPass.value = 2; g.setRenderTarget(this.M); g.clear(); for (const o of this.noRefl) { o._v = o.visible; o.visible = false; } const giz = this.yansimaz(); arazi.sade(true); yaprakSay(.5); g.render(this.scene, refl); arazi.sade(false); yaprakSay(1); for (const o of giz) o.visible = true; for (const o of this.noRefl) o.visible = o._v;
     }
     U.uPass.value = 0; this.pass(this.edge, this.C); this.pass(this.kose, this.D);
     g.setRenderTarget(this.D); g.render(this.wet, cam); g.render(this.fx, cam);
     this.final.uniforms.uPx.value = this.rp; this.pass(this.final, null);
+  },
+  // suyun geçtiği yerlerden seyrek noktalar: ekranda su yoksa yansıma hiç çizilmez, suya düşemeyecek kadar uzak şey de atlanır
+  suNok() { if (this.sn) return this.sn; const L = [], n = water.N; for (let j = 0; j < n; j += 5) for (let i = 0; i < n; i += 5) { let w = 0; for (let v = 0; v < 5 && !w; v++) for (let u = 0; u < 5; u++) { const k = Math.min(n - 1, j + v) * n + Math.min(n - 1, i + u); if (water.act[k] && water.d[k] > .03) { w = 1; break; } } if (w) L.push(water.wx(i + 2), water.wx(Math.min(n - 1, j + 2))); } return this.sn = L; },
+  suVar() { const L = this.suNok(), r = U.uRight.value, u = U.uUp.value, T = this.target, a = this.W * this.upp / 2 + 1, b = this.H * this.upp / 2 + 1; for (let i = 0; i < L.length; i += 2) { const x = L[i] - T.x, y = -T.y, z = L[i + 1] - T.z; if (Math.abs(x * r.x + z * r.z) < a && Math.abs(x * u.x + y * u.y + z * u.z) < b) return true; } return false; },
+  yansimaz() {
+    const L = this.suNok(), giz = [], eg = 1 / Math.tan(Math.max(.3, this.pitch)) + .15;
+    for (const o of this.scene.children) {
+      if (!o.visible || o.frustumCulled === false && o.isMesh) continue; const c = o.userData.yn ??= { n: -1 }, im = o.isMesh ? o.geometry.id : o.children.length;
+      if (c.n !== im) { c.n = im; c.x = NaN; const B = new THREE.Box3().setFromObject(o); if (B.isEmpty()) { c.r = 0; c.h = 0; } else { const p = o.position; c.ox = (B.min.x + B.max.x) / 2 - p.x; c.oz = (B.min.z + B.max.z) / 2 - p.z; c.r = Math.hypot(B.max.x - B.min.x, B.max.z - B.min.z) / 2 + .6; c.h = B.max.y - p.y + .5; if (o.rotation.y || Math.abs(c.ox) + Math.abs(c.oz) < 1.5) { c.r += Math.hypot(c.ox, c.oz); c.ox = c.oz = 0; } } }
+      const p = o.position; if (Math.abs(p.x - c.x) + Math.abs(p.z - c.z) + Math.abs(p.y - c.y) > .25 || c.x !== c.x || c.eg !== eg) { c.x = p.x; c.y = p.y; c.z = p.z; c.eg = eg; const X = p.x + c.ox, Z = p.z + c.oz, R = c.r + 1 + Math.max(0, p.y + c.h) * eg; c.uz = true; for (let i = 0; i < L.length; i += 2) { const a = L[i] - X, b = L[i + 1] - Z; if (a * a + b * b < R * R) { c.uz = false; break; } } }
+      if (c.uz) { o.visible = false; giz.push(o); }
+    } return giz;
   },
   eskiT: new V3, noRefl: [], golgesiz: []
 };
