@@ -126,7 +126,7 @@ const YAS = { sedan: [0, 0, 1], lacivert: [0, 0, 1], beyaz: [0, 1], dolu: [0], s
 const KATALOG = {
   sahin: (c = rgb(236, 234, 226)) => saloon(c, { roof: rgb(34, 36, 42) }), eski: (c = rgb(214, 204, 178), r) => minibus(c, r ? ESK[(r() * ESK.length) | 0] : rgb(64, 138, 142)), otobus: (c, r, o) => o && o.yeni ? yeniOtobus(o.a) : otobus(o && o.a || rgb(232, 228, 218), o && o.b || rgb(150, 44, 46)),
   burunlu: (c = rgb(232, 194, 50)) => burunlu(c),
-  toros: (c = rgb(226, 224, 214)) => saloon(c, { L: 4.3, etek: rgb(64, 62, 64), tampon: rgb(70, 70, 74) }), murat: (c = rgb(206, 204, 196)) => saloon(c, { L: 4.15, h: 1.38, tampon: rgb(92, 92, 96) }), cip: c => c ? cip(c, TON(c, .8)) : cip(rgb(84, 92, 62), rgb(62, 68, 50)),
+  toros: (c = rgb(226, 224, 214)) => saloon(c, { L: 4.3, etek: rgb(64, 62, 64), tampon: rgb(70, 70, 74) }), murat: (c = rgb(206, 204, 196)) => saloon(c, { L: 4.15, h: 1.38, tampon: rgb(92, 92, 96) }), cip: () => cip(rgb(84, 92, 62), rgb(62, 68, 50)),
   beyaz: (c = rgb(246, 226, 202)) => saloon(c), dolu: () => saloon(rgb(238, 236, 230), { taksi: 1 }),
   dogan: (c = rgb(226, 82, 72)) => saloon(c), taksi: () => saloon(rgb(240, 180, 34), { taksi: 1 }), sedan: (c = rgb(206, 212, 220)) => saloon(c), lacivert: (c = rgb(58, 92, 138)) => saloon(c, { L: 4.4 }),
   steysin: (c = rgb(74, 116, 84)) => saloon(c, { wagon: 1, port: 1, L: 4.4, m: 1300 }), turuncu: (c = rgb(222, 104, 38)) => saloon(c, { L: 3.9, wagon: 1, m: 950, h: 1.46 }),
