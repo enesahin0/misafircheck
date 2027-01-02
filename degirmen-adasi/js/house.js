@@ -37,7 +37,7 @@ function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0
   wall(mk('W'), 'z', x0, z0, z1, F, E, [[-3.6, -2.7, F + .95, F + 1.9, 'win', 1]], -1);
   // baca kuzey duvarında: ocak içeride
   const H = W.N; stoneRow(H, -7, -5.4, F, F + 1.7, .9, 'x', z0 + .3); H.box(-6.2, F + .55, z0 + .8, .95, 1.05, .3, 0x2a2226); H.box(-6.2, F + 1.75, z0 + .5, 1.9, .16, 1, CO.wood); H.box(-6.2, F + .1, z0 + 1, 1.5, .14, .7, CO.stone2);
-  for (let y = F + 1.7; y < 7.9; y += .3) { const s = y < 4 ? 1.1 : .95; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + (Math.round(y * 3) % 2) * .0; H.box(-6.2 + Math.cos(a) * s * .3, y + .15, z0 - .02 + Math.sin(a) * s * .3, s * .56, .28, s * .56, pick([CO.stone, CO.stone2, CO.stone3]), { jit: .1 }); } }
+  for (let y = F + 1.7; y < 7.9; y += .3) { const s = y < 4 ? 1.1 : .95; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + (Math.round(y * 3) % 2) * .0; H.box(-6.2 + Math.cos(a) * s * .3, y + .15, z0 - .02 + Math.sin(a) * s * .3, s * .62, .305, s * .62, pick([CO.stone, CO.stone, CO.stone2]), { jit: .06 }); } }
   H.box(-6.2, 8, z0 - .02, 1.25, .18, 1.25, CO.stone2); H.cyl(-6.2, 8.25, z0 - .02, .24, .2, .4, 0xa65a3c, { seg: 7 });
   for (const [k, G] of Object.entries(W)) { const m = new THREE.Mesh(G.build(), cutMat()); scene.add(m); house.walls[k] = m; }
   scene.add(new THREE.Mesh(B.build(), std));
@@ -45,17 +45,17 @@ function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0
   const D = new Geo; for (let i = 0; i < 4; i++) D.box(.14 + i * .265, 1, 0, .25, 2, .09, i % 2 ? CO.wood2 : 0x86593b); D.box(.54, .45, .06, 1, .1, .05, CO.iron); D.box(.54, 1.55, .06, 1, .1, .05, CO.iron); D.ball(.95, 1, .1, .06, 0xd9a441);
   house.door = new THREE.Mesh(D.build(), std); house.door.position.set(-5.13, F, z1 + .02); scene.add(house.door);
   // çatı: sırt çizgisi hafif çökük, saçakta kıvrılan eğri; her kiremit ayrı parça
-  const Rf = new Geo, hd = (z1 - z0) / 2 + .62, rh = 3.75, RX0 = x0 - .6, RX1 = x1 + .6;
+  const Rf = new Geo; Rf.duz = 1; const hd = (z1 - z0) / 2 + .62, rh = 3.75, RX0 = x0 - .6, RX1 = x1 + .6;
   const rp = (u, v, s) => { const sag = .32 * (1 - (2 * u - 1) ** 2) * v + .1 * Math.sin(u * 9) * v * .5; return new V3(lerp(RX0, RX1, u), E - .42 + rh * Math.pow(v, 1.22) - sag, mz + s * hd * (1 - v)); };
   for (const s of [1, -1]) {
     const nr = 15, nc = 25;
     for (let j = 0; j < nr; j++) for (let i = 0; i < nc; i++) {
       const v = (j + .5) / nr, u = clamp((i + .5 + (j % 2) * .5 - .25) / nc), a = rp(u, Math.max(0, v - .04), s), b = rp(u, Math.min(1, v + .04), s), d = b.clone().sub(a).normalize(), X = new V3(1, 0, 0), n = new V3().crossVectors(X, d).multiplyScalar(s > 0 ? -1 : 1).normalize(); if (n.y < 0) n.negate();
       const p = rp(u, v, s).addScaledVector(n, .07 + rr(0, .035)); const tilt = d.clone().addScaledVector(n, -.13).normalize(); const nn = new V3().crossVectors(X, tilt); if (nn.y < 0) nn.negate();
-      const q = new Quat().setFromRotationMatrix(new M4().makeBasis(new V3().crossVectors(tilt, nn).normalize(), tilt, nn)); q.multiply(_q.setFromEuler(_e.set(0, 0, rr(-.05, .05))));
-      const mossy = noise2(u * 6 + s * 3, v * 5) + (1 - v) * .28 > .86; Rf.box(p.x, p.y, p.z, .33, .45, .075, mossy ? CO.moss : pick([CO.roof, CO.roof, CO.roof2, CO.roof3]), { q, jit: .1 });
+      const q = new Quat().setFromRotationMatrix(new M4().makeBasis(new V3().crossVectors(tilt, nn).normalize(), tilt, nn)); q.multiply(_q.setFromEuler(_e.set(0, 0, rr(-.02, .02))));
+      const mossy = noise2(u * 6 + s * 3, v * 5) + (1 - v) * .28 > .86; Rf.box(p.x, p.y, p.z, .37, .49, .075, mossy ? CO.moss : pick([CO.roof, CO.roof, CO.roof2, CO.roof3]), { q, jit: .1 });
     }
-    for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) { const q = (a, b) => rp(a / 12, b / 5, s).toArray(), A = q(i, j), Bb = q(i + 1, j), C = q(i + 1, j + 1), Dd = q(i, j + 1); s > 0 ? Rf.quad(A, Bb, C, Dd, 0x6b3a2c) : Rf.quad(Bb, A, Dd, C, 0x6b3a2c); s > 0 ? Rf.quad(Dd, C, Bb, A, CO.wood) : Rf.quad(C, Dd, A, Bb, CO.wood); }
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 5; j++) { const q = (a, b) => rp(a / 12, b / 5, s).toArray(), A = q(i, j), Bb = q(i + 1, j), C = q(i + 1, j + 1), Dd = q(i, j + 1); s > 0 ? Rf.quad(A, Bb, C, Dd, CO.roof3) : Rf.quad(Bb, A, Dd, C, CO.roof3); s > 0 ? Rf.quad(Dd, C, Bb, A, CO.wood) : Rf.quad(C, Dd, A, Bb, CO.wood); }
   }
   for (let i = 0; i < 20; i++) { const p = rp((i + .5) / 20, 1, 1); Rf.cyl(p.x, p.y + .06, p.z, .17, .17, .42, i % 3 ? CO.roof3 : CO.roof2, { rz: Math.PI / 2, seg: 7 }); }
   for (const [x, o] of [[x0 + .02, -1], [x1 - .02, 1]]) { // üçgen alınlıklar
@@ -95,8 +95,8 @@ function evBoya(b) { const im = [b.s, b.r].join(); if (house.renk === im || b.s 
 // Su çarkı: sudan aldığı tork ile döner, kanatları suyu iter
 const wheel = {
   x: .42, y: 1.88, z: -4.1, r: 1.6, a: 0, w: .4, build(scene, std) {
-    house.carkP = []; { const S0 = scene; scene = { add(m) { house.carkP.push(m); S0.add(m); } }; } const G = new Geo, r = this.r; for (const s of [-.42, .42]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, b = (i + 1) / 16 * 6.2832; G.beam([s, Math.sin(a) * r * .93, Math.cos(a) * r * .93], [s, Math.sin(b) * r * .93, Math.cos(b) * r * .93], .13, i % 2 ? CO.wood2 : CO.plank, { d: .2 }); if (i % 2 === 0) G.beam([s, 0, 0], [s, Math.sin(a) * r * .9, Math.cos(a) * r * .9], .1, CO.wood2); }
-    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; G.box(0, Math.sin(a) * r * .9, Math.cos(a) * r * .9, 1, .44, .07, i % 2 ? CO.light : CO.plank, { rx: -a + Math.PI / 2, jit: .1 }); }
+    house.carkP = []; { const S0 = scene; scene = { add(m) { house.carkP.push(m); S0.add(m); } }; } const G = new Geo, r = this.r; for (const s of [-.42, .42]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, b = (i + 1) / 16 * 6.2832; G.beam([s, Math.sin(a) * r * .93, Math.cos(a) * r * .93], [s, Math.sin(b) * r * .93, Math.cos(b) * r * .93], .17, CO.plank, { d: .2, jit: .03 }); if (i % 4 === 0) G.beam([s, 0, 0], [s, Math.sin(a) * r * .9, Math.cos(a) * r * .9], .14, CO.plank, { jit: .03 }); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; G.box(0, Math.sin(a) * r * .9, Math.cos(a) * r * .9, 1, .44, .07, CO.light, { rx: -a + Math.PI / 2, jit: .05 }); }
     G.cyl(-.6, 0, 0, .15, .15, 2.6, CO.wood, { rz: Math.PI / 2 }); G.cyl(0, 0, 0, .28, .28, 1.05, CO.iron, { rz: Math.PI / 2 });
     this.mesh = new THREE.Mesh(G.build(), std); this.mesh.position.set(this.x, this.y, this.z); scene.add(this.mesh);
     const S = new Geo; for (const s of [-1, 1]) S.beam([1.32, landH(1.5, this.z + s * .7) - .2, this.z + s * .75], [1.22, this.y - .1, this.z + s * .08], .16, CO.wood); S.box(1.24, this.y - .14, this.z, .26, .2, .5, CO.wood2); scene.add(new THREE.Mesh(S.build(), std)); nav.block(-.6, 1.6, this.z - 1.6, this.z + 1.6);
@@ -116,11 +116,11 @@ function buildProps(scene, std) {
   for (const x of [-.45, 1.45]) G.box(x, 1, -9, .2, 1.7, .24, CO.wood); G.box(.5, 1.85, -9, 2.3, .18, .28, CO.wood);
   // köprü
   const by = x => .78 + .42 * (1 - ((x - .8) / 1.75) ** 2); house.by = by;
-  for (let i = 0; i < 13; i++) { const x = -.85 + i * .275, y = by(x); G.box(x, y, .7, .25, .1, 1.5, i % 2 ? CO.plank : CO.light, { jit: .1, rz: -(x - .8) * .27 }); }
+  for (let i = 0; i < 13; i++) { const x = -.85 + i * .275, y = by(x); G.box(x, y, .7, .285, .1, 1.5, CO.light, { jit: .12, rz: -(x - .8) * .27 }); }
   for (const s of [-.72, .72]) { for (const x of [-.8, .8, 2.4]) G.box(x, by(x) + .35, .7 + s, .13, .95, .13, CO.wood); for (let i = 0; i < 6; i++) { const a = -.8 + i * .533, b = a + .533; G.beam([a, by(a) + .72, .7 + s], [b, by(b) + .72, .7 + s], .1, CO.wood2); G.beam([a, by(a) - .1, .7 + s], [b, by(b) - .1, .7 + s], .16, CO.wood); } }
   for (let i = 0; i < 12; i++) { const x = -.95 + i * .29; phys.boxes.push([x, by(x) - .3, -.05, x + .3, by(x) + .05, 1.45]); }
   // iskele
-  for (let i = 0; i < 11; i++) G.box(-.1 + i * .3, .72, 7.2, .27, .09, 1.35, i % 3 ? CO.plank : CO.light, { jit: .1 }); for (const [x, z] of [[.2, 6.6], [.2, 7.8], [1.6, 6.6], [1.6, 7.8], [2.95, 6.6], [2.95, 7.8]]) G.cyl(x, .05, z, .1, .1, 2 + (x > 2 ? .4 : 0), CO.wood, { seg: 6 }); phys.boxes.push([-.3, .6, 6.5, 3.1, .77, 7.9]);
+  for (let i = 0; i < 11; i++) G.box(-.1 + i * .3, .72, 7.2, .305, .09, 1.35, CO.light, { jit: .12 }); for (const [x, z] of [[.2, 6.6], [.2, 7.8], [1.6, 6.6], [1.6, 7.8], [2.95, 6.6], [2.95, 7.8]]) G.cyl(x, .05, z, .1, .1, 2 + (x > 2 ? .4 : 0), CO.wood, { seg: 6 }); phys.boxes.push([-.3, .6, 6.5, 3.1, .77, 7.9]);
   // kuyu
   const wx = -6.4, wz = 2.9, wy = h(wx, wz); for (let j = 0; j < 3; j++) for (let i = 0; i < 10; i++) { const a = (i + j * .5) / 10 * 6.2832; G.box(wx + Math.cos(a) * .62, wy + .15 + j * .27, wz + Math.sin(a) * .62, .24, .25, .4, pick([CO.stone, CO.stone2, CO.stone3]), { ry: -a, jit: .1 }); } G.cyl(wx, wy + .5, wz, .52, .52, .02, 0x1f3d4d, { seg: 10 });
   for (const s of [-1, 1]) G.box(wx + s * .72, wy + 1.1, wz, .13, 2.2, .13, CO.wood); G.cyl(wx, wy + 1.75, wz, .09, .09, 1.6, CO.wood2, { rz: Math.PI / 2 }); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) G.box(wx - .84 + i * .42, wy + 2.35, wz + s * .38, .4, .07, .95, pick([CO.roof, CO.roof2, CO.roof3]), { rx: s * .72, jit: .1 }); phys.posts.push({ x: wx, z: wz, r: .78, y0: 0, y1: wy + .9 }); nav.block(wx - 1, wx + 1, wz - .9, wz + .9);

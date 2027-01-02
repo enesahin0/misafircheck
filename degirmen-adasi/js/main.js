@@ -61,7 +61,7 @@
     if (yan) halo.set(0, _v.set(yan.b.x, yan.F + yan.E * .7, yan.b.z), 6, 0xff7a2a, .55 * flick(0, .3)); else if (acik) halo.set(0, _v.set(oc[0], acik.F + acik.f + .4, oc[1]), 2, 0xff8a3c, acik.cut > .5 ? .3 : 0); else halo.set(0, _v.set(-6.2, HOUSE.floor + .5, HOUSE.z0 + 1), 2.2, 0xff8a3c, evA && house.cut > .5 ? .3 : 0); halo.flush();
   }
 
-  const TUM = () => innerWidth < innerHeight ? 46 : 54; R.zoom = innerWidth < innerHeight ? 36 : 44;
+  const TUM = () => innerWidth < innerHeight ? 46 : 54; R.zoom = innerWidth < innerHeight ? 24 : 34; // açılışta köye yakın; bütün ada 'Tüm ada' düğmesinde
   const goal = { yaw: R.yaw, pitch: R.pitch, zoom: R.zoom, x: 0, y: 1.7, z: 0 };
   function present(dt) {
     const s = ui.sel; if (s) { goal.x = s.x; goal.y = s.y + 1; goal.z = s.z; }

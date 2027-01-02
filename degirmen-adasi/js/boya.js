@@ -1,7 +1,7 @@
 // Boya takımı: her malzemenin fırça rengi. Bu bir filtre değildir; ot, taş, kiremit, kumaş ayrı ayrı boyanır.
 const BOYA = {
   otKoyu: [.24, .42, .25], otAcik: [.47, .61, .27], otKuru: [.62, .66, .31], kizil: [.47, .29, .165],
-  yol1: [.55, .42, .29], yol2: [.68, .54, .37], cakil: [.72, .66, .56], tarla1: [.36, .25, .19], tarla2: [.46, .32, .23],
+  yol1: [.66, .53, .36], yol2: [.72, .59, .41], cakil: [.72, .66, .56], tarla1: [.49, .36, .25], tarla2: [.54, .41, .28],
   kum1: [.63, .54, .39], kum2: [.76, .67, .48], kumTas: [.5, .52, .5], kaynak1: [.45, .47, .47], kaynak2: [.6, .6, .57], kaya1: [.45, .45, .46], kaya2: [.6, .58, .55],
   sap1: [.62, .56, .27], sap2: [.76, .62, .3], basak: [1, 1, 1], cicek: [.8, .7, .5],
   saz1: [.24, .42, .28], saz2: [.5, .62, .32], kamis: [.42, .26, .17], kamisSap: [.42, .5, .28],

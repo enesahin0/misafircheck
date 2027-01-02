@@ -51,12 +51,14 @@ class Geo {
   add(g, m, col, o = {}) {
     if (this.base) m = _m2.multiplyMatrices(this.base, m);
     const p = g.attributes.position, n = g.attributes.normal; _nm.getNormalMatrix(m); _c.set(col);
-    const j = 1 + (rnd() - .5) * 2 * (o.jit ?? .07) * .5, e = o.emi || 0;
+    const j = 1 + (rnd() - .5) * 2 * (o.jit ?? .07) * .3, e = o.emi || 0;
+    let dz = 0; if (this.duz && o.ince !== undefined) { _t.setFromMatrixColumn(m, o.ince).normalize(); if (Math.abs(_t.y) > .25) dz = _t.multiplyScalar(Math.sign(_t.y)).toArray(); } // dam örtüsü tek yüzey gibi ışık alır, aralıklar benek olmaz
     for (let i = 0; i < p.count; i += 3) {
       const fx = [];
       for (let k = 0; k < 3; k++) { _t.fromBufferAttribute(p, i + k).applyMatrix4(m); fx.push(_t.x, _t.y, _t.z); }
       this.P.push(...fx);
-      if (o.smooth) for (let k = 0; k < 3; k++) { _t.fromBufferAttribute(n, i + k).applyMatrix3(_nm).normalize(); this.N.push(_t.x, _t.y, _t.z); }
+      if (dz) this.N.push(...dz, ...dz, ...dz);
+      else if (o.smooth) for (let k = 0; k < 3; k++) { _t.fromBufferAttribute(n, i + k).applyMatrix3(_nm).normalize(); this.N.push(_t.x, _t.y, _t.z); }
       else {
         const ax = fx[3] - fx[0], ay = fx[4] - fx[1], az = fx[5] - fx[2], bx = fx[6] - fx[0], by = fx[7] - fx[1], bz = fx[8] - fx[2];
         _t.set(ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx).normalize();
@@ -67,7 +69,7 @@ class Geo {
     return this;
   }
   mat(x, y, z, sx, sy, sz, o) { return _m.compose(_p.set(x, y, z), o.q || _q.setFromEuler(_e.set(o.rx || 0, o.ry || 0, o.rz || 0, 'YXZ')), _s.set(sx, sy, sz)); }
-  box(x, y, z, sx, sy, sz, col, o = {}) { return this.add(ugeo('b', () => new THREE.BoxGeometry(1, 1, 1)), this.mat(x, y, z, sx, sy, sz, o), col, o); }
+  box(x, y, z, sx, sy, sz, col, o = {}) { return this.add(ugeo('b', () => new THREE.BoxGeometry(1, 1, 1)), this.mat(x, y, z, sx, sy, sz, o), col, this.duz && Math.min(sx, sy, sz) < .1 ? { ...o, ince: sx < sy && sx < sz ? 0 : sy < sz ? 1 : 2 } : o); }
   // dikey silindir / koni, merkez (x,y,z)
   cyl(x, y, z, r0, r1, h, col, o = {}) {
     const R = Math.max(r0, r1);

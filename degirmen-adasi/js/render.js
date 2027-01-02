@@ -20,7 +20,7 @@ float shadow(vec3 P,vec3 N,float bias){
   vec4 s=uShadowM*vec4(P+N*bias,1.);vec3 q=s.xyz*.5+.5;
   if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return 1.;
   return texture(tShadow,q.xy).r<q.z-.0012?0.:1.;}
-float cloudSh(vec2 p){float n=vn((p-uWind.xy*uTime*.55)/7.)*.65+vn((p-uWind.xy*uTime*.6)/3.1+9.)*.35;return 1.-uCloud*smoothstep(.52,.6,n)*.5;}
+float cloudSh(vec2 p){float n=vn((p-uWind.xy*uTime*.55)/7.)*.65+vn((p-uWind.xy*uTime*.6)/3.1+9.)*.35;return 1.-uCloud*smoothstep(.52,.6,n)*.34;}
 // ışık üç, ateş beş basamak; gölge soğuğa kayar
 vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
   float d=max(dot(N,uSun),0.),sh=0.;
@@ -103,7 +103,7 @@ void main(){
   for(int i=0;i<12;i++){ float a=float(i)*2.4,r=(1.5+float(i)*.6); ivec2 q=p+ivec2(round(vec2(cos(a),sin(a))*r)); vec3 v=vec3(vec2(q-p)*uUpp,d-dz(q)); float l=length(v); occ+=max(0.,dot(v3,v/max(l,1e-3))-.16)*smoothstep(1.5,.5,l); }
   ao=clamp(occ/12.*2.6,0.,1.)*.55*mix(.55,1.,step(.3,n.a)); ao=floor(ao*3.+.5)/3.;
   float far=0.,thr=max(.26,uUpp*4.); for(int i=0;i<4;i++){ ivec2 s=i==0?ivec2(1,0):i==1?ivec2(-1,0):i==2?ivec2(0,1):ivec2(0,-1); float e=dz(p+s)-d; far=max(far,smoothstep(thr,thr*1.6,e)); }
-  c=mix(c,c*vec3(.5,.44,.5),far*smoothstep(.2,.9,n.a)*.55);
+  float uz=smoothstep(.08,.17,uUpp); ao*=1.-uz*.45; c=mix(c,c*vec3(.5,.44,.5),far*smoothstep(.2,.9,n.a)*.55*(1.-uz*.6)); // uzaktan bakınca küçük eşyanın kenarı ve köşe gölgesi yumuşar
   o=vec4(c,1.-ao); }`);
     this.kose = fsq({ tC: { value: this.C.texture }, tZ: Z }, `uniform sampler2D tC; uniform highp sampler2D tZ; out vec4 o; void main(){ ivec2 p=ivec2(gl_FragCoord.xy); vec4 c=texelFetch(tC,p,0);
   if(texelFetch(tZ,p,0).r<.9995) c.rgb*=mix(vec3(.5,.45,.52),vec3(1.),c.a); o=vec4(c.rgb,1.); }`);
