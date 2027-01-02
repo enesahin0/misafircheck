@@ -1,4 +1,4 @@
-// Film olayı "tarla": tarlada toplanan kişiler, yol kenarında bekleyenler, ağaç dibinde oturan köpek. Her şey yalnız t'den hesaplanır; yayın izni ve ses kullanıcıdadır, depoya girmez.
+// Film olayı "tarla": tarlada toplanan kişiler. Her şey yalnız t'den hesaplanır; yayın izni ve ses kullanıcıdadır, depoya girmez.
 {
   const { D, cizK, c3 } = FILM.OLAY.salon.p, PI = Math.PI, GS = { mat: MAT.GOLGESIZ }, B = KISI.boru;
   Object.assign(D, { onde: [[.22, .0, .05, .04, -.33, .26], [.23, .04, .08, .04, .33, .26]], cepte: [[.09, -.24, .0, -.07, -.35, .28], [.09, .24, .0, -.07, .35, .28]], yanda: [[.05, -.29, -.02, -.03, -.33, .28], [.05, .29, -.02, -.03, .33, .28]], arkada: [[-.21, -.05, .04, -.13, -.33, .28], [-.21, .05, .06, -.13, .33, .28]], koltut: [[.3, .22, .22, .14, -.22, .28], [.04, .3, -.02, -.04, .34, .28]], dizde: [[.34, -.2, -.06, .14, -.32, .24], [.34, .2, -.06, .14, .32, .24]] });
@@ -20,14 +20,11 @@
     S: { ceket: c3(108, 118, 130), alt: c3(42, 42, 50), bas: c3(58, 52, 52), biyik: c3(46, 40, 40), on: BEYAZ, bag: c3(40, 40, 48), ek: uzun(c3(108, 118, 130), .5) },
     H: { ceket: c3(54, 56, 68), alt: c3(104, 86, 64), bas: c3(44, 32, 28), biyik: c3(46, 34, 30), on: c3(60, 76, 96), ek: ekle(uzun(c3(54, 56, 68), .36), atki(c3(186, 180, 168))) },
     M: { ceket: c3(126, 130, 158), alt: c3(140, 142, 134), bas: c3(38, 32, 32), on: c3(126, 130, 158) },
-    Z: { ceket: c3(132, 98, 66), alt: c3(118, 82, 60), bas: c3(34, 28, 28), on: c3(74, 82, 110), ek: (t, z, X) => t.box(.18, -.02, z + .02, .26, .09, z + .07, c3(188, 192, 198)) },
-    J: { ceket: HAKI, alt: c3(88, 94, 64), bas: c3(56, 46, 38), on: HAKI, ek: kamu, basEk: kup(c3(82, 88, 60)) }
   };
   const YT = [.2, -2.5]; // yerde yatanın gövde ortası [u, v]
   // kişi: [u, v, baktığı yer [u, v], duruş, öne eğilme, baş]
   const YR = {
-    T: [-4.0, -1.5, YT, 'cepte', .1, 0], N: [-2.9, .3, YT, 'yanda', .07, -.1], K: [-4.15, 2.3, YT, 'arkada', .08, 0], A: [-1.6, 1.1, YT, 'yanda', .05, 0], I: [-.55, 3.5, [-1.6, 9], 'onde', .03, -.3], C: [.65, 1.35, YT, 'onde', .08, 0], G: [1.9, 1.0, YT, 'yanda', .07, 0], S: [3.05, .25, YT, 'cepte', .09, 0], H: [3.95, 2.2, YT, 'cepte', .05, .1], M: [4.25, -1.5, YT, 'dizde', .24, 0],
-    Z: [-3.0, 10.2, [-2.2, 3], 'onde', .12, 0], J: [-2.1, 10.0, [-4.2, 9.1], 'koltut', .05, 0]
+    T: [-3.3, -1.5, YT, 'cepte', .1, 0], N: [-2.45, -.05, YT, 'yanda', .07, -.1], K: [-3.5, 1.75, YT, 'arkada', .08, 0], A: [-1.4, .75, YT, 'yanda', .05, 0], I: [-.7, 2.9, [-1.6, 9], 'onde', .03, -.3], C: [.5, 1.05, YT, 'onde', .08, 0], G: [1.6, .8, YT, 'yanda', .07, 0], S: [2.6, .1, YT, 'cepte', .09, 0], H: [4.05, 1.75, YT, 'cepte', .05, .1], M: [3.55, -1.35, YT, 'dizde', .24, 0]
   };
   const yon = (u, v, [a, b]) => { const [x, y] = XY(a - u, b - v); return Math.atan2(y, x); };
   let A = null; const akis = () => { if (A) return A; A = {}; for (const k in YR) { const [u, v, q] = YR[k]; A[k] = Yuruyus.kur(XY(u, v), yon(u, v, q), [], 100); } return A; };
@@ -41,15 +38,6 @@
       q.id = 0; B(q, [.55, 0, .17], [.64, 0, .16], .09, .09, c3(190, 148, 122)); q.yumru(.6, -.16, .02, .96, .16, .33, SC); q.yumru(.58, -.13, .12, .8, .13, .35, TON(SC, 1.5));
       const ip = (a, b) => B(q, a, b, .018, .018, IP, 5); ip([.34, -.2, .2], [.33, 0, .385]); ip([.33, 0, .385], [.34, .2, .2]); ip([.33, 0, .385], [-.08, 0, .46]); ip([-.1, -.11, .42], [-.1, .09, .45]); ip([-.14, 0, .45], [-.66, -.02, .3]); ip([-.66, -.02, .3], [-1.12, .08, .25]); for (const a of [-.72, -1.1]) ip([a, -.2 * (a > -1 ? 1 : .3), .2], [a, .2, .24]); });
   }
-  // ağaç dibinde oturan kurt köpeği: sırtı kara, bacakları ve göğsü kızıl
-  function kopek(m, t) {
-    const [u, v] = YAYA.tarla.KOPEK, [x, y] = XY(u, v), K = c3(58, 55, 56), K2 = c3(82, 74, 68), T = c3(190, 142, 94), T2 = c3(158, 116, 78), nf = Math.sin(t * 2.2) * .006, bas = Math.sin(t * .37) * .22 + Math.sin(t * .83) * .1;
-    m.at(x, y, groundH(x, y), yon(u, v, [u - 5, v + 2.2]), q => { q.id = 0; const k = 1.3, S = a => a.map(e => e * k), b = (p, r, r0, r1, c, N) => B(q, S(p), S(r), r0 * k, r1 * k, c, N);
-      for (const s of [-1, 1]) { b([-.2, s * .12, .17], [.03, s * .15, .12], .135, .09, K2); b([.03, s * .15, .1], [-.06, s * .15, .04], .06, .05, T2); b([-.06, s * .15, .035], [.14, s * .15, .035], .045, .04, T); b([.17, s * .08, .44], [.2, s * .085, .05], .06, .042, T); b([.19, s * .085, .035], [.27, s * .085, .03], .045, .038, T); }
-      b([-.24, 0, .18], [-.06, 0, .38], .17, .165 + nf, K); b([-.06, 0, .38], [.1, 0, .58], .17 + nf, .145, K); b([.1, 0, .46], [.17, 0, .6], .13, .115, T2); b([.08, 0, .58], [.17, 0, .76], .13, .1, K2);
-      b([-.3, 0, .07], [-.52, .1 + Math.sin(t * .9) * .05, .05], .06, .05, K); b([-.52, .1 + Math.sin(t * .9) * .05, .05], [-.68, .22 + Math.sin(t * .9) * .08, .05], .05, .03, K2);
-      q.at(.18 * k, 0, .82 * k, bas, h => { const g = (p, r, r0, r1, c, N) => B(h, S(p), S(r), r0 * k, r1 * k, c, N); g([-.04, 0, 0], [.08, 0, .01], .11, .095, T2); g([-.05, 0, .03], [.06, 0, .06], .1, .07, K); g([.08, 0, -.015], [.26, 0, -.045], .066, .045, c3(44, 40, 42), 7); for (const s of [-1, 1]) { g([-.02, s * .06, .07], [-.03, s * .075, .21], .046, .014, K, 5); h.yumru(.02 * k, (s * .08 - .03) * k, -.07 * k, .12 * k, (s * .08 + .03) * k, .02 * k, T); } }); });
-  }
-  function ciz(g, m, soft, L) { const t = g.t, R = akis(); yatan(m); kopek(m, t); for (const k in YR) { const [u, v, , p, e, b] = YR[k], [x, y] = XY(u, v); cizK(m, R[k], KD[k], t, { P: [[0, p]], egil: e, bak: b, z: groundH(x, y) }); } }
+  function ciz(g, m, soft, L) { const t = g.t, R = akis(); yatan(m); for (const k in YR) { const [u, v, , p, e, b] = YR[k], [x, y] = XY(u, v); cizK(m, R[k], KD[k], t, { P: [[0, p]], egil: e, bak: b, z: groundH(x, y) }); } }
   FILM.OLAY.tarla = { sahne: 'tarla', ad: 'Tarla', not: 'Kapalı sabah, tarlada toplananlar', kur() { }, ciz, sesler() { } };
 }
