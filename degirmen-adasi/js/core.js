@@ -93,7 +93,7 @@ class Geo {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
-    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4)); boya.sur(g.attributes.aCol, this.H, this.J);
+    g.setAttribute('aCol', new THREE.Float32BufferAttribute(this.C, 4)); boya.sur(g.attributes.aCol, this.H, this.J); if (Geo.sakla) g.userData = { H: this.H, J: this.J };
     return g;
   }
 }

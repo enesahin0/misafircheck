@@ -3,11 +3,11 @@ const U = {
   uTime: { value: 0 }, uPass: { value: 0 }, uSun: { value: new V3(.5, .7, .3) }, uSunC: { value: new V3(1, 1, 1) }, uAmb: { value: new V3(.4, .4, .5) },
   uNight: { value: 0 }, uShadowM: { value: new M4 }, tShadow: { value: null }, uPL: { value: [...Array(8)].map(() => new THREE.Vector4(0, -99, 0, 1)) }, uPC: { value: [...Array(8)].map(() => new V3) },
   uWaterY: { value: .3 }, uUpp: { value: .06 }, uWind: { value: new THREE.Vector4(1, 0, 0, .4) }, uCloud: { value: 1 }, uSky0: { value: new V3 }, uSky1: { value: new V3 },
-  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uFwd: { value: new V3 }, ...boya.uni,
+  tWater: { value: null }, tField: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uFocus: { value: new THREE.Vector4(0, 0, 0, 0) }, uRight: { value: new V3 }, uUp: { value: new V3 }, uWet: { value: 0 }, uEvVar: { value: 1 }, tYer: { value: null }, uFwd: { value: new V3 }, ...boya.uni,
   tKar: { value: null }, uKar: { value: 0 }, uKarY: { value: 0 }, uKir: { value: 0 }, uBuz: { value: 0 }, uSarkit: { value: 0 }, uCamur: { value: 0 }, uKap: { value: 0 }, uIsi: { value: 0 }, uGok: { value: 0 }, uYap: { value: new THREE.Vector4(1, 0, 0, 0) }, uOt: { value: new THREE.Vector4(1, 1, 1, 0) }, uDok: { value: new THREE.Vector4(0, 0, 0, 0) }, uSis: { value: new THREE.Vector4(0, 0, 0, 0) }, uYagis: { value: new THREE.Vector4(0, 0, 0, 0) }, uHed: { value: new V3(0, 0, 26) }, uKay: { value: new THREE.Vector2 }, uSimsek: { value: new V3 }, uDelik: { value: new V3 }, uKam: { value: new V3 }, uIz: { value: new THREE.Vector2 }
 };
 const GL_COMMON = `
-uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
+uniform float uTime,uNight,uWaterY,uUpp,uCloud,uWet,uEvVar; uniform int uPass; uniform vec3 uSun,uSunC,uAmb,uSky0,uSky1,uRight,uUp,uFwd; uniform mat4 uShadowM;
 uniform vec2 uIz; uniform vec4 uPL[8]; uniform vec3 uPC[8],uB[${B_N}]; uniform vec4 uWind,uFocus; uniform vec2 uRes;
 uniform highp sampler2D tKar; uniform float uKar,uKarY,uKir,uBuz,uSarkit,uCamur,uKap,uIsi,uGok; uniform vec4 uYap,uOt,uDok,uSis,uYagis; uniform vec2 uKay; uniform vec3 uHed; uniform vec3 uSimsek,uDelik,uKam;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -33,9 +33,9 @@ vec3 light(vec3 a,vec3 N,vec3 P,float emi,float bias){
 const GL_KAR = `
 float gKar=0.;
 void karla(inout vec3 c,inout vec3 N,vec3 P,float k){
-  if(P.x>${HOUSE.x0 - .1}&&P.x<${HOUSE.x1 + .1}&&P.z>${HOUSE.z0 - .1}&&P.z<${HOUSE.z1 + .1}&&P.y<3.5) return;
+  if(uEvVar>.5&&P.x>${HOUSE.x0 - .1}&&P.x<${HOUSE.x1 + .1}&&P.z>${HOUSE.z0 - .1}&&P.z<${HOUSE.z1 + .1}&&P.y<3.5) return;
   float n=vn(P.xz*4.3+P.y*2.),m=vn(P.xz*11.+P.y*7.); if(uKir>.02) c=mix(c,${boyaGL('kirac')},step(1.-uKir*(.06+.72*clamp(N.y,0.,1.)),m*.7+n*.3+.12)*.72);
-  float dz=abs(P.z-(${((HOUSE.z0 + HOUSE.z1) / 2).toFixed(2)})),v=1.-dz/${((HOUSE.z1 - HOUSE.z0) / 2 + .62).toFixed(2)},dam=P.x>${HOUSE.x0 - .7}&&P.x<${HOUSE.x1 + .7}&&v>-.05&&abs(P.y-(${(HOUSE.eave - .42).toFixed(2)}+3.75*pow(max(v,0.),1.22)-.12))<.34?1.:0.;
+  float dz=abs(P.z-(${((HOUSE.z0 + HOUSE.z1) / 2).toFixed(2)})),v=1.-dz/${((HOUSE.z1 - HOUSE.z0) / 2 + .62).toFixed(2)},dam=uEvVar>.5&&P.x>${HOUSE.x0 - .7}&&P.x<${HOUSE.x1 + .7}&&v>-.05&&abs(P.y-(${(HOUSE.eave - .42).toFixed(2)}+3.75*pow(max(v,0.),1.22)-.12))<.34?1.:0.;
   if(k>.02) c=mix(c,${boyaGL('kar')}*(.94+.06*step(.5,n)),gKar=step(1.12-k*.95,clamp(N.y*1.15+dam*.42*smoothstep(.55,.95,k),0.,1.)*(.72+.5*n))); if(gKar*dam*step(.6,k)>0.){ gKar=2.; N=normalize(vec3(0.,.8,P.z>${((HOUSE.z0 + HOUSE.z1) / 2).toFixed(2)}?.62:-.62)); }
 }`;
 const FSQ_V = `void main(){gl_Position=vec4(position.xy,0.,1.);}`;
@@ -128,7 +128,7 @@ vec3 c=texelFetch(tD,clamp(ivec2(floor(q)),ivec2(0),ivec2(uRes)-1),0).rgb;
     const f = U.uFwd.value.set(-Math.sin(this.yaw) * cp, -sp, -Math.cos(this.yaw) * cp), r = U.uRight.value.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw)), u = U.uUp.value.crossVectors(r, f);
     const a = this.target.dot(r) / upp, b = this.target.dot(u) / upp, ia = Math.floor(a), ib = Math.floor(b); this.off.set(a - ia, b - ib);
     // ızgara izi: ada kayınca nokta deseni ve gökyüzü de onunla aynı tam piksel kayar; yakınlaşma ve dönüş izi oynatmaz
-    const o = this.eskiT; U.uIz.value.x += ia - Math.floor(o.dot(r) / upp); U.uIz.value.y += ib - Math.floor(o.dot(u) / upp); o.copy(this.target);
+    const o = this.eskiT; const ka = ia - Math.floor(o.dot(r) / upp), kb = ib - Math.floor(o.dot(u) / upp); if (Math.abs(ka) + Math.abs(kb) < 2e4) { U.uIz.value.x += ka; U.uIz.value.y += kb; } o.copy(this.target); // açılıştaki ilk kare sayılmaz: iz milyonlara çıkınca bulutlar şeride dönüyordu
     c.position.copy(this.target).addScaledVector(r, (ia - a) * upp).addScaledVector(u, (ib - b) * upp).addScaledVector(f, -72);
     c.quaternion.setFromRotationMatrix(_m.makeBasis(r, u, _t.copy(f).negate()));
     c.right = this.W * upp / 2; c.left = -c.right; c.top = this.H * upp / 2; c.bottom = -c.top; c.updateProjectionMatrix(); c.updateMatrixWorld(true);

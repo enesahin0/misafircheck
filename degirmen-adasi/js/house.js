@@ -24,7 +24,7 @@ function wall(G, axis, c, a, b, y0, y1, ops, out) { // ahşap karkas + sıva; op
 // kesit görünümü için yükseklik kırpmalı malzeme
 const cutMat = () => { const m = mat({ two: true, uni: { uCut: { value: 99 } }, fd: 'uniform float uCut;', fb: `if(uPass!=1&&vW.y>uCut) discard; if(!gl_FrontFacing){C.rgb=vec3(.3,.2,.17);N=vec3(0,1,0);} else { float s=vn(vec2(vW.x+vW.z,vW.y)*3.4); if(C.r>.8&&C.a<.1) C.rgb*=s>.68?.92:1.; }` }); return m; };
 
-function buildHouse(scene, std) {
+function buildHouse(scene, std) { house.parca = []; Geo.sakla = true; { const S0 = scene; scene = { add(m) { house.parca.push(m); S0.add(m); } }; } // evin parçaları: ev gidince hepsi birden gider
   const { x0, x1, z0, z1, floor: F, eave: E } = HOUSE, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, W = {};
   const B = new Geo; B.box(mx, F - .1, mz, x1 - x0, .2, z1 - z0, CO.plank);
   for (let i = 0; i < 17; i++) { const x = x0 + .2 + i * .4; B.box(x, F + .01, mz, .37, .05, z1 - z0 - .3, i % 3 ? CO.plank : CO.light, { jit: .1 }); }
@@ -87,21 +87,23 @@ function buildHouse(scene, std) {
   const fl = new Geo; for (let i = 0; i < 4; i++) fl.beam([-.3 + i * .18, 0, -.1], [-.2 + i * .16, .06, .2], .11, 0x4a3024, { round: 1, seg: 5 }); fl.ball(0, .08, 0, .17, 0xff7a2e, { emi: 1, d: 0 }); const hf = new THREE.Mesh(fl.build(), std); hf.position.set(-6.2, f + .22, z0 + 1); scene.add(hf);
   // çarpışma ve yol engelleri
   const T = .16; solidBox(x0 - T, 0, z0 - T, x1 + T, E, z0 + T); solidBox(x0 - T, 0, z0, x0 + T, E, z1); solidBox(x1 - T, 0, z0, x1 + T, E, z1); solidBox(x0, 0, z1 - T, -5.15, E, z1 + T); solidBox(-4.05, 0, z1 - T, x1, E, z1 + T); solidBox(-5.15, F + 2.05, z1 - T, -4.05, E, z1 + T, false); phys.boxes.push([x0, 0, z0, x1, F, z1]);
-  phys.boxes.push([-5.45, 0, z1, -3.75, .61, z1 + 1]); nav.block(-7, -5.4, z0, z0 + 1.2); nav.block(-5.1, -3.5, -4.9, -3.9); nav.block(-3.8, -1.2, -7, -4.7); nav.block(-8, -6.9, -4, -1.8); nav.block(-2.9, -1.3, -3.5, -1.8); nav.block(-5, -4.2, -3.2, 0, 0);
+  phys.boxes.push([-5.45, 0, z1, -3.75, .61, z1 + 1]); nav.block(-7, -5.4, z0, z0 + 1.2); nav.block(-5.1, -3.5, -4.9, -3.9); nav.block(-3.8, -1.2, -7, -4.7); nav.block(-8, -6.9, -4, -1.8); nav.block(-2.9, -1.3, -3.5, -1.8); nav.block(-5, -4.2, -3.2, 0, 0); Geo.sakla = false;
 }
+// ilk ev de badana olur: sıva, kiremit ve kapı yeni rengini alır
+function evBoya(b) { const im = [b.s, b.r].join(); if (house.renk === im || b.s === undefined) return; house.renk = im; const R = DAMR[b.r % 9], C = new Map([[CO.plaster, BADANA[b.s % 12]], [CO.roof, R[0]], [CO.roof2, R[1]], [CO.roof3, R[2]]]); for (const o of house.parca) o.traverse(m => { const u = m.geometry?.userData; if (!u?.H || !u.H.some(h => C.has(h))) return; boya.sur(m.geometry.attributes.aCol, u.H.map(h => C.get(h) ?? h), u.J); m.geometry.attributes.aCol.needsUpdate = true; }); }
 
 // Su çarkı: sudan aldığı tork ile döner, kanatları suyu iter
 const wheel = {
   x: .42, y: 1.88, z: -4.1, r: 1.6, a: 0, w: .4, build(scene, std) {
-    const G = new Geo, r = this.r; for (const s of [-.42, .42]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, b = (i + 1) / 16 * 6.2832; G.beam([s, Math.sin(a) * r * .93, Math.cos(a) * r * .93], [s, Math.sin(b) * r * .93, Math.cos(b) * r * .93], .13, i % 2 ? CO.wood2 : CO.plank, { d: .2 }); if (i % 2 === 0) G.beam([s, 0, 0], [s, Math.sin(a) * r * .9, Math.cos(a) * r * .9], .1, CO.wood2); }
+    house.carkP = []; { const S0 = scene; scene = { add(m) { house.carkP.push(m); S0.add(m); } }; } const G = new Geo, r = this.r; for (const s of [-.42, .42]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832, b = (i + 1) / 16 * 6.2832; G.beam([s, Math.sin(a) * r * .93, Math.cos(a) * r * .93], [s, Math.sin(b) * r * .93, Math.cos(b) * r * .93], .13, i % 2 ? CO.wood2 : CO.plank, { d: .2 }); if (i % 2 === 0) G.beam([s, 0, 0], [s, Math.sin(a) * r * .9, Math.cos(a) * r * .9], .1, CO.wood2); }
     for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; G.box(0, Math.sin(a) * r * .9, Math.cos(a) * r * .9, 1, .44, .07, i % 2 ? CO.light : CO.plank, { rx: -a + Math.PI / 2, jit: .1 }); }
     G.cyl(-.6, 0, 0, .15, .15, 2.6, CO.wood, { rz: Math.PI / 2 }); G.cyl(0, 0, 0, .28, .28, 1.05, CO.iron, { rz: Math.PI / 2 });
     this.mesh = new THREE.Mesh(G.build(), std); this.mesh.position.set(this.x, this.y, this.z); scene.add(this.mesh);
     const S = new Geo; for (const s of [-1, 1]) S.beam([1.32, landH(1.5, this.z + s * .7) - .2, this.z + s * .75], [1.22, this.y - .1, this.z + s * .08], .16, CO.wood); S.box(1.24, this.y - .14, this.z, .26, .2, .5, CO.wood2); scene.add(new THREE.Mesh(S.build(), std)); nav.block(-.6, 1.6, this.z - 1.6, this.z + 1.6);
   },
   step(dt) {
-    let tq = 0; for (let i = 0; i < 12; i++) { const a = this.a + i / 12 * 6.2832, y = this.y + Math.sin(a) * this.r * .92, z = this.z + Math.cos(a) * this.r * .92, q = water.sample(this.x, z), s = clamp((q.y - y + .2) / .4) * (q.d > .03 ? 1 : 0); if (!s) continue; const pv = -Math.sin(a) * this.w * this.r, lev = -Math.sin(a), rel = q.vz * 1.6 - pv; tq += rel * Math.abs(rel) * s * lev * 2.6; const k = clamp(rel * s * .0006, -.004, .004); for (const o of [-.4, 0, .4]) water.push(this.x + o, z, 0, -k); if (s > .4 && Math.random() < Math.abs(this.w) * .03) { fx.spawn(1, this.x + rr2(.4), q.y + .05, z, rr2(.4), .8 + Math.random(), -.4 - Math.random() * .8, .5, .06); } if (y > this.y - .4 && Math.cos(a) < 0 && Math.random() < Math.abs(this.w) * .035) fx.spawn(1, this.x + rr2(.45), y, z, 0, -.3, 0, .8, .05); }
-    this.w += (tq * .5 - this.w * .16 - Math.sign(this.w) * Math.min(Math.abs(this.w), .02)) * dt; this.a += this.w * dt; this.mesh.rotation.x = -this.a; house.stone.rotation.y -= this.w * dt * 1.7; if (iklim.buz > .4) this.w *= Math.exp(-dt * (iklim.buz - .4) * 5);
+    if (!imar.asil('ev')) { this.w = 0; return; } let tq = 0; for (let i = 0; i < 12; i++) { const a = this.a + i / 12 * 6.2832, y = this.y + Math.sin(a) * this.r * .92, z = this.z + Math.cos(a) * this.r * .92, q = water.sample(this.x, z), s = clamp((q.y - y + .2) / .4) * (q.d > .03 ? 1 : 0); if (!s) continue; const pv = -Math.sin(a) * this.w * this.r, lev = -Math.sin(a), rel = q.vz * 1.6 - pv; tq += rel * Math.abs(rel) * s * lev * 2.6; const k = clamp(rel * s * .0006, -.004, .004); for (const o of [-.4, 0, .4]) water.push(this.x + o, z, 0, -k); if (s > .4 && Math.random() < Math.abs(this.w) * .03) { fx.spawn(1, this.x + rr2(.4), q.y + .05, z, rr2(.4), .8 + Math.random(), -.4 - Math.random() * .8, .5, .06); } if (y > this.y - .4 && Math.cos(a) < 0 && Math.random() < Math.abs(this.w) * .035) fx.spawn(1, this.x + rr2(.45), y, z, 0, -.3, 0, .8, .05); }
+    this.w += (tq * .5 - this.w * .16 - Math.sign(this.w) * Math.min(Math.abs(this.w), .02)) * dt; this.a += this.w * dt; this.mesh.rotation.x = -this.a; house.stone.rotation.y -= this.w * dt * 1.7; if (iklim.buz > .4) this.w *= Math.exp(-dt * (iklim.buz - .4) * 5); if (U.uEvVar.value < .5) this.w *= Math.exp(-dt * 3); // evi çöken çark paslanır, dönmez
     if (house.stone && Math.abs(this.w) > .15 && Math.random() < .05 && house.cut > .5) fx.spawn(2, -2.1 + rr2(.7), 1.55, -2.75 + rr2(.7), rr2(.2), .3, rr2(.2), 1.2, .07, 0xf2e6cc);
   }
 };
@@ -151,14 +153,19 @@ function buildProps(scene, std) {
   G.beam([-5.7, 3.35, HOUSE.z1], [-5.7, 3.35, HOUSE.z1 + 1.15], .1, CO.wood); G.beam([-5.7, 2.9, HOUSE.z1 + .1], [-5.7, 3.3, HOUSE.z1 + .6], .07, CO.wood); G.beam([-3.55, 3.2, HOUSE.z1], [-3.55, 3.2, HOUSE.z1 + .7], .08, CO.wood);
   // bank
   G.box(-2.6, 1.02, HOUSE.z1 + .55, 1.5, .08, .4, CO.light); for (const s of [-.6, .6]) G.box(-2.6 + s, .8, HOUSE.z1 + .55, .1, .45, .34, CO.wood2);
-  scene.add(new THREE.Mesh(G.build(), std));
+  asilar.bol(scene, G, std);
   const g = new Geo; for (let i = 0; i < 5; i++) g.box(-.68 + i * .34, .5, 0, .32, 1, .09, i % 2 ? CO.plank : CO.light); g.box(0, 1.05, 0, .12, .9, .1, CO.wood); wheel.gate = new THREE.Mesh(g.build(), std); wheel.gate.position.set(.5, .9, -9); scene.add(wheel.gate);
   // yol engelleri: su, ağaç, kaya, çalı
   for (let j = 0; j < nav.N; j++) for (let i = 0; i < nav.N; i++) { const x = -HALF + (i + .5) * .5, z = -HALF + (j + .5) * .5, k = j * nav.N + i; if (Math.max(Math.abs(x), Math.abs(z)) > 12.9) { const y = h(x, z); if (water.sample(x, z).d > .04 || Math.max(Math.abs(x), Math.abs(z)) > HALF - .7 || Math.hypot(h(x + .25, z) - h(x - .25, z), h(x, z + .25) - h(x, z - .25)) > .62) nav.blk[k] = 1; continue; } const wl = .32 + Math.max(0, (-z - 1) * .055); if (h(x, z) < wl + .03 || h(x, z) > 1.7 || z < -12.4 && x > -3 && x < 6) nav.blk[k] = 1; if (Math.hypot(x - TREE.x, z - TREE.z) < 1.8) nav.blk[k] = 1; for (const b of BUSH) if (Math.hypot(x - b[0], z - b[1]) < b[2]) nav.blk[k] = 1; if (inR(FIELD, x, z)) nav.blk[k] = nav.blk[k] || 0; }
   nav.block(-1.4, 3, .2, 1.2, 0); nav.block(-.7, 3, 6.7, 7.7, 0); phys.posts.push({ x: TREE.x, z: TREE.z, r: 1.3, y0: 0, y1: 6 });
 }
+// bir çatının altı mı
+const asilIc = (x, z) => U.uEvVar.value > .5 && inR(HOUSE, x, z), icMi = (x, z) => asilIc(x, z) || !!insa.icEv(x, z);
+// basılabilir mi: evin duvarı ve eşyası yola kapalıdır, ama içinde durulur
+const basilir = (x, z) => { if (!nav.blk[nav.no(x, z)]) return true; const e = insa.icEv(x, z); return !!e && imar.ic(e.b, x, z, -.4); };
 // yürünen zemin
 function walkY(x, z) {
   if (x > -1 && x < 2.6 && z > -.1 && z < 1.5) return Math.max(house.by(x) + .05, landH(x, z)); if (x > -.4 && x < 3.1 && z > 6.4 && z < 8) return Math.max(.77, landH(x, z));
+  const e = insa.icEv(x, z); if (e) return e.F + e.f + .04; if (U.uEvVar.value < .5) return landH(x, z) + kar.at(x, z) * .5;
   if (inR(HOUSE, x, z)) return HOUSE.floor + .04; if (x > -5.5 && x < -3.7 && z > HOUSE.z1 - .1 && z < HOUSE.z1 + 1.1) return z < HOUSE.z1 + .62 ? .77 : .61; return landH(x, z) + kar.at(x, z) * .5;
 }

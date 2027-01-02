@@ -46,7 +46,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:16px;border:0;border-radiu
 #yokken .ic{overflow-y:auto}#yokken .ic p{margin:0 0 9px;line-height:1.16}#yokken .ic b{display:block;font-weight:400;font-size:17px;color:var(--red)}
 #yokken .alt{display:grid;grid-template-columns:1fr 1fr;gap:6px}#yokken button{min-height:44px;background:var(--pap2)}#yokken #yokkapat{background:var(--wood);color:var(--pap)}
 body:not(.menu) #alt{bottom:18px}
-#alt{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(620px,calc(100vw - 36px));z-index:3;display:grid;gap:6px;justify-items:center;pointer-events:none}
+#alt{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(620px,calc(100vw - 36px));z-index:3;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;pointer-events:none}
 #soz{display:grid;grid-template-columns:1fr 44px;width:100%;background:color-mix(in srgb,var(--ink) 80%,transparent);pointer-events:auto;border-left:4px solid var(--r)}
 #balon{text-align:left;padding:7px 4px 9px 11px;min-height:44px;font-size:20px;line-height:1.14;text-wrap:pretty}
 #balon b{font-weight:400;color:var(--r);margin-right:7px}
@@ -56,6 +56,7 @@ body:not(.menu) #alt{bottom:18px}
 #nokta.ac{pointer-events:auto}
 #nokta i{display:flex;gap:3px;padding:5px 6px;background:var(--pap);box-shadow:0 3px 0 var(--pap2)}
 #nokta i::before,#nokta i::after,#nokta i s{content:"";width:4px;height:4px;background:var(--k)}
+#yilsar{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-family:"Pixelify Sans",monospace;font-size:52px;color:#fff3d2;text-shadow:0 4px 0 rgba(30,15,25,.6);z-index:5;pointer-events:none}#yilsar[hidden]{display:none}body.sar :is(#folk,#alt,#bar,#cam,#tag,#soz,#nokta){visibility:hidden}
 #not{width:min(330px,100%);display:grid;gap:4px;padding:8px 11px 10px;background:color-mix(in srgb,var(--ink) 82%,transparent);font-size:18px;line-height:1.1;opacity:0;transition:opacity .5s;pointer-events:none;z-index:1}
 #not:empty{display:none}#not.on{opacity:1}#not b{font-weight:400;color:#ffcf7a}
 #defter{position:fixed;right:18px;top:84px;bottom:92px;width:min(400px,calc(100vw - 28px));z-index:5;display:grid;grid-template-rows:auto auto 1fr;gap:8px;padding:12px;background:var(--pap);color:var(--ink);box-shadow:0 -3px 0 #fff3d2,0 3px 0 var(--pap2),-3px 0 0 var(--pap2),3px 0 0 var(--pap2)}
@@ -76,7 +77,7 @@ body:not(.menu) #alt{bottom:18px}
 .secici b{display:block;font-weight:400}.secici i{display:block;font-style:normal;font-size:16px;line-height:1.05;opacity:.8}
 .secici button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
 .secici .genis{grid-column:span 2}.secici .tum{grid-column:1/-1}
-#hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:calc(100vw - 32px)}
+#hint{padding:6px 12px 8px;background:color-mix(in srgb,var(--ink) 82%,transparent);margin:0;text-align:center;text-shadow:2px 2px 0 var(--ink);pointer-events:none;transition:opacity .5s;width:max-content;max-width:100%}
 #hint.off{opacity:0}#alt:has(#soz:not([hidden])) #hint{display:none}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:#231f3c;font-size:22px;z-index:9;padding:24px;text-align:center}
 @media(max-width:1180px){#bar label{width:84px;padding:0 6px}#bar button{padding:0 8px;font-size:18px}}
@@ -117,10 +118,11 @@ body:not(.menu) #alt{bottom:18px}
 <button type="button" id="havab" class="sec" aria-expanded="false" aria-controls="havalar">Hava: <span>Açık</span></button>
 <button type="button" id="simdi" aria-pressed="true">Şimdi</button>
 <button type="button" id="gate" aria-pressed="false">Su kapağı</button>
-<button type="button" id="roof" aria-pressed="false">Evin içi</button>
+<button type="button" id="roof" aria-pressed="false">Evlerin içi</button>
 <button type="button" id="sound" aria-pressed="false">Ses</button>
 <button type="button" id="birak" class="uc" aria-expanded="false" aria-controls="birakilar">Bir şey bırak</button>
 </div>
+<div id="yilsar" hidden></div>
 <div id="birakilar" class="p secici" role="group" aria-label="Bir şey bırak" hidden></div>
 <div id="mevsimler" class="p secici" role="group" aria-label="Mevsim" hidden></div>
 <div id="havalar" class="p secici" role="group" aria-label="Hava" hidden></div>
@@ -139,6 +141,7 @@ body:not(.menu) #alt{bottom:18px}
 <script src="js/dyn.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/omur.js"></script>
+<script src="js/imar.js"></script>
 <script src="js/konusma.js"></script>
 <script src="js/eylem.js"></script>
 <script src="metin/1-hikaye.js"></script>
@@ -149,6 +152,8 @@ body:not(.menu) #alt{bottom:18px}
 <script src="js/people.js"></script>
 <script src="js/halk.js"></script>
 <script src="js/yapi.js"></script>
+<script src="js/insa.js"></script>
+<script src="js/agac.js"></script>
 <script src="js/konuk.js"></script>
 <script src="js/hayvan.js"></script>
 <script src="metin/4-isler.js"></script>

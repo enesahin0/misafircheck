@@ -77,16 +77,15 @@ function buildGrass(scene) {
   field.init(); U.tField.value = field.tex;
   const root = [], dat = [], tint = []; // kök, [boy, en, faz, tür], renk
   const push = (x, z, h, w, t, c = [0, 0, 0], y = landH(x, z)) => { root.push(x, y - .03, z); dat.push(h, w, rnd() * 6.28, t); tint.push(...c); };
-  const busy = (x, z) => inR(HOUSE, x, z, .25) || Math.hypot(x - TREE.x, z - TREE.z) < 1.8 || Object.values(BARINAK).some(b => inR(b, x, z, .1)) || Math.hypot(x - FIRE.x, z - FIRE.z) < .7;
+  const busy = (x, z) => Math.hypot(x - TREE.x, z - TREE.z) < 1.8; // evin, yolun, tarlanın yerinde de ot tohumu vardır; zemin.tex basılan yerde bitirmez, terk edilince çıkar
   for (let i = 0; i < 30000; i++) {
-    const x = rr(-12.95, 12.95), z = rr(-12.95, 12.95), y = landH(x, z); if (busy(x, z) || inR(FIELD, x, z) || inR(GARDEN, x, z)) continue;
-    const wl = .3 + Math.max(0, (-z - 1) * .055); if (y < wl + .13 && streamW(x, z) > .3) continue; const p = pathW(x, z); if (p > .3 + rnd() * .3) continue;
+    const x = rr(-12.95, 12.95), z = rr(-12.95, 12.95), y = landH(x, z); if (busy(x, z)) continue;
+    const wl = .3 + Math.max(0, (-z - 1) * .055); if (y < wl + .13 && streamW(x, z) > .3) continue;
     const den = noise2(x * .55 + 2, z * .55 + 9); if (rnd() > .42 + den * .6) continue;
     push(x, z, rr(.2, .36) + (den > .6 ? rr(0, .28) : 0) + (y < wl + .3 ? .15 : 0), rr(.055, .085), 0);
   }
   const FL = [[.96, .93, .86], [.98, .78, .3], [.86, .42, .44], [.62, .5, .82], [.95, .62, .7]];
-  for (let k = 0; k < 46; k++) { const cx = rr(-12.4, 12.4), cz = rr(-12.4, 12.4), c = FL[rnd() * 5 | 0]; for (let i = 0; i < 9; i++) { const x = cx + rr(-.8, .8), z = cz + rr(-.8, .8); if (Math.abs(x) > 12.8 || Math.abs(z) > 12.8 || busy(x, z) || inR(FIELD, x, z) || inR(GARDEN, x, z) || pathW(x, z) > .25 || landH(x, z) < .5) continue; push(x, z, rr(.32, .5), .05, 1, c); } }
-  for (let i = 0; i < 5200; i++) { const x = rr(FIELD.x0, FIELD.x1), z = rr(FIELD.z0, FIELD.z1); push(x, z, rr(.85, 1.15), .06, 2, [.86 + rr(-.06, .06), .66, .3]); }
+  for (let k = 0; k < 46; k++) { const cx = rr(-12.4, 12.4), cz = rr(-12.4, 12.4), c = FL[rnd() * 5 | 0]; for (let i = 0; i < 9; i++) { const x = cx + rr(-.8, .8), z = cz + rr(-.8, .8); if (Math.abs(x) > 12.8 || Math.abs(z) > 12.8 || busy(x, z) || landH(x, z) < .5) continue; push(x, z, rr(.32, .5), .05, 1, c); } }
   for (let i = 0; i < 900; i++) { const a = rr(0, 6.28), e = rr(.86, 1.12), x = POND.x + Math.cos(a) * POND.rx * e, z = POND.z + Math.sin(a) * POND.rz * e, y = landH(x, z); if (y > .5 || y < -.1 || x < 1.4 && z > 5.8 && z < 8.6 || noise2(a * 2.2, 3) < .52) continue; push(x, z, rr(.7, 1.5), .07, rnd() < .16 ? 4 : 3); }
   // köyün dışındaki çayır
   for (let i = 0; i < 52000; i++) { const x = rr(.05 - HALF, HALF - .05), z = rr(.05 - HALF, HALF - .05); if (Math.max(Math.abs(x), Math.abs(z)) < 12.95) continue; const den = noise2(x * .4 + 2, z * .4 + 9); if (rnd() > .3 + den * .62) continue; const y = landH(x, z); if (streamW(x, z) > .45 && y < .42) continue; push(x, z, rr(.2, .38) + (den > .6 ? rr(0, .34) : 0), rr(.055, .085), 0, undefined, y); }
@@ -97,12 +96,12 @@ function buildGrass(scene) {
   for (let i = 0; i < n0; i++) { const q = i * 4, ty = A[1][q + 3], ot = ty === 0; if (ot && saci(i, 4) > .42) continue; root.push(...A[0].slice(i * 3, i * 3 + 3)); dat.push(A[1][q], A[1][q + 1] * (ot || ty > 1 ? 1.3 : 1.04), A[1][q + 2] % 6.28, ty); tint.push(...A[2].slice(i * 3, i * 3 + 3)); }
   const g = new THREE.InstancedBufferGeometry; g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, -.85, .4, 0, .85, .4, 0, -.6, .75, 0, .6, .75, 0, -.25, 1, 0, .25, 1, 0], 3)); g.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4, 4, 3, 5, 4, 5, 6, 6, 5, 7]);
   g.setAttribute('aRoot', new THREE.InstancedBufferAttribute(new Float32Array(root), 3)); g.setAttribute('aDat', new THREE.InstancedBufferAttribute(new Float32Array(dat), 4)); g.setAttribute('aTint', new THREE.InstancedBufferAttribute(new Float32Array(tint), 3)); g.instanceCount = root.length / 3;
-  const m = new THREE.Mesh(g, mat({
+  const ot = mat({
     attr: false, two: true, bias: '.12',
-    vd: GL_FIELD + `in vec3 aRoot,aTint; in vec4 aDat;`,
-    kar: '', vb: `float t=p.y,H=aDat.x,ty=aDat.w; H*=ty<.5?uOt.x:ty<1.5?(.6+.4*uOt.x)*step(aDat.z/6.2832,uOt.y):ty<2.5?uOt.z:1.; vec2 b=bend(aRoot.xz)*(ty>1.5?.62:.85); float fl=sin(uTime*(3.+aDat.z)+aDat.z*9.)*.09*uWind.w; b+=vec2(fl,-fl)+vec2(cos(aDat.z*7.),sin(aDat.z*7.))*.16;
+    vd: GL_FIELD + `uniform highp sampler2D tYer; in vec3 aRoot,aTint; in vec4 aDat;`,
+    kar: '', vb: `float t=p.y,H=aDat.x,ty=aDat.w; H*=ty<.5?uOt.x:ty<1.5?(.6+.4*uOt.x)*step(aDat.z/6.2832,uOt.y):ty<2.5?uOt.z:1.; float yk=ty<1.5?texelFetch(tYer,ivec2(clamp((aRoot.xz+${HALF}.)*5.+.5,0.,${HALF * 10}.)),0).r:0.,ol=step(yk,.28+.3*fract(aDat.z*3.71)); H*=ol; vec2 b=bend(aRoot.xz)*(ty>1.5?.62:.85); float fl=sin(uTime*(3.+aDat.z)+aDat.z*9.)*.09*uWind.w; b+=vec2(fl,-fl)+vec2(cos(aDat.z*7.),sin(aDat.z*7.))*.16;
 float l=length(b),an=min(l,1.35); vec2 dir=l>1e-4?b/l:vec2(0.); float w=aDat.y*(ty>.5&&ty<1.5?(t>.7?1.35:.4):ty>1.5&&ty<2.5?(t>.62?1.:.5):ty>3.5?(t>.6&&t<.9?1.15:.35):1.);
-w=max(w,uUpp*(ty>.5&&t>.7?.95:.52)); float th=an*t; vec3 q=aRoot+vec3(dir.x*sin(th)*t*H,cos(th)*t*H,dir.y*sin(th)*t*H)+uRight*(p.x*w);
+w=max(w,uUpp*(ty>.5&&t>.7?.95:.52))*ol; float th=an*t; vec3 q=aRoot+vec3(dir.x*sin(th)*t*H,cos(th)*t*H,dir.y*sin(th)*t*H)+uRight*(p.x*w);
 wp=vec4(q,1.); wn=vec3(dir.x*l*.22,1.,dir.y*l*.22); vR=aRoot; col=vec4(aTint,ty+.1); p=vec3(p.x,t,aDat.z);`,
     fd: GL_GROUND, fb: `int ty=int(vC.a); float t=vL.y; vec3 g=grassC(vR.xz); C.a=0.;
 if(ty==0) C.rgb=g*(.92+.2*t);
@@ -113,7 +112,8 @@ else C.rgb=t>.6&&t<.9?${boyaGL('kamis')}:${boyaGL('kamisSap')};
 if(ty==2) C.rgb=mix(C.rgb,${boyaGL('ekin')}*(.62+.4*t+.42*h21(floor(vR.xz*7.))+.2*vn(vR.xz*1.3))*.86,uOt.w);
 { float hz=h21(floor(vR.xz*7.)); C.rgb=mix(C.rgb,${boyaGL('kirac')},uKir*step(.5,t)*step(.5,hz)*.85); C.rgb=mix(C.rgb,${boyaGL('kar')},step(.05,karT(vR.xz).r)*step(1.-uKar*.6,hz)*step(.45,t)*.9); }
 P=vR+vec3(0.,ty>1?t*.8:.12,0.); N=normalize(N); edge=0.;`
-  })); m.frustumCulled = false; scene.add(m); R.noRefl.push(m); R.golgesiz.push(m); m.name = 'grass';
+  }), g2 = new THREE.InstancedBufferGeometry; g2.setAttribute('position', g.attributes.position); g2.setIndex(g.index); g2.instanceCount = 0; // başaklar ayrı: tarla yer değiştirir
+  for (const [q, ad] of [[g, 'grass'], [g2, 'ekin']]) { const m = new THREE.Mesh(q, ot); m.frustumCulled = false; scene.add(m); R.noRefl.push(m); R.golgesiz.push(m); m.name = ad; if (ad === 'ekin') { m.visible = false; ekin.m = m; } }
 }
 
 // ---- Ağaç: her boğum kendi yayı olan bir eklem; ebeveynin dönüşü çocuğa geçer ----

@@ -45,9 +45,9 @@ class Person {
   next(first) {
     if (this.ae && !first) { this.inis = true; return; }
     eylem.temizle(this);
-    if (this.act?.off) this.act.off(this); const o = this.plan(this); let a = isSec(this, o); this.last = a.n; if (first && this.first) a = o.find(q => q.n === this.first) || a;
-    if (iklim.agir() && inR(HOUSE, ...a.a) && !this.inside && !omur.hasta(this.h)) a = { ...a, run: 1, go: 'eve koşuyor' };
-    this.act = a; this.t = 0; this.state = 'go'; this.use(a.carry || null); this.path = findPath(this.x, this.z, a.a[0], a.a[1]); if (!this.path || first) { this.x = a.a[0]; this.z = a.a[1]; this.arrive(); }
+    if (this.act?.off) this.act.off(this); const o = this.plan(this); let a = isSec(this, o); if (first && this.first) a = o.find(q => q.n === this.first) || a; let ham = a, b = mekan.cevir(this, a); for (let i = 0; i < 5 && !b; i++) { ham = isSec(this, this.plan(this)); b = mekan.cevir(this, ham); } this.last = ham.n; // işin yeri taşındıysa yeni yerinde yapılır
+    if (iklim.agir() && (ham.yerli ? icMi(...ham.a) : inR(HOUSE, ...ham.a)) && !this.inside && !omur.hasta(this.h) && b) b = { ...b, run: 1, go: 'eve koşuyor' }; a = b || mekan.bosta(this);
+    this.act = a; this.t = 0; this.state = 'go'; this.use(a.carry || null); this.path = mekan.yol(this, a.a[0], a.a[1]); if (!this.path || first) { this.x = a.a[0]; this.z = a.a[1]; this.arrive(); }
   }
   arrive() { this.state = 'do'; this.path = null; this.t = 0; this.use(this.act.tool); this.act.on?.(this); if (this.act.to) this.tf = Math.atan2(this.act.to[0] - this.x, this.act.to[1] - this.z); }
   get label() { if (this.mount?.kayik) return this.gidiyor ? 'kayıkla gidiyor' : 'kayıkla geliyor'; if (this.gorevAd) return this.gorevAd; if (this.kon && this.state === 'do') return this.kon; return this.state === 'go' ? (this.act.go || 'yolda: ' + this.act.n) : (typeof this.act.say === 'function' ? this.act.say(this) : this.act.n); }
@@ -65,11 +65,11 @@ class Person {
     if (this.mount?.kayik) { const m = this.mount; this.x = m.x; this.z = m.z; this.y = m.y; this.face = this.tf = m.face; this.root.position.set(m.x, m.y, m.z); this.root.quaternion.setFromAxisAngle(_p.set(0, 1, 0), m.face); }
     else if (this.binek) { const b = this.binek, a = b.face; this.face = this.tf = a; this.x = b.x; this.z = b.z; this.y = b.y; this.root.position.set(b.x - Math.sin(a) * .26, b.y + .62 + b.cur.hy, b.z - Math.cos(a) * .26); this.root.quaternion.setFromAxisAngle(_p.set(0, 1, 0), a); }
     else if (this.mount) { const b = this.mount.b, m = this.mount.m; this.x = b.pos.x; this.z = b.pos.z; this.y = b.pos.y; this.root.position.copy(b.pos); this.root.quaternion.copy(m.quaternion).multiply(_q.setFromAxisAngle(_p.set(0, 1, 0), Math.PI / 2)); this.root.translateY(-.74 * this.s); this.root.translateZ(-.02); }
-    else { this.y = damp(this.y, this.act.y !== undefined && this.state === 'do' ? this.act.y : walkY(this.x, this.z), 14, dt); this.face += angDiff(this.face, this.tf ?? 0) * Math.min(1, dt * 9); this.root.position.set(this.x, this.y, this.z); if (this.lie) this.root.quaternion.setFromEuler(_e.set(-Math.PI / 2, 0, 0)); else this.root.quaternion.setFromAxisAngle(_p.set(0, 1, 0), this.face); }
+    else { this.y = damp(this.y, this.act.y !== undefined && this.state === 'do' ? this.act.y : walkY(this.x, this.z), 14, dt); this.face += angDiff(this.face, this.tf ?? 0) * Math.min(1, dt * 9); this.root.position.set(this.x, this.y, this.z); if (this.lie) this.root.quaternion.setFromEuler(_e.set(-Math.PI / 2, this.act.yon || 0, 0, 'YXZ')); else this.root.quaternion.setFromAxisAngle(_p.set(0, 1, 0), this.face); }
     this.hip.position.y = .78 + c.hy; this.tor.rotation.set(c.tx, c.ty, c.tz); this.head.rotation.set(c.hx, c.hw, 0); const [L, Rr] = this.arm; L.sh.rotation.set(c.lx, 0, -c.lz); L.el.rotation.x = c.le; Rr.sh.rotation.set(c.rx, 0, c.rz); Rr.el.rotation.x = c.re; const [a, b] = this.leg; a.h.rotation.x = c.ll; a.k.rotation.x = c.lk; b.h.rotation.x = c.rl; b.k.rotation.x = c.rk;
     this.cap.x = this.mount || this.binek ? 99 : this.x; this.cap.z = this.z; this.cap.y0 = this.y; this.cap.y1 = this.y + 1.6 * this.s; if (sp) { field.press(this.x, this.z, .5, 95); if (kar.ort > .01) { kar.bas(this.x, this.z, .22, dt * 5); if (Math.random() < dt * 5) fx.spawn(5, this.x, this.y + .12, this.z, rr2(.6), .7, rr2(.6), .5, .05, 0xf2f6fa); } }
     const sg = iklim.T < 7; this.kislik.visible = sg; if (this.yazlik) this.yazlik.visible = !sg; if (iklim.T < 3 && !this.inside && !this.lie && (this.nefes = (this.nefes ?? rnd() * 3) - dt) < 0) { this.nefes = 2.6 / (sp ? 1.6 : 1); const f = this.face + c.ty; for (let i = 0; i < 3; i++) fx.spawn(2, this.x + Math.sin(f) * .3 * this.s, this.y + 1.5 * this.s, this.z + Math.cos(f) * .3 * this.s, Math.sin(f) * (.5 + i * .15), .1, Math.cos(f) * (.5 + i * .15), 1.1, .045, 0xf4f4f4); }
-    this.inside = inR(HOUSE, this.x, this.z);
+    this.icB = insa.icEv(this.x, this.z); this.icA = asilIc(this.x, this.z); this.inside = this.icA || !!this.icB;
   }
 }
 const sit = (P, h = -.42) => { P.hy = h; P.ll = P.rl = -1.45; P.lk = P.rk = 1.4; };
@@ -123,7 +123,7 @@ function buildFolk(scene, std) {
 }
 const food = { on: null, duck: 0, koyun: null }, fire = { fuel: .4 };
 let chopI = 0;
-function chop(p) { const k = Math.floor(p.ph / 1.7), t = p.ph % 1.7; if (t > .88 && p.ck !== k) { p.ck = k; const x = -10.1, z = -2, y = landH(x, z) + .72; for (const s of [-1, 1]) phys.place(dyn.logs[chopI++ % dyn.logs.length].b, x + s * .16, y, z, s * (1.5 + Math.random()), 1.7 + Math.random(), -.3 + rr2(.9)); for (let i = 0; i < 9; i++) fx.spawn(5, x, y, z, rr2(2.2), 1.5 + Math.random() * 2, rr2(2.2), 2.5, .05, pick([0xe0ba85, 0xc9985e])); p.count++; snd.balta(); } }
+function chop(p) { const k = Math.floor(p.ph / 1.7), t = p.ph % 1.7; if (t > .88 && p.ck !== k) { p.ck = k; const x = -10.1, z = -2, y = landH(x, z) + .72, [X, Z] = fx.cev ? fx.cev.f(x, z) : [x, z]; for (const s of [-1, 1]) phys.place(dyn.logs[chopI++ % dyn.logs.length].b, X + s * .16, landH(X, Z) + .72, Z, s * (1.5 + Math.random()), 1.7 + Math.random(), -.3 + rr2(.9)); for (let i = 0; i < 9; i++) fx.spawn(5, x, y, z, rr2(2.2), 1.5 + Math.random() * 2, rr2(2.2), 2.5, .05, pick([0xe0ba85, 0xc9985e])); p.count++; snd.balta(); } }
 
 // Olta: kamıştan sarkan gerçek ip, suda yüzen mantar
 const fishing = {

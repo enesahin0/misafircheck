@@ -1,6 +1,6 @@
 // Fizik dünyasındaki nesneler ve çizimleri
 const dyn = {
-  items: [], lanterns: [], flags: [], apples: [], logs: [], pads: [], build(scene, std) {
+  items: [], swRopes: [], lanterns: [], flags: [], apples: [], logs: [], pads: [], build(scene, std) {
     const E = HOUSE.eave, hv = (x, z, o = 0) => landH(x, z) + o, item = (b, G, r, o = {}) => { const m = new THREE.Mesh(G.build(), std); scene.add(m); const it = { b, m, r, ...o }; this.items.push(it); return it; };
     const cube = (h, r) => [-1, 1].flatMap(a => [-1, 1].flatMap(b => [-1, 1].map(c => [a * h, b * h, c * h, r])));
     // sandıklar, fıçılar
@@ -50,7 +50,7 @@ const dyn = {
   sync(dt) {
     const { x, y, z, vx, vz, vy } = phys;
     for (const it of this.items) {
-      const m = it.m;
+      const m = it.m; if (it.olu) { m.visible = false; continue; }
       if (it.b) { const c = _p.copy(it.b.c0).applyQuaternion(it.b.q); m.position.copy(it.b.pos).sub(c); m.quaternion.copy(it.b.q); if (it.b.pos.y < -18 || !isFinite(it.b.pos.y)) phys.place(it.b, it.b.home[0], it.b.home[1] + 3, it.b.home[2]); }
       else {
         const i = it.p; if (!isFinite(x[i])) { x[i] = 0; y[i] = -99; z[i] = 0; vx[i] = vy[i] = vz[i] = 0; } m.position.set(x[i], y[i], z[i]);
@@ -63,7 +63,7 @@ const dyn = {
     }
     let k = 0; const A = this.rA.array, B = this.rB.array, C = this.rC.array; for (const r of phys.ropes) { if (r.hide) continue; _c1.set(boya.hex(r.col)); for (let i = 0; i < r.ids.length - 1 && k < 520; i++, k++) { const a = r.ids[i], b = r.ids[i + 1]; A[k * 3] = x[a]; A[k * 3 + 1] = y[a]; A[k * 3 + 2] = z[a]; B[k * 4] = x[b]; B[k * 4 + 1] = y[b]; B[k * 4 + 2] = z[b]; B[k * 4 + 3] = r.wd; C[k * 3] = _c1.r; C[k * 3 + 1] = _c1.g; C[k * 3 + 2] = _c1.b; } } this.rg.instanceCount = k; this.rA.needsUpdate = this.rB.needsUpdate = this.rC.needsUpdate = true;
     const P = this.cp.array, N = this.cn.array; for (const c of phys.cloths) for (let i = 0; i < c.ids.length; i++) { const q = c.ids[i], o = (c.base + i) * 3; P[o] = x[q]; P[o + 1] = y[q]; P[o + 2] = z[q]; N[o] = c.nrm[i * 3]; N[o + 1] = c.nrm[i * 3 + 1]; N[o + 2] = c.nrm[i * 3 + 2]; }
-    this.flags.forEach((f, i) => { const o = (this.flagBase + i * 3) * 3, [a, b, t] = f, ux = x[b] - x[a], uy = y[b] - y[a], uz = z[b] - z[a], wx = x[t] - x[a], wy = y[t] - y[a], wz = z[t] - z[a]; let X = wy * uz - wz * uy, Y = wz * ux - wx * uz, Z = wx * uy - wy * ux; const l = Math.hypot(X, Y, Z) || 1; [a, b, t].forEach((q, j) => { P[o + j * 3] = x[q]; P[o + j * 3 + 1] = y[q]; P[o + j * 3 + 2] = z[q]; N[o + j * 3] = X / l; N[o + j * 3 + 1] = Y / l; N[o + j * 3 + 2] = Z / l; }); });
+    this.flags.forEach((f, i) => { const o = (this.flagBase + i * 3) * 3; let [a, b, t] = f; if (y[t] < -20 || y[a] < -20 || y[b] < -20) a = b = t; const ux = x[b] - x[a], uy = y[b] - y[a], uz = z[b] - z[a], wx = x[t] - x[a], wy = y[t] - y[a], wz = z[t] - z[a]; let X = wy * uz - wz * uy, Y = wz * ux - wx * uz, Z = wx * uy - wy * ux; const l = Math.hypot(X, Y, Z) || 1; [a, b, t].forEach((q, j) => { P[o + j * 3] = x[q]; P[o + j * 3 + 1] = y[q]; P[o + j * 3 + 2] = z[q]; N[o + j * 3] = X / l; N[o + j * 3 + 1] = Y / l; N[o + j * 3 + 2] = Z / l; }); });
     this.cp.needsUpdate = this.cn.needsUpdate = true;
   }
 };

@@ -42,6 +42,8 @@ const kar = {
     }
     this.tex.needsUpdate = true; U.tKar.value = this.tex;
   },
+  // ev taşınınca damın altı da taşınır: eski yerine kar yağar, yenisine yağmaz
+  payla() { const eA = imar.asilVar('ev'), E = omur.S.imar.b.filter(b => !b.asil && !/^(tarla|bahçe|ateş|ip|dut)$/.test(b.tur) && b.hal !== 'kur' && b.hal !== 'harap'); for (let j = 0; j < this.N; j++) for (let i = 0; i < this.N; i++) { const x = water.wx(i), z = water.wx(j), k = j * this.N + i, px = Math.max(HOUSE.x0 - x, x - HOUSE.x1, 0), pz = Math.max(HOUSE.z0 - z, z - HOUSE.z1, 0), ev = eA ? Math.hypot(px, pz) : 9; this.pay[k] = ev < .05 || Object.values(BARINAK).some(b => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) ? 0 : (ev < .75 ? .3 : 1) * (1 - izW(x, z) * .3) * sstep(1.1, 2.3, Math.hypot(x - FIRE.x, z - FIRE.z)) * (.75 + noise2(x * .8 + 5, z * .8) * .5); } for (const b of E) { const R = Math.hypot(b.en, b.boy) / 2 + 1; for (let j = Math.max(0, (b.z - R + HALF) * 5 | 0); j < Math.min(this.N, (b.z + R + HALF) * 5); j++) for (let i = Math.max(0, (b.x - R + HALF) * 5 | 0); i < Math.min(this.N, (b.x + R + HALF) * 5); i++) { const x = water.wx(i), z = water.wx(j); if (imar.ic(b, x, z, 0)) this.pay[j * this.N + i] = 0; else if (imar.ic(b, x, z, .6)) this.pay[j * this.N + i] *= .3; } } },
   at(x, z) { return this.data[(clamp((z + HALF) * 5 | 0, 0, this.N - 1) * this.N + clamp((x + HALF) * 5 | 0, 0, this.N - 1)) * 4] || 0; },
   bas(x, z, r, k) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a >= this.N || b >= this.N || Math.hypot(u, v) > r * 5) continue; const q = b * this.N + a; this.iz[q] = Math.min(1, this.iz[q] + k); } },
   kure(x, z, r, dt) { const R = Math.ceil(r * 5), i = (x + HALF) * 5 | 0, j = (z + HALF) * 5 | 0; for (let v = -R; v <= R; v++) for (let u = -R; u <= R; u++) { const a = i + u, b = j + v; if (a < 0 || b < 0 || a >= this.N || b >= this.N || Math.hypot(u, v) > r * 5) continue; this.d[b * this.N + a] *= Math.exp(-dt * .5); } },
@@ -72,7 +74,7 @@ const iklim = {
   agir() { const h = this.hava; return !!((h.kar || 0) > .6 || (h.yag || 0) > 1 || h.dolu || h.T < -10); },
   ortada() { return this.agir() || aksamMi() && (this.hava.yag > .3 || this.hava.kar || this.T < 0); },
   // kötü hava bastırınca dışarıda kim varsa eve koşar
-  sigin() { if (!this.ortada() || typeof folk === 'undefined' || !folk.length || camasir.ugrasan()) return; konusma.iptal(); for (const p of folk) if (!p.eq?.length && !p.inside && !(p.state === 'go' && inR(HOUSE, ...p.act.a)) && p.act?.p !== 'sleep') p.next(); },
+  sigin() { if (!this.ortada() || typeof folk === 'undefined' || !folk.length || camasir.ugrasan()) return; konusma.iptal(); for (const p of folk) if (!p.eq?.length && !p.inside && !(p.state === 'go' && icMi(...p.act.a)) && p.act?.p !== 'sleep') p.next(); },
   // kışın gün kısalır: gerçek saati güneşin saatine çevir
   gunes(h) { const { dog: a, bat: b } = this.v; if (h > a && h < b) return 5.6 + (h - a) / (b - a) * 13.8; const u = 24 - b + a, t = (h >= b ? h - b : h + 24 - b) / u; return (19.4 + t * 10.2) % 24; },
   step(dt) {
@@ -95,7 +97,7 @@ const iklim = {
     const v = this.v, u = (k, ...a) => a.length > 1 ? U[k].value.set(...a) : U[k].value = a[0]; this.boyat(); u('uKar', kar.ust); u('uKarY', clamp(this.kar * .7) * .75); u('uKir', this.kir); u('uBuz', this.buz); u('uSarkit', this.sarkit); u('uCamur', v.camur * (1 - this.buz)); u('uKap', this.kap); u('uIsi', this.isi * (1 - time.night)); u('uGok', this.gok * (1 - time.night) * (1 - this.kap));
     u('uYap', v.yap, v.cic, this.w[2], this.w[0]); u('uOt', v.ot, v.otc, v.bug, v.bugy); const p = v.cic; u('uDok', lerp(.66, .92, p), lerp(.38, .80, p), lerp(.15, .78, p), v.dok); u('uSis', this.sis, this.tipi, this.kar, this.yagmur); u('uYagis', this.yagmur, this.kar, this.kt, this.tipi); u('uKay', this.kx % 52, this.kz % 52); u('uSimsek', this.cx || 0, this.cs || 0, this.cakis);
     const f = fishing.st !== 'off' && this.buz > .45; u('uDelik', f ? phys.x[fishing.b] : 0, f ? phys.z[fishing.b] : 0, f ? .55 : 0); R.final.uniforms.uFlash.value = this.parla * (.35 + .65 * Math.abs(Math.sin(time.t * 13))) * .6;
-    fx.rain.visible = this.yagmur > .03; fx.kar.visible = this.kar > .03; house.bahce.position.y = -(1 - v.bah) * .55; house.bahce.visible = v.bah > .05; kar.adamM.visible = kar.adam > .04; kar.adamM.scale.setScalar(.35 + .65 * kar.adam);
+    fx.rain.visible = this.yagmur > .03; fx.kar.visible = this.kar > .03; house.bahce.position.y = -(1 - v.bah) * .55; house.bahce.visible = v.bah > .05 && asilar.ol.bahçe !== false; kar.adamM.visible = kar.adam > .04 && !zemin.adamDolu; kar.adamM.scale.setScalar(.35 + .65 * kar.adam);
   },
   yazi() { return `${AY.ad[this.no]}, ${this.hava.ad.toLocaleLowerCase('tr')}, ${Math.round(this.T)}°`.replace('-', '−'); }
 };
