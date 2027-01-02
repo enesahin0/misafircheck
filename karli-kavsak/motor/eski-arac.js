@@ -1,4 +1,4 @@
-// Sahneye duran, ayrıntılı eski araçlar: üç kutulu beyaz sedan ve branda tavanlı cip. Yerel x ileri, y sol, z yukarı; tekerler z = 0'a basar.
+// Sahneye duran, ayrıntılı eski araçlar: beyaz Toros ve branda tavanlı cip. Yerel x ileri, y sol, z yukarı; tekerler z = 0'a basar.
 const ESKI = (() => {
   const L3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
   // gövde: kesit dizisi [x, alt z, bel z, üst z, alt yarı en, bel yarı en, üst yarı en]
@@ -11,41 +11,54 @@ const ESKI = (() => {
   }
   // dört köşeli bir yüzün üstüne oturan parça: s boyuna, t yukarı (0..1)
   const yuz = (q, a, b, c, d, n) => (s0, s1, t0, t1, k, col, em, e = 0) => { const P = (s, t) => L3(L3(a, b, s), L3(d, c, s), t).map((v, i) => v + n[i] * k); q.quad(P(s0, t0), P(s1, t0), P(s1 - e, t1), P(s0 + e, t1), col, { n, emis: em || 0 }); };
-  function teker(q, x, y, r, en, jant, s) { // s: dışa bakan yan
+  function teker(q, x, y, r, en, jant, s, kapak) { // s: dışa bakan yan
     const N = 14, p = (i, R, yy) => [x + Math.cos(i / N * 6.2832) * R, yy, r + Math.sin(i / N * 6.2832) * R], n = [0, s, 0], K = rgb(38, 38, 38), y1 = y - s * en;
-    for (let i = 0; i < N; i++) { const a = (i + .5) / N * 6.2832; q.quad(p(i, r, y), p(i + 1, r, y), p(i + 1, r, y1), p(i, r, y1), rgb(30, 30, 30), { n: [Math.cos(a), 0, Math.sin(a)] }); q.quad(p(i, r, y), p(i + 1, r, y), p(i + 1, r * .62, y + s * .01), p(i, r * .62, y + s * .01), K, { n }); q.quad(p(i, r * .6, y + s * .015), p(i + 1, r * .6, y + s * .015), p(i + 1, r * .18, y + s * .03), p(i, r * .18, y + s * .03), i % 2 ? jant : TON(jant, .78), { n }); q.quad(p(i, r * .18, y + s * .035), p(i + 1, r * .18, y + s * .035), [x, y + s * .035, r], [x, y + s * .035, r], TON(jant, .55), { n }); }
+    for (let i = 0; i < N; i++) { const a = (i + .5) / N * 6.2832; q.quad(p(i, r, y), p(i + 1, r, y), p(i + 1, r, y1), p(i, r, y1), rgb(30, 30, 30), { n: [Math.cos(a), 0, Math.sin(a)] }); q.quad(p(i, r, y), p(i + 1, r, y), p(i + 1, r * .62, y + s * .01), p(i, r * .62, y + s * .01), K, { n }); q.quad(p(i, r * .6, y + s * .015), p(i + 1, r * .6, y + s * .015), p(i + 1, r * .18, y + s * .03), p(i, r * .18, y + s * .03), kapak || i % 2 ? jant : TON(jant, .78), { n, emis: kapak ? .1 : 0 }); q.quad(p(i, r * .18, y + s * .035), p(i + 1, r * .18, y + s * .035), [x, y + s * .035, r], [x, y + s * .035, r], TON(jant, kapak ? .92 : .55), { n, emis: kapak ? .1 : 0 }); }
   }
   const davlumbaz = (q, x, z, R, y, s, c) => { for (let i = 0; i < 9; i++) { const A = lerp(-.25, 3.39, i / 9), B = lerp(-.25, 3.39, (i + 1) / 9); q.quad([x, y, z], [x + Math.cos(A) * R, y, z + Math.sin(A) * R], [x + Math.cos(B) * R, y, z + Math.sin(B) * R], [x, y, z], c, { n: [0, s, 0] }); } };
 
-  function sedan(q, o = {}) {
-    const C = o.renk || rgb(214, 212, 200), SI = rgb(34, 34, 34), CAM = rgb(58, 72, 78), CAMA = rgb(126, 142, 146), TOZ = TON(rgb(150, 138, 116), .86);
-    const alt = C.map((v, i) => lerp(v, TOZ[i], .45) * .86);
-    govde(q, [[-2.14, .34, .56, .76, .66, .72, .66], [-2.02, .26, .58, .80, .72, .79, .70], [-1.45, .24, .60, .92, .77, .81, .73], [-1.2, .24, .60, .94, .77, .81, .73], [.9, .24, .60, .92, .77, .81, .73], [1.75, .25, .58, .83, .75, .80, .70], [2.06, .28, .56, .76, .71, .76, .67], [2.14, .34, .54, .71, .68, .73, .64]], alt, C, TON(C, 1.05));
-    q.box(-2.0, -.62, .17, 2.0, .62, .3, SI);
-    // kabin: bel halkası, tavan kenarı, tavan
-    const B = [-1.46, .84, .71, .925], K = [-1.02, .36, .61, 1.40], R = [-.90, .22, .51, 1.475], U = TON(C, 1.05);
+  // dik yuvarlak (far gibi): x yüzeyinde, öne bakar
+  const daire = (q, x, y, z, R, c, e = 0) => { for (let i = 0; i < 10; i++) { const a = i / 10 * 6.2832, b = (i + 1) / 10 * 6.2832; q.quad([x, y, z], [x, y + Math.cos(a) * R, z + Math.sin(a) * R], [x, y + Math.cos(b) * R, z + Math.sin(b) * R], [x, y, z], c, { n: V.norm([.5, 0, .86]), emis: e, mat: MAT.GOLGESIZ }); } };
+
+  // Toros: uzun alçak kaput, eğik ön cam, arkaya dik inen cam ve alçalan bagaj; yanda belirgin kat çizgisi, siyah çepeçevre tampon, dört yuvarlak far
+  function toros(q, o = {}) {
+    const C = o.renk || rgb(214, 212, 200), SI = rgb(36, 36, 37), SIY = rgb(26, 26, 27), CAM = rgb(52, 62, 66), CAMA = rgb(132, 146, 148), TOZ = rgb(128, 118, 100), U = TON(C, 1.05), CZ = TON(C, .6), alt = C.map((v, i) => lerp(v, TOZ[i], .22) * .98), SB = SI.map((v, i) => lerp(v, TOZ[i], .16));
+    govde(q, [[-2.10, .30, .71, .86, .70, .75, .66], [-2.0, .26, .73, .90, .76, .80, .69], [-1.5, .24, .74, 1.03, .77, .81, .71], [-1.1, .24, .745, 1.0, .77, .81, .71], [.9, .24, .735, .985, .77, .81, .71], [1.6, .25, .69, .875, .76, .80, .68], [2.03, .28, .665, .785, .73, .775, .63], [2.11, .32, .655, .755, .71, .75, .61]], alt, C, U);
+    q.box(-1.9, -.62, .15, 1.9, .62, .28, SIY);
+    const ZB = 1.0, YE = z => lerp(.712, .57, (z - ZB) / .43), TK = [[-1.03, 1.455], [.02, 1.47], [.40, 1.415]], TU = [[-.97, 1.495], [.0, 1.512], [.32, 1.458]]; // tavan kenarı ve tavan
     for (const s of [-1, 1]) {
-      const a = [B[0], s * B[2], B[3]], b = [B[1], s * B[2], B[3]], c = [K[1], s * K[2], K[3]], d = [K[0], s * K[2], K[3]], e = [R[1], s * R[2], R[3]], f = [R[0], s * R[2], R[3]], n = V.norm([0, s, .28]);
-      q.quad(a, b, c, d, C, { n }); q.quad(d, c, e, f, U, { n: V.norm([0, s * .7, .7]) });
-      const Y = yuz(q, a, b, c, d, n); // yan camlar: arka çeyrek, arka kapı, ön kapı
-      Y(.155, .30, .10, .84, .012, CAM, .02, .03); Y(.325, .585, .08, .90, .012, CAM, .02, .01); Y(.615, .90, .08, .90, .012, CAM, .02, .012); Y(.34, .40, .50, .88, .016, CAMA, .03); Y(.64, .72, .46, .88, .016, CAMA, .03);
-      const D = (x0, x1, z0, z1, c2, k = .012) => { const y = s * (.81 + k); q.quad([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], c2, { n: [0, s, 0] }); };
-      D(-2.0, 1.95, .545, .585, TON(C, .5)); for (const x of [-.72, .02, .80]) D(x, x + .03, .28, .6, TON(C, .55)); for (const x of [-.72, .02, .80]) q.quad([x, s * .815, .6], [x + .03, s * .815, .6], [x + .03, s * .742, .92], [x, s * .742, .92], TON(C, .62), { n });
-      for (const x of [-.18, .58]) q.box(x - .09, Math.min(s * .76, s * .795), .78, x + .07, Math.max(s * .76, s * .795), .81, rgb(70, 70, 70));
-      q.box(.56, Math.min(s * .74, s * .90), .95, .68, Math.max(s * .74, s * .90), 1.06, s < 0 ? TON(C, .8) : SI); // ayna
-      for (const x of [-1.12, 1.32]) { davlumbaz(q, x, .31, .39, s * .822, s, rgb(24, 24, 24)); teker(q, x, s * .835, .3, .2, rgb(176, 176, 170), s); }
+      const n = V.norm([0, s, .33]), P = (x, z, k = 0) => [x, s * (YE(z) + k), z], W = (a, b, c, d, col, k = .012, em = 0) => q.quad(P(a[0], a[1], k), P(b[0], b[1], k), P(c[0], c[1], k), P(d[0], d[1], k), col, { n, emis: em });
+      W([-1.5, 1.02], [.02, .98], [.02, 1.47], [-1.03, 1.455], C, 0); W([.02, .98], [.88, .97], [.40, 1.415], [.02, 1.47], C, 0);
+      W([-1.02, 1.005], [-.25, 1.0], [-.25, 1.40], [-.79, 1.395], CAM, .012, .02); W([-.10, 1.0], [.69, .995], [.33, 1.36], [-.10, 1.40], CAM, .012, .02); // arka ve ön kapı camı
+      W([-.74, 1.07], [-.60, 1.07], [-.60, 1.37], [-.68, 1.37], CAMA, .016, .03); W([-.02, 1.07], [.10, 1.07], [.10, 1.37], [-.02, 1.37], CAMA, .016, .03);
+      W([-1.44, 1.06], [-1.12, 1.055], [-1.12, 1.12], [-1.38, 1.125], SIY, .014); // arka direkteki ızgara
+      for (let i = 0; i < 2; i++) { const a = TK[i], b = TK[i + 1], c = TU[i + 1], d = TU[i]; q.quad(P(a[0], a[1]), P(b[0], b[1]), [c[0], s * .48, c[1]], [d[0], s * .48, d[1]], U, { n: V.norm([0, s * .6, .8]) }); q.quad(P(a[0], a[1] - .05, .014), P(b[0], b[1] - .05, .014), P(b[0], b[1] + .025, .014), P(a[0], a[1] + .025, .014), SI, { n }); } // tavan oluğu: ince siyah çizgi
+      W([.80, .985], [.90, .985], [.43, 1.43], [.35, 1.43], SI, .014);
+      // yan yüz: kapı araları, kolları, siyah çıta ve eşik
+      const A = (x, z) => [x, s * (z < .74 ? lerp(.772, .818, (z - .24) / .5) : lerp(.818, .722, (z - .74) / .25)), z], G = (x0, x1, z0, z1, c) => q.quad(A(x0, z0), A(x1, z0), A(x1, z1), A(x0, z1), c, { n: [0, s, 0] });
+      for (const x of [-1.11, -.175, .88]) { G(x, x + .025, .34, .74, TON(alt, .62)); G(x, x + .025, .74, .985, CZ); } G(-2.0, 2.0, .728, .75, TON(C, .86));
+      for (const x of [-.86, .03]) { const y = [s * .755, s * .79]; q.box(x, Math.min(...y), .885, x + .2, Math.max(...y), .925, SI); q.box(x - .03, Math.min(...y), .89, x, Math.max(...y), .92, rgb(190, 190, 186)); }
+      { const y = [s * .78, s * .825]; q.box(-.80, Math.min(...y), .455, 1.0, Math.max(...y), .515, SI); q.box(-.84, Math.min(...y), .19, 1.02, Math.max(...y), .325, SB); }
+      { const y = [s * .74, s * .93]; q.box(.64, Math.min(...y), 1.0, .73, Math.max(...y), 1.11, SI); } // ayna
+      for (const x of [-1.18, 1.36]) { davlumbaz(q, x, .31, .41, s * .822, s, TON(alt, 1.04)); davlumbaz(q, x, .31, .365, s * .828, s, SIY); teker(q, x, s * .84, .3, .2, rgb(250, 252, 250), s, 1); }
+      // köşeleri saran tampon uçları
+      for (const [x0, x1, z0, z1] of [[1.74, 2.14, .25, .55], [-2.14, -1.55, .33, .58]]) { const y = [s * .70, s * .832]; q.box(x0, Math.min(...y), z0, x1, Math.max(...y), z1, SB, { top: TON(SI, 1.35) }); }
     }
-    q.quad([K[0], -K[2], K[3]], [R[0], -R[2], R[3]], [R[0], R[2], R[3]], [K[0], K[2], K[3]], U, { n: V.norm([-.6, 0, .8]) }); q.quad([R[1], -R[2], R[3]], [K[1], -K[2], K[3]], [K[1], K[2], K[3]], [R[1], R[2], R[3]], U, { n: V.norm([.6, 0, .8]) });
-    q.quad([R[0], -R[2], R[3]], [R[1], -R[2], R[3]], [R[1], R[2], R[3]], [R[0], R[2], R[3]], TON(C, 1.08));
-    for (const [x0, x1, s] of [[B[1], K[1], 1], [B[0], K[0], -1]]) { const n = V.norm([s * .62, 0, .78]), a = [x0, -B[2] * s, B[3]], b = [x0, B[2] * s, B[3]], c = [x1, K[2] * s, K[3]], d = [x1, -K[2] * s, K[3]]; q.quad(a, b, c, d, C, { n }); const Y = yuz(q, a, b, c, d, n); Y(.07, .93, .10, .92, .012, CAM, .02, .005); Y(.16, .30, .30, .90, .016, CAMA, .03); Y(.34, .38, .30, .90, .016, CAMA, .03); if (s > 0) { Y(.1, .46, .07, .11, .03, SI); Y(.52, .88, .07, .11, .03, SI); } }
-    // kaput ve bagaj çizgileri
-    const kz = x => x < 1.75 ? lerp(.92, .83, (x - .9) / .85) : lerp(.83, .76, (x - 1.75) / .31); for (const s of [-1, 1]) for (const [x0, x1] of [[.95, 1.75], [1.75, 2.04]]) q.quad([x0, s * .6 - .012, kz(x0) + .006], [x1, s * .58 - .012, kz(x1) + .006], [x1, s * .58 + .012, kz(x1) + .006], [x0, s * .6 + .012, kz(x0) + .006], TON(C, .74), { n: [0, 0, 1] });
-    
-    // ön: siyah ızgara, köşeli farlar, tampon, plaka
-    q.box(2.10, -.67, .50, 2.155, .67, .70, SI); for (const s of [-1, 1]) { q.box(2.11, Math.min(s * .38, s * .66), .52, 2.2, Math.max(s * .38, s * .66), .69, rgb(226, 230, 224), { emis: .05 }); q.box(2.11, Math.min(s * .66, s * .72), .52, 2.165, Math.max(s * .66, s * .72), .66, rgb(190, 120, 52)); }
-    q.box(2.08, -.76, .33, 2.25, .76, .45, o.tampon || rgb(58, 58, 58)); q.box(2.24, -.24, .33, 2.262, .24, .43, rgb(204, 204, 198));
-    // arka: stoplar, tampon, plaka
-    for (const s of [-1, 1]) q.box(-2.17, Math.min(s * .40, s * .68), .56, -2.1, Math.max(s * .40, s * .68), .72, rgb(150, 40, 34)); q.box(-2.24, -.75, .34, -2.08, .75, .46, o.tampon || rgb(58, 58, 58)); q.box(-2.175, -.24, .50, -2.13, .24, .62, rgb(200, 200, 194));
+    for (let i = 0; i < 2; i++) { const a = TU[i], b = TU[i + 1]; q.quad([a[0], -.48, a[1]], [b[0], -.48, b[1]], [b[0], .48, b[1]], [a[0], .48, a[1]], TON(C, 1.08)); }
+    q.quad([.40, -.57, 1.415], [.40, .57, 1.415], [.32, .48, 1.458], [.32, -.48, 1.458], U, { n: V.norm([.5, 0, .86]) }); q.quad([-1.03, .57, 1.455], [-1.03, -.57, 1.455], [-.97, -.48, 1.495], [-.97, .48, 1.495], U, { n: V.norm([-.6, 0, .8]) });
+    for (const on of [1, 0]) { // ön ve arka cam: siyah fitil içinde cam
+      const s = on ? 1 : -1, [x0, z0, x1, z1] = on ? [.90, .98, .40, 1.415] : [-1.52, 1.025, -1.03, 1.455], n = V.norm([s * (z1 - z0), 0, Math.abs(x0 - x1)]), a = [x0, -.69 * s, z0], b = [x0, .69 * s, z0], c = [x1, .57 * s, z1], d = [x1, -.57 * s, z1]; q.quad(a, b, c, d, C, { n }); const Y = yuz(q, a, b, c, d, n);
+      Y(.03, .97, .05, .96, .01, SIY); Y(.07, .93, .12, .90, .014, CAM, .02, .004); Y(.20, .36, .34, .86, .018, CAMA, .03); Y(.40, .45, .34, .86, .018, CAMA, .03); if (on) { Y(.14, .46, .12, .17, .03, SIY); Y(.56, .88, .12, .17, .03, SIY); }
+    }
+    const kz = x => x < 1.6 ? lerp(.985, .875, (x - .9) / .7) : lerp(.875, .785, (x - 1.6) / .43); for (const s of [-1, 1]) for (const [x0, x1] of [[.95, 1.6], [1.6, 2.02]]) q.quad([x0, s * .6 - .012, kz(x0) + .006], [x1, s * .575 - .012, kz(x1) + .006], [x1, s * .575 + .012, kz(x1) + .006], [x0, s * .6 + .012, kz(x0) + .006], TON(C, .78), { n: [0, 0, 1] });
+    // ön yüz: siyah ızgara, dört yuvarlak far, tampon, sinyaller, plaka
+    q.box(2.08, -.73, .53, 2.14, .73, .725, SIY); q.box(2.13, -.40, .545, 2.15, .40, .71, rgb(20, 20, 21)); q.box(2.15, -.03, .59, 2.17, .03, .67, rgb(200, 202, 200));
+    for (const s of [-1, 1]) for (const y of [.485, .655]) { daire(q, 2.155, s * y, .628, .088, rgb(120, 124, 124), .1); daire(q, 2.17, s * y, .628, .078, rgb(226, 230, 226), .12); }
+    q.box(2.08, -.832, .24, 2.25, .832, .54, SB, { top: TON(SI, 1.35) }); for (const s of [-1, 1]) { q.box(2.24, Math.min(s * .52, s * .60), .40, 2.262, Math.max(s * .52, s * .60), .46, rgb(210, 210, 204)); q.box(2.24, Math.min(s * .60, s * .74), .40, 2.262, Math.max(s * .60, s * .74), .46, rgb(206, 104, 40)); }
+    q.box(2.24, -.27, .31, 2.264, .27, .42, rgb(206, 206, 200));
+    // arka yüz: siyah bagaj ağzı, stoplar, tampon, plaka
+    q.box(-2.18, -.74, .58, -2.07, .74, .865, SI); for (const s of [-1, 1]) { const y = [s * .42, s * .72]; q.box(-2.2, Math.min(...y), .59, -2.17, Math.max(...y), .67, rgb(164, 36, 30)); q.box(-2.2, Math.min(...y), .675, -2.17, Math.max(...y), .74, rgb(196, 104, 44)); }
+    q.box(-2.24, -.832, .33, -2.08, .832, .575, SB, { top: TON(SI, 1.35) }); q.box(-2.2, -.27, .61, -2.17, .27, .72, rgb(206, 206, 200));
   }
 
   function cip(q, o = {}) {
@@ -74,5 +87,5 @@ const ESKI = (() => {
     for (let i = 0; i < 7; i++) q.box(1.655, -.18 + i * .055, .60, 1.69, -.155 + i * .055, .90, SI); q.box(1.70, -.72, .44, 1.84, .72, .56, rgb(50, 52, 52)); q.box(1.838, -.2, .44, 1.855, .2, .54, rgb(198, 200, 194)); // ızgara, tampon, plaka
     q.halka([[1.73, .12, -.38, .07, .07], [1.77, .12, -.38, .07, .07]], SI, {}, 8); q.halka([[1.77, .12, -.38, .065, .065], [1.90, .12, -.38, .06, .06], [1.95, .12, -.38, .03, .03]], rgb(58, 82, 176), { emis: .16 }, 8); // tepe lambası
   }
-  return { sedan, cip };
+  return { toros, cip };
 })();
