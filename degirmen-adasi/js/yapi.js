@@ -91,6 +91,10 @@ const el = {
       else if (ev) r.push({ ...O, n: 'evinin duvarını boyuyor', go: 'elinde boya kovası, evine gidiyor', tool: 'broom', carry: 'broom', p: 'broom', d: 20, tick: (q, dt) => { if (Math.random() < dt * 7) fx.spawn(5, q.x + Math.sin(q.face) * .6, q.y + .6 + Math.random() * .8, q.z + Math.cos(q.face) * .6, rr2(.4), 0, rr2(.4), 1, .05, BADANA[i.s % 12]); bit(q, 18); } });
       else r.push({ ...O, n: i.ad ? `${ek.nin(i.ad)} fidanını dikiyor` : 'fidan dikiyor', go: 'elinde bir fidan, yerini arıyor', tool: 'capa', carry: 'capa', p: 'capa', d: 15, tick: (q, dt) => { if (Math.random() < dt * 6) cen(i.x + rr2(.3), i.z + rr2(.3), 0x6b4a34, 1); bit(q, 12); } });
     }
+    // ağaçla her günkü ilgi: kuru dal budanır, fidan sulanır
+    { const Y = omur.yil(), [mx, mz] = imar.merkez(), L = I.a.filter(a => a.c !== 'kütük' && Math.hypot(a.x - mx, a.z - mz) < 15), e = L.filter(a => Y - a.d > 20 && a.c !== 'çam'), f = L.filter(a => Y - a.d < 7), yap = (g, o) => { const a = g && this.yani(g.x, g.z, p); if (a) r.push({ a, yerli: 1, to: [g.x, g.z], ...o(g) }); };
+      if (e.length && Math.random() < .5) yap(omur.sec2(e), g => ({ n: 'ağacın kuru dallarını buduyor', go: 'baltasıyla ağaçlara bakmaya gidiyor', tool: 'axe', carry: 'axe', p: 'chop', d: 12, tick: q => { const k = Math.floor(q.ph / 1.7); if (q.ph % 1.7 > .88 && q.ck !== k) { q.ck = k; const h = agacBoy(g, Y); for (let n = 0; n < 5; n++) fx.spawn(n % 2 ? 5 : 4, g.x + rr2(.5), landH(g.x, g.z) + h * .45, g.z + rr2(.5), rr2(1), .4, rr2(1), 3, .08, n % 2 ? 0xe0ba85 : 0x8aa04a); } } }));
+      if (f.length && !water.rain && iklim.T > 4) yap(omur.sec2(f), g => ({ n: g.ad ? `${ek.nin(g.ad)} fidanını suluyor` : 'fidanı suluyor', go: 'ibriği doldurmuş, fidana gidiyor', tool: 'can', carry: 'can', p: 'pour', d: 7, tick: (q, dt) => { if (Math.random() < dt * 26) fx.spawn(1, lerp(q.x, g.x, .6), q.y + 1, lerp(q.z, g.z, .6), rr2(.3), .4, rr2(.3), 1, .045); } })); }
     return r;
   },
   // her şeyi bıraktıran iş: yanan yere kova kova su

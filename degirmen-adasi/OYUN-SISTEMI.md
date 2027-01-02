@@ -1,6 +1,6 @@
 # Değirmen Adası: oyunun bütün sistemi
 
-Bu belge oyunun nasıl işlediğini baştan sona anlatır: zaman, insanlar, duygular, olaylar, konuşmalar, hayvanlar, hava ve oyuncunun yapabildikleri. Bilgiler oyunun kodundan çıkarıldı, sıklıklar da adayı bilgisayarda binlerce yıl çalıştırıp sayarak ölçüldü. Son güncelleme: 30 Aralık 2026.
+Bu belge oyunun nasıl işlediğini baştan sona anlatır: zaman, insanlar, duygular, olaylar, konuşmalar, hayvanlar, hava ve oyuncunun yapabildikleri. Bilgiler oyunun kodundan çıkarıldı, sıklıklar da adayı bilgisayarda binlerce yıl çalıştırıp sayarak ölçüldü. Son güncelleme: 2 Ocak 2027.
 
 **Dikkat:** 7. bölüm uzun hikâyelerin sonunu söyler.
 
@@ -55,7 +55,7 @@ Oyunun dört temel fikri var:
 
 **Sayfa kapalıyken:** Oyun açılınca geçen süreyi 3 saatlik adımlarla baştan yaşatır. Her adımda yaşlılık, olaylar, konuklar ve vadesi gelen işler işlenir. En çok 40 ada yılı (40 gerçek ay) geriye gidebilir.
 
-**İleri bakma:** Mevsim menüsünden 5 ya da 20 yıl sonrasına bakılabilir. Bu yalnızca bir bakıştır, kaydedilmez. "Bugüne dön" deyince ada bıraktığın gibi durur.
+**İleri bakma:** Mevsim menüsünden 5, 20, 100 ya da 300 yıl sonrasına bakılabilir. Yıllar sayılırken ada gözünün önünde değişir: evler çıkar, çöker, ağaçlar büyür. Bu yalnızca bir bakıştır, kaydedilmez. "Bugüne dön" deyince ada bıraktığın gibi durur.
 
 ## 3. İnsanlar
 
@@ -114,10 +114,36 @@ Dört iş hiç boş bırakılmamaya çalışılır: **değirmenci, aşçı, odun
 
 ### Evler ve nüfus
 
-- Ada bir evle başlar, en çok **3 ev** olur.
-- Yeni ev, adada 6'dan fazla kişi varken evlenmek isteyen bir çift olunca yapılır. İnşaat 5 gerçek gün sürer ve dört aşaması da görünür: temel, direkler, duvarlar, kirişler.
-- Adada genelde 5-8 kişi yaşar, ölçümlerde en çok 11 görüldü.
+Ada bir evle, değirmenle başlar. Sonrasını orada yaşayanlar belirler. 300 yıllık beş denemede nüfus 4 ile 16 arasında gezdi, ortalama 12 kişi yaşadı. Bir anda genelde 3-8 ev ayakta durur.
+
 - Çalışacak yaşta en fazla bir kişi kalırsa dışarıdan genç bir çift gelip yerleşir. Böylece ada hiç boşalmaz.
+- Evler ve ağaçlar [Yapılar ve orman](#yapılar-ve-orman) başlığında anlatılıyor.
+
+### Yapılar ve orman
+
+**Neden ev yapılır:** evlenmek, kalabalıktan sıkılmak, küsünce ayrılmak, evsiz kalmak, canının başka yer çekmesi.
+
+**Ev neye benzer:** yapan kişinin huyuna ve işine göre çıkar. Altı duvar (ahşap çatkı, taş, kütük, tahta, kerpiç, tuğla), yedi çatı (beşik, kırma, saz, sivri, ters çevrilmiş tekne, çimenli toprak, eğik), 12 duvar rengi, 9 kiremit takımı, bir ya da iki kat ve 11 çeşit ek vardır: veranda, çiçek, çit, asma, kuşevi, nazarlık gibi. Ölçüsü, kapının yeri ve eşyası da değişir. Oturanlar sonradan boyar, çatıyı değiştirir, kat çıkar.
+
+**İçi:** her evin içi vardır. Eve dokununca o evin çatısı kalkar, altta kimin evi olduğu ve kaç yıllık olduğu yazar. Döşek sayısı oturanlara göre artar, duvarda sahibinin işinin eşyası durur. Herkes kendi evinde kendi döşeğinde yatar.
+
+**Nasıl biter:**
+
+| Son | Nasıl olur |
+|---|---|
+| Eskimek | Kerpiç 55, taş 170 yıl dayanır. Bakılmazsa çatısı delinir, sonra çöker, sonra yeri ot bürür |
+| Yangın | Kor, mum, yıldırım ya da kundak. Oyun açıkken herkes kuyudan kova taşır, yeterince su dökülürse söner. Rüzgârla yandaki eve atlayabilir |
+| Deprem | 18-46 yılda bir. Kerpiç ve tuğla en çok zarar görür |
+| Kin | Küs olan biri geceleyin baltayla girebilir ya da ateşe verebilir |
+| Sökmek | Sahibi taşınırken ya da yenisini yapmak için kendisi söker |
+
+**Başka yapılar:** kuyu, tarla, bahçe, akşam ateşi, çamaşır ipi, odunluk, yel değirmeni, fırın, demirci, çan kulesi, çardak, ambar, heykel, çeşme, fener kulesi, oturma taşları. Gerektikçe yapılır, kullanılmayınca çöker.
+
+**Köyün yeri kayar:** her 22-42 yılda bir gözde bölge değişir, yeni evler oraya yapılır. Eski yer ya tarla, bahçe, ağaçlık olur ya da boş kalır. İlk değirmen evi de sonsuza dek durmaz. Yollar insanların yürüdüğü yere göre yeniden oluşur, bırakılan yolu ot kaplar.
+
+**Ağaçlar:** çam, meşe, kavak, huş, söğüt, elma. Her ağacın yaşı vardır. Fidan dikilir, 20-30 yılda büyür, 150 yıl dokunulmazsa dev olur, ömrü dolunca devrilir. Odun için kesilir, kütüğü yıllarca kalır, sonra sökülür. Bir çocuk doğunca onun adına fidan dikilebilir. Ağaca dokununca türü ve yaşı yazar.
+
+300 yılda ortalama 67 ev yapılır, 39 yapı yıkılır, 17 yangın çıkar, 930 ağaç kesilir, 610 fidan dikilir.
 
 ### Gitme ve dönme
 
@@ -177,7 +203,6 @@ Olaylar oyun açıkken de kapalıyken de olur. Sıklıklar 300 ada bir yıl, 150
 | Aldatma | %97 |
 | Doğum | %88 |
 | Ayrılık | %76 |
-| Yeni ev | %52 |
 | Birinin adadan gitmesi | %36 |
 | Gidenin dönmesi | %23 |
 | Cinayet | %3 |
@@ -286,7 +311,7 @@ Adada 27 tür hayvan var. Hepsi aynı anda görünmez, saatine ve mevsimine gör
 | **Turnalar** | Göç zamanı sürüyle geçer |
 | **Kargalar** | Kasımdan marta kadar |
 | **Baykuş, yarasalar** | Gece |
-| **Tilki** | Bazı geceler kümesin çevresinde |
+| **Tilki** | Adada bir ini vardır, köy yaklaşınca ya da kuşak değişince ini de değişir. Her çıkışta başka bir şey yapar: derede su içer, ateşi uzaktan seyreder, kırmızı topla oynar, fare avlar, ipten çorap, fırından ekmek, iskeleden balık çalar, kediyle bakışır, tepede aya havlar, birinin peşine takılır, kuyruğunu kovalar, arada bir kümesi kazar. Karabaş her seferinde uyanmaz. Çaldıkları inin ağzında birikir. Baharda iki yavrusu olur |
 | Serçeler, balıklar, kurbağalar, kertenkeleler, arılar | Kendi hâllerinde |
 
 Yapılan barınaklar: kümes, ördek evi, ahır, ağıl, ağaç ev ve sincap kovuğu.
@@ -317,6 +342,7 @@ Açık, kavurucu sıcak, kapalı, sis, çisenti, yağmur, sağanak, fırtına, d
 
 ## 11. Ada ve fizik
 
+- **Ada 52'ye 52 birimdir.** İlk hâlinin dört katı: ortada köy, çevrede tepeler, orman ve düzlükler.
 - **Su gerçekten akar:** Kaynaktan dereye, oradan çarka, gölete ve adanın kenarından aşağı dökülür. Çark bu suyla döner. Su kapağı inerse dere kesilir, çark durur ve un öğütülemez.
 - **Eşyaların ağırlığı vardır:** 4 sandık, 3 fıçı, 4 balkabağı, 16 elma, 10 odun, top, kayık, salıncak ve fenerler tutulup fırlatılabilir, yuvarlanır, suda yüzer.
 - **Çamaşır, ip ve flamalar** rüzgârda gerçek kumaş gibi dalgalanır.
@@ -335,14 +361,15 @@ Açık, kavurucu sıcak, kapalı, sis, çisenti, yağmur, sağanak, fırtına, d
 | İnsana dokunmak | Kamera onu izler, konuşmaları öne çıkar |
 | Hayvana dokunmak | Ürker, kamera onu izler |
 | Eşyayı tutup bırakmak | Fırlar |
-| Ağaca dokunmak | Sallanır, elma düşer |
+| Ulu ağaca dokunmak | Sallanır, elma düşer |
+| Öteki ağaçlara dokunmak | Yaprak döker, türü ve yaşı yazar |
 | Suya dokunmak | Su sıçrar |
 | Çarka dokunmak | Hızlanır |
-| Eve dokunmak | Çatı kalkar |
+| Eve dokunmak | O evin çatısı kalkar, önündeki yapraklar aralanır, kimin evi olduğu yazar |
 
 ### Menüden
 
-Saat, rüzgâr, mevsim, hava, su kapağı, evin içi, ses, "Şimdi" (gerçek saate dön) ve "Bir şey bırak".
+Saat, rüzgâr, mevsim, hava, su kapağı, evlerin içi (hepsini birden açar), ses, "Şimdi" (gerçek saate dön) ve "Bir şey bırak".
 
 ### Adaya bir şey bırakmak
 
@@ -448,7 +475,10 @@ Sevilen ya da taşınan eşya günlük hayata karışır: Bankta oturulur, damad
 | `js/people.js` | Bedenler, yürüme, duruşlar, balık tutma |
 | `js/hayvan.js`, `js/barinak.js` | Hayvanlar ve yuvaları |
 | `js/konuk.js` | Konuk kayıkları |
-| `js/yapi.js` | Yeni evler, mezarlar, kırık çit, oyuncunun bıraktıkları |
+| `js/imar.js` | Evlerin, öteki yapıların, ağaçların ve tilki ininin kaydı: kim nereye neden yapar, ne zaman yıkılır |
+| `js/insa.js` | O kayıttaki evlerin çizimi, içi, yangını; yollar, tarlalar, işlerin yeni yerlere taşınması; deprem |
+| `js/agac.js` | Yaşına göre çizilen ağaçlar, devrilen ağaç |
+| `js/yapi.js` | Mezarlar, kırık çit, oyuncunun bıraktıkları; inşaat, kesim, dikim ve yangın söndürme işleri |
 | `js/mevsim.js`, `js/sky.js` | Aylar, hava, kar, gökyüzü |
 | `js/land.js`, `js/physics.js`, `js/dyn.js` | Arazi, su, fizik, tutulabilen eşyalar |
 | `js/flora.js`, `js/house.js` | Ot, buğday, ağaç, ev ve çevresi |

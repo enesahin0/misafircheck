@@ -9,6 +9,7 @@ Oyunun bütün sistemi, olayları ve mekanikleri: [OYUN-SISTEMI.md](OYUN-SISTEMI
 | `js/boya.js` | Boya takımı: her malzemenin fırça rengi |
 | `js/mevsim.js` | On iki ay, on beş çeşit hava: sıcaklık, biriken ve eriyen kar, buz, yaprak, çiçek, sis, şimşek |
 | `js/render.js` | Piksel hattı: düşük çözünürlük, kontur, ton bantları, su malzemesi |
+| `js/imar.js`, `js/insa.js`, `js/agac.js` | Yaşayan köy: evler ve ağaçlar yapılır, eskir, yanar, yıkılır, büyür, kesilir; her evin içi |
 | `js/land.js` | Arazi ve sığ su simülasyonu |
 | `js/physics.js` | İp, kumaş, katı cisim çözücüsü |
 | `js/flora.js` | Ot yay alanı, eklemli ağaç |

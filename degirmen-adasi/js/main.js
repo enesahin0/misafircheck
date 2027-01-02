@@ -18,7 +18,7 @@
     wheel.w = .5; for (let i = 0; i < 90; i++) sim(1 / 60); addEventListener('resize', () => R.resize());
     $('load').remove(); let last = performance.now(), acc = 0, slow = 0;
     const frame = now => {
-      requestAnimationFrame(frame); const real = Math.min(.1, (now - last) / 1000); last = now; acc += real; let k = 0; if (sar) { acc = 0; sarAdim(); } while (acc >= 1 / 60 && k < 3) { sim(1 / 60); acc -= 1 / 60; k++; } if (acc > .05) acc = 0;
+      requestAnimationFrame(frame); const real = clamp((now - last) / 1000, 0, .1); last = now; acc += real; let k = 0; if (sar) { acc = 0; sarAdim(); } while (acc >= 1 / 60 && k < 3) { sim(1 / 60); acc -= 1 / 60; k++; } if (acc > .05) acc = 0;
       present(real); slow = lerp(slow, real, .02); if (now > 9000 && slow > .045) R.reflect = false; // zayıf cihazda yansımayı kapat
     };
     window.__game = { sarBasla, sarAdim, get sar() { return sar; }, goal, sim, present, ui, select, kart, pickAt, setHour: h => { time.canli = false; time.hour = h; } }; requestAnimationFrame(frame);
