@@ -1,0 +1,26 @@
+{
+  "ad": "Tarla",
+  "boy": "9:16",
+  "altyazi": false,
+  "cekimler": [
+    {
+      "sahne": "tarla",
+      "vakit": "gun",
+      "olay": "tarla",
+      "an": 0,
+      "sure": 94.4,
+      "k": [
+        4.5
+      ],
+      "bak": [
+        0,
+        0
+      ],
+      "isik": {
+        "ruzgar": 1.2
+      },
+      "gir": "karart",
+      "cik": "karart"
+    }
+  ]
+}

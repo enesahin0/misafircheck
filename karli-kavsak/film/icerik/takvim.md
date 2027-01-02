@@ -11,3 +11,4 @@ Durum: `fikir` → `plan` → `onay` → `çekildi` → `paylaşıldı`. Tarihi 
 | 5 | Aynı yer | Garda bir gece | | Gar, akşamdan şafağa | fikir | | |
 | 6 | Yolda | İlk kar | | Geçit, ilk kar | fikir | | |
 | 7 | Tecer | Siyah horoz | `tecer-sofra.json` | Köy evi, sonbahar gecesi | çekildi | | Ses: kullanıcının senaryosu, yapay seslendirme |
+| 8 | Film sahneleri | Tarla | `tarla.json` | Bozkırda tarla, kapalı sabah | çekildi | | *Bir Zamanlar Anadolu'da*, izinli; yayından önce yapıma gösterilecek |
