@@ -23,7 +23,7 @@
   yayaSahne('tarla', {
     yogun: 2, yaprak: .42, sallan: .6, baslik: 'Tarla', ipucu: 'Sabah. Rüzgâr var, kimse konuşmuyor.', mode: 'gun', sinir: [-12, 12, -12, 12], kamS: [-6, 6, -6, 6], toz: rgb(150, 140, 120), esinti: .5, soguk: 0, buz: 0, yari: 2.5, banket: .4, sev: 5, serit: .7,
     yol: [-60, -40, -24, -12, 0, 12, 24, 40, 60].map(u => [u, YV(u), .7]),
-    vakit: { gun: { ad: 'Kapalı sabah', e: { ...YVS, roof: -1, sun: V.norm([-.52, .22, .82]), sunC: [.30, .32, .33], sky: [.55, .60, .63], gnd: [.25, .26, .25], lamp: 0, amb: .5, doy: .86, cloud: .5, sis: [.33, .375, .38, .86], sisA: [13, 40, -99, -98], vig: .6 } } },
+    vakit: { gun: { ad: 'Kapalı sabah', e: { ...YVS, roof: -1, sun: V.norm([-.52, .22, .82]), sunC: [.33, .375, .385], sky: [.56, .66, .71], gnd: [.25, .28, .275], lamp: 0, amb: .5, doy: .86, cloud: .5, sis: [.33, .375, .38, .86], sisA: [13, 40, -99, -98], vig: .6 } } },
     ham(u, v) { const d = UST(u, v), n = NO.n(u * .05 + 3, v * .05); return .12 * NO.n(u * .3, v * .3) + smooth(2.5, 46, d) * 9 * (.8 + .4 * n) + smooth(4, 22, d) * 1.1 * (NO.n(u * .09 + 7, v * .07) - .2) - smooth(-8, -26, v) * .5; },
     son(z, u, v) { const q = GOLET(u, v); return q > 1.9 ? z : lerp(z, .2 - .1 * (1 - smooth(.75, 1.1, q)), 1 - smooth(1.15, 1.9, q)); }, // su düz yerde birikir
     boya(u, v, x, y, d, s, g) {
@@ -33,7 +33,7 @@
       if (a < YARI + .45) return F(TOPR, .3, 1);
       if (D > 0) { // yamaç: birbirine karışan ekin, anız ve nadas şeritleri, aralarında ince sınır çizgileri
         const e = D + u * .22 + (n - .5) * 1.1, e2 = D - u * .34 + (n - .5) * .9, yk = smooth(4.2, 5.4, e), sp = smooth(6.6, 7.8, e) * (1 - smooth(15.2, 17, e2)), k3 = smooth(11, 17, D + (n - .5) * 3), sinir = Math.abs(e - 7.1) < .16 || Math.abs(e2 - 16) < .18, ad = smooth(.62, .7, NO.n(u * .13 + 20, v * .2 + 4)) * (1 - sp);
-        let c = K(F(KURU, .3, 1), F(EKIN), yk); c = K(c, F(SAP), Math.max(sp, ad * .6, k3 * .8)); if (sinir) c = K(c, [166, 152, 112], .6); return c; }
+        let c = K(F(KURU, .3, 1), F(EKIN), yk); c = K(c, F(SAP), Math.max(sp, ad * .6, k3 * .8)); if (sinir) c = K(c, [166, 152, 112], .6); const uz = smooth(2.5, 10, D); return K(c, [168, 166, 132], uz * .3).map(q => q * (1 + .24 * uz)); } // yamaç göğe yaklaştıkça açılır, solar
       // aşağısı: seyrek ekin, aralarda çıplak toprak, öne doğru kuru anız
       const dag = (n - .5), cev = Math.hypot((u - .2) / 5.6, (v + 1.6) / 3.4) + dag * .8, ack = smooth(.56, .7, NO.n(u * .17 + 11, v * .24 + 3)), on = smooth(-7, -17, v + dag * 7), kaz = 1 - smooth(.6, 1.15, Math.hypot((u - .3) / 2.5, (v + 2.55) / 1.05) + (n2 - .5) * .7 + dag * .3), sr = .94 + .1 * smooth(.3, .7, NO.n(u * .12, (v + u * .2) * 1.5));
       let c = K(F(EKIN, .3, .9), F(EKIN2, .3, .9), smooth(.4, .65, NO.n(u * .22 + 2, v * .3))); c = K(c, F(KURU, .4, 1.2), on * .75); c = K(c, F(TOPR, .5, 1.4), Math.max(1 - smooth(.75, 1.25, cev), ack * .7, smooth(.64, .74, n2) * .5)); c = K(c, F(TOPR, .4, 1.2), Math.max(smooth(1.3, .8, aracIz(u, v) + (n2 - .5) * .6) * .85, smooth(-4.2, -3, D + (n2 - .5) * 1.2) * .7)); return islak(K(c, F(KOYU, .6, 1.6), kaz * .7)).map(q => q * sr);
