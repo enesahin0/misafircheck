@@ -53,8 +53,8 @@ const ESKI = (() => {
     const kz = x => x < 1.6 ? lerp(.985, .875, (x - .9) / .7) : lerp(.875, .785, (x - 1.6) / .43); for (const s of [-1, 1]) for (const [x0, x1] of [[.95, 1.6], [1.6, 2.02]]) q.quad([x0, s * .6 - .012, kz(x0) + .006], [x1, s * .575 - .012, kz(x1) + .006], [x1, s * .575 + .012, kz(x1) + .006], [x0, s * .6 + .012, kz(x0) + .006], TON(C, .78), { n: [0, 0, 1] });
     // ön yüz: siyah ızgara, dört yuvarlak far, tampon, sinyaller, plaka
     q.box(2.08, -.73, .53, 2.14, .73, .725, SIY); q.box(2.13, -.40, .545, 2.15, .40, .71, rgb(20, 20, 21)); q.box(2.15, -.03, .59, 2.17, .03, .67, rgb(200, 202, 200));
-    for (const s of [-1, 1]) for (const y of [.485, .655]) { daire(q, 2.155, s * y, .628, .088, rgb(120, 124, 124), .1); daire(q, 2.17, s * y, .628, .078, rgb(226, 230, 226), .12); }
-    q.box(2.08, -.832, .24, 2.25, .832, .54, SB, { top: TON(SI, 1.35) }); for (const s of [-1, 1]) { q.box(2.24, Math.min(s * .52, s * .60), .40, 2.262, Math.max(s * .52, s * .60), .46, rgb(210, 210, 204)); q.box(2.24, Math.min(s * .60, s * .74), .40, 2.262, Math.max(s * .60, s * .74), .46, rgb(206, 104, 40)); }
+    for (const s of [-1, 1]) for (const y of [.47, .662]) { daire(q, 2.155, s * y, .628, .09, rgb(70, 72, 74)); daire(q, 2.17, s * y, .628, .062, rgb(226, 230, 226), .12); }
+    q.box(2.08, -.832, .28, 2.25, .832, .54, SB, { top: TON(SI, 1.35) }); for (const s of [-1, 1]) { q.box(2.24, Math.min(s * .52, s * .60), .40, 2.262, Math.max(s * .52, s * .60), .46, rgb(210, 210, 204)); q.box(2.24, Math.min(s * .60, s * .74), .40, 2.262, Math.max(s * .60, s * .74), .46, rgb(206, 104, 40)); }
     q.box(2.24, -.27, .31, 2.264, .27, .42, rgb(206, 206, 200));
     // arka yüz: siyah bagaj ağzı, stoplar, tampon, plaka
     q.box(-2.18, -.74, .58, -2.07, .74, .865, SI); for (const s of [-1, 1]) { const y = [s * .42, s * .72]; q.box(-2.2, Math.min(...y), .59, -2.17, Math.max(...y), .67, rgb(164, 36, 30)); q.box(-2.2, Math.min(...y), .675, -2.17, Math.max(...y), .74, rgb(196, 104, 44)); }
